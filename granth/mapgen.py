@@ -1,8 +1,8 @@
 """Procedural level generation.
 
-Rooms (some rectangular halls, some round caverns) joined by corridors, then
-split into biome regions with a Voronoi partition. Each biome decorates its
-rooms with large sight-blocking obstacles and gets its own monster table.
+Rooms (some rectangular halls, some round caverns) joined by corridors,
+decorated with the biome's large sight-blocking obstacles, plus stairs down
+in the room furthest from the start.
 
 Obstacles are only placed on tiles whose 8 neighbours are all open floor, so
 a lone obstacle can never cut the map in two (movement is 8-directional).
@@ -16,7 +16,7 @@ import numpy as np
 
 from .data import BIOMES
 
-WALL, FLOOR, OBSTACLE = 0, 1, 2
+WALL, FLOOR, OBSTACLE, STAIRS = 0, 1, 2, 3
 
 MAP_W, MAP_H = 64, 40
 
@@ -31,12 +31,13 @@ class Level:
         self.biome = np.zeros((width, height), dtype=np.int8)
         self.variant = np.zeros((width, height), dtype=np.int8)  # cosmetic only
         self.rooms: list[tuple[int, int, int, int]] = []  # x, y, w, h
+        self.stairs: tuple[int, int] | None = None
         self.walkable = np.zeros((width, height), dtype=bool)
         self.transparent = np.zeros((width, height), dtype=bool)
 
     def finalize(self) -> None:
-        self.walkable = self.tiles == FLOOR
-        self.transparent = self.tiles == FLOOR
+        self.walkable = (self.tiles == FLOOR) | (self.tiles == STAIRS)
+        self.transparent = self.walkable.copy()
 
     def in_bounds(self, x: int, y: int) -> bool:
         return 0 <= x < self.width and 0 <= y < self.height
@@ -70,7 +71,8 @@ def _carve_corridor(level: Level, rng: random.Random, a: tuple[int, int], b: tup
                 level.tiles[x, y] = FLOOR
 
 
-def generate_level(rng: random.Random, width: int = MAP_W, height: int = MAP_H) -> Level:
+def generate_level(rng: random.Random, biome_idx: int = 0, stairs: bool = True,
+                   width: int = MAP_W, height: int = MAP_H) -> Level:
     level = Level(width, height)
 
     # 1. Rooms
@@ -93,17 +95,9 @@ def generate_level(rng: random.Random, width: int = MAP_W, height: int = MAP_H) 
         a, b = rng.sample(range(len(level.rooms)), 2)
         _carve_corridor(level, rng, level.room_center(a), level.room_center(b))
 
-    # 3. Biome regions: Voronoi around spread-out room centres. Room 0 (the
-    #    start) always seeds the first, gentlest biome.
-    seeds = [level.room_center(0)]
-    candidates = [level.room_center(i) for i in range(1, len(level.rooms))]
-    while len(seeds) < len(BIOMES) and candidates:
-        far = max(candidates, key=lambda c: min(abs(c[0] - s[0]) + abs(c[1] - s[1]) for s in seeds))
-        seeds.append(far)
-        candidates.remove(far)
-    xs, ys = np.indices((width, height))
-    dists = np.stack([np.hypot(xs - sx, ys - sy) for sx, sy in seeds])
-    level.biome[:] = np.argmin(dists, axis=0).astype(np.int8)
+    # 3. One biome per level for now (the Voronoi split can come back when
+    #    levels mix biomes).
+    level.biome[:] = biome_idx
 
     # 4. Big obstacles inside rooms (never adjacent to anything solid)
     for i, (rx, ry, rw, rh) in enumerate(level.rooms):
@@ -116,6 +110,16 @@ def generate_level(rng: random.Random, width: int = MAP_W, height: int = MAP_H) 
                     continue
                 if np.all(level.tiles[x - 1:x + 2, y - 1:y + 2] == FLOOR):
                     level.tiles[x, y] = OBSTACLE
+
+    # 5. Stairs down in the room furthest from the start
+    if stairs:
+        sx, sy = level.room_center(0)
+        far = max(range(1, len(level.rooms)),
+                  key=lambda i: abs(level.room_center(i)[0] - sx) + abs(level.room_center(i)[1] - sy))
+        fx, fy = level.room_center(far)
+        level.tiles[fx - 1:fx + 2, fy - 1:fy + 2][level.tiles[fx - 1:fx + 2, fy - 1:fy + 2] == OBSTACLE] = FLOOR
+        level.tiles[fx, fy] = STAIRS
+        level.stairs = (fx, fy)
 
     level.variant[:] = np.array([[rng.randrange(4) for _ in range(height)] for _ in range(width)], dtype=np.int8)
     level.finalize()

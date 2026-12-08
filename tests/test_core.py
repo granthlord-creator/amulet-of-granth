@@ -7,7 +7,10 @@ import tcod
 
 from granth.game import new_game, perform
 from granth.mapgen import FLOOR
-from granth.timeline import MAX_SAND, Timeline
+from granth.data import CLASSES, ITEMS
+from granth.game import derived
+from granth.mapgen import STAIRS
+from granth.timeline import Timeline
 
 DIRS = [(dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (dx, dy) != (0, 0)]
 
@@ -71,14 +74,93 @@ def test_invalid_action_does_not_pass_a_turn():
 
 def test_every_floor_tile_is_reachable():
     for seed in range(25):
-        lvl = new_game(seed).level
-        p = new_game(seed).player
+        g = new_game(seed)
+        lvl, p = g.level, g.player
         dist = tcod.path.maxarray(lvl.tiles.shape, dtype=np.int32)
         dist[p.x, p.y] = 0
         tcod.path.dijkstra2d(dist, lvl.walkable.astype(np.int32), 1, 1, out=dist)
-        unreachable = (lvl.tiles == FLOOR) & (dist == np.iinfo(np.int32).max)
+        unreachable = ((lvl.tiles == FLOOR) | (lvl.tiles == STAIRS)) & (dist == np.iinfo(np.int32).max)
         assert not unreachable.any(), f"seed {seed} has unreachable floor"
 
 
-def test_sand_starts_full():
-    assert Timeline(1).sand == MAX_SAND
+def test_sand_starts_at_three():
+    for cls in CLASSES:
+        tl = Timeline(1, cls)
+        assert tl.sand == tl.max_sand == 3
+
+
+def test_peek_shows_one_turn_per_sand():
+    tl = Timeline(3)
+    assert len(tl.peek()) == 3
+    tl.sand = 1
+    assert len(tl.peek()) == 1
+    tl.sand = 0
+    assert tl.peek() == []
+
+
+def test_sand_items_raise_max_sand():
+    tl = Timeline(3)
+    p = tl.state.player
+    p.equipment["amulet"] = "chrono_hourglass"
+    p.equipment["ring1"] = "ring_borrowed_time"
+    assert tl.max_sand == 6
+
+
+def test_classes_differ():
+    w = derived(Timeline(1, "warrior").state.player)
+    r = derived(Timeline(1, "rogue").state.player)
+    assert w["max_hp"] > r["max_hp"]
+    assert r["dodge"] > w["dodge"] and r["crit"] > w["crit"]
+
+
+def _give(tl: Timeline, key: str) -> None:
+    """Put an item under the player and pick it up (a real, replayable action)."""
+    p = tl.state.player
+    tl.state.floor_items[(p.x, p.y)] = key
+    assert tl.step(("pickup",)) is not None
+
+
+def test_inventory_actions_and_free_moves():
+    tl = Timeline(2, "rogue")
+    _give(tl, "leather_boots")
+    turn = tl.state.turn
+    assert tl.step(("inv_move", 0, 7)) is not None
+    assert tl.state.turn == turn  # sorting the bag is free
+    assert tl.step(("equip", 7, "boots")) is not None
+    assert tl.state.player.equipment["boots"] == "leather_boots"
+    assert tl.state.turn == turn + 1
+    assert tl.step(("equip", 0, "helmet")) is None  # empty cell
+    assert tl.step(("slot_swap", "hand1", "ring1")) is None  # a dagger isn't a ring
+    assert tl.step(("slot_swap", "hand1", "hand2")) is not None
+    assert tl.step(("unequip", "boots", -1)) is not None
+    assert tl.state.player.inventory[0] == "leather_boots"
+
+
+def test_rewind_steps_back_a_whole_turn():
+    tl = Timeline(2)
+    tl.step(("wait",))
+    _give(tl, "copper_ring")
+    tl.step(("inv_move", 0, 5))
+    tl.rewind(1)  # undoes the pickup turn and the free move after it
+    assert tl.state.player.inventory[5] is None
+    assert tl.state.turn == 1
+
+
+def test_descending_makes_a_new_floor_and_refills_sand():
+    tl = Timeline(8)
+    lvl = tl.state.level
+    p = tl.state.player
+    p.x, p.y = lvl.stairs
+    tl.sand = 0
+    events = tl.step(("descend",))
+    assert events and tl.state.floor == 2 and tl.state.level is not lvl
+    assert tl.sand == tl.max_sand
+    assert tl.state.level.tiles[lvl.stairs] is not None
+    tl.sand = 1
+    tl.rewind(1)
+    assert tl.state.floor == 1
+
+
+def test_all_items_fit_their_slots():
+    for it in ITEMS.values():
+        assert it.slots, it.key

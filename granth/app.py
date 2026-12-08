@@ -16,11 +16,12 @@ import pygame
 import tcod
 
 from . import sprites, timeline as tlmod
-from .data import BIOMES, ITEMS, MONSTERS
-from .game import ABILITIES
-from .mapgen import FLOOR, OBSTACLE, WALL
+from .data import BIOMES, CLASSES, ITEMS, LAST_FLOOR, MONSTERS, STAT_NAMES, STATS
+from .game import ABILITIES, derived, first_free
+from .inventory_ui import InventoryScreen, draw_tooltip, item_lines
+from .mapgen import OBSTACLE, STAIRS, WALL
 from .sprites import TILE
-from .timeline import MAX_SAND, Timeline
+from .timeline import Timeline
 
 SCREEN_W, SCREEN_H = 1280, 720
 FPS = 60
@@ -42,12 +43,14 @@ GREY = (150, 145, 140)
 RED = (220, 60, 50)
 GREEN = (90, 210, 110)
 CYAN = (120, 210, 255)
+PURPLE = (200, 120, 255)
 
 HOTBAR = [  # (id, key label)
     ("cleave", "1"),
     ("second_wind", "2"),
     ("rewind", "R"),
     ("peek", "Tab"),
+    ("bag", "I"),
 ]
 
 
@@ -85,14 +88,15 @@ class Game:
         self.monster_white = {k: sprites.white_version(s) for k, s in self.monster_sprites.items()}
         self.item_icons = {k: sprites.item_icon(k) for k in ITEMS}
         self.player_cache: dict[tuple, tuple[pygame.Surface, pygame.Surface]] = {}
+        self.inventory = InventoryScreen(self)
+        self.inv_open = False
         self.load_timeline(tl)
 
     # ------------------------------------------------------------- setup
     def load_timeline(self, tl: Timeline) -> None:
         self.tl = tl
-        lvl = self.state.level
-        self.map_surf = self._render_map()
-        self.explored = np.zeros((lvl.width, lvl.height), dtype=bool)
+        self.explored_by_level: dict[int, np.ndarray] = {}
+        self.level_id = None
         self.visuals: dict[int, Visual] = {}
         self.particles: list[Particle] = []
         self.texts: list[FloatText] = []
@@ -114,9 +118,27 @@ class Game:
         self.banner = ""
         self.banner_time = 0.0
         self.time = 0.0
+        self._check_level()
+
+    def _check_level(self) -> bool:
+        """Rebuild the map when the current level changed (stairs, or rewinding back up them)."""
+        lvl = self.state.level
+        if id(lvl) == self.level_id:
+            return False
+        self.level_id = id(lvl)
+        self.map_surf = self._render_map()
+        self.explored = self.explored_by_level.setdefault(
+            self.state.floor, np.zeros((lvl.width, lvl.height), dtype=bool))
+        self.decals.clear()
+        self.particles.clear()
+        self.texts.clear()
+        self.auto_path.clear()
+        self.fog_key = None
+        self.visuals.clear()
         self._sync_visuals(snap=True)
         p = self.state.player
         self.cam_x, self.cam_y = p.x * TILE + TILE / 2, p.y * TILE + TILE / 2
+        return True
 
     @property
     def state(self):
@@ -137,6 +159,8 @@ class Game:
                     key, fn = ("w", b, v % 2), sprites.wall_tile
                 elif t == OBSTACLE:
                     key, fn = ("o", b, v), sprites.obstacle_tile
+                elif t == STAIRS:
+                    key, fn = ("s", b, v), sprites.stairs_tile
                 else:
                     key, fn = ("f", b, v), sprites.floor_tile
                 if key not in cache:
@@ -155,9 +179,10 @@ class Game:
         return pygame.transform.smoothscale(small, (SCREEN_W, SCREEN_H))
 
     def _player_sprites(self):
-        key = tuple(sorted(self.state.player.equipment.items()))
+        p = self.state.player
+        key = (tuple(sorted(p.equipment.items())), p.cls)
         if key not in self.player_cache:
-            s = sprites.player_sprite(dict(key))
+            s = sprites.player_sprite(dict(key[0]), CLASSES[p.cls].tunic)
             self.player_cache[key] = (s, sprites.white_version(s))
         return self.player_cache[key]
 
@@ -168,9 +193,15 @@ class Game:
         events = self.tl.step(action)
         if events is None:
             return False
+        if self._check_level():
+            self.banner, self.banner_time = f"Ashen Halls: floor {self.state.floor}", 2.0
+            self.rewind_fx = 0.0
         self._sync_visuals()
         self._process_events(events)
         return True
+
+    def flash_message(self, text, color=GREY) -> None:
+        self._float_over_player(text, color)
 
     def rewind(self) -> None:
         if not self.tl.can_rewind():
@@ -180,6 +211,8 @@ class Game:
         before = {e.eid for e in self.state.entities if e.alive}
         self.tl.rewind(1)
         self.auto_path.clear()
+        if self._check_level():
+            self.banner, self.banner_time = f"Back to floor {self.state.floor}", 1.5
         self.rewind_fx = 0.35
         self.shake = max(self.shake, 0.15)
         for e in self.state.entities:
@@ -228,7 +261,7 @@ class Game:
         for ev in events:
             kind = ev[0]
             if kind == "hit":
-                _, a, d, dmg, crit = ev
+                _, a, d, dmg, crit, elem = ev
                 A, D = ents[a], ents[d]
                 dx, dy = D.x - A.x, D.y - A.y
                 n = math.hypot(dx, dy) or 1
@@ -247,6 +280,9 @@ class Game:
                 color = RED if D.is_player else (GOLD if crit else WHITE)
                 self.texts.append(FloatText(cx + self.rng.uniform(-6, 6), cy - 14,
                                             f"{dmg}!" if crit else str(dmg), color, 48 if crit else 34))
+                if elem:
+                    self._burst(cx, cy, PURPLE, 8, 140, dx, dy, size=2, life=0.4)
+                    self.texts.append(FloatText(cx + 18, cy - 30, f"+{elem}", PURPLE, 22, 0.7))
                 if A.is_player:
                     self.hitstop = max(self.hitstop, 0.11 if crit else 0.06)
                     self.shake = min(1.0, self.shake + (0.55 if crit else 0.28))
@@ -257,7 +293,7 @@ class Game:
                 _, a, d = ev
                 D = ents[d]
                 cx, cy = self._center(D.x, D.y)
-                self.texts.append(FloatText(cx, cy - 14, "miss", GREY, 22))
+                self.texts.append(FloatText(cx, cy - 14, "dodge!" if D.is_player else "miss", CYAN if D.is_player else GREY, 26))
             elif kind == "death":
                 D = ents[ev[1]]
                 cx, cy = self._center(D.x, D.y)
@@ -289,11 +325,16 @@ class Game:
                 m = ents[ev[1]]
                 cx, cy = self._center(m.x, m.y)
                 self.texts.append(FloatText(cx, cy - 24, "!", GOLD, 34, 0.6))
-            elif kind == "equip":
+            elif kind in ("equip", "pickup"):
                 p = ents[ev[1]]
                 cx, cy = self._center(p.x, p.y)
                 self._burst(cx, cy, GOLD, 16, 120, size=2, life=0.5)
-                self.banner, self.banner_time = ITEMS[ev[2]].name, 1.6
+                self.texts.append(FloatText(cx, cy - 22, ITEMS[ev[2]].name, GOLD, 22, 1.2))
+            elif kind == "loot":
+                cx, cy = self._center(ev[1], ev[2])
+                self._burst(cx, cy, GOLD, 18, 160, size=2, life=0.6)
+            elif kind == "won":
+                self.banner, self.banner_time = "THE ASHEN HALLS ARE CONQUERED", 6.0
         if not self.state.player.alive:
             self.auto_path.clear()
 
@@ -317,6 +358,24 @@ class Game:
             self.rewind()
         elif slot_id == "peek":
             self.peek_toggle = not self.peek_toggle
+        elif slot_id == "bag":
+            self.inv_open = not self.inv_open
+
+    def pickup(self) -> None:
+        p = self.state.player
+        if (p.x, p.y) not in self.state.floor_items:
+            self._float_over_player("Nothing here", GREY)
+        elif first_free(p.inventory) < 0:
+            self._float_over_player("Bag is full!", RED)
+        else:
+            self.act(("pickup",))
+
+    def descend(self) -> None:
+        p = self.state.player
+        if self.state.level.tiles[p.x, p.y] == STAIRS:
+            self.act(("descend",))
+        else:
+            self._float_over_player("No stairs here", GREY)
 
     def click(self, mx, my) -> None:
         for rect, (slot_id, _) in zip(self.hotbar_rects(), HOTBAR):
@@ -330,7 +389,12 @@ class Game:
         if not lvl.in_bounds(tx, ty):
             return
         if (tx, ty) == (p.x, p.y):
-            self.act(("pickup",) if (tx, ty) in self.state.floor_items else ("wait",))
+            if (tx, ty) in self.state.floor_items:
+                self.pickup()
+            elif lvl.tiles[tx, ty] == STAIRS:
+                self.descend()
+            else:
+                self.act(("wait",))
             return
         target = self.state.blocker_at(tx, ty)
         if target is not None and max(abs(tx - p.x), abs(ty - p.y)) == 1:
@@ -352,6 +416,10 @@ class Game:
     def handle_event(self, ev) -> str | None:
         if ev.type == pygame.QUIT:
             return "quit"
+        if self.inv_open:
+            if not self.inventory.handle_event(ev):
+                self.inv_open = False
+            return None
         if ev.type == pygame.KEYDOWN:
             self.auto_path.clear()
             k = ev.key
@@ -367,8 +435,14 @@ class Game:
                 tlmod.save(self.tl)
                 self.banner, self.banner_time = "Game saved", 1.2
                 return None
-            if not self.state.player.alive and k in (pygame.K_RETURN, pygame.K_KP_ENTER):
+            if (not self.state.player.alive or self.state.won) and k in (pygame.K_RETURN, pygame.K_KP_ENTER):
                 return "died"
+            if k in (pygame.K_i, pygame.K_c):
+                self.inv_open = True
+                return None
+            if k in (pygame.K_RETURN, pygame.K_KP_ENTER) or (k == pygame.K_PERIOD and ev.mod & pygame.KMOD_SHIFT):
+                self.descend()
+                return None
             if k == pygame.K_r:
                 self.rewind()
                 self.rewind_held, self.rewind_timer = True, 0.35
@@ -379,7 +453,7 @@ class Game:
             elif k == pygame.K_2:
                 self.use_slot("second_wind")
             elif k == pygame.K_g:
-                self.act(("pickup",))
+                self.pickup()
             elif k in WAIT_KEYS:
                 self.act(("wait",))
             elif k in MOVE_KEYS:
@@ -544,7 +618,8 @@ class Game:
             scr.blit(shadow, (pos[0] + 2, pos[1] + 2))
             scr.blit(img, pos)
 
-        self._draw_hover(ox, oy)
+        if not self.inv_open:
+            self._draw_hover(ox, oy)
 
         if self.hurt > 0:
             self.vignette.set_alpha(int(255 * min(1.0, self.hurt * 2.2)))
@@ -555,8 +630,12 @@ class Game:
         self._draw_hud()
         if self.peek_held or self.peek_toggle:
             self._draw_peek_banner()
+        if self.inv_open:
+            self.inventory.draw(scr)
         if not state.player.alive:
             self._draw_death()
+        elif state.won:
+            self._draw_victory()
         if self.show_help:
             self._draw_help()
 
@@ -572,7 +651,7 @@ class Game:
         return img.get_width()
 
     def _draw_peek(self, ox, oy) -> None:
-        frames = self.tl.peek(3)
+        frames = self.tl.peek()
         scr = self.screen
         for eid, v in self.visuals.items():
             e = self.state.entities[eid]
@@ -594,15 +673,16 @@ class Game:
                 prev = cur
 
     def _draw_peek_banner(self) -> None:
-        frames = self.tl.peek(3)
+        frames = self.tl.peek()
         p = self.state.player
-        if frames:
-            last = frames[-1]
-            if not last["player_alive"]:
-                msg, col = "PEEK: if you wait 3 turns, YOU DIE", RED
-            else:
-                msg, col = f"PEEK: if you wait 3 turns, HP {p.hp} -> {last['player_hp']}", CYAN
-            self._text(msg, (SCREEN_W // 2, 70), col, 26, center=True)
+        n = len(frames)
+        if not frames:
+            msg, col = "PEEK: no Sands left, the future is hidden", GREY
+        elif not frames[-1]["player_alive"]:
+            msg, col = f"PEEK: if you wait {n} turn{'s' * (n > 1)}, YOU DIE", RED
+        else:
+            msg, col = f"PEEK: if you wait {n} turn{'s' * (n > 1)}, HP {p.hp} -> {frames[-1]['player_hp']}", CYAN
+        self._text(msg, (SCREEN_W // 2, 70), col, 26, center=True)
 
     def _draw_hover(self, ox, oy) -> None:
         mx, my = pygame.mouse.get_pos()
@@ -618,12 +698,11 @@ class Game:
         m = self.state.blocker_at(tx, ty)
         if m is not None and not m.is_player and self.state.visible[tx, ty]:
             t = MONSTERS[m.kind]
-            label = f"{m.name}  HP {m.hp}/{m.max_hp}  ATK {t.attack}  DEF {t.defense}"
+            label = f"{m.name}  HP {m.hp}/{m.max_hp}  ATK {m.base_attack}  DEF {m.base_defense}"
         elif (tx, ty) in self.state.floor_items:
-            it = ITEMS[self.state.floor_items[(tx, ty)]]
-            bits = [f"+{it.attack} ATK" if it.attack else "", f"+{it.defense} DEF" if it.defense else "",
-                    f"+{it.max_hp} HP" if it.max_hp else ""]
-            label = f"{it.name} ({it.slot})  " + " ".join(b for b in bits if b)
+            draw_tooltip(self.screen, self.fonts, item_lines(self.state.floor_items[(tx, ty)]), (mx + 16, my + 12))
+        elif lvl.tiles[tx, ty] == STAIRS:
+            label = "Stairs down (stand on them and press Enter)"
         if label:
             self._text(label, (mx + 16, my + 12), WHITE, 22)
 
@@ -650,13 +729,21 @@ class Game:
     def _draw_hud(self) -> None:
         s = self.state
         p = s.player
-        biome = BIOMES[s.level.biome[p.x, p.y]].name
+        d = derived(p)
         self._text("THE AMULET OF GRANTH", (16, 12), GOLD, 26)
-        self._text(f"{biome}   Turn {s.turn}   Kills {s.kills}   Seed {s.seed}", (16, 36), GREY, 22)
+        self._text(f"Ashen Halls  Floor {s.floor}/{LAST_FLOOR}   Turn {s.turn}   Kills {s.kills}   Seed {s.seed}",
+                   (16, 36), GREY, 22)
 
         self._bar(16, SCREEN_H - 66, 280, 22, p.hp / p.max_hp, (190, 40, 40), (60, 15, 15), f"HP {p.hp}/{p.max_hp}")
-        self._bar(16, SCREEN_H - 36, 280, 22, self.tl.sand / MAX_SAND, (200, 160, 60), (60, 45, 15),
-                  f"Sands of Time {self.tl.sand}/{MAX_SAND}")
+        # Sands of Time: one hourglass pip per Sand
+        self._text("Sands of Time", (16, SCREEN_H - 34), CYAN, 22)
+        for i in range(self.tl.max_sand):
+            x, y = 140 + i * 24, SCREEN_H - 36
+            full = i < self.tl.sand
+            col = GOLD if full else (70, 60, 40)
+            pygame.draw.polygon(self.screen, (0, 0, 0), [(x - 1, y - 1), (x + 17, y - 1), (x + 8, y + 10), (x + 17, y + 21), (x - 1, y + 21), (x + 8, y + 10)])
+            pygame.draw.polygon(self.screen, col, [(x, y), (x + 16, y), (x + 8, y + 10)])
+            pygame.draw.polygon(self.screen, col, [(x, y + 20), (x + 16, y + 20), (x + 8, y + 10)])
 
         # Hotbar
         mx, my = pygame.mouse.get_pos()
@@ -680,20 +767,22 @@ class Game:
             pygame.draw.rect(self.screen, CYAN if active else (110, 95, 120), rect, 2)
             self._text(key, (rect.x + 4, rect.y + 2), GOLD, 18)
             if hover:
-                names = {"rewind": "Rewind 1 turn (hold to keep rewinding)", "peek": "Peek: see the next 3 turns",
+                names = {"rewind": "Rewind 1 turn for 1 Sand (hold to keep rewinding)",
+                         "peek": "Peek: see 1 turn ahead per Sand you hold", "bag": "Character & bag",
                          "cleave": "Cleave: hit every adjacent enemy", "second_wind": "Second Wind: heal 35%"}
                 self._text(names[slot_id], (rect.centerx, rect.y - 28), WHITE, 22, center=True)
 
-        # Gear
+        # Character summary (full sheet behind I)
         y = 14
-        for slot in ("weapon", "armor", "helmet", "shield"):
-            key = p.equipment.get(slot)
-            name = ITEMS[key].name if key else "-"
-            w = self.fonts[22].size(f"{slot.title()}: {name}")[0]
-            self._text(f"{slot.title()}: {name}", (SCREEN_W - 16 - w, y), WHITE if key else GREY, 22)
+        lines = [(f"{CLASSES[p.cls].name}", GOLD)] + [
+            (f"{STAT_NAMES[k][:3].upper()} {d[k]}", WHITE) for k in STATS] + [
+            (f"DMG {d['phys_min']}-{d['phys_max']}" + (f" +{d['elemental']}" if d["elemental"] else ""), WHITE),
+            (f"DEF {d['defense']}   CRIT {d['crit']}%   DODGE {d['dodge']}%", WHITE),
+            ("I: character & bag", GREY)]
+        for text, col in lines:
+            w = self.fonts[22].size(text)[0]
+            self._text(text, (SCREEN_W - 16 - w, y), col, 22)
             y += 22
-        w = self.fonts[22].size(f"ATK {p.attack}   DEF {p.defense}")[0]
-        self._text(f"ATK {p.attack}   DEF {p.defense}", (SCREEN_W - 16 - w, y + 4), GOLD, 22)
 
         # Message log
         msgs = s.messages[-6:]
@@ -705,8 +794,10 @@ class Game:
 
         if self.banner_time > 0:
             self._text(self.banner, (SCREEN_W // 2, 150), GOLD, 34, center=True)
-        if not s.monsters():
-            self._text("The level is cleared! (more floors coming soon)", (SCREEN_W // 2, 190), GOLD, 26, center=True)
+        if not s.monsters() and not s.won:
+            msg = "Floor cleared! Find the stairs down." if s.level.stairs else ""
+            if msg:
+                self._text(msg, (SCREEN_W // 2, 190), GOLD, 26, center=True)
         self._text("F1: help", (16, 60), GREY, 18)
 
     def _draw_slot_icon(self, slot_id, rect) -> None:
@@ -725,6 +816,10 @@ class Game:
         elif slot_id == "peek":
             pygame.draw.ellipse(scr, WHITE, (c[0] - 18, c[1] - 10, 36, 20), 3)
             pygame.draw.circle(scr, CYAN, c, 6)
+        elif slot_id == "bag":
+            pygame.draw.rect(scr, (140, 100, 60), (c[0] - 15, c[1] - 8, 30, 22), border_radius=4)
+            pygame.draw.rect(scr, (110, 75, 45), (c[0] - 15, c[1] - 8, 30, 8))
+            pygame.draw.arc(scr, (170, 130, 80), (c[0] - 9, c[1] - 18, 18, 18), 0, 3.14, 3)
 
     def _draw_death(self) -> None:
         shade = pygame.Surface((SCREEN_W, SCREEN_H), pygame.SRCALPHA)
@@ -738,6 +833,16 @@ class Game:
             self._text("The sands are spent. Death is final.", (SCREEN_W // 2, SCREEN_H // 2), GREY, 34, center=True)
             self._text("Press Enter to begin a new run", (SCREEN_W // 2, SCREEN_H // 2 + 40), WHITE, 26, center=True)
 
+    def _draw_victory(self) -> None:
+        shade = pygame.Surface((SCREEN_W, SCREEN_H), pygame.SRCALPHA)
+        shade.fill((20, 14, 0, 150))
+        self.screen.blit(shade, (0, 0))
+        s = self.state
+        self._text("VICTORY", (SCREEN_W // 2, SCREEN_H // 2 - 90), GOLD, 72, center=True)
+        self._text("You conquered all 10 floors of the Ashen Halls.", (SCREEN_W // 2, SCREEN_H // 2), WHITE, 34, center=True)
+        self._text(f"{s.kills} kills in {s.turn} turns", (SCREEN_W // 2, SCREEN_H // 2 + 40), GREY, 26, center=True)
+        self._text("Press Enter to begin a new run", (SCREEN_W // 2, SCREEN_H // 2 + 80), WHITE, 26, center=True)
+
     def _draw_help(self) -> None:
         shade = pygame.Surface((SCREEN_W, SCREEN_H), pygame.SRCALPHA)
         shade.fill((0, 0, 0, 210))
@@ -747,10 +852,11 @@ class Game:
             ("", WHITE, 22),
             ("Move: arrow keys, WASD (+ Q E Z C for diagonals), numpad, or click where you want to go", WHITE, 26),
             ("Attack: walk into a monster, or click it", WHITE, 26),
-            ("Wait a turn: Space      Pick up / equip item: G (or click yourself)", WHITE, 26),
+            ("Wait a turn: Space      Pick up item: G (or click yourself)      Character & bag: I", WHITE, 26),
+            ("Stairs down: stand on them and press Enter (or click them). 10 floors to conquer.", WHITE, 26),
             ("Abilities: 1 Cleave (hits all neighbours)    2 Second Wind (heal)", WHITE, 26),
-            ("Rewind time: R (hold to keep rewinding). Costs Sands of Time; kills refill it.", CYAN, 26),
-            ("Peek into the future: hold Tab to see where monsters will be if you wait.", CYAN, 26),
+            ("Rewind: R, 1 Sand per turn. You have 3 Sands; they refill on each new floor.", CYAN, 26),
+            ("Peek: hold Tab to see 1 turn ahead per Sand you hold.", CYAN, 26),
             ("Save: Ctrl+S.  Esc saves and quits. Dying deletes your save: death is permanent.", WHITE, 26),
             ("", WHITE, 22),
             ("Press F1 or Esc to close", GREY, 22),
@@ -764,7 +870,7 @@ class Game:
 # ============================================================ title screen
 def title_screen(screen, clock) -> str:
     """Returns "continue", "new" or "quit"."""
-    has_save = tlmod.save_path().exists()
+    has_save = tlmod.has_save()
     options = (["Continue"] if has_save else []) + ["New Game", "Quit"]
     sel = 0
     big, mid = pygame.font.Font(None, 96), pygame.font.Font(None, 40)
@@ -809,8 +915,68 @@ def title_screen(screen, clock) -> str:
                     return "quit"
 
 
+def class_select(screen, clock) -> str | None:
+    """Pick Warrior or Rogue. Returns the class key, or None to go back."""
+    keys = list(CLASSES)
+    sel = 0
+    big, mid, small = pygame.font.Font(None, 64), pygame.font.Font(None, 40), pygame.font.Font(None, 24)
+    figs = {k: sprites.big_player(c.gear, c.tunic, 192) for k, c in CLASSES.items()}
+    from .game import Entity
+    while True:
+        clock.tick(FPS)
+        screen.fill((12, 9, 16))
+        t = big.render("Choose your class", True, GOLD)
+        screen.blit(t, (SCREEN_W // 2 - t.get_width() // 2, 50))
+        cards = []
+        for i, k in enumerate(keys):
+            c = CLASSES[k]
+            r = pygame.Rect(SCREEN_W // 2 - 530 + i * 540, 130, 520, 500)
+            cards.append(r)
+            pygame.draw.rect(screen, (0, 0, 0), r.inflate(6, 6))
+            pygame.draw.rect(screen, (44, 36, 54) if i == sel else (28, 22, 34), r)
+            pygame.draw.rect(screen, GOLD if i == sel else (90, 78, 100), r, 3)
+            name = mid.render(c.name, True, GOLD if i == sel else WHITE)
+            screen.blit(name, (r.centerx - name.get_width() // 2, r.y + 18))
+            screen.blit(figs[k], (r.centerx - 96, r.y + 60))
+            blurb = small.render(c.blurb, True, GREY)
+            screen.blit(blurb, (r.centerx - blurb.get_width() // 2, r.y + 262))
+            e = Entity(0, "player", "", 0, 0, 1, 0, 0, 0, cls=k, stats=dict(c.stats), equipment=dict(c.gear))
+            d = derived(e)
+            rows = [f"{STAT_NAMES[s]} {c.stats[s]}" for s in STATS] + [
+                f"Health {d['max_hp']}", f"Damage {d['phys_min']}-{d['phys_max']}" + (f" +{d['elemental']} elemental" if d['elemental'] else ""),
+                f"Crit {d['crit']}%   Dodge {d['dodge']}%",
+                "Starting gear:"] + ["   " + ITEMS[g].name for g in c.gear.values()]
+            for j, row in enumerate(rows):
+                col, x, y = j // 7, r.x + 40 + (j // 7) * 240, r.y + 300 + (j % 7) * 26
+                img = small.render(row, True, GREY if row == "Starting gear:" else WHITE)
+                screen.blit(img, (x, y))
+        hint = small.render("Left/Right to choose, Enter to start, Esc to go back", True, GREY)
+        screen.blit(hint, (SCREEN_W // 2 - hint.get_width() // 2, SCREEN_H - 50))
+        pygame.display.flip()
+        for ev in pygame.event.get():
+            if ev.type == pygame.QUIT:
+                return None
+            if ev.type == pygame.MOUSEMOTION:
+                for i, r in enumerate(cards):
+                    if r.collidepoint(ev.pos):
+                        sel = i
+            if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
+                for i, r in enumerate(cards):
+                    if r.collidepoint(ev.pos):
+                        return keys[i]
+            if ev.type == pygame.KEYDOWN:
+                if ev.key in (pygame.K_LEFT, pygame.K_a):
+                    sel = (sel - 1) % len(keys)
+                elif ev.key in (pygame.K_RIGHT, pygame.K_d):
+                    sel = (sel + 1) % len(keys)
+                elif ev.key in (pygame.K_RETURN, pygame.K_SPACE, pygame.K_KP_ENTER):
+                    return keys[sel]
+                elif ev.key == pygame.K_ESCAPE:
+                    return None
+
+
 def run(seed: int | None = None, max_frames: int | None = None, screenshot: str | None = None,
-        script: list | None = None) -> None:
+        script: list | None = None, cls: str | None = None) -> None:
     """Start the game. ``max_frames``/``screenshot``/``script`` are for automated testing."""
     pygame.init()
     pygame.display.set_caption("The Amulet of Granth")
@@ -828,7 +994,11 @@ def run(seed: int | None = None, max_frames: int | None = None, screenshot: str 
             break
         tl = tlmod.load() if choice == "continue" else None
         if tl is None:
-            tl = Timeline(seed if seed is not None else int(time.time() * 1000) % 1_000_000)
+            chosen = cls or (None if testing else class_select(screen, clock))
+            if chosen is None and not testing:
+                seed = None
+                continue
+            tl = Timeline(seed if seed is not None else int(time.time() * 1000) % 1_000_000, chosen or "warrior")
         game = Game(screen, tl)
         if not testing:
             tlmod.save(tl)
@@ -847,6 +1017,8 @@ def run(seed: int | None = None, max_frames: int | None = None, screenshot: str 
                     game.peek_toggle = step[1]
                 elif step[0] == "click":
                     game.click(*step[1])
+                elif step[0] == "inv":
+                    game.inv_open = step[1]
             for ev in pygame.event.get():
                 result = game.handle_event(ev) or result
             game.update(dt)

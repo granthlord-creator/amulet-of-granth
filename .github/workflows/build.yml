@@ -1,4 +1,5 @@
-# Tests the game, then builds double-clickable versions for Windows and Mac.
+# Tests the game, then builds a double-clickable Windows version.
+# (Mac builds were removed for now; see git history to bring them back.)
 # Every run keeps its downloads under the Actions tab. Runs on `main` also
 # publish them on the "Latest build" release page.
 name: Build game
@@ -27,15 +28,7 @@ jobs:
 
   build:
     needs: test
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: windows-latest
-            label: Windows
-          - os: macos-latest
-            label: Mac
-    runs-on: ${{ matrix.os }}
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -43,28 +36,19 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt pyinstaller
 
-      - name: Build (Windows)
-        if: runner.os == 'Windows'
+      - name: Build and smoke-test
         shell: pwsh
         run: |
           pyinstaller --noconfirm --onefile --windowed --name AmuletOfGranth main.py
           $env:SDL_VIDEODRIVER = "dummy"
           Start-Process -Wait -NoNewWindow -FilePath dist/AmuletOfGranth.exe -ArgumentList "--smoke-test", "$PWD/smoke.png"
           if (-not (Test-Path smoke.png)) { throw "smoke test failed" }
-          Compress-Archive -Path dist/AmuletOfGranth.exe -DestinationPath AmuletOfGranth-Windows.zip
 
-      - name: Build (Mac)
-        if: runner.os == 'macOS'
-        run: |
-          pyinstaller --noconfirm --windowed --name AmuletOfGranth main.py
-          SDL_VIDEODRIVER=dummy dist/AmuletOfGranth.app/Contents/MacOS/AmuletOfGranth --smoke-test "$PWD/smoke.png"
-          test -f smoke.png
-          ditto -c -k --keepParent dist/AmuletOfGranth.app AmuletOfGranth-Mac.zip
-
+      # Uploaded unzipped so the Actions download is a single zip with the .exe inside.
       - uses: actions/upload-artifact@v5
         with:
-          name: AmuletOfGranth-${{ matrix.label }}
-          path: AmuletOfGranth-${{ matrix.label }}.zip
+          name: AmuletOfGranth-Windows
+          path: dist/AmuletOfGranth.exe
 
   release:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -73,14 +57,15 @@ jobs:
     steps:
       - uses: actions/download-artifact@v5
         with:
-          merge-multiple: true
+          name: AmuletOfGranth-Windows
+      - run: zip AmuletOfGranth-Windows.zip AmuletOfGranth.exe
       - name: Publish "Latest build" release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           gh release delete latest --cleanup-tag --yes || true
-          gh release create latest AmuletOfGranth-Windows.zip AmuletOfGranth-Mac.zip \
+          gh release create latest AmuletOfGranth-Windows.zip \
             --target "${{ github.sha }}" --latest \
             --title "Latest build" \
-            --notes "Download the zip for your computer, unzip it, and double-click AmuletOfGranth. Built from ${{ github.sha }}."
+            --notes "Download AmuletOfGranth-Windows.zip, unzip it, and double-click AmuletOfGranth.exe. Built from ${{ github.sha }}."

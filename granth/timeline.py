@@ -1,14 +1,20 @@
 """Time manipulation.
 
-A run is fully described by its seed plus the list of actions taken. The
-timeline keeps a snapshot of the state before every action, so:
+A run is fully described by its seed, class and the list of actions taken.
+The timeline keeps a snapshot of the state before every turn, so:
 
-* **Rewind** pops snapshots off the end. It costs Sand, a limited resource
-  that lives *outside* the game state, so rewinding never refunds itself.
-* **Peek** runs the simulation forward on a throwaway copy. Because the game
-  is deterministic, what you see is exactly what will happen if you wait.
-* **Save/load** only needs the seed, the action list and the Sand left;
+* **Rewind** goes back one turn at a time. Each turn costs one Sand of Time,
+  a scarce resource (3 to start, more from rare gear) that lives *outside*
+  the game state, so rewinding never refunds itself. Sands refill when you
+  reach a new floor.
+* **Peek** runs the simulation forward on a throwaway copy, one future turn
+  per Sand you hold. Because the game is deterministic, what you see is
+  exactly what will happen if you wait.
+* **Save/load** only needs the seed, class, action list and Sand left;
   loading replays the actions.
+
+Free actions (sorting your bag) are recorded for replay but don't create a
+snapshot, so a rewind always steps back a whole turn.
 """
 
 from __future__ import annotations
@@ -17,31 +23,43 @@ import json
 import os
 from pathlib import Path
 
-from .game import GameState, new_game, perform
+from .game import FREE_ACTIONS, GameState, new_game, perform
 
-MAX_SAND = 20
-SAND_PER_KILL = 1
+SAVE_VERSION = 2
 
 
 class Timeline:
-    def __init__(self, seed: int):
+    def __init__(self, seed: int, cls: str = "warrior"):
         self.seed = seed
-        self.state: GameState = new_game(seed)
+        self.cls = cls
+        self.state: GameState = new_game(seed, cls)
         self.actions: list[list] = []
-        self.snapshots: list[GameState] = []
-        self.sand = MAX_SAND
-        self._peek_cache: tuple[int, list] | None = None
+        self.snapshots: list[tuple[GameState, int]] = []  # (state before turn, len(actions) then)
+        self.sand = self.state.max_sand
+        self._peek_cache: tuple | None = None
+
+    @property
+    def max_sand(self) -> int:
+        return self.state.max_sand
 
     # ------------------------------------------------------------ playing
     def step(self, action) -> list | None:
+        action = tuple(action)
+        if action[0] in FREE_ACTIONS:
+            events = perform(self.state, action)
+            if events is not None:
+                self.actions.append(list(action))
+                self._peek_cache = None
+            return events
         snapshot = self.state.clone()
-        kills_before = self.state.kills
-        events = perform(self.state, tuple(action))
+        events = perform(self.state, action)
         if events is None:
             return None
-        self.snapshots.append(snapshot)
+        self.snapshots.append((snapshot, len(self.actions)))
         self.actions.append(list(action))
-        self.sand = min(MAX_SAND, self.sand + (self.state.kills - kills_before) * SAND_PER_KILL)
+        if any(ev[0] == "descend" for ev in events):
+            self.sand = self.max_sand
+        self.sand = min(self.sand, self.max_sand)
         self._peek_cache = None
         return events
 
@@ -53,17 +71,20 @@ class Timeline:
         if not self.can_rewind():
             return False
         turns = min(turns, len(self.snapshots), self.sand)
-        self.state = self.snapshots[-turns]
+        state, n_actions = self.snapshots[-turns]
+        self.state = state
         del self.snapshots[-turns:]
-        del self.actions[-turns:]
+        del self.actions[n_actions:]
         self.sand -= turns
         self._peek_cache = None
         return True
 
     # --------------------------------------------------------------- peek
-    def peek(self, turns: int = 3) -> list[dict]:
-        """Simulate waiting ``turns`` times. Returns one frame per future turn."""
-        key = len(self.actions)
+    def peek(self, turns: int | None = None) -> list[dict]:
+        """Simulate waiting. One frame per future turn; defaults to one per Sand held."""
+        if turns is None:
+            turns = self.sand
+        key = (len(self.actions), turns, id(self.state))
         if self._peek_cache and self._peek_cache[0] == key:
             return self._peek_cache[1]
         sim = self.state.clone()
@@ -81,12 +102,15 @@ class Timeline:
 
     # --------------------------------------------------------- save/load
     def to_json(self) -> str:
-        return json.dumps({"version": 1, "seed": self.seed, "actions": self.actions, "sand": self.sand})
+        return json.dumps({"version": SAVE_VERSION, "seed": self.seed, "cls": self.cls,
+                           "actions": self.actions, "sand": self.sand})
 
     @classmethod
     def from_json(cls, text: str) -> "Timeline":
         data = json.loads(text)
-        tl = cls(data["seed"])
+        if data.get("version") != SAVE_VERSION:
+            raise ValueError("old save format")
+        tl = cls(data["seed"], data["cls"])
         for action in data["actions"]:
             tl.step(action)
         tl.sand = data["sand"]
@@ -95,7 +119,7 @@ class Timeline:
 
 def save_path() -> Path:
     base = os.environ.get("GRANTH_SAVE_DIR")
-    return Path(base) if base else Path.home() / ".amulet_of_granth" / "save.json"
+    return Path(base) / "save.json" if base else Path.home() / ".amulet_of_granth" / "save.json"
 
 
 def save(tl: Timeline) -> None:
@@ -112,8 +136,21 @@ def load() -> Timeline | None:
         return None
     try:
         return Timeline.from_json(path.read_text())
-    except (ValueError, KeyError):
+    except (ValueError, KeyError, TypeError):
         return None
+
+
+def has_save() -> bool:
+    return load_ok(save_path())
+
+
+def load_ok(path: Path) -> bool:
+    if not path.exists():
+        return False
+    try:
+        return json.loads(path.read_text()).get("version") == SAVE_VERSION
+    except ValueError:
+        return False
 
 
 def delete_save() -> None:
