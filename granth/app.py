@@ -19,7 +19,7 @@ from . import sprites, timeline as tlmod
 from .data import BIOMES, CLASSES, ITEMS, LAST_FLOOR, MONSTERS, STAT_NAMES, STATS
 from .game import ABILITIES, derived, first_free
 from .inventory_ui import InventoryScreen, draw_tooltip, item_lines
-from .mapgen import OBSTACLE, STAIRS, WALL
+from .mapgen import FLOOR, OBSTACLE, STAIRS, STAIRS_UP, WALL
 from .sprites import TILE
 from .timeline import Timeline
 
@@ -85,6 +85,9 @@ class Game:
         self.rng = random.Random()  # cosmetic only, never touches the simulation
         self.vignette = self._make_vignette()
         self.monster_sprites = {k: sprites.monster_sprite(k) for k in MONSTERS}
+        # Big monsters are drawn larger than a tile
+        for k, scale in (("hunter", 1.4),):
+            self.monster_sprites[k] = pygame.transform.scale_by(self.monster_sprites[k], scale)
         self.monster_white = {k: sprites.white_version(s) for k, s in self.monster_sprites.items()}
         self.item_icons = {k: sprites.item_icon(k) for k in ITEMS}
         self.player_cache: dict[tuple, tuple[pygame.Surface, pygame.Surface]] = {}
@@ -161,11 +164,20 @@ class Game:
                     key, fn = ("o", b, v), sprites.obstacle_tile
                 elif t == STAIRS:
                     key, fn = ("s", b, v), sprites.stairs_tile
+                elif t == STAIRS_UP:
+                    key, fn = ("u", b, v), sprites.stairs_up_tile
                 else:
                     key, fn = ("f", b, v), sprites.floor_tile
                 if key not in cache:
                     cache[key] = fn(key[1], key[2])
                 surf.blit(cache[key], (x * TILE, y * TILE))
+                d = int(lvl.decor[x, y])
+                if d and t == FLOOR:
+                    dk = ("d", d, v)
+                    if dk not in cache:
+                        cache[dk] = sprites.decor_overlay(d, v)
+                    if cache[dk] is not None:
+                        surf.blit(cache[dk], (x * TILE, y * TILE))
         return surf
 
     def _make_vignette(self) -> pygame.Surface:
@@ -194,7 +206,7 @@ class Game:
         if events is None:
             return False
         if self._check_level():
-            self.banner, self.banner_time = f"Ashen Halls: floor {self.state.floor}", 2.0
+            self.banner, self.banner_time = f"Floor {self.state.floor}: {self.state.floor_name}", 2.5
             self.rewind_fx = 0.0
         self._sync_visuals()
         self._process_events(events)
@@ -330,6 +342,22 @@ class Game:
                 cx, cy = self._center(p.x, p.y)
                 self._burst(cx, cy, GOLD, 16, 120, size=2, life=0.5)
                 self.texts.append(FloatText(cx, cy - 22, ITEMS[ev[2]].name, GOLD, 22, 1.2))
+            elif kind == "dot":
+                _, eid, dmg, what = ev
+                e = ents[eid]
+                cx, cy = self._center(e.x, e.y)
+                col = (120, 230, 80) if what == "poison" else (230, 40, 40)
+                self._burst(cx, cy, col, 8, 90, size=2, life=0.5)
+                self.texts.append(FloatText(cx + self.rng.uniform(-8, 8), cy - 10, str(dmg), col, 26, 0.8))
+                if e.is_player:
+                    self.hurt = max(self.hurt, 0.2)
+            elif kind == "status":
+                _, eid, what, amount = ev
+                e = ents[eid]
+                cx, cy = self._center(e.x, e.y)
+                col = (120, 230, 80) if what == "poison" else (230, 40, 40)
+                label = "POISONED" if what == "poison" else "BLEEDING"
+                self.texts.append(FloatText(cx, cy - 36, label, col, 22, 1.0))
             elif kind == "loot":
                 cx, cy = self._center(ev[1], ev[2])
                 self._burst(cx, cy, GOLD, 18, 160, size=2, life=0.6)
@@ -372,8 +400,8 @@ class Game:
 
     def descend(self) -> None:
         p = self.state.player
-        if self.state.level.tiles[p.x, p.y] == STAIRS:
-            self.act(("descend",))
+        if self.state.level.tiles[p.x, p.y] in (STAIRS, STAIRS_UP):
+            self.act(("stairs",))
         else:
             self._float_over_player("No stairs here", GREY)
 
@@ -391,7 +419,7 @@ class Game:
         if (tx, ty) == (p.x, p.y):
             if (tx, ty) in self.state.floor_items:
                 self.pickup()
-            elif lvl.tiles[tx, ty] == STAIRS:
+            elif lvl.tiles[tx, ty] in (STAIRS, STAIRS_UP):
                 self.descend()
             else:
                 self.act(("wait",))
@@ -550,7 +578,7 @@ class Game:
 
     def draw(self) -> None:
         scr = self.screen
-        scr.fill(sprites.DEEP_WALL)
+        scr.fill((6, 4, 10))  # same as the fog, so the map edge blends in
         trauma = self.shake * self.shake
         sx = self.rng.uniform(-1, 1) * 14 * trauma
         sy = self.rng.uniform(-1, 1) * 14 * trauma
@@ -582,7 +610,8 @@ class Game:
             px = v.px * TILE + ox + v.ox
             py = v.py * TILE + oy + v.oy + bob
             pygame.draw.ellipse(scr, (0, 0, 0), (px + 6, py + TILE - 7, TILE - 12, 6))
-            scr.blit(white if v.flash > 0 else spr, (px, py))
+            img = white if v.flash > 0 else spr
+            scr.blit(img, (px - (img.get_width() - TILE) // 2, py - (img.get_height() - TILE)))
             if not e.is_player and e.hp < e.max_hp:
                 pygame.draw.rect(scr, (40, 0, 0), (px + 4, py - 4, TILE - 8, 4))
                 pygame.draw.rect(scr, RED, (px + 4, py - 4, (TILE - 8) * e.hp / e.max_hp, 4))
@@ -698,11 +727,18 @@ class Game:
         m = self.state.blocker_at(tx, ty)
         if m is not None and not m.is_player and self.state.visible[tx, ty]:
             t = MONSTERS[m.kind]
-            label = f"{m.name}  HP {m.hp}/{m.max_hp}  ATK {m.base_attack}  DEF {m.base_defense}"
+            t = m.template
+            lines = [(m.name, RED if t.desc else WHITE),
+                     (f"HP {m.hp}/{m.max_hp}   ATK {m.base_attack}   DEF {m.base_defense}   Speed {t.speed}", WHITE)]
+            if t.desc:
+                lines.append((t.desc, GREY))
+            draw_tooltip(self.screen, self.fonts, lines, (mx + 16, my + 12))
         elif (tx, ty) in self.state.floor_items:
             draw_tooltip(self.screen, self.fonts, item_lines(self.state.floor_items[(tx, ty)]), (mx + 16, my + 12))
         elif lvl.tiles[tx, ty] == STAIRS:
             label = "Stairs down (stand on them and press Enter)"
+        elif lvl.tiles[tx, ty] == STAIRS_UP:
+            label = "Stairs up (stand on them and press Enter)"
         if label:
             self._text(label, (mx + 16, my + 12), WHITE, 22)
 
@@ -731,8 +767,15 @@ class Game:
         p = s.player
         d = derived(p)
         self._text("THE AMULET OF GRANTH", (16, 12), GOLD, 26)
-        self._text(f"Ashen Halls  Floor {s.floor}/{LAST_FLOOR}   Turn {s.turn}   Kills {s.kills}   Seed {s.seed}",
+        self._text(f"Ashen Halls {s.floor}/{LAST_FLOOR}: {s.floor_name}   Turn {s.turn}   Kills {s.kills}   Seed {s.seed}",
                    (16, 36), GREY, 22)
+        # Status effects under the HP bar
+        sx = 16
+        if p.poison_t:
+            sx += self._text(f"Poisoned {p.poison}/turn ({p.poison_t})", (sx, SCREEN_H - 92), (120, 230, 80), 22) + 16
+        if p.bleed_t:
+            from .game import bleed_damage
+            self._text(f"Bleeding {bleed_damage(p)}/turn ({p.bleed_t})", (sx, SCREEN_H - 92), (230, 60, 60), 22)
 
         self._bar(16, SCREEN_H - 66, 280, 22, p.hp / p.max_hp, (190, 40, 40), (60, 15, 15), f"HP {p.hp}/{p.max_hp}")
         # Sands of Time: one hourglass pip per Sand
@@ -775,9 +818,10 @@ class Game:
         # Character summary (full sheet behind I)
         y = 14
         lines = [(f"{CLASSES[p.cls].name}", GOLD)] + [
-            (f"{STAT_NAMES[k][:3].upper()} {d[k]}", WHITE) for k in STATS] + [
+            (f"{STAT_NAMES[k][:3].upper()} {d[k]}", WHITE) for k in STATS if k != "spd"] + [
             (f"DMG {d['phys_min']}-{d['phys_max']}" + (f" +{d['elemental']}" if d["elemental"] else ""), WHITE),
             (f"DEF {d['defense']}   CRIT {d['crit']}%   DODGE {d['dodge']}%", WHITE),
+            (f"SPEED {d['spd']}   SWING {d['attack_time']}%", WHITE),
             ("I: character & bag", GREY)]
         for text, col in lines:
             w = self.fonts[22].size(text)[0]
@@ -853,9 +897,10 @@ class Game:
             ("Move: arrow keys, WASD (+ Q E Z C for diagonals), numpad, or click where you want to go", WHITE, 26),
             ("Attack: walk into a monster, or click it", WHITE, 26),
             ("Wait a turn: Space      Pick up item: G (or click yourself)      Character & bag: I", WHITE, 26),
-            ("Stairs down: stand on them and press Enter (or click them). 10 floors to conquer.", WHITE, 26),
+            ("Stairs: stand on them and press Enter (or click them). Floors stay as you left them.", WHITE, 26),
+            ("Speed: faster characters act more often. Daggers swing fast, two-handers slow.", WHITE, 26),
             ("Abilities: 1 Cleave (hits all neighbours)    2 Second Wind (heal)", WHITE, 26),
-            ("Rewind: R, 1 Sand per turn. You have 3 Sands; they refill on each new floor.", CYAN, 26),
+            ("Rewind: R, 1 Sand per turn. You have 3 Sands; they refill the first time you reach a floor.", CYAN, 26),
             ("Peek: hold Tab to see 1 turn ahead per Sand you hold.", CYAN, 26),
             ("Save: Ctrl+S.  Esc saves and quits. Dying deletes your save: death is permanent.", WHITE, 26),
             ("", WHITE, 22),

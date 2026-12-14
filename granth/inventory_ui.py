@@ -45,6 +45,10 @@ def item_lines(key: str) -> list[tuple[str, tuple]]:
     lines = [(it.name, GOLD if it.unique else WHITE), (kind, GREY)]
     if it.attack:
         lines.append((f"Weapon damage {it.attack}", WHITE))
+        speed = "fast" if it.attack_time < 100 else "slow" if it.attack_time > 100 else "normal"
+        lines.append((f"Swing time {it.attack_time}% ({speed})", WHITE))
+    if it.two_handed:
+        lines.append(("Two-handed: uses both hands", GOLD))
     if it.elemental:
         lines.append((f"+{it.elemental} elemental damage", PURPLE))
     if it.defense:
@@ -275,7 +279,7 @@ class InventoryScreen:
     def _draw_stats(self, screen) -> None:
         g, p = self.game, self.player
         d = derived(p)
-        x0, y0 = PANEL.x + 40, 420
+        x0, y0 = PANEL.x + 40, 404
         g._text("Attributes", (x0, y0), GOLD, 26)
         for i, s in enumerate(STATS):
             base = p.stats.get(s, 0)
@@ -296,6 +300,7 @@ class InventoryScreen:
             ("Defense", str(d["defense"]), WHITE),
             ("Crit chance", f"{d['crit']}%", WHITE),
             ("Dodge chance", f"{d['dodge']}%", WHITE),
+            ("Swing time", f"{d['attack_time']}%", WHITE),
             ("Sands of Time", f"{g.tl.sand}/{d['max_sand']}", CYAN),
         ]
         for i, (label, val, col) in enumerate(rows):
@@ -303,5 +308,5 @@ class InventoryScreen:
             g._text(label, (x1, y), WHITE, 22, shadow=False)
             g._text(val, (x1 + 150, y), col, 22, shadow=False)
 
-        g._text("STR: weapon damage   VIT: health", (x0, y0 + 32 + 4 * 26 + 10), GREY, 18, shadow=False)
-        g._text("DEX: crit and dodge   INT: elemental", (x0, y0 + 32 + 4 * 26 + 28), GREY, 18, shadow=False)
+        for i, hint in enumerate(("STR damage, VIT health", "DEX crit and dodge", "INT elemental, SPD speed")):
+            g._text(hint, (x0, y0 + 32 + 5 * 26 + 6 + i * 18), GREY, 18, shadow=False)

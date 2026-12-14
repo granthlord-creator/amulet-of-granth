@@ -5,8 +5,8 @@ The timeline keeps a snapshot of the state before every turn, so:
 
 * **Rewind** goes back one turn at a time. Each turn costs one Sand of Time,
   a scarce resource (3 to start, more from rare gear) that lives *outside*
-  the game state, so rewinding never refunds itself. Sands refill when you
-  reach a new floor.
+  the game state, so rewinding never refunds itself. Sands refill the first
+  time you reach each floor.
 * **Peek** runs the simulation forward on a throwaway copy, one future turn
   per Sand you hold. Because the game is deterministic, what you see is
   exactly what will happen if you wait.
@@ -25,7 +25,7 @@ from pathlib import Path
 
 from .game import FREE_ACTIONS, GameState, new_game, perform
 
-SAVE_VERSION = 2
+SAVE_VERSION = 3
 
 
 class Timeline:
@@ -57,7 +57,7 @@ class Timeline:
             return None
         self.snapshots.append((snapshot, len(self.actions)))
         self.actions.append(list(action))
-        if any(ev[0] == "descend" for ev in events):
+        if any(ev[0] == "floor" and ev[2] for ev in events):  # first visit to a floor
             self.sand = self.max_sand
         self.sand = min(self.sand, self.max_sand)
         self._peek_cache = None

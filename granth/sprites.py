@@ -139,6 +139,17 @@ def _weapon(s, style, c, left=False):
         pygame.draw.line(w, (120, 85, 50), (13, 5), (13, 12))
         pygame.draw.rect(w, c, (12, 2, 3, 3))
         w.set_at((13, 1), _shade(c, 1.25))
+    elif style == "greatsword":  # big blade held across the body
+        pygame.draw.line(w, c, (14, 0), (6, 11), 2)
+        pygame.draw.line(w, (110, 80, 50), (4, 9), (8, 13))
+        pygame.draw.line(w, (90, 60, 40), (5, 12), (3, 14))
+    elif style == "warhammer":
+        pygame.draw.line(w, (120, 85, 50), (13, 1), (6, 13))
+        pygame.draw.rect(w, c, (11, 0, 5, 3))
+    elif style == "greataxe":
+        pygame.draw.line(w, (120, 85, 50), (13, 1), (6, 13))
+        pygame.draw.polygon(w, c, [(12, 0), (16, 0), (16, 6), (13, 4)])
+        pygame.draw.polygon(w, _shade(c, 1.3), [(14, 1), (15, 1), (15, 4)])
     if left:
         w = pygame.transform.flip(w, True, False)
     s.blit(w, (0, 0))
@@ -206,7 +217,18 @@ def _icon_canvas(key: str) -> pygame.Surface:
     c = it.color
     s = _canvas()
     k = it.kind
-    if k == "weapon":
+    if k == "weapon" and it.two_handed:
+        pygame.draw.line(s, (120, 85, 50), (1, 15), (8, 8), 2)
+        if it.style == "greatsword":
+            pygame.draw.line(s, c, (5, 10), (15, 0), 3)
+            pygame.draw.line(s, (110, 80, 50), (2, 7), (8, 13), 2)
+        elif it.style == "warhammer":
+            pygame.draw.line(s, (120, 85, 50), (8, 8), (12, 4), 2)
+            pygame.draw.polygon(s, c, [(9, 1), (15, 7), (12, 10), (6, 4)])
+        else:
+            pygame.draw.line(s, (120, 85, 50), (8, 8), (13, 3), 2)
+            pygame.draw.polygon(s, c, [(9, 0), (15, 0), (15, 9), (11, 5)])
+    elif k == "weapon":
         if it.style == "dagger":
             pygame.draw.line(s, c, (5, 10), (11, 4), 2)
             pygame.draw.line(s, (110, 80, 50), (3, 9), (6, 12), 2)
@@ -349,7 +371,48 @@ def _frost_wraith(s):
     pygame.draw.rect(s, (20, 40, 80), (9, 4, 2, 2))
 
 
-MONSTER_DRAW = {"rat": _rat, "goblin": _goblin, "skeleton": _skeleton,
+def _dog(s):
+    fur = (130, 95, 60)
+    pygame.draw.ellipse(s, fur, (2, 8, 10, 4))
+    pygame.draw.rect(s, fur, (10, 6, 4, 3))
+    pygame.draw.rect(s, _shade(fur, 0.7), (13, 7, 2, 2))
+    s.set_at((10, 5), fur)
+    s.set_at((11, 7), (255, 220, 80))
+    pygame.draw.line(s, fur, (2, 9), (0, 7))
+    for x in (3, 5, 9, 11):
+        pygame.draw.line(s, _shade(fur, 0.8), (x, 12), (x, 14))
+    pygame.draw.line(s, (170, 30, 30), (5, 8), (10, 8))  # collar
+
+
+def _deathadder(s):
+    body = (70, 150, 60)
+    pts = [(2, 13), (5, 11), (8, 13), (11, 11), (12, 8), (10, 5)]
+    pygame.draw.lines(s, body, False, pts, 3)
+    pygame.draw.ellipse(s, body, (8, 2, 6, 5))
+    pygame.draw.lines(s, (200, 230, 90), False, [(3, 13), (5, 12), (8, 14)], 1)
+    s.set_at((10, 3), (255, 40, 40))
+    s.set_at((12, 3), (255, 40, 40))
+    pygame.draw.line(s, (255, 90, 120), (11, 7), (11, 8))
+
+
+def _hunter(s):
+    # Big, broad-shouldered, red hooded cloak, serrated greatsword.
+    cloak = (130, 30, 30)
+    pygame.draw.polygon(s, _shade(cloak, 0.7), [(2, 5), (14, 5), (15, 15), (1, 15)])
+    pygame.draw.rect(s, (70, 55, 45), (3, 6, 10, 7))
+    pygame.draw.rect(s, (60, 45, 35), (4, 12, 3, 4))
+    pygame.draw.rect(s, (60, 45, 35), (9, 12, 3, 4))
+    pygame.draw.rect(s, cloak, (5, 0, 6, 6))
+    pygame.draw.rect(s, OUTLINE, (6, 2, 4, 3))
+    s.set_at((7, 3), (255, 200, 80))
+    s.set_at((9, 3), (255, 200, 80))
+    pygame.draw.line(s, (190, 195, 205), (15, 0), (8, 13), 2)
+    for i in range(3):  # serrations
+        s.set_at((14 - i * 2, 1 + i * 3), (240, 240, 250))
+    pygame.draw.line(s, (110, 80, 50), (6, 11), (10, 15))
+
+
+MONSTER_DRAW = {"dog": _dog, "deathadder": _deathadder, "hunter": _hunter,"rat": _rat, "goblin": _goblin, "skeleton": _skeleton,
                 "cultist": _cultist, "wolf": _wolf, "frost_wraith": _frost_wraith}
 
 
@@ -406,6 +469,47 @@ def obstacle_tile(biome_idx: int, variant: int) -> pygame.Surface:
         pygame.draw.polygon(o, (120, 200, 240), [(8, 0), (12, 6), (10, 15), (5, 15), (3, 6)])
         pygame.draw.polygon(o, (200, 240, 255), [(8, 1), (9, 7), (7, 13), (5, 7)])
     s.blit(_finish(o), (0, 0))
+    return s
+
+
+def stairs_up_tile(biome_idx: int, variant: int) -> pygame.Surface:
+    s = floor_tile(biome_idx, variant).copy()
+    for i in range(4):
+        shade = 90 + i * 30
+        pygame.draw.rect(s, (shade, shade - 10, shade - 20), (4 + i * 3, 22 - i * 6, 24 - i * 6, 5))
+    pygame.draw.rect(s, (120, 200, 240), (4, 4, 24, 24), 2)
+    return s
+
+
+def decor_overlay(kind: int, variant: int) -> pygame.Surface | None:
+    """Cosmetic floor details: 1 ash, 2 bones, 3 crack, 4 scorch mark."""
+    rng = random.Random(kind * 10 + variant)
+    s = pygame.Surface((TILE, TILE), pygame.SRCALPHA)
+    if kind == 1:
+        for _ in range(6):
+            x, y = rng.randrange(6, 24), rng.randrange(10, 26)
+            pygame.draw.ellipse(s, (120, 115, 110, 150), (x, y, rng.randrange(4, 9), 3))
+    elif kind == 2:
+        c = (215, 210, 190)
+        x, y = rng.randrange(6, 18), rng.randrange(8, 20)
+        pygame.draw.line(s, c, (x, y), (x + 8, y + 4), 2)
+        pygame.draw.circle(s, c, (x, y), 2)
+        pygame.draw.circle(s, c, (x + 8, y + 4), 2)
+        if variant % 2:
+            pygame.draw.circle(s, c, (x + 12, y - 2), 3)
+            s.set_at((x + 11, y - 2), (40, 30, 30))
+    elif kind == 3:
+        x, y = rng.randrange(4, 12), rng.randrange(4, 12)
+        pts = [(x, y)]
+        for _ in range(4):
+            x, y = x + rng.randrange(2, 6), y + rng.randrange(1, 6)
+            pts.append((min(x, 30), min(y, 30)))
+        pygame.draw.lines(s, (25, 20, 22, 200), False, pts, 1)
+    elif kind == 4:
+        pygame.draw.ellipse(s, (20, 15, 15, 90), (4, 6, 24, 18))
+        pygame.draw.ellipse(s, (20, 15, 15, 80), (9, 10, 14, 10))
+    else:
+        return None
     return s
 
 

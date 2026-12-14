@@ -24,7 +24,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 | Wait a turn | Space | Click yourself |
 | Pick up the item you're standing on | G | Click yourself |
 | Character sheet and bag | I | Click the bag on the hotbar |
-| Go down the stairs | Enter (while standing on them) | Click the stairs while standing on them |
+| Take the stairs (up or down) | Enter (while standing on them) | Click the stairs while standing on them |
 | Cleave (hit everything around you) | 1 | Click the hotbar |
 | Second Wind (heal) | 2 | Click the hotbar |
 | **Rewind time** one turn (hold to keep going) | R | Click the hotbar |
@@ -41,10 +41,15 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 - **Vitality** raises health.
 - **Dexterity** raises dodge and critical hit chance.
 - **Intelligence** adds elemental damage to every attack.
+- **Speed** lets you act more often. At speed 12 you get 6 moves for every 5 of a normal monster's. Daggers swing quickly, and two-handed weapons hit hard but swing slowly.
 
-**Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). Rewinding one turn (R) costs one Sand, and Sands refill when you reach a new floor. Some rare late-game items give you more. Peeking is free: hold Tab and ghostly outlines show where each monster will be, one turn ahead for each Sand you hold.
+**Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). Rewinding one turn (R) costs one Sand, and Sands refill the first time you reach each floor. Some rare late-game items give you more. Peeking is free: hold Tab and ghostly outlines show where each monster will be, one turn ahead for each Sand you hold.
 
-**The Ashen Halls.** Fight down 10 floors. Rats and goblins first, then ash cultists, then skeletons near the bottom. Clear floor 10 to win.
+**The Ashen Halls.** Fight down 10 floors. Rats and goblins come first, then ash cultists, then skeletons near the bottom. Clear floor 10 to win. Every floor looks different: chambers, mazes, caverns, a ruined town, great pillared halls. Floors stay exactly as you left them, so you can go back up.
+
+**Watch out for:** the **Deathadder**, a fast snake whose poison stacks with every bite, and **The Hunter**, a slow giant whose serrated blade makes you bleed a share of your max health each turn. He brings fast hunting dogs.
+
+**It's meant to be hard.** You have little health, and good armor makes a real difference. Items are scarce.
 
 **Death is permanent.** You can save and quit at any time, but dying deletes your save. If you fall and still have sand left, hold **R** to rewind and undo your mistake.
 
@@ -53,7 +58,9 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 - Warrior and Rogue classes with Strength, Vitality, Dexterity and Intelligence.
 - 11 gear slots (helmet, amulet, cape, armour, gloves, belt, boots, two rings, two hands) and 40 items. Gear shows on your character.
 - Inventory and character sheet with drag and drop and double-click.
-- The Ashen Halls: 10 procedurally generated floors with stairs, rising difficulty and more dangerous monsters deeper down.
+- The Ashen Halls: 10 procedurally generated floors with 8 layout styles (DCSS-inspired), themed set-pieces, and up and down stairs. Floors persist.
+- A Speed stat and weapon swing speeds, with an energy-based turn system.
+- Poison and bleeding, the Deathadder, The Hunter and hunting dogs.
 - You see everything except what's behind walls and pillars.
 - Random loot (better deeper down, sometimes dropped by monsters) plus fixed uniques: the Warden's Horned Helm on floor 5 and the Chronomancer's Hourglass on floor 8.
 - Hit feedback: freeze-frames, screen shake, white flashes, knockback, blood and spark particles, pop-up damage numbers and crits.
@@ -74,8 +81,8 @@ SDL_VIDEODRIVER=dummy python -m pytest -q tests
 | File | What it does |
 |---|---|
 | `granth/data.py` | Classes, floors, biomes, monsters and items as plain data. Add content here. |
-| `granth/mapgen.py` | Level generation: rooms, caverns, corridors, obstacles, stairs. |
-| `granth/game.py` | Turn rules: stats, movement, combat, inventory, floors, monster AI, FOV. No rendering. |
+| `granth/mapgen.py` | Level generation: 8 layout builders, vaults, connectivity, obstacles, decor, stairs. |
+| `granth/game.py` | Rules: stats, speed and time, combat, status effects, inventory, persistent floors, monster AI, FOV. No rendering. |
 | `granth/inventory_ui.py` | Character sheet and bag screen. |
 | `granth/timeline.py` | Rewind, peek and save/load. |
 | `granth/sprites.py` | Placeholder pixel art generated in code, with gear drawn as layers. |
