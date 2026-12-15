@@ -1,0 +1,124 @@
+"""
+Classes or Structs:
+    ContentLoader: Reads the JSON data files and builds the ContentRegistry.
+
+Purpose:
+    This module turns the human-edited JSON files into typed, immutable templates.
+    It is the only code that knows the layout of the data folder.
+    Doing the parsing once at startup keeps the rest of the game free of JSON handling.
+
+Description:
+    ContentLoader is a Factory that reads each file with pathlib and the json module.
+    Lists of numbers become colour tuples and nested records become frozen template dataclasses.
+    The loader does pure file reading, so it is safe to run inside a background job.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+from pathlib import Path
+from typing import Any
+
+from aog.content.appearance_tables import AppearanceTables, PotionLook
+from aog.content.biome_template import BiomeTemplate, LayoutChoice
+from aog.content.content_registry import ContentRegistry
+from aog.content.element_template import ElementTemplate
+from aog.content.floor_spec import FloorSpec, RareSpawn, WeightedKey
+from aog.content.item_template import ItemTemplate
+from aog.content.monster_template import MonsterTemplate
+from aog.content.player_class_template import PlayerClassTemplate
+from aog.content.progression_rules import ProgressionRules
+from aog.content.vault_template import VaultTemplate
+
+logger = logging.getLogger(__name__)
+
+DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+COLOR_FIELDS = ("color", "blood", "tunic", "floor", "wall")
+
+
+def _with_colors(record: dict[str, Any]) -> dict[str, Any]:
+    out = dict(record)
+    for name in COLOR_FIELDS:
+        if name in out and isinstance(out[name], list):
+            out[name] = tuple(out[name])
+    return out
+
+
+class ContentLoader:
+    """Builds a ContentRegistry from the JSON files in a data folder."""
+
+    def __init__(self, data_dir: Path = DEFAULT_DATA_DIR) -> None:
+        self._data_dir = data_dir
+
+    def _read(self, name: str) -> Any:
+        return json.loads((self._data_dir / name).read_text(encoding="utf-8"))
+
+    def load(self) -> ContentRegistry:
+        logger.info("loading content from %s", self._data_dir)
+        items = {r["key"]: ItemTemplate(**_with_colors(r)) for r in self._read("items.json")}
+        floors_data = self._read("floors.json")
+        registry = ContentRegistry(
+            classes=self._load_classes(),
+            monsters={
+                r["key"]: MonsterTemplate(**_with_colors(r)) for r in self._read("monsters.json")
+            },
+            items=items,
+            elements={
+                r["key"]: ElementTemplate(r["key"], r["name"], tuple(r["color"]), r["description"])
+                for r in self._read("elements.json")
+            },
+            biomes=tuple(self._load_biome(r) for r in self._read("biomes.json")),
+            vaults={
+                r["key"]: VaultTemplate(r["key"], tuple(r["rows"]), r.get("min_floor", 1))
+                for r in self._read("vaults.json")
+            },
+            floors=tuple(self._load_floor(r) for r in floors_data["floors"]),
+            groups={k: tuple(v) for k, v in floors_data["groups"].items()},
+            fixed_loot=dict(floors_data["fixed_loot"]),
+            consumables_per_floor=floors_data["consumables_per_floor"],
+            appearances=self._load_appearances(),
+            progression=ProgressionRules(**self._read("progression.json")).with_xp_table(),
+            consumable_keys=tuple(k for k, it in items.items() if it.consumable),
+        )
+        return registry
+
+    def _load_classes(self) -> dict[str, PlayerClassTemplate]:
+        classes: dict[str, PlayerClassTemplate] = {}
+        for r in self._read("classes.json"):
+            classes[r["key"]] = PlayerClassTemplate(
+                r["key"],
+                r["name"],
+                r["blurb"],
+                dict(r["stats"]),
+                dict(r["gear"]),
+                tuple(r["tunic"]),
+                tuple(r["level_stats"]),
+            )
+        return classes
+
+    @staticmethod
+    def _load_biome(record: dict[str, Any]) -> BiomeTemplate:
+        r = _with_colors(record)
+        if "layouts" in r:
+            r["layouts"] = tuple(LayoutChoice(**c) for c in r["layouts"])
+        for name in ("vaults", "decor"):
+            if name in r:
+                r[name] = tuple(r[name])
+        return BiomeTemplate(**r)
+
+    @staticmethod
+    def _load_floor(record: dict[str, Any]) -> FloorSpec:
+        return FloorSpec(
+            record["biome"],
+            tuple(WeightedKey(m["key"], m["weight"]) for m in record["monsters"]),
+            tuple(RareSpawn(m["key"], m["chance"]) for m in record["rare"]),
+        )
+
+    def _load_appearances(self) -> AppearanceTables:
+        r = self._read("appearances.json")
+        return AppearanceTables(
+            tuple(r["scroll_syllables"]),
+            tuple(PotionLook(p["name"], tuple(p["color"])) for p in r["potion_looks"]),
+            tuple(tuple(c) for c in r["seal_colors"]),
+        )

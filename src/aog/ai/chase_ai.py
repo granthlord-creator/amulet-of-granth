@@ -1,0 +1,49 @@
+"""
+Classes or Structs:
+    ChaseAi: Monster behaviour that attacks when adjacent and otherwise hunts the player.
+
+Purpose:
+    This module is the default monster brain.
+    Monsters chase you while they can see you and head to where they last saw you when they cannot.
+    A monster that reaches that spot without finding you loses interest.
+
+Description:
+    ChaseAi implements the BaseMonsterAi Strategy using the injected CombatSystem for attacks.
+    Paths are found with A star while treating other monsters as walls.
+    The step is only taken if the next tile is still free when the monster moves.
+"""
+
+from __future__ import annotations
+
+from aog.ai.base_monster_ai import BaseMonsterAi
+from aog.ai.path_finder import PathFinder
+from aog.core.base_event import BaseEvent
+from aog.ecs.entity import Entity
+from aog.ecs.world import World
+from aog.events.entity_moved_event import EntityMovedEvent
+from aog.systems.combat_system import CombatSystem
+
+
+class ChaseAi(BaseMonsterAi):
+    def __init__(self, combat: CombatSystem) -> None:
+        self._combat = combat
+
+    def act(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:
+        player = world.player
+        position, awareness = monster.position, monster.awareness
+        if position.distance_to(player.position) <= 1:
+            self._combat.monster_attack(world, monster, player, events)
+            return
+        if world.is_visible(position.x, position.y):
+            awareness.last_seen = player.position.point
+        goal = awareness.last_seen or player.position.point
+        if position.point == goal:
+            awareness.forget()
+            return
+        others = [m.position.point for m in world.monsters() if m is not monster]
+        path = PathFinder.path(world.game_map.walkable, position.point, goal, others)
+        if path:
+            nx, ny = path[0]
+            if world.blocker_at(nx, ny) is None:
+                events.append(EntityMovedEvent(monster.eid, position.x, position.y))
+                position.move_to(nx, ny)

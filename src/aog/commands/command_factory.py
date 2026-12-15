@@ -1,0 +1,63 @@
+"""
+Classes or Structs:
+    CommandFactory: Rebuilds commands from their saved records.
+
+Purpose:
+    This module turns the JSON action list of a save file back into command objects.
+    Loading a game replays these commands from the seed to rebuild the exact world.
+    Unknown or malformed records are rejected instead of crashing the replay.
+
+Description:
+    CommandFactory is a Factory with a table from record tag to command class.
+    The tag descend is accepted as an old spelling of stairs.
+    Arguments after the tag are passed to the command's constructor.
+"""
+
+from __future__ import annotations
+
+import logging
+from collections.abc import Sequence
+
+from aog.commands.base_command import BaseCommand
+from aog.commands.drop_from_bag_command import DropFromBagCommand
+from aog.commands.drop_worn_item_command import DropWornItemCommand
+from aog.commands.equip_command import EquipCommand
+from aog.commands.move_command import MoveCommand
+from aog.commands.move_in_bag_command import MoveInBagCommand
+from aog.commands.pick_up_command import PickUpCommand
+from aog.commands.swap_worn_slots_command import SwapWornSlotsCommand
+from aog.commands.take_stairs_command import TakeStairsCommand
+from aog.commands.unequip_command import UnequipCommand
+from aog.commands.use_ability_command import UseAbilityCommand
+from aog.commands.use_item_command import UseItemCommand
+from aog.commands.wait_command import WaitCommand
+
+logger = logging.getLogger(__name__)
+
+COMMANDS: dict[str, type[BaseCommand]] = {
+    "move": MoveCommand,
+    "wait": WaitCommand,
+    "pickup": PickUpCommand,
+    "stairs": TakeStairsCommand,
+    "descend": TakeStairsCommand,
+    "ability": UseAbilityCommand,
+    "equip": EquipCommand,
+    "unequip": UnequipCommand,
+    "drop_slot": DropWornItemCommand,
+    "use": UseItemCommand,
+    "inv_move": MoveInBagCommand,
+    "slot_swap": SwapWornSlotsCommand,
+    "drop_inv": DropFromBagCommand,
+}
+
+
+class CommandFactory:
+    @staticmethod
+    def from_record(record: Sequence[str | int]) -> BaseCommand | None:
+        if not record or record[0] not in COMMANDS:
+            return None
+        try:
+            return COMMANDS[str(record[0])](*record[1:])  # type: ignore[arg-type]
+        except (TypeError, ValueError):
+            logger.warning("bad command record %r", record)
+            return None

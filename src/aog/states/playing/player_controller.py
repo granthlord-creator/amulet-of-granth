@@ -1,0 +1,155 @@
+"""
+Classes or Structs:
+    PlayerController: Turns the player's intentions into commands and interface changes.
+
+Purpose:
+    This module holds every player action the keyboard, mouse and hotbar can trigger.
+    It checks simple conditions first and explains refusals with a short floating message.
+    It also keeps interface flags such as peek, help, the open bag and blink targeting.
+
+Description:
+    PlayerController builds Command objects and sends them through the GameSession.
+    It satisfies InventoryHostProtocol so the inventory screen can act through it.
+    It runs on the main thread, and pathfinding for clicks uses the shared PathFinder.
+"""
+
+from __future__ import annotations
+
+from aog.ai.auto_attack_strategy import AutoAttackStrategy
+from aog.ai.path_finder import PathFinder
+from aog.commands.base_command import BaseCommand
+from aog.commands.move_command import MoveCommand
+from aog.commands.pick_up_command import PickUpCommand
+from aog.commands.take_stairs_command import TakeStairsCommand
+from aog.commands.use_ability_command import UseAbilityCommand
+from aog.commands.use_item_command import UseItemCommand
+from aog.commands.wait_command import WaitCommand
+from aog.core.types import Color, Point
+from aog.ecs.world import World
+from aog.rendering.constants import GREY, RED
+from aog.states.playing.auto_pilot import AutoPilot
+from aog.states.playing.game_session import GameSession
+from aog.systems.game_rules import GameRules
+
+
+class PlayerController:
+    def __init__(
+        self, session: GameSession, autopilot: AutoPilot, attack: AutoAttackStrategy
+    ) -> None:
+        self.session = session
+        self.autopilot = autopilot
+        self._attack = attack
+        self.peek_held = False
+        self.peek_toggle = False
+        self.show_help = False
+        self.inventory_open = False
+        self.blink_for: int | None = None
+        self.rewind_held = False
+        self.rewind_timer = 0.0
+
+    @property
+    def world(self) -> World:
+        return self.session.world
+
+    @property
+    def rules(self) -> GameRules:
+        return self.session.rules
+
+    @property
+    def peek_active(self) -> bool:
+        return self.peek_held or self.peek_toggle
+
+    def act(self, command: BaseCommand) -> bool:
+        return self.session.act(command)
+
+    def flash(self, text: str, color: Color) -> None:
+        self.session.flash(text, color)
+
+    def rewind(self) -> None:
+        if self.session.rewind():
+            self.autopilot.path.clear()
+
+    def use_slot(self, slot_id: str) -> None:
+        if self.rules.abilities.get(slot_id) is not None:
+            if (
+                not self.act(UseAbilityCommand(slot_id))
+                and self.world.cooldowns.get(slot_id, 0) > 0
+            ):
+                self.flash("Not ready", GREY)
+        elif slot_id == "rewind":
+            self.rewind()
+        elif slot_id == "peek":
+            self.peek_toggle = not self.peek_toggle
+        elif slot_id == "bag":
+            self.inventory_open = not self.inventory_open
+
+    def pick_up(self) -> None:
+        player = self.world.player
+        if player.position.point not in self.world.floor_items:
+            self.flash("Nothing here", GREY)
+        elif player.inventory.first_free() < 0:
+            self.flash("Bag is full!", RED)
+        else:
+            self.act(PickUpCommand())
+
+    def take_stairs(self) -> None:
+        position = self.world.player.position
+        if self.world.game_map.is_stairs(position.x, position.y):
+            self.act(TakeStairsCommand())
+        else:
+            self.flash("No stairs here", GREY)
+
+    def auto_attack(self) -> None:
+        decision = self._attack.decide(self.world)
+        if decision is None:
+            self.flash("No enemies in sight", GREY)
+        else:
+            self.act(MoveCommand(*decision.direction))
+
+    def start_blink(self, bag_index: int) -> None:
+        self.inventory_open = False
+        self.blink_for = bag_index
+
+    def blink_at(self, tile: Point) -> None:
+        index, self.blink_for = self.blink_for, None
+        if not self.act(UseItemCommand(index, *tile)):
+            self.blink_for = index
+            self.flash("Can't blink there", GREY)
+        else:
+            self.session.banner.hide()
+
+    def cancel_blink(self) -> None:
+        index, self.blink_for = self.blink_for, None
+        self.session.banner.hide()
+        if not self.rules.naming.is_known(self.world, self.world.player.inventory.cells[index]):
+            self.act(UseItemCommand(index))
+
+    def click_tile(self, tile: Point) -> None:
+        world, (tx, ty) = self.world, tile
+        if not world.player.alive or not world.game_map.in_bounds(tx, ty):
+            return
+        player = world.player.position
+        if (tx, ty) == player.point:
+            if (tx, ty) in world.floor_items:
+                self.pick_up()
+            elif world.game_map.is_stairs(tx, ty):
+                self.take_stairs()
+            else:
+                self.act(WaitCommand())
+            return
+        if (
+            world.blocker_at(tx, ty) is not None
+            and max(abs(tx - player.x), abs(ty - player.y)) == 1
+        ):
+            self.act(MoveCommand(tx - player.x, ty - player.y))
+            return
+        self.autopilot.walk(self.path_to(tile))
+
+    def path_to(self, tile: Point) -> list[Point]:
+        world, explored = self.world, self.session.explored
+        if not (explored[tile] and world.game_map.walkable[tile]):
+            return []
+        blocked = [m.position.point for m in world.monsters() if m.position.point != tile]
+        return PathFinder.path(
+            world.game_map.walkable & explored, world.player.position.point, tile, blocked
+        )

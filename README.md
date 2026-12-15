@@ -82,31 +82,44 @@ Requires Python 3.10+.
 pip install -r requirements.txt
 python main.py            # title screen
 python main.py --seed 42  # new run with a fixed map
-SDL_VIDEODRIVER=dummy python -m pytest -q tests
+SDL_VIDEODRIVER=dummy python -m pytest -q
 ```
 
 ### Layout
 
-| File | What it does |
+All code lives in the `aog` package under `src/`; `main.py` only reads the command line and starts `GameApp`. Every module is small, has one main class and starts with a fixed header (classes, purpose, description).
+
+| Folder | What it does |
 |---|---|
-| `granth/data.py` | Classes, floors, biomes, monsters and items as plain data. Add content here. |
-| `granth/mapgen.py` | Level generation: 8 layout builders, vaults, connectivity, obstacles, decor, stairs. |
-| `granth/game.py` | Rules: stats, speed and time, combat, status effects, inventory, persistent floors, monster AI, FOV. No rendering. |
-| `granth/auto.py` | Auto-explore and auto-attack: picks your next step. |
-| `granth/inventory_ui.py` | Character sheet and bag screen. |
-| `granth/timeline.py` | Rewind, peek and save/load. |
-| `granth/sprites.py` | Placeholder pixel art generated in code, with gear drawn as layers. |
-| `granth/app.py` | pygame-ce rendering, input, effects and HUD. |
+| `src/aog/data/` | Classes, floors, biomes, vaults, monsters, items and progression as JSON. Add content here. |
+| `src/aog/content/` | Frozen templates for that data and the `ContentRegistry` that holds them. |
+| `src/aog/factories/` | Loading content, and building worlds, players, monsters, loot and floors from it. |
+| `src/aog/world/` | The map, tile types and the level generator with its 8 layout strategies, vaults, obstacles and stairs. |
+| `src/aog/ecs/`, `src/aog/components/` | Entities as plain data components, and the `World` that holds a run's state. |
+| `src/aog/systems/` | Rules: stats, speed and time, combat, status effects, equipment, items, abilities, floors, FOV. No rendering. |
+| `src/aog/commands/` | Every player action as a replayable, undoable command. |
+| `src/aog/timeline/` | Rewind (mementos), peek (future simulation) and the world fingerprint. |
+| `src/aog/persistence/` | Save records, the save file and background save/load jobs. |
+| `src/aog/ai/` | Monster chase AI, pathfinding, auto-explore and auto-attack. |
+| `src/aog/events/`, `src/aog/core/` | Game events and the event bus that carries them, plus shared types. |
+| `src/aog/concurrency/` | The task runner that runs loading, saving and peeking on worker threads. |
+| `src/aog/rendering/` | Placeholder pixel art generated in code, the camera and the world renderers. |
+| `src/aog/effects/` | Particles, damage numbers, shake and hit-stop, driven by game events. |
+| `src/aog/ui/` | HUD, hotbar, tooltips, overlays, and the character sheet and bag screen. |
+| `src/aog/input/` | Key bindings. |
+| `src/aog/states/` | Screens: boot, title, class select, loading and playing. |
+| `src/aog/app/` | Window, main loop and service wiring. |
+| `tests/` | Mirrors `src/aog/`. |
 
 ### How time manipulation works
 
-The simulation is **deterministic**. All randomness comes from one seeded RNG inside the game state, and the only way to change the world is `perform(state, action)`. So:
+The simulation is **deterministic**. All randomness comes from one seeded RNG inside the `World`, and the only way to change the world is to execute a command. So:
 
 - A run is just `seed + list of actions`. That's what the save file stores, and loading replays it.
-- The timeline keeps a snapshot before every turn. **Rewind** pops snapshots. Sand lives outside the game state, so rewinding can't refund itself. Free actions (sorting the bag) are recorded for replay but don't get a snapshot, so one rewind always steps back one whole turn.
-- **Peek** clones the state and simulates "wait" once per Sand held. Because it's deterministic, the preview is exactly what will happen, including dice rolls.
+- The timeline keeps a memento before every turn. **Rewind** restores them. Sand lives outside the world, so rewinding can't refund itself. Free actions (sorting the bag) are recorded for replay but don't get a memento, so one rewind always steps back one whole turn.
+- **Peek** clones the world on a worker thread and simulates "wait" once per Sand held. Because it's deterministic, the preview is exactly what will happen, including dice rolls.
 
-`tests/test_core.py` checks these guarantees: replay equals the original, rewind restores the exact state, peek matches the real future, and every floor tile is reachable.
+The tests check these guarantees: replay equals the original, rewind restores the exact state, peek matches the real future (also when computed in the background), and every floor tile is reachable.
 
 ### Builds
 

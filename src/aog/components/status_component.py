@@ -1,0 +1,33 @@
+"""
+Classes or Structs:
+    StatusComponent: Poison, bleeding and timed buffs on an entity.
+
+Purpose:
+    This module stores the lingering effects that tick every turn.
+    Poison stacks per bite, bleeding scales with maximum health and buffs run out after a while.
+    Keeping them together lets the StatusSystem tick them in one place.
+
+Description:
+    StatusComponent is a mutable slotted dataclass with poison and bleed amounts and turns left.
+    Buffs are a dictionary from buff key to turns remaining.
+    StatusSystem decrements every timer once per hundred time units.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+
+@dataclass(slots=True)
+class StatusComponent:
+    poison: int = 0
+    poison_turns: int = 0
+    bleed: int = 0
+    bleed_turns: int = 0
+    buffs: dict[str, int] = field(default_factory=dict)
+
+    def clear_poison(self) -> None:
+        self.poison = self.poison_turns = 0
+
+    def clear_bleed(self) -> None:
+        self.bleed = self.bleed_turns = 0

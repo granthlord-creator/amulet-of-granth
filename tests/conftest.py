@@ -1,0 +1,92 @@
+"""
+Classes or Structs:
+    GameKit: Test helper bundling content, rules and shortcuts for building and driving runs.
+
+Purpose:
+    This module gives every test the same cheap access to loaded content and game rules.
+    Content is loaded once per test session because parsing JSON for every test would be slow.
+    Shortcuts such as play, perform and give keep the tests short and readable.
+
+Description:
+    Pytest fixtures expose a session-wide GameKit built from ContentLoader and GameRules.
+    Actions are written as save records and turned into commands with CommandFactory.
+    The SDL video driver is set to dummy so tests that touch pygame run without a window.
+"""
+
+from __future__ import annotations
+
+import os
+import random
+from dataclasses import dataclass
+
+import pytest
+
+from aog.commands.command_factory import CommandFactory
+from aog.content.content_registry import ContentRegistry
+from aog.core.base_event import BaseEvent
+from aog.ecs.world import World
+from aog.factories.content_loader import ContentLoader
+from aog.persistence.timeline_serializer import TimelineSerializer
+from aog.systems.game_rules import GameRules
+from aog.timeline.timeline import Timeline
+
+os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
+
+DIRECTIONS = [(dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (dx, dy) != (0, 0)]
+
+
+@dataclass(slots=True)
+class GameKit:
+    content: ContentRegistry
+    rules: GameRules
+    serializer: TimelineSerializer
+
+    def timeline(self, seed: int, class_key: str = "warrior") -> Timeline:
+        return self.serializer.new_timeline(seed, class_key)
+
+    def world(self, seed: int, class_key: str = "warrior") -> World:
+        return self.timeline(seed, class_key).world
+
+    def perform(self, world: World, *record: str | int) -> list[BaseEvent] | None:
+        command = CommandFactory.from_record(list(record))
+        return None if command is None else command.execute(world, self.rules)
+
+    @staticmethod
+    def step(timeline: Timeline, *record: str | int) -> list[BaseEvent] | None:
+        command = CommandFactory.from_record(list(record))
+        return None if command is None else timeline.step(command)
+
+    def play(self, timeline: Timeline, turns: int, seed: int = 0) -> None:
+        r = random.Random(seed)
+        for _ in range(turns):
+            if not timeline.world.player.alive:
+                break
+            if r.random() < 0.85:
+                self.step(timeline, "move", *r.choice(DIRECTIONS))
+            else:
+                self.step(timeline, "wait")
+
+    def give(self, timeline: Timeline, key: str) -> None:
+        """Put an item under the player and pick it up as a real, replayable action."""
+        world = timeline.world
+        world.floor_items[world.player.position.point] = key
+        assert self.step(timeline, "pickup") is not None
+
+    @staticmethod
+    def put(world: World, key: str) -> int:
+        cells = world.player.inventory.cells
+        index = cells.index(None)
+        cells[index] = key
+        return index
+
+    @staticmethod
+    def clear_monsters(world: World) -> None:
+        for monster in world.monsters():
+            monster.alive = False
+
+
+@pytest.fixture(scope="session")
+def kit() -> GameKit:
+    content = ContentLoader().load()
+    rules = GameRules.build(content)
+    return GameKit(content, rules, TimelineSerializer(rules))

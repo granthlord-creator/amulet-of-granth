@@ -1,0 +1,26 @@
+[
+  {
+    "key": "fire",
+    "name": "Fire",
+    "color": [255, 120, 40],
+    "description": "+3 fire damage on every hit"
+  },
+  {
+    "key": "frost",
+    "name": "Frost",
+    "color": [130, 200, 255],
+    "description": "+1 frost damage, hits chill and slow the enemy"
+  },
+  {
+    "key": "venom",
+    "name": "Venom",
+    "color": [120, 220, 90],
+    "description": "+1 damage, hits poison the enemy (stacks)"
+  },
+  {
+    "key": "storm",
+    "name": "Storm",
+    "color": [240, 230, 120],
+    "description": "+1 damage, 25% chance of a 6-damage lightning bolt"
+  }
+]

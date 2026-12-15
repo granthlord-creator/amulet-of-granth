@@ -1,0 +1,30 @@
+[
+  {
+    "key": "ash_shrine",
+    "rows": [".......", ".P.a.P.", "..aaa..", ".aa$aa.", "..aaa..", ".P.a.P.", "......."]
+  },
+  {
+    "key": "crypt",
+    "rows": ["#######", "#b.$.b#", "#.....#", "#b.M.b#", "###.###"],
+    "min_floor": 2
+  },
+  {
+    "key": "barracks",
+    "rows": ["#########", "#M.....M#", "#.......#", "#...$...#", "####.####"],
+    "min_floor": 3
+  },
+  {
+    "key": "colonnade",
+    "rows": [".........", ".P.P.P.P.", ".........", ".P.P.P.P.", "........."]
+  },
+  {
+    "key": "altar_of_cinders",
+    "rows": ["..a.a..", ".a###a.", "a.#$#.a", ".a...a.", "..aMa.."],
+    "min_floor": 4
+  },
+  {
+    "key": "bone_pit",
+    "rows": ["bb.bb", "b.M.b", ".M$M.", "b.M.b", "bb.bb"],
+    "min_floor": 6
+  }
+]

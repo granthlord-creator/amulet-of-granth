@@ -1,0 +1,48 @@
+"""
+Classes or Structs:
+    DungeonFactory: Generates every floor of a biome in one go.
+
+Purpose:
+    This module creates the persistent floors of a biome the first time the player enters it.
+    Each floor is built from its own seed, so the order of generation never matters.
+    Generated floors keep their monsters and items for the rest of the run.
+
+Description:
+    DungeonFactory combines the LevelGenerator and the FloorPopulator for each floor of the biome.
+    Each floor's random stream is derived from the game seed and the floor number.
+    The work is pure, so it runs inside the new-game job on a worker thread.
+"""
+
+from __future__ import annotations
+
+from aog.concurrency.seeded_rng import derive_rng
+from aog.content.content_registry import ContentRegistry
+from aog.ecs.floor_state import FloorState
+from aog.factories.floor_populator import FloorPopulator
+from aog.world.generators.level_generator import LevelGenerator
+
+
+class DungeonFactory:
+    def __init__(
+        self, content: ContentRegistry, levels: LevelGenerator, populator: FloorPopulator
+    ) -> None:
+        self._content = content
+        self._levels = levels
+        self._populator = populator
+
+    def build_biome(self, seed: int, biome_key: str, existing: set[int]) -> dict[int, FloorState]:
+        content = self._content
+        built: dict[int, FloorState] = {}
+        for number, spec in enumerate(content.floors, start=1):
+            if spec.biome != biome_key or number in existing:
+                continue
+            rng = derive_rng(seed, f"floor:{number}")
+            biome_index = content.biome_index(spec.biome)
+            game_map = self._levels.generate(
+                rng, biome_index, number, up=number > 1, down=number < content.last_floor
+            )
+            biome = content.biomes[biome_index]
+            floor_state = FloorState(game_map, biome.layout_names.get(game_map.layout, biome.name))
+            self._populator.populate(floor_state, number, spec, rng)
+            built[number] = floor_state
+        return built

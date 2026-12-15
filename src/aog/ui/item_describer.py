@@ -1,0 +1,120 @@
+"""
+Classes or Structs:
+    ItemDescriber: Builds the tooltip lines that describe an item.
+
+Purpose:
+    This module explains what an item does in plain words.
+    Gear lists its damage, defence, stats and special powers, and enchanted gear shows its bonus.
+    Unknown scrolls and potions only tell you how to find out what they are.
+
+Description:
+    ItemDescriber reads item templates from the ContentRegistry and names from the ItemNamingSystem.
+    It returns a list of text and colour tuples for the Tooltip widget.
+    It is pure logic with no drawing, so it could also be tested without a window.
+"""
+
+from __future__ import annotations
+
+from aog.content.constants import STAT_NAMES, STATS
+from aog.content.content_registry import ContentRegistry
+from aog.content.item_template import ItemTemplate
+from aog.core.item_key import ItemKey
+from aog.ecs.world import World
+from aog.rendering.constants import CYAN, GOLD, GREY, PURPLE, WHITE
+from aog.systems.item_naming_system import ItemNamingSystem
+from aog.ui.tooltip import Line
+
+STAT_GAIN = (110, 220, 120)
+STAT_LOSS = (230, 80, 70)
+KIND_LABELS = {
+    "weapon": "Weapon (either hand)",
+    "offhand": "Off-hand (either hand)",
+    "ring": "Ring",
+}
+
+
+class ItemDescriber:
+    def __init__(self, content: ContentRegistry, naming: ItemNamingSystem) -> None:
+        self._content = content
+        self._naming = naming
+
+    def lines(self, world: World, key: str) -> list[Line]:
+        item = self._content.item(key)
+        if item.consumable:
+            return self._consumable(world, key, item)
+        return self._gear(world, key, item)
+
+    def _consumable(self, world: World, key: str, item: ItemTemplate) -> list[Line]:
+        verb = "read" if item.kind == "scroll" else "drink"
+        lines: list[Line] = [(self._naming.name(world, key), WHITE)]
+        if self._naming.is_known(world, key):
+            lines.append((item.desc, GREY))
+        else:
+            lines += [
+                (f"Unknown {item.kind}. {verb.title()} it to find out what it does,", GREY),
+                ("or use a Scroll of Identify on it.", GREY),
+            ]
+        lines.append((f"Double-click to {verb} (takes a turn).", CYAN))
+        return lines
+
+    def _gear(self, world: World, key: str, item: ItemTemplate) -> list[Line]:
+        parsed = ItemKey.parse(key)
+        plus, element = parsed.plus, parsed.element or item.element
+        title_color = GOLD if item.unique else (CYAN if plus or element else WHITE)
+        lines: list[Line] = [
+            (self._naming.name(world, key), title_color),
+            (KIND_LABELS.get(item.kind, item.kind.title()), GREY),
+        ]
+        if item.attack:
+            lines.append(
+                (
+                    f"Weapon damage {item.attack + plus}"
+                    + (f" (+{plus} enchanted)" if plus else ""),
+                    WHITE,
+                )
+            )
+            speed = (
+                "fast" if item.attack_time < 100 else "slow" if item.attack_time > 100 else "normal"
+            )
+            lines.append((f"Swing time {item.attack_time}% ({speed})", WHITE))
+        if item.two_handed:
+            lines.append(("Two-handed: uses both hands", GOLD))
+        if item.elemental:
+            lines.append((f"+{item.elemental} elemental damage", PURPLE))
+        if element:
+            spec = self._content.elements[element]
+            lines.append((f"{spec.name}: {spec.description}", spec.color))
+        if item.kind != "weapon" and plus:
+            lines.append((f"+{item.defense + plus} Defense (+{plus} enchanted)", WHITE))
+        elif item.defense:
+            lines.append((f"+{item.defense} Defense", WHITE))
+        if item.max_hp:
+            lines.append((f"+{item.max_hp} Max HP", WHITE))
+        lines += self._powers(item)
+        return lines
+
+    @staticmethod
+    def _powers(item: ItemTemplate) -> list[Line]:
+        lines: list[Line] = []
+        for stat in STATS:
+            value = item.stats.get(stat)
+            if value:
+                lines.append(
+                    (
+                        f"{'+' if value > 0 else ''}{value} {STAT_NAMES[stat]}",
+                        STAT_GAIN if value > 0 else STAT_LOSS,
+                    )
+                )
+        if item.sand:
+            lines.append((f"+{item.sand} Sands of Time", CYAN))
+        if item.lifesteal:
+            lines.append((f"Lifesteal: heal {item.lifesteal}% of damage you deal", STAT_LOSS))
+        if item.thorns:
+            lines.append((f"Thorns: {item.thorns} damage to anything that hits you", STAT_GAIN))
+        if item.regen:
+            lines.append(
+                (f"Regeneration: heal {'much ' if item.regen > 1 else ''}faster", STAT_GAIN)
+            )
+        if item.unique:
+            lines.append(("Unique", GOLD))
+        return lines

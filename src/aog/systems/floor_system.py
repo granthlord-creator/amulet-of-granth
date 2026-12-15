@@ -1,0 +1,58 @@
+"""
+Classes or Structs:
+    FloorSystem: Moves the player between persistent floors.
+
+Purpose:
+    This module handles leaving one floor and arriving on another.
+    The floor you leave is stored exactly as it is, so coming back finds it unchanged.
+    The first visit to a biome generates all of its floors at once.
+
+Description:
+    FloorSystem stores the live monsters and items back into the current FloorState.
+    It asks the injected DungeonFactory for the biome's floors when the target floor is missing.
+    The player arrives on the down stairs when climbing and on the start tile when descending.
+"""
+
+from __future__ import annotations
+
+from aog.content.content_registry import ContentRegistry
+from aog.ecs.base_system import BaseSystem
+from aog.ecs.world import World
+from aog.factories.dungeon_factory import DungeonFactory
+from aog.systems.fov_system import FovSystem
+
+
+class FloorSystem(BaseSystem):
+    def __init__(self, content: ContentRegistry, dungeon: DungeonFactory, fov: FovSystem) -> None:
+        super().__init__(content)
+        self._dungeon = dungeon
+        self._fov = fov
+
+    def enter(self, world: World, number: int, arriving_from_below: bool = False) -> bool:
+        """Leave the current floor and enter floor `number`; True on a first visit."""
+        if world.floor:
+            current = world.floor_state
+            current.monsters = world.entities[1:]
+            current.items = world.floor_items
+        if number not in world.floors:
+            spec = self._content.floors[number - 1]
+            world.floors.update(
+                self._dungeon.build_biome(world.seed, spec.biome, set(world.floors))
+            )
+        target = world.floors[number]
+        world.floor = number
+        world.game_map = target.game_map
+        player = world.player
+        arrival = target.game_map.stairs_down if arriving_from_below else target.game_map.start
+        assert arrival is not None
+        player.position.move_to(*arrival)
+        world.entities = [player] + target.monsters
+        for monster in target.monsters:
+            monster.energy.energy = 0
+        world.floor_items = target.items
+        world.fog.clear()
+        first = number not in world.visited
+        world.visited.add(number)
+        world.log(f"Floor {number}: {target.name}." if first else f"You return to floor {number}.")
+        self._fov.update(world)
+        return first

@@ -1,0 +1,71 @@
+"""
+Classes or Structs:
+    EntityRenderer: Draws the player and visible monsters with shadows, bobbing and health bars.
+
+Purpose:
+    This module puts the living things on screen.
+    Entities are drawn back to front so nearer ones overlap farther ones.
+    Hurt monsters show a small health bar, and anything just hit flashes white.
+
+Description:
+    EntityRenderer reads EntityVisual positions from the VisualTracker and sprites from the
+    SpriteAtlas.
+    The player's sprite is built from the class tunic and the gear currently worn.
+    Monsters outside the field of view are skipped.
+"""
+
+from __future__ import annotations
+
+import math
+
+import pygame
+
+from aog.ecs.entity import Entity
+from aog.ecs.world import World
+from aog.rendering.constants import RED, TILE
+from aog.rendering.sprites.sprite_atlas import SpriteAtlas
+from aog.rendering.visual_tracker import VisualTracker
+from aog.systems.stats_system import StatsSystem
+
+HEALTH_BACK = (40, 0, 0)
+
+
+class EntityRenderer:
+    def __init__(self, atlas: SpriteAtlas, stats: StatsSystem) -> None:
+        self._atlas = atlas
+        self._stats = stats
+
+    def sprites_for(self, world: World, entity: Entity) -> tuple[pygame.Surface, pygame.Surface]:
+        if entity.is_player:
+            tunic = world.content.classes[entity.progression.class_key].tunic
+            return self._atlas.player(dict(entity.equipment.slots), tunic)
+        return self._atlas.monster(entity.monster.kind)
+
+    def draw(
+        self,
+        screen: pygame.Surface,
+        world: World,
+        visuals: VisualTracker,
+        offset: tuple[int, int],
+        clock: float,
+    ) -> None:
+        ox, oy = offset
+        for eid, visual in visuals.by_depth():
+            entity = world.entity(eid)
+            if not entity.is_player and not world.visible[entity.position.x, entity.position.y]:
+                continue
+            sprite, white = self.sprites_for(world, entity)
+            bob = math.sin(clock * 4 + eid) * 1.2
+            px = visual.px * TILE + ox + visual.ox
+            py = visual.py * TILE + oy + visual.oy + bob
+            pygame.draw.ellipse(screen, (0, 0, 0), (px + 6, py + TILE - 7, TILE - 12, 6))
+            image = white if visual.flash > 0 else sprite
+            screen.blit(
+                image, (px - (image.get_width() - TILE) // 2, py - (image.get_height() - TILE))
+            )
+            max_hp = self._stats.max_hp(entity)
+            if not entity.is_player and entity.health.hp < max_hp:
+                pygame.draw.rect(screen, HEALTH_BACK, (px + 4, py - 4, TILE - 8, 4))
+                pygame.draw.rect(
+                    screen, RED, (px + 4, py - 4, (TILE - 8) * entity.health.hp / max_hp, 4)
+                )

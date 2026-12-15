@@ -1,0 +1,68 @@
+"""
+Classes or Structs:
+    ItemEffectRegistry: Maps each consumable item key to its effect Strategy.
+
+Purpose:
+    This module wires every scroll and potion to the class that implements it.
+    Item use looks up the effect by key instead of a long chain of if statements.
+    Effects get their collaborators injected once, here.
+
+Description:
+    ItemEffectRegistry builds one instance of every BaseItemEffect subclass with its dependencies.
+    The four buff potions share the parameterised TimedBuffEffect.
+    The get method returns the effect for a consumable key.
+"""
+
+from __future__ import annotations
+
+from aog.content.content_registry import ContentRegistry
+from aog.systems.equipment_system import EquipmentSystem
+from aog.systems.fov_system import FovSystem
+from aog.systems.item_effects.base_item_effect import BaseItemEffect
+from aog.systems.item_effects.blink_effect import BlinkEffect
+from aog.systems.item_effects.elemental_enchant_effect import ElementalEnchantEffect
+from aog.systems.item_effects.enchant_armor_effect import EnchantArmorEffect
+from aog.systems.item_effects.enchant_weapon_effect import EnchantWeaponEffect
+from aog.systems.item_effects.fog_effect import FogEffect
+from aog.systems.item_effects.fortitude_effect import FortitudeEffect
+from aog.systems.item_effects.healing_effect import HealingEffect
+from aog.systems.item_effects.identify_effect import IdentifyEffect
+from aog.systems.item_effects.noise_effect import NoiseEffect
+from aog.systems.item_effects.poison_potion_effect import PoisonPotionEffect
+from aog.systems.item_effects.purity_effect import PurityEffect
+from aog.systems.item_effects.teleport_effect import TeleportEffect
+from aog.systems.item_effects.timed_buff_effect import TimedBuffEffect
+from aog.systems.item_naming_system import ItemNamingSystem
+from aog.systems.stats_system import StatsSystem
+
+
+class ItemEffectRegistry:
+    def __init__(
+        self,
+        content: ContentRegistry,
+        stats: StatsSystem,
+        fov: FovSystem,
+        naming: ItemNamingSystem,
+        equipment: EquipmentSystem,
+    ) -> None:
+        self._effects: dict[str, BaseItemEffect] = {
+            "scroll_enchant_weapon": EnchantWeaponEffect(content, equipment, naming),
+            "scroll_enchantment": ElementalEnchantEffect(content, equipment, naming),
+            "scroll_enchant_armor": EnchantArmorEffect(content, naming),
+            "scroll_noise": NoiseEffect(),
+            "scroll_fog": FogEffect(fov),
+            "scroll_identify": IdentifyEffect(content, naming),
+            "scroll_teleport": TeleportEffect(fov),
+            "scroll_blink": BlinkEffect(fov),
+            "potion_healing": HealingEffect(stats),
+            "potion_purity": PurityEffect(stats),
+            "potion_haste": TimedBuffEffect("haste"),
+            "potion_might": TimedBuffEffect("might"),
+            "potion_stoneskin": TimedBuffEffect("stoneskin"),
+            "potion_sloth": TimedBuffEffect("sloth"),
+            "potion_fortitude": FortitudeEffect(),
+            "potion_poison": PoisonPotionEffect(),
+        }
+
+    def get(self, key: str) -> BaseItemEffect:
+        return self._effects[key]

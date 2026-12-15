@@ -1,0 +1,69 @@
+"""
+Classes or Structs:
+    StatusFeedback: Shows poison and bleed ticks, new statuses, healing and monsters noticing you.
+
+Purpose:
+    This module makes slow effects such as poison and bleeding easy to notice.
+    Each tick pops a coloured number, and each new status shows a short label.
+    Monsters that spot you get a gold exclamation mark.
+
+Description:
+    StatusFeedback implements the Observer pattern by subscribing to status events on the EventBus.
+    Label colours come from a small table keyed by the status name.
+    It only touches visual state on the main thread, never the simulation.
+"""
+
+from __future__ import annotations
+
+from aog.core.event_bus import EventBus
+from aog.effects.constants import BLEED_COLOR, POISON_COLOR, THORNS_COLOR
+from aog.effects.feedback_context import FeedbackContext
+from aog.events.damage_ticked_event import DamageTickedEvent
+from aog.events.entity_healed_event import EntityHealedEvent
+from aog.events.monster_noticed_event import MonsterNoticedEvent
+from aog.events.status_applied_event import StatusAppliedEvent
+from aog.rendering.constants import CYAN, GOLD, GREEN, GREY, WHITE
+
+TICK_COLORS = {"poison": POISON_COLOR, "thorns": THORNS_COLOR}
+STATUS_LABELS = {
+    "poison": ("POISONED", POISON_COLOR),
+    "bleed": ("BLEEDING", BLEED_COLOR),
+    "haste": ("HASTE!", CYAN),
+    "sloth": ("SLOWED", GREY),
+    "might": ("MIGHT!", GOLD),
+    "stoneskin": ("STONESKIN!", (190, 190, 200)),
+}
+
+
+class StatusFeedback:
+    def __init__(self, bus: EventBus, context: FeedbackContext) -> None:
+        self._c = context
+        self.subscriptions = [
+            bus.subscribe(DamageTickedEvent, self.on_tick),
+            bus.subscribe(StatusAppliedEvent, self.on_status),
+            bus.subscribe(EntityHealedEvent, self.on_heal),
+            bus.subscribe(MonsterNoticedEvent, self.on_notice),
+        ]
+
+    def on_tick(self, event: DamageTickedEvent) -> None:
+        cx, cy = self._c.center(event.eid)
+        color = TICK_COLORS.get(event.source, BLEED_COLOR)
+        fx = self._c.effects
+        fx.burst(cx, cy, color, 8, 90, size=2, life=0.5)
+        fx.text(cx + fx.rng.uniform(-8, 8), cy - 10, str(event.amount), color, 26, 0.8)
+        if self._c.entity(event.eid).is_player:
+            self._c.impact.hurt = max(self._c.impact.hurt, 0.2)
+
+    def on_status(self, event: StatusAppliedEvent) -> None:
+        cx, cy = self._c.center(event.eid)
+        label, color = STATUS_LABELS.get(event.status, (event.status.upper(), WHITE))
+        self._c.effects.text(cx, cy - 36, label, color, 22, 1.0)
+
+    def on_heal(self, event: EntityHealedEvent) -> None:
+        cx, cy = self._c.center(event.eid)
+        self._c.effects.rising(cx, cy, GREEN, 20)
+        self._c.effects.text(cx, cy - 18, f"+{event.amount}", GREEN, 34)
+
+    def on_notice(self, event: MonsterNoticedEvent) -> None:
+        cx, cy = self._c.center(event.eid)
+        self._c.effects.text(cx, cy - 24, "!", GOLD, 34, 0.6)

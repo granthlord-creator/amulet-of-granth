@@ -1,0 +1,71 @@
+"""
+Classes or Structs:
+    WorldFingerprint: Builds a compact comparable summary of a world.
+
+Purpose:
+    This module lets tests prove that two worlds are identical.
+    Replays, rewinds and peeks must match the real game down to the random stream state.
+    Comparing a tuple is far easier than comparing nested objects.
+
+Description:
+    WorldFingerprint turns every changing field of the world into nested tuples.
+    Entities, items, cooldowns, identification, fog and stored floors are all included.
+    Maps are excluded because they never change after generation.
+"""
+
+from __future__ import annotations
+
+from aog.ecs.entity import Entity
+from aog.ecs.world import World
+
+
+class WorldFingerprint:
+    @staticmethod
+    def of(world: World) -> tuple:
+        floors = tuple(
+            (
+                number,
+                tuple((m.position.point, m.health.hp, m.alive) for m in state.monsters),
+                tuple(sorted(state.items.items())),
+            )
+            for number, state in sorted(world.floors.items())
+            if number != world.floor
+        )
+        return (
+            world.time,
+            world.floor,
+            world.rng.getstate(),
+            tuple(WorldFingerprint._entity(e) for e in world.entities),
+            tuple(sorted(world.floor_items.items())),
+            tuple(sorted(world.cooldowns.items())),
+            floors,
+            tuple(sorted(world.identification.known)),
+            tuple(sorted(world.fog.items())),
+        )
+
+    @staticmethod
+    def _entity(e: Entity) -> tuple:
+        status = e.status
+        player = ()
+        if e.progression is not None and e.equipment is not None and e.inventory is not None:
+            player = (
+                e.progression.level,
+                e.progression.xp,
+                tuple(sorted(e.progression.stats.items())),
+                tuple(sorted(e.equipment.slots.items())),
+                tuple(e.inventory.cells),
+            )
+        return (
+            e.position.point,
+            e.health.hp,
+            e.alive,
+            e.awareness.aware,
+            e.energy.energy,
+            status.poison,
+            status.poison_turns,
+            status.bleed,
+            status.bleed_turns,
+            e.awareness.last_seen,
+            tuple(sorted(status.buffs.items())),
+            player,
+        )
