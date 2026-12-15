@@ -10,7 +10,8 @@ from __future__ import annotations
 import pygame
 
 from . import sprites
-from .data import CLASSES, INVENTORY_SIZE, ITEMS, SLOT_NAMES, SLOTS, STAT_NAMES, STATS
+from .data import CLASSES, ELEMENTS, INVENTORY_SIZE, ITEMS, SLOT_NAMES, SLOTS, STAT_NAMES, STATS, XP_TABLE, \
+    MAX_LEVEL, split_key
 from .game import derived
 
 GOLD = (240, 200, 90)
@@ -38,20 +39,36 @@ SLOT_POS = {
 DOUBLE_CLICK_MS = 350
 
 
-def item_lines(key: str) -> list[tuple[str, tuple]]:
+def item_lines(key: str, state) -> list[tuple[str, tuple]]:
     it = ITEMS[key]
+    if it.consumable:
+        verb = "read" if it.kind == "scroll" else "drink"
+        lines = [(state.item_name(key), WHITE)]
+        if state.is_known(key):
+            lines.append((it.desc, GREY))
+        else:
+            lines += [(f"Unknown {it.kind}. {verb.title()} it to find out what it does,", GREY),
+                      ("or use a Scroll of Identify on it.", GREY)]
+        lines.append((f"Double-click to {verb} (takes a turn).", CYAN))
+        return lines
+    _, plus, elem = split_key(key)
+    elem = elem or it.element
     kind = {"weapon": "Weapon (either hand)", "offhand": "Off-hand (either hand)",
             "ring": "Ring"}.get(it.kind, it.kind.title())
-    lines = [(it.name, GOLD if it.unique else WHITE), (kind, GREY)]
+    lines = [(state.item_name(key), GOLD if it.unique else (CYAN if plus or elem else WHITE)), (kind, GREY)]
     if it.attack:
-        lines.append((f"Weapon damage {it.attack}", WHITE))
+        lines.append((f"Weapon damage {it.attack + plus}" + (f" (+{plus} enchanted)" if plus else ""), WHITE))
         speed = "fast" if it.attack_time < 100 else "slow" if it.attack_time > 100 else "normal"
         lines.append((f"Swing time {it.attack_time}% ({speed})", WHITE))
     if it.two_handed:
         lines.append(("Two-handed: uses both hands", GOLD))
     if it.elemental:
         lines.append((f"+{it.elemental} elemental damage", PURPLE))
-    if it.defense:
+    if elem:
+        lines.append((f"{ELEMENTS[elem][0]}: {ELEMENTS[elem][2]}", ELEMENTS[elem][1]))
+    if it.kind != "weapon" and plus:
+        lines.append((f"+{it.defense + plus} Defense (+{plus} enchanted)", WHITE))
+    elif it.defense:
         lines.append((f"+{it.defense} Defense", WHITE))
     if it.max_hp:
         lines.append((f"+{it.max_hp} Max HP", WHITE))
@@ -61,6 +78,12 @@ def item_lines(key: str) -> list[tuple[str, tuple]]:
             lines.append((f"{'+' if v > 0 else ''}{v} {STAT_NAMES[s]}", GREEN if v > 0 else RED))
     if it.sand:
         lines.append((f"+{it.sand} Sands of Time", CYAN))
+    if it.lifesteal:
+        lines.append((f"Lifesteal: heal {it.lifesteal}% of damage you deal", RED))
+    if it.thorns:
+        lines.append((f"Thorns: {it.thorns} damage to anything that hits you", GREEN))
+    if it.regen:
+        lines.append((f"Regeneration: heal {'much ' if it.regen > 1 else ''}faster", GREEN))
     if it.unique:
         lines.append(("Unique", GOLD))
     return lines
@@ -83,7 +106,7 @@ def draw_tooltip(screen, fonts, lines, pos) -> None:
 class InventoryScreen:
     def __init__(self, game):
         self.game = game
-        self.icons48 = {k: sprites.item_icon(k, 48) for k in ITEMS}
+        self.pick_for: int | None = None    # bag index of a Scroll of Identify waiting for a target
         self.drag: tuple | None = None      # ("inv", idx) | ("slot", name)
         self.press: tuple | None = None     # where the mouse went down
         self.press_pos = (0, 0)
@@ -126,8 +149,15 @@ class InventoryScreen:
     # ------------------------------------------------------------- input
     def handle_event(self, ev) -> bool:
         """Returns False when the screen should close."""
+        if self.pick_for is not None:
+            return self._handle_pick(ev)
         if ev.type == pygame.KEYDOWN and ev.key in (pygame.K_i, pygame.K_ESCAPE, pygame.K_c):
             return False
+        if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 3:  # right-click: use / equip too
+            src = self.hit(ev.pos)
+            if src and self.item_at(src):
+                self.double_click(src)
+            return True
         if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
             if not PANEL.collidepoint(ev.pos):
                 return False
@@ -153,12 +183,51 @@ class InventoryScreen:
                 self.last_click = (src, pygame.time.get_ticks())
         return True
 
+    def _handle_pick(self, ev) -> bool:
+        """Identify: click an unknown item to learn what it is."""
+        i = self.pick_for
+        cancel = ev.type == pygame.KEYDOWN and ev.key == pygame.K_ESCAPE
+        if ev.type == pygame.MOUSEBUTTONDOWN:
+            src = self.hit(ev.pos)
+            key = self.item_at(src)
+            if src and src[0] == "inv" and key and src[1] != i and not self.game.state.is_known(key):
+                self.pick_for = None
+                self.act(("use", i, src[1]))
+                return True
+            cancel = ev.button == 3
+        if cancel:
+            self.pick_for = None
+            if not self.game.state.is_known(self.player.inventory[i]):
+                self.act(("use", i))  # read it but picked nothing: wasted
+        return True
+
+    def use(self, i: int) -> None:
+        """Read or drink bag item i. Identify and Blink ask for a target first."""
+        state = self.game.state
+        key = self.player.inventory[i]
+        if key == "scroll_identify":
+            unknown = [j for j, k in enumerate(self.player.inventory) if k and j != i and not state.is_known(k)]
+            if not unknown:
+                if state.is_known(key):
+                    self.game.flash_message("Nothing to identify", GREY)
+                else:
+                    self.act(("use", i))
+                return
+            self.pick_for = i
+        elif key == "scroll_blink":
+            self.game.start_blink(i)
+        else:
+            self.act(("use", i))
+
     def double_click(self, src) -> None:
         p = self.player
         if src[0] == "slot":
             self.act(("unequip", src[1], -1))
             return
         key = p.inventory[src[1]]
+        if ITEMS[key].consumable:
+            self.use(src[1])
+            return
         slots = ITEMS[key].slots
         slot = next((s for s in slots if s not in p.equipment), slots[0])
         self.act(("equip", src[1], slot))
@@ -180,6 +249,8 @@ class InventoryScreen:
         elif src[0] == "inv" and dst[0] == "slot":
             if dst[1] in ITEMS[key].slots:
                 self.act(("equip", src[1], dst[1]))
+            elif ITEMS[key].consumable:
+                self.game.flash_message("Double-click to use it", GREY)
             else:
                 self.game.flash_message(f"That doesn't go in the {SLOT_NAMES[dst[1]]} slot", GREY)
         elif src[0] == "slot" and dst[0] == "inv":
@@ -215,7 +286,8 @@ class InventoryScreen:
         pygame.draw.rect(screen, (110, 95, 120), PANEL, 2)
         pygame.draw.line(screen, (60, 50, 70), (650, PANEL.y + 20), (650, PANEL.bottom - 20), 2)
 
-        g._text(f"{CLASSES[p.cls].name}", (FIG_CENTER[0], PANEL.y + 8), GOLD, 26, center=True)
+        g._text(f"Level {p.xl} {CLASSES[p.cls].name}", (FIG_CENTER[0], PANEL.y + 8), GOLD, 26, center=True)
+
         g._text("Bag", (BAG_ORIGIN[0], PANEL.y + 50), GOLD, 26)
         n = sum(1 for k in p.inventory if k)
         g._text(f"{n}/{INVENTORY_SIZE}", (BAG_ORIGIN[0] + 6 * (CELL + 4) - 50, PANEL.y + 54), GREY, 22)
@@ -245,26 +317,33 @@ class InventoryScreen:
 
         self._draw_stats(screen)
 
+        if self.pick_for is not None:
+            for j, k in enumerate(p.inventory):
+                if k and j != self.pick_for and not g.state.is_known(k):
+                    pygame.draw.rect(screen, CYAN, self.bag_rect(j).inflate(4, 4), 3)
+            g._text("Scroll of Identify: click an unknown item (Esc to cancel)",
+                    (BAG_ORIGIN[0], PANEL.y + 14), CYAN, 22)
+
         help_y = BAG_ORIGIN[1] + BAG_ROWS * (CELL + 4) + 14
         for i, t in enumerate(["Drag items to equip, unequip or rearrange.",
-                               "Double-click to equip or take off.",
+                               "Double-click (or right-click) to equip, take off or use.",
                                "Drag an item off this window to drop it.",
                                "Equipping takes a turn. Sorting your bag is free.",
                                "Press I or Esc to close."]):
             g._text(t, (BAG_ORIGIN[0], help_y + i * 22), GREY, 22, shadow=False)
 
         if self.dragging and drag_key:
-            icon = self.icons48[drag_key]
+            icon = sprites.icon_for(self.game.state, drag_key, 48)
             screen.blit(icon, (mouse[0] - 24, mouse[1] - 24))
         else:
             hov = self.hit(mouse)
             key = self.item_at(hov)
             if key:
-                lines = item_lines(key)
-                if hov[0] == "inv":
+                lines = item_lines(key, g.state)
+                if hov[0] == "inv" and not ITEMS[key].consumable:
                     worn = [p.equipment[s] for s in ITEMS[key].slots if s in p.equipment]
                     if worn:
-                        lines.append(("Wearing: " + ", ".join(ITEMS[w].name for w in worn), GREY))
+                        lines.append(("Wearing: " + ", ".join(g.state.item_name(w) for w in worn), GREY))
                 draw_tooltip(screen, fonts, lines, (mouse[0] + 18, mouse[1] + 18))
 
     def _cell(self, screen, r, key, hidden=False, border=None, hover=False) -> None:
@@ -274,7 +353,7 @@ class InventoryScreen:
             pygame.draw.rect(screen, (70, 56, 30), r)
         pygame.draw.rect(screen, border or ((200, 160, 80) if key and ITEMS[key].unique else (80, 68, 90)), r, 2)
         if key and not hidden:
-            screen.blit(self.icons48[key], (r.x + 4, r.y + 4))
+            screen.blit(sprites.icon_for(self.game.state, key, 48), (r.x + 4, r.y + 4))
 
     def _draw_stats(self, screen) -> None:
         g, p = self.game, self.player
@@ -310,3 +389,6 @@ class InventoryScreen:
 
         for i, hint in enumerate(("STR damage, VIT health", "DEX crit and dodge", "INT elemental, SPD speed")):
             g._text(hint, (x0, y0 + 32 + 5 * 26 + 6 + i * 18), GREY, 18, shadow=False)
+        nxt = f"{p.xp} / {XP_TABLE[p.xl + 1]}" if p.xl < MAX_LEVEL else f"{p.xp} (max level)"
+        g._text("Experience", (x0, y0 + 236), GOLD, 22, shadow=False)
+        g._text(nxt, (x0 + 130, y0 + 236), WHITE, 22, shadow=False)

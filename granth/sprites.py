@@ -12,7 +12,7 @@ import random
 
 import pygame
 
-from .data import BIOMES, ITEMS
+from .data import BIOMES, ELEMENTS, ITEMS, POTION_LOOKS, SEAL_COLORS, split_key
 
 TILE = 32
 _S = 16  # logical canvas size
@@ -309,6 +309,64 @@ def _icon_canvas(key: str) -> pygame.Surface:
 
 def item_icon(key: str, size: int = TILE) -> pygame.Surface:
     return pygame.transform.scale(_finish(_icon_canvas(key), 1), (size, size))
+
+
+def _scroll_canvas(look: int) -> pygame.Surface:
+    s = _canvas()
+    paper = (225, 210, 170)
+    pygame.draw.rect(s, paper, (3, 3, 10, 10))
+    pygame.draw.rect(s, (195, 175, 130), (2, 2, 12, 2))
+    pygame.draw.rect(s, (195, 175, 130), (2, 12, 12, 2))
+    for y in (6, 8, 10):
+        pygame.draw.line(s, (120, 100, 80), (5, y), (11 - (y % 3), y))
+    seal = SEAL_COLORS[look % len(SEAL_COLORS)]
+    pygame.draw.circle(s, seal, (11, 11), 2)
+    return s
+
+
+def _potion_canvas(look: int) -> pygame.Surface:
+    s = _canvas()
+    liquid = POTION_LOOKS[look][1]
+    glass = (200, 220, 230)
+    pygame.draw.rect(s, (140, 100, 60), (6, 1, 4, 2))
+    pygame.draw.rect(s, glass, (6, 3, 4, 3))
+    pygame.draw.circle(s, glass, (8, 10), 5)
+    pygame.draw.circle(s, liquid, (8, 10), 4)
+    pygame.draw.rect(s, glass, (5, 6, 6, 2))
+    s.set_at((6, 8), (255, 255, 255))
+    return s
+
+
+_icon_cache: dict = {}
+
+
+def icon_for(state, key: str, size: int = TILE) -> pygame.Surface:
+    """Icon for an item as this run shows it: unidentified scrolls and potions
+    by their looks, enchanted gear with a glow."""
+    it = ITEMS[key]
+    if it.consumable:
+        kind, look = state.item_look(key)
+        ck = (kind, look, size)
+        if ck not in _icon_cache:
+            canvas = _scroll_canvas(look) if kind == "scroll" else _potion_canvas(look)
+            _icon_cache[ck] = pygame.transform.scale(_finish(canvas, 1), (size, size))
+        return _icon_cache[ck]
+    _, plus, elem = split_key(key)
+    elem = elem or it.element
+    ck = (it.key, plus > 0, elem, size)
+    if ck not in _icon_cache:
+        icon = item_icon(it.key, size)
+        if elem or plus:
+            glow = ELEMENTS[elem][1] if elem else (255, 240, 170)
+            out = pygame.Surface((size, size), pygame.SRCALPHA)
+            sil = pygame.mask.from_surface(icon).to_surface(setcolor=(*glow, 120), unsetcolor=(0, 0, 0, 0))
+            d = max(1, size // 16)
+            for dx, dy in ((-d, 0), (d, 0), (0, -d), (0, d)):
+                out.blit(sil, (dx, dy))
+            out.blit(icon, (0, 0))
+            icon = out
+        _icon_cache[ck] = icon
+    return _icon_cache[ck]
 # ------------------------------------------------------------------- monsters
 def _rat(s):
     pygame.draw.ellipse(s, (120, 100, 90), (3, 8, 10, 6))

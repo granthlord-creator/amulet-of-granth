@@ -17,7 +17,9 @@ import tcod
 
 from . import sprites, timeline as tlmod
 from .data import BIOMES, CLASSES, ITEMS, LAST_FLOOR, MONSTERS, STAT_NAMES, STATS
-from .game import ABILITIES, derived, first_free
+from . import auto
+from .data import ELEMENTS
+from .game import ABILITIES, BUFFS, derived, first_free
 from .inventory_ui import InventoryScreen, draw_tooltip, item_lines
 from .mapgen import FLOOR, OBSTACLE, STAIRS, STAIRS_UP, WALL
 from .sprites import TILE
@@ -35,7 +37,7 @@ MOVE_KEYS = {
     pygame.K_k: (0, -1), pygame.K_j: (0, 1), pygame.K_h: (-1, 0), pygame.K_l: (1, 0),
     pygame.K_y: (-1, -1), pygame.K_u: (1, -1), pygame.K_b: (-1, 1), pygame.K_n: (1, 1),
 }
-WAIT_KEYS = {pygame.K_SPACE, pygame.K_PERIOD, pygame.K_KP5}
+WAIT_KEYS = {pygame.K_PERIOD, pygame.K_KP5}
 
 GOLD = (240, 200, 90)
 WHITE = (240, 236, 228)
@@ -89,7 +91,6 @@ class Game:
         for k, scale in (("hunter", 1.4),):
             self.monster_sprites[k] = pygame.transform.scale_by(self.monster_sprites[k], scale)
         self.monster_white = {k: sprites.white_version(s) for k, s in self.monster_sprites.items()}
-        self.item_icons = {k: sprites.item_icon(k) for k in ITEMS}
         self.player_cache: dict[tuple, tuple[pygame.Surface, pygame.Surface]] = {}
         self.inventory = InventoryScreen(self)
         self.inv_open = False
@@ -111,6 +112,9 @@ class Game:
         self.rewind_fx = 0.0
         self.auto_path: list[tuple[int, int]] = []
         self.auto_timer = 0.0
+        self.exploring = False
+        self.explore_seen: dict[int, set] = {}  # floor -> item spots auto-explore already stopped on
+        self.blink_for: int | None = None       # bag index of a Scroll of Blink waiting for a target
         self.rewind_held = False
         self.rewind_timer = 0.0
         self.peek_held = False
@@ -136,6 +140,7 @@ class Game:
         self.particles.clear()
         self.texts.clear()
         self.auto_path.clear()
+        self.exploring = False
         self.fog_key = None
         self.visuals.clear()
         self._sync_visuals(snap=True)
@@ -341,12 +346,12 @@ class Game:
                 p = ents[ev[1]]
                 cx, cy = self._center(p.x, p.y)
                 self._burst(cx, cy, GOLD, 16, 120, size=2, life=0.5)
-                self.texts.append(FloatText(cx, cy - 22, ITEMS[ev[2]].name, GOLD, 22, 1.2))
+                self.texts.append(FloatText(cx, cy - 22, self.state.item_name(ev[2]), GOLD, 22, 1.2))
             elif kind == "dot":
                 _, eid, dmg, what = ev
                 e = ents[eid]
                 cx, cy = self._center(e.x, e.y)
-                col = (120, 230, 80) if what == "poison" else (230, 40, 40)
+                col = {"poison": (120, 230, 80), "thorns": (170, 220, 110)}.get(what, (230, 40, 40))
                 self._burst(cx, cy, col, 8, 90, size=2, life=0.5)
                 self.texts.append(FloatText(cx + self.rng.uniform(-8, 8), cy - 10, str(dmg), col, 26, 0.8))
                 if e.is_player:
@@ -355,9 +360,59 @@ class Game:
                 _, eid, what, amount = ev
                 e = ents[eid]
                 cx, cy = self._center(e.x, e.y)
-                col = (120, 230, 80) if what == "poison" else (230, 40, 40)
-                label = "POISONED" if what == "poison" else "BLEEDING"
+                labels = {"poison": ("POISONED", (120, 230, 80)), "bleed": ("BLEEDING", (230, 40, 40)),
+                          "haste": ("HASTE!", CYAN), "sloth": ("SLOWED", GREY), "might": ("MIGHT!", GOLD),
+                          "stoneskin": ("STONESKIN!", (190, 190, 200))}
+                label, col = labels.get(what, (what.upper(), WHITE))
                 self.texts.append(FloatText(cx, cy - 36, label, col, 22, 1.0))
+            elif kind == "levelup":
+                p = ents[ev[1]]
+                cx, cy = self._center(p.x, p.y)
+                self.rings.append([cx, cy, 0.3])
+                self._burst(cx, cy, GOLD, 40, 220, size=3, life=0.9)
+                self.banner, self.banner_time = f"LEVEL {ev[2]}!  +1 {STAT_NAMES[ev[3]]}", 2.5
+            elif kind == "use":
+                p = ents[ev[1]]
+                cx, cy = self._center(p.x, p.y)
+                it = ITEMS[ev[2]]
+                col = (230, 210, 160) if it.kind == "scroll" else sprites.POTION_LOOKS[self.state.appearance[it.key]][1]
+                self._burst(cx, cy, col, 18, 140, size=2, life=0.6)
+                self.texts.append(FloatText(cx, cy - 40, it.name, GOLD, 22, 1.6))
+            elif kind == "enchant":
+                p = ents[ev[1]]
+                cx, cy = self._center(p.x, p.y)
+                col = ELEMENTS[ev[2]][1] if ev[2] in ELEMENTS else (255, 240, 170)
+                self.rings.append([cx, cy, 0.3])
+                self._burst(cx, cy, col, 36, 200, size=3, life=0.8)
+            elif kind == "noise":
+                p = ents[ev[1]]
+                cx, cy = self._center(p.x, p.y)
+                for i in range(3):
+                    self.rings.append([cx, cy, 0.3 - i * 0.06])
+                self.shake = min(1.0, self.shake + 0.5)
+                self.texts.append(FloatText(cx, cy - 30, "SHRIEK!", RED, 34, 1.0))
+            elif kind == "fog":
+                p = ents[ev[1]]
+                cx, cy = self._center(p.x, p.y)
+                self._burst(cx, cy, (170, 170, 180), 40, 120, size=5, life=0.9)
+            elif kind == "teleport":
+                _, eid, ox_, oy_ = ev
+                cx, cy = self._center(ox_, oy_)
+                self._burst(cx, cy, PURPLE, 30, 200, size=3, life=0.6)
+                p = ents[eid]
+                if eid in self.visuals:
+                    self.visuals[eid].px, self.visuals[eid].py = float(p.x), float(p.y)
+                cx, cy = self._center(p.x, p.y)
+                self._burst(cx, cy, PURPLE, 30, 200, size=3, life=0.6)
+                self.rings.append([cx, cy, 0.3])
+            elif kind == "identify":
+                p = ents[ev[1]]
+                cx, cy = self._center(p.x, p.y)
+                self.texts.append(FloatText(cx, cy - 22, ITEMS[ev[2]].name, CYAN, 22, 1.8))
+            elif kind == "proc":
+                e = ents[ev[1]]
+                cx, cy = self._center(e.x, e.y)
+                self._burst(cx, cy, ELEMENTS[ev[2]][1], 14, 180, size=2, life=0.5)
             elif kind == "loot":
                 cx, cy = self._center(ev[1], ev[2])
                 self._burst(cx, cy, GOLD, 18, 160, size=2, life=0.6)
@@ -405,7 +460,70 @@ class Game:
         else:
             self._float_over_player("No stairs here", GREY)
 
+    def start_blink(self, i: int) -> None:
+        self.inv_open = False
+        self.blink_for = i
+
+    def _blink_click(self, mx, my) -> None:
+        tx, ty = self.screen_to_tile(mx, my)
+        i, self.blink_for = self.blink_for, None
+        if not self.act(("use", i, tx, ty)):
+            self.blink_for = i
+            self._float_over_player("Can't blink there", GREY)
+        else:
+            self.banner_time = 0
+
+    def cancel_blink(self) -> None:
+        i, self.blink_for = self.blink_for, None
+        self.banner_time = 0
+        if not self.state.is_known(self.state.player.inventory[i]):
+            self.act(("use", i))  # you read it, so it's used up
+
+    def toggle_explore(self) -> None:
+        if self.exploring:
+            self.exploring = False
+            return
+        if auto.visible_monsters(self.state):
+            self._float_over_player("Not with enemies in sight", GREY)
+            return
+        # Let it walk off the item you're standing on
+        p = self.state.player
+        self.explore_seen.setdefault(self.state.floor, set()).add((p.x, p.y))
+        self.exploring = True
+        self.auto_path.clear()
+        self.auto_timer = 0.0
+
+    def _explore_step(self) -> None:
+        s = self.state
+        seen = self.explore_seen.setdefault(s.floor, set())
+        step = auto.explore_step(s, self.explored, seen)
+        if step[0] == "stop":
+            self.exploring = False
+            p = s.player
+            msg = {"enemy": ("Enemy spotted!", RED),
+                   "done": ("Explored. Head for the stairs.", GREY),
+                   "blocked": ("The way is blocked", GREY)}.get(step[1])
+            if step[1] == "item":
+                seen.add((p.x, p.y))
+                msg = (f"Found: {s.item_name(s.floor_items[(p.x, p.y)])}", GOLD)
+            if msg:
+                self._float_over_player(*msg)
+            return
+        hp, floor = s.player.hp, s.floor
+        if not self.act(step) or self.state.player.hp < hp or self.state.floor != floor:
+            self.exploring = False
+
+    def auto_attack(self) -> None:
+        step = auto.attack_step(self.state)
+        if step is None:
+            self._float_over_player("No enemies in sight", GREY)
+        else:
+            self.act(step)
+
     def click(self, mx, my) -> None:
+        if self.blink_for is not None:
+            self._blink_click(mx, my)
+            return
         for rect, (slot_id, _) in zip(self.hotbar_rects(), HOTBAR):
             if rect.collidepoint(mx, my):
                 self.use_slot(slot_id)
@@ -448,9 +566,20 @@ class Game:
             if not self.inventory.handle_event(ev):
                 self.inv_open = False
             return None
+        if self.blink_for is not None:
+            if (ev.type == pygame.KEYDOWN and ev.key == pygame.K_ESCAPE) or \
+                    (ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 3):
+                self.cancel_blink()
+            elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
+                self._blink_click(*ev.pos)
+            return None
         if ev.type == pygame.KEYDOWN:
             self.auto_path.clear()
             k = ev.key
+            if self.exploring:  # any key stops auto-explore
+                self.exploring = False
+                if k == pygame.K_o:
+                    return None
             if k == pygame.K_ESCAPE:
                 if self.show_help:
                     self.show_help = False
@@ -482,6 +611,10 @@ class Game:
                 self.use_slot("second_wind")
             elif k == pygame.K_g:
                 self.pickup()
+            elif k == pygame.K_o:
+                self.toggle_explore()
+            elif k == pygame.K_SPACE:
+                self.auto_attack()
             elif k in WAIT_KEYS:
                 self.act(("wait",))
             elif k in MOVE_KEYS:
@@ -492,6 +625,7 @@ class Game:
             elif ev.key in (pygame.K_TAB, pygame.K_f):
                 self.peek_held = False
         elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
+            self.exploring = False
             self.click(*ev.pos)
         return None
 
@@ -512,6 +646,16 @@ class Game:
         if self.hitstop > 0:  # freeze-frame on impact
             self.hitstop -= dt
             return
+
+        # Auto-explore: near-instant, a step every few milliseconds.
+        if self.exploring:
+            self.auto_timer -= dt
+            steps = 0
+            while self.exploring and self.auto_timer <= 0 and steps < 3:
+                self._explore_step()
+                self.auto_timer += 0.02
+                steps += 1
+            self.auto_timer = max(self.auto_timer, -0.05)
 
         # Click-to-move: take one step at a time, stop when danger is near.
         if self.auto_path:
@@ -594,7 +738,7 @@ class Game:
         for (x, y), key in state.floor_items.items():
             if self.explored[x, y]:
                 bob = math.sin(self.time * 3 + x) * 2
-                scr.blit(self.item_icons[key], (x * TILE + ox, y * TILE + oy + bob))
+                scr.blit(sprites.icon_for(state, key), (x * TILE + ox, y * TILE + oy + bob))
 
         # Entities, back to front
         order = sorted(self.visuals.items(), key=lambda kv: kv[1].py)
@@ -615,6 +759,24 @@ class Game:
             if not e.is_player and e.hp < e.max_hp:
                 pygame.draw.rect(scr, (40, 0, 0), (px + 4, py - 4, TILE - 8, 4))
                 pygame.draw.rect(scr, RED, (px + 4, py - 4, (TILE - 8) * e.hp / e.max_hp, 4))
+
+        # Fog clouds from a Scroll of Fog
+        for (x, y), turns in state.fog.items():
+            for i in range(3):
+                r = 14 + i * 3 + math.sin(self.time * 2 + x * 3 + y + i) * 2
+                cx = x * TILE + ox + TILE // 2 + math.sin(self.time + i * 2 + y) * 5
+                cy = y * TILE + oy + TILE // 2 + math.cos(self.time * 0.8 + i + x) * 5
+                cloud = pygame.Surface((int(r * 2), int(r * 2)), pygame.SRCALPHA)
+                pygame.draw.circle(cloud, (170, 170, 180, min(120, 30 + turns * 8)), (int(r), int(r)), int(r))
+                scr.blit(cloud, (cx - r, cy - r))
+
+        if self.blink_for is not None:
+            mx, my = pygame.mouse.get_pos()
+            tx, ty = self.screen_to_tile(mx, my)
+            lvl = state.level
+            ok = (lvl.in_bounds(tx, ty) and vis[tx, ty] and lvl.walkable[tx, ty]
+                  and state.blocker_at(tx, ty) is None)
+            pygame.draw.rect(scr, CYAN if ok else RED, (tx * TILE + ox, ty * TILE + oy, TILE, TILE), 3)
 
         if self.peek_held or self.peek_toggle:
             self._draw_peek(ox, oy)
@@ -734,7 +896,8 @@ class Game:
                 lines.append((t.desc, GREY))
             draw_tooltip(self.screen, self.fonts, lines, (mx + 16, my + 12))
         elif (tx, ty) in self.state.floor_items:
-            draw_tooltip(self.screen, self.fonts, item_lines(self.state.floor_items[(tx, ty)]), (mx + 16, my + 12))
+            draw_tooltip(self.screen, self.fonts, item_lines(self.state.floor_items[(tx, ty)], self.state),
+                         (mx + 16, my + 12))
         elif lvl.tiles[tx, ty] == STAIRS:
             label = "Stairs down (stand on them and press Enter)"
         elif lvl.tiles[tx, ty] == STAIRS_UP:
@@ -775,7 +938,14 @@ class Game:
             sx += self._text(f"Poisoned {p.poison}/turn ({p.poison_t})", (sx, SCREEN_H - 92), (120, 230, 80), 22) + 16
         if p.bleed_t:
             from .game import bleed_damage
-            self._text(f"Bleeding {bleed_damage(p)}/turn ({p.bleed_t})", (sx, SCREEN_H - 92), (230, 60, 60), 22)
+            sx += self._text(f"Bleeding {bleed_damage(p)}/turn ({p.bleed_t})", (sx, SCREEN_H - 92), (230, 60, 60), 22) + 16
+        for b, t in sorted(p.buffs.items()):
+            col = RED if b == "sloth" else CYAN
+            sx += self._text(f"{BUFFS[b][0]} ({t})", (sx, SCREEN_H - 92), col, 22) + 16
+        if self.exploring:
+            self._text("Exploring... (any key stops)", (SCREEN_W // 2, 110), GOLD, 26, center=True)
+        if self.blink_for is not None:
+            self._text("BLINK: click a spot you can see (Esc to cancel)", (SCREEN_W // 2, 110), CYAN, 26, center=True)
 
         self._bar(16, SCREEN_H - 66, 280, 22, p.hp / p.max_hp, (190, 40, 40), (60, 15, 15), f"HP {p.hp}/{p.max_hp}")
         # Sands of Time: one hourglass pip per Sand
@@ -817,7 +987,9 @@ class Game:
 
         # Character summary (full sheet behind I)
         y = 14
-        lines = [(f"{CLASSES[p.cls].name}", GOLD)] + [
+        from .data import MAX_LEVEL, XP_TABLE
+        xp = f"{p.xp}/{XP_TABLE[p.xl + 1]} XP" if p.xl < MAX_LEVEL else "MAX"
+        lines = [(f"Level {p.xl} {CLASSES[p.cls].name}", GOLD), (xp, GREY)] + [
             (f"{STAT_NAMES[k][:3].upper()} {d[k]}", WHITE) for k in STATS if k != "spd"] + [
             (f"DMG {d['phys_min']}-{d['phys_max']}" + (f" +{d['elemental']}" if d["elemental"] else ""), WHITE),
             (f"DEF {d['defense']}   CRIT {d['crit']}%   DODGE {d['dodge']}%", WHITE),
@@ -896,7 +1068,8 @@ class Game:
             ("", WHITE, 22),
             ("Move: arrow keys, WASD (+ Q E Z C for diagonals), numpad, or click where you want to go", WHITE, 26),
             ("Attack: walk into a monster, or click it", WHITE, 26),
-            ("Wait a turn: Space      Pick up item: G (or click yourself)      Character & bag: I", WHITE, 26),
+            ("Auto-attack nearest enemy: Space      Auto-explore: O      Wait a turn: . or numpad 5", WHITE, 26),
+            ("Pick up: G (or click yourself)   Bag: I (double-click scrolls and potions to use them)", WHITE, 26),
             ("Stairs: stand on them and press Enter (or click them). Floors stay as you left them.", WHITE, 26),
             ("Speed: faster characters act more often. Daggers swing fast, two-handers slow.", WHITE, 26),
             ("Abilities: 1 Cleave (hits all neighbours)    2 Second Wind (heal)", WHITE, 26),
@@ -1064,6 +1237,8 @@ def run(seed: int | None = None, max_frames: int | None = None, screenshot: str 
                     game.click(*step[1])
                 elif step[0] == "inv":
                     game.inv_open = step[1]
+                elif step[0] == "call":
+                    step[1](game)
             for ev in pygame.event.get():
                 result = game.handle_event(ev) or result
             game.update(dt)

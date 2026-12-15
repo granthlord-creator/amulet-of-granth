@@ -163,6 +163,8 @@ def test_descending_makes_a_new_floor_and_refills_sand():
 
 def test_all_items_fit_their_slots():
     for it in ITEMS.values():
+        if it.consumable:
+            continue
         assert it.slots, it.key
 
 
@@ -247,3 +249,142 @@ def test_poison_stacks_and_bleed_scales_with_max_hp():
     small = bleed_damage(p)
     p.stats["vit"] += 40
     assert bleed_damage(p) > small
+
+
+# ---------------------------------------------------------------- round 4
+from granth import auto  # noqa: E402
+from granth.data import CONSUMABLES, MAX_LEVEL, XP_TABLE  # noqa: E402
+
+
+def _put(s, key):
+    i = s.player.inventory.index(None)
+    s.player.inventory[i] = key
+    return i
+
+
+def _clear_monsters(s):
+    for m in s.monsters():
+        m.alive = False
+
+
+def test_consumables_start_unknown_and_differ_per_seed():
+    a, b = new_game(1), new_game(2)
+    assert all(not a.is_known(k) for k in CONSUMABLES)
+    assert a.item_name("potion_healing") != "Potion of Healing"
+    names_a = [a.item_name(k) for k in CONSUMABLES]
+    assert len(set(names_a)) == len(names_a)  # no two kinds look alike
+    assert names_a != [b.item_name(k) for k in CONSUMABLES]
+
+
+def test_using_identifies_and_identify_scroll_reveals_target():
+    s = new_game(3)
+    _clear_monsters(s)
+    i = _put(s, "potion_healing")
+    assert perform(s, ("use", i)) is not None
+    assert s.is_known("potion_healing")
+    j = _put(s, "scroll_identify")
+    k = _put(s, "potion_haste")
+    assert perform(s, ("use", j, j)) is None        # can't identify itself
+    assert perform(s, ("use", j, k)) is not None
+    assert s.is_known("potion_haste") and s.player.inventory[k] == "potion_haste"
+
+
+def test_enchant_scrolls_change_gear():
+    s = new_game(4)
+    _clear_monsters(s)
+    p = s.player
+    dmg = derived(p)["weapon"]
+    df = derived(p)["defense"]
+    perform(s, ("use", _put(s, "scroll_enchant_weapon")))
+    perform(s, ("use", _put(s, "scroll_enchant_armor")))
+    assert derived(p)["weapon"] == dmg + 1 and derived(p)["defense"] == df + 1
+    assert p.equipment["hand1"] == "rusty_sword+1"
+    perform(s, ("use", _put(s, "scroll_enchantment")))
+    assert "~" in p.equipment["hand1"] and derived(p)["procs"]
+    assert "+1 of" in s.item_name(p.equipment["hand1"])
+
+
+def test_blink_and_teleport_move_you():
+    s = new_game(5)
+    _clear_monsters(s)
+    p = s.player
+    i = _put(s, "scroll_blink")
+    assert perform(s, ("use", i, 0, 0)) is None  # a wall: refused, scroll kept
+    target = next((x, y) for x, y in zip(*np.nonzero(s.visible & s.level.walkable))
+                  if (x, y) != (p.x, p.y) and s.blocker_at(x, y) is None)
+    assert perform(s, ("use", i, int(target[0]), int(target[1]))) is not None
+    assert (p.x, p.y) == target and s.player.inventory[i] is None
+    before = (p.x, p.y)
+    perform(s, ("use", _put(s, "scroll_teleport")))
+    assert (p.x, p.y) != before
+
+
+def test_fog_blocks_sight_then_clears():
+    s = new_game(6)
+    _clear_monsters(s)
+    seen = int(s.visible.sum())
+    perform(s, ("use", _put(s, "scroll_fog")))
+    assert int(s.visible.sum()) <= 9 < seen
+    for _ in range(15):
+        perform(s, ("wait",))
+    assert not s.fog and int(s.visible.sum()) > 9
+
+
+def test_noise_wakes_the_floor():
+    s = new_game(7)
+    perform(s, ("use", _put(s, "scroll_noise")))
+    assert all(m.aware for m in s.monsters())
+
+
+def test_potion_buffs_expire():
+    s = new_game(8)
+    _clear_monsters(s)
+    spd = derived(s.player)["spd"]
+    perform(s, ("use", _put(s, "potion_haste")))
+    assert derived(s.player)["spd"] == spd + 5
+    for _ in range(30):
+        perform(s, ("wait",))
+    assert derived(s.player)["spd"] == spd
+
+
+def test_xp_curve_is_steep_at_the_top():
+    steps = [XP_TABLE[n + 1] - XP_TABLE[n] for n in range(1, MAX_LEVEL)]
+    assert all(b > a for a, b in zip(steps, steps[1:]))
+    assert steps[25] > 20 * steps[20]  # past ~23 it explodes
+
+
+def test_killing_gives_xp_and_levels_up():
+    s = new_game(9)
+    p = s.player
+    hp = p.max_hp
+    from granth.game import _gain_xp
+    ev = []
+    _gain_xp(s, XP_TABLE[3], ev)
+    assert p.xl == 3 and p.max_hp > hp
+    assert [e[0] for e in ev] == ["levelup", "levelup"]
+
+
+def test_auto_explore_reveals_the_floor_and_auto_attack_targets_nearest():
+    s = new_game(10)
+    _clear_monsters(s)
+    explored = s.visible.copy()
+    seen = set()
+    for _ in range(3000):
+        step = auto.explore_step(s, explored, seen)
+        if step[0] == "stop":
+            if step[1] == "item":
+                seen.add((s.player.x, s.player.y))
+                continue
+            break
+        assert perform(s, step) is not None
+        explored |= s.visible
+    assert step == ("stop", "done")
+    reach = s.level.walkable & (s.level.distances_from(*s.level.start) < 10**8)
+    assert (explored & reach).sum() == reach.sum()
+    s2 = new_game(11)
+    assert auto.attack_step(s2) is None or auto.visible_monsters(s2)
+
+
+def test_more_monsters_deeper():
+    s = new_game(12)
+    assert len(s.floors[10].monsters) > len(s.floors[1].monsters) + 8

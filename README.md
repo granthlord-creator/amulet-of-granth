@@ -21,9 +21,12 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 |---|---|---|
 | Move | Arrow keys, WASD (Q E Z C diagonals), numpad, or vi keys | Click where you want to go |
 | Attack | Walk into a monster | Click a monster next to you |
-| Wait a turn | Space | Click yourself |
+| **Auto-attack** the nearest enemy (walks to it, then hits) | Space | |
+| **Auto-explore** (stops when it spots an enemy or reaches an item) | O | |
+| Wait a turn | . or numpad 5 | Click yourself |
 | Pick up the item you're standing on | G | Click yourself |
 | Character sheet and bag | I | Click the bag on the hotbar |
+| Read a scroll or drink a potion | Open the bag (I) | Double-click or right-click it |
 | Take the stairs (up or down) | Enter (while standing on them) | Click the stairs while standing on them |
 | Cleave (hit everything around you) | 1 | Click the hotbar |
 | Second Wind (heal) | 2 | Click the hotbar |
@@ -43,9 +46,13 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 - **Intelligence** adds elemental damage to every attack.
 - **Speed** lets you act more often. At speed 12 you get 6 moves for every 5 of a normal monster's. Daggers swing quickly, and two-handed weapons hit hard but swing slowly.
 
+**Scrolls and potions.** You don't know what a scroll or potion does until you try it: each run they have random labels and colours ("Scroll labelled ZELGO MER", "Murky Potion"). Once you use one, you know that kind for the rest of the run. A Scroll of Identify tells you what one item is without using it. Some potions are bad for you! Scrolls: Enchant Weapon, Enchant Armor, Enchantment (gives your weapon Fire, Frost, Venom or Storm), Noise, Fog, Identify, Teleportation and Blink. Potions: Healing, Purity, Haste, Might, Stoneskin, Fortitude, Poison and Sloth.
+
+**Levels.** Killing monsters gives experience. Each level gives you +2 Max HP and +1 to an attribute (Warriors grow Strength and Vitality, Rogues mostly Dexterity). The cap is level 30, and anything past level 23 takes an enormous amount of experience.
+
 **Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). Rewinding one turn (R) costs one Sand, and Sands refill the first time you reach each floor. Some rare late-game items give you more. Peeking is free: hold Tab and ghostly outlines show where each monster will be, one turn ahead for each Sand you hold.
 
-**The Ashen Halls.** Fight down 10 floors. Rats and goblins come first, then ash cultists, then skeletons near the bottom. Clear floor 10 to win. Every floor looks different: chambers, mazes, caverns, a ruined town, great pillared halls. Floors stay exactly as you left them, so you can go back up.
+**The Ashen Halls.** Fight down 10 floors, with more monsters on every floor. Rats and goblins come first, then ash cultists, then skeletons near the bottom. Clear floor 10 to win. Every floor looks different: chambers, mazes, caverns, a ruined town, great pillared halls. Floors stay exactly as you left them, so you can go back up.
 
 **Watch out for:** the **Deathadder**, a fast snake whose poison stacks with every bite, and **The Hunter**, a slow giant whose serrated blade makes you bleed a share of your max health each turn. He brings fast hunting dogs.
 
@@ -56,7 +63,9 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 ## What's in this prototype
 
 - Warrior and Rogue classes with Strength, Vitality, Dexterity and Intelligence.
-- 11 gear slots (helmet, amulet, cape, armour, gloves, belt, boots, two rings, two hands) and 40 items. Gear shows on your character.
+- 11 gear slots (helmet, amulet, cape, armour, gloves, belt, boots, two rings, two hands) and 68 pieces of gear, some with elements, lifesteal, thorns or regeneration. Gear shows on your character, and enchanted gear glows.
+- 8 scrolls and 8 potions, unidentified until you use or identify them.
+- Experience levels (cap 30), auto-explore and auto-attack.
 - Inventory and character sheet with drag and drop and double-click.
 - The Ashen Halls: 10 procedurally generated floors with 8 layout styles (DCSS-inspired), themed set-pieces, and up and down stairs. Floors persist.
 - A Speed stat and weapon swing speeds, with an energy-based turn system.
@@ -83,6 +92,7 @@ SDL_VIDEODRIVER=dummy python -m pytest -q tests
 | `granth/data.py` | Classes, floors, biomes, monsters and items as plain data. Add content here. |
 | `granth/mapgen.py` | Level generation: 8 layout builders, vaults, connectivity, obstacles, decor, stairs. |
 | `granth/game.py` | Rules: stats, speed and time, combat, status effects, inventory, persistent floors, monster AI, FOV. No rendering. |
+| `granth/auto.py` | Auto-explore and auto-attack: picks your next step. |
 | `granth/inventory_ui.py` | Character sheet and bag screen. |
 | `granth/timeline.py` | Rewind, peek and save/load. |
 | `granth/sprites.py` | Placeholder pixel art generated in code, with gear drawn as layers. |

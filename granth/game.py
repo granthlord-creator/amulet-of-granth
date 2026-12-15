@@ -28,6 +28,9 @@ Actions are small tuples so they can be saved as JSON. Most take time:
     ("equip", inv_idx, slot)    wear an item from the bag (old item goes to the bag)
     ("unequip", slot, inv_idx)  take an item off into the bag (inv_idx -1 = first free)
     ("drop_slot", slot)         drop a worn item on the floor
+    ("use", inv_idx, *target)   read a scroll or drink a potion. Identify takes a
+                                bag index, Blink takes x, y. Without a target
+                                those two are wasted.
 Some are free (no time passes):
     ("inv_move", a, b)          rearrange the bag (swap two bag cells)
     ("slot_swap", a, b)         swap two worn items (both hands, both rings)
@@ -43,8 +46,9 @@ from dataclasses import dataclass, field
 import numpy as np
 import tcod
 
-from .data import (BIOME_INDEX, BIOMES, CLASSES, FIXED_LOOT, FLOORS, GROUPS, INVENTORY_SIZE, ITEMS, LAST_FLOOR,
-                   MONSTERS, NORMAL_SPEED, SLOTS, STATS)
+from .data import (BIOME_INDEX, BIOMES, CLASSES, CONSUMABLES, CONSUMABLES_PER_FLOOR, ELEMENTS, FIXED_LOOT, FLOORS,
+                   GROUPS, HP_PER_LEVEL, INVENTORY_SIZE, ITEMS, LAST_FLOOR, LEVEL_STATS, MAX_ENCHANT, MAX_LEVEL, MONSTERS, NORMAL_SPEED, POTION_LOOKS,
+                   SCROLL_SYLLABLES, SEAL_COLORS, SLOTS, STATS, STAT_NAMES, XP_TABLE, make_key, split_key)
 from .mapgen import STAIRS, STAIRS_UP, Level, generate_level
 
 Action = tuple
@@ -65,7 +69,22 @@ BASE_SAND = 3
 AWARE_RANGE = 7
 REGEN_EVERY = 20        # turns per 1 HP
 LOOT_PER_FLOOR = 2
-MONSTER_DROP_CHANCE = 0.05
+MONSTER_DROP_CHANCE = 0.05       # gear
+MONSTER_CONSUMABLE_CHANCE = 0.08  # a scroll or potion
+MONSTERS_FLOOR_1 = 10    # monsters on floor 1 (normal-sized map) ...
+MONSTERS_PER_FLOOR = 2   # ... and this many more on each floor after it
+FOG_TURNS = 12
+VENOM_POISON = 2
+VENOM_TURNS = 4
+STORM_CHANCE = 25
+STORM_DAMAGE = 6
+BUFFS = {
+    # buff: (display name, turns)
+    "haste": ("Hasted", 15),
+    "sloth": ("Slowed", 10),
+    "might": ("Mighty", 20),
+    "stoneskin": ("Stoneskin", 20),
+}
 POISON_TURNS = 5
 BLEED_TURNS = 6
 BLEED_PCT = 4           # % of max HP per stack per turn
@@ -91,7 +110,11 @@ class Entity:
     poison_t: int = 0     # turns left
     bleed: int = 0        # stacks
     bleed_t: int = 0
+    last_seen: tuple | None = None  # monsters: where they last saw you
+    buffs: dict[str, int] = field(default_factory=dict)  # buff -> turns left
     # Player only
+    xl: int = 1   # experience level
+    xp: int = 0
     cls: str = ""
     stats: dict[str, int] = field(default_factory=dict)
     equipment: dict[str, str] = field(default_factory=dict)  # slot -> item key
@@ -130,10 +153,16 @@ class Entity:
 def derived(p: Entity) -> dict:
     """All of the player's numbers, from class stats plus gear."""
     st = dict(p.stats)
-    gear_def = gear_hp = gear_elem = gear_sand = 0
-    weapons = []
+    gear_def = gear_hp = gear_elem = gear_sand = lifesteal = thorns = regen = 0
+    weapons = []  # (damage including enchantment, template)
+    procs = []    # elements on your weapons
     for key in p.equipment.values():
         it = ITEMS[key]
+        _, plus, elem = split_key(key)
+        elem = elem or it.element
+        lifesteal += it.lifesteal
+        thorns += it.thorns
+        regen += it.regen
         for s, v in it.stats.items():
             st[s] = st.get(s, 0) + v
         gear_def += it.defense
@@ -141,17 +170,31 @@ def derived(p: Entity) -> dict:
         gear_elem += it.elemental
         gear_sand += it.sand
         if it.kind == "weapon":
-            weapons.append(it)
-    weapons.sort(key=lambda w: w.attack, reverse=True)
+            weapons.append((it.attack + plus, it))
+        else:
+            gear_def += plus
+        if elem:
+            procs.append(elem)
+            gear_elem += 3 if elem == "fire" else 1
+    buffs = p.buffs
+    if "haste" in buffs:
+        st["spd"] = st.get("spd", NORMAL_SPEED) + 5
+    if "sloth" in buffs:
+        st["spd"] = st.get("spd", NORMAL_SPEED) - 4
+    if "stoneskin" in buffs:
+        gear_def += 4
+    weapons.sort(key=lambda w: w[0], reverse=True)
     # Best weapon counts fully, a second weapon adds half its damage.
-    weapon_dmg = (weapons[0].attack + sum(w.attack // 2 for w in weapons[1:])) if weapons else 1
-    attack_time = max((w.attack_time for w in weapons), default=100)  # the slowest weapon sets the pace
+    weapon_dmg = (weapons[0][0] + sum(a // 2 for a, _ in weapons[1:])) if weapons else 1
+    if "might" in buffs:
+        weapon_dmg += 3
+    attack_time = max((w.attack_time for _, w in weapons), default=100)  # the slowest weapon sets the pace
     strength, vit, dex, intel = (max(0, st.get(s, 0)) for s in ("str", "vit", "dex", "int"))
     spd = max(3, st.get("spd", NORMAL_SPEED))
     phys = weapon_dmg + strength // 2
     return {
         "str": strength, "vit": vit, "dex": dex, "int": intel, "spd": spd,
-        "max_hp": BASE_HP + HP_PER_VIT * vit + gear_hp,
+        "max_hp": BASE_HP + HP_PER_VIT * vit + HP_PER_LEVEL * (p.xl - 1) + gear_hp,
         "weapon": weapon_dmg,
         "attack_time": attack_time,
         "phys_min": phys, "phys_max": phys + 2,
@@ -160,6 +203,10 @@ def derived(p: Entity) -> dict:
         "crit": min(50, BASE_CRIT + dex),
         "dodge": min(40, dex * 3 // 2),
         "max_sand": BASE_SAND + gear_sand,
+        "procs": procs,
+        "lifesteal": lifesteal,
+        "thorns": thorns,
+        "regen_every": max(4, REGEN_EVERY // (1 + regen)),
     }
 
 
@@ -186,6 +233,19 @@ class GameState:
         self.visited: set[int] = set()
         self.cooldowns: dict[str, int] = {k: 0 for k in ABILITIES}
         self.messages: list[str] = []
+        # Scrolls and potions look different every run until you identify them.
+        self.known: set[str] = set()
+        self.appearance: dict[str, int] = {}
+        look_rng = random.Random(f"{seed}:looks")
+        scrolls = [k for k in CONSUMABLES if ITEMS[k].kind == "scroll"]
+        potions = [k for k in CONSUMABLES if ITEMS[k].kind == "potion"]
+        potion_looks = look_rng.sample(range(len(POTION_LOOKS)), len(potions))
+        # Scroll looks: the last digit picks the seal colour (all different), the rest the label.
+        scroll_looks = [seal + 10 * look_rng.randrange(1000)
+                        for seal in look_rng.sample(range(len(SEAL_COLORS)), len(scrolls))]
+        self.appearance.update(zip(potions, potion_looks))
+        self.appearance.update(zip(scrolls, scroll_looks))
+        self.fog: dict[tuple[int, int], int] = {}  # tile -> turns left
         c = CLASSES[cls]
         player = Entity(0, "player", "You", 0, 0, 1, 0, 0, 0, cls=cls, stats=dict(c.stats),
                         equipment=dict(c.gear), inventory=[None] * INVENTORY_SIZE)
@@ -239,7 +299,9 @@ class GameState:
                     taken.add(p)
                     fd.monsters.append(self._make_monster(member, n, p, len(fd.monsters) + 1))
 
-        count = max(8, min(22, np.count_nonzero(lvl.walkable) // 55))
+        # More monsters every floor; big maps get a few extra.
+        size = np.count_nonzero(lvl.walkable)
+        count = round((MONSTERS_FLOOR_1 + MONSTERS_PER_FLOOR * (n - 1)) * min(1.15, max(0.9, size / 1100)))
         keys, weights = zip(*spec.monsters)
         for p in far[:count]:
             spawn(rng.choices(keys, weights)[0], *p)
@@ -259,6 +321,9 @@ class GameState:
         for _ in range(LOOT_PER_FLOOR):
             if spots:
                 fd.items[spots.pop()] = self.random_loot(n, rng)
+        for _ in range(CONSUMABLES_PER_FLOOR):
+            if spots:
+                fd.items[spots.pop()] = self.random_consumable(n, rng)
 
     def _make_monster(self, key: str, floor: int, pos, eid: int) -> Entity:
         t = MONSTERS[key]
@@ -283,6 +348,7 @@ class GameState:
         for m in fd.monsters:
             m.energy = 0
         self.floor_items = fd.items
+        self.fog = {}
         first = n not in self.visited
         self.visited.add(n)
         self.log(f"Floor {n}: {fd.name}." if first else f"You return to floor {n}.")
@@ -291,9 +357,37 @@ class GameState:
 
     def random_loot(self, floor: int, rng: random.Random | None = None) -> str:
         rng = rng or self.rng
-        pool = [it for it in ITEMS.values() if not it.unique and it.min_floor <= floor]
+        pool = [it for it in ITEMS.values() if not it.unique and not it.consumable and it.min_floor <= floor]
         weights = [it.weight * (1 + it.min_floor) for it in pool]
         return rng.choices(pool, weights)[0].key
+
+    def random_consumable(self, floor: int, rng: random.Random | None = None) -> str:
+        rng = rng or self.rng
+        pool = [ITEMS[k] for k in CONSUMABLES if ITEMS[k].min_floor <= floor]
+        return rng.choices(pool, [it.weight for it in pool])[0].key
+
+    # ------------------------------------------------------------ item names
+    def is_known(self, key: str) -> bool:
+        it = ITEMS[key]
+        return not it.consumable or it.key in self.known
+
+    def item_name(self, key: str) -> str:
+        it = ITEMS[key]
+        if it.consumable:
+            if it.key in self.known:
+                return it.name
+            look = self.appearance[it.key]
+            if it.kind == "potion":
+                return f"{POTION_LOOKS[look][0]} Potion"
+            return f'Scroll labelled "{scroll_label(look)}"'
+        _, plus, elem = split_key(key)
+        name = it.name + (f" +{plus}" if plus else "")
+        return name + (f" of {ELEMENTS[elem][0]}" if elem else "")
+
+    def item_look(self, key: str) -> tuple[str, int]:
+        """What a scroll or potion looks like: (kind, appearance index). Used for its icon."""
+        it = ITEMS[key]
+        return it.kind, self.appearance[it.key]
 
     def drop_near(self, x: int, y: int, key: str) -> bool:
         """Put an item on the nearest free floor tile around (x, y)."""
@@ -332,8 +426,13 @@ class GameState:
 
     def update_fov(self) -> None:
         p = self.player
-        # radius=0 means unlimited: you see everything not behind walls or obstacles.
-        self.visible = tcod.map.compute_fov(self.level.transparent, (p.x, p.y), radius=0,
+        transparent = self.level.transparent
+        if self.fog:
+            transparent = transparent.copy()
+            for t in self.fog:
+                transparent[t] = False
+        # radius=0 means unlimited: you see everything not behind walls, obstacles or fog.
+        self.visible = tcod.map.compute_fov(transparent, (p.x, p.y), radius=0,
                                             light_walls=True,
                                             algorithm=tcod.constants.FOV_SYMMETRIC_SHADOWCAST)
 
@@ -353,8 +452,16 @@ class GameState:
                        for n, fd in sorted(self.floors.items()) if n != self.floor)
         return (self.time, self.floor, self.rng.getstate(),
                 tuple((e.x, e.y, e.hp, e.alive, e.aware, e.energy, e.poison, e.poison_t, e.bleed, e.bleed_t,
+                       e.last_seen, tuple(sorted(e.buffs.items())), e.xl, e.xp, tuple(sorted(e.stats.items())),
                        tuple(sorted(e.equipment.items())), tuple(e.inventory)) for e in self.entities),
-                tuple(sorted(self.floor_items.items())), tuple(sorted(self.cooldowns.items())), floors)
+                tuple(sorted(self.floor_items.items())), tuple(sorted(self.cooldowns.items())), floors,
+                tuple(sorted(self.known)), tuple(sorted(self.fog.items())))
+
+
+def scroll_label(look: int) -> str:
+    r = random.Random(look)
+    return " ".join("".join(r.choice(SCROLL_SYLLABLES) for _ in range(r.randint(1, 2))).upper()
+                    for _ in range(2))
 
 
 def new_game(seed: int, cls: str = "warrior") -> GameState:
@@ -375,10 +482,29 @@ def _kill(state: GameState, d: Entity, events: list) -> None:
         return
     state.kills += 1
     state.log(f"The {d.name} is slain!")
+    _gain_xp(state, round(d.template.xp * (1 + 0.1 * (state.floor - 1))), events)
     if state.rng.random() < MONSTER_DROP_CHANCE:
         key = state.random_loot(state.floor)
         if state.drop_near(d.x, d.y, key):
             events.append(("loot", d.x, d.y))
+    elif state.rng.random() < MONSTER_CONSUMABLE_CHANCE:
+        key = state.random_consumable(state.floor)
+        if state.drop_near(d.x, d.y, key):
+            events.append(("loot", d.x, d.y))
+
+
+def _gain_xp(state: GameState, amount: int, events: list) -> None:
+    p = state.player
+    p.xp += amount
+    while p.xl < MAX_LEVEL and p.xp >= XP_TABLE[p.xl + 1]:
+        p.xl += 1
+        stats = LEVEL_STATS.get(p.cls, ("vit",))
+        stat = stats[(p.xl - 2) % len(stats)]
+        p.stats[stat] = p.stats.get(stat, 0) + 1
+        gain = HP_PER_LEVEL + (HP_PER_VIT if stat == "vit" else 0)
+        p.hp += gain
+        events.append(("levelup", p.eid, p.xl, stat))
+        state.log(f"You reach level {p.xl}! +1 {STAT_NAMES[stat]}, +{gain} Max HP.")
 
 
 def _player_attack(state: GameState, p: Entity, d: Entity, events: list, mult: float = 1.0) -> None:
@@ -388,11 +514,28 @@ def _player_attack(state: GameState, p: Entity, d: Entity, events: list, mult: f
     elem = st["elemental"]
     if crit:
         phys, elem = phys * 2, elem * 2
+    procs = st["procs"]
+    if "storm" in procs and rng.random() * 100 < STORM_CHANCE:
+        elem += STORM_DAMAGE
+        events.append(("proc", d.eid, "storm"))
     d.hp -= phys + elem
     d.aware = True
+    d.last_seen = (p.x, p.y)
     events.append(("hit", p.eid, d.eid, phys + elem, crit, elem))
     extra = f" (+{elem} elemental)" if elem else ""
     state.log(f"You hit the {d.name} for {phys + elem}{extra}{' CRIT!' if crit else ''}.")
+    if st["lifesteal"] and p.hp < st["max_hp"]:
+        heal = min(st["max_hp"] - p.hp, max(1, (phys + elem) * st["lifesteal"] // 100))
+        p.hp += heal
+        events.append(("heal", p.eid, heal))
+    if d.hp > 0:
+        if "frost" in procs:
+            d.energy -= d.move_time // 2
+            events.append(("proc", d.eid, "frost"))
+        if "venom" in procs:
+            d.poison += VENOM_POISON
+            d.poison_t = VENOM_TURNS
+            events.append(("proc", d.eid, "venom"))
     if d.hp <= 0:
         _kill(state, d, events)
 
@@ -421,6 +564,12 @@ def _monster_attack(state: GameState, m: Entity, p: Entity, events: list) -> Non
         p.bleed_t = BLEED_TURNS
         events.append(("status", p.eid, "bleed", p.bleed))
         state.log(f"You are bleeding! ({bleed_damage(p)} per turn)")
+    if st["thorns"] and m.alive:
+        m.hp -= st["thorns"]
+        events.append(("dot", m.eid, st["thorns"], "thorns"))
+        if m.hp <= 0:
+            state.log(f"The {m.name} is torn apart by your thorns.")
+            _kill(state, m, events)
     if p.hp <= 0:
         _kill(state, p, events)
 
@@ -500,7 +649,7 @@ def perform(state: GameState, action: Action) -> list | None:
             return None
         if not state.drop_near(p.x, p.y, inv[i]):
             return None
-        state.log(f"You drop the {ITEMS[inv[i]].name}.")
+        state.log(f"You drop the {state.item_name(inv[i])}.")
         inv[i] = None
         return [("inv",)]
 
@@ -521,7 +670,7 @@ def perform(state: GameState, action: Action) -> list | None:
             p.x, p.y = tx, ty
             tile = state.level.tiles[tx, ty]
             if (tx, ty) in state.floor_items:
-                state.log(f"You see a {ITEMS[state.floor_items[(tx, ty)]].name} here. [G] to pick up.")
+                state.log(f"You see a {state.item_name(state.floor_items[(tx, ty)])} here. [G] to pick up.")
             elif tile == STAIRS:
                 state.log("Stairs lead down. [Enter] or click them to descend.")
             elif tile == STAIRS_UP:
@@ -540,7 +689,7 @@ def perform(state: GameState, action: Action) -> list | None:
         inv[i] = key
         del state.floor_items[(p.x, p.y)]
         events.append(("pickup", p.eid, key))
-        state.log(f"You pick up the {ITEMS[key].name}.")
+        state.log(f"You pick up the {state.item_name(key)}.")
 
     elif kind in ("stairs", "descend"):
         tile = state.level.tiles[p.x, p.y]
@@ -563,7 +712,7 @@ def perform(state: GameState, action: Action) -> list | None:
             return None
         _clamp_hp(p)
         events.append(("equip", p.eid, key))
-        state.log(f"You equip the {ITEMS[key].name}.")
+        state.log(f"You equip the {state.item_name(key)}.")
 
     elif kind == "unequip":
         slot, i = action[1], int(action[2])
@@ -576,7 +725,7 @@ def perform(state: GameState, action: Action) -> list | None:
         inv[i] = p.equipment.pop(slot)
         _clamp_hp(p)
         events.append(("unequip", p.eid, inv[i]))
-        state.log(f"You take off the {ITEMS[inv[i]].name}.")
+        state.log(f"You take off the {state.item_name(inv[i])}.")
 
     elif kind == "drop_slot":
         slot = action[1]
@@ -585,7 +734,11 @@ def perform(state: GameState, action: Action) -> list | None:
         key = p.equipment.pop(slot)
         _clamp_hp(p)
         events.append(("unequip", p.eid, key))
-        state.log(f"You drop the {ITEMS[key].name}.")
+        state.log(f"You drop the {state.item_name(key)}.")
+
+    elif kind == "use":
+        if not _use_item(state, p, action, events):
+            return None
 
     elif kind == "ability":
         name = action[1]
@@ -613,6 +766,135 @@ def perform(state: GameState, action: Action) -> list | None:
     return events
 
 
+def _use_item(state: GameState, p: Entity, action: Action, events: list) -> bool:
+    """Read a scroll or drink a potion. Returns False if the action is invalid."""
+    inv = p.inventory
+    i = int(action[1])
+    if not (0 <= i < len(inv)) or inv[i] is None or not ITEMS[inv[i]].consumable:
+        return False
+    key = inv[i]
+    target = action[2:]
+    lvl = state.level
+    # Check targets before using anything up: a bad target is just refused.
+    if key == "scroll_blink" and target:
+        tx, ty = int(target[0]), int(target[1])
+        if not (lvl.in_bounds(tx, ty) and state.visible[tx, ty] and lvl.walkable[tx, ty]
+                and state.blocker_at(tx, ty) is None and (tx, ty) != (p.x, p.y)):
+            return False
+    if key == "scroll_identify" and target:
+        j = int(target[0])
+        if not (0 <= j < len(inv)) or j == i or inv[j] is None or state.is_known(inv[j]):
+            return False
+    was_known = key in state.known
+    inv[i] = None
+    state.known.add(key)
+    name = ITEMS[key].name
+    verb = "read" if ITEMS[key].kind == "scroll" else "drink"
+    state.log(f"You {verb} the {name}." if was_known else f"You {verb} it. It was a {name}!")
+    events.append(("use", p.eid, key))
+
+    def main_weapon():
+        for s in ("hand1", "hand2"):
+            if s in p.equipment and ITEMS[p.equipment[s]].kind == "weapon":
+                return s
+        return None
+
+    if key == "scroll_enchant_weapon" or key == "scroll_enchantment":
+        s = main_weapon()
+        if s is None:
+            state.log("Your hands glow for a moment, but you hold no weapon.")
+            return True
+        base, plus, elem = split_key(p.equipment[s])
+        if key == "scroll_enchant_weapon":
+            if plus >= MAX_ENCHANT:
+                state.log("Your weapon can hold no more power.")
+                return True
+            plus += 1
+        else:
+            elem = state.rng.choice([e for e in ELEMENTS if e != elem])
+        p.equipment[s] = make_key(base, plus, elem)
+        events.append(("enchant", p.eid, elem or "plus"))
+        state.log(f"Your weapon is now: {state.item_name(p.equipment[s])}!")
+    elif key == "scroll_enchant_armor":
+        if "armor" not in p.equipment:
+            state.log("Your skin tingles. You wear no armor to enchant.")
+            return True
+        base, plus, elem = split_key(p.equipment["armor"])
+        if plus >= MAX_ENCHANT:
+            state.log("Your armor can hold no more power.")
+            return True
+        p.equipment["armor"] = make_key(base, plus + 1, elem)
+        events.append(("enchant", p.eid, "plus"))
+        state.log(f"Your armor is now: {state.item_name(p.equipment['armor'])}!")
+    elif key == "scroll_noise":
+        for m in state.monsters():
+            m.aware = True
+            m.last_seen = (p.x, p.y)
+        events.append(("noise", p.eid))
+        state.log("A deafening shriek echoes through the halls. Everything heard that.")
+    elif key == "scroll_fog":
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                t = (p.x + dx, p.y + dy)
+                if lvl.in_bounds(*t) and lvl.walkable[t]:
+                    state.fog[t] = FOG_TURNS
+        state.update_fov()
+        events.append(("fog", p.eid))
+        state.log("Thick fog billows out around you.")
+    elif key == "scroll_identify":
+        if not target:
+            state.log("You learn nothing new.")
+            return True
+        j = int(target[0])
+        state.known.add(ITEMS[inv[j]].key)
+        events.append(("identify", p.eid, inv[j]))
+        state.log(f"It is a {ITEMS[inv[j]].name}.")
+    elif key == "scroll_teleport":
+        spots = [(int(x), int(y)) for x, y in zip(*np.nonzero(lvl.walkable))]
+        spots = [t for t in spots if state.blocker_at(*t) is None and lvl.tiles[t] not in (STAIRS, STAIRS_UP)
+                 and max(abs(t[0] - p.x), abs(t[1] - p.y)) > 10]
+        if spots:
+            events.append(("teleport", p.eid, p.x, p.y))
+            p.x, p.y = spots[state.rng.randrange(len(spots))]
+            state.update_fov()
+            state.log("Space folds around you. You are somewhere else.")
+    elif key == "scroll_blink":
+        if not target:
+            state.log("The scroll crumbles. You didn't pick a spot.")
+            return True
+        events.append(("teleport", p.eid, p.x, p.y))
+        p.x, p.y = int(target[0]), int(target[1])
+        state.update_fov()
+        state.log("You blink.")
+    elif key == "potion_healing":
+        heal = min(p.max_hp - p.hp, max(1, p.max_hp // 2))
+        p.hp += heal
+        p.poison = p.poison_t = 0
+        events.append(("heal", p.eid, heal))
+    elif key == "potion_purity":
+        heal = min(p.max_hp - p.hp, max(1, p.max_hp // 5))
+        p.hp += heal
+        p.poison = p.poison_t = p.bleed = p.bleed_t = 0
+        events.append(("heal", p.eid, heal))
+        state.log("You feel clean.")
+    elif key in ("potion_haste", "potion_might", "potion_stoneskin", "potion_sloth"):
+        buff = key.split("_", 1)[1]
+        p.buffs[buff] = BUFFS[buff][1]
+        events.append(("status", p.eid, buff, BUFFS[buff][1]))
+        state.log(f"{BUFFS[buff][0]} for {BUFFS[buff][1]} turns.")
+    elif key == "potion_fortitude":
+        p.stats["vit"] = p.stats.get("vit", 0) + 1
+        p.hp += HP_PER_VIT
+        events.append(("heal", p.eid, HP_PER_VIT))
+        state.log("You feel tougher. +1 Vitality, for good.")
+    elif key == "potion_poison":
+        p.poison += 4
+        p.poison_t = POISON_TURNS
+        events.append(("status", p.eid, "poison", p.poison))
+        state.log("Ugh! It was poison.")
+    return True
+
+
 def _advance(state: GameState, cost: int, events: list) -> None:
     """Let `cost` time units pass: status effects tick, monsters spend energy."""
     p = state.player
@@ -629,6 +911,7 @@ def _advance(state: GameState, cost: int, events: list) -> None:
         if not m.aware:
             if state.visible[m.x, m.y] and chebyshev(m, p) <= AWARE_RANGE:
                 m.aware = True
+                m.last_seen = (p.x, p.y)
                 events.append(("notice", m.eid))
             else:
                 m.energy = min(m.energy, m.move_time)
@@ -651,6 +934,28 @@ def _tick(state: GameState, events: list) -> None:
     state.ticks += 1
     for k in state.cooldowns:
         state.cooldowns[k] = max(0, state.cooldowns[k] - 1)
+    for b in list(p.buffs):
+        p.buffs[b] -= 1
+        if p.buffs[b] <= 0:
+            del p.buffs[b]
+            state.log(f"You are no longer {BUFFS[b][0].lower()}.")
+    if state.fog:
+        for t in list(state.fog):
+            state.fog[t] -= 1
+            if state.fog[t] <= 0:
+                del state.fog[t]
+        if not state.fog:
+            state.log("The fog clears.")
+        state.update_fov()
+    for m in state.monsters():
+        if m.poison_t > 0:
+            m.hp -= m.poison
+            m.poison_t -= 1
+            events.append(("dot", m.eid, m.poison, "poison"))
+            if m.poison_t == 0:
+                m.poison = 0
+            if m.hp <= 0:
+                _kill(state, m, events)
     if p.poison_t > 0:
         dmg = p.poison
         p.hp -= dmg
@@ -671,7 +976,7 @@ def _tick(state: GameState, events: list) -> None:
         state.log("You succumb to your wounds.")
         _kill(state, p, events)
         return
-    if state.ticks % REGEN_EVERY == 0 and p.hp < p.max_hp and not p.poison_t and not p.bleed_t:
+    if state.ticks % derived(p)["regen_every"] == 0 and p.hp < p.max_hp and not p.poison_t and not p.bleed_t:
         p.hp += 1
 
 
@@ -680,11 +985,20 @@ def _monster_act(state: GameState, m: Entity, events: list) -> None:
     if chebyshev(m, p) <= 1:
         _monster_attack(state, m, p, events)
         return
+    # Chase you while it can see you; otherwise go to where it last saw you,
+    # and give up if you're not there.
+    if state.visible[m.x, m.y]:
+        m.last_seen = (p.x, p.y)
+    goal = m.last_seen or (p.x, p.y)
+    if (m.x, m.y) == goal:
+        m.aware = False
+        m.last_seen = None
+        return
     cost = state.level.walkable.astype(np.int8)
     for o in state.monsters():
         if o is not m:
             cost[o.x, o.y] = 0
-    path = tcod.path.AStar(cost, diagonal=1.41).get_path(m.x, m.y, p.x, p.y)
+    path = tcod.path.AStar(cost, diagonal=1.41).get_path(m.x, m.y, *goal)
     if path:
         nx, ny = path[0]
         if state.blocker_at(nx, ny) is None:

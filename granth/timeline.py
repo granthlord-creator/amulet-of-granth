@@ -25,7 +25,7 @@ from pathlib import Path
 
 from .game import FREE_ACTIONS, GameState, new_game, perform
 
-SAVE_VERSION = 3
+SAVE_VERSION = 4
 
 
 class Timeline:
