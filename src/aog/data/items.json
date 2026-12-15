@@ -1,0 +1,822 @@
+[
+  {
+    "key": "rusty_sword",
+    "name": "Rusty Sword",
+    "kind": "weapon",
+    "style": "sword",
+    "color": [170, 120, 90],
+    "attack": 3
+  },
+  {
+    "key": "dagger",
+    "name": "Dagger",
+    "kind": "weapon",
+    "style": "dagger",
+    "color": [200, 200, 210],
+    "attack": 2,
+    "attack_time": 75,
+    "stats": {"dex": 1}
+  },
+  {
+    "key": "flanged_mace",
+    "name": "Flanged Mace",
+    "kind": "weapon",
+    "style": "mace",
+    "color": [170, 170, 180],
+    "attack": 4,
+    "defense": 1,
+    "attack_time": 110,
+    "min_floor": 2
+  },
+  {
+    "key": "war_axe",
+    "name": "War Axe",
+    "kind": "weapon",
+    "style": "axe",
+    "color": [190, 195, 205],
+    "attack": 5,
+    "attack_time": 110,
+    "min_floor": 3
+  },
+  {
+    "key": "ember_blade",
+    "name": "Ember Blade",
+    "kind": "weapon",
+    "style": "sword",
+    "color": [255, 120, 40],
+    "attack": 4,
+    "elemental": 3,
+    "min_floor": 5
+  },
+  {
+    "key": "assassin_kris",
+    "name": "Assassin's Kris",
+    "kind": "weapon",
+    "style": "dagger",
+    "color": [150, 90, 200],
+    "attack": 3,
+    "attack_time": 70,
+    "stats": {"dex": 3},
+    "min_floor": 6
+  },
+  {
+    "key": "greatsword",
+    "name": "Greatsword",
+    "kind": "weapon",
+    "style": "greatsword",
+    "color": [200, 205, 215],
+    "attack": 8,
+    "attack_time": 150,
+    "two_handed": true,
+    "min_floor": 3,
+    "weight": 6
+  },
+  {
+    "key": "warhammer",
+    "name": "Warhammer",
+    "kind": "weapon",
+    "style": "warhammer",
+    "color": [150, 150, 160],
+    "attack": 10,
+    "attack_time": 170,
+    "two_handed": true,
+    "min_floor": 5,
+    "weight": 5
+  },
+  {
+    "key": "ashbringer",
+    "name": "Ashbringer",
+    "kind": "weapon",
+    "style": "greataxe",
+    "color": [240, 90, 60],
+    "attack": 12,
+    "elemental": 3,
+    "attack_time": 160,
+    "two_handed": true,
+    "stats": {"str": 2},
+    "min_floor": 8,
+    "weight": 3
+  },
+  {
+    "key": "bone_club",
+    "name": "Bone Club",
+    "kind": "weapon",
+    "style": "mace",
+    "color": [225, 220, 200],
+    "attack": 3,
+    "attack_time": 90
+  },
+  {
+    "key": "parrying_dagger",
+    "name": "Parrying Dagger",
+    "kind": "weapon",
+    "style": "dagger",
+    "color": [170, 180, 200],
+    "attack": 1,
+    "defense": 1,
+    "attack_time": 75,
+    "stats": {"dex": 2},
+    "min_floor": 2
+  },
+  {
+    "key": "viper_fang",
+    "name": "Viper Fang",
+    "kind": "weapon",
+    "style": "dagger",
+    "color": [120, 220, 90],
+    "attack": 3,
+    "attack_time": 75,
+    "min_floor": 4,
+    "weight": 6,
+    "element": "venom"
+  },
+  {
+    "key": "frostbite",
+    "name": "Frostbite",
+    "kind": "weapon",
+    "style": "sword",
+    "color": [130, 200, 255],
+    "attack": 4,
+    "min_floor": 4,
+    "weight": 6,
+    "element": "frost"
+  },
+  {
+    "key": "bloodletter",
+    "name": "Bloodletter",
+    "kind": "weapon",
+    "style": "axe",
+    "color": [180, 30, 40],
+    "attack": 5,
+    "attack_time": 110,
+    "min_floor": 5,
+    "weight": 6,
+    "lifesteal": 20
+  },
+  {
+    "key": "stormcaller",
+    "name": "Stormcaller",
+    "kind": "weapon",
+    "style": "mace",
+    "color": [240, 230, 120],
+    "attack": 5,
+    "attack_time": 110,
+    "min_floor": 6,
+    "weight": 5,
+    "element": "storm"
+  },
+  {
+    "key": "executioner_axe",
+    "name": "Executioner's Axe",
+    "kind": "weapon",
+    "style": "greataxe",
+    "color": [120, 120, 130],
+    "attack": 11,
+    "attack_time": 150,
+    "two_handed": true,
+    "stats": {"dex": 2},
+    "min_floor": 6,
+    "weight": 4
+  },
+  {
+    "key": "buckler",
+    "name": "Buckler",
+    "kind": "offhand",
+    "style": "buckler",
+    "color": [130, 90, 50],
+    "defense": 1
+  },
+  {
+    "key": "kite_shield",
+    "name": "Kite Shield",
+    "kind": "offhand",
+    "style": "kite",
+    "color": [60, 80, 150],
+    "defense": 2,
+    "min_floor": 3
+  },
+  {
+    "key": "ash_tome",
+    "name": "Ashen Tome",
+    "kind": "offhand",
+    "style": "tome",
+    "color": [120, 40, 40],
+    "elemental": 2,
+    "stats": {"int": 3},
+    "min_floor": 4
+  },
+  {
+    "key": "tower_shield",
+    "name": "Tower Shield",
+    "kind": "offhand",
+    "style": "tower",
+    "color": [110, 110, 120],
+    "defense": 4,
+    "stats": {"vit": 2, "spd": -1},
+    "min_floor": 7
+  },
+  {
+    "key": "spiked_shield",
+    "name": "Spiked Shield",
+    "kind": "offhand",
+    "style": "kite",
+    "color": [120, 90, 70],
+    "defense": 2,
+    "min_floor": 4,
+    "thorns": 2
+  },
+  {
+    "key": "jerkin",
+    "name": "Padded Jerkin",
+    "kind": "armor",
+    "style": "cloth",
+    "color": [130, 95, 60],
+    "defense": 1
+  },
+  {
+    "key": "worn_leathers",
+    "name": "Worn Leathers",
+    "kind": "armor",
+    "style": "cloth",
+    "color": [95, 70, 45],
+    "defense": 1,
+    "stats": {"dex": 1}
+  },
+  {
+    "key": "chainmail",
+    "name": "Chainmail",
+    "kind": "armor",
+    "style": "chain",
+    "color": [150, 155, 165],
+    "defense": 3,
+    "max_hp": 4,
+    "min_floor": 2
+  },
+  {
+    "key": "cultist_robe",
+    "name": "Cultist Robe",
+    "kind": "armor",
+    "style": "robe",
+    "color": [90, 40, 110],
+    "defense": 1,
+    "stats": {"int": 3},
+    "min_floor": 4
+  },
+  {
+    "key": "plate",
+    "name": "Knight's Plate",
+    "kind": "armor",
+    "style": "plate",
+    "color": [200, 205, 215],
+    "defense": 5,
+    "stats": {"spd": -1},
+    "min_floor": 6
+  },
+  {
+    "key": "shadow_leathers",
+    "name": "Shadow Leathers",
+    "kind": "armor",
+    "style": "cloth",
+    "color": [50, 45, 60],
+    "defense": 2,
+    "stats": {"dex": 3, "spd": 1},
+    "min_floor": 6,
+    "weight": 6
+  },
+  {
+    "key": "blood_hauberk",
+    "name": "Bloodsoaked Hauberk",
+    "kind": "armor",
+    "style": "chain",
+    "color": [140, 60, 60],
+    "defense": 3,
+    "min_floor": 7,
+    "weight": 5,
+    "lifesteal": 10
+  },
+  {
+    "key": "thornmail",
+    "name": "Thornmail",
+    "kind": "armor",
+    "style": "plate",
+    "color": [110, 130, 90],
+    "defense": 4,
+    "stats": {"spd": -1},
+    "min_floor": 8,
+    "weight": 4,
+    "thorns": 3
+  },
+  {
+    "key": "leather_hood",
+    "name": "Leather Hood",
+    "kind": "helmet",
+    "style": "hood",
+    "color": [80, 60, 40],
+    "stats": {"dex": 1}
+  },
+  {
+    "key": "iron_cap",
+    "name": "Iron Cap",
+    "kind": "helmet",
+    "style": "cap",
+    "color": [140, 145, 155],
+    "defense": 1
+  },
+  {
+    "key": "great_helm",
+    "name": "Great Helm",
+    "kind": "helmet",
+    "style": "greathelm",
+    "color": [170, 175, 185],
+    "defense": 2,
+    "stats": {"vit": 1},
+    "min_floor": 5
+  },
+  {
+    "key": "horned_helm",
+    "name": "Warden's Horned Helm",
+    "kind": "helmet",
+    "style": "horned",
+    "color": [140, 145, 155],
+    "defense": 2,
+    "max_hp": 6,
+    "stats": {"vit": 2},
+    "min_floor": 5,
+    "unique": true
+  },
+  {
+    "key": "cultist_cowl",
+    "name": "Cultist Cowl",
+    "kind": "helmet",
+    "style": "hood",
+    "color": [90, 40, 110],
+    "elemental": 1,
+    "stats": {"int": 2},
+    "min_floor": 4
+  },
+  {
+    "key": "skull_helm",
+    "name": "Skull Helm",
+    "kind": "helmet",
+    "style": "cap",
+    "color": [225, 220, 200],
+    "defense": 1,
+    "stats": {"str": 2},
+    "min_floor": 6
+  },
+  {
+    "key": "leather_boots",
+    "name": "Leather Boots",
+    "kind": "boots",
+    "style": "boots",
+    "color": [100, 70, 45],
+    "defense": 1
+  },
+  {
+    "key": "swift_boots",
+    "name": "Swift Boots",
+    "kind": "boots",
+    "style": "boots",
+    "color": [60, 110, 70],
+    "stats": {"spd": 1, "dex": 1},
+    "min_floor": 3
+  },
+  {
+    "key": "iron_greaves",
+    "name": "Iron Greaves",
+    "kind": "boots",
+    "style": "boots",
+    "color": [150, 155, 165],
+    "defense": 2,
+    "min_floor": 4
+  },
+  {
+    "key": "boots_of_haste",
+    "name": "Boots of Haste",
+    "kind": "boots",
+    "style": "boots",
+    "color": [230, 200, 90],
+    "stats": {"spd": 3},
+    "min_floor": 7,
+    "weight": 3
+  },
+  {
+    "key": "sabatons",
+    "name": "Sabatons",
+    "kind": "boots",
+    "style": "boots",
+    "color": [180, 185, 195],
+    "defense": 3,
+    "stats": {"spd": -1},
+    "min_floor": 6
+  },
+  {
+    "key": "cloth_wraps",
+    "name": "Cloth Wraps",
+    "kind": "gloves",
+    "style": "gloves",
+    "color": [200, 190, 160],
+    "stats": {"str": 1}
+  },
+  {
+    "key": "gauntlets",
+    "name": "Gauntlets",
+    "kind": "gloves",
+    "style": "gloves",
+    "color": [150, 155, 165],
+    "defense": 1,
+    "stats": {"str": 1},
+    "min_floor": 3
+  },
+  {
+    "key": "cinder_gloves",
+    "name": "Cinder Gloves",
+    "kind": "gloves",
+    "style": "gloves",
+    "color": [230, 100, 40],
+    "elemental": 2,
+    "min_floor": 5
+  },
+  {
+    "key": "stranglers_grips",
+    "name": "Strangler's Grips",
+    "kind": "gloves",
+    "style": "gloves",
+    "color": [60, 50, 60],
+    "stats": {"dex": 2, "str": 1},
+    "min_floor": 4
+  },
+  {
+    "key": "leech_gauntlets",
+    "name": "Leech Gauntlets",
+    "kind": "gloves",
+    "style": "gloves",
+    "color": [120, 40, 50],
+    "defense": 1,
+    "stats": {"str": 1},
+    "min_floor": 6,
+    "lifesteal": 5
+  },
+  {
+    "key": "copper_ring",
+    "name": "Copper Ring",
+    "kind": "ring",
+    "style": "ring",
+    "color": [200, 120, 60],
+    "stats": {"str": 1}
+  },
+  {
+    "key": "ring_of_vigor",
+    "name": "Ring of Vigor",
+    "kind": "ring",
+    "style": "ring",
+    "color": [200, 60, 60],
+    "stats": {"vit": 2},
+    "min_floor": 2
+  },
+  {
+    "key": "ring_of_embers",
+    "name": "Ring of Embers",
+    "kind": "ring",
+    "style": "ring",
+    "color": [255, 140, 40],
+    "elemental": 1,
+    "stats": {"int": 2},
+    "min_floor": 4
+  },
+  {
+    "key": "ring_of_shadows",
+    "name": "Ring of Shadows",
+    "kind": "ring",
+    "style": "ring",
+    "color": [90, 80, 120],
+    "stats": {"dex": 3},
+    "min_floor": 5
+  },
+  {
+    "key": "ring_borrowed_time",
+    "name": "Ring of Borrowed Time",
+    "kind": "ring",
+    "style": "ring",
+    "color": [120, 210, 255],
+    "sand": 1,
+    "min_floor": 7,
+    "weight": 3
+  },
+  {
+    "key": "ring_of_thorns",
+    "name": "Ring of Thorns",
+    "kind": "ring",
+    "style": "ring",
+    "color": [110, 150, 80],
+    "min_floor": 3,
+    "thorns": 2
+  },
+  {
+    "key": "ring_of_regen",
+    "name": "Ring of Regeneration",
+    "kind": "ring",
+    "style": "ring",
+    "color": [90, 220, 120],
+    "min_floor": 4,
+    "regen": 1
+  },
+  {
+    "key": "ring_of_haste",
+    "name": "Ring of Haste",
+    "kind": "ring",
+    "style": "ring",
+    "color": [230, 220, 120],
+    "stats": {"spd": 1},
+    "min_floor": 6,
+    "weight": 6
+  },
+  {
+    "key": "band_of_the_bear",
+    "name": "Band of the Bear",
+    "kind": "ring",
+    "style": "ring",
+    "color": [130, 90, 50],
+    "stats": {"vit": 3, "str": 1},
+    "min_floor": 7,
+    "weight": 5
+  },
+  {
+    "key": "bone_charm",
+    "name": "Bone Charm",
+    "kind": "amulet",
+    "style": "amulet",
+    "color": [225, 220, 200],
+    "stats": {"vit": 1}
+  },
+  {
+    "key": "focus_amulet",
+    "name": "Amulet of Focus",
+    "kind": "amulet",
+    "style": "amulet",
+    "color": [80, 160, 255],
+    "stats": {"int": 2, "dex": 1},
+    "min_floor": 3
+  },
+  {
+    "key": "chrono_hourglass",
+    "name": "Chronomancer's Hourglass",
+    "kind": "amulet",
+    "style": "hourglass",
+    "color": [240, 200, 90],
+    "sand": 2,
+    "stats": {"int": 2},
+    "min_floor": 8,
+    "unique": true
+  },
+  {
+    "key": "vampire_amulet",
+    "name": "Amulet of Vampirism",
+    "kind": "amulet",
+    "style": "amulet",
+    "color": [170, 20, 40],
+    "min_floor": 6,
+    "weight": 5,
+    "lifesteal": 10
+  },
+  {
+    "key": "troll_heart",
+    "name": "Troll Heart",
+    "kind": "amulet",
+    "style": "amulet",
+    "color": [90, 140, 60],
+    "stats": {"vit": 2},
+    "min_floor": 8,
+    "weight": 3,
+    "regen": 2
+  },
+  {
+    "key": "tattered_cloak",
+    "name": "Tattered Cloak",
+    "kind": "cape",
+    "style": "cape",
+    "color": [90, 80, 70],
+    "defense": 1
+  },
+  {
+    "key": "travelers_cape",
+    "name": "Traveler's Cape",
+    "kind": "cape",
+    "style": "cape",
+    "color": [60, 90, 60],
+    "stats": {"dex": 1},
+    "min_floor": 2
+  },
+  {
+    "key": "ashen_mantle",
+    "name": "Ashen Mantle",
+    "kind": "cape",
+    "style": "cape",
+    "color": [70, 60, 60],
+    "defense": 2,
+    "stats": {"int": 2},
+    "min_floor": 5
+  },
+  {
+    "key": "cloak_of_thorns",
+    "name": "Cloak of Thorns",
+    "kind": "cape",
+    "style": "cape",
+    "color": [80, 100, 60],
+    "defense": 1,
+    "min_floor": 4,
+    "thorns": 2
+  },
+  {
+    "key": "smoke_shroud",
+    "name": "Shroud of Smoke",
+    "kind": "cape",
+    "style": "cape",
+    "color": [120, 120, 130],
+    "stats": {"dex": 2, "spd": 1},
+    "min_floor": 7,
+    "weight": 5
+  },
+  {
+    "key": "rope_belt",
+    "name": "Rope Belt",
+    "kind": "belt",
+    "style": "belt",
+    "color": [170, 150, 100],
+    "stats": {"vit": 1}
+  },
+  {
+    "key": "studded_belt",
+    "name": "Studded Belt",
+    "kind": "belt",
+    "style": "belt",
+    "color": [90, 60, 40],
+    "defense": 1,
+    "stats": {"str": 1},
+    "min_floor": 3
+  },
+  {
+    "key": "girdle_of_might",
+    "name": "Girdle of Might",
+    "kind": "belt",
+    "style": "belt",
+    "color": [160, 40, 40],
+    "stats": {"str": 3, "vit": 1},
+    "min_floor": 6
+  },
+  {
+    "key": "wolf_belt",
+    "name": "Wolfhide Belt",
+    "kind": "belt",
+    "style": "belt",
+    "color": [130, 120, 110],
+    "stats": {"spd": 1, "dex": 1},
+    "min_floor": 5
+  },
+  {
+    "key": "scroll_enchant_weapon",
+    "name": "Scroll of Enchant Weapon",
+    "kind": "scroll",
+    "style": "scroll",
+    "color": [220, 200, 150],
+    "weight": 8,
+    "desc": "Your main weapon gains +1 damage (up to +5)."
+  },
+  {
+    "key": "scroll_enchant_armor",
+    "name": "Scroll of Enchant Armor",
+    "kind": "scroll",
+    "style": "scroll",
+    "color": [220, 200, 150],
+    "weight": 8,
+    "desc": "Your body armor gains +1 Defense (up to +5)."
+  },
+  {
+    "key": "scroll_enchantment",
+    "name": "Scroll of Enchantment",
+    "kind": "scroll",
+    "style": "scroll",
+    "color": [220, 200, 150],
+    "min_floor": 2,
+    "weight": 4,
+    "desc": "Imbues your main weapon with a random element: Fire, Frost, Venom or Storm."
+  },
+  {
+    "key": "scroll_noise",
+    "name": "Scroll of Noise",
+    "kind": "scroll",
+    "style": "scroll",
+    "color": [220, 200, 150],
+    "weight": 7,
+    "desc": "A deafening shriek. Every monster on the floor comes looking for you."
+  },
+  {
+    "key": "scroll_fog",
+    "name": "Scroll of Fog",
+    "kind": "scroll",
+    "style": "scroll",
+    "color": [220, 200, 150],
+    "weight": 7,
+    "desc": "Thick fog fills the 3x3 area around you for 12 turns. Nothing sees in or out."
+  },
+  {
+    "key": "scroll_identify",
+    "name": "Scroll of Identify",
+    "kind": "scroll",
+    "style": "scroll",
+    "color": [220, 200, 150],
+    "weight": 12,
+    "desc": "Choose an unknown scroll or potion in your bag and learn what it is."
+  },
+  {
+    "key": "scroll_teleport",
+    "name": "Scroll of Teleportation",
+    "kind": "scroll",
+    "style": "scroll",
+    "color": [220, 200, 150],
+    "weight": 7,
+    "desc": "Teleports you to a random spot on this floor."
+  },
+  {
+    "key": "scroll_blink",
+    "name": "Scroll of Blink",
+    "kind": "scroll",
+    "style": "scroll",
+    "color": [220, 200, 150],
+    "weight": 6,
+    "desc": "Teleport to any spot you can see. Click where to go."
+  },
+  {
+    "key": "potion_healing",
+    "name": "Potion of Healing",
+    "kind": "potion",
+    "style": "potion",
+    "color": [230, 60, 60],
+    "weight": 12,
+    "desc": "Heals half your max HP and cures poison."
+  },
+  {
+    "key": "potion_purity",
+    "name": "Potion of Purity",
+    "kind": "potion",
+    "style": "potion",
+    "color": [230, 60, 60],
+    "weight": 7,
+    "desc": "Cures poison and bleeding and heals a little."
+  },
+  {
+    "key": "potion_haste",
+    "name": "Potion of Haste",
+    "kind": "potion",
+    "style": "potion",
+    "color": [230, 60, 60],
+    "weight": 6,
+    "desc": "+5 Speed for 15 turns."
+  },
+  {
+    "key": "potion_might",
+    "name": "Potion of Might",
+    "kind": "potion",
+    "style": "potion",
+    "color": [230, 60, 60],
+    "weight": 6,
+    "desc": "+3 weapon damage for 20 turns."
+  },
+  {
+    "key": "potion_stoneskin",
+    "name": "Potion of Stoneskin",
+    "kind": "potion",
+    "style": "potion",
+    "color": [230, 60, 60],
+    "weight": 6,
+    "desc": "+4 Defense for 20 turns."
+  },
+  {
+    "key": "potion_fortitude",
+    "name": "Potion of Fortitude",
+    "kind": "potion",
+    "style": "potion",
+    "color": [230, 60, 60],
+    "min_floor": 3,
+    "weight": 2,
+    "desc": "Permanently +1 Vitality."
+  },
+  {
+    "key": "potion_poison",
+    "name": "Potion of Poison",
+    "kind": "potion",
+    "style": "potion",
+    "color": [230, 60, 60],
+    "weight": 5,
+    "desc": "Bad! Poisons you (4 damage per turn for 5 turns)."
+  },
+  {
+    "key": "potion_sloth",
+    "name": "Potion of Sloth",
+    "kind": "potion",
+    "style": "potion",
+    "color": [230, 60, 60],
+    "weight": 4,
+    "desc": "Bad! -4 Speed for 10 turns."
+  }
+]

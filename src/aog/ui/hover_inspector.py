@@ -1,0 +1,87 @@
+"""
+Classes or Structs:
+    HoverInspector: Describes the monster, item or stairs under the mouse.
+
+Purpose:
+    This module lets the player learn about the world by pointing at it.
+    Monsters show their health, attack, defence, speed and any special danger.
+    Items show their full description and stairs explain how to use them.
+
+Description:
+    HoverInspector converts the mouse position to a tile with the Camera.
+    It outlines the hovered tile and draws a Tooltip or a short label.
+    It is skipped over the hotbar and while the inventory is open.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import pygame
+
+from aog.ecs.world import World
+from aog.rendering.camera import Camera
+from aog.rendering.constants import GREY, RED, TILE, WHITE
+from aog.rendering.text_renderer import TextRenderer
+from aog.systems.game_rules import GameRules
+from aog.ui.item_describer import ItemDescriber
+from aog.ui.tooltip import Line, Tooltip
+from aog.world.tile_type import TileType
+
+STAIR_LABELS = {
+    TileType.STAIRS_DOWN: "Stairs down (stand on them and press Enter)",
+    TileType.STAIRS_UP: "Stairs up (stand on them and press Enter)",
+}
+
+
+class HoverInspector:
+    def __init__(self, text: TextRenderer, tooltip: Tooltip, describer: ItemDescriber) -> None:
+        self._text = text
+        self._tooltip = tooltip
+        self._describer = describer
+
+    def draw(
+        self,
+        screen: pygame.Surface,
+        world: World,
+        rules: GameRules,
+        explored: np.ndarray,
+        camera: Camera,
+        offset: tuple[int, int],
+        mouse: tuple[int, int],
+    ) -> None:
+        tx, ty = camera.screen_to_tile(*mouse)
+        if not world.game_map.in_bounds(tx, ty) or not explored[tx, ty]:
+            return
+        ox, oy = offset
+        pygame.draw.rect(
+            screen, (255, 255, 255), pygame.Rect(tx * TILE + ox, ty * TILE + oy, TILE, TILE), 1
+        )
+        anchor = (mouse[0] + 16, mouse[1] + 12)
+        monster = world.blocker_at(tx, ty)
+        if monster is not None and not monster.is_player and world.visible[tx, ty]:
+            self._tooltip.draw(screen, self._monster_lines(world, rules, monster.eid), anchor)
+        elif (tx, ty) in world.floor_items:
+            self._tooltip.draw(
+                screen, self._describer.lines(world, world.floor_items[(tx, ty)]), anchor
+            )
+        else:
+            label = STAIR_LABELS.get(world.game_map.tile_at(tx, ty))
+            if label:
+                self._text.draw(screen, label, anchor, WHITE, 22)
+
+    @staticmethod
+    def _monster_lines(world: World, rules: GameRules, eid: int) -> list[Line]:
+        monster = world.entity(eid)
+        template = rules.content.monsters[monster.monster.kind]
+        lines: list[Line] = [
+            (monster.name, RED if template.desc else WHITE),
+            (
+                f"HP {monster.health.hp}/{rules.stats.max_hp(monster)}   "
+                f"ATK {monster.combat.base_attack}   "
+                f"DEF {monster.combat.base_defense}   Speed {template.speed}",
+                WHITE,
+            ),
+        ]
+        if template.desc:
+            lines.append((template.desc, GREY))
+        return lines

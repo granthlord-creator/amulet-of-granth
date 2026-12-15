@@ -1,0 +1,92 @@
+[
+  {
+    "key": "ashen",
+    "name": "Ashen Halls",
+    "theme": "A burned-out fortress, choked with ash and old bones.",
+    "floor": [62, 54, 52],
+    "wall": [96, 72, 66],
+    "obstacle": "pillar",
+    "obstacle_density": 0.03,
+    "layouts": [
+      {
+        "name": "rooms",
+        "weight": 30,
+        "min_floor": 1,
+        "max_floor": 10
+      },
+      {
+        "name": "roguey",
+        "weight": 20,
+        "min_floor": 1,
+        "max_floor": 10
+      },
+      {
+        "name": "tunnels",
+        "weight": 10,
+        "min_floor": 2,
+        "max_floor": 10
+      },
+      {
+        "name": "caves",
+        "weight": 10,
+        "min_floor": 3,
+        "max_floor": 10
+      },
+      {
+        "name": "city",
+        "weight": 10,
+        "min_floor": 3,
+        "max_floor": 10
+      },
+      {
+        "name": "hall",
+        "weight": 8,
+        "min_floor": 4,
+        "max_floor": 10
+      },
+      {
+        "name": "cross",
+        "weight": 6,
+        "min_floor": 4,
+        "max_floor": 10
+      },
+      {
+        "name": "maze",
+        "weight": 10,
+        "min_floor": 5,
+        "max_floor": 10
+      }
+    ],
+    "layout_names": {
+      "rooms": "Scorched Chambers",
+      "roguey": "Old Garrison",
+      "tunnels": "Collapsed Tunnels",
+      "caves": "Smoke Caverns",
+      "city": "Ruined Ward",
+      "hall": "Great Hall of Cinders",
+      "cross": "Crossroads of Ash",
+      "maze": "The Ash Labyrinth"
+    },
+    "vaults": ["ash_shrine", "crypt", "barracks", "colonnade", "altar_of_cinders", "bone_pit"],
+    "decor": [1, 1, 2, 3, 4],
+    "decor_density": 0.05
+  },
+  {
+    "key": "barrows",
+    "name": "Mossy Barrows",
+    "theme": "",
+    "floor": [58, 66, 44],
+    "wall": [74, 86, 60],
+    "obstacle": "tree",
+    "obstacle_density": 0.06
+  },
+  {
+    "key": "frost",
+    "name": "Frost Hollow",
+    "theme": "",
+    "floor": [52, 66, 84],
+    "wall": [96, 120, 146],
+    "obstacle": "crystal",
+    "obstacle_density": 0.06
+  }
+]

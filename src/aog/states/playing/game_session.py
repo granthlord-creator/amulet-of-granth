@@ -1,0 +1,127 @@
+"""
+Classes or Structs:
+    GameSession: One run in progress, with its timeline and its on-screen presentation state.
+
+Purpose:
+    This module is the single gateway through which the interface changes the game.
+    Every command and rewind goes through it, so visuals, exploration and effects stay in step.
+    It notices floor changes and resets what belongs to the old floor.
+
+Description:
+    GameSession steps the Timeline and publishes the returned events on the EventBus for feedback
+    Observers.
+    Rewinds publish a TimeRewoundEvent naming the enemies brought back to life.
+    It satisfies WorldSourceProtocol and lives on the main thread only.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+import numpy as np
+
+from aog.commands.base_command import BaseCommand
+from aog.core.event_bus import EventBus
+from aog.core.types import Color
+from aog.ecs.world import World
+from aog.effects.banner import Banner
+from aog.effects.effects_layer import EffectsLayer
+from aog.effects.impact_tracker import ImpactTracker
+from aog.events.time_rewound_event import TimeRewoundEvent
+from aog.rendering.camera import Camera
+from aog.rendering.constants import GREY
+from aog.rendering.visual_tracker import VisualTracker
+from aog.systems.game_rules import GameRules
+from aog.timeline.timeline import Timeline
+from aog.world.exploration_memory import ExplorationMemory
+
+FLOOR_BANNER_TIME = 2.5
+
+
+class GameSession:
+    def __init__(
+        self, timeline: Timeline, bus: EventBus, effects: EffectsLayer, impact: ImpactTracker
+    ) -> None:
+        self.timeline = timeline
+        self.bus = bus
+        self.effects = effects
+        self.impact = impact
+        self.banner = Banner()
+        self.visuals = VisualTracker()
+        self.camera = Camera()
+        self.exploration = ExplorationMemory()
+        self.floor_listeners: list[Callable[[], None]] = []
+        self._map_id: int | None = None
+        self.check_floor()
+
+    @property
+    def world(self) -> World:
+        return self.timeline.world
+
+    @property
+    def rules(self) -> GameRules:
+        return self.timeline.rules
+
+    @property
+    def explored(self) -> np.ndarray:
+        world = self.world
+        return self.exploration.explored(world.floor, world.visible.shape)
+
+    def check_floor(self) -> bool:
+        """Reset per-floor presentation when the current floor object changed."""
+        world = self.world
+        if id(world.game_map) == self._map_id:
+            return False
+        self._map_id = id(world.game_map)
+        self.effects.clear()
+        self.visuals.clear()
+        self.sync(snap=True)
+        player = world.player.position
+        self.camera.snap_to_tile(player.x, player.y)
+        for listener in self.floor_listeners:
+            listener()
+        return True
+
+    def sync(self, snap: bool = False) -> None:
+        self.visuals.sync(self.world, snap)
+        self.exploration.reveal(self.world.floor, self.world.visible)
+
+    def act(self, command: BaseCommand) -> bool:
+        if not self.world.player.alive:
+            return False
+        events = self.timeline.step(command)
+        if events is None:
+            return False
+        if self.check_floor():
+            self.banner.show(
+                f"Floor {self.world.floor}: {self.world.floor_state.name}", FLOOR_BANNER_TIME
+            )
+            self.impact.rewind_fx = 0.0
+        self.sync()
+        self.bus.publish_all(events)
+        return True
+
+    def rewind(self) -> bool:
+        if not self.timeline.can_rewind():
+            if self.timeline.sand <= 0:
+                self.flash("No sand left!", GREY)
+            return False
+        before = {e.eid for e in self.world.entities if e.alive}
+        self.timeline.rewind(1)
+        floor_changed = self.check_floor()
+        revived = tuple(e.eid for e in self.world.entities if e.alive and e.eid not in before)
+        self.sync()
+        self.bus.publish(TimeRewoundEvent(floor_changed, self.world.floor, revived))
+        return True
+
+    def flash(self, text: str, color: Color) -> None:
+        player = self.world.player.position
+        cx, cy = Camera.tile_center(player.x, player.y)
+        self.effects.text(cx, cy - 20, text, color, 22, 1.0)
+
+    def update(self, dt: float) -> None:
+        self.visuals.update(self.world, dt)
+        self.effects.update(dt)
+        player = self.visuals.get(self.world.player.eid)
+        if player is not None:
+            self.camera.follow_tile(player.px, player.py, dt)

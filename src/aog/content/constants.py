@@ -1,0 +1,60 @@
+"""
+Classes or Structs:
+    None
+
+Purpose:
+    This module lists the fixed vocabularies that content and rules share.
+    Attribute names, equipment slots and item kinds must be spelled the same everywhere.
+    Keeping them here stops typos from silently creating new slots or stats.
+
+Description:
+    STATS and STAT_NAMES list the five attributes and their display names.
+    SLOTS lists the eleven equipment slots in character-sheet order, with display names.
+    KIND_SLOTS maps item kinds that fit more than one slot to the slots they may use.
+"""
+
+from __future__ import annotations
+
+STATS: tuple[str, ...] = ("str", "vit", "dex", "int", "spd")
+STAT_NAMES: dict[str, str] = {
+    "str": "Strength",
+    "vit": "Vitality",
+    "dex": "Dexterity",
+    "int": "Intelligence",
+    "spd": "Speed",
+}
+
+SLOTS: tuple[str, ...] = (
+    "helmet",
+    "amulet",
+    "cape",
+    "armor",
+    "gloves",
+    "belt",
+    "boots",
+    "ring1",
+    "ring2",
+    "hand1",
+    "hand2",
+)
+SLOT_NAMES: dict[str, str] = {
+    "helmet": "Helmet",
+    "amulet": "Amulet",
+    "cape": "Cape",
+    "armor": "Armor",
+    "gloves": "Gloves",
+    "belt": "Belt",
+    "boots": "Boots",
+    "ring1": "Ring",
+    "ring2": "Ring",
+    "hand1": "Main hand",
+    "hand2": "Off hand",
+}
+HAND_SLOTS: tuple[str, ...] = ("hand1", "hand2")
+
+CONSUMABLE_KINDS: tuple[str, ...] = ("scroll", "potion")
+KIND_SLOTS: dict[str, tuple[str, ...]] = {
+    "weapon": ("hand1", "hand2"),
+    "offhand": ("hand2", "hand1"),
+    "ring": ("ring1", "ring2"),
+}

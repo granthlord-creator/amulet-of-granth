@@ -1,0 +1,29 @@
+[
+  {
+    "key": "warrior",
+    "name": "Warrior",
+    "blurb": "Heavy hitter. Lots of health, wins by trading blows.",
+    "stats": {"str": 10, "vit": 10, "dex": 4, "int": 1, "spd": 10},
+    "gear": {
+      "hand1": "rusty_sword",
+      "hand2": "buckler",
+      "armor": "jerkin"
+    },
+    "tunic": [120, 50, 40],
+    "level_stats": ["str", "vit", "str", "vit", "dex"]
+  },
+  {
+    "key": "rogue",
+    "name": "Rogue",
+    "blurb": "Fragile but slippery. Dodges, crits and dual daggers.",
+    "stats": {"str": 5, "vit": 6, "dex": 12, "int": 3, "spd": 12},
+    "gear": {
+      "hand1": "dagger",
+      "hand2": "dagger",
+      "armor": "worn_leathers",
+      "helmet": "leather_hood"
+    },
+    "tunic": [50, 70, 50],
+    "level_stats": ["dex", "str", "dex", "vit", "dex"]
+  }
+]

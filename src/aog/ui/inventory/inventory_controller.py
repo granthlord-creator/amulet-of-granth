@@ -1,0 +1,131 @@
+"""
+Classes or Structs:
+    InventoryController: Reads mouse and keyboard input on the inventory screen.
+
+Purpose:
+    This module turns clicks, double-clicks, right-clicks and drags into inventory actions.
+    It also runs the Scroll of Identify picking mode, where you click the item to identify.
+    It tells the playing state when the screen should close.
+
+Description:
+    InventoryController is a small State machine over press, drag and pick-target modes.
+    Gear moves are delegated to InventoryCommandPlanner, and scrolls and potions are used here.
+    Everything runs on the main thread and only sends commands, never changes the world directly.
+"""
+
+from __future__ import annotations
+
+import pygame
+
+from aog.commands.use_item_command import UseItemCommand
+from aog.rendering.constants import GREY
+from aog.ui.inventory.cell_ref import CellRef
+from aog.ui.inventory.constants import DOUBLE_CLICK_MS, DRAG_THRESHOLD, PANEL
+from aog.ui.inventory.inventory_command_planner import InventoryCommandPlanner
+from aog.ui.inventory.inventory_host_protocol import InventoryHostProtocol
+from aog.ui.inventory.inventory_layout import InventoryLayout
+
+CLOSE_KEYS = (pygame.K_i, pygame.K_ESCAPE, pygame.K_c)
+
+
+class InventoryController:
+    def __init__(self, host: InventoryHostProtocol, layout: InventoryLayout) -> None:
+        self._host = host
+        self.layout = layout
+        self.planner = InventoryCommandPlanner(host)
+        self.pick_for: int | None = None
+        self.press: CellRef | None = None
+        self.press_pos = (0, 0)
+        self.dragging = False
+        self._last_click: tuple[CellRef | None, int] = (None, 0)
+
+    def item_at(self, ref: CellRef | None) -> str | None:
+        return self.layout.item_at(self._host.world.player, ref)
+
+    def is_known(self, key: str) -> bool:
+        return self._host.rules.naming.is_known(self._host.world, key)
+
+    def handle_event(self, event: pygame.event.Event, now_ms: int) -> bool:
+        """Returns False when the screen should close."""
+        if self.pick_for is not None:
+            self._handle_pick(event)
+            return True
+        if event.type == pygame.KEYDOWN and event.key in CLOSE_KEYS:
+            return False
+        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:
+            ref = self.layout.hit(event.pos)
+            if ref and self.item_at(ref):
+                self.double_click(ref)
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if not PANEL.collidepoint(event.pos):
+                return False
+            self._press(event.pos, now_ms)
+        elif event.type == pygame.MOUSEMOTION and self.press:
+            if (
+                abs(event.pos[0] - self.press_pos[0]) + abs(event.pos[1] - self.press_pos[1])
+                > DRAG_THRESHOLD
+            ):
+                self.dragging = True
+        elif event.type == pygame.MOUSEBUTTONUP and event.button == 1 and self.press:
+            source, self.press = self.press, None
+            if self.dragging:
+                self.dragging = False
+                self._last_click = (None, 0)
+                self.planner.drop(
+                    source, self.layout.hit(event.pos), not PANEL.collidepoint(event.pos)
+                )
+            else:
+                self._last_click = (source, now_ms)
+        return True
+
+    def _press(self, pos: tuple[int, int], now_ms: int) -> None:
+        ref = self.layout.hit(pos)
+        if not ref or not self.item_at(ref):
+            return
+        last_ref, last_time = self._last_click
+        if last_ref == ref and now_ms - last_time < DOUBLE_CLICK_MS:
+            self.double_click(ref)
+            self._last_click = (None, 0)
+            self.press = None
+            return
+        self.press, self.press_pos, self.dragging = ref, pos, False
+
+    def _handle_pick(self, event: pygame.event.Event) -> None:
+        index = self.pick_for
+        cancel = event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            ref = self.layout.hit(event.pos)
+            key = self.item_at(ref)
+            if ref and ref.is_bag and key and ref.bag_index != index and not self.is_known(key):
+                self.pick_for = None
+                self.planner.act(UseItemCommand(index, ref.bag_index))
+                return
+            cancel = event.button == 3
+        if cancel:
+            self.pick_for = None
+            if not self.is_known(self._host.world.player.inventory.cells[index]):
+                self.planner.act(UseItemCommand(index))
+
+    def double_click(self, ref: CellRef) -> None:
+        key = self.item_at(ref)
+        if ref.is_bag and self._host.rules.content.item(key).consumable:
+            self.use(ref.bag_index)
+        else:
+            self.planner.wear_or_remove(ref)
+
+    def use(self, index: int) -> None:
+        """Read or drink a bag item; Identify and Blink ask for a target first."""
+        cells = self._host.world.player.inventory.cells
+        key = cells[index]
+        if key == "scroll_identify":
+            unknown = [j for j, k in enumerate(cells) if k and j != index and not self.is_known(k)]
+            if unknown:
+                self.pick_for = index
+            elif self.is_known(key):
+                self._host.flash("Nothing to identify", GREY)
+            else:
+                self.planner.act(UseItemCommand(index))
+        elif key == "scroll_blink":
+            self._host.start_blink(index)
+        else:
+            self.planner.act(UseItemCommand(index))

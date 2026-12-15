@@ -1,0 +1,122 @@
+"""
+Classes or Structs:
+    AutoPilot: Walks the player along a clicked path or explores the floor automatically.
+
+Purpose:
+    This module saves the player from pressing a key for every step.
+    Auto-explore runs nearly instantly, while click-to-move walks one visible step at a time.
+    Both stop the moment danger appears, so the player never walks blindly into a fight.
+
+Description:
+    AutoPilot keeps the path, a step timer and the exploring flag, and is reset on every new floor.
+    It asks AutoExploreStrategy for steps and sends them through the GameSession as normal
+    MoveCommands.
+    Because every step is an ordinary command, autopilot moves can be rewound like any other.
+"""
+
+from __future__ import annotations
+
+from aog.ai.auto_explore_strategy import AutoExploreStrategy
+from aog.ai.constants import STOP_BLOCKED, STOP_DONE, STOP_ENEMY, STOP_ITEM
+from aog.commands.move_command import MoveCommand
+from aog.core.types import Point
+from aog.rendering.constants import GOLD, GREY, RED
+from aog.states.playing.game_session import GameSession
+
+EXPLORE_STEP_TIME = 0.02
+EXPLORE_STEPS_PER_FRAME = 3
+EXPLORE_MAX_DEBT = -0.05
+WALK_STEP_TIME = 0.075
+DANGER_RANGE = 2
+STOP_MESSAGES = {
+    STOP_ENEMY: ("Enemy spotted!", RED),
+    STOP_DONE: ("Explored. Head for the stairs.", GREY),
+    STOP_BLOCKED: ("The way is blocked", GREY),
+}
+
+
+class AutoPilot:
+    def __init__(self, session: GameSession, strategy: AutoExploreStrategy) -> None:
+        self._session = session
+        self._strategy = strategy
+        self.path: list[Point] = []
+        self.exploring = False
+        self._timer = 0.0
+
+    def reset(self) -> None:
+        self.path.clear()
+        self.exploring = False
+
+    def walk(self, path: list[Point]) -> None:
+        self.path = path
+        self._timer = 0.0
+
+    def toggle_explore(self) -> None:
+        if self.exploring:
+            self.exploring = False
+            return
+        world = self._session.world
+        if self._strategy.visible_monsters(world):
+            self._session.flash("Not with enemies in sight", GREY)
+            return
+        self._session.exploration.seen_items(world.floor).add(world.player.position.point)
+        self.exploring = True
+        self.path.clear()
+        self._timer = 0.0
+
+    def update(self, dt: float) -> None:
+        if self.exploring:
+            self._timer -= dt
+            steps = 0
+            while self.exploring and self._timer <= 0 and steps < EXPLORE_STEPS_PER_FRAME:
+                self._explore_step()
+                self._timer += EXPLORE_STEP_TIME
+                steps += 1
+            self._timer = max(self._timer, EXPLORE_MAX_DEBT)
+        if self.path:
+            self._timer -= dt
+            if self._timer <= 0:
+                self._walk_step()
+                self._timer = WALK_STEP_TIME
+
+    def _explore_step(self) -> None:
+        session = self._session
+        world = session.world
+        seen = session.exploration.seen_items(world.floor)
+        decision = self._strategy.decide(world, session.explored, seen)
+        if decision.is_stop:
+            self.exploring = False
+            message = STOP_MESSAGES.get(decision.stop_reason)
+            if decision.stop_reason == STOP_ITEM:
+                here = world.player.position.point
+                seen.add(here)
+                message = (
+                    f"Found: {session.rules.naming.name(world, world.floor_items[here])}",
+                    GOLD,
+                )
+            if message:
+                session.flash(*message)
+            return
+        hp, floor = world.player.health.hp, world.floor
+        moved = session.act(MoveCommand(*decision.direction))
+        if not moved or session.world.player.health.hp < hp or session.world.floor != floor:
+            self.exploring = False
+
+    def _walk_step(self) -> None:
+        session = self._session
+        player = session.world.player
+        nx, ny = self.path[0]
+        if session.world.blocker_at(nx, ny) is not None and len(self.path) > 1:
+            self.path.clear()
+            return
+        self.path.pop(0)
+        hp = player.health.hp
+        if not session.act(MoveCommand(nx - player.position.x, ny - player.position.y)):
+            self.path.clear()
+        player = session.world.player
+        near = any(
+            m.awareness.aware and m.position.distance_to(player.position) <= DANGER_RANGE
+            for m in session.world.monsters()
+        )
+        if near or player.health.hp < hp:
+            self.path.clear()

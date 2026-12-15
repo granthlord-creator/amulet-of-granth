@@ -1,0 +1,58 @@
+"""
+Classes or Structs:
+    ItemTemplate: Frozen description of one kind of gear, scroll or potion.
+
+Purpose:
+    This module describes every item kind the game knows about.
+    Stat bonuses, weapon speed, elements and loot weights live together in one record.
+    Enchanted copies share the same template and only differ in their item key.
+
+Description:
+    ItemTemplate is a frozen slotted dataclass loaded from items json.
+    The consumable property marks scrolls and potions, and slots lists where gear may be worn.
+    Two-handed weapons only fit the main hand, which the equipment system enforces.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from aog.content.constants import CONSUMABLE_KINDS, KIND_SLOTS
+from aog.core.types import Color
+
+
+@dataclass(frozen=True, slots=True)
+class ItemTemplate:
+    key: str
+    name: str
+    kind: str
+    style: str
+    color: Color
+    attack: int = 0
+    defense: int = 0
+    max_hp: int = 0
+    elemental: int = 0
+    sand: int = 0
+    attack_time: int = 100
+    two_handed: bool = False
+    stats: dict[str, int] = field(default_factory=dict)
+    min_floor: int = 1
+    weight: int = 10
+    unique: bool = False
+    desc: str = ""
+    element: str = ""
+    lifesteal: int = 0
+    thorns: int = 0
+    regen: int = 0
+
+    @property
+    def consumable(self) -> bool:
+        return self.kind in CONSUMABLE_KINDS
+
+    @property
+    def slots(self) -> tuple[str, ...]:
+        if self.consumable:
+            return ()
+        if self.two_handed:
+            return ("hand1",)
+        return KIND_SLOTS.get(self.kind, (self.kind,))

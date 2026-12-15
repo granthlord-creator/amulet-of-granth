@@ -1,0 +1,92 @@
+"""
+Classes or Structs:
+    World: Every piece of game state that a turn can change.
+
+Purpose:
+    This module is the single owner of the simulation's state.
+    Rewind, peek and replay all work by copying or rebuilding this one object.
+    It holds entities, floors, items, time, randomness and the shared world resources.
+
+Description:
+    World is a plain container with simple queries such as player, monsters and blocker_at.
+    All randomness that affects play comes from its own seeded random stream.
+    The clone method deep-copies it while sharing the immutable maps and content registry.
+"""
+
+from __future__ import annotations
+
+import copy
+import random
+
+import numpy as np
+
+from aog.content.content_registry import ContentRegistry
+from aog.core.constants import TICK
+from aog.core.types import Point
+from aog.ecs.entity import Entity
+from aog.ecs.floor_state import FloorState
+from aog.ecs.fog_field import FogField
+from aog.ecs.identification_book import IdentificationBook
+from aog.ecs.message_log import MessageLog
+from aog.world.game_map import GameMap
+
+
+class World:
+    """The whole mutable game state."""
+
+    def __init__(self, content: ContentRegistry, seed: int, player: Entity) -> None:
+        self.content = content
+        self.seed = seed
+        self.rng = random.Random(seed)
+        self.time = 0
+        self.tick_accumulator = 0
+        self.ticks = 0
+        self.kills = 0
+        self.floor = 0
+        self.won = False
+        self.visited: set[int] = set()
+        self.cooldowns: dict[str, int] = {}
+        self.messages = MessageLog()
+        self.identification = IdentificationBook()
+        self.fog = FogField()
+        self.entities: list[Entity] = [player]
+        self.floor_items: dict[Point, str] = {}
+        self.floors: dict[int, FloorState] = {}
+        self.game_map = GameMap(1, 1)
+        self.visible = np.zeros((1, 1), dtype=bool)
+
+    @property
+    def turn(self) -> int:
+        return self.time // TICK
+
+    @property
+    def player(self) -> Entity:
+        return self.entities[0]
+
+    @property
+    def floor_state(self) -> FloorState:
+        return self.floors[self.floor]
+
+    def monsters(self) -> list[Entity]:
+        return [e for e in self.entities[1:] if e.alive]
+
+    def entity(self, eid: int) -> Entity:
+        if 0 <= eid < len(self.entities) and self.entities[eid].eid == eid:
+            return self.entities[eid]
+        return next(e for e in self.entities if e.eid == eid)
+
+    def blocker_at(self, x: int, y: int) -> Entity | None:
+        for e in self.entities:
+            if e.alive and e.position.x == x and e.position.y == y:
+                return e
+        return None
+
+    def is_visible(self, x: int, y: int) -> bool:
+        return bool(self.visible[x, y])
+
+    def log(self, text: str) -> None:
+        self.messages.add(text)
+
+    def clone(self) -> World:
+        """Deep copy that shares the immutable maps and the content registry."""
+        return copy.deepcopy(self)

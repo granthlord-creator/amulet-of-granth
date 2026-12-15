@@ -1,0 +1,88 @@
+"""
+Classes or Structs:
+    GameRules: Container that wires every rule system together.
+
+Purpose:
+    This module builds the rule systems once and hands them around as one object.
+    Commands, the timeline and tests all need the same set of collaborators.
+    It is the single place where dependency injection for the rules happens.
+
+Description:
+    GameRules is a frozen dataclass of systems created by the build class method.
+    Systems are constructed in dependency order so each receives the ones it needs.
+    It holds no game state, so one instance serves the live world and every simulated copy.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from aog.ai.chase_ai import ChaseAi
+from aog.content.content_registry import ContentRegistry
+from aog.factories.dungeon_factory import DungeonFactory
+from aog.factories.floor_populator import FloorPopulator
+from aog.factories.loot_factory import LootFactory
+from aog.factories.monster_factory import MonsterFactory
+from aog.systems.abilities.ability_registry import AbilityRegistry
+from aog.systems.combat_system import CombatSystem
+from aog.systems.death_system import DeathSystem
+from aog.systems.equipment_system import EquipmentSystem
+from aog.systems.experience_system import ExperienceSystem
+from aog.systems.floor_system import FloorSystem
+from aog.systems.fov_system import FovSystem
+from aog.systems.item_effects.item_effect_registry import ItemEffectRegistry
+from aog.systems.item_naming_system import ItemNamingSystem
+from aog.systems.item_use_system import ItemUseSystem
+from aog.systems.loot_system import LootSystem
+from aog.systems.stats_system import StatsSystem
+from aog.systems.status_system import StatusSystem
+from aog.systems.time_system import TimeSystem
+from aog.world.generators.level_generator import LevelGenerator
+
+
+@dataclass(frozen=True, slots=True)
+class GameRules:
+    content: ContentRegistry
+    stats: StatsSystem
+    fov: FovSystem
+    naming: ItemNamingSystem
+    loot: LootSystem
+    monsters: MonsterFactory
+    levels: LevelGenerator
+    combat: CombatSystem
+    status: StatusSystem
+    time: TimeSystem
+    equipment: EquipmentSystem
+    floors: FloorSystem
+    items: ItemUseSystem
+    abilities: AbilityRegistry
+
+    @classmethod
+    def build(cls, content: ContentRegistry) -> GameRules:
+        stats, fov = StatsSystem(content), FovSystem()
+        naming = ItemNamingSystem(content)
+        loot_factory, monsters = LootFactory(content), MonsterFactory(content)
+        loot = LootSystem(content, loot_factory)
+        death = DeathSystem(content, ExperienceSystem(content), loot)
+        combat = CombatSystem(content, stats, death)
+        status = StatusSystem(content, stats, death, fov)
+        levels = LevelGenerator(content)
+        dungeon = DungeonFactory(content, levels, FloorPopulator(content, monsters, loot_factory))
+        equipment = EquipmentSystem(content, stats)
+        effects = ItemEffectRegistry(content, stats, fov, naming, equipment)
+        return cls(
+            content=content,
+            stats=stats,
+            fov=fov,
+            naming=naming,
+            loot=loot,
+            monsters=monsters,
+            levels=levels,
+            combat=combat,
+            status=status,
+            time=TimeSystem(stats, status, ChaseAi(combat), fov),
+            equipment=equipment,
+            floors=FloorSystem(content, dungeon, fov),
+            items=ItemUseSystem(content, effects),
+            abilities=AbilityRegistry(combat, stats),
+        )

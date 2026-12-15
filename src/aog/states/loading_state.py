@@ -1,0 +1,88 @@
+"""
+Classes or Structs:
+    LoadingState: Builds a new run or replays a saved one in the background.
+
+Purpose:
+    This module keeps the window alive while a whole dungeon is generated or a save is replayed.
+    Generating ten floors or replaying hundreds of turns can take a moment.
+    When the run is ready it starts play and, outside tests, saves right away.
+
+Description:
+    LoadingState submits a NewGameJob or LoadGameJob to the TaskRunner and polls the handle.
+    Each job builds its world from its own seed, so the result never depends on thread timing.
+    A missing or broken save falls back to class selection, as the original game did.
+"""
+
+from __future__ import annotations
+
+import time
+
+import pygame
+
+from aog.app.app_services import AppServices
+from aog.concurrency.base_job import BaseJob
+from aog.concurrency.task_handle import TaskHandle
+from aog.persistence.load_game_job import LoadGameJob
+from aog.persistence.new_game_job import NewGameJob
+from aog.persistence.save_game_job import SaveGameJob
+from aog.rendering.constants import GREY, SCREEN_HEIGHT, SCREEN_WIDTH
+from aog.states.base_game_state import BaseGameState
+from aog.states.constants import MENU_BACKGROUND, SEED_RANGE
+from aog.states.game_state_machine import GameStateMachine
+from aog.states.state_factory_protocol import StateFactoryProtocol
+from aog.timeline.timeline import Timeline
+
+
+class LoadingState(BaseGameState):
+    def __init__(
+        self,
+        services: AppServices,
+        machine: GameStateMachine,
+        states: StateFactoryProtocol,
+        seed: int | None = None,
+        class_key: str | None = None,
+    ) -> None:
+        self._services = services
+        self._machine = machine
+        self._states = states
+        self._seed = seed
+        self._class_key = class_key
+        self._job: TaskHandle[Timeline | None] | None = None
+
+    @property
+    def loading_save(self) -> bool:
+        return self._class_key is None
+
+    def enter(self) -> None:
+        serializer = self._services.assets.serializer
+        job: BaseJob[Timeline | None]
+        if self.loading_save:
+            job = LoadGameJob(self._services.saves, serializer)
+        else:
+            seed = self._seed if self._seed is not None else int(time.time() * 1000) % SEED_RANGE
+            job = NewGameJob(serializer, seed, self._class_key)
+        self._job = self._services.runner.submit(job)
+
+    def handle_event(self, event: pygame.event.Event) -> None:
+        if event.type == pygame.QUIT:
+            self._machine.quit()
+
+    def update(self, dt: float) -> None:
+        if self._job is None or not self._job.is_done():
+            return
+        timeline = self._job.result()
+        self._job = None
+        if timeline is None:
+            self._machine.change(self._states.class_select(None))
+            return
+        if not self._services.options.testing:
+            record = self._services.assets.serializer.to_record(timeline)
+            self._services.runner.submit(SaveGameJob(self._services.saves, record))
+        self._machine.change(self._states.playing(timeline))
+
+    def draw(self, screen: pygame.Surface) -> None:
+        screen.fill(MENU_BACKGROUND)
+        label = "Reading the sands..." if self.loading_save else "Shaping the Ashen Halls..."
+        self._services.text.draw(
+            screen, label, (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2), GREY, 34, center=True
+        )

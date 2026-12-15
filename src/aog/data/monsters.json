@@ -1,0 +1,94 @@
+[
+  {
+    "key": "rat",
+    "name": "Giant Rat",
+    "hp": 5,
+    "attack": 3,
+    "defense": 0,
+    "blood": [170, 30, 30],
+    "speed": 11,
+    "xp": 2
+  },
+  {
+    "key": "goblin",
+    "name": "Goblin",
+    "hp": 9,
+    "attack": 4,
+    "defense": 1,
+    "blood": [60, 160, 40],
+    "xp": 4
+  },
+  {
+    "key": "cultist",
+    "name": "Ash Cultist",
+    "hp": 12,
+    "attack": 6,
+    "defense": 1,
+    "blood": [150, 20, 60],
+    "speed": 9,
+    "xp": 7
+  },
+  {
+    "key": "skeleton",
+    "name": "Skeleton",
+    "hp": 15,
+    "attack": 7,
+    "defense": 3,
+    "blood": [230, 225, 200],
+    "speed": 8,
+    "xp": 9
+  },
+  {
+    "key": "dog",
+    "name": "Hunting Dog",
+    "hp": 6,
+    "attack": 4,
+    "defense": 0,
+    "blood": [170, 30, 30],
+    "speed": 16,
+    "desc": "Fast. Deadly in packs.",
+    "xp": 3
+  },
+  {
+    "key": "deathadder",
+    "name": "Deathadder",
+    "hp": 14,
+    "attack": 3,
+    "defense": 1,
+    "blood": [90, 200, 70],
+    "speed": 13,
+    "poison": 3,
+    "desc": "Fast. Its bite poisons, and poison stacks with every bite.",
+    "xp": 14
+  },
+  {
+    "key": "hunter",
+    "name": "The Hunter",
+    "hp": 38,
+    "attack": 12,
+    "defense": 3,
+    "blood": [170, 30, 30],
+    "speed": 7,
+    "attack_time": 150,
+    "bleed": 1,
+    "desc": "Slow, heavy serrated blade. Makes you bleed a share of your max HP each turn.",
+    "xp": 45
+  },
+  {
+    "key": "wolf",
+    "name": "Rime Wolf",
+    "hp": 10,
+    "attack": 5,
+    "defense": 1,
+    "blood": [170, 30, 30],
+    "speed": 14
+  },
+  {
+    "key": "frost_wraith",
+    "name": "Frost Wraith",
+    "hp": 15,
+    "attack": 6,
+    "defense": 2,
+    "blood": [140, 220, 255]
+  }
+]

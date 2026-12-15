@@ -1,3 +1,126 @@
 # The Amulet of Granth
 
 A high-fantasy, turn-based roguelike where you can rewind time and peek into the future.
+
+## How to play (no coding needed)
+
+1. Open the **[Latest build](https://github.com/granthlord-creator/amulet-of-granth/releases/latest)** page of this repo.
+2. Under **Assets**, click **AmuletOfGranth-Windows.zip**.
+3. Open the downloaded zip and drag **AmuletOfGranth.exe** onto your Desktop.
+4. Double-click **AmuletOfGranth.exe** to play.
+
+**The first time you open it**, Windows may show a blue "Windows protected your PC" box because the game isn't from an app store. Click **More info**, then **Run anyway**. You only have to do this once.
+
+The game is Windows-only for now. Each time the game is updated, download the newest zip from the same page.
+
+> Want to try a version that's still being worked on? Open the **Actions** tab, click the newest run, scroll down to **Artifacts**, and download **AmuletOfGranth-Windows**.
+
+### Controls
+
+| Do this | Keys | Mouse |
+|---|---|---|
+| Move | Arrow keys, WASD (Q E Z C diagonals), numpad, or vi keys | Click where you want to go |
+| Attack | Walk into a monster | Click a monster next to you |
+| **Auto-attack** the nearest enemy (walks to it, then hits) | Space | |
+| **Auto-explore** (stops when it spots an enemy or reaches an item) | O | |
+| Wait a turn | . or numpad 5 | Click yourself |
+| Pick up the item you're standing on | G | Click yourself |
+| Character sheet and bag | I | Click the bag on the hotbar |
+| Read a scroll or drink a potion | Open the bag (I) | Double-click or right-click it |
+| Take the stairs (up or down) | Enter (while standing on them) | Click the stairs while standing on them |
+| Cleave (hit everything around you) | 1 | Click the hotbar |
+| Second Wind (heal) | 2 | Click the hotbar |
+| **Rewind time** one turn (hold to keep going) | R | Click the hotbar |
+| **Peek** into the future | Hold Tab | Click the hotbar to toggle |
+| Save | Ctrl+S | |
+| Help | F1 | |
+| Save and quit | Esc | |
+
+**Classes.** Start a New Game and pick the **Warrior** (tough, hits hard) or the **Rogue** (fragile, but dodges and crits a lot).
+
+**Your character.** Press **I** to open your character sheet and bag. Drag items onto your character's slots to wear them, or double-click them. Everything you wear shows on your character. Drag an item off the window to drop it. Your four attributes:
+
+- **Strength** raises weapon damage.
+- **Vitality** raises health.
+- **Dexterity** raises dodge and critical hit chance.
+- **Intelligence** adds elemental damage to every attack.
+- **Speed** lets you act more often. At speed 12 you get 6 moves for every 5 of a normal monster's. Daggers swing quickly, and two-handed weapons hit hard but swing slowly.
+
+**Scrolls and potions.** You don't know what a scroll or potion does until you try it: each run they have random labels and colours ("Scroll labelled ZELGO MER", "Murky Potion"). Once you use one, you know that kind for the rest of the run. A Scroll of Identify tells you what one item is without using it. Some potions are bad for you! Scrolls: Enchant Weapon, Enchant Armor, Enchantment (gives your weapon Fire, Frost, Venom or Storm), Noise, Fog, Identify, Teleportation and Blink. Potions: Healing, Purity, Haste, Might, Stoneskin, Fortitude, Poison and Sloth.
+
+**Levels.** Killing monsters gives experience. Each level gives you +2 Max HP and +1 to an attribute (Warriors grow Strength and Vitality, Rogues mostly Dexterity). The cap is level 30, and anything past level 23 takes an enormous amount of experience.
+
+**Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). Rewinding one turn (R) costs one Sand, and Sands refill the first time you reach each floor. Some rare late-game items give you more. Peeking is free: hold Tab and ghostly outlines show where each monster will be, one turn ahead for each Sand you hold.
+
+**The Ashen Halls.** Fight down 10 floors, with more monsters on every floor. Rats and goblins come first, then ash cultists, then skeletons near the bottom. Clear floor 10 to win. Every floor looks different: chambers, mazes, caverns, a ruined town, great pillared halls. Floors stay exactly as you left them, so you can go back up.
+
+**Watch out for:** the **Deathadder**, a fast snake whose poison stacks with every bite, and **The Hunter**, a slow giant whose serrated blade makes you bleed a share of your max health each turn. He brings fast hunting dogs.
+
+**It's meant to be hard.** You have little health, and good armor makes a real difference. Items are scarce.
+
+**Death is permanent.** You can save and quit at any time, but dying deletes your save. If you fall and still have sand left, hold **R** to rewind and undo your mistake.
+
+## What's in this prototype
+
+- Warrior and Rogue classes with Strength, Vitality, Dexterity and Intelligence.
+- 11 gear slots (helmet, amulet, cape, armour, gloves, belt, boots, two rings, two hands) and 68 pieces of gear, some with elements, lifesteal, thorns or regeneration. Gear shows on your character, and enchanted gear glows.
+- 8 scrolls and 8 potions, unidentified until you use or identify them.
+- Experience levels (cap 30), auto-explore and auto-attack.
+- Inventory and character sheet with drag and drop and double-click.
+- The Ashen Halls: 10 procedurally generated floors with 8 layout styles (DCSS-inspired), themed set-pieces, and up and down stairs. Floors persist.
+- A Speed stat and weapon swing speeds, with an energy-based turn system.
+- Poison and bleeding, the Deathadder, The Hunter and hunting dogs.
+- You see everything except what's behind walls and pillars.
+- Random loot (better deeper down, sometimes dropped by monsters) plus fixed uniques: the Warden's Horned Helm on floor 5 and the Chronomancer's Hourglass on floor 8.
+- Hit feedback: freeze-frames, screen shake, white flashes, knockback, blood and spark particles, pop-up damage numbers and crits.
+
+## For developers
+
+Requires Python 3.10+.
+
+```bash
+pip install -r requirements.txt
+python main.py            # title screen
+python main.py --seed 42  # new run with a fixed map
+SDL_VIDEODRIVER=dummy python -m pytest -q
+```
+
+### Layout
+
+All code lives in the `aog` package under `src/`; `main.py` only reads the command line and starts `GameApp`. Every module is small, has one main class and starts with a fixed header (classes, purpose, description).
+
+| Folder | What it does |
+|---|---|
+| `src/aog/data/` | Classes, floors, biomes, vaults, monsters, items and progression as JSON. Add content here. |
+| `src/aog/content/` | Frozen templates for that data and the `ContentRegistry` that holds them. |
+| `src/aog/factories/` | Loading content, and building worlds, players, monsters, loot and floors from it. |
+| `src/aog/world/` | The map, tile types and the level generator with its 8 layout strategies, vaults, obstacles and stairs. |
+| `src/aog/ecs/`, `src/aog/components/` | Entities as plain data components, and the `World` that holds a run's state. |
+| `src/aog/systems/` | Rules: stats, speed and time, combat, status effects, equipment, items, abilities, floors, FOV. No rendering. |
+| `src/aog/commands/` | Every player action as a replayable, undoable command. |
+| `src/aog/timeline/` | Rewind (mementos), peek (future simulation) and the world fingerprint. |
+| `src/aog/persistence/` | Save records, the save file and background save/load jobs. |
+| `src/aog/ai/` | Monster chase AI, pathfinding, auto-explore and auto-attack. |
+| `src/aog/events/`, `src/aog/core/` | Game events and the event bus that carries them, plus shared types. |
+| `src/aog/concurrency/` | The task runner that runs loading, saving and peeking on worker threads. |
+| `src/aog/rendering/` | Placeholder pixel art generated in code, the camera and the world renderers. |
+| `src/aog/effects/` | Particles, damage numbers, shake and hit-stop, driven by game events. |
+| `src/aog/ui/` | HUD, hotbar, tooltips, overlays, and the character sheet and bag screen. |
+| `src/aog/input/` | Key bindings. |
+| `src/aog/states/` | Screens: boot, title, class select, loading and playing. |
+| `src/aog/app/` | Window, main loop and service wiring. |
+| `tests/` | Mirrors `src/aog/`. |
+
+### How time manipulation works
+
+The simulation is **deterministic**. All randomness comes from one seeded RNG inside the `World`, and the only way to change the world is to execute a command. So:
+
+- A run is just `seed + list of actions`. That's what the save file stores, and loading replays it.
+- The timeline keeps a memento before every turn. **Rewind** restores them. Sand lives outside the world, so rewinding can't refund itself. Free actions (sorting the bag) are recorded for replay but don't get a memento, so one rewind always steps back one whole turn.
+- **Peek** clones the world on a worker thread and simulates "wait" once per Sand held. Because it's deterministic, the preview is exactly what will happen, including dice rolls.
+
+The tests check these guarantees: replay equals the original, rewind restores the exact state, peek matches the real future (also when computed in the background), and every floor tile is reachable.
+
+### Builds
+
+`.github/workflows/build.yml` runs the tests, packages the game with PyInstaller for Windows, and smoke-tests the build. Pushes to `main` publish the zip on the `latest` release.

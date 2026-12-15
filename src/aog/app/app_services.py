@@ -1,0 +1,48 @@
+"""
+Classes or Structs:
+    AppServices: Shared services handed to every screen through its constructor.
+
+Purpose:
+    This module replaces global singletons with one explicit bundle of services.
+    Screens need the task runner, event bus, fonts, save repository and launch options.
+    Game assets join the bundle once the boot screen has loaded the content.
+
+Description:
+    AppServices is a slotted dataclass built once by GameApp and passed by Dependency Injection.
+    The assets property fails loudly if used before content is loaded.
+    It is only touched on the main thread; workers receive plain values, never this bundle.
+"""
+
+from __future__ import annotations
+
+import random
+from dataclasses import dataclass, field
+
+from aog.app.app_config import LaunchOptions
+from aog.app.game_assets import GameAssets
+from aog.concurrency.task_runner import TaskRunner
+from aog.core.event_bus import EventBus
+from aog.persistence.save_repository import SaveRepository
+from aog.rendering.font_book import FontBook
+from aog.rendering.text_renderer import TextRenderer
+
+
+@dataclass(slots=True)
+class AppServices:
+    runner: TaskRunner
+    bus: EventBus
+    fonts: FontBook
+    text: TextRenderer
+    saves: SaveRepository
+    options: LaunchOptions
+    cosmetic_rng: random.Random = field(default_factory=random.Random)
+    _assets: GameAssets | None = None
+
+    @property
+    def assets(self) -> GameAssets:
+        if self._assets is None:
+            raise RuntimeError("game assets are not loaded yet")
+        return self._assets
+
+    def install_assets(self, assets: GameAssets) -> None:
+        self._assets = assets
