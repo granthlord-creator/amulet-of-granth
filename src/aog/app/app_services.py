@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module replaces global singletons with one explicit bundle of services.
-    Screens need the task runner, event bus, fonts, save repository and launch options.
+    Screens need the task runner, event bus, fonts, saves, audio and launch options.
     Game assets join the bundle once the boot screen has loaded the content.
 
 Description:
@@ -20,6 +20,8 @@ from dataclasses import dataclass, field
 
 from aog.app.app_config import LaunchOptions
 from aog.app.game_assets import GameAssets
+from aog.audio.audio_protocol import AudioProtocol
+from aog.audio.null_audio_service import NullAudioService
 from aog.concurrency.task_runner import TaskRunner
 from aog.core.event_bus import EventBus
 from aog.persistence.save_repository import SaveRepository
@@ -35,6 +37,7 @@ class AppServices:
     text: TextRenderer
     saves: SaveRepository
     options: LaunchOptions
+    audio: AudioProtocol = field(default_factory=NullAudioService)
     cosmetic_rng: random.Random = field(default_factory=random.Random)
     _assets: GameAssets | None = None
 

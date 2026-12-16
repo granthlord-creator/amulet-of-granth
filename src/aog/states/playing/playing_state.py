@@ -10,7 +10,7 @@ Purpose:
 Description:
     PlayingState is a concrete State of the GameStateMachine and picks an input mode State per
     event.
-    Feedback Observers subscribe to the shared EventBus on construction and unsubscribe on leave.
+    Visual and sound feedback Observers subscribe to the EventBus and unsubscribe on leave.
     Saving, deleting and future peeking run on worker threads through the TaskRunner.
 """
 
@@ -21,6 +21,7 @@ import pygame
 from aog.ai.auto_attack_strategy import AutoAttackStrategy
 from aog.ai.auto_explore_strategy import AutoExploreStrategy
 from aog.app.app_services import AppServices
+from aog.audio.feedback import SOUND_FEEDBACK, MusicDirector, SoundContext
 from aog.effects.combat_feedback import CombatFeedback
 from aog.effects.effects_layer import EffectsLayer
 from aog.effects.feedback_context import FeedbackContext
@@ -77,6 +78,9 @@ class PlayingState(BaseGameState):
             kind(bus, context)
             for kind in (CombatFeedback, StatusFeedback, ItemFeedback, MagicFeedback, TimeFeedback)
         ]
+        sounds = SoundContext(self.session, services.audio)
+        self._feedback += [kind(bus, sounds) for kind in SOUND_FEEDBACK]
+        self._music = MusicDirector(services.audio)
         autopilot = AutoPilot(self.session, AutoExploreStrategy())
         self.session.floor_listeners.append(autopilot.reset)
         self.controller = PlayerController(self.session, autopilot, AutoAttackStrategy())
@@ -91,6 +95,7 @@ class PlayingState(BaseGameState):
         self.clock = 0.0
 
     def leave(self) -> None:
+        self._music.stop()
         for feedback in self._feedback:
             for subscription in feedback.subscriptions:
                 subscription.close()
@@ -139,6 +144,7 @@ class PlayingState(BaseGameState):
     def update(self, dt: float) -> None:
         self.clock += dt
         session, controller = self.session, self.controller
+        self._music.update(session.world.floor)
         session.impact.update(dt)
         session.banner.update(dt)
         if controller.rewind_held:
