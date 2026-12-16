@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     ContentLoader is a Factory that reads each file with pathlib and the json module.
-    Lists of numbers become colour tuples and nested records become frozen template dataclasses.
+    Lists become tuples, and class, race and perk records go through CharacterContentLoader.
     The loader does pure file reading, so it is safe to run inside a background job.
 """
 
@@ -27,9 +27,9 @@ from aog.content.element_template import ElementTemplate
 from aog.content.floor_spec import FloorSpec, RareSpawn, WeightedKey
 from aog.content.item_template import ItemTemplate
 from aog.content.monster_template import MonsterTemplate
-from aog.content.player_class_template import PlayerClassTemplate
 from aog.content.progression_rules import ProgressionRules
 from aog.content.vault_template import VaultTemplate
+from aog.factories.character_content_loader import CharacterContentLoader
 
 logger = logging.getLogger(__name__)
 
@@ -42,6 +42,13 @@ def _with_colors(record: dict[str, Any]) -> dict[str, Any]:
     for name in COLOR_FIELDS:
         if name in out and isinstance(out[name], list):
             out[name] = tuple(out[name])
+    return out
+
+
+def _with_tags(record: dict[str, Any]) -> dict[str, Any]:
+    out = dict(record)
+    if "tags" in out:
+        out["tags"] = tuple(out["tags"])
     return out
 
 
@@ -58,10 +65,14 @@ class ContentLoader:
         logger.info("loading content from %s", self._data_dir)
         items = {r["key"]: ItemTemplate(**_with_colors(r)) for r in self._read("items.json")}
         floors_data = self._read("floors.json")
+        characters = CharacterContentLoader()
         registry = ContentRegistry(
-            classes=self._load_classes(),
+            classes=characters.classes(self._read("classes.json")),
+            races=characters.races(self._read("races.json")),
+            perks=characters.perks(self._read("perks.json")),
             monsters={
-                r["key"]: MonsterTemplate(**_with_colors(r)) for r in self._read("monsters.json")
+                r["key"]: MonsterTemplate(**_with_tags(_with_colors(r)))
+                for r in self._read("monsters.json")
             },
             items=items,
             elements={
@@ -82,20 +93,6 @@ class ContentLoader:
             consumable_keys=tuple(k for k, it in items.items() if it.consumable),
         )
         return registry
-
-    def _load_classes(self) -> dict[str, PlayerClassTemplate]:
-        classes: dict[str, PlayerClassTemplate] = {}
-        for r in self._read("classes.json"):
-            classes[r["key"]] = PlayerClassTemplate(
-                r["key"],
-                r["name"],
-                r["blurb"],
-                dict(r["stats"]),
-                dict(r["gear"]),
-                tuple(r["tunic"]),
-                tuple(r["level_stats"]),
-            )
-        return classes
 
     @staticmethod
     def _load_biome(record: dict[str, Any]) -> BiomeTemplate:

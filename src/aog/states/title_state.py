@@ -73,7 +73,7 @@ class TitleState(BaseGameState):
         if option == "Continue":
             self._machine.change(self._states.load_game())
         elif option == "New Game":
-            self._machine.change(self._states.class_select(None))
+            self._machine.change(self._states.character_select(None))
         else:
             self._machine.quit()
 

@@ -45,7 +45,16 @@ HELP_LINES = (
         26,
     ),
     ("Speed: faster characters act more often. Daggers swing fast, two-handers slow.", WHITE, 26),
-    ("Abilities: 1 Cleave (hits all neighbours)    2 Second Wind (heal)", WHITE, 26),
+    (
+        "Abilities: keys 1-3 (two from your class, one from your race). Hover the hotbar.",
+        WHITE,
+        26,
+    ),
+    (
+        "Perks: every 3 levels pick one. Some race + class pairings unlock a secret combo perk",
+        WHITE,
+        26,
+    ),
     (
         "Rewind: R, 1 Sand per turn. You have 3 Sands; "
         "they refill the first time you reach a floor.",

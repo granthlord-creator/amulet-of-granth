@@ -4,8 +4,8 @@ Classes or Structs:
 
 Purpose:
     This module gives every hotbar button a clear picture.
-    Cleave shows a swinging blade, Second Wind a green cross and Rewind two arrows.
-    Peek shows an eye and the bag a little satchel.
+    Cleave shows a blade, Second Wind a cross, Rewind two arrows, Peek an eye and the bag a satchel.
+    Every other ability shows a coloured seal with its two-letter glyph.
 
 Description:
     HotbarIconPainter draws simple vector shapes with pygame at the button's centre.
@@ -18,16 +18,29 @@ from __future__ import annotations
 import pygame
 
 from aog.rendering.constants import CYAN, GOLD, GREEN, WHITE
+from aog.rendering.sprites.pixel_canvas import shade
 from aog.rendering.text_renderer import TextRenderer
+from aog.systems.abilities.base_ability import BaseAbility
+
+BESPOKE = frozenset({"cleave", "second_wind", "rewind", "peek", "bag"})
 
 
 class HotbarIconPainter:
     def __init__(self, text: TextRenderer) -> None:
         self._text = text
 
-    def paint(self, screen: pygame.Surface, slot_id: str, rect: pygame.Rect, sand: int) -> None:
+    def paint(
+        self,
+        screen: pygame.Surface,
+        slot_id: str,
+        rect: pygame.Rect,
+        sand: int,
+        ability: BaseAbility | None = None,
+    ) -> None:
         cx, cy = rect.center
-        if slot_id == "cleave":
+        if slot_id not in BESPOKE and ability is not None:
+            self._seal(screen, rect, ability)
+        elif slot_id == "cleave":
             pygame.draw.arc(screen, (255, 230, 170), rect.inflate(-18, -18), 0.3, 2.9, 5)
             pygame.draw.line(screen, (200, 200, 210), (cx - 10, cy + 14), (cx + 12, cy - 10), 4)
         elif slot_id == "second_wind":
@@ -46,3 +59,11 @@ class HotbarIconPainter:
             pygame.draw.rect(screen, (140, 100, 60), (cx - 15, cy - 8, 30, 22), border_radius=4)
             pygame.draw.rect(screen, (110, 75, 45), (cx - 15, cy - 8, 30, 8))
             pygame.draw.arc(screen, (170, 130, 80), (cx - 9, cy - 18, 18, 18), 0, 3.14, 3)
+
+    def _seal(self, screen: pygame.Surface, rect: pygame.Rect, ability: BaseAbility) -> None:
+        cx, cy = rect.center
+        color = ability.icon_color
+        pygame.draw.circle(screen, shade(color, 0.45), (cx, cy + 2), 20)
+        pygame.draw.circle(screen, color, (cx, cy + 2), 20, 3)
+        glyph = ability.glyph or ability.display_name[:2].upper()
+        self._text.draw(screen, glyph, (cx, cy - 10), color, 22, center=True)

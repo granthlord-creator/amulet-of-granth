@@ -9,20 +9,21 @@ Purpose:
 
 Description:
     TimeSystem adds the action's cost to world time and runs a StatusSystem tick per hundred units.
-    Unaware monsters wake when they see the player within range, otherwise their energy is capped.
+    Unaware monsters wake when they see the player within the race-adjusted notice range.
     Aware monsters act through the injected BaseMonsterAi Strategy until their energy runs short.
 """
 
 from __future__ import annotations
 
 from aog.ai.base_monster_ai import BaseMonsterAi
+from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
 from aog.core.constants import TICK
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.game_won_event import GameWonEvent
 from aog.events.monster_noticed_event import MonsterNoticedEvent
-from aog.systems.constants import AWARE_RANGE
+from aog.systems.constants import AWARE_RANGE, MIN_NOTICE_RANGE
 from aog.systems.fov_system import FovSystem
 from aog.systems.stats_system import StatsSystem
 from aog.systems.status_system import StatusSystem
@@ -57,15 +58,20 @@ class TimeSystem:
     def _try_notice(self, world: World, monster: Entity, events: list[BaseEvent]) -> bool:
         player = world.player
         position = monster.position
-        if (
-            world.is_visible(position.x, position.y)
-            and position.distance_to(player.position) <= AWARE_RANGE
-        ):
+        if world.is_visible(position.x, position.y) and position.distance_to(
+            player.position
+        ) <= self._notice_range(player):
             monster.awareness.notice(player.position.point)
             events.append(MonsterNoticedEvent(monster.eid))
             return True
         monster.energy.energy = min(monster.energy.energy, self._stats.move_time(monster))
         return False
+
+    def _notice_range(self, player: Entity) -> int:
+        if "hidden" in player.status.buffs:
+            return 1
+        bonus = self._stats.modifiers.of(player).get(mk.NOTICE_RANGE)
+        return max(MIN_NOTICE_RANGE, AWARE_RANGE + bonus)
 
     def _spend_energy(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:
         player = world.player

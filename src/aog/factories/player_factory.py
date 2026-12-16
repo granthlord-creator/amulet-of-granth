@@ -1,17 +1,16 @@
 """
 Classes or Structs:
-    PlayerFactory: Builds the player entity for a chosen class.
+    PlayerFactory: Builds the player entity for a chosen race and class.
 
 Purpose:
-    This module creates the hero with the class's attributes and starting gear.
-    Warriors and Rogues differ only in the data of their class template.
+    This module creates the hero with the class's attributes and gear, adjusted by race.
+    Every race and class combination differs only in the data of their templates.
     The world factory sets the player's health once derived stats are known.
 
 Description:
-    PlayerFactory is a Factory that copies the class template's stats and gear into fresh
-    components.
-    The player always has entity id zero and an empty bag of the configured size.
-    Copies are made so a run never changes the shared template.
+    PlayerFactory is a Factory that adds race stats to class stats in fresh components.
+    Starting gear the combination may not wear, such as a minotaur's helmet, is left out.
+    Starting bag items come from the class, and copies keep the shared templates untouched.
 """
 
 from __future__ import annotations
@@ -20,7 +19,8 @@ from aog.components.equipment_component import EquipmentComponent
 from aog.components.health_component import HealthComponent
 from aog.components.inventory_component import InventoryComponent
 from aog.components.position_component import PositionComponent
-from aog.components.progression_component import ProgressionComponent
+from aog.components.progression_component import DEFAULT_RACE, ProgressionComponent
+from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.ecs.entity import Entity
 
@@ -31,14 +31,35 @@ class PlayerFactory:
     def __init__(self, content: ContentRegistry) -> None:
         self._content = content
 
-    def create(self, class_key: str) -> Entity:
+    def create(self, class_key: str, race_key: str = DEFAULT_RACE) -> Entity:
         template = self._content.classes[class_key]
+        race = self._content.races[race_key]
+        stats = dict(template.stats)
+        for stat, value in race.stats.items():
+            stats[stat] = stats.get(stat, 0) + value
+        cells: list[str | None] = [None] * self._content.progression.inventory_size
+        for i, key in enumerate(template.bag[: len(cells)]):
+            cells[i] = key
         return Entity(
             eid=PLAYER_EID,
             name="You",
             position=PositionComponent(0, 0),
             health=HealthComponent(1, 0),
-            progression=ProgressionComponent(class_key, stats=dict(template.stats)),
-            equipment=EquipmentComponent(dict(template.gear)),
-            inventory=InventoryComponent([None] * self._content.progression.inventory_size),
+            progression=ProgressionComponent(class_key, stats=stats, race_key=race_key),
+            equipment=EquipmentComponent(self._starting_gear(class_key, race_key)),
+            inventory=InventoryComponent(cells),
         )
+
+    def _starting_gear(self, class_key: str, race_key: str) -> dict[str, str]:
+        mods = dict(self._content.classes[class_key].mods)
+        for key, value in self._content.races[race_key].mods.items():
+            mods[key] = mods.get(key, 0) + value
+        gear: dict[str, str] = {}
+        for slot, key in self._content.classes[class_key].gear.items():
+            item = self._content.item(key)
+            if item.kind == "helmet" and mods.get(mk.NO_HELMET, 0) > 0:
+                continue
+            if item.shield and mods.get(mk.NO_SHIELD, 0) > 0:
+                continue
+            gear[slot] = key
+        return gear

@@ -69,13 +69,19 @@ class PlayerController:
         if self.session.rewind():
             self.autopilot.path.clear()
 
+    def use_ability_slot(self, index: int) -> None:
+        keys = self.rules.abilities.for_player(self.world.player)
+        if 0 <= index < len(keys):
+            self.use_slot(keys[index])
+
     def use_slot(self, slot_id: str) -> None:
-        if self.rules.abilities.get(slot_id) is not None:
-            if (
-                not self.act(UseAbilityCommand(slot_id))
-                and self.world.cooldowns.get(slot_id, 0) > 0
-            ):
-                self.flash("Not ready", GREY)
+        abilities = self.rules.abilities
+        if abilities.get(slot_id) is not None:
+            reason = abilities.unavailable(self.world, self.world.player, slot_id)
+            if reason is not None:
+                self.flash(reason, GREY)
+            else:
+                self.act(UseAbilityCommand(slot_id))
         elif slot_id == "rewind":
             self.rewind()
         elif slot_id == "peek":

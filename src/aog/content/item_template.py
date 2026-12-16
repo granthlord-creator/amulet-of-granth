@@ -10,7 +10,7 @@ Purpose:
 Description:
     ItemTemplate is a frozen slotted dataclass loaded from items json.
     The consumable property marks scrolls and potions, and slots lists where gear may be worn.
-    Two-handed weapons only fit the main hand, which the equipment system enforces.
+    Two-handed weapons only fit the main hand, and the heavy and shield flags feed race rules.
 """
 
 from __future__ import annotations
@@ -44,6 +44,8 @@ class ItemTemplate:
     lifesteal: int = 0
     thorns: int = 0
     regen: int = 0
+    heavy: bool = False
+    shield: bool = False
 
     @property
     def consumable(self) -> bool:

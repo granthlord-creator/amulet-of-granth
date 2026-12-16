@@ -10,12 +10,13 @@ Purpose:
 Description:
     TimelineSerializer creates a fresh world with the WorldFactory and steps each rebuilt command.
     Unknown records are skipped, which matches how the live game ignores invalid commands.
-    Sands of Time are restored last, because replay itself changes them.
+    Sands of Time and the rewind count are restored last, because replay itself changes them.
 """
 
 from __future__ import annotations
 
 from aog.commands.command_factory import CommandFactory
+from aog.content.character_choice import CharacterChoice
 from aog.factories.world_factory import WorldFactory
 from aog.persistence.save_record import SaveRecord
 from aog.systems.game_rules import GameRules
@@ -25,20 +26,36 @@ from aog.timeline.timeline import Timeline
 class TimelineSerializer:
     def __init__(self, rules: GameRules) -> None:
         self._rules = rules
-        self._worlds = WorldFactory(rules.content, rules.stats, rules.floors, rules.abilities.keys)
+        self._worlds = WorldFactory(
+            rules.content, rules.stats, rules.floors, rules.abilities.keys, rules.setup
+        )
 
-    def new_timeline(self, seed: int, class_key: str) -> Timeline:
-        return Timeline(self._rules, self._worlds.create(seed, class_key), class_key)
+    def new_timeline(self, seed: int, choice: CharacterChoice | str) -> Timeline:
+        if isinstance(choice, str):
+            choice = CharacterChoice(choice)
+        world = self._worlds.create(seed, choice.class_key, choice.race_key)
+        return Timeline(self._rules, world, choice)
 
     def to_record(self, timeline: Timeline) -> SaveRecord:
         actions = tuple(tuple(r) for r in timeline.records)
-        return SaveRecord(timeline.seed, timeline.class_key, actions, timeline.sand)
+        choice = timeline.choice
+        return SaveRecord(
+            timeline.seed,
+            choice.class_key,
+            actions,
+            timeline.sand,
+            choice.race_key,
+            timeline.rewinds,
+        )
 
     def restore(self, record: SaveRecord) -> Timeline:
-        timeline = self.new_timeline(record.seed, record.class_key)
+        timeline = self.new_timeline(
+            record.seed, CharacterChoice(record.class_key, record.race_key)
+        )
         for action in record.actions:
             command = CommandFactory.from_record(action)
             if command is not None:
                 timeline.step(command)
         timeline.sand = record.sand
+        timeline.rewinds = record.rewinds
         return timeline

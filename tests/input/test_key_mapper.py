@@ -34,4 +34,5 @@ def test_enter_depends_on_the_run_being_over():
     keys = KeyMapper()
     assert keys.map(pygame.K_RETURN, 0, False).action is InputAction.STAIRS
     assert keys.map(pygame.K_RETURN, 0, True).action is InputAction.CONFIRM
-    assert keys.map(pygame.K_1, 0, False).ability == "cleave"
+    assert keys.map(pygame.K_1, 0, False).slot == 0
+    assert keys.map(pygame.K_3, 0, False).slot == 2

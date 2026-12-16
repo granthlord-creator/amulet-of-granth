@@ -37,6 +37,11 @@ from aog.systems.loot_system import LootSystem
 from aog.systems.stats_system import StatsSystem
 from aog.systems.status_system import StatusSystem
 from aog.systems.time_system import TimeSystem
+from aog.systems.traits.character_setup import CharacterSetup
+from aog.systems.traits.consumable_rules import ConsumableRules
+from aog.systems.traits.equipment_rules import EquipmentRules
+from aog.systems.traits.modifier_system import ModifierSystem
+from aog.systems.traits.perk_system import PerkSystem
 from aog.world.generators.level_generator import LevelGenerator
 
 
@@ -56,14 +61,21 @@ class GameRules:
     floors: FloorSystem
     items: ItemUseSystem
     abilities: AbilityRegistry
+    modifiers: ModifierSystem
+    perks: PerkSystem
+    gear_rules: EquipmentRules
+    setup: CharacterSetup
 
     @classmethod
     def build(cls, content: ContentRegistry) -> GameRules:
-        stats, fov = StatsSystem(content), FovSystem()
+        modifiers = ModifierSystem(content)
+        stats, fov = StatsSystem(content, modifiers), FovSystem()
+        gear_rules = EquipmentRules(content, modifiers)
+        perks = PerkSystem(content, modifiers, stats, gear_rules)
         naming = ItemNamingSystem(content)
         loot_factory, monsters = LootFactory(content), MonsterFactory(content)
         loot = LootSystem(content, loot_factory)
-        death = DeathSystem(content, ExperienceSystem(content), loot)
+        death = DeathSystem(content, ExperienceSystem(content, perks), loot, modifiers)
         combat = CombatSystem(content, stats, death)
         status = StatusSystem(content, stats, death, fov)
         levels = LevelGenerator(content)
@@ -83,6 +95,10 @@ class GameRules:
             time=TimeSystem(stats, status, ChaseAi(combat), fov),
             equipment=equipment,
             floors=FloorSystem(content, dungeon, fov),
-            items=ItemUseSystem(content, effects),
-            abilities=AbilityRegistry(combat, stats),
+            items=ItemUseSystem(content, effects, ConsumableRules(content, modifiers)),
+            abilities=AbilityRegistry(content, combat, stats, fov),
+            modifiers=modifiers,
+            perks=perks,
+            gear_rules=gear_rules,
+            setup=CharacterSetup(content, modifiers, perks),
         )

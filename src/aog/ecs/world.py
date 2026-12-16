@@ -46,6 +46,8 @@ class World:
         self.won = False
         self.visited: set[int] = set()
         self.cooldowns: dict[str, int] = {}
+        self.floor_counters: dict[str, int] = {}
+        self.perk_offers: list[tuple[str, ...]] = []
         self.messages = MessageLog()
         self.identification = IdentificationBook()
         self.fog = FogField()

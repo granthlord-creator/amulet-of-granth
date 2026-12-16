@@ -24,8 +24,10 @@ from aog.content.element_template import ElementTemplate
 from aog.content.floor_spec import FloorSpec
 from aog.content.item_template import ItemTemplate
 from aog.content.monster_template import MonsterTemplate
+from aog.content.perk_template import PerkTemplate
 from aog.content.player_class_template import PlayerClassTemplate
 from aog.content.progression_rules import ProgressionRules
+from aog.content.race_template import RaceTemplate
 from aog.content.vault_template import VaultTemplate
 from aog.core.item_key import ItemKey
 
@@ -33,6 +35,8 @@ from aog.core.item_key import ItemKey
 @dataclass(frozen=True, slots=True)
 class ContentRegistry:
     classes: dict[str, PlayerClassTemplate]
+    races: dict[str, RaceTemplate]
+    perks: dict[str, PerkTemplate]
     monsters: dict[str, MonsterTemplate]
     items: dict[str, ItemTemplate]
     elements: dict[str, ElementTemplate]

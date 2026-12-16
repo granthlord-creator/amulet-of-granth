@@ -30,6 +30,7 @@ class SecondWindAbility(BaseAbility):
     display_name = "Second Wind"
     cooldown = 20
     description = "Second Wind: heal 35%"
+    glyph = "SW"
 
     def __init__(self, stats: StatsSystem) -> None:
         self._stats = stats

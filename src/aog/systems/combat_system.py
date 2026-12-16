@@ -1,21 +1,21 @@
 """
 Classes or Structs:
-    CombatSystem: Resolves player attacks and monster attacks.
+    CombatSystem: Resolves player attacks, player spells and monster attacks.
 
 Purpose:
     This module holds the rules for a single blow in either direction.
-    Player hits mix physical damage, elemental damage, crits, lifesteal and weapon element procs.
-    Monster hits can be dodged and may poison, cause bleeding or trigger thorns.
+    Player hits mix physical damage, elemental damage, crits, lifesteal, procs and trait boosts.
+    Monster hits can be avoided, resisted, may poison or cause bleeding, and can be answered.
 
 Description:
-    CombatSystem reads DerivedStats from the injected StatsSystem and rolls with the world's random
-    stream.
+    CombatSystem reads DerivedStats from StatsSystem and asks the trait rule Strategies for boosts.
     Each resolved blow appends events such as AttackHitEvent and writes a line to the message log.
     Lethal damage is handed to the DeathSystem so every kind of death is handled the same way.
 """
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.core.base_event import BaseEvent
 from aog.ecs.base_system import BaseSystem
@@ -30,6 +30,8 @@ from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.constants import (
     BLEED_MAX_STACKS,
     BLEED_TURNS,
+    BLOODLUST_HEAL_PCT,
+    HEADBUTT_BASE,
     MONSTER_CRIT,
     POISON_TURNS,
     STORM_CHANCE,
@@ -38,7 +40,10 @@ from aog.systems.constants import (
     VENOM_TURNS,
 )
 from aog.systems.death_system import DeathSystem
+from aog.systems.derived_stats import DerivedStats
 from aog.systems.stats_system import StatsSystem
+from aog.systems.traits.incoming_hit_rules import IncomingHitRules
+from aog.systems.traits.outgoing_damage_rules import OutgoingDamageRules
 
 
 class CombatSystem(BaseSystem):
@@ -46,6 +51,8 @@ class CombatSystem(BaseSystem):
         super().__init__(content)
         self._stats = stats
         self._death = death
+        self.outgoing = OutgoingDamageRules(content)
+        self._incoming = IncomingHitRules()
 
     def player_attack(
         self,
@@ -56,64 +63,127 @@ class CombatSystem(BaseSystem):
         multiplier: float = 1.0,
     ) -> None:
         rng, stats = world.rng, self._stats.derive(player)
+        boost = self.outgoing.boost(player, target, stats, stats.max_hp, weapon=True)
         crit = rng.random() * 100 < stats.crit
-        phys = max(
-            1, int((stats.phys_min + rng.randint(0, 2)) * multiplier) - self._stats.defense(target)
-        )
+        raw = (stats.phys_min + rng.randint(0, 2)) * multiplier * boost.factor
+        phys = max(1, int(raw) - self._stats.defense(target))
         elemental = stats.elemental
         if crit:
-            phys, elemental = phys * 2, elemental * 2
+            phys, elemental = phys * stats.crit_mult // 100, elemental * stats.crit_mult // 100
         if "storm" in stats.procs and rng.random() * 100 < STORM_CHANCE:
             elemental += STORM_DAMAGE
             events.append(ElementProcTriggeredEvent(target.eid, "storm"))
         total = phys + elemental
+        player.status.buffs.pop("ambush", None)
+        player.status.buffs.pop("hidden", None)
         target.health.hp -= total
         target.awareness.notice(player.position.point)
         events.append(AttackHitEvent(player.eid, target.eid, total, crit, elemental))
         extra = f" (+{elemental} elemental)" if elemental else ""
-        world.log(f"You hit the {target.name} for {total}{extra}{' CRIT!' if crit else ''}.")
+        notes = "".join(f" {note}" for note in boost.notes)
+        world.log(f"You hit the {target.name} for {total}{extra}{' CRIT!' if crit else ''}{notes}.")
         self._lifesteal(player, stats.lifesteal, stats.max_hp, total, events)
         if target.health.hp > 0:
             self._apply_procs(target, stats.procs, events)
-        if target.health.hp <= 0:
-            self._death.kill(world, target, events)
+        self._finish(world, player, target, events)
+
+    def spell_hit(
+        self, world: World, player: Entity, target: Entity, amount: int, events: list[BaseEvent]
+    ) -> int:
+        """Deal ability damage that ignores armour but still gets trait boosts; returns it."""
+        stats = self._stats.derive(player)
+        boost = self.outgoing.boost(player, target, stats, stats.max_hp, weapon=False)
+        total = max(1, int(amount * boost.factor))
+        player.status.buffs.pop("hidden", None)
+        target.health.hp -= total
+        target.awareness.notice(player.position.point)
+        events.append(AttackHitEvent(player.eid, target.eid, total, False, total))
+        self._finish(world, player, target, events)
+        return total
+
+    def _finish(
+        self, world: World, player: Entity, target: Entity, events: list[BaseEvent]
+    ) -> None:
+        if target.health.hp > 0:
+            return
+        self._death.kill(world, target, events)
+        if "bloodlust" in player.status.buffs:
+            max_hp = self._stats.max_hp(player)
+            self.heal(player, max(1, max_hp * BLOODLUST_HEAL_PCT // 100), events)
+
+    def heal(self, player: Entity, amount: int, events: list[BaseEvent]) -> int:
+        heal = max(0, min(amount, self._stats.max_hp(player) - player.health.hp))
+        if heal:
+            player.health.hp += heal
+            events.append(EntityHealedEvent(player.eid, heal))
+        return heal
 
     def monster_attack(
         self, world: World, monster: Entity, player: Entity, events: list[BaseEvent]
     ) -> None:
         assert monster.monster is not None
         rng, stats = world.rng, self._stats.derive(player)
-        if rng.random() * 100 < stats.dodge:
+        missed = self._incoming.avoid(rng, monster, player, stats)
+        if missed is not None:
             events.append(AttackMissedEvent(monster.eid, player.eid))
-            world.log(f"You dodge the {monster.name}.")
+            world.log(missed)
             return
         template = self._content.monsters[monster.monster.kind]
         crit = rng.random() * 100 < MONSTER_CRIT
         damage = max(1, monster.combat.base_attack + rng.randint(0, 2) - stats.defense)
-        if crit:
-            damage *= 2
+        damage = self._incoming.mitigate(damage * (2 if crit else 1), template, stats)
         player.health.hp -= damage
         events.append(AttackHitEvent(monster.eid, player.eid, damage, crit, 0))
         world.log(f"The {monster.name} hits you for {damage}{' (CRIT!)' if crit else ''}.")
+        self._afflict_player(world, player, stats, template.poison, template.bleed, events)
+        self._retaliate(world, monster, player, stats, events)
+        if player.health.hp <= 0:
+            self._death.kill(world, player, events)
+
+    def _afflict_player(
+        self,
+        world: World,
+        player: Entity,
+        stats: DerivedStats,
+        poison: int,
+        bleed: int,
+        events: list[BaseEvent],
+    ) -> None:
         status = player.status
-        if template.poison:
-            status.poison += template.poison
+        poison = self._incoming.poison_stacks(poison, player, stats)
+        bleed = self._incoming.bleed_stacks(bleed, stats)
+        if poison:
+            status.poison += poison
             status.poison_turns = POISON_TURNS
             events.append(StatusAppliedEvent(player.eid, "poison", status.poison))
             world.log(f"You are poisoned! ({status.poison} per turn)")
-        if template.bleed:
-            status.bleed = min(BLEED_MAX_STACKS, status.bleed + template.bleed)
+        if bleed:
+            status.bleed = min(BLEED_MAX_STACKS, status.bleed + bleed)
             status.bleed_turns = BLEED_TURNS
             events.append(StatusAppliedEvent(player.eid, "bleed", status.bleed))
             world.log(f"You are bleeding! ({self._stats.bleed_damage(player)} per turn)")
-        if stats.thorns and monster.alive:
-            monster.health.hp -= stats.thorns
-            events.append(DamageTickedEvent(monster.eid, stats.thorns, "thorns"))
-            if monster.health.hp <= 0:
-                world.log(f"The {monster.name} is torn apart by your thorns.")
-                self._death.kill(world, monster, events)
-        if player.health.hp <= 0:
-            self._death.kill(world, player, events)
+
+    def _retaliate(
+        self,
+        world: World,
+        monster: Entity,
+        player: Entity,
+        stats: DerivedStats,
+        events: list[BaseEvent],
+    ) -> None:
+        if not monster.alive:
+            return
+        damage = stats.thorns
+        if stats.mods.has(mk.HEADBUTT) and world.rng.random() * 100 < stats.mods.get(mk.HEADBUTT):
+            damage += HEADBUTT_BASE + stats.strength // 2
+            world.log(f"You headbutt the {monster.name}!")
+        if not damage:
+            return
+        monster.health.hp -= damage
+        events.append(DamageTickedEvent(monster.eid, damage, "thorns"))
+        if monster.health.hp <= 0:
+            world.log(f"The {monster.name} is torn apart.")
+            self._death.kill(world, monster, events)
 
     @staticmethod
     def _lifesteal(

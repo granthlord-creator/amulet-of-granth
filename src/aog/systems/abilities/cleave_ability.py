@@ -31,6 +31,7 @@ class CleaveAbility(BaseAbility):
     display_name = "Cleave"
     cooldown = 5
     description = "Cleave: hit every adjacent enemy"
+    glyph = "CL"
 
     def __init__(self, combat: CombatSystem, stats: StatsSystem) -> None:
         self._combat = combat

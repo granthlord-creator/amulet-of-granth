@@ -10,20 +10,26 @@ Purpose:
 Description:
     ExperienceSystem adds experience and loops while the next threshold in the xp table is reached.
     Each level picks the next stat from the class's level_stats tuple and raises current health too.
-    A LevelGainedEvent and a log message are produced for every level gained.
+    Every level also lets the injected PerkSystem offer perks or grow a mutation.
 """
 
 from __future__ import annotations
 
 from aog.content.constants import STAT_NAMES
+from aog.content.content_registry import ContentRegistry
 from aog.core.base_event import BaseEvent
 from aog.ecs.base_system import BaseSystem
 from aog.ecs.world import World
 from aog.events.level_gained_event import LevelGainedEvent
 from aog.systems.constants import HP_PER_VIT
+from aog.systems.traits.perk_system import PerkSystem
 
 
 class ExperienceSystem(BaseSystem):
+    def __init__(self, content: ContentRegistry, perks: PerkSystem | None = None) -> None:
+        super().__init__(content)
+        self._perks = perks
+
     def gain(self, world: World, amount: int, events: list[BaseEvent]) -> None:
         player = world.player
         progression = player.progression
@@ -44,3 +50,5 @@ class ExperienceSystem(BaseSystem):
             world.log(
                 f"You reach level {progression.level}! +1 {STAT_NAMES[stat]}, +{gain} Max HP."
             )
+            if self._perks is not None:
+                self._perks.on_level(world, progression.level)

@@ -27,7 +27,7 @@ from aog.factories.content_loader import ContentLoader
 from aog.factories.load_content_job import LoadContentJob
 from aog.rendering.constants import GREY, SCREEN_HEIGHT, SCREEN_WIDTH
 from aog.states.base_game_state import BaseGameState
-from aog.states.constants import DEFAULT_CLASS, MENU_BACKGROUND
+from aog.states.constants import MENU_BACKGROUND
 from aog.states.game_state_machine import GameStateMachine
 from aog.states.state_factory_protocol import StateFactoryProtocol
 
@@ -61,11 +61,9 @@ class BootState(BaseGameState):
         )
         options = self._services.options
         if options.testing:
-            self._machine.change(
-                self._states.new_game(options.seed, options.class_key or DEFAULT_CLASS)
-            )
+            self._machine.change(self._states.new_game(options.seed, options.choice))
         elif options.seed is not None:
-            self._machine.change(self._states.class_select(options.seed))
+            self._machine.change(self._states.character_select(options.seed))
         else:
             self._machine.change(self._states.title())
 

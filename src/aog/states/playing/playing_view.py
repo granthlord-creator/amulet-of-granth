@@ -41,13 +41,21 @@ from aog.ui.inventory.inventory_controller import InventoryController
 from aog.ui.inventory.inventory_view import InventoryView
 from aog.ui.message_log_panel import MessageLogPanel
 from aog.ui.peek_banner import PeekBanner
+from aog.ui.perk_pick_overlay import PerkPickOverlay
 from aog.ui.tooltip import Tooltip
 
 
 class PlayingView:
-    def __init__(self, services: AppServices, hotbar: Hotbar, peek: PeekService) -> None:
+    def __init__(
+        self,
+        services: AppServices,
+        hotbar: Hotbar,
+        peek: PeekService,
+        perks: PerkPickOverlay,
+    ) -> None:
         assets, text = services.assets, services.text
         self._hotbar = hotbar
+        self._perks = perks
         self._peek = peek
         self._text = text
         self._world = WorldRenderer(
@@ -139,6 +147,8 @@ class PlayingView:
             self._inventory.draw(
                 screen, session.world, session.rules, session.timeline.sand, inventory, mouse
             )
+        if session.world.player.alive:
+            self._perks.draw(screen, session.world, session.rules)
         self._end.draw(screen, hud)
         if controller.show_help:
             self._help.draw(screen)

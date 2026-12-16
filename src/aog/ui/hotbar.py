@@ -4,20 +4,20 @@ Classes or Structs:
 
 Purpose:
     This module lets the player use abilities, rewind, peek and open the bag with the mouse.
-    Buttons show cooldowns, whether rewind is possible and whether peek is active.
+    Buttons show cooldowns, uses left per floor, blood costs and whether rewind or peek is active.
     Hovering a button explains what it does.
 
 Description:
-    Hotbar lays out fixed rectangles centred at the bottom of the logical screen.
+    Hotbar rebuilds its centred rectangles whenever the player's ability list changes.
     The slot_at method maps a mouse position to a slot id for the input controller.
-    Drawing reads a HudState snapshot and the ability registry for cooldown lengths.
+    Drawing reads a HudState snapshot and the AbilityRegistry for each ability's limits.
 """
 
 from __future__ import annotations
 
 import pygame
 
-from aog.rendering.constants import CYAN, GOLD, SCREEN_HEIGHT, SCREEN_WIDTH, WHITE
+from aog.rendering.constants import CYAN, GOLD, RED, SCREEN_HEIGHT, SCREEN_WIDTH, WHITE
 from aog.rendering.text_renderer import TextRenderer
 from aog.ui.constants import (
     CELL_FILL,
@@ -38,51 +38,72 @@ class Hotbar:
     def __init__(self, text: TextRenderer) -> None:
         self._text = text
         self._icons = HotbarIconPainter(text)
-        total = len(HOTBAR) * HOTBAR_SIZE + (len(HOTBAR) - 1) * HOTBAR_GAP
+        self.slots: tuple[tuple[str, str], ...] = ()
+        self.rects: list[pygame.Rect] = []
+        self.layout(())
+
+    def layout(self, ability_keys: tuple[str, ...]) -> None:
+        slots = tuple((key, str(i + 1)) for i, key in enumerate(ability_keys)) + HOTBAR
+        if slots == self.slots:
+            return
+        self.slots = slots
+        total = len(slots) * HOTBAR_SIZE + (len(slots) - 1) * HOTBAR_GAP
         x0 = SCREEN_WIDTH // 2 - total // 2
         top = SCREEN_HEIGHT - HOTBAR_SIZE - HOTBAR_MARGIN
         self.rects = [
             pygame.Rect(x0 + i * (HOTBAR_SIZE + HOTBAR_GAP), top, HOTBAR_SIZE, HOTBAR_SIZE)
-            for i in range(len(HOTBAR))
+            for i in range(len(slots))
         ]
 
     def slot_at(self, pos: tuple[int, int]) -> str | None:
-        for rect, (slot_id, _) in zip(self.rects, HOTBAR):
+        for rect, (slot_id, _) in zip(self.rects, self.slots):
             if rect.collidepoint(pos):
                 return slot_id
         return None
 
     def draw(self, screen: pygame.Surface, hud: HudState, mouse: tuple[int, int]) -> None:
         abilities = hud.rules.abilities
-        for rect, (slot_id, key) in zip(self.rects, HOTBAR):
+        self.layout(abilities.for_player(hud.world.player))
+        for rect, (slot_id, key) in zip(self.rects, self.slots):
             hover = rect.collidepoint(mouse)
             pygame.draw.rect(screen, (0, 0, 0), rect.inflate(4, 4))
             pygame.draw.rect(screen, SLOT_HOVER if hover else CELL_FILL, rect)
-            self._icons.paint(screen, slot_id, rect, hud.sand)
             ability = abilities.get(slot_id)
-            cooldown = hud.world.cooldowns.get(slot_id, 0)
-            if ability is not None and cooldown > 0:
-                shade = pygame.Surface(
-                    (rect.w, int(rect.h * cooldown / ability.cooldown)), pygame.SRCALPHA
-                )
-                shade.fill((0, 0, 0, 170))
-                screen.blit(shade, (rect.x, rect.bottom - shade.get_height()))
-                self._text.draw(
-                    screen, str(cooldown), (rect.centerx, rect.centery - 12), WHITE, 34, center=True
-                )
+            self._icons.paint(screen, slot_id, rect, hud.sand, ability)
+            if ability is not None:
+                self._draw_limits(screen, hud, rect, slot_id)
             if slot_id == "rewind" and not hud.can_rewind:
-                shade = pygame.Surface(rect.size, pygame.SRCALPHA)
-                shade.fill((0, 0, 0, 150))
-                screen.blit(shade, rect.topleft)
+                self._shade(screen, rect, rect.h)
             active = slot_id == "peek" and hud.peek_active
             pygame.draw.rect(screen, CYAN if active else IDLE_BORDER, rect, 2)
             self._text.draw(screen, key, (rect.x + 4, rect.y + 2), GOLD, 18)
             if hover:
-                self._text.draw(
-                    screen,
-                    HOTBAR_HINTS[slot_id],
-                    (rect.centerx, rect.y - 28),
-                    WHITE,
-                    22,
-                    center=True,
-                )
+                hint = ability.description if ability is not None else HOTBAR_HINTS[slot_id]
+                self._text.draw(screen, hint, (rect.centerx, rect.y - 28), WHITE, 22, center=True)
+
+    def _draw_limits(
+        self, screen: pygame.Surface, hud: HudState, rect: pygame.Rect, slot_id: str
+    ) -> None:
+        abilities = hud.rules.abilities
+        ability = abilities.get(slot_id)
+        assert ability is not None
+        cooldown = hud.world.cooldowns.get(slot_id, 0)
+        if cooldown > 0 and ability.cooldown > 1:
+            self._shade(screen, rect, int(rect.h * cooldown / ability.cooldown))
+            self._text.draw(
+                screen, str(cooldown), (rect.centerx, rect.centery - 12), WHITE, 34, center=True
+            )
+        if ability.per_floor:
+            left = abilities.uses_left(hud.world, ability)
+            if left <= 0:
+                self._shade(screen, rect, rect.h)
+            self._text.draw(screen, f"x{left}", (rect.right - 22, rect.bottom - 18), GOLD, 18)
+        if ability.hp_cost_pct:
+            cost = abilities.blood_cost(hud.world.player, ability)
+            self._text.draw(screen, f"-{cost}", (rect.right - 24, rect.bottom - 18), RED, 18)
+
+    @staticmethod
+    def _shade(screen: pygame.Surface, rect: pygame.Rect, height: int) -> None:
+        shade = pygame.Surface((rect.w, max(0, height)), pygame.SRCALPHA)
+        shade.fill((0, 0, 0, 160))
+        screen.blit(shade, (rect.x, rect.bottom - shade.get_height()))

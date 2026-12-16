@@ -4,8 +4,8 @@ Classes or Structs:
 
 Purpose:
     This module defines exactly what a save file contains.
-    A run is fully described by its seed, its class and the commands taken.
-    The Sands of Time left are stored too because they live outside the world.
+    A run is fully described by its seed, its race and class, and the commands taken.
+    The Sands of Time left and the rewind count are stored too because they live outside the world.
 
 Description:
     SaveRecord is a frozen slotted dataclass with to_json and from_json helpers.
@@ -18,7 +18,9 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 
-SAVE_VERSION = 4
+from aog.content.character_choice import DEFAULT_RACE
+
+SAVE_VERSION = 5
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,6 +29,8 @@ class SaveRecord:
     class_key: str
     actions: tuple[tuple[str | int, ...], ...]
     sand: int
+    race_key: str = DEFAULT_RACE
+    rewinds: int = 0
     version: int = SAVE_VERSION
 
     def to_json(self) -> str:
@@ -37,6 +41,8 @@ class SaveRecord:
                 "cls": self.class_key,
                 "actions": [list(a) for a in self.actions],
                 "sand": self.sand,
+                "race": self.race_key,
+                "rewinds": self.rewinds,
             }
         )
 
@@ -46,4 +52,11 @@ class SaveRecord:
         if data.get("version") != SAVE_VERSION:
             raise ValueError("old save format")
         actions = tuple(tuple(a) for a in data["actions"])
-        return cls(int(data["seed"]), str(data["cls"]), actions, int(data["sand"]))
+        return cls(
+            int(data["seed"]),
+            str(data["cls"]),
+            actions,
+            int(data["sand"]),
+            str(data.get("race", DEFAULT_RACE)),
+            int(data.get("rewinds", 0)),
+        )

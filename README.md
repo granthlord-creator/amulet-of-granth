@@ -36,7 +36,9 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 | Help | F1 | |
 | Save and quit | Esc | |
 
-**Classes.** Start a New Game and pick the **Warrior** (tough, hits hard) or the **Rogue** (fragile, but dodges and crits a lot).
+**Races and classes.** Start a New Game and build a hero from any of 10 races (Human, High Elf, Dwarf, Orc, Halfling, Minotaur, Vampire, Ashborn, Gargoyle, Chronari) and 7 classes (Warrior, Rogue, Berserker, Paladin, Monk, Alchemist, Blood Warlock). Each has real strengths and real drawbacks. You get two abilities from your class and one from your race, on keys 1-3.
+
+**Perks.** Every 3 levels you pick one of 3 perks (Humans get 4). Some race and class pairings unlock a secret combo perk, such as a Vampire Blood Warlock. Ashborn also grow a demonic mutation every 5 levels.
 
 **Your character.** Press **I** to open your character sheet and bag. Drag items onto your character's slots to wear them, or double-click them. Everything you wear shows on your character. Drag an item off the window to drop it. Your four attributes:
 
@@ -62,7 +64,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 ## What's in this prototype
 
-- Warrior and Rogue classes with Strength, Vitality, Dexterity and Intelligence.
+- 10 races and 7 classes with Strength, Vitality, Dexterity and Intelligence, plus a perk pick every 3 levels.
 - 11 gear slots (helmet, amulet, cape, armour, gloves, belt, boots, two rings, two hands) and 68 pieces of gear, some with elements, lifesteal, thorns or regeneration. Gear shows on your character, and enchanted gear glows.
 - 8 scrolls and 8 potions, unidentified until you use or identify them.
 - Experience levels (cap 30), auto-explore and auto-attack.
@@ -107,7 +109,7 @@ All code lives in the `aog` package under `src/`; `main.py` only reads the comma
 | `src/aog/effects/` | Particles, damage numbers, shake and hit-stop, driven by game events. |
 | `src/aog/ui/` | HUD, hotbar, tooltips, overlays, and the character sheet and bag screen. |
 | `src/aog/input/` | Key bindings. |
-| `src/aog/states/` | Screens: boot, title, class select, loading and playing. |
+| `src/aog/states/` | Screens: boot, title, character select, loading and playing. |
 | `src/aog/app/` | Window, main loop and service wiring. |
 | `tests/` | Mirrors `src/aog/`. |
 

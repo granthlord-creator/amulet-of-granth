@@ -22,9 +22,9 @@ from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.entity_healed_event import EntityHealedEvent
 from aog.events.monster_noticed_event import MonsterNoticedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
-from aog.rendering.constants import CYAN, GOLD, GREEN, GREY, WHITE
+from aog.rendering.constants import CYAN, GOLD, GREEN, GREY, PURPLE, RED, WHITE
 
-TICK_COLORS = {"poison": POISON_COLOR, "thorns": THORNS_COLOR}
+TICK_COLORS = {"poison": POISON_COLOR, "thorns": THORNS_COLOR, "blood": BLEED_COLOR}
 STATUS_LABELS = {
     "poison": ("POISONED", POISON_COLOR),
     "bleed": ("BLEEDING", BLEED_COLOR),
@@ -32,6 +32,18 @@ STATUS_LABELS = {
     "sloth": ("SLOWED", GREY),
     "might": ("MIGHT!", GOLD),
     "stoneskin": ("STONESKIN!", (190, 190, 200)),
+    "rage": ("RAGE!", RED),
+    "elven_grace": ("GRACE!", GREEN),
+    "iron_will": ("IRON WILL!", (190, 190, 200)),
+    "bloodlust": ("BLOODLUST!", RED),
+    "hidden": ("HIDDEN", GREY),
+    "mist": ("MIST FORM", WHITE),
+    "statue": ("STONE!", (170, 170, 180)),
+    "ambush": ("AMBUSH!", PURPLE),
+    "poisoned_blade": ("POISON BLADE", POISON_COLOR),
+    "fear": ("AFRAID!", GOLD),
+    "hex": ("HEXED!", PURPLE),
+    "stunned": ("STUNNED!", GOLD),
 }
 
 

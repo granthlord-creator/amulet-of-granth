@@ -42,6 +42,7 @@ from aog.states.playing.modes.base_play_mode import BasePlayMode
 from aog.states.playing.modes.blink_mode import BlinkMode
 from aog.states.playing.modes.field_mode import FieldMode
 from aog.states.playing.modes.inventory_mode import InventoryMode
+from aog.states.playing.modes.perk_pick_mode import PerkPickMode
 from aog.states.playing.play_outcome import PlayOutcome
 from aog.states.playing.player_controller import PlayerController
 from aog.states.playing.playing_view import PlayingView
@@ -52,6 +53,7 @@ from aog.timeline.timeline import Timeline
 from aog.ui.hotbar import Hotbar
 from aog.ui.inventory.inventory_controller import InventoryController
 from aog.ui.inventory.inventory_layout import InventoryLayout
+from aog.ui.perk_pick_overlay import PerkPickOverlay
 
 
 class PlayingState(BaseGameState):
@@ -88,10 +90,12 @@ class PlayingState(BaseGameState):
         self.inventory = InventoryController(self.controller, InventoryLayout(bag_size))
         self.hotbar = Hotbar(services.text)
         peek = PeekService(services.runner, FutureSimulator(timeline.rules))
-        self.view = PlayingView(services, self.hotbar, peek)
+        self.perk_overlay = PerkPickOverlay(services.text)
+        self.view = PlayingView(services, self.hotbar, peek, self.perk_overlay)
         self._field = FieldMode(self.controller, KeyMapper(), self.click, self.save)
         self._bag = InventoryMode(self.controller, self.inventory)
         self._blink = BlinkMode(self.controller, self.session.camera)
+        self._perks = PerkPickMode(self.controller, self.perk_overlay)
         self.clock = 0.0
 
     def leave(self) -> None:
@@ -102,11 +106,18 @@ class PlayingState(BaseGameState):
 
     @property
     def mode(self) -> BasePlayMode:
+        if self.choosing_perk:
+            return self._perks
         if self.controller.inventory_open:
             return self._bag
         if self.controller.blink_for is not None:
             return self._blink
         return self._field
+
+    @property
+    def choosing_perk(self) -> bool:
+        world = self.session.world
+        return bool(world.perk_offers) and world.player.alive
 
     def handle_event(self, event: pygame.event.Event) -> None:
         if event.type == pygame.QUIT:
@@ -154,7 +165,11 @@ class PlayingState(BaseGameState):
                 controller.rewind_timer = REWIND_REPEAT
         if session.impact.consume_hitstop(dt):
             return
-        controller.autopilot.update(dt)
+        if self.choosing_perk:
+            controller.autopilot.exploring = False
+            controller.autopilot.path.clear()
+        else:
+            controller.autopilot.update(dt)
         session.update(dt)
 
     def draw(self, screen: pygame.Surface) -> None:

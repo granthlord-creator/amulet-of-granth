@@ -10,7 +10,7 @@ Purpose:
 Description:
     Values are plain module constants in upper snake case.
     Percentages are whole numbers out of one hundred and durations are counted in turns.
-    The BUFFS table maps each potion buff to its display name and duration.
+    The BUFFS and MONSTER_BUFFS tables map each timed effect to its label and duration.
 """
 
 from __future__ import annotations
@@ -49,10 +49,46 @@ SLOTH_SPEED = 4
 MIGHT_DAMAGE = 3
 STONESKIN_DEFENSE = 4
 POISON_POTION_DAMAGE = 4
+POISON_POTION_KEY = "potion_poison"
 
 BUFFS: dict[str, BuffSpec] = {
     "haste": BuffSpec("Hasted", 15),
     "sloth": BuffSpec("Slowed", 10),
     "might": BuffSpec("Mighty", 20),
     "stoneskin": BuffSpec("Stoneskin", 20),
+    "rage": BuffSpec("Raging", 10),
+    "elven_grace": BuffSpec("Graceful", 8),
+    "iron_will": BuffSpec("Iron-willed", 10),
+    "bloodlust": BuffSpec("Bloodthirsty", 12),
+    "hidden": BuffSpec("Hidden", 6),
+    "mist": BuffSpec("Mist", 3),
+    "statue": BuffSpec("Stone", 3),
+    "ambush": BuffSpec("Ready to ambush", 3),
+    "poisoned_blade": BuffSpec("Poison-bladed", 12),
 }
+MONSTER_BUFFS: dict[str, BuffSpec] = {
+    "fear": BuffSpec("Afraid", 5),
+    "hex": BuffSpec("Hexed", 8),
+}
+
+RAGE_DAMAGE_PCT = 50
+RAGE_DEFENSE = 3
+IRON_WILL_DEFENSE = 4
+ELVEN_GRACE_DODGE = 20
+STONE_SKIN_BASE = 2
+STONE_SKIN_LEVELS = 3
+MARTIAL_BASE = 3
+MARTIAL_SPEED = 2
+MARTIAL_DODGE = 10
+MARTIAL_ATTACK_TIME = 80
+BASE_CRIT_MULT = 200
+HEX_DAMAGE_PCT = 30
+HEX_BLEED = 2
+MONSTER_BLEED_DAMAGE = 2
+BLOODLUST_HEAL_PCT = 20
+HEADBUTT_BASE = 2
+MIN_NOTICE_RANGE = 2
+
+PERK_EVERY_LEVELS = 3
+MUTATION_EVERY_LEVELS = 5
+BASE_PERK_CHOICES = 3

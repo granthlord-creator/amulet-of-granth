@@ -1,15 +1,15 @@
 """
 Classes or Structs:
-    UseAbilityCommand: Activates a hotbar ability if it is off cooldown.
+    UseAbilityCommand: Activates one of the player's class or racial abilities.
 
 Purpose:
     This module turns pressing an ability key into a replayable action.
-    Abilities share the cooldown rule, so it is enforced here once.
-    An ability on cooldown makes the command invalid so no time passes.
+    Cooldowns, uses per floor and blood costs are shared rules, so they are enforced here once.
+    An ability that cannot be used makes the command invalid so no time passes.
 
 Description:
-    UseAbilityCommand implements BaseCommand and looks the ability up in the AbilityRegistry.
-    It starts the cooldown in the world before running the ability Strategy.
+    UseAbilityCommand implements BaseCommand and asks the AbilityRegistry whether it may run.
+    It pays the shared costs through the registry and then runs the ability Strategy.
     The ability returns its own time cost, which the base command uses to advance time.
 """
 
@@ -18,6 +18,7 @@ from __future__ import annotations
 from aog.commands.base_command import BaseCommand, Record
 from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
+from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.systems.game_rules import GameRules
 
 
@@ -30,8 +31,11 @@ class UseAbilityCommand(BaseCommand):
         return ["ability", self.ability_key]
 
     def _apply(self, world: World, rules: GameRules, events: list[BaseEvent]) -> int | None:
-        ability = rules.abilities.get(self.ability_key)
-        if ability is None or world.cooldowns.get(self.ability_key, 0) > 0:
+        registry, player = rules.abilities, world.player
+        ability = registry.get(self.ability_key)
+        if ability is None or registry.unavailable(world, player, self.ability_key) is not None:
             return None
-        world.cooldowns[self.ability_key] = ability.cooldown
-        return ability.activate(world, world.player, events)
+        blood = registry.spend(world, player, ability)
+        if blood:
+            events.append(DamageTickedEvent(player.eid, blood, "blood"))
+        return ability.activate(world, player, events)

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from typing import Protocol
 
+from aog.content.character_choice import CharacterChoice
 from aog.states.base_game_state import BaseGameState
 from aog.timeline.timeline import Timeline
 
@@ -24,9 +25,9 @@ from aog.timeline.timeline import Timeline
 class StateFactoryProtocol(Protocol):
     def title(self) -> BaseGameState: ...
 
-    def class_select(self, seed: int | None) -> BaseGameState: ...
+    def character_select(self, seed: int | None) -> BaseGameState: ...
 
-    def new_game(self, seed: int | None, class_key: str) -> BaseGameState: ...
+    def new_game(self, seed: int | None, choice: CharacterChoice) -> BaseGameState: ...
 
     def load_game(self) -> BaseGameState: ...
 

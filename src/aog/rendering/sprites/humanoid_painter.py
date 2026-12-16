@@ -19,6 +19,7 @@ import pygame
 
 from aog.content.content_registry import ContentRegistry
 from aog.core.types import Color
+from aog.rendering.constants import SKIN
 from aog.rendering.sprites.armor_painter import ArmorPainter
 from aog.rendering.sprites.body_painter import BodyPainter
 from aog.rendering.sprites.pixel_canvas import canvas, finish
@@ -31,21 +32,24 @@ class HumanoidPainter:
     def __init__(self, content: ContentRegistry) -> None:
         self._content = content
 
-    def canvas(self, equipment: dict[str, str], tunic: Color) -> pygame.Surface:
+    def canvas(self, equipment: dict[str, str], tunic: Color, skin: Color = SKIN) -> pygame.Surface:
         s = canvas()
         if "cape" in equipment:
             BodyPainter.cape(s, self._content.item(equipment["cape"]).color)
-        BodyPainter.body(s, tunic=tunic)
+        BodyPainter.body(s, skin=skin, tunic=tunic)
         for slot in LAYER_ORDER:
             if slot in equipment:
                 self._wear(s, equipment[slot], slot)
         return s
 
-    def sprite(self, equipment: dict[str, str], tunic: Color) -> pygame.Surface:
-        return finish(self.canvas(equipment, tunic))
+    def sprite(self, equipment: dict[str, str], tunic: Color, skin: Color = SKIN) -> pygame.Surface:
+        return finish(self.canvas(equipment, tunic, skin))
 
-    def figure(self, equipment: dict[str, str], tunic: Color, size: int) -> pygame.Surface:
-        return pygame.transform.scale(finish(self.canvas(equipment, tunic), 1), (size, size))
+    def figure(
+        self, equipment: dict[str, str], tunic: Color, size: int, skin: Color = SKIN
+    ) -> pygame.Surface:
+        painted = finish(self.canvas(equipment, tunic, skin), 1)
+        return pygame.transform.scale(painted, (size, size))
 
     def _wear(self, s: pygame.Surface, key: str, slot: str) -> None:
         item = self._content.item(key)

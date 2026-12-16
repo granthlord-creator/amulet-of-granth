@@ -16,8 +16,6 @@ Description:
 from __future__ import annotations
 
 HOTBAR: tuple[tuple[str, str], ...] = (
-    ("cleave", "1"),
-    ("second_wind", "2"),
     ("rewind", "R"),
     ("peek", "Tab"),
     ("bag", "I"),
@@ -26,8 +24,6 @@ HOTBAR_HINTS = {
     "rewind": "Rewind 1 turn for 1 Sand (hold to keep rewinding)",
     "peek": "Peek: see 1 turn ahead per Sand you hold",
     "bag": "Character & bag",
-    "cleave": "Cleave: hit every adjacent enemy",
-    "second_wind": "Second Wind: heal 35%",
 }
 HOTBAR_SIZE = 60
 HOTBAR_GAP = 8

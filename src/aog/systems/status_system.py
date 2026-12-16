@@ -9,8 +9,8 @@ Purpose:
 
 Description:
     StatusSystem is called by TimeSystem for every full tick that passes.
-    Poison on monsters can kill them, and the DeathSystem handles any death that results.
-    Regeneration only happens when the player is neither poisoned nor bleeding.
+    Poison and bleeding can kill monsters, and their buffs such as fear and hex wear off.
+    Regeneration only happens when the player is not poisoned, bleeding or raging.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from aog.ecs.base_system import BaseSystem
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.damage_ticked_event import DamageTickedEvent
-from aog.systems.constants import BUFFS
+from aog.systems.constants import BUFFS, MONSTER_BLEED_DAMAGE
 from aog.systems.death_system import DeathSystem
 from aog.systems.fov_system import FovSystem
 from aog.systems.stats_system import StatsSystem
@@ -44,13 +44,16 @@ class StatusSystem(BaseSystem):
         self._tick_buffs(world, player)
         self._tick_fog(world)
         for monster in world.monsters():
+            self._tick_monster_buffs(monster)
             self._tick_monster_poison(world, monster, events)
+            self._tick_monster_bleed(world, monster, events)
         self._tick_player_poison(world, player, events)
         self._tick_player_bleed(world, player, events)
         if player.health.hp <= 0:
-            world.log("You succumb to your wounds.")
             self._death.kill(world, player, events)
-            return
+            if not player.alive:
+                world.log("You succumb to your wounds.")
+                return
         self._regenerate(world, player)
 
     @staticmethod
@@ -61,6 +64,27 @@ class StatusSystem(BaseSystem):
             if buffs[key] <= 0:
                 del buffs[key]
                 world.log(f"You are no longer {BUFFS[key].display_name.lower()}.")
+
+    @staticmethod
+    def _tick_monster_buffs(monster: Entity) -> None:
+        buffs = monster.status.buffs
+        for key in list(buffs):
+            buffs[key] -= 1
+            if buffs[key] <= 0:
+                del buffs[key]
+
+    def _tick_monster_bleed(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:
+        status = monster.status
+        if status.bleed_turns <= 0 or not monster.alive:
+            return
+        damage = status.bleed * MONSTER_BLEED_DAMAGE
+        monster.health.hp -= damage
+        status.bleed_turns -= 1
+        events.append(DamageTickedEvent(monster.eid, damage, "bleed"))
+        if status.bleed_turns == 0:
+            status.bleed = 0
+        if monster.health.hp <= 0:
+            self._death.kill(world, monster, events)
 
     def _tick_fog(self, world: World) -> None:
         if not world.fog:
@@ -113,5 +137,6 @@ class StatusSystem(BaseSystem):
             and player.health.hp < stats.max_hp
             and not status.poison_turns
             and not status.bleed_turns
+            and "rage" not in status.buffs
         ):
             player.health.hp += 1

@@ -7,7 +7,8 @@
     "defense": 0,
     "blood": [170, 30, 30],
     "speed": 11,
-    "xp": 2
+    "xp": 2,
+    "tags": ["beast"]
   },
   {
     "key": "goblin",
@@ -26,7 +27,9 @@
     "defense": 1,
     "blood": [150, 20, 60],
     "speed": 9,
-    "xp": 7
+    "xp": 7,
+    "element": "fire",
+    "tags": ["cultist"]
   },
   {
     "key": "skeleton",
@@ -36,7 +39,8 @@
     "defense": 3,
     "blood": [230, 225, 200],
     "speed": 8,
-    "xp": 9
+    "xp": 9,
+    "tags": ["undead"]
   },
   {
     "key": "dog",
@@ -47,7 +51,8 @@
     "blood": [170, 30, 30],
     "speed": 16,
     "desc": "Fast. Deadly in packs.",
-    "xp": 3
+    "xp": 3,
+    "tags": ["beast"]
   },
   {
     "key": "deathadder",
@@ -59,7 +64,8 @@
     "speed": 13,
     "poison": 3,
     "desc": "Fast. Its bite poisons, and poison stacks with every bite.",
-    "xp": 14
+    "xp": 14,
+    "tags": ["beast"]
   },
   {
     "key": "hunter",
@@ -81,7 +87,9 @@
     "attack": 5,
     "defense": 1,
     "blood": [170, 30, 30],
-    "speed": 14
+    "speed": 14,
+    "element": "frost",
+    "tags": ["beast"]
   },
   {
     "key": "frost_wraith",
@@ -89,6 +97,8 @@
     "hp": 15,
     "attack": 6,
     "defense": 2,
-    "blood": [140, 220, 255]
+    "blood": [140, 220, 255],
+    "element": "frost",
+    "tags": ["undead"]
   }
 ]

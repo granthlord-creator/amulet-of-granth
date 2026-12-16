@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    InventoryView: Draws the character figure, gear slots, bag, stats and tooltips.
+    InventoryView: Draws the character figure, gear slots, bag, stats, perks and tooltips.
 
 Purpose:
     This module draws the inventory screen over the dimmed game.
@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import pygame
 
+from aog.content.character_choice import CharacterChoice
 from aog.content.constants import SLOT_NAMES, SLOTS
 from aog.ecs.world import World
 from aog.rendering.constants import CYAN, GOLD, GREY
@@ -42,6 +43,7 @@ from aog.ui.inventory.constants import (
 from aog.ui.inventory.inventory_cell_painter import InventoryCellPainter
 from aog.ui.inventory.inventory_controller import InventoryController
 from aog.ui.inventory.inventory_stats_panel import InventoryStatsPanel
+from aog.ui.inventory.perk_list_panel import PerkListPanel
 from aog.ui.item_describer import ItemDescriber
 from aog.ui.tooltip import Tooltip
 
@@ -64,6 +66,7 @@ class InventoryView:
         self._tooltip = tooltip
         self._describer = describer
         self._stats = InventoryStatsPanel(text)
+        self._perks = PerkListPanel(text)
         self._cells = InventoryCellPainter(icons)
 
     def draw(
@@ -85,10 +88,11 @@ class InventoryView:
         pygame.draw.line(
             screen, (60, 50, 70), (DIVIDER_X, PANEL.y + 20), (DIVIDER_X, PANEL.bottom - 20), 2
         )
-        class_name = rules.content.classes[player.progression.class_key].name
+        progression = player.progression
+        title = CharacterChoice(progression.class_key, progression.race_key).title(rules.content)
         t.draw(
             screen,
-            f"Level {player.progression.level} {class_name}",
+            f"Level {progression.level} {title}",
             (FIG_CENTER[0], PANEL.y + 8),
             GOLD,
             26,
@@ -103,8 +107,9 @@ class InventoryView:
             22,
         )
         pygame.draw.ellipse(screen, (12, 10, 16), (FIG_CENTER[0] - 70, FIG_CENTER[1] + 60, 140, 26))
-        tunic = rules.content.classes[player.progression.class_key].tunic
-        figure = self._atlas.figure(dict(player.equipment.slots), tunic, FIG_SIZE)
+        tunic = rules.content.classes[progression.class_key].tunic
+        skin = rules.content.races[progression.race_key].skin
+        figure = self._atlas.figure(dict(player.equipment.slots), tunic, FIG_SIZE, skin)
         screen.blit(figure, (FIG_CENTER[0] - FIG_SIZE // 2, FIG_CENTER[1] - FIG_SIZE // 2))
         drag_key = controller.item_at(controller.press) if controller.dragging else None
         for slot in SLOTS:
@@ -143,6 +148,7 @@ class InventoryView:
         help_y = BAG_ORIGIN[1] + BAG_ROWS * (CELL + CELL_GAP) + 14
         for i, line in enumerate(HELP_LINES):
             t.draw(screen, line, (BAG_ORIGIN[0], help_y + i * 22), GREY, 22, shadow=False)
+        self._perks.draw(screen, world, rules, help_y + len(HELP_LINES) * 22 + 12)
         self._draw_pointer(screen, world, rules, controller, drag_key, mouse)
 
     def _draw_pick_mode(

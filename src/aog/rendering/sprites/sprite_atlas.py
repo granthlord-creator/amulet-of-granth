@@ -21,7 +21,7 @@ import pygame
 from aog.content.content_registry import ContentRegistry
 from aog.core.item_key import ItemKey
 from aog.core.types import Color
-from aog.rendering.constants import TILE
+from aog.rendering.constants import SKIN, TILE
 from aog.rendering.sprites.consumable_icon_painter import ConsumableIconPainter
 from aog.rendering.sprites.decor_painter import DecorPainter
 from aog.rendering.sprites.gear_icon_painter import GearIconPainter
@@ -58,18 +58,20 @@ class SpriteAtlas:
         return self._monster_cache[key]
 
     def player(
-        self, equipment: dict[str, str], tunic: Color
+        self, equipment: dict[str, str], tunic: Color, skin: Color = SKIN
     ) -> tuple[pygame.Surface, pygame.Surface]:
-        key = (tuple(sorted(equipment.items())), tunic)
+        key = (tuple(sorted(equipment.items())), tunic, skin)
         if key not in self._player_cache:
-            sprite = self.humanoids.sprite(equipment, tunic)
+            sprite = self.humanoids.sprite(equipment, tunic, skin)
             self._player_cache[key] = (sprite, white_version(sprite))
         return self._player_cache[key]
 
-    def figure(self, equipment: dict[str, str], tunic: Color, size: int) -> pygame.Surface:
-        key = (tuple(sorted(equipment.items())), tunic, size)
+    def figure(
+        self, equipment: dict[str, str], tunic: Color, size: int, skin: Color = SKIN
+    ) -> pygame.Surface:
+        key = (tuple(sorted(equipment.items())), tunic, size, skin)
         if key not in self._figure_cache:
-            self._figure_cache[key] = self.humanoids.figure(equipment, tunic, size)
+            self._figure_cache[key] = self.humanoids.figure(equipment, tunic, size, skin)
         return self._figure_cache[key]
 
     def consumable_icon(self, kind: str, look: int, size: int = TILE) -> pygame.Surface:

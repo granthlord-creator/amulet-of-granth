@@ -10,7 +10,7 @@ Purpose:
 Description:
     FloorSystem stores the live monsters and items back into the current FloorState.
     It asks the injected DungeonFactory for the biome's floors when the target floor is missing.
-    The player arrives on the down stairs when climbing and on the start tile when descending.
+    The player arrives on the stairs or start tile, and a first visit resets per-floor counters.
 """
 
 from __future__ import annotations
@@ -53,6 +53,8 @@ class FloorSystem(BaseSystem):
         world.fog.clear()
         first = number not in world.visited
         world.visited.add(number)
+        if first:
+            world.floor_counters.clear()
         world.log(f"Floor {number}: {target.name}." if first else f"You return to floor {number}.")
         self._fov.update(world)
         return first

@@ -39,7 +39,7 @@ class PeekService:
 
     def latest(self, timeline: Timeline) -> FuturePreview | None:
         """The preview for the timeline's current revision, or None while it is computing."""
-        key = (timeline.revision, timeline.sand)
+        key = (timeline.revision, timeline.peek_turns)
         if self._ready is not None and (self._ready.revision, self._ready.turns) == key:
             return self._ready
         if self._pending is not None and self._pending_key == key:

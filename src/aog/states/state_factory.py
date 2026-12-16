@@ -16,9 +16,10 @@ Description:
 from __future__ import annotations
 
 from aog.app.app_services import AppServices
+from aog.content.character_choice import CharacterChoice
 from aog.states.base_game_state import BaseGameState
 from aog.states.boot_state import BootState
-from aog.states.class_select_state import ClassSelectState
+from aog.states.character_select_state import CharacterSelectState
 from aog.states.game_state_machine import GameStateMachine
 from aog.states.loading_state import LoadingState
 from aog.states.playing.playing_state import PlayingState
@@ -37,11 +38,11 @@ class StateFactory:
     def title(self) -> BaseGameState:
         return TitleState(self._services, self._machine, self)
 
-    def class_select(self, seed: int | None) -> BaseGameState:
-        return ClassSelectState(self._services, self._machine, self, seed)
+    def character_select(self, seed: int | None) -> BaseGameState:
+        return CharacterSelectState(self._services, self._machine, self, seed)
 
-    def new_game(self, seed: int | None, class_key: str) -> BaseGameState:
-        return LoadingState(self._services, self._machine, self, seed, class_key)
+    def new_game(self, seed: int | None, choice: CharacterChoice) -> BaseGameState:
+        return LoadingState(self._services, self._machine, self, seed, choice)
 
     def load_game(self) -> BaseGameState:
         return LoadingState(self._services, self._machine, self)

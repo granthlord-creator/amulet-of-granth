@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import pygame
 
+from aog.content.character_choice import CharacterChoice
 from aog.content.constants import STAT_NAMES, STATS
 from aog.core.types import Color
 from aog.rendering.constants import GOLD, GREY, SCREEN_WIDTH, WHITE
@@ -42,10 +43,7 @@ class CharacterSummaryPanel:
         damage = f"DMG {d.phys_min}-{d.phys_max}" + (f" +{d.elemental}" if d.elemental else "")
         return (
             [
-                (
-                    f"Level {progress.level} {hud.rules.content.classes[progress.class_key].name}",
-                    GOLD,
-                ),
+                (f"Level {progress.level} {self._title(hud)}", GOLD),
                 (xp, GREY),
             ]
             + [
@@ -60,6 +58,12 @@ class CharacterSummaryPanel:
                 ("I: character & bag", GREY),
             ]
         )
+
+    @staticmethod
+    def _title(hud: HudState) -> str:
+        progress = hud.world.player.progression
+        choice = CharacterChoice(progress.class_key, progress.race_key)
+        return choice.title(hud.rules.content)
 
     def draw(self, screen: pygame.Surface, hud: HudState) -> None:
         y = 14

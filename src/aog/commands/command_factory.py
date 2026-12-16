@@ -19,6 +19,7 @@ import logging
 from collections.abc import Sequence
 
 from aog.commands.base_command import BaseCommand
+from aog.commands.choose_perk_command import ChoosePerkCommand
 from aog.commands.drop_from_bag_command import DropFromBagCommand
 from aog.commands.drop_worn_item_command import DropWornItemCommand
 from aog.commands.equip_command import EquipCommand
@@ -48,6 +49,7 @@ COMMANDS: dict[str, type[BaseCommand]] = {
     "inv_move": MoveInBagCommand,
     "slot_swap": SwapWornSlotsCommand,
     "drop_inv": DropFromBagCommand,
+    "perk": ChoosePerkCommand,
 }
 
 
