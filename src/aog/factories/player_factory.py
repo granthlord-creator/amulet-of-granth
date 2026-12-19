@@ -20,6 +20,7 @@ from aog.components.health_component import HealthComponent
 from aog.components.inventory_component import InventoryComponent
 from aog.components.position_component import PositionComponent
 from aog.components.progression_component import DEFAULT_RACE, ProgressionComponent
+from aog.components.spellbook_component import SpellbookComponent
 from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.ecs.entity import Entity
@@ -48,6 +49,7 @@ class PlayerFactory:
             progression=ProgressionComponent(class_key, stats=stats, race_key=race_key),
             equipment=EquipmentComponent(self._starting_gear(class_key, race_key)),
             inventory=InventoryComponent(cells),
+            spellbook=SpellbookComponent(),
         )
 
     def _starting_gear(self, class_key: str, race_key: str) -> dict[str, str]:

@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module turns the human-edited JSON files into typed, immutable templates.
-    It is the only code that knows the layout of the data folder.
+    It is the only code that knows the layout of the data folder, including extra item files.
     Doing the parsing once at startup keeps the rest of the game free of JSON handling.
 
 Description:
@@ -63,7 +63,7 @@ class ContentLoader:
 
     def load(self) -> ContentRegistry:
         logger.info("loading content from %s", self._data_dir)
-        items = {r["key"]: ItemTemplate(**_with_colors(r)) for r in self._read("items.json")}
+        items = {r["key"]: ItemTemplate(**_with_colors(r)) for r in self._item_records()}
         floors_data = self._read("floors.json")
         characters = CharacterContentLoader()
         registry = ContentRegistry(
@@ -93,6 +93,13 @@ class ContentLoader:
             consumable_keys=tuple(k for k, it in items.items() if it.consumable),
         )
         return registry
+
+    def _item_records(self) -> list[dict[str, Any]]:
+        """Records from items.json followed by every items_*.json file in name order."""
+        records: list[dict[str, Any]] = list(self._read("items.json"))
+        for path in sorted(self._data_dir.glob("items_*.json")):
+            records += self._read(path.name)
+        return records
 
     @staticmethod
     def _load_biome(record: dict[str, Any]) -> BiomeTemplate:

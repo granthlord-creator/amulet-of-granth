@@ -25,6 +25,7 @@ from aog.rendering.floor_item_renderer import FloorItemRenderer
 from aog.rendering.map_surface_builder import MapSurfaceBuilder
 from aog.rendering.peek_renderer import PeekRenderer
 from aog.rendering.screen_overlay_renderer import ScreenOverlayRenderer
+from aog.rendering.target_preview_renderer import TargetPreviewRenderer
 from aog.rendering.world_renderer import WorldRenderer
 from aog.states.playing.game_session import GameSession
 from aog.states.playing.player_controller import PlayerController
@@ -66,6 +67,7 @@ class PlayingView:
         )
         self._peek_ghosts = PeekRenderer(assets.atlas, text)
         self._overlay = ScreenOverlayRenderer(text, services.cosmetic_rng)
+        self._aim = TargetPreviewRenderer(text)
         tooltip = Tooltip(services.fonts)
         self._hover = HoverInspector(text, tooltip, assets.describer)
         self._hud = HudPanel(text)
@@ -89,6 +91,8 @@ class PlayingView:
             peek_active=controller.peek_active,
             banner_text=session.banner.text,
             banner_visible=session.banner.visible,
+            hotbar_keys=controller.hotbar_keys(),
+            aiming=controller.targeting.key if controller.targeting is not None else "",
         )
 
     def draw(
@@ -107,6 +111,12 @@ class PlayingView:
         )
         if controller.blink_for is not None:
             self._draw_blink_target(screen, session, offset, mouse)
+        request = controller.targeting
+        if request is not None:
+            tile = session.camera.screen_to_tile(*mouse)
+            aim = controller.aim.target_preview(tile)
+            if aim is not None:
+                self._aim.draw(screen, aim, tile, offset, request.label)
         preview = self._peek.latest(session.timeline) if controller.peek_active else None
         if preview is not None:
             self._peek_ghosts.draw(screen, world, session.visuals, preview, offset)

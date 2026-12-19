@@ -10,7 +10,7 @@ Purpose:
 Description:
     TimeSystem adds the action's cost to world time and runs a StatusSystem tick per hundred units.
     Unaware monsters wake when they see the player within the race-adjusted notice range.
-    Aware monsters act through the injected BaseMonsterAi Strategy until their energy runs short.
+    Time is spent in small slices so monsters and flying projectiles take turns fairly.
 """
 
 from __future__ import annotations
@@ -25,18 +25,30 @@ from aog.events.game_won_event import GameWonEvent
 from aog.events.monster_noticed_event import MonsterNoticedEvent
 from aog.systems.constants import AWARE_RANGE, MIN_NOTICE_RANGE
 from aog.systems.fov_system import FovSystem
+from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.stats_system import StatsSystem
 from aog.systems.status_system import StatusSystem
+from aog.systems.zones.zone_system import ZoneSystem
+
+TIME_SLICE = TICK // 4
 
 
 class TimeSystem:
     def __init__(
-        self, stats: StatsSystem, status: StatusSystem, ai: BaseMonsterAi, fov: FovSystem
+        self,
+        stats: StatsSystem,
+        status: StatusSystem,
+        ai: BaseMonsterAi,
+        fov: FovSystem,
+        projectiles: ProjectileSystem,
+        zones: ZoneSystem,
     ) -> None:
         self._stats = stats
         self._status = status
         self._ai = ai
         self._fov = fov
+        self._projectiles = projectiles
+        self._zones = zones
 
     def advance(self, world: World, cost: int, events: list[BaseEvent]) -> None:
         player = world.player
@@ -46,14 +58,29 @@ class TimeSystem:
         while world.tick_accumulator >= TICK and player.alive:
             world.tick_accumulator -= TICK
             self._status.tick(world, events)
+            if player.alive:
+                self._zones.tick(world, events)
+        remaining = cost
+        while remaining > 0 and player.alive:
+            step = min(TIME_SLICE, remaining)
+            remaining -= step
+            self._projectiles.advance(world, step, events)
+            self._run_monsters(world, step, events)
+        self._check_victory(world, events)
+
+    def _run_monsters(self, world: World, step: int, events: list[BaseEvent]) -> None:
+        """Give every monster a slice of time, interleaved with flying projectiles."""
+        player = world.player
         for monster in world.monsters():
             if not player.alive:
                 break
-            monster.energy.energy += cost
+            monster.energy.energy += step
             if not monster.awareness.aware and not self._try_notice(world, monster, events):
                 continue
+            if "frozen" in monster.status.buffs:
+                monster.energy.energy = min(monster.energy.energy, 0)
+                continue
             self._spend_energy(world, monster, events)
-        self._check_victory(world, events)
 
     def _try_notice(self, world: World, monster: Entity, events: list[BaseEvent]) -> bool:
         player = world.player

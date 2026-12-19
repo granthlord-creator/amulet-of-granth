@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module is the single owner of the simulation's state.
     Rewind, peek and replay all work by copying or rebuilding this one object.
-    It holds entities, floors, items, time, randomness and the shared world resources.
+    It holds entities, projectiles, ground zones, floors, items, time and randomness.
 
 Description:
     World is a plain container with simple queries such as player, monsters and blocker_at.
@@ -26,8 +26,10 @@ from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.floor_state import FloorState
 from aog.ecs.fog_field import FogField
+from aog.ecs.ground_zone import GroundZone
 from aog.ecs.identification_book import IdentificationBook
 from aog.ecs.message_log import MessageLog
+from aog.ecs.projectile import Projectile
 from aog.world.game_map import GameMap
 
 
@@ -53,6 +55,9 @@ class World:
         self.fog = FogField()
         self.entities: list[Entity] = [player]
         self.floor_items: dict[Point, str] = {}
+        self.projectiles: list[Projectile] = []
+        self.zones: list[GroundZone] = []
+        self.next_effect_id = 1
         self.floors: dict[int, FloorState] = {}
         self.game_map = GameMap(1, 1)
         self.visible = np.zeros((1, 1), dtype=bool)
@@ -85,6 +90,11 @@ class World:
 
     def is_visible(self, x: int, y: int) -> bool:
         return bool(self.visible[x, y])
+
+    def new_effect_id(self) -> int:
+        """A fresh id for a projectile or ground zone, stable across replays."""
+        self.next_effect_id += 1
+        return self.next_effect_id - 1
 
     def log(self, text: str) -> None:
         self.messages.add(text)

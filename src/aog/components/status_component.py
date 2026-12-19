@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     StatusComponent is a mutable slotted dataclass with poison and bleed amounts and turns left.
-    Buffs are a dictionary from buff key to turns remaining.
+    Buffs map a buff key to turns left, and dots map a damage kind to its power and turns left.
     StatusSystem decrements every timer once per hundred time units.
 """
 
@@ -25,6 +25,7 @@ class StatusComponent:
     bleed: int = 0
     bleed_turns: int = 0
     buffs: dict[str, int] = field(default_factory=dict)
+    dots: dict[str, list[int]] = field(default_factory=dict)
 
     def clear_poison(self) -> None:
         self.poison = self.poison_turns = 0

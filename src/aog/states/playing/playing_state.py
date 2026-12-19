@@ -28,6 +28,7 @@ from aog.effects.feedback_context import FeedbackContext
 from aog.effects.impact_tracker import ImpactTracker
 from aog.effects.item_feedback import ItemFeedback
 from aog.effects.magic_feedback import MagicFeedback
+from aog.effects.projectile_feedback import ProjectileFeedback
 from aog.effects.status_feedback import StatusFeedback
 from aog.effects.time_feedback import TimeFeedback
 from aog.input.constants import REWIND_REPEAT
@@ -43,6 +44,7 @@ from aog.states.playing.modes.blink_mode import BlinkMode
 from aog.states.playing.modes.field_mode import FieldMode
 from aog.states.playing.modes.inventory_mode import InventoryMode
 from aog.states.playing.modes.perk_pick_mode import PerkPickMode
+from aog.states.playing.modes.targeting_mode import TargetingMode
 from aog.states.playing.play_outcome import PlayOutcome
 from aog.states.playing.player_controller import PlayerController
 from aog.states.playing.playing_view import PlayingView
@@ -78,7 +80,14 @@ class PlayingState(BaseGameState):
         )
         self._feedback = [
             kind(bus, context)
-            for kind in (CombatFeedback, StatusFeedback, ItemFeedback, MagicFeedback, TimeFeedback)
+            for kind in (
+                CombatFeedback,
+                StatusFeedback,
+                ItemFeedback,
+                MagicFeedback,
+                TimeFeedback,
+                ProjectileFeedback,
+            )
         ]
         sounds = SoundContext(self.session, services.audio)
         self._feedback += [kind(bus, sounds) for kind in SOUND_FEEDBACK]
@@ -96,6 +105,12 @@ class PlayingState(BaseGameState):
         self._bag = InventoryMode(self.controller, self.inventory)
         self._blink = BlinkMode(self.controller, self.session.camera)
         self._perks = PerkPickMode(self.controller, self.perk_overlay)
+        self._aim = TargetingMode(
+            self.controller.aim,
+            self.session.camera,
+            self.click_hotbar,
+            self.controller.use_ability_slot,
+        )
         self.clock = 0.0
 
     def leave(self) -> None:
@@ -112,6 +127,8 @@ class PlayingState(BaseGameState):
             return self._bag
         if self.controller.blink_for is not None:
             return self._blink
+        if self.controller.targeting is not None:
+            return self._aim
         return self._field
 
     @property
@@ -131,11 +148,18 @@ class PlayingState(BaseGameState):
         if self.controller.blink_for is not None:
             self.controller.blink_at(self.session.camera.screen_to_tile(*pos))
             return
-        slot = self.hotbar.slot_at(pos)
-        if slot is not None:
-            self.controller.use_slot(slot)
-        elif self.session.world.player.alive:
+        if self.click_hotbar(pos):
+            return
+        if self.session.world.player.alive:
             self.controller.click_tile(self.session.camera.screen_to_tile(*pos))
+
+    def click_hotbar(self, pos: tuple[int, int]) -> bool:
+        slot = self.hotbar.slot_at(pos)
+        if slot is None:
+            return False
+        self.controller.aim.cancel()
+        self.controller.use_slot(slot)
+        return True
 
     def save(self) -> None:
         record = self._services.assets.serializer.to_record(self.session.timeline)

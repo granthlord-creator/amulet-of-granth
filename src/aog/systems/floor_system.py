@@ -51,6 +51,8 @@ class FloorSystem(BaseSystem):
             monster.energy.energy = 0
         world.floor_items = target.items
         world.fog.clear()
+        world.projectiles.clear()
+        world.zones.clear()
         first = number not in world.visited
         world.visited.add(number)
         if first:

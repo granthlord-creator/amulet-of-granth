@@ -33,3 +33,5 @@ class HudState:
     peek_active: bool = False
     banner_text: str = ""
     banner_visible: bool = False
+    hotbar_keys: tuple[str, ...] = ()
+    aiming: str = ""

@@ -37,6 +37,8 @@ from aog.systems.constants import (
     OTHER_ELEMENTAL_BONUS,
     REGEN_EVERY,
     SLOTH_SPEED,
+    MONSTER_HASTE_PCT,
+    MONSTER_SLOW_PCT,
     STONESKIN_DEFENSE,
 )
 from aog.systems.derived_stats import DerivedStats
@@ -138,7 +140,13 @@ class StatsSystem(BaseSystem):
     def speed(self, entity: Entity) -> int:
         if entity.is_player:
             return self.derive(entity).speed
-        return self._template(entity).speed
+        speed = self._template(entity).speed
+        buffs = entity.status.buffs
+        if "slowed" in buffs:
+            speed = speed * (100 - MONSTER_SLOW_PCT) // 100
+        if "hasted" in buffs:
+            speed = speed * (100 + MONSTER_HASTE_PCT) // 100
+        return max(1, speed)
 
     def move_time(self, entity: Entity) -> int:
         return 1000 // max(1, self.speed(entity))

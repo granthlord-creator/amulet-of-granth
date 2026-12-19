@@ -10,7 +10,7 @@ Purpose:
 Description:
     Hotbar rebuilds its centred rectangles whenever the player's ability list changes.
     The slot_at method maps a mouse position to a slot id for the input controller.
-    Drawing reads a HudState snapshot and the AbilityRegistry for each ability's limits.
+    Drawing reads a HudState snapshot with the slot keys, abilities, spells and the fire slot.
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ import pygame
 
 from aog.rendering.constants import CYAN, GOLD, RED, SCREEN_HEIGHT, SCREEN_WIDTH, WHITE
 from aog.rendering.text_renderer import TextRenderer
+from aog.systems.ranged.ranged_system import FIRE_SLOT
 from aog.ui.constants import (
     CELL_FILL,
     HOTBAR,
@@ -43,7 +44,8 @@ class Hotbar:
         self.layout(())
 
     def layout(self, ability_keys: tuple[str, ...]) -> None:
-        slots = tuple((key, str(i + 1)) for i, key in enumerate(ability_keys)) + HOTBAR
+        numbered = enumerate(ability_keys)
+        slots = tuple((key, str((i + 1) % 10)) for i, key in numbered) + HOTBAR
         if slots == self.slots:
             return
         self.slots = slots
@@ -62,24 +64,47 @@ class Hotbar:
         return None
 
     def draw(self, screen: pygame.Surface, hud: HudState, mouse: tuple[int, int]) -> None:
-        abilities = hud.rules.abilities
-        self.layout(abilities.for_player(hud.world.player))
+        abilities, spells = hud.rules.abilities, hud.rules.spells
+        self.layout(hud.hotbar_keys)
         for rect, (slot_id, key) in zip(self.rects, self.slots):
             hover = rect.collidepoint(mouse)
             pygame.draw.rect(screen, (0, 0, 0), rect.inflate(4, 4))
             pygame.draw.rect(screen, SLOT_HOVER if hover else CELL_FILL, rect)
             ability = abilities.get(slot_id)
-            self._icons.paint(screen, slot_id, rect, hud.sand, ability)
+            spell = spells.get(slot_id)
+            self._icons.paint(screen, slot_id, rect, hud.sand, ability or spell)
             if ability is not None:
                 self._draw_limits(screen, hud, rect, slot_id)
+            elif spell is not None:
+                self._draw_cooldown(screen, hud, rect, slot_id, spell.cooldown)
             if slot_id == "rewind" and not hud.can_rewind:
                 self._shade(screen, rect, rect.h)
-            active = slot_id == "peek" and hud.peek_active
+            active = (slot_id == "peek" and hud.peek_active) or slot_id == hud.aiming
             pygame.draw.rect(screen, CYAN if active else IDLE_BORDER, rect, 2)
             self._text.draw(screen, key, (rect.x + 4, rect.y + 2), GOLD, 18)
             if hover:
-                hint = ability.description if ability is not None else HOTBAR_HINTS[slot_id]
+                hint = self._hint(hud, slot_id)
                 self._text.draw(screen, hint, (rect.centerx, rect.y - 28), WHITE, 22, center=True)
+
+    @staticmethod
+    def _hint(hud: HudState, slot_id: str) -> str:
+        source = hud.rules.abilities.get(slot_id) or hud.rules.spells.get(slot_id)
+        if source is not None:
+            return source.description
+        if slot_id == FIRE_SLOT:
+            label = hud.rules.ranged.fire_label(hud.world.player) or "Fire"
+            return f"{label}: aim with the mouse (Space)"
+        return HOTBAR_HINTS.get(slot_id, slot_id)
+
+    def _draw_cooldown(
+        self, screen: pygame.Surface, hud: HudState, rect: pygame.Rect, slot_id: str, total: int
+    ) -> None:
+        cooldown = hud.world.cooldowns.get(slot_id, 0)
+        if cooldown > 0 and total > 1:
+            self._shade(screen, rect, int(rect.h * min(1.0, cooldown / total)))
+            self._text.draw(
+                screen, str(cooldown), (rect.centerx, rect.centery - 12), WHITE, 34, center=True
+            )
 
     def _draw_limits(
         self, screen: pygame.Surface, hud: HudState, rect: pygame.Rect, slot_id: str

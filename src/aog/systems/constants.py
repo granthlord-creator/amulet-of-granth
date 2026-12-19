@@ -69,7 +69,13 @@ BUFFS: dict[str, BuffSpec] = {
 MONSTER_BUFFS: dict[str, BuffSpec] = {
     "fear": BuffSpec("Afraid", 5),
     "hex": BuffSpec("Hexed", 8),
+    "slowed": BuffSpec("Slowed", 4),
+    "frozen": BuffSpec("Frozen", 2),
+    "hasted": BuffSpec("Hasted", 6),
+    "rooted": BuffSpec("Rooted", 3),
 }
+MONSTER_SLOW_PCT = 40
+MONSTER_HASTE_PCT = 50
 
 RAGE_DAMAGE_PCT = 50
 RAGE_DEFENSE = 3

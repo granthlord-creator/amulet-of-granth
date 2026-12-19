@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module gives every test the same cheap access to loaded content and game rules.
     Content is loaded once per test session because parsing JSON for every test would be slow.
-    Shortcuts such as play, perform and give keep the tests short and readable.
+    Shortcuts such as play, perform, give, place and open_field keep the tests short.
 
 Description:
     Pytest fixtures expose a session-wide GameKit built from ContentLoader and GameRules.
@@ -97,6 +97,24 @@ class GameKit:
         index = cells.index(None)
         cells[index] = key
         return index
+
+    def place(self, world: World, kind: str, point: tuple[int, int]) -> Entity:
+        """Put a monster of the given kind on an exact tile."""
+        eid = max(e.eid for e in world.entities) + 1
+        monster = self.rules.monsters.create(kind, world.floor, point, eid)
+        world.entities.append(monster)
+        return monster
+
+    def open_field(self, world: World) -> World:
+        """Clear monsters and make the current map open floor, for line-of-fire tests."""
+        self.clear_monsters(world)
+        world.entities = [world.player]
+        world.game_map.walkable[:] = True
+        world.game_map.transparent[:] = True
+        w, h = world.visible.shape
+        world.player.position.move_to(w // 2, h // 2)
+        self.rules.fov.update(world)
+        return world
 
     @staticmethod
     def clear_monsters(world: World) -> None:

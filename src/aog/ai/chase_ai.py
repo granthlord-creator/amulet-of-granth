@@ -10,13 +10,14 @@ Purpose:
 Description:
     ChaseAi implements the BaseMonsterAi Strategy using the injected CombatSystem for attacks.
     Paths are found with A star while treating other monsters as walls.
-    The step is only taken if the next tile is still free when the monster moves.
+    Casters try the injected MonsterCasterProtocol first, and rooted monsters never step.
 """
 
 from __future__ import annotations
 
 from aog.ai.base_monster_ai import BaseMonsterAi
 from aog.ai.flee_ai import FleeAi
+from aog.ai.monster_caster_protocol import MonsterCasterProtocol, NullMonsterCaster
 from aog.ai.path_finder import PathFinder
 from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
@@ -26,9 +27,10 @@ from aog.systems.combat_system import CombatSystem
 
 
 class ChaseAi(BaseMonsterAi):
-    def __init__(self, combat: CombatSystem) -> None:
+    def __init__(self, combat: CombatSystem, caster: MonsterCasterProtocol | None = None) -> None:
         self._combat = combat
         self._flee = FleeAi()
+        self._caster = caster or NullMonsterCaster()
 
     def act(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:
         player = world.player
@@ -40,6 +42,10 @@ class ChaseAi(BaseMonsterAi):
             return
         if world.is_visible(position.x, position.y):
             awareness.last_seen = player.position.point
+        if self._caster.try_cast(world, monster, events):
+            return
+        if "rooted" in monster.status.buffs:
+            return
         goal = awareness.last_seen or player.position.point
         if position.point == goal:
             awareness.forget()

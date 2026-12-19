@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     WorldFingerprint turns every changing field of the world into nested tuples.
-    Entities, items, cooldowns, identification, fog and stored floors are all included.
+    Entities, projectiles, zones, items, cooldowns, fog and stored floors are all included.
     Maps are excluded because they never change after generation.
 """
 
@@ -41,12 +41,16 @@ class WorldFingerprint:
             floors,
             tuple(sorted(world.identification.known)),
             tuple(sorted(world.fog.items())),
+            tuple((p.pid, p.index, p.budget, p.payload_key, p.path) for p in world.projectiles),
+            tuple((z.zid, z.effect_key, z.tiles, z.turns_left) for z in world.zones),
         )
 
     @staticmethod
     def _entity(e: Entity) -> tuple:
         status = e.status
         player = ()
+        book = e.spellbook
+        spells = (tuple(book.known), tuple(book.memorized)) if book is not None else ()
         if e.progression is not None and e.equipment is not None and e.inventory is not None:
             player = (
                 e.progression.level,
@@ -67,5 +71,7 @@ class WorldFingerprint:
             status.bleed_turns,
             e.awareness.last_seen,
             tuple(sorted(status.buffs.items())),
+            tuple(sorted((k, tuple(v)) for k, v in status.dots.items())),
+            spells,
             player,
         )

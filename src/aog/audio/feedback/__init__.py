@@ -20,16 +20,24 @@ from aog.audio.feedback.combat_sound_feedback import CombatSoundFeedback
 from aog.audio.feedback.item_sound_feedback import ItemSoundFeedback
 from aog.audio.feedback.magic_sound_feedback import MagicSoundFeedback
 from aog.audio.feedback.music_director import MusicDirector
+from aog.audio.feedback.projectile_sound_feedback import ProjectileSoundFeedback
 from aog.audio.feedback.sound_context import SoundContext
 from aog.audio.feedback.status_sound_feedback import StatusSoundFeedback
 
-SOUND_FEEDBACK = (CombatSoundFeedback, StatusSoundFeedback, ItemSoundFeedback, MagicSoundFeedback)
+SOUND_FEEDBACK = (
+    CombatSoundFeedback,
+    StatusSoundFeedback,
+    ItemSoundFeedback,
+    MagicSoundFeedback,
+    ProjectileSoundFeedback,
+)
 
 __all__ = [
     "CombatSoundFeedback",
     "ItemSoundFeedback",
     "MagicSoundFeedback",
     "MusicDirector",
+    "ProjectileSoundFeedback",
     "SOUND_FEEDBACK",
     "SoundContext",
     "StatusSoundFeedback",

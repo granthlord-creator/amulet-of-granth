@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     StatusSystem is called by TimeSystem for every full tick that passes.
-    Poison and bleeding can kill monsters, and their buffs such as fear and hex wear off.
+    Poison, bleeding and AfflictionSystem damage over time can kill, and timed buffs wear off.
     Regeneration only happens when the player is not poisoned, bleeding or raging.
 """
 
@@ -21,6 +21,7 @@ from aog.ecs.base_system import BaseSystem
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.damage_ticked_event import DamageTickedEvent
+from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.constants import BUFFS, MONSTER_BLEED_DAMAGE
 from aog.systems.death_system import DeathSystem
 from aog.systems.fov_system import FovSystem
@@ -29,12 +30,18 @@ from aog.systems.stats_system import StatsSystem
 
 class StatusSystem(BaseSystem):
     def __init__(
-        self, content: ContentRegistry, stats: StatsSystem, death: DeathSystem, fov: FovSystem
+        self,
+        content: ContentRegistry,
+        stats: StatsSystem,
+        death: DeathSystem,
+        fov: FovSystem,
+        afflictions: AfflictionSystem,
     ) -> None:
         super().__init__(content)
         self._stats = stats
         self._death = death
         self._fov = fov
+        self._afflictions = afflictions
 
     def tick(self, world: World, events: list[BaseEvent]) -> None:
         player = world.player
@@ -47,7 +54,10 @@ class StatusSystem(BaseSystem):
             self._tick_monster_buffs(monster)
             self._tick_monster_poison(world, monster, events)
             self._tick_monster_bleed(world, monster, events)
+            if monster.alive:
+                self._afflictions.tick_dots(world, monster, events)
         self._tick_player_poison(world, player, events)
+        self._afflictions.tick_dots(world, player, events)
         self._tick_player_bleed(world, player, events)
         if player.health.hp <= 0:
             self._death.kill(world, player, events)
@@ -137,6 +147,7 @@ class StatusSystem(BaseSystem):
             and player.health.hp < stats.max_hp
             and not status.poison_turns
             and not status.bleed_turns
+            and not status.dots
             and "rage" not in status.buffs
         ):
             player.health.hp += 1
