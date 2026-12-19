@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module lets screens move to other screens without importing them.
-    The title screen leads to class selection, which leads to loading, which leads to play.
+    The title screen leads to class selection or the debug arena, then loading, then play.
     Importing each other directly would create circular imports.
 
 Description:
@@ -32,3 +32,9 @@ class StateFactoryProtocol(Protocol):
     def load_game(self) -> BaseGameState: ...
 
     def playing(self, timeline: Timeline) -> BaseGameState: ...
+
+    def debug_arena(self) -> BaseGameState: ...
+
+    def debug_loading(self, choice: CharacterChoice) -> BaseGameState: ...
+
+    def debug_playing(self, timeline: Timeline) -> BaseGameState: ...

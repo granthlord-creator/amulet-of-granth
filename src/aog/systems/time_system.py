@@ -10,7 +10,7 @@ Purpose:
 Description:
     TimeSystem adds the action's cost to world time and runs a StatusSystem tick per hundred units.
     Unaware monsters wake when they see the player within the race-adjusted notice range.
-    Time is spent in small slices so monsters and flying projectiles take turns fairly.
+    Time is spent in small slices so monsters and projectiles take turns, unless debug AI is frozen.
 """
 
 from __future__ import annotations
@@ -71,6 +71,8 @@ class TimeSystem:
     def _run_monsters(self, world: World, step: int, events: list[BaseEvent]) -> None:
         """Give every monster a slice of time, interleaved with flying projectiles."""
         player = world.player
+        if world.debug is not None and world.debug.frozen_ai:
+            return
         for monster in world.monsters():
             if not player.alive:
                 break

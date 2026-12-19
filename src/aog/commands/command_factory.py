@@ -10,7 +10,7 @@ Purpose:
 Description:
     CommandFactory is a Factory with a table from record tag to command class.
     The tag descend is accepted as an old spelling of stairs.
-    Arguments after the tag are passed to the command's constructor.
+    Debug arena commands join the table under debug_ tags and are passed their arguments too.
 """
 
 from __future__ import annotations
@@ -20,6 +20,7 @@ from collections.abc import Sequence
 
 from aog.commands.base_command import BaseCommand
 from aog.commands.cast_spell_command import CastSpellCommand
+from aog.commands.debug.debug_command_table import DEBUG_COMMANDS
 from aog.commands.choose_perk_command import ChoosePerkCommand
 from aog.commands.drop_from_bag_command import DropFromBagCommand
 from aog.commands.drop_worn_item_command import DropWornItemCommand
@@ -54,6 +55,7 @@ COMMANDS: dict[str, type[BaseCommand]] = {
     "perk": ChoosePerkCommand,
     "cast": CastSpellCommand,
     "fire": FireRangedCommand,
+    **DEBUG_COMMANDS,
 }
 
 

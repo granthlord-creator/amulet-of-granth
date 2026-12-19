@@ -3,7 +3,7 @@ Classes or Structs:
     BaseLayoutGenerator: Abstract Strategy that carves floor out of solid rock.
 
 Purpose:
-    This module defines the common shape of the eight layout builders.
+    This module defines the common shape of all layout builders.
     The level generator can swap one layout for another without knowing how it works.
     New layouts only need a subclass and a registry entry.
 

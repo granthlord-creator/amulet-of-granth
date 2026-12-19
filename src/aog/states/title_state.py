@@ -1,10 +1,10 @@
 """
 Classes or Structs:
-    TitleState: The title screen with Continue, New Game and Quit.
+    TitleState: The title screen with Continue, New Game, Debug Arena and Quit.
 
 Purpose:
     This module greets the player and lets them start or resume a run.
-    Continue only appears when a valid save exists.
+    Continue only appears when a valid save exists, and Debug Arena opens an unsaved test room.
     Drifting sand and a bobbing title set the mood.
 
 Description:
@@ -30,6 +30,7 @@ from aog.states.game_state_machine import GameStateMachine
 from aog.states.state_factory_protocol import StateFactoryProtocol
 
 SUBTITLE = "Rewind fate. Peek at doom. Die for real."
+DEBUG_ARENA = "Debug Arena"
 
 
 class TitleState(BaseGameState):
@@ -74,6 +75,8 @@ class TitleState(BaseGameState):
             self._machine.change(self._states.load_game())
         elif option == "New Game":
             self._machine.change(self._states.character_select(None))
+        elif option == DEBUG_ARENA:
+            self._machine.change(self._states.debug_arena())
         else:
             self._machine.quit()
 
@@ -82,7 +85,7 @@ class TitleState(BaseGameState):
         if self._check is not None and self._check.is_done():
             has_save = self._check.result()
             self._check = None
-            self.options = (["Continue"] if has_save else []) + ["New Game", "Quit"]
+            self.options = (["Continue"] if has_save else []) + ["New Game", DEBUG_ARENA, "Quit"]
 
     def draw(self, screen: pygame.Surface) -> None:
         t, fonts = self._clock, self._services.fonts

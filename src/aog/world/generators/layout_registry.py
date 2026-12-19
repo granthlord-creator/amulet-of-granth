@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.world.generators.arena_layout_generator import ArenaLayoutGenerator
 from aog.world.generators.base_layout_generator import BaseLayoutGenerator
 from aog.world.generators.caves_layout_generator import CavesLayoutGenerator
 from aog.world.generators.city_layout_generator import CityLayoutGenerator
@@ -37,6 +38,7 @@ class LayoutRegistry:
             HallLayoutGenerator(),
             CrossLayoutGenerator(),
             CityLayoutGenerator(),
+            ArenaLayoutGenerator(),
         ]
         self._by_name = {g.name: g for g in generators}
 
