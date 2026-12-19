@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    MoveInBagCommand: Swaps two bag cells, a free action.
+    MoveInBagCommand: Swaps two bag cells, or merges two ammo stacks, as a free action.
 
 Purpose:
     This module lets the player sort the bag without spending time.
@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     MoveInBagCommand implements BaseCommand with takes_time set to false.
-    The source cell must hold an item, and the destination may be empty or occupied.
+    The source cell must hold an item, and matching ammunition stacks merge instead of swapping.
     An InventoryChangedEvent tells the inventory screen to redraw.
 """
 
@@ -42,7 +42,10 @@ class MoveInBagCommand(BaseCommand):
             or inventory.cells[a] is None
         ):
             return None
-        cells = inventory.cells
-        cells[a], cells[b] = cells[b], cells[a]
+        cells, stacks = inventory.cells, rules.ranged.stacks
+        if stacks.same_kind(cells[a], cells[b]):
+            cells[b], cells[a] = stacks.merge(cells[b], cells[a])
+        else:
+            cells[a], cells[b] = cells[b], cells[a]
         events.append(InventoryChangedEvent())
         return 0

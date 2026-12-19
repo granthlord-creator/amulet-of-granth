@@ -10,23 +10,36 @@ Purpose:
 Description:
     RangedSystem satisfies TargetingProviderProtocol so the targeting overlay can preview shots.
     It registers its arrow and bolt payload Strategies with the shared PayloadRegistry.
-    Fire returns the time cost of the shot, which the FireRangedCommand spends.
+    Fire spends ammunition from the stack key in the ammo slot and returns the shot's time cost.
 """
 
 from __future__ import annotations
 
 from aog.content.content_registry import ContentRegistry
 from aog.core.base_event import BaseEvent
+from aog.core.constants import TICK
+from aog.core.item_key import ItemKey
 from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.combat_system import CombatSystem
+from aog.systems.death_system import DeathSystem
 from aog.systems.projectiles.projectile_system import ProjectileSystem
+from aog.systems.ranged.ammo_effects import AmmoEffects
+from aog.systems.ranged.ammo_payload import ARROW_PAYLOAD, BOLT_PAYLOAD, AmmoPayload
+from aog.systems.ranged.ammo_recovery import AmmoRecovery
+from aog.systems.ranged.ammo_stacks import AmmoStacks
+from aog.systems.ranged.ranged_aim import RangedAim
+from aog.systems.ranged.ranged_hit_resolver import RangedHitResolver
+from aog.systems.ranged.ranged_loadout import AMMO_SLOT, RangedLoadout
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
+from aog.world.line_of_fire import LineOfFire
 
 FIRE_SLOT = "fire"
+STAGGER = TICK // 2
+DEX_DIVISOR = {"bow": 3, "crossbow": 5}
 
 
 class RangedSystem:
@@ -37,25 +50,96 @@ class RangedSystem:
         stats: StatsSystem,
         projectiles: ProjectileSystem,
         afflictions: AfflictionSystem,
+        death: DeathSystem,
     ) -> None:
         self._content = content
-        self._combat = combat
         self._stats = stats
         self._projectiles = projectiles
-        self._afflictions = afflictions
+        self.stacks = AmmoStacks(content)
+        self.recovery = AmmoRecovery(content, self.stacks)
+        effects = AmmoEffects(combat, afflictions)
+        resolver = RangedHitResolver(content, combat, stats, death, effects)
+        for key in (ARROW_PAYLOAD, BOLT_PAYLOAD):
+            projectiles.payloads.register(
+                AmmoPayload(key, content, resolver, effects, self.recovery)
+            )
+
+    def loadout(self, player: Entity) -> RangedLoadout:
+        return RangedLoadout.of(player, self._content)
 
     def fire_label(self, player: Entity) -> str | None:
         """The hotbar label such as Fire Bow when a launcher and ammo are ready, else None."""
-        return None
+        return self.loadout(player).label
 
     def unavailable(self, world: World, player: Entity, tile: Point | None = None) -> str | None:
-        return "No ranged weapon" if self.fire_label(player) is None else None
+        loadout = self.loadout(player)
+        if tile is None:
+            return loadout.problem
+        return RangedAim.check(world, player, loadout, tile)[1]
 
     def preview(self, world: World, player: Entity, key: str, tile: Point) -> TargetPreview:
-        return TargetPreview(reason=self.unavailable(world, player, tile) or "")
+        loadout = self.loadout(player)
+        path, reason = RangedAim.check(world, player, loadout, tile)
+        if reason is not None:
+            return TargetPreview(reason=reason)
+        area: tuple[Point, ...] = ()
+        if loadout.ammo is not None and loadout.ammo.ammo_effect == "blast":
+            x, y = tile
+            area = tuple((x + dx, y + dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1))
+        return TargetPreview(path=LineOfFire.until(path, tile), area=area, valid=True)
 
     def fire(
         self, world: World, player: Entity, tile: Point, events: list[BaseEvent]
     ) -> int | None:
         """Shoot at tile and return the time cost, or None when the shot is not possible."""
-        return None
+        loadout = self.loadout(player)
+        path, reason = RangedAim.check(world, player, loadout, tile)
+        launcher, ammo, ammo_key = loadout.launcher, loadout.ammo, loadout.ammo_key
+        if reason is not None or launcher is None or ammo is None or ammo_key is None:
+            return None
+        shots = max(1, min(launcher.shots, self.stacks.count(ammo_key)))
+        payload = BOLT_PAYLOAD if launcher.launcher == "crossbow" else ARROW_PAYLOAD
+        data: dict[str, int | str] = {
+            "ammo": ItemKey.parse(ammo_key).kind_text,
+            "ap": min(100, launcher.armor_pierce + ammo.armor_pierce),
+        }
+        power = self.shot_power(player, loadout)
+        for volley in range(shots):
+            projectile = self._projectiles.launch(
+                world,
+                player,
+                payload,
+                path,
+                launcher.velocity or ammo.velocity or 6,
+                events,
+                power=power,
+                pierce=launcher.pierce or ammo.pierce,
+                color=ammo.color,
+                style=ammo.style,
+                data=data,
+            )
+            if projectile is not None:
+                projectile.budget = -volley * STAGGER
+        self._spend(world, player, ammo_key, shots)
+        if shots > 1:
+            world.log(f"You loose {shots} {ammo.name.lower()} at once!")
+        return self._stats.move_time(player) * launcher.attack_time // 100
+
+    def shot_power(self, player: Entity, loadout: RangedLoadout) -> int:
+        """Damage of one missile before armour: launcher, enchantment, ammo and Dexterity."""
+        launcher, ammo = loadout.launcher, loadout.ammo
+        if launcher is None or ammo is None or loadout.launcher_key is None:
+            return 0
+        dexterity = self._stats.derive(player).dexterity
+        divisor = DEX_DIVISOR.get(launcher.launcher, 3)
+        plus = ItemKey.parse(loadout.launcher_key).plus
+        return max(1, launcher.ranged_attack + plus + ammo.ranged_attack + dexterity // divisor)
+
+    def _spend(self, world: World, player: Entity, ammo_key: str, shots: int) -> None:
+        assert player.equipment is not None
+        left = self.stacks.spend(ammo_key, shots)
+        if left is None:
+            del player.equipment.slots[AMMO_SLOT]
+            world.log(f"You shoot your last {self._content.item(ammo_key).name.lower()}.")
+        else:
+            player.equipment.slots[AMMO_SLOT] = left

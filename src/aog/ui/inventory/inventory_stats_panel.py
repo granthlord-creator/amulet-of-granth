@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module shows the full character sheet on the inventory screen.
     Attributes show their gear bonus beside the total, so players can judge equipment.
-    Combat numbers, Sand and experience progress are listed too.
+    Combat numbers, shot damage with a ready launcher, Sand and experience progress are listed too.
 
 Description:
     InventoryStatsPanel reads derived stats from the StatsSystem and draws two columns.
@@ -18,6 +18,7 @@ from __future__ import annotations
 import pygame
 
 from aog.content.constants import STAT_NAMES, STATS
+from aog.core.types import Color
 from aog.ecs.world import World
 from aog.rendering.constants import CYAN, GOLD, GREY, PURPLE, WHITE
 from aog.rendering.text_renderer import TextRenderer
@@ -62,6 +63,7 @@ class InventoryStatsPanel:
         rows = [
             ("Health", f"{player.health.hp}/{d.max_hp}", WHITE),
             ("Damage", f"{d.phys_min}-{d.phys_max}", WHITE),
+            *self._shot_rows(world, rules),
             ("Elemental", f"+{d.elemental}", PURPLE),
             ("Defense", str(d.defense), WHITE),
             ("Crit chance", f"{d.crit}%", WHITE),
@@ -76,6 +78,15 @@ class InventoryStatsPanel:
         for i, hint in enumerate(STAT_HINTS):
             t.draw(screen, hint, (x0, TOP + 32 + 5 * ROW + 6 + i * 18), GREY, 18, shadow=False)
         self._draw_experience(screen, world, rules, x0)
+
+    @staticmethod
+    def _shot_rows(world: World, rules: GameRules) -> list[tuple[str, str, Color]]:
+        """A Shot damage row while a launcher and matching ammunition are worn."""
+        loadout = rules.ranged.loadout(world.player)
+        if not loadout.ready:
+            return []
+        power = rules.ranged.shot_power(world.player, loadout)
+        return [("Shot damage", f"{power}-{power + 2}", WHITE)]
 
     def _draw_experience(
         self, screen: pygame.Surface, world: World, rules: GameRules, x0: int

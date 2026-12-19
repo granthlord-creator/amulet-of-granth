@@ -67,7 +67,7 @@ class InventoryView:
         self._describer = describer
         self._stats = InventoryStatsPanel(text)
         self._perks = PerkListPanel(text)
-        self._cells = InventoryCellPainter(icons)
+        self._cells = InventoryCellPainter(icons, text)
 
     def draw(
         self,

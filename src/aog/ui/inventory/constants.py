@@ -8,7 +8,7 @@ Purpose:
     Gesture timings for double-clicks and drags live here too.
 
 Description:
-    PANEL is the screen's rectangle and SLOT_POS gives the top left corner of each gear slot.
+    PANEL is the screen's rectangle and SLOT_POS gives the top left corner of every gear slot.
     The bag is a grid of BAG_COLS by BAG_ROWS cells starting at BAG_ORIGIN.
     DOUBLE_CLICK_MS and DRAG_THRESHOLD tune how mouse gestures are read.
 """
@@ -38,6 +38,7 @@ SLOT_POS = {
     "ring2": (498, 332),
     "armor": (326, 332),
     "boots": (398, 332),
+    "ammo": (498, 76),
 }
 DOUBLE_CLICK_MS = 350
 DRAG_THRESHOLD = 5

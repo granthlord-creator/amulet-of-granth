@@ -94,7 +94,7 @@ class GameRules:
         projectiles = ProjectileSystem(PayloadRegistry())
         zones = ZoneSystem(ZoneEffectRegistry())
         spells = SpellRegistry(content, combat, stats, fov, projectiles, zones, afflictions)
-        ranged = RangedSystem(content, combat, stats, projectiles, afflictions)
+        ranged = RangedSystem(content, combat, stats, projectiles, afflictions, death)
         levels = LevelGenerator(content)
         dungeon = DungeonFactory(content, levels, FloorPopulator(content, monsters, loot_factory))
         equipment = EquipmentSystem(content, stats)
