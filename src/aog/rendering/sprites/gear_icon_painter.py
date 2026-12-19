@@ -91,6 +91,14 @@ class GearIconPainter:
             pygame.draw.line(s, (220, 190, 60), (8, 3), (8, 12))
 
     @staticmethod
+    def _tome(s: pygame.Surface, it: ItemTemplate) -> None:
+        c = it.color
+        pygame.draw.rect(s, shade(c, 0.6), (2, 2, 12, 13))
+        pygame.draw.rect(s, c, (3, 2, 11, 12))
+        pygame.draw.rect(s, (235, 225, 195), (3, 13, 11, 2))
+        pygame.draw.circle(s, (240, 210, 110), (9, 7), 2)
+
+    @staticmethod
     def _armor(s: pygame.Surface, it: ItemTemplate) -> None:
         c = it.color
         pygame.draw.polygon(

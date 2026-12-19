@@ -51,6 +51,11 @@ HELP_LINES = (
         26,
     ),
     (
+        "Spells: read tomes to learn them, M opens the spellbook, click the map to aim.",
+        CYAN,
+        26,
+    ),
+    (
         "Perks: every 3 levels pick one. Some race + class pairings unlock a secret combo perk",
         WHITE,
         26,

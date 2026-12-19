@@ -10,7 +10,7 @@ Purpose:
 Description:
     Entity is a mutable slotted dataclass in the Entity-Component-System style.
     Every entity has position, health, combat stats, energy, status and awareness components.
-    Monsters add a MonsterComponent, and the player adds progression, gear, a bag and a spellbook.
+    Monsters add a MonsterComponent, and the player adds progression, gear, a bag, spells and mana.
 """
 
 from __future__ import annotations
@@ -23,6 +23,7 @@ from aog.components.energy_component import EnergyComponent
 from aog.components.equipment_component import EquipmentComponent
 from aog.components.health_component import HealthComponent
 from aog.components.inventory_component import InventoryComponent
+from aog.components.mana_component import ManaComponent
 from aog.components.monster_component import MonsterComponent
 from aog.components.position_component import PositionComponent
 from aog.components.progression_component import ProgressionComponent
@@ -46,6 +47,7 @@ class Entity:
     equipment: EquipmentComponent | None = None
     inventory: InventoryComponent | None = None
     spellbook: SpellbookComponent | None = None
+    mana: ManaComponent | None = None
 
     @property
     def is_player(self) -> bool:

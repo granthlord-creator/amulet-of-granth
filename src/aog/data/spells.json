@@ -1,0 +1,2285 @@
+[
+ {
+  "key": "blood_lance",
+  "name": "Blood Lance",
+  "schools": [
+   "blood"
+  ],
+  "delivery": "projectile",
+  "shape": "single",
+  "desc": "Hurl a lance of your own blood. It heals you for half the damage it deals.",
+  "glyph": "BL",
+  "tier": 1,
+  "color": [
+   200,
+   30,
+   50
+  ],
+  "hp_cost": 5,
+  "cooldown": 2,
+  "range": 8,
+  "speed": 5,
+  "style": "bolt",
+  "effects": [
+   {
+    "type": "damage",
+    "power": 9
+   },
+   {
+    "type": "drain",
+    "pct": 50
+   }
+  ]
+ },
+ {
+  "key": "sanguine_siphon",
+  "name": "Sanguine Siphon",
+  "schools": [
+   "blood"
+  ],
+  "delivery": "instant",
+  "shape": "single",
+  "desc": "Tear the life out of an enemy and drink all of it.",
+  "glyph": "SS",
+  "tier": 1,
+  "color": [
+   200,
+   30,
+   50
+  ],
+  "hp_cost": 3,
+  "cooldown": 6,
+  "range": 6,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 8
+   },
+   {
+    "type": "drain",
+    "pct": 100
+   }
+  ]
+ },
+ {
+  "key": "blood_offering",
+  "name": "Blood Offering",
+  "schools": [
+   "blood"
+  ],
+  "delivery": "instant",
+  "shape": "self",
+  "desc": "Bleed into the void and receive 15 mana in return.",
+  "glyph": "BO",
+  "tier": 1,
+  "color": [
+   200,
+   30,
+   50
+  ],
+  "hp_cost": 12,
+  "cooldown": 12,
+  "self_effects": [
+   {
+    "type": "restore_mana",
+    "amount": 15
+   }
+  ]
+ },
+ {
+  "key": "hemorrhage",
+  "name": "Hemorrhage",
+  "schools": [
+   "blood"
+  ],
+  "delivery": "instant",
+  "shape": "single",
+  "desc": "Open an enemy's veins: it bleeds every turn and takes 30% more damage.",
+  "glyph": "HM",
+  "tier": 2,
+  "color": [
+   200,
+   30,
+   50
+  ],
+  "hp_cost": 4,
+  "cooldown": 5,
+  "range": 7,
+  "effects": [
+   {
+    "type": "dot",
+    "kind": "blood",
+    "power": 3,
+    "turns": 6
+   },
+   {
+    "type": "condition",
+    "key": "hex",
+    "turns": 6,
+    "chance": 100
+   }
+  ]
+ },
+ {
+  "key": "exsanguinate",
+  "name": "Exsanguinate",
+  "schools": [
+   "blood"
+  ],
+  "delivery": "instant",
+  "shape": "self_area",
+  "desc": "Blood bursts from every enemy within 2 tiles, and you heal for each one hit.",
+  "glyph": "EX",
+  "tier": 2,
+  "color": [
+   200,
+   30,
+   50
+  ],
+  "hp_cost": 10,
+  "cooldown": 12,
+  "radius": 2,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 7
+   },
+   {
+    "type": "heal_caster",
+    "amount": 3
+   }
+  ]
+ },
+ {
+  "key": "crimson_pact",
+  "name": "Crimson Pact",
+  "schools": [
+   "blood"
+  ],
+  "delivery": "instant",
+  "shape": "self",
+  "desc": "Sacrifice a large share of your life for +40% damage for 10 turns.",
+  "glyph": "CP",
+  "tier": 2,
+  "color": [
+   200,
+   30,
+   50
+  ],
+  "hp_cost": 15,
+  "cooldown": 25,
+  "self_effects": [
+   {
+    "type": "buff",
+    "key": "blood_pact",
+    "turns": 10
+   }
+  ]
+ },
+ {
+  "key": "blood_feast",
+  "name": "Blood Feast",
+  "schools": [
+   "blood"
+  ],
+  "delivery": "instant",
+  "shape": "area",
+  "desc": "A 3x3 area of enemies is wrung dry, healing you for half the damage.",
+  "glyph": "BF",
+  "tier": 3,
+  "color": [
+   200,
+   30,
+   50
+  ],
+  "hp_cost": 8,
+  "cooldown": 16,
+  "range": 7,
+  "radius": 1,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 12
+   },
+   {
+    "type": "drain",
+    "pct": 50
+   }
+  ]
+ },
+ {
+  "key": "venom_bolt",
+  "name": "Venom Bolt",
+  "schools": [
+   "poison"
+  ],
+  "delivery": "projectile",
+  "shape": "single",
+  "desc": "A dart of venom that poisons, stacking with every hit.",
+  "glyph": "VB",
+  "tier": 1,
+  "color": [
+   110,
+   200,
+   60
+  ],
+  "mana": 4,
+  "cooldown": 1,
+  "range": 8,
+  "speed": 4,
+  "style": "bolt",
+  "effects": [
+   {
+    "type": "damage",
+    "power": 3
+   },
+   {
+    "type": "dot",
+    "kind": "venom",
+    "power": 3,
+    "turns": 5,
+    "stack": 1
+   }
+  ]
+ },
+ {
+  "key": "wither",
+  "name": "Wither",
+  "schools": [
+   "poison"
+  ],
+  "delivery": "instant",
+  "shape": "single",
+  "desc": "An enemy rots for 10 turns and is slowed.",
+  "glyph": "WI",
+  "tier": 1,
+  "color": [
+   110,
+   200,
+   60
+  ],
+  "mana": 5,
+  "cooldown": 4,
+  "range": 7,
+  "effects": [
+   {
+    "type": "dot",
+    "kind": "rot",
+    "power": 2,
+    "turns": 10
+   },
+   {
+    "type": "condition",
+    "key": "slowed",
+    "turns": 3,
+    "chance": 100
+   }
+  ]
+ },
+ {
+  "key": "fetid_hands",
+  "name": "Fetid Hands",
+  "schools": [
+   "poison"
+  ],
+  "delivery": "instant",
+  "shape": "area",
+  "desc": "A 3x3 area has hands crawl, slowing and damaging enemies for 4 turns.",
+  "glyph": "FH",
+  "tier": 1,
+  "color": [
+   110,
+   200,
+   60
+  ],
+  "mana": 8,
+  "cooldown": 10,
+  "range": 7,
+  "radius": 1,
+  "ground": [
+   {
+    "type": "zone",
+    "turns": 4,
+    "effects": [
+     {
+      "type": "damage",
+      "power": 3
+     },
+     {
+      "type": "condition",
+      "key": "slowed",
+      "turns": 2,
+      "chance": 100
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "contagion",
+  "name": "Contagion",
+  "schools": [
+   "poison"
+  ],
+  "delivery": "instant",
+  "shape": "area",
+  "desc": "Infect an enemy and everything next to it with a lingering plague.",
+  "glyph": "CG",
+  "tier": 2,
+  "color": [
+   110,
+   200,
+   60
+  ],
+  "mana": 9,
+  "cooldown": 9,
+  "range": 7,
+  "radius": 1,
+  "effects": [
+   {
+    "type": "dot",
+    "kind": "venom",
+    "power": 4,
+    "turns": 6
+   }
+  ]
+ },
+ {
+  "key": "miasma",
+  "name": "Miasma",
+  "schools": [
+   "poison"
+  ],
+  "delivery": "instant",
+  "shape": "area",
+  "desc": "A 5x5 toxic cloud lingers for 5 turns, poisoning all inside more each turn.",
+  "glyph": "MI",
+  "tier": 2,
+  "color": [
+   110,
+   200,
+   60
+  ],
+  "mana": 12,
+  "cooldown": 16,
+  "range": 7,
+  "radius": 2,
+  "ground": [
+   {
+    "type": "zone",
+    "turns": 5,
+    "effects": [
+     {
+      "type": "dot",
+      "kind": "venom",
+      "power": 2,
+      "turns": 3,
+      "stack": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "virulent_burst",
+  "name": "Virulent Burst",
+  "schools": [
+   "poison"
+  ],
+  "delivery": "instant",
+  "shape": "single",
+  "desc": "Every lingering harm on an enemy erupts at once for 150% of what it would still deal.",
+  "glyph": "VR",
+  "tier": 3,
+  "color": [
+   110,
+   200,
+   60
+  ],
+  "mana": 10,
+  "cooldown": 12,
+  "range": 7,
+  "effects": [
+   {
+    "type": "detonate",
+    "pct": 150
+   }
+  ]
+ },
+ {
+  "key": "stone_ward",
+  "name": "Stone Ward",
+  "schools": [
+   "earth"
+  ],
+  "delivery": "instant",
+  "shape": "self",
+  "desc": "Stone plates cover you: +5 defense for 15 turns.",
+  "glyph": "SW",
+  "tier": 1,
+  "color": [
+   170,
+   130,
+   80
+  ],
+  "mana": 6,
+  "cooldown": 20,
+  "self_effects": [
+   {
+    "type": "buff",
+    "key": "stone_ward",
+    "turns": 15
+   }
+  ]
+ },
+ {
+  "key": "earthen_might",
+  "name": "Earthen Might",
+  "schools": [
+   "earth"
+  ],
+  "delivery": "instant",
+  "shape": "self",
+  "desc": "Draw strength from the ground: +4 Strength for 15 turns.",
+  "glyph": "EM",
+  "tier": 1,
+  "color": [
+   170,
+   130,
+   80
+  ],
+  "mana": 6,
+  "cooldown": 20,
+  "self_effects": [
+   {
+    "type": "buff",
+    "key": "earthen_might",
+    "turns": 15
+   }
+  ]
+ },
+ {
+  "key": "boulder",
+  "name": "Boulder",
+  "schools": [
+   "earth"
+  ],
+  "delivery": "projectile",
+  "shape": "single",
+  "desc": "Hurl a slow, heavy boulder that knocks its target back.",
+  "glyph": "BD",
+  "tier": 1,
+  "color": [
+   170,
+   130,
+   80
+  ],
+  "mana": 7,
+  "cooldown": 6,
+  "range": 7,
+  "speed": 2,
+  "style": "orb",
+  "effects": [
+   {
+    "type": "damage",
+    "power": 12
+   },
+   {
+    "type": "push",
+    "distance": 1,
+    "from": "caster"
+   }
+  ]
+ },
+ {
+  "key": "tremor",
+  "name": "Tremor",
+  "schools": [
+   "earth"
+  ],
+  "delivery": "instant",
+  "shape": "self_area",
+  "desc": "The ground heaves: enemies within 2 tiles are hurt and rooted for 3 turns.",
+  "glyph": "TR",
+  "tier": 2,
+  "color": [
+   170,
+   130,
+   80
+  ],
+  "mana": 9,
+  "cooldown": 12,
+  "radius": 2,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 5
+   },
+   {
+    "type": "condition",
+    "key": "rooted",
+    "turns": 3,
+    "chance": 100
+   }
+  ]
+ },
+ {
+  "key": "mountain_heart",
+  "name": "Mountain Heart",
+  "schools": [
+   "earth"
+  ],
+  "delivery": "instant",
+  "shape": "self",
+  "desc": "Heal and gain +6 Vitality and faster regeneration for 20 turns.",
+  "glyph": "MH",
+  "tier": 2,
+  "color": [
+   170,
+   130,
+   80
+  ],
+  "mana": 10,
+  "cooldown": 30,
+  "self_effects": [
+   {
+    "type": "buff",
+    "key": "mountain_heart",
+    "turns": 20
+   },
+   {
+    "type": "heal",
+    "power": 8
+   }
+  ]
+ },
+ {
+  "key": "granite_form",
+  "name": "Granite Form",
+  "schools": [
+   "earth"
+  ],
+  "delivery": "instant",
+  "shape": "self",
+  "desc": "Become living granite: +10 defense and thorns, but -3 speed, for 10 turns.",
+  "glyph": "GF",
+  "tier": 3,
+  "color": [
+   170,
+   130,
+   80
+  ],
+  "mana": 12,
+  "cooldown": 35,
+  "self_effects": [
+   {
+    "type": "buff",
+    "key": "granite_form",
+    "turns": 10
+   }
+  ]
+ },
+ {
+  "key": "firebolt",
+  "name": "Firebolt",
+  "schools": [
+   "fire"
+  ],
+  "delivery": "projectile",
+  "shape": "single",
+  "desc": "A bolt of flame that sets its target burning.",
+  "glyph": "FB",
+  "tier": 1,
+  "color": [
+   255,
+   120,
+   40
+  ],
+  "mana": 5,
+  "cooldown": 4,
+  "range": 8,
+  "speed": 4,
+  "style": "orb",
+  "effects": [
+   {
+    "type": "damage",
+    "power": 10
+   },
+   {
+    "type": "dot",
+    "kind": "burn",
+    "power": 2,
+    "turns": 3
+   }
+  ]
+ },
+ {
+  "key": "fire_arrow",
+  "name": "Fire Arrow",
+  "schools": [
+   "fire"
+  ],
+  "delivery": "projectile",
+  "shape": "single",
+  "desc": "Fires a single fiery arrow to the target. It hits the first enemy it collides with. Needs a bow to fire.",
+  "glyph": "FA",
+  "tier": 1,
+  "color": [
+   255,
+   120,
+   40
+  ],
+  "mana": 6,
+  "cooldown": 6,
+  "range": 10,
+  "speed": 6,
+  "style": "arrow",
+  "requires": "bow",
+  "effects": [
+   {
+    "type": "damage",
+    "power": 12
+   },
+   {
+    "type": "dot",
+    "kind": "burn",
+    "power": 3,
+    "turns": 3
+   }
+  ]
+ },
+ {
+  "key": "conflagrate",
+  "name": "Conflagrate",
+  "schools": [
+   "fire"
+  ],
+  "delivery": "instant",
+  "shape": "single",
+  "desc": "An enemy bursts into flames from beneath the ground.",
+  "glyph": "CF",
+  "tier": 2,
+  "color": [
+   255,
+   120,
+   40
+  ],
+  "mana": 10,
+  "cooldown": 14,
+  "range": 7,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 16
+   },
+   {
+    "type": "dot",
+    "kind": "burn",
+    "power": 4,
+    "turns": 4
+   }
+  ]
+ },
+ {
+  "key": "pyre",
+  "name": "Pyre",
+  "schools": [
+   "fire"
+  ],
+  "delivery": "instant",
+  "shape": "area",
+  "desc": "A 3x3 patch of ground burns for 5 turns.",
+  "glyph": "PY",
+  "tier": 2,
+  "color": [
+   255,
+   120,
+   40
+  ],
+  "mana": 10,
+  "cooldown": 16,
+  "range": 7,
+  "radius": 1,
+  "ground": [
+   {
+    "type": "zone",
+    "turns": 5,
+    "effects": [
+     {
+      "type": "damage",
+      "power": 4
+     },
+     {
+      "type": "dot",
+      "kind": "burn",
+      "power": 2,
+      "turns": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "fireball",
+  "name": "Fireball",
+  "schools": [
+   "fire"
+  ],
+  "delivery": "projectile",
+  "shape": "single",
+  "desc": "A slow ball of fire that explodes in a 3x3 blast where it lands.",
+  "glyph": "FI",
+  "tier": 2,
+  "color": [
+   255,
+   120,
+   40
+  ],
+  "mana": 12,
+  "cooldown": 18,
+  "range": 8,
+  "speed": 3,
+  "style": "orb",
+  "burst": 1,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 14
+   },
+   {
+    "type": "dot",
+    "kind": "burn",
+    "power": 2,
+    "turns": 3
+   }
+  ]
+ },
+ {
+  "key": "inferno",
+  "name": "Inferno",
+  "schools": [
+   "fire"
+  ],
+  "delivery": "instant",
+  "shape": "area",
+  "desc": "A 5x5 area erupts in an inferno that keeps burning.",
+  "glyph": "IN",
+  "tier": 3,
+  "color": [
+   255,
+   120,
+   40
+  ],
+  "mana": 20,
+  "cooldown": 40,
+  "range": 7,
+  "radius": 2,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 22
+   },
+   {
+    "type": "dot",
+    "kind": "burn",
+    "power": 5,
+    "turns": 5
+   }
+  ]
+ },
+ {
+  "key": "spark",
+  "name": "Spark",
+  "schools": [
+   "lightning"
+  ],
+  "delivery": "projectile",
+  "shape": "single",
+  "desc": "A fast spark that jumps to one more enemy.",
+  "glyph": "SP",
+  "tier": 1,
+  "color": [
+   240,
+   230,
+   120
+  ],
+  "mana": 3,
+  "cooldown": 1,
+  "range": 8,
+  "speed": 8,
+  "style": "bolt",
+  "effects": [
+   {
+    "type": "damage",
+    "power": 5
+   },
+   {
+    "type": "chain",
+    "jumps": 1,
+    "radius": 3,
+    "power": 4,
+    "falloff": 80
+   }
+  ]
+ },
+ {
+  "key": "thunderclap",
+  "name": "Thunderclap",
+  "schools": [
+   "lightning"
+  ],
+  "delivery": "instant",
+  "shape": "self_area",
+  "desc": "Shock every adjacent enemy, sometimes stunning it, and arc onward.",
+  "glyph": "TC",
+  "tier": 1,
+  "color": [
+   240,
+   230,
+   120
+  ],
+  "mana": 8,
+  "cooldown": 10,
+  "radius": 1,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 7
+   },
+   {
+    "type": "condition",
+    "key": "frozen",
+    "turns": 1,
+    "chance": 30
+   },
+   {
+    "type": "chain",
+    "jumps": 1,
+    "radius": 3,
+    "power": 5,
+    "falloff": 80
+   }
+  ]
+ },
+ {
+  "key": "chain_lightning",
+  "name": "Chain Lightning",
+  "schools": [
+   "lightning"
+  ],
+  "delivery": "instant",
+  "shape": "single",
+  "desc": "Lightning strikes an enemy and chains to 3 more nearby.",
+  "glyph": "CL",
+  "tier": 2,
+  "color": [
+   240,
+   230,
+   120
+  ],
+  "mana": 10,
+  "cooldown": 8,
+  "range": 7,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 11
+   },
+   {
+    "type": "chain",
+    "jumps": 3,
+    "radius": 4,
+    "power": 9,
+    "falloff": 80
+   }
+  ]
+ },
+ {
+  "key": "ball_lightning",
+  "name": "Ball Lightning",
+  "schools": [
+   "lightning"
+  ],
+  "delivery": "projectile",
+  "shape": "single",
+  "desc": "A slow orb drifts through every enemy in its path, arcing from each.",
+  "glyph": "BA",
+  "tier": 2,
+  "color": [
+   240,
+   230,
+   120
+  ],
+  "mana": 12,
+  "cooldown": 14,
+  "range": 8,
+  "speed": 2,
+  "style": "orb",
+  "pierce": true,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 7
+   },
+   {
+    "type": "chain",
+    "jumps": 1,
+    "radius": 3,
+    "power": 5,
+    "falloff": 80
+   }
+  ]
+ },
+ {
+  "key": "disintegrate",
+  "name": "Disintegrate",
+  "schools": [
+   "lightning"
+  ],
+  "delivery": "projectile",
+  "shape": "line",
+  "desc": "Fires a beam that hits every enemy in a line.",
+  "glyph": "DI",
+  "tier": 2,
+  "color": [
+   240,
+   230,
+   120
+  ],
+  "mana": 14,
+  "cooldown": 16,
+  "range": 10,
+  "speed": 12,
+  "style": "beam",
+  "pierce": true,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 15
+   }
+  ]
+ },
+ {
+  "key": "call_lightning",
+  "name": "Call Lightning",
+  "schools": [
+   "lightning"
+  ],
+  "delivery": "instant",
+  "shape": "single",
+  "desc": "A thunderbolt falls from above and forks to 2 more enemies.",
+  "glyph": "CA",
+  "tier": 3,
+  "color": [
+   240,
+   230,
+   120
+  ],
+  "mana": 15,
+  "cooldown": 18,
+  "range": 8,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 20
+   },
+   {
+    "type": "chain",
+    "jumps": 2,
+    "radius": 4,
+    "power": 12,
+    "falloff": 80
+   }
+  ]
+ },
+ {
+  "key": "frost_bolt",
+  "name": "Frost Bolt",
+  "schools": [
+   "frost"
+  ],
+  "delivery": "projectile",
+  "shape": "single",
+  "desc": "A shard of ice that slows and sometimes freezes.",
+  "glyph": "FR",
+  "tier": 1,
+  "color": [
+   140,
+   210,
+   255
+  ],
+  "mana": 4,
+  "cooldown": 2,
+  "range": 8,
+  "speed": 4,
+  "style": "bolt",
+  "effects": [
+   {
+    "type": "damage",
+    "power": 7
+   },
+   {
+    "type": "chill",
+    "turns": 3,
+    "freeze": 15,
+    "freeze_turns": 2
+   }
+  ]
+ },
+ {
+  "key": "rime_field",
+  "name": "Rime Field",
+  "schools": [
+   "frost"
+  ],
+  "delivery": "instant",
+  "shape": "area",
+  "desc": "A 3x3 field of rime chills and sometimes freezes those inside for 5 turns.",
+  "glyph": "RF",
+  "tier": 1,
+  "color": [
+   140,
+   210,
+   255
+  ],
+  "mana": 8,
+  "cooldown": 12,
+  "range": 7,
+  "radius": 1,
+  "ground": [
+   {
+    "type": "zone",
+    "turns": 5,
+    "effects": [
+     {
+      "type": "damage",
+      "power": 2
+     },
+     {
+      "type": "chill",
+      "turns": 2,
+      "freeze": 15,
+      "freeze_turns": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "frost_nova",
+  "name": "Frost Nova",
+  "schools": [
+   "frost"
+  ],
+  "delivery": "instant",
+  "shape": "self_area",
+  "desc": "Frost explodes from you, slowing everything within 2 tiles and often freezing it.",
+  "glyph": "FN",
+  "tier": 2,
+  "color": [
+   140,
+   210,
+   255
+  ],
+  "mana": 10,
+  "cooldown": 14,
+  "radius": 2,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 5
+   },
+   {
+    "type": "chill",
+    "turns": 3,
+    "freeze": 40,
+    "freeze_turns": 2
+   }
+  ]
+ },
+ {
+  "key": "glacial_spike",
+  "name": "Glacial Spike",
+  "schools": [
+   "frost"
+  ],
+  "delivery": "instant",
+  "shape": "single",
+  "desc": "A spike of ice erupts under an enemy, freezing it half the time.",
+  "glyph": "GS",
+  "tier": 2,
+  "color": [
+   140,
+   210,
+   255
+  ],
+  "mana": 10,
+  "cooldown": 10,
+  "range": 7,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 14
+   },
+   {
+    "type": "chill",
+    "turns": 4,
+    "freeze": 50,
+    "freeze_turns": 2
+   }
+  ]
+ },
+ {
+  "key": "shatter",
+  "name": "Shatter",
+  "schools": [
+   "frost"
+  ],
+  "delivery": "instant",
+  "shape": "single",
+  "desc": "Crack an enemy apart: +150% damage against slowed or frozen foes.",
+  "glyph": "SH",
+  "tier": 3,
+  "color": [
+   140,
+   210,
+   255
+  ],
+  "mana": 8,
+  "cooldown": 8,
+  "range": 7,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 8,
+    "chilled_bonus": 150
+   }
+  ]
+ },
+ {
+  "key": "blizzard",
+  "name": "Blizzard",
+  "schools": [
+   "frost"
+  ],
+  "delivery": "instant",
+  "shape": "area",
+  "desc": "A 5x5 blizzard rages for 4 turns, chilling and sometimes freezing.",
+  "glyph": "BZ",
+  "tier": 3,
+  "color": [
+   140,
+   210,
+   255
+  ],
+  "mana": 16,
+  "cooldown": 24,
+  "range": 7,
+  "radius": 2,
+  "ground": [
+   {
+    "type": "zone",
+    "turns": 4,
+    "effects": [
+     {
+      "type": "damage",
+      "power": 4
+     },
+     {
+      "type": "chill",
+      "turns": 2,
+      "freeze": 10,
+      "freeze_turns": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "gust",
+  "name": "Gust",
+  "schools": [
+   "wind"
+  ],
+  "delivery": "projectile",
+  "shape": "single",
+  "desc": "A fast blast of wind that throws an enemy back 3 tiles.",
+  "glyph": "GU",
+  "tier": 1,
+  "color": [
+   190,
+   235,
+   215
+  ],
+  "mana": 4,
+  "cooldown": 3,
+  "range": 8,
+  "speed": 7,
+  "style": "bolt",
+  "effects": [
+   {
+    "type": "damage",
+    "power": 4
+   },
+   {
+    "type": "push",
+    "distance": 3,
+    "from": "caster"
+   }
+  ]
+ },
+ {
+  "key": "tailwind",
+  "name": "Tailwind",
+  "schools": [
+   "wind"
+  ],
+  "delivery": "instant",
+  "shape": "self",
+  "desc": "The wind at your back hastes you for 12 turns.",
+  "glyph": "TW",
+  "tier": 1,
+  "color": [
+   190,
+   235,
+   215
+  ],
+  "mana": 6,
+  "cooldown": 20,
+  "self_effects": [
+   {
+    "type": "buff",
+    "key": "haste",
+    "turns": 12
+   }
+  ]
+ },
+ {
+  "key": "wind_step",
+  "name": "Wind Step",
+  "schools": [
+   "wind"
+  ],
+  "delivery": "instant",
+  "shape": "tile",
+  "desc": "Ride the wind to a free tile you can see.",
+  "glyph": "WS",
+  "tier": 1,
+  "color": [
+   190,
+   235,
+   215
+  ],
+  "mana": 6,
+  "cooldown": 12,
+  "range": 6,
+  "self_effects": [
+   {
+    "type": "teleport"
+   }
+  ]
+ },
+ {
+  "key": "shifting_winds",
+  "name": "Shifting Winds",
+  "schools": [
+   "wind"
+  ],
+  "delivery": "instant",
+  "shape": "single",
+  "desc": "Trade places with an enemy, leaving it dizzy and slowed.",
+  "glyph": "SF",
+  "tier": 2,
+  "color": [
+   190,
+   235,
+   215
+  ],
+  "mana": 5,
+  "cooldown": 8,
+  "range": 7,
+  "effects": [
+   {
+    "type": "swap"
+   },
+   {
+    "type": "condition",
+    "key": "slowed",
+    "turns": 2,
+    "chance": 100
+   }
+  ]
+ },
+ {
+  "key": "vortex",
+  "name": "Vortex",
+  "schools": [
+   "wind"
+  ],
+  "delivery": "instant",
+  "shape": "area",
+  "desc": "A vortex drags enemies within 2 tiles toward its centre.",
+  "glyph": "VX",
+  "tier": 2,
+  "color": [
+   190,
+   235,
+   215
+  ],
+  "mana": 9,
+  "cooldown": 12,
+  "range": 7,
+  "radius": 2,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 3
+   },
+   {
+    "type": "pull",
+    "distance": 2,
+    "from": "center"
+   }
+  ]
+ },
+ {
+  "key": "cyclone",
+  "name": "Cyclone",
+  "schools": [
+   "wind"
+  ],
+  "delivery": "instant",
+  "shape": "self_area",
+  "desc": "A cyclone hurls every adjacent enemy 3 tiles away.",
+  "glyph": "CY",
+  "tier": 2,
+  "color": [
+   190,
+   235,
+   215
+  ],
+  "mana": 8,
+  "cooldown": 10,
+  "radius": 1,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 5
+   },
+   {
+    "type": "push",
+    "distance": 3,
+    "from": "caster"
+   }
+  ]
+ },
+ {
+  "key": "hurricane",
+  "name": "Hurricane",
+  "schools": [
+   "wind"
+  ],
+  "delivery": "instant",
+  "shape": "area",
+  "desc": "A hurricane batters a 5x5 area and flings everything outward.",
+  "glyph": "HU",
+  "tier": 3,
+  "color": [
+   190,
+   235,
+   215
+  ],
+  "mana": 16,
+  "cooldown": 22,
+  "range": 7,
+  "radius": 2,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 10
+   },
+   {
+    "type": "push",
+    "distance": 3,
+    "from": "center"
+   }
+  ]
+ },
+ {
+  "key": "hellblood",
+  "name": "Hellblood",
+  "schools": [
+   "blood",
+   "fire"
+  ],
+  "delivery": "instant",
+  "shape": "single",
+  "desc": "Your blood ignites inside an enemy: huge fire damage that heals you.",
+  "glyph": "HB",
+  "tier": 3,
+  "color": [
+   227,
+   75,
+   45
+  ],
+  "hp_cost": 10,
+  "cooldown": 20,
+  "range": 7,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 20
+   },
+   {
+    "type": "dot",
+    "kind": "burn",
+    "power": 5,
+    "turns": 4
+   },
+   {
+    "type": "drain",
+    "pct": 30
+   }
+  ]
+ },
+ {
+  "key": "plague_blood",
+  "name": "Plague Blood",
+  "schools": [
+   "blood",
+   "poison"
+  ],
+  "delivery": "projectile",
+  "shape": "single",
+  "desc": "A bolt of tainted blood: heavy stacking poison, and it drinks for you.",
+  "glyph": "PB",
+  "tier": 3,
+  "color": [
+   155,
+   115,
+   55
+  ],
+  "hp_cost": 6,
+  "cooldown": 8,
+  "range": 8,
+  "speed": 4,
+  "style": "bolt",
+  "effects": [
+   {
+    "type": "damage",
+    "power": 6
+   },
+   {
+    "type": "dot",
+    "kind": "venom",
+    "power": 5,
+    "turns": 6,
+    "stack": 1
+   },
+   {
+    "type": "drain",
+    "pct": 60
+   }
+  ]
+ },
+ {
+  "key": "frozen_heart",
+  "name": "Frozen Heart",
+  "schools": [
+   "blood",
+   "frost"
+  ],
+  "delivery": "instant",
+  "shape": "self_area",
+  "desc": "Your blood turns to ice: enemies within 2 tiles freeze often, and each heals you.",
+  "glyph": "FZ",
+  "tier": 3,
+  "color": [
+   170,
+   120,
+   152
+  ],
+  "hp_cost": 10,
+  "cooldown": 18,
+  "radius": 2,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 6
+   },
+   {
+    "type": "chill",
+    "turns": 3,
+    "freeze": 60,
+    "freeze_turns": 2
+   },
+   {
+    "type": "heal_caster",
+    "amount": 2
+   }
+  ]
+ },
+ {
+  "key": "crimson_storm",
+  "name": "Crimson Storm",
+  "schools": [
+   "blood",
+   "lightning"
+  ],
+  "delivery": "instant",
+  "shape": "single",
+  "desc": "Blood lightning chains through 4 enemies and heals you from each.",
+  "glyph": "CS",
+  "tier": 3,
+  "color": [
+   220,
+   130,
+   85
+  ],
+  "hp_cost": 8,
+  "cooldown": 12,
+  "range": 7,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 12
+   },
+   {
+    "type": "heal_caster",
+    "amount": 2
+   },
+   {
+    "type": "chain",
+    "jumps": 4,
+    "radius": 4,
+    "power": 10,
+    "falloff": 85,
+    "effects": [
+     {
+      "type": "heal_caster",
+      "amount": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "sanguine_gale",
+  "name": "Sanguine Gale",
+  "schools": [
+   "blood",
+   "wind"
+  ],
+  "delivery": "projectile",
+  "shape": "line",
+  "desc": "A red wind tears through a line of enemies, throwing them back and draining them.",
+  "glyph": "SG",
+  "tier": 3,
+  "color": [
+   195,
+   132,
+   132
+  ],
+  "hp_cost": 6,
+  "cooldown": 10,
+  "range": 8,
+  "speed": 8,
+  "style": "beam",
+  "pierce": true,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 6
+   },
+   {
+    "type": "push",
+    "distance": 2,
+    "from": "caster"
+   },
+   {
+    "type": "drain",
+    "pct": 50
+   }
+  ]
+ },
+ {
+  "key": "bloodstone_skin",
+  "name": "Bloodstone Skin",
+  "schools": [
+   "blood",
+   "earth"
+  ],
+  "delivery": "instant",
+  "shape": "self",
+  "desc": "Pay in blood for +8 defense, thorns and 15% lifesteal for 12 turns.",
+  "glyph": "BS",
+  "tier": 3,
+  "color": [
+   185,
+   80,
+   65
+  ],
+  "hp_cost": 15,
+  "cooldown": 30,
+  "self_effects": [
+   {
+    "type": "buff",
+    "key": "bloodstone",
+    "turns": 12
+   }
+  ]
+ },
+ {
+  "key": "toxic_pyre",
+  "name": "Toxic Pyre",
+  "schools": [
+   "poison",
+   "fire"
+  ],
+  "delivery": "instant",
+  "shape": "area",
+  "desc": "A 3x3 pyre of poisoned flame burns and poisons for 6 turns.",
+  "glyph": "TP",
+  "tier": 3,
+  "color": [
+   182,
+   160,
+   50
+  ],
+  "mana": 14,
+  "cooldown": 18,
+  "range": 7,
+  "radius": 1,
+  "ground": [
+   {
+    "type": "zone",
+    "turns": 6,
+    "effects": [
+     {
+      "type": "dot",
+      "kind": "burn",
+      "power": 3,
+      "turns": 2
+     },
+     {
+      "type": "dot",
+      "kind": "venom",
+      "power": 3,
+      "turns": 3,
+      "stack": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "rime_rot",
+  "name": "Rime Rot",
+  "schools": [
+   "poison",
+   "frost"
+  ],
+  "delivery": "instant",
+  "shape": "area",
+  "desc": "Freezing rot covers a 3x3 area: long poison and a chance to freeze.",
+  "glyph": "RR",
+  "tier": 3,
+  "color": [
+   125,
+   205,
+   157
+  ],
+  "mana": 12,
+  "cooldown": 14,
+  "range": 7,
+  "radius": 1,
+  "effects": [
+   {
+    "type": "dot",
+    "kind": "venom",
+    "power": 3,
+    "turns": 8
+   },
+   {
+    "type": "chill",
+    "turns": 4,
+    "freeze": 20,
+    "freeze_turns": 2
+   }
+  ]
+ },
+ {
+  "key": "venom_arc",
+  "name": "Venom Arc",
+  "schools": [
+   "poison",
+   "lightning"
+  ],
+  "delivery": "instant",
+  "shape": "single",
+  "desc": "Poisoned lightning arcs through 3 more enemies, poisoning each.",
+  "glyph": "VA",
+  "tier": 3,
+  "color": [
+   175,
+   215,
+   90
+  ],
+  "mana": 12,
+  "cooldown": 10,
+  "range": 7,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 8
+   },
+   {
+    "type": "dot",
+    "kind": "venom",
+    "power": 3,
+    "turns": 5
+   },
+   {
+    "type": "chain",
+    "jumps": 3,
+    "radius": 4,
+    "power": 6,
+    "falloff": 80,
+    "effects": [
+     {
+      "type": "dot",
+      "kind": "venom",
+      "power": 3,
+      "turns": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "thornrot_hide",
+  "name": "Thornrot Hide",
+  "schools": [
+   "poison",
+   "earth"
+  ],
+  "delivery": "instant",
+  "shape": "self_area",
+  "desc": "Grow a hide of rotten thorns: +3 defense and thorns, and adjacent enemies are poisoned.",
+  "glyph": "TH",
+  "tier": 3,
+  "color": [
+   140,
+   165,
+   70
+  ],
+  "mana": 12,
+  "cooldown": 26,
+  "radius": 1,
+  "effects": [
+   {
+    "type": "dot",
+    "kind": "venom",
+    "power": 4,
+    "turns": 5
+   }
+  ],
+  "self_effects": [
+   {
+    "type": "buff",
+    "key": "thornrot",
+    "turns": 12
+   }
+  ]
+ },
+ {
+  "key": "noxious_gust",
+  "name": "Noxious Gust",
+  "schools": [
+   "poison",
+   "wind"
+  ],
+  "delivery": "projectile",
+  "shape": "line",
+  "desc": "A toxic wind blows through a line of enemies, pushing and poisoning them.",
+  "glyph": "NG",
+  "tier": 3,
+  "color": [
+   150,
+   217,
+   137
+  ],
+  "mana": 10,
+  "cooldown": 10,
+  "range": 8,
+  "speed": 6,
+  "style": "beam",
+  "pierce": true,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 3
+   },
+   {
+    "type": "push",
+    "distance": 2,
+    "from": "caster"
+   },
+   {
+    "type": "dot",
+    "kind": "venom",
+    "power": 3,
+    "turns": 5,
+    "stack": 1
+   }
+  ]
+ },
+ {
+  "key": "plasma_storm",
+  "name": "Plasma Storm",
+  "schools": [
+   "fire",
+   "lightning"
+  ],
+  "delivery": "instant",
+  "shape": "area",
+  "desc": "Plasma erupts in a 3x3 area, burning and arcing to more enemies.",
+  "glyph": "PS",
+  "tier": 3,
+  "color": [
+   247,
+   175,
+   80
+  ],
+  "mana": 18,
+  "cooldown": 24,
+  "range": 7,
+  "radius": 1,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 14
+   },
+   {
+    "type": "dot",
+    "kind": "burn",
+    "power": 3,
+    "turns": 3
+   },
+   {
+    "type": "chain",
+    "jumps": 1,
+    "radius": 3,
+    "power": 8,
+    "falloff": 80
+   }
+  ]
+ },
+ {
+  "key": "thermal_shock",
+  "name": "Thermal Shock",
+  "schools": [
+   "fire",
+   "frost"
+  ],
+  "delivery": "instant",
+  "shape": "single",
+  "desc": "Fire and ice at once: double damage against chilled enemies, then chills.",
+  "glyph": "TS",
+  "tier": 3,
+  "color": [
+   197,
+   165,
+   147
+  ],
+  "mana": 14,
+  "cooldown": 16,
+  "range": 7,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 12,
+    "chilled_bonus": 100
+   },
+   {
+    "type": "dot",
+    "kind": "burn",
+    "power": 3,
+    "turns": 3
+   },
+   {
+    "type": "chill",
+    "turns": 3,
+    "freeze": 30,
+    "freeze_turns": 2
+   }
+  ]
+ },
+ {
+  "key": "magma_shell",
+  "name": "Magma Shell",
+  "schools": [
+   "fire",
+   "earth"
+  ],
+  "delivery": "instant",
+  "shape": "self_area",
+  "desc": "Molten rock armours you (+6 defense, thorns) and burns adjacent enemies.",
+  "glyph": "MS",
+  "tier": 3,
+  "color": [
+   212,
+   125,
+   60
+  ],
+  "mana": 14,
+  "cooldown": 28,
+  "radius": 1,
+  "effects": [
+   {
+    "type": "dot",
+    "kind": "burn",
+    "power": 4,
+    "turns": 4
+   }
+  ],
+  "self_effects": [
+   {
+    "type": "buff",
+    "key": "magma_shell",
+    "turns": 12
+   }
+  ]
+ },
+ {
+  "key": "wildfire",
+  "name": "Wildfire",
+  "schools": [
+   "fire",
+   "wind"
+  ],
+  "delivery": "projectile",
+  "shape": "line",
+  "desc": "Wind-driven flame rolls through a line of enemies, burning and pushing.",
+  "glyph": "WF",
+  "tier": 3,
+  "color": [
+   222,
+   177,
+   127
+  ],
+  "mana": 14,
+  "cooldown": 16,
+  "range": 8,
+  "speed": 5,
+  "style": "orb",
+  "pierce": true,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 9
+   },
+   {
+    "type": "push",
+    "distance": 1,
+    "from": "caster"
+   },
+   {
+    "type": "dot",
+    "kind": "burn",
+    "power": 3,
+    "turns": 4
+   }
+  ]
+ },
+ {
+  "key": "static_frost",
+  "name": "Static Frost",
+  "schools": [
+   "lightning",
+   "frost"
+  ],
+  "delivery": "instant",
+  "shape": "single",
+  "desc": "Frozen lightning chains through 3 more enemies, chilling each.",
+  "glyph": "SR",
+  "tier": 3,
+  "color": [
+   190,
+   220,
+   187
+  ],
+  "mana": 13,
+  "cooldown": 12,
+  "range": 7,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 10
+   },
+   {
+    "type": "chill",
+    "turns": 2,
+    "freeze": 25,
+    "freeze_turns": 1
+   },
+   {
+    "type": "chain",
+    "jumps": 3,
+    "radius": 4,
+    "power": 8,
+    "falloff": 80,
+    "effects": [
+     {
+      "type": "chill",
+      "turns": 2,
+      "freeze": 25,
+      "freeze_turns": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "thunder_ward",
+  "name": "Thunder Ward",
+  "schools": [
+   "lightning",
+   "earth"
+  ],
+  "delivery": "instant",
+  "shape": "self_area",
+  "desc": "A lodestone ward: +5 defense and shocking thorns, and nearby enemies are struck.",
+  "glyph": "TD",
+  "tier": 3,
+  "color": [
+   205,
+   180,
+   100
+  ],
+  "mana": 14,
+  "cooldown": 28,
+  "radius": 2,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 6
+   },
+   {
+    "type": "chain",
+    "jumps": 1,
+    "radius": 3,
+    "power": 5,
+    "falloff": 80
+   }
+  ],
+  "self_effects": [
+   {
+    "type": "buff",
+    "key": "thunder_ward",
+    "turns": 12
+   }
+  ]
+ },
+ {
+  "key": "tempest",
+  "name": "Tempest",
+  "schools": [
+   "lightning",
+   "wind"
+  ],
+  "delivery": "instant",
+  "shape": "self_area",
+  "desc": "A storm bursts from you: enemies within 3 are shocked and blown away, and you are hasted.",
+  "glyph": "TM",
+  "tier": 3,
+  "color": [
+   215,
+   232,
+   167
+  ],
+  "mana": 16,
+  "cooldown": 22,
+  "radius": 3,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 6
+   },
+   {
+    "type": "push",
+    "distance": 2,
+    "from": "caster"
+   },
+   {
+    "type": "chain",
+    "jumps": 1,
+    "radius": 3,
+    "power": 5,
+    "falloff": 80
+   }
+  ],
+  "self_effects": [
+   {
+    "type": "buff",
+    "key": "haste",
+    "turns": 8
+   }
+  ]
+ },
+ {
+  "key": "glacier_shell",
+  "name": "Glacier Shell",
+  "schools": [
+   "frost",
+   "earth"
+  ],
+  "delivery": "instant",
+  "shape": "self_area",
+  "desc": "Encase yourself in glacier ice: +8 defense, and adjacent enemies freeze often.",
+  "glyph": "GL",
+  "tier": 3,
+  "color": [
+   155,
+   170,
+   167
+  ],
+  "mana": 12,
+  "cooldown": 26,
+  "radius": 1,
+  "effects": [
+   {
+    "type": "chill",
+    "turns": 4,
+    "freeze": 50,
+    "freeze_turns": 2
+   }
+  ],
+  "self_effects": [
+   {
+    "type": "buff",
+    "key": "glacier_shell",
+    "turns": 14
+   }
+  ]
+ },
+ {
+  "key": "polar_gale",
+  "name": "Polar Gale",
+  "schools": [
+   "frost",
+   "wind"
+  ],
+  "delivery": "projectile",
+  "shape": "line",
+  "desc": "A freezing gale blows through a line of enemies, pushing and chilling them.",
+  "glyph": "PG",
+  "tier": 3,
+  "color": [
+   165,
+   222,
+   235
+  ],
+  "mana": 12,
+  "cooldown": 12,
+  "range": 8,
+  "speed": 7,
+  "style": "beam",
+  "pierce": true,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 6
+   },
+   {
+    "type": "push",
+    "distance": 2,
+    "from": "caster"
+   },
+   {
+    "type": "chill",
+    "turns": 3,
+    "freeze": 30,
+    "freeze_turns": 2
+   }
+  ]
+ },
+ {
+  "key": "sandstorm",
+  "name": "Sandstorm",
+  "schools": [
+   "earth",
+   "wind"
+  ],
+  "delivery": "instant",
+  "shape": "self_area",
+  "desc": "Whirling sand blinds and scatters enemies within 2 while it hastes and shields you.",
+  "glyph": "SA",
+  "tier": 3,
+  "color": [
+   180,
+   182,
+   147
+  ],
+  "mana": 14,
+  "cooldown": 26,
+  "radius": 2,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 4
+   },
+   {
+    "type": "push",
+    "distance": 2,
+    "from": "caster"
+   },
+   {
+    "type": "condition",
+    "key": "slowed",
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "self_effects": [
+   {
+    "type": "buff",
+    "key": "haste",
+    "turns": 10
+   },
+   {
+    "type": "buff",
+    "key": "stone_ward",
+    "turns": 10
+   }
+  ]
+ },
+ {
+  "key": "goblin_arrow",
+  "name": "Goblin Arrow",
+  "schools": [
+   "wind"
+  ],
+  "delivery": "projectile",
+  "shape": "single",
+  "desc": "A crude arrow loosed from a short bow.",
+  "glyph": "GA",
+  "tier": 1,
+  "color": [
+   190,
+   235,
+   215
+  ],
+  "cooldown": 1,
+  "range": 8,
+  "speed": 6,
+  "style": "arrow",
+  "monster_only": true,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 4
+   }
+  ]
+ }
+]

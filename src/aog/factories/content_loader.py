@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     ContentLoader is a Factory that reads each file with pathlib and the json module.
-    Lists become tuples, and class, race and perk records go through CharacterContentLoader.
+    Lists become tuples, and class, race, perk and spell records go through their own loaders.
     The loader does pure file reading, so it is safe to run inside a background job.
 """
 
@@ -30,6 +30,7 @@ from aog.content.monster_template import MonsterTemplate
 from aog.content.progression_rules import ProgressionRules
 from aog.content.vault_template import VaultTemplate
 from aog.factories.character_content_loader import CharacterContentLoader
+from aog.factories.spell_content_loader import SpellContentLoader
 
 logger = logging.getLogger(__name__)
 
@@ -47,8 +48,9 @@ def _with_colors(record: dict[str, Any]) -> dict[str, Any]:
 
 def _with_tags(record: dict[str, Any]) -> dict[str, Any]:
     out = dict(record)
-    if "tags" in out:
-        out["tags"] = tuple(out["tags"])
+    for name in ("tags", "spells"):
+        if name in out:
+            out[name] = tuple(out[name])
     return out
 
 
@@ -91,6 +93,7 @@ class ContentLoader:
             appearances=self._load_appearances(),
             progression=ProgressionRules(**self._read("progression.json")).with_xp_table(),
             consumable_keys=tuple(k for k, it in items.items() if it.consumable),
+            spells=SpellContentLoader().spells(self._read("spells.json")),
         )
         return registry
 

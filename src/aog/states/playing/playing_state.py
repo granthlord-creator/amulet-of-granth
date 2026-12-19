@@ -44,6 +44,7 @@ from aog.states.playing.modes.blink_mode import BlinkMode
 from aog.states.playing.modes.field_mode import FieldMode
 from aog.states.playing.modes.inventory_mode import InventoryMode
 from aog.states.playing.modes.perk_pick_mode import PerkPickMode
+from aog.states.playing.modes.spellbook_mode import SpellbookMode
 from aog.states.playing.modes.targeting_mode import TargetingMode
 from aog.states.playing.play_outcome import PlayOutcome
 from aog.states.playing.player_controller import PlayerController
@@ -56,6 +57,7 @@ from aog.ui.hotbar import Hotbar
 from aog.ui.inventory.inventory_controller import InventoryController
 from aog.ui.inventory.inventory_layout import InventoryLayout
 from aog.ui.perk_pick_overlay import PerkPickOverlay
+from aog.ui.spellbook.spellbook_view import SpellbookView
 
 
 class PlayingState(BaseGameState):
@@ -100,11 +102,13 @@ class PlayingState(BaseGameState):
         self.hotbar = Hotbar(services.text)
         peek = PeekService(services.runner, FutureSimulator(timeline.rules))
         self.perk_overlay = PerkPickOverlay(services.text)
-        self.view = PlayingView(services, self.hotbar, peek, self.perk_overlay)
+        self.spellbook = SpellbookView(services.text)
+        self.view = PlayingView(services, self.hotbar, peek, self.perk_overlay, self.spellbook)
         self._field = FieldMode(self.controller, KeyMapper(), self.click, self.save)
         self._bag = InventoryMode(self.controller, self.inventory)
         self._blink = BlinkMode(self.controller, self.session.camera)
         self._perks = PerkPickMode(self.controller, self.perk_overlay)
+        self._book = SpellbookMode(self.controller, self.spellbook)
         self._aim = TargetingMode(
             self.controller.aim,
             self.session.camera,
@@ -125,6 +129,8 @@ class PlayingState(BaseGameState):
             return self._perks
         if self.controller.inventory_open:
             return self._bag
+        if self.controller.spellbook_open:
+            return self._book
         if self.controller.blink_for is not None:
             return self._blink
         if self.controller.targeting is not None:

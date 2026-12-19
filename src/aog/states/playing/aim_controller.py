@@ -10,7 +10,7 @@ Purpose:
 Description:
     AimController holds the current TargetRequest and asks the matching targeting provider.
     Spells go through SpellRegistry and shots through RangedSystem, both TargetingProviders.
-    Confirming builds a CastSpellCommand or FireRangedCommand and sends it through the GameSession.
+    Confirming sends a CastSpellCommand or FireRangedCommand, and self spells are cast at once.
 """
 
 from __future__ import annotations
@@ -40,6 +40,11 @@ class AimController:
         reason = spells.unavailable(world, world.player, key)
         if spell is None or reason is not None:
             self._s.flash(reason or "Unknown spell", GREY)
+            return
+        template = spells.template(key)
+        if template is not None and template.is_self_cast:
+            if not self._s.act(CastSpellCommand(key, *world.player.position.point)):
+                self._s.flash("Can't cast that now", GREY)
             return
         self.request = TargetRequest(SPELL_TARGET, key, spell.display_name)
 

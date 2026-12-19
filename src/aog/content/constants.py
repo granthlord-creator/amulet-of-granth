@@ -52,7 +52,7 @@ SLOT_NAMES: dict[str, str] = {
 }
 HAND_SLOTS: tuple[str, ...] = ("hand1", "hand2")
 
-CONSUMABLE_KINDS: tuple[str, ...] = ("scroll", "potion")
+CONSUMABLE_KINDS: tuple[str, ...] = ("scroll", "potion", "tome")
 KIND_SLOTS: dict[str, tuple[str, ...]] = {
     "weapon": ("hand1", "hand2"),
     "offhand": ("hand2", "hand1"),

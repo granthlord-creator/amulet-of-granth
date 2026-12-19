@@ -5,12 +5,12 @@ Classes or Structs:
 Purpose:
     This module runs everything that happens slowly, once every hundred time units.
     Poison and bleeding hurt, buffs and fog wear off and the player slowly regenerates.
-    Ability cooldowns count down here too.
+    Ability and spell cooldowns count down and mana flows back here too.
 
 Description:
     StatusSystem is called by TimeSystem for every full tick that passes.
     Poison, bleeding and AfflictionSystem damage over time can kill, and timed buffs wear off.
-    Regeneration only happens when the player is not poisoned, bleeding or raging.
+    Health regenerates only when unharmed by lingering effects, while mana always regenerates.
 """
 
 from __future__ import annotations
@@ -25,6 +25,7 @@ from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.constants import BUFFS, MONSTER_BLEED_DAMAGE
 from aog.systems.death_system import DeathSystem
 from aog.systems.fov_system import FovSystem
+from aog.systems.mana.mana_system import ManaSystem
 from aog.systems.stats_system import StatsSystem
 
 
@@ -36,12 +37,14 @@ class StatusSystem(BaseSystem):
         death: DeathSystem,
         fov: FovSystem,
         afflictions: AfflictionSystem,
+        mana: ManaSystem | None = None,
     ) -> None:
         super().__init__(content)
         self._stats = stats
         self._death = death
         self._fov = fov
         self._afflictions = afflictions
+        self._mana = mana
 
     def tick(self, world: World, events: list[BaseEvent]) -> None:
         player = world.player
@@ -65,6 +68,8 @@ class StatusSystem(BaseSystem):
                 world.log("You succumb to your wounds.")
                 return
         self._regenerate(world, player)
+        if self._mana is not None:
+            self._mana.tick(world)
 
     @staticmethod
     def _tick_buffs(world: World, player: Entity) -> None:

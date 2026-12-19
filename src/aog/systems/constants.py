@@ -10,11 +10,12 @@ Purpose:
 Description:
     Values are plain module constants in upper snake case.
     Percentages are whole numbers out of one hundred and durations are counted in turns.
-    The BUFFS and MONSTER_BUFFS tables map each timed effect to its label and duration.
+    BUFFS and MONSTER_BUFFS give labels and durations, and BUFF_BONUSES the stats spell buffs grant.
 """
 
 from __future__ import annotations
 
+from aog.systems.buff_bonus import BuffBonus
 from aog.systems.buff_spec import BuffSpec
 
 BASE_HP = 10
@@ -29,6 +30,12 @@ AWARE_RANGE = 7
 REGEN_EVERY = 20
 MIN_REGEN_EVERY = 4
 MONSTER_DROP_CHANCE = 0.05
+BASE_MANA = 6
+MANA_PER_INT = 3
+MANA_PER_LEVEL = 2
+MANA_REGEN_BASE = 25
+MANA_REGEN_PER_INT = 5
+MANA_REGEN_PER_LEVEL = 2
 MONSTER_CONSUMABLE_CHANCE = 0.08
 
 FIRE_ELEMENTAL_BONUS = 3
@@ -65,6 +72,28 @@ BUFFS: dict[str, BuffSpec] = {
     "statue": BuffSpec("Stone", 3),
     "ambush": BuffSpec("Ready to ambush", 3),
     "poisoned_blade": BuffSpec("Poison-bladed", 12),
+    "stone_ward": BuffSpec("Stone-warded", 15),
+    "earthen_might": BuffSpec("Earth-strong", 15),
+    "mountain_heart": BuffSpec("Mountain-hearted", 20),
+    "granite_form": BuffSpec("Granite", 10),
+    "blood_pact": BuffSpec("Blood-pacted", 10),
+    "bloodstone": BuffSpec("Bloodstone-skinned", 12),
+    "thornrot": BuffSpec("Thornrot-hided", 12),
+    "magma_shell": BuffSpec("Magma-shelled", 12),
+    "thunder_ward": BuffSpec("Thunder-warded", 12),
+    "glacier_shell": BuffSpec("Glacier-shelled", 14),
+}
+BUFF_BONUSES: dict[str, BuffBonus] = {
+    "stone_ward": BuffBonus(defense=5),
+    "earthen_might": BuffBonus(stats={"str": 4}),
+    "mountain_heart": BuffBonus(stats={"vit": 6}, regen=1),
+    "granite_form": BuffBonus(stats={"spd": -3}, defense=10, thorns=4),
+    "blood_pact": BuffBonus(damage_pct=40),
+    "bloodstone": BuffBonus(defense=8, thorns=4, lifesteal=15),
+    "thornrot": BuffBonus(defense=3, thorns=6),
+    "magma_shell": BuffBonus(defense=6, thorns=5),
+    "thunder_ward": BuffBonus(defense=5, thorns=6),
+    "glacier_shell": BuffBonus(defense=8),
 }
 MONSTER_BUFFS: dict[str, BuffSpec] = {
     "fear": BuffSpec("Afraid", 5),

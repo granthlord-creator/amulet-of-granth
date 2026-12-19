@@ -47,6 +47,7 @@
     "tunic": [220, 210, 170],
     "level_stats": ["str", "vit", "int", "vit", "str"],
     "abilities": ["smite", "lay_on_hands"],
+    "spells": ["stone_ward"],
     "mods": {"holy_bane": 25, "resist_fire": 25, "resist_frost": 25, "block": 5},
     "pros": ["+25% damage to undead and cultists", "Resists Fire and Frost", "Smite and Lay on Hands"],
     "cons": ["Oath: poison potions or Venom weapons break Smite for the floor", "Slow and clumsy"]
@@ -74,6 +75,7 @@
     "tunic": [90, 120, 130],
     "level_stats": ["int", "vit", "dex", "int", "vit"],
     "abilities": ["bomb", "distill"],
+    "spells": ["venom_bolt"],
     "mods": {"know_potions": 1, "potion_power": 50, "scroll_misread": 10},
     "pros": ["Knows every potion from the start", "Potions work 50% better", "Bomb and Distill"],
     "cons": ["Low health and weak in melee", "Misreads 10% of scrolls"]
@@ -87,6 +89,7 @@
     "tunic": [110, 20, 40],
     "level_stats": ["int", "vit", "int", "vit", "dex"],
     "abilities": ["blood_bolt", "hex"],
+    "spells": ["sanguine_siphon", "hemorrhage"],
     "mods": {"lifesteal": 10},
     "pros": ["Steals 10% of melee damage as health", "Blood Bolt and Hex hit from range"],
     "cons": ["Spells cost health, not time", "Can bleed yourself dry"]

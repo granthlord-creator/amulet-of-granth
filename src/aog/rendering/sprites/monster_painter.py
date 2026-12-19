@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     MonsterPainter maps monster keys to small drawing routines on a sixteen pixel canvas.
-    Goblins reuse the BodyPainter with green skin.
+    Goblins reuse the BodyPainter, and archer and caster sprites come from CASTER_DRAWERS.
     The finished canvas is outlined and scaled to tile size, and unknown keys get a plain marker.
 """
 
@@ -21,6 +21,7 @@ import pygame
 
 from aog.rendering.constants import OUTLINE
 from aog.rendering.sprites.body_painter import BodyPainter
+from aog.rendering.sprites.caster_painter import CASTER_DRAWERS
 from aog.rendering.sprites.pixel_canvas import canvas, finish, shade
 
 Draw = Callable[[pygame.Surface], None]
@@ -143,6 +144,7 @@ class MonsterPainter:
         "dog": _dog,
         "deathadder": _deathadder,
         "hunter": _hunter,
+        **CASTER_DRAWERS,
     }
 
     def paint(self, key: str) -> pygame.Surface:

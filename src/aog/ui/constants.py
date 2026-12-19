@@ -19,11 +19,13 @@ HOTBAR: tuple[tuple[str, str], ...] = (
     ("rewind", "R"),
     ("peek", "Tab"),
     ("bag", "I"),
+    ("spells", "M"),
 )
 HOTBAR_HINTS = {
     "rewind": "Rewind 1 turn for 1 Sand (hold to keep rewinding)",
     "peek": "Peek: see 1 turn ahead per Sand you hold",
     "bag": "Character & bag",
+    "spells": "Spellbook: choose which spells sit on the hotbar",
 }
 HOTBAR_SIZE = 60
 HOTBAR_GAP = 8

@@ -25,6 +25,7 @@ from aog.commands.drop_from_bag_command import DropFromBagCommand
 from aog.commands.drop_worn_item_command import DropWornItemCommand
 from aog.commands.equip_command import EquipCommand
 from aog.commands.fire_ranged_command import FireRangedCommand
+from aog.commands.memorize_spell_command import MemorizeSpellCommand
 from aog.commands.move_command import MoveCommand
 from aog.commands.move_in_bag_command import MoveInBagCommand
 from aog.commands.pick_up_command import PickUpCommand
@@ -54,6 +55,7 @@ COMMANDS: dict[str, type[BaseCommand]] = {
     "perk": ChoosePerkCommand,
     "cast": CastSpellCommand,
     "fire": FireRangedCommand,
+    "memorize": MemorizeSpellCommand,
 }
 
 

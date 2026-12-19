@@ -52,6 +52,7 @@ CONFIRM_KEYS = frozenset({pygame.K_RETURN, pygame.K_KP_ENTER})
 MENU_CONFIRM_KEYS = frozenset({pygame.K_RETURN, pygame.K_SPACE, pygame.K_KP_ENTER})
 HELP_KEYS = frozenset({pygame.K_F1, pygame.K_SLASH})
 BAG_KEYS = frozenset({pygame.K_i, pygame.K_c})
+SPELLBOOK_KEYS = frozenset({pygame.K_m})
 PEEK_KEYS = frozenset({pygame.K_TAB, pygame.K_f})
 REWIND_KEY = pygame.K_r
 ABILITY_KEYS = {

@@ -35,6 +35,7 @@ from aog.systems.item_effects.item_effect_registry import ItemEffectRegistry
 from aog.systems.item_naming_system import ItemNamingSystem
 from aog.systems.item_use_system import ItemUseSystem
 from aog.systems.loot_system import LootSystem
+from aog.systems.mana.mana_system import ManaSystem
 from aog.systems.projectiles.payload_registry import PayloadRegistry
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.ranged.ranged_system import RangedSystem
@@ -77,6 +78,7 @@ class GameRules:
     zones: ZoneSystem
     spells: SpellRegistry
     ranged: RangedSystem
+    mana: ManaSystem
 
     @classmethod
     def build(cls, content: ContentRegistry) -> GameRules:
@@ -90,10 +92,11 @@ class GameRules:
         death = DeathSystem(content, ExperienceSystem(content, perks), loot, modifiers)
         combat = CombatSystem(content, stats, death)
         afflictions = AfflictionSystem(death)
-        status = StatusSystem(content, stats, death, fov, afflictions)
+        mana = ManaSystem(stats)
+        status = StatusSystem(content, stats, death, fov, afflictions, mana)
         projectiles = ProjectileSystem(PayloadRegistry())
         zones = ZoneSystem(ZoneEffectRegistry())
-        spells = SpellRegistry(content, combat, stats, fov, projectiles, zones, afflictions)
+        spells = SpellRegistry(content, combat, stats, fov, projectiles, zones, afflictions, mana)
         ranged = RangedSystem(content, combat, stats, projectiles, afflictions)
         levels = LevelGenerator(content)
         dungeon = DungeonFactory(content, levels, FloorPopulator(content, monsters, loot_factory))
@@ -123,4 +126,5 @@ class GameRules:
             zones=zones,
             spells=spells,
             ranged=ranged,
+            mana=mana,
         )

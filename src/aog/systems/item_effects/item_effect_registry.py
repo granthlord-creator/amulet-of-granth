@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     ItemEffectRegistry builds one instance of every BaseItemEffect subclass with its dependencies.
-    The four buff potions share the parameterised TimedBuffEffect.
+    Buff potions share TimedBuffEffect, and every spell tome gets a TomeEffect bound to its spell.
     The get method returns the effect for a consumable key.
 """
 
@@ -32,7 +32,9 @@ from aog.systems.item_effects.poison_potion_effect import PoisonPotionEffect
 from aog.systems.item_effects.purity_effect import PurityEffect
 from aog.systems.item_effects.teleport_effect import TeleportEffect
 from aog.systems.item_effects.timed_buff_effect import TimedBuffEffect
+from aog.systems.item_effects.tome_effect import TomeEffect
 from aog.systems.item_naming_system import ItemNamingSystem
+from aog.systems.spells.spell_learning import SpellLearning
 from aog.systems.stats_system import StatsSystem
 
 
@@ -63,6 +65,10 @@ class ItemEffectRegistry:
             "potion_fortitude": FortitudeEffect(),
             "potion_poison": PoisonPotionEffect(),
         }
+        learning = SpellLearning(content)
+        for key, item in content.items.items():
+            if item.kind == "tome" and item.teaches:
+                self._effects[key] = TomeEffect(learning, item.teaches)
 
     def get(self, key: str) -> BaseItemEffect:
         return self._effects[key]

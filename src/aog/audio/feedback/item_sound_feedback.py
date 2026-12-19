@@ -55,7 +55,7 @@ class ItemSoundFeedback:
         self._c.play(SoundCue.EQUIP_WEAPON if weapon else SoundCue.EQUIP_ARMOR)
 
     def on_use(self, event: ItemUsedEvent) -> None:
-        scroll = self._kind(event.item_key) == "scroll"
+        scroll = self._kind(event.item_key) in ("scroll", "tome")
         self._c.play(SoundCue.SCROLL if scroll else SoundCue.POTION)
 
     def on_enchant(self, event: GearEnchantedEvent) -> None:

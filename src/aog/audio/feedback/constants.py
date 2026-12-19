@@ -37,6 +37,11 @@ MONSTER_ATTACKS: dict[str, SoundCue] = {
     "skeleton": SoundCue.HIT_BLADE,
     "hunter": SoundCue.HIT_AXE,
     "frost_wraith": SoundCue.HIT_SPECTRAL,
+    "goblin_archer": SoundCue.HIT_BLADE,
+    "bog_witch": SoundCue.HIT_BLUNT,
+    "pyromancer": SoundCue.HIT_BLADE,
+    "frost_shaman": SoundCue.HIT_BLUNT,
+    "storm_caller": SoundCue.HIT_BLUNT,
 }
 MONSTER_BODIES: dict[str, SoundCue] = {
     "skeleton": SoundCue.HIT_BONE,
