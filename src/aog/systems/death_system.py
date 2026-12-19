@@ -9,7 +9,8 @@ Purpose:
     Keeping it in one place means poison, thorns and blows all kill the same way.
 
 Description:
-    DeathSystem marks the entity dead and records an EntityDiedEvent, unless Relentless saves them.
+    DeathSystem marks the entity dead and records an EntityDiedEvent unless Relentless or god mode
+    saves them.
     Monster kills grant experience scaled by depth and the player's bonus through ExperienceSystem.
     Drops roll first for gear and then for a consumable, using the world's random stream.
 """
@@ -46,6 +47,9 @@ class DeathSystem(BaseSystem):
         self._modifiers = modifiers
 
     def kill(self, world: World, victim: Entity, events: list[BaseEvent]) -> None:
+        if victim.is_player and world.debug is not None and world.debug.god_mode:
+            victim.health.hp = max(1, victim.health.hp)
+            return
         if victim.is_player and self._refuses_to_die(world, victim):
             return
         victim.health.hp = 0

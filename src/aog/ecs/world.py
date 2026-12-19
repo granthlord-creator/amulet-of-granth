@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module is the single owner of the simulation's state.
     Rewind, peek and replay all work by copying or rebuilding this one object.
-    It holds entities, projectiles, ground zones, floors, items, time and randomness.
+    It holds entities, projectiles, ground zones, floors, items, time, randomness and debug flags.
 
 Description:
     World is a plain container with simple queries such as player, monsters and blocker_at.
@@ -23,6 +23,7 @@ import numpy as np
 from aog.content.content_registry import ContentRegistry
 from aog.core.constants import TICK
 from aog.core.types import Point
+from aog.ecs.debug_flags import DebugFlags
 from aog.ecs.entity import Entity
 from aog.ecs.floor_state import FloorState
 from aog.ecs.fog_field import FogField
@@ -61,6 +62,7 @@ class World:
         self.floors: dict[int, FloorState] = {}
         self.game_map = GameMap(1, 1)
         self.visible = np.zeros((1, 1), dtype=bool)
+        self.debug: DebugFlags | None = None
 
     @property
     def turn(self) -> int:
