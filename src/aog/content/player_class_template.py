@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     PlayerClassTemplate is a frozen slotted dataclass loaded from JSON by CharacterContentLoader.
-    It holds starting attributes, gear, bag items, abilities, modifiers and the level-up stat cycle.
+    It holds starting attributes, gear, bag items, abilities, spells, modifiers and the stat cycle.
     The level_stats tuple is walked in a loop, one stat per level gained.
 """
 
@@ -34,3 +34,4 @@ class PlayerClassTemplate:
     bag: tuple[str, ...] = ()
     pros: tuple[str, ...] = ()
     cons: tuple[str, ...] = ()
+    spells: tuple[str, ...] = ()

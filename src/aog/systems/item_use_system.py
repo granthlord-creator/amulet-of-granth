@@ -3,7 +3,7 @@ Classes or Structs:
     ItemUseSystem: Reads scrolls and drinks potions from the bag.
 
 Purpose:
-    This module runs the shared steps of using any consumable.
+    This module runs the shared steps of using any consumable, including spell tomes.
     Targets are checked first so a bad target refuses the action without wasting the item.
     Using an item identifies its kind for the rest of the run.
 
@@ -57,10 +57,10 @@ class ItemUseSystem(BaseSystem):
             world.log(refusal)
             return False
         item = self._content.item(key)
-        was_known = world.identification.knows(key)
+        was_known = world.identification.knows(key) or item.kind == "tome"
         inventory.cells[bag_index] = None
         world.identification.learn(key)
-        verb = "read" if item.kind == "scroll" else "drink"
+        verb = "drink" if item.kind == "potion" else "read"
         world.log(
             f"You {verb} the {item.name}." if was_known else f"You {verb} it. It was a {item.name}!"
         )

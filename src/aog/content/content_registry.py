@@ -10,7 +10,7 @@ Purpose:
 Description:
     ContentRegistry is a frozen slotted dataclass built once by ContentLoader.
     Its deepcopy hook returns itself, so world snapshots share it instead of copying it.
-    Helper methods look up items by full key and list consumables and biome indexes.
+    Helper methods look up items by full key and list consumables, biome indexes and spells.
 """
 
 from __future__ import annotations
@@ -28,6 +28,7 @@ from aog.content.perk_template import PerkTemplate
 from aog.content.player_class_template import PlayerClassTemplate
 from aog.content.progression_rules import ProgressionRules
 from aog.content.race_template import RaceTemplate
+from aog.content.spell_template import SpellTemplate
 from aog.content.vault_template import VaultTemplate
 from aog.core.item_key import ItemKey
 
@@ -49,6 +50,7 @@ class ContentRegistry:
     appearances: AppearanceTables
     progression: ProgressionRules
     consumable_keys: tuple[str, ...] = field(default=())
+    spells: dict[str, SpellTemplate] = field(default_factory=dict)
 
     def __deepcopy__(self, memo: dict[int, Any]) -> ContentRegistry:
         return self

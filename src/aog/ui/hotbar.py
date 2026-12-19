@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module lets the player use abilities, rewind, peek and open the bag with the mouse.
-    Buttons show cooldowns, uses left per floor, blood costs and whether rewind or peek is active.
+    Buttons show cooldowns, uses per floor, mana and blood costs and whether rewind or peek is on.
     Hovering a button explains what it does.
 
 Description:
@@ -33,6 +33,8 @@ from aog.ui.hotbar_icon_painter import HotbarIconPainter
 from aog.ui.hud_state import HudState
 
 IDLE_BORDER = (110, 95, 120)
+HUD_CLEAR_X = 308
+MANA_TEXT = (110, 160, 255)
 
 
 class Hotbar:
@@ -50,7 +52,8 @@ class Hotbar:
             return
         self.slots = slots
         total = len(slots) * HOTBAR_SIZE + (len(slots) - 1) * HOTBAR_GAP
-        x0 = SCREEN_WIDTH // 2 - total // 2
+        x0 = max(SCREEN_WIDTH // 2 - total // 2, HUD_CLEAR_X)
+        x0 = max(HOTBAR_MARGIN, min(x0, SCREEN_WIDTH - HOTBAR_MARGIN - total))
         top = SCREEN_HEIGHT - HOTBAR_SIZE - HOTBAR_MARGIN
         self.rects = [
             pygame.Rect(x0 + i * (HOTBAR_SIZE + HOTBAR_GAP), top, HOTBAR_SIZE, HOTBAR_SIZE)
@@ -77,6 +80,7 @@ class Hotbar:
                 self._draw_limits(screen, hud, rect, slot_id)
             elif spell is not None:
                 self._draw_cooldown(screen, hud, rect, slot_id, spell.cooldown)
+                self._draw_spell_cost(screen, hud, rect, slot_id)
             if slot_id == "rewind" and not hud.can_rewind:
                 self._shade(screen, rect, rect.h)
             active = (slot_id == "peek" and hud.peek_active) or slot_id == hud.aiming
@@ -88,7 +92,11 @@ class Hotbar:
 
     @staticmethod
     def _hint(hud: HudState, slot_id: str) -> str:
-        source = hud.rules.abilities.get(slot_id) or hud.rules.spells.get(slot_id)
+        spell = hud.rules.spells.get(slot_id)
+        if spell is not None:
+            cost = hud.rules.spells.cost_label(hud.world.player, slot_id)
+            return f"{spell.description} ({cost}, cooldown {spell.cooldown})"
+        source = hud.rules.abilities.get(slot_id)
         if source is not None:
             return source.description
         if slot_id == FIRE_SLOT:
@@ -105,6 +113,21 @@ class Hotbar:
             self._text.draw(
                 screen, str(cooldown), (rect.centerx, rect.centery - 12), WHITE, 34, center=True
             )
+
+    def _draw_spell_cost(
+        self, screen: pygame.Surface, hud: HudState, rect: pygame.Rect, slot_id: str
+    ) -> None:
+        spells, player = hud.rules.spells, hud.world.player
+        template = spells.template(slot_id)
+        if template is None:
+            return
+        if spells.costs.problem(player, template) is not None:
+            self._shade(screen, rect, rect.h)
+        if template.hp_cost:
+            text, color = f"-{spells.costs.blood_cost(player, template)}", RED
+        else:
+            text, color = str(template.mana), MANA_TEXT
+        self._text.draw(screen, text, (rect.right - 24, rect.bottom - 18), color, 18)
 
     def _draw_limits(
         self, screen: pygame.Surface, hud: HudState, rect: pygame.Rect, slot_id: str

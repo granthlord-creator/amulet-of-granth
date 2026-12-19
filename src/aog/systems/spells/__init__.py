@@ -8,8 +8,8 @@ Purpose:
     Monsters cast through the same registry, so their spells follow the same rules.
 
 Description:
-    BaseSpell is the Strategy interface and SpellRegistry collects every concrete spell.
-    CastSpellCommand looks a spell up by key and pays its cooldown through the registry.
+    BaseSpell is the Strategy interface, DataSpell implements it from spells json data.
+    SpellRegistry collects every spell and wires costs, learning, payloads and zone effects.
     Projectile spells use ProjectileSystem and lingering spells use ZoneSystem.
 """
 

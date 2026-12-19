@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module turns attributes, level, gear, race, class, perks and buffs into final numbers.
-    It also answers how long a move or an attack takes for players and monsters alike.
+    It also answers maximum mana and how long a move or an attack takes for anyone.
     Every rule that needs a total asks this system instead of adding numbers itself.
 
 Description:
@@ -24,12 +24,16 @@ from aog.ecs.entity import Entity
 from aog.systems.constants import (
     BASE_CRIT,
     BASE_HP,
+    BASE_MANA,
     BASE_SAND,
     BLEED_PCT,
+    BUFF_BONUSES,
     FIRE_ELEMENTAL_BONUS,
     HASTE_SPEED,
     HP_PER_VIT,
     MAX_CRIT,
+    MANA_PER_INT,
+    MANA_PER_LEVEL,
     MAX_DODGE,
     MIGHT_DAMAGE,
     MIN_REGEN_EVERY,
@@ -90,6 +94,13 @@ class StatsSystem(BaseSystem):
             stats["spd"] = stats.get("spd", normal_speed) - SLOTH_SPEED
         if "stoneskin" in buffs:
             defense += STONESKIN_DEFENSE
+        damage_pct = 0
+        for bonus in (BUFF_BONUSES[k] for k in sorted(buffs) if k in BUFF_BONUSES):
+            for stat, value in bonus.stats.items():
+                stats[stat] = stats.get(stat, normal_speed if stat == "spd" else 0) + value
+            defense, thorns = defense + bonus.defense, thorns + bonus.thorns
+            lifesteal, regen = lifesteal + bonus.lifesteal, regen + bonus.regen
+            damage_pct += bonus.damage_pct
         weapons.sort(key=lambda w: w[0], reverse=True)
         weapon = (weapons[0][0] + sum(a // 2 for a, _ in weapons[1:])) if weapons else 1
         attack_time = max((t for _, t in weapons), default=100)
@@ -126,13 +137,21 @@ class StatsSystem(BaseSystem):
             regen_every=max(MIN_REGEN_EVERY, REGEN_EVERY // (1 + regen + traits.regen())),
             crit_mult=traits.crit_mult(),
             block=traits.block(),
-            damage_pct=traits.damage_pct(),
+            damage_pct=traits.damage_pct() + damage_pct,
             martial=traits.martial,
             mods=mods,
         )
 
     def max_hp(self, entity: Entity) -> int:
         return self.derive(entity).max_hp if entity.is_player else entity.health.base_max_hp
+
+    def max_mana(self, entity: Entity) -> int:
+        """Maximum mana from Intelligence and level; creatures without progression have none."""
+        if entity.progression is None:
+            return 0
+        intelligence = self.derive(entity).intelligence
+        level = entity.progression.level
+        return BASE_MANA + MANA_PER_INT * intelligence + MANA_PER_LEVEL * (level - 1)
 
     def defense(self, entity: Entity) -> int:
         return self.derive(entity).defense if entity.is_player else entity.combat.base_defense

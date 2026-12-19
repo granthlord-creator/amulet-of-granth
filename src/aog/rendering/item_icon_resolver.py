@@ -33,7 +33,8 @@ class ItemIconResolver:
         self._naming = naming
 
     def icon(self, world: World, key: str, size: int = TILE) -> pygame.Surface:
-        if self._content.item(key).consumable:
+        item = self._content.item(key)
+        if item.consumable and item.kind != "tome":
             kind, look = self._naming.look(world, key)
             return self._atlas.consumable_icon(kind, look, size)
         return self._atlas.gear_icon(key, size)

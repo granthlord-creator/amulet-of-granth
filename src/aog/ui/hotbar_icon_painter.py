@@ -22,7 +22,7 @@ from aog.rendering.sprites.pixel_canvas import shade
 from aog.rendering.text_renderer import TextRenderer
 from aog.ui.icon_source_protocol import IconSourceProtocol
 
-BESPOKE = frozenset({"cleave", "second_wind", "rewind", "peek", "bag", "fire"})
+BESPOKE = frozenset({"cleave", "second_wind", "rewind", "peek", "bag", "fire", "spells"})
 
 
 class HotbarIconPainter:
@@ -62,6 +62,10 @@ class HotbarIconPainter:
             pygame.draw.line(screen, (220, 220, 210), (cx - 2, cy - 19), (cx - 2, cy + 19), 1)
             pygame.draw.line(screen, (230, 230, 230), (cx - 14, cy), (cx + 16, cy), 2)
             pygame.draw.polygon(screen, GOLD, [(cx + 18, cy), (cx + 11, cy - 4), (cx + 11, cy + 4)])
+        elif slot_id == "spells":
+            pygame.draw.rect(screen, (90, 60, 140), (cx - 14, cy - 16, 28, 32), border_radius=3)
+            pygame.draw.rect(screen, (230, 220, 190), (cx - 11, cy + 12, 25, 4))
+            pygame.draw.circle(screen, CYAN, (cx + 1, cy - 2), 6, 2)
         elif slot_id == "bag":
             pygame.draw.rect(screen, (140, 100, 60), (cx - 15, cy - 8, 30, 22), border_radius=4)
             pygame.draw.rect(screen, (110, 75, 45), (cx - 15, cy - 8, 30, 8))

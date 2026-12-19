@@ -40,6 +40,7 @@ class CharacterContentLoader:
                 bag=tuple(r.get("bag", ())),
                 pros=tuple(r.get("pros", ())),
                 cons=tuple(r.get("cons", ())),
+                spells=tuple(r.get("spells", ())),
             )
             for r in records
         }

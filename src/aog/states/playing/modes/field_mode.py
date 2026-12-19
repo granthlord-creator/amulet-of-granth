@@ -81,6 +81,8 @@ class FieldMode(BasePlayMode):
             return PlayOutcome.FINISHED
         elif action is InputAction.OPEN_BAG:
             c.inventory_open = True
+        elif action is InputAction.OPEN_SPELLBOOK:
+            c.spellbook_open = True
         elif action is InputAction.STAIRS:
             c.take_stairs()
         elif action is InputAction.REWIND:

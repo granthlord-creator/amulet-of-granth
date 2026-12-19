@@ -28,6 +28,7 @@ from aog.input.constants import (
     MOVE_KEYS,
     PEEK_KEYS,
     REWIND_KEY,
+    SPELLBOOK_KEYS,
     WAIT_KEYS,
 )
 from aog.input.input_action import InputAction
@@ -53,6 +54,8 @@ class KeyMapper:
             return MappedKey(InputAction.CONFIRM)
         if key in BAG_KEYS:
             return MappedKey(InputAction.OPEN_BAG)
+        if key in SPELLBOOK_KEYS:
+            return MappedKey(InputAction.OPEN_SPELLBOOK)
         if key in CONFIRM_KEYS or (key == pygame.K_PERIOD and mod & pygame.KMOD_SHIFT):
             return MappedKey(InputAction.STAIRS)
         return self._play_key(key)

@@ -10,7 +10,7 @@ Purpose:
 Description:
     PlayerFactory is a Factory that adds race stats to class stats in fresh components.
     Starting gear the combination may not wear, such as a minotaur's helmet, is left out.
-    Starting bag items come from the class, and copies keep the shared templates untouched.
+    Starting bag items and spells come from the class, with a full mana pool.
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ from __future__ import annotations
 from aog.components.equipment_component import EquipmentComponent
 from aog.components.health_component import HealthComponent
 from aog.components.inventory_component import InventoryComponent
+from aog.components.mana_component import ManaComponent
 from aog.components.position_component import PositionComponent
 from aog.components.progression_component import DEFAULT_RACE, ProgressionComponent
 from aog.components.spellbook_component import SpellbookComponent
@@ -49,8 +50,16 @@ class PlayerFactory:
             progression=ProgressionComponent(class_key, stats=stats, race_key=race_key),
             equipment=EquipmentComponent(self._starting_gear(class_key, race_key)),
             inventory=InventoryComponent(cells),
-            spellbook=SpellbookComponent(),
+            spellbook=self._starting_spells(class_key),
+            mana=ManaComponent(),
         )
+
+    def _starting_spells(self, class_key: str) -> SpellbookComponent:
+        book = SpellbookComponent()
+        for key in self._content.classes[class_key].spells:
+            if key in self._content.spells:
+                book.learn(key)
+        return book
 
     def _starting_gear(self, class_key: str, race_key: str) -> dict[str, str]:
         mods = dict(self._content.classes[class_key].mods)

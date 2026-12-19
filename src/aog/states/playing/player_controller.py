@@ -46,6 +46,7 @@ class PlayerController:
         self.peek_toggle = False
         self.show_help = False
         self.inventory_open = False
+        self.spellbook_open = False
         self.blink_for: int | None = None
         self.aim = AimController(session)
         self.rewind_held = False
@@ -104,6 +105,8 @@ class PlayerController:
             self.peek_toggle = not self.peek_toggle
         elif slot_id == "bag":
             self.inventory_open = not self.inventory_open
+        elif slot_id == "spells":
+            self.spellbook_open = not self.spellbook_open
 
     def pick_up(self) -> None:
         player = self.world.player

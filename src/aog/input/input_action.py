@@ -25,6 +25,7 @@ class InputAction(Enum):
     SAVE = auto()
     CONFIRM = auto()
     OPEN_BAG = auto()
+    OPEN_SPELLBOOK = auto()
     STAIRS = auto()
     REWIND = auto()
     PEEK = auto()

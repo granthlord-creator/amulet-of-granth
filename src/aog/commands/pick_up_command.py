@@ -79,7 +79,7 @@ class PickUpCommand(BaseCommand):
     @staticmethod
     def _recognise(world: World, rules: GameRules, key: str) -> None:
         """Keen races sometimes know a scroll or potion the moment they pick it up."""
-        if not rules.content.item(key).consumable or world.identification.knows(key):
+        if rules.naming.is_known(world, key):
             return
         chance = rules.stats.modifiers.of(world.player).get(mk.ID_ON_PICKUP)
         if chance > 0 and world.rng.random() * 100 < chance:

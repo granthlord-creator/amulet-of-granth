@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    AfflictionSystem: Applies and ticks damage over time and timed conditions on any creature.
+    AfflictionSystem: Applies and ticks damage over time, timed conditions and raw spell harm.
 
 Purpose:
     This module is the one place where burning, rot, slows, freezes and roots are put on targets.
@@ -9,8 +9,8 @@ Purpose:
 
 Description:
     AfflictionSystem stores damage over time in StatusComponent.dots and conditions in buffs.
-    StatusSystem calls tick_dots once per TICK, and DeathSystem handles any death it causes.
-    Every change appends a StatusAppliedEvent or DamageTickedEvent for the feedback Observers.
+    Monster conditions are translated through PLAYER_CONDITIONS when they land on the player.
+    Every change appends a StatusAppliedEvent, DamageTickedEvent or AttackHitEvent for Observers.
 """
 
 from __future__ import annotations
@@ -18,12 +18,20 @@ from __future__ import annotations
 from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
+from aog.events.attack_hit_event import AttackHitEvent
 from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.death_system import DeathSystem
 
 POWER = 0
 TURNS = 1
+PLAYER_CONDITIONS: dict[str, str] = {
+    "slowed": "sloth",
+    "frozen": "sloth",
+    "rooted": "sloth",
+    "hasted": "haste",
+}
+CHILL_KEYS = frozenset({"slowed", "frozen", "sloth"})
 
 
 class AfflictionSystem:
@@ -55,9 +63,46 @@ class AfflictionSystem:
         """Put a timed condition such as slowed, frozen, rooted or hasted on a creature."""
         if not target.alive or turns <= 0:
             return
+        if target.is_player:
+            mapped = PLAYER_CONDITIONS.get(key)
+            if mapped is None:
+                return
+            key = mapped
         buffs = target.status.buffs
         buffs[key] = max(buffs.get(key, 0), turns)
         events.append(StatusAppliedEvent(target.eid, key, turns))
+
+    def chill(
+        self,
+        world: World,
+        target: Entity,
+        turns: int,
+        freeze_pct: int,
+        freeze_turns: int,
+        events: list[BaseEvent],
+    ) -> bool:
+        """Slow a creature and roll the freeze chance; True when it froze."""
+        self.apply_condition(target, "slowed", turns, events)
+        if freeze_pct <= 0 or world.rng.random() * 100 >= freeze_pct:
+            return False
+        self.apply_condition(target, "frozen", freeze_turns, events)
+        return True
+
+    @staticmethod
+    def is_chilled(target: Entity) -> bool:
+        return bool(CHILL_KEYS & set(target.status.buffs))
+
+    def harm(
+        self, world: World, attacker: Entity, target: Entity, amount: int, events: list[BaseEvent]
+    ) -> int:
+        """Deal raw spell damage to any creature, killing it when its health runs out."""
+        if not target.alive or amount <= 0:
+            return 0
+        target.health.hp -= amount
+        events.append(AttackHitEvent(attacker.eid, target.eid, amount, False, amount))
+        if target.health.hp <= 0:
+            self._death.kill(world, target, events)
+        return amount
 
     def tick_dots(self, world: World, target: Entity, events: list[BaseEvent]) -> None:
         dots = target.status.dots

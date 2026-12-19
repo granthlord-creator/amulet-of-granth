@@ -43,6 +43,7 @@ from aog.ui.inventory.inventory_view import InventoryView
 from aog.ui.message_log_panel import MessageLogPanel
 from aog.ui.peek_banner import PeekBanner
 from aog.ui.perk_pick_overlay import PerkPickOverlay
+from aog.ui.spellbook.spellbook_view import SpellbookView
 from aog.ui.tooltip import Tooltip
 
 
@@ -53,10 +54,12 @@ class PlayingView:
         hotbar: Hotbar,
         peek: PeekService,
         perks: PerkPickOverlay,
+        spellbook: SpellbookView | None = None,
     ) -> None:
         assets, text = services.assets, services.text
         self._hotbar = hotbar
         self._perks = perks
+        self._spellbook = spellbook
         self._peek = peek
         self._text = text
         self._world = WorldRenderer(
@@ -129,7 +132,8 @@ class PlayingView:
             )
         self._world.draw_fog(screen, world, session.explored, session.timeline.revision, offset)
         self._world.draw_effects(screen, session.effects, offset)
-        if not controller.inventory_open and self._hotbar.slot_at(mouse) is None:
+        overlay_open = controller.inventory_open or controller.spellbook_open
+        if not overlay_open and self._hotbar.slot_at(mouse) is None:
             self._hover.draw(
                 screen, world, session.rules, session.explored, session.camera, offset, mouse
             )
@@ -157,6 +161,8 @@ class PlayingView:
             self._inventory.draw(
                 screen, session.world, session.rules, session.timeline.sand, inventory, mouse
             )
+        if controller.spellbook_open and self._spellbook is not None:
+            self._spellbook.draw(screen, session.world, session.rules, mouse)
         if session.world.player.alive:
             self._perks.draw(screen, session.world, session.rules)
         self._end.draw(screen, hud)

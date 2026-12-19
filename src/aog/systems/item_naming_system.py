@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module decides what the player reads when looking at an item.
-    Unknown scrolls show a random label and unknown potions show a coloured description.
+    Unknown scrolls show a random label and unknown potions a colour, while tomes are always known.
     Enchanted gear shows its bonus and element in the name.
 
 Description:
@@ -21,16 +21,18 @@ from aog.core.item_key import ItemKey
 from aog.ecs.base_system import BaseSystem
 from aog.ecs.world import World
 
+TOME = "tome"
+
 
 class ItemNamingSystem(BaseSystem):
     def is_known(self, world: World, key: str) -> bool:
         item = self._content.item(key)
-        return not item.consumable or world.identification.knows(item.key)
+        return not item.consumable or item.kind == TOME or world.identification.knows(item.key)
 
     def name(self, world: World, key: str) -> str:
         item = self._content.item(key)
         if item.consumable:
-            if world.identification.knows(item.key):
+            if item.kind == TOME or world.identification.knows(item.key):
                 return item.name
             look = world.identification.appearance[item.key]
             if item.kind == "potion":

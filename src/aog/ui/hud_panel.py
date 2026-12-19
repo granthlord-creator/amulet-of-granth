@@ -1,10 +1,10 @@
 """
 Classes or Structs:
-    HudPanel: Draws the title, floor line, statuses, health bar, Sands of Time and banners.
+    HudPanel: Draws the title, floor line, statuses, health and mana bars, Sand and banners.
 
 Purpose:
     This module shows the player's most important numbers at a glance.
-    Health, Sand, active statuses and the current floor are always on screen.
+    Health, mana, Sand, active statuses and the current floor are always on screen.
     Banners announce floors and level-ups, and a hint appears once a floor is cleared.
 
 Description:
@@ -27,6 +27,9 @@ BLEED_TEXT = (230, 60, 60)
 HP_COLOR = (190, 40, 40)
 HP_BACK = (60, 15, 15)
 EMPTY_SAND = (70, 60, 40)
+MANA_COLOR = (50, 90, 210)
+MANA_BACK = (15, 20, 60)
+MANA_WIDTH = 280
 
 
 class HudPanel:
@@ -77,7 +80,18 @@ class HudPanel:
             HP_BACK,
             f"HP {player.health.hp}/{max_hp}",
         )
+        self._draw_mana(screen, hud)
         self._draw_sand(screen, hud)
+
+    def _draw_mana(self, screen: pygame.Surface, hud: HudState) -> None:
+        player, mana = hud.world.player, hud.rules.mana
+        top = mana.max_mana(player)
+        if player.mana is None or top <= 0:
+            return
+        now = mana.current(player)
+        label = f"MP {now}/{top}"
+        y = SCREEN_HEIGHT - 92
+        self._bar(screen, 16, y, MANA_WIDTH, 22, now / top, MANA_COLOR, MANA_BACK, label)
 
     def draw_banners(self, screen: pygame.Surface, hud: HudState) -> None:
         world = hud.world
@@ -98,7 +112,7 @@ class HudPanel:
 
     def _draw_statuses(self, screen: pygame.Surface, hud: HudState) -> None:
         status = hud.world.player.status
-        x, y = 16, SCREEN_HEIGHT - 92
+        x, y = 16, SCREEN_HEIGHT - 120
         if status.poison_turns:
             x += (
                 self._text.draw(
