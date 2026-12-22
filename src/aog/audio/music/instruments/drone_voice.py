@@ -29,7 +29,7 @@ from aog.audio.dsp.oscillators import (
 from aog.audio.music.instruments.base_instrument import BaseInstrument
 from aog.audio.music.note_event import NoteEvent
 
-BOWED = build_wavetable([1.0 / n ** 1.1 for n in range(1, 40)])
+BOWED = build_wavetable([1.0 / n**1.1 for n in range(1, 40)])
 FADE_SECONDS = 6.0
 
 

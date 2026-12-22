@@ -96,9 +96,7 @@ class AshenHallsScore:
                     when = start + step * 0.5 + (r.uniform(-0.015, 0.015) if step else 0.0)
                     self._notes.append(NoteEvent(LUTE, when, 1.0, tones[index], velocity, -0.25))
                 if not second and bar_number >= 8 and bar == 0:
-                    self._notes.append(
-                        NoteEvent(LUTE, start + 1.5, 1.5, tones[3] + 12, 0.45, 0.35)
-                    )
+                    self._notes.append(NoteEvent(LUTE, start + 1.5, 1.5, tones[3] + 12, 0.45, 0.35))
 
     def _add_drum(self, offset: float, second: bool) -> None:
         bars = len(PROGRESSION) * BARS_PER_CHORD

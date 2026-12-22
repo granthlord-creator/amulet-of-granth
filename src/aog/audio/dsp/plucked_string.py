@@ -42,9 +42,11 @@ def pluck(
         end = min(length, start + period)
         span = end - start
         newer = out[start - period : start - period + span]
-        older = out[start - period - 1 : start - period - 1 + span] if start > period else np.roll(
-            out[:period], 1
-        )[:span]
+        older = (
+            out[start - period - 1 : start - period - 1 + span]
+            if start > period
+            else np.roll(out[:period], 1)[:span]
+        )
         out[start:end] = 0.5 * (newer + older) * gain
     positions = np.arange(0.0, length - 1, ratio)
     tone = np.interp(positions, np.arange(length), out)

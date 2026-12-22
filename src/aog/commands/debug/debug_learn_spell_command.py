@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from aog.commands.base_command import Record
 from aog.commands.debug.base_debug_command import BaseDebugCommand
-from aog.components.spellbook_component import SpellbookComponent
+from aog.components.spellbook_component import MAX_MEMORIZED, SpellbookComponent
 from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
 from aog.systems.game_rules import GameRules
@@ -41,5 +41,6 @@ class DebugLearnSpellCommand(BaseDebugCommand):
         if player.spellbook is None:
             player.spellbook = SpellbookComponent()
         learned = [key for key in keys if player.spellbook.learn(key)]
-        world.log(f"[debug] Learned {len(learned)} spell(s).")
+        bar = f"{len(player.spellbook.memorized)}/{MAX_MEMORIZED}"
+        world.log(f"[debug] Learned {len(learned)} spell(s); hotbar {bar}, pick more in Hotbar.")
         return True

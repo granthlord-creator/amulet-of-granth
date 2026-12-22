@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This package splits the debug panel into small sections, one per kind of tool.
-    Spawning, spells, the armory, cheats and the character each have their own file.
+    Spawning, spells, the hotbar, the armory, cheats and the character each have their own file.
     The DebugPanel draws them one after another every frame.
 
 Description:
@@ -18,7 +18,15 @@ from __future__ import annotations
 from aog.ui.debug.sections.armory_section import ArmorySection
 from aog.ui.debug.sections.character_section import CharacterSection
 from aog.ui.debug.sections.cheats_section import CheatsSection
+from aog.ui.debug.sections.hotbar_section import HotbarSection
 from aog.ui.debug.sections.spawn_section import SpawnSection
 from aog.ui.debug.sections.spells_section import SpellsSection
 
-__all__ = ["ArmorySection", "CharacterSection", "CheatsSection", "SpawnSection", "SpellsSection"]
+__all__ = [
+    "ArmorySection",
+    "CharacterSection",
+    "CheatsSection",
+    "HotbarSection",
+    "SpawnSection",
+    "SpellsSection",
+]

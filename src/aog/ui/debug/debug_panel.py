@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module puts every debug tool into one scrollable panel for the debug window.
     A status block on top shows the player, the monsters and the result of the last action.
-    Below it the spawn, cheat, spell, armory and character sections follow.
+    Below it the cheat, spawn, spell, hotbar, armory and character sections follow.
 
 Description:
     DebugPanel is a Composite of section objects that all share the draw(ctx, host) shape.
@@ -23,6 +23,7 @@ from aog.ui.debug.sections import (
     ArmorySection,
     CharacterSection,
     CheatsSection,
+    HotbarSection,
     SpawnSection,
     SpellsSection,
 )
@@ -36,6 +37,7 @@ class DebugPanel:
             CheatsSection(),
             SpawnSection(),
             SpellsSection(),
+            HotbarSection(),
             ArmorySection(),
             CharacterSection(),
         ]

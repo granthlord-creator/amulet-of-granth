@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module tests that the debug panel turns clicks into debug commands.
     Every section is drawn on an off-screen Surface with real content and rules.
-    Clicking the right widgets must spawn monsters, toggle cheats and give items.
+    Clicking the right widgets must spawn monsters, toggle cheats, give items and fill the hotbar.
 
 Description:
     TimelineHost steps commands on an arena Timeline exactly as the game session would.
@@ -19,6 +19,7 @@ import pygame
 import pytest
 
 from aog.commands.base_command import BaseCommand
+from aog.components.spellbook_component import MAX_MEMORIZED
 from aog.content.character_choice import CharacterChoice
 from aog.ecs.world import World
 from aog.states.debug.arena_timeline_factory import ArenaTimelineFactory
@@ -97,7 +98,7 @@ def click(panel, ctx, host, text: str) -> None:
 def test_panel_draws_every_section(setup):
     panel, ctx, host = setup
     run(panel, ctx, host)
-    assert len(panel.sections) == 5
+    assert len(panel.sections) == 6
 
 
 def test_toggles_send_flag_commands(setup):
@@ -150,3 +151,24 @@ def test_character_section_sets_level(setup):
     ctx.retained["char.level"] = 4
     click(panel, ctx, host, "button:Set level")
     assert host.world.player.progression.level == 4
+
+
+def test_hotbar_section_adds_removes_and_clears(setup):
+    panel, ctx, host = setup
+    click(panel, ctx, host, "header:Spells")
+    click(panel, ctx, host, "button:Learn ALL spells")
+    book = host.world.player.spellbook
+    assert len(book.known) > MAX_MEMORIZED and len(book.memorized) == MAX_MEMORIZED
+    click(panel, ctx, host, "header:Hotbar")
+    hidden = book.known[MAX_MEMORIZED]
+    ctx.retained["text:hotbar.spells.filter"] = hidden
+    click(panel, ctx, host, f"list:hotbar.spells:{hidden}")
+    click(panel, ctx, host, "button:hotbar.toggle")
+    assert hidden not in book.memorized
+    click(panel, ctx, host, "button:Clear hotbar")
+    assert book.memorized == []
+    click(panel, ctx, host, "button:hotbar.toggle")
+    assert book.memorized == [hidden]
+    click(panel, ctx, host, "button:hotbar.toggle")
+    assert book.memorized == []
+    assert host.timeline.records[-1] == ["memorize", hidden]

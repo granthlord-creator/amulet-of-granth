@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module lets the tester learn every spell at once or pick single ones.
     Spells are read from the SpellRegistry at runtime, so new schools appear without changes here.
-    Choosing which known spells sit on the hotbar is left to the spellbook screen.
+    Choosing which known spells sit on the hotbar is done in the HotbarSection below it.
 
 Description:
     SpellsSection is a stateless panel part drawn with immediate-mode widgets each frame.
