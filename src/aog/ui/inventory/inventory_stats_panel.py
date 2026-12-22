@@ -1,16 +1,16 @@
 """
 Classes or Structs:
-    InventoryStatsPanel: Attribute and combat tables under the character figure.
+    InventoryStatsPanel: Table of attributes and combat numbers with their sources.
 
 Purpose:
-    This module shows the full character sheet on the inventory screen.
-    Attributes show their gear bonus beside the total, so players can judge equipment.
-    Combat numbers, Sand and experience progress are listed too.
+    This module shows where every number of the character comes from.
+    Class, level, gear and magic bonuses each have their own column and colour.
+    Pointing at any row lists the single items and effects behind it.
 
 Description:
-    InventoryStatsPanel reads derived stats from the StatsSystem and draws two columns.
-    Bonuses are green when positive and red when negative.
-    It runs on the main thread like every widget.
+    InventoryStatsPanel reads StatBreakdown values from the StatBreakdownSystem in GameRules.
+    The row_at method finds the row under the mouse, and hint returns its tooltip lines.
+    The same source colours are used in the table and in the tooltips.
 """
 
 from __future__ import annotations
@@ -18,73 +18,134 @@ from __future__ import annotations
 import pygame
 
 from aog.content.constants import STAT_NAMES, STATS
-from aog.ecs.world import World
-from aog.rendering.constants import CYAN, GOLD, GREY, PURPLE, WHITE
-from aog.rendering.text_renderer import TextRenderer
-from aog.systems.game_rules import GameRules
-from aog.ui.inventory.constants import PANEL
+from aog.systems.derived_stats import DerivedStats
+from aog.systems.stat_source import CLASS, GEAR, LEVEL, MAGIC
+from aog.ui.hud_state import HudState
+from aog.ui.theme import UiTheme
+from aog.ui.theme.constants import (
+    BODY,
+    BRASS_LIGHT,
+    FAINT,
+    GLASS_LIFT,
+    LOSS,
+    MUTED,
+    SAND,
+    SOURCE_COLORS,
+    TIME,
+)
+from aog.ui.tooltip import Line
 
-BONUS_GAIN = (110, 220, 120)
-BONUS_LOSS = (230, 80, 70)
-TOP = 404
-ROW = 26
-STAT_HINTS = ("STR damage, VIT health", "DEX crit and dodge", "INT elemental, SPD speed")
+X, RIGHT = 440, 838
+ATTRIBUTE_TOP, COMBAT_TOP, ROW = 114, 298, 29
+COLUMNS = (
+    (CLASS, "Class", 602),
+    (LEVEL, "Levels", 672),
+    (GEAR, "Gear", 724),
+    (MAGIC, "Magic", 784),
+)
+ATTRIBUTE_ICONS = {"str": "sword", "vit": "heart", "dex": "boot", "int": "gem", "spd": "bolt"}
+ATTRIBUTE_HINTS = {
+    "str": "Every 2 points add 1 damage.",
+    "vit": "Each point adds 2 health.",
+    "dex": "Each point adds 1% crit and 1.5% dodge.",
+    "int": "Every 2 points add 1 elemental damage.",
+    "spd": "10 is normal. Higher means you act more often.",
+}
+COMBAT_ROWS: tuple[tuple[str, str, str, tuple[int, int, int], str], ...] = (
+    ("max_hp", "heart", "Health", LOSS, "2 per Vitality"),
+    ("damage", "sword", "Damage", BODY, "Weapon + half Strength"),
+    ("elemental", "gem", "Elemental", SOURCE_COLORS[MAGIC], "Gear + half Intelligence"),
+    ("defense", "shield", "Defense", TIME, "Off every hit you take"),
+    ("crit", "star", "Crit", SAND, "Double damage"),
+    ("dodge", "boot", "Dodge", BRASS_LIGHT, "Avoids a hit fully"),
+    ("attack_time", "clock", "Swing time", MUTED, "Lower is faster"),
+    ("max_sand", "sand", "Sands", SAND, "Turns you can rewind"),
+)
+PERCENT = frozenset({"crit", "dodge", "attack_time"})
 
 
 class InventoryStatsPanel:
-    def __init__(self, text: TextRenderer) -> None:
-        self._text = text
+    def __init__(self, theme: UiTheme) -> None:
+        self._theme = theme
 
-    def draw(self, screen: pygame.Surface, world: World, rules: GameRules, sand: int) -> None:
-        player = world.player
-        d = rules.stats.derive(player)
-        t = self._text
-        x0 = PANEL.x + 40
-        t.draw(screen, "Attributes", (x0, TOP), GOLD, 26)
-        for i, stat in enumerate(STATS):
-            base = player.progression.stats.get(stat, 0)
-            total = d.attribute(stat)
-            bonus = total - base
-            y = TOP + 32 + i * ROW
-            t.draw(screen, STAT_NAMES[stat], (x0, y), WHITE, 22, shadow=False)
-            t.draw(screen, str(total), (x0 + 130, y), WHITE, 22, shadow=False)
-            if bonus:
-                t.draw(
-                    screen,
-                    f"({'+' if bonus > 0 else ''}{bonus})",
-                    (x0 + 160, y),
-                    BONUS_GAIN if bonus > 0 else BONUS_LOSS,
-                    22,
-                    shadow=False,
-                )
-        x1 = PANEL.x + 270
-        t.draw(screen, "Combat", (x1, TOP), GOLD, 26)
-        rows = [
-            ("Health", f"{player.health.hp}/{d.max_hp}", WHITE),
-            ("Damage", f"{d.phys_min}-{d.phys_max}", WHITE),
-            ("Elemental", f"+{d.elemental}", PURPLE),
-            ("Defense", str(d.defense), WHITE),
-            ("Crit chance", f"{d.crit}%", WHITE),
-            ("Dodge chance", f"{d.dodge}%", WHITE),
-            ("Swing time", f"{d.attack_time}%", WHITE),
-            ("Sands of Time", f"{sand}/{d.max_sand}", CYAN),
-        ]
-        for i, (label, value, color) in enumerate(rows):
-            y = TOP + 32 + i * ROW
-            t.draw(screen, label, (x1, y), WHITE, 22, shadow=False)
-            t.draw(screen, value, (x1 + 150, y), color, 22, shadow=False)
-        for i, hint in enumerate(STAT_HINTS):
-            t.draw(screen, hint, (x0, TOP + 32 + 5 * ROW + 6 + i * 18), GREY, 18, shadow=False)
-        self._draw_experience(screen, world, rules, x0)
-
-    def _draw_experience(
-        self, screen: pygame.Surface, world: World, rules: GameRules, x0: int
-    ) -> None:
-        progress = world.player.progression
-        table = rules.content.progression
-        if progress.level < table.max_level:
-            text = f"{progress.xp} / {table.xp_table[progress.level + 1]}"
+    @staticmethod
+    def row_rect(key: str) -> pygame.Rect:
+        if key in STATS:
+            top = ATTRIBUTE_TOP + STATS.index(key) * ROW
         else:
-            text = f"{progress.xp} (max level)"
-        self._text.draw(screen, "Experience", (x0, TOP + 236), GOLD, 22, shadow=False)
-        self._text.draw(screen, text, (x0 + 130, TOP + 236), WHITE, 22, shadow=False)
+            top = COMBAT_TOP + [row[0] for row in COMBAT_ROWS].index(key) * ROW
+        return pygame.Rect(X - 8, top - 4, RIGHT - X + 16, ROW)
+
+    @classmethod
+    def row_at(cls, pos: tuple[int, int]) -> str | None:
+        keys = (*STATS, *(row[0] for row in COMBAT_ROWS))
+        return next((key for key in keys if cls.row_rect(key).collidepoint(pos)), None)
+
+    @staticmethod
+    def hint(hud: HudState, key: str) -> list[Line]:
+        """Tooltip with every single source of one row."""
+        parts = hud.rules.breakdown.breakdown(hud.world, key)
+        unit = "%" if key in PERCENT else ""
+        name = STAT_NAMES.get(key) or next(row[2] for row in COMBAT_ROWS if row[0] == key)
+        spread = f"-{parts.total + 2}" if key == "damage" else ""
+        lines: list[Line] = [(f"{name} {parts.total}{spread}{unit}", BRASS_LIGHT)]
+        for source in parts.sources:
+            sign = "" if key == "attack_time" else "+" if source.amount > 0 else ""
+            color = LOSS if source.amount < 0 else SOURCE_COLORS[source.kind]
+            lines.append((f"  {sign}{source.amount}{unit}  {source.label}", color))
+        if not parts.sources:
+            lines.append(("  Nothing adds to this yet", FAINT))
+        if key in ATTRIBUTE_HINTS:
+            lines.append((ATTRIBUTE_HINTS[key], MUTED))
+        elif key == "damage":
+            lines.append(("Each hit rolls up to 2 more.", MUTED))
+        return lines
+
+    def draw(self, screen: pygame.Surface, hud: HudState, mouse: tuple[int, int]) -> None:
+        hovered = self.row_at(mouse)
+        if hovered is not None:
+            screen.fill(GLASS_LIFT, self.row_rect(hovered))
+        self._draw_attributes(screen, hud)
+        self._theme.frames.divider(screen, X, COMBAT_TOP - 28, RIGHT - X)
+        self._draw_combat(screen, hud)
+        y = COMBAT_TOP + len(COMBAT_ROWS) * ROW + 12
+        self._theme.frames.divider(screen, X, y, RIGHT - X)
+        for i, line in enumerate(("Point at any number to see", "exactly where it comes from.")):
+            self._theme.text.draw(screen, line, ((X + RIGHT) // 2, y + 20 + i * 22), TIME,
+                                  center=True)
+
+    def _draw_attributes(self, screen: pygame.Surface, hud: HudState) -> None:
+        text, head = self._theme.text, ATTRIBUTE_TOP - 28
+        for kind, label, right in COLUMNS:
+            text.draw(screen, label, (right, head), SOURCE_COLORS[kind], right=True)
+        text.draw(screen, "Total", (RIGHT, head), BODY, right=True)
+        for stat in STATS:
+            y = self.row_rect(stat).y + 4
+            self._theme.icons.draw(screen, ATTRIBUTE_ICONS[stat], MUTED, (X, y - 2))
+            text.draw(screen, STAT_NAMES[stat], (X + 28, y + 2), BODY)
+            parts = hud.rules.breakdown.breakdown(hud.world, stat)
+            for kind, _, right in COLUMNS:
+                amount = parts.amount(kind)
+                label = f"{amount:+d}" if amount and kind != CLASS else str(amount or "-")
+                color = LOSS if amount < 0 else SOURCE_COLORS[kind] if amount else FAINT
+                text.draw(screen, label, (right, y + 2), color, right=True)
+            text.draw(screen, str(parts.total), (RIGHT, y + 2), BODY, right=True)
+
+    def _draw_combat(self, screen: pygame.Surface, hud: HudState) -> None:
+        text, derived = self._theme.text, hud.rules.stats.derive(hud.world.player)
+        for key, icon, label, color, note in COMBAT_ROWS:
+            y = self.row_rect(key).y + 4
+            self._theme.icons.draw(screen, icon, color, (X, y - 2))
+            text.draw(screen, label, (X + 28, y + 2), BODY)
+            text.draw(screen, self._value(hud, derived, key), (X + 136, y + 2), color)
+            text.draw(screen, note, (RIGHT, y + 2), FAINT, right=True)
+
+    @staticmethod
+    def _value(hud: HudState, derived: DerivedStats, key: str) -> str:
+        if key == "max_hp":
+            return f"{hud.world.player.health.hp}/{derived.max_hp}"
+        if key == "damage":
+            return f"{derived.phys_min}-{derived.phys_max}"
+        if key == "max_sand":
+            return f"{hud.sand}/{derived.max_sand}"
+        return f"{getattr(derived, key)}{'%' if key in PERCENT else ''}"

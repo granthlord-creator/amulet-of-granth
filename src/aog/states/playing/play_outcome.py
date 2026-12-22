@@ -10,7 +10,7 @@ Purpose:
 Description:
     PlayOutcome is an Enum returned by input modes when the screen should end.
     QUIT closes the game after saving or deleting the run.
-    FINISHED deletes the save and returns to the title screen.
+    TITLE saves in the same way but shows the title screen, and FINISHED deletes the save first.
 """
 
 from __future__ import annotations
@@ -21,3 +21,4 @@ from enum import Enum, auto
 class PlayOutcome(Enum):
     QUIT = auto()
     FINISHED = auto()
+    TITLE = auto()

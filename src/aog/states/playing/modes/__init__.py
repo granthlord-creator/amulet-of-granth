@@ -19,6 +19,8 @@ from __future__ import annotations
 from aog.states.playing.modes.base_play_mode import BasePlayMode
 from aog.states.playing.modes.blink_mode import BlinkMode
 from aog.states.playing.modes.field_mode import FieldMode
+from aog.states.playing.modes.help_mode import HelpMode
 from aog.states.playing.modes.inventory_mode import InventoryMode
+from aog.states.playing.modes.pause_mode import PauseMode
 
-__all__ = ["BasePlayMode", "BlinkMode", "FieldMode", "InventoryMode"]
+__all__ = ["BasePlayMode", "BlinkMode", "FieldMode", "HelpMode", "InventoryMode", "PauseMode"]

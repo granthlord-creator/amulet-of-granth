@@ -42,6 +42,7 @@ class PlayerController:
         self.peek_held = False
         self.peek_toggle = False
         self.show_help = False
+        self.paused = False
         self.inventory_open = False
         self.blink_for: int | None = None
         self.rewind_held = False
@@ -58,6 +59,10 @@ class PlayerController:
     @property
     def peek_active(self) -> bool:
         return self.peek_held or self.peek_toggle
+
+    def release_keys(self) -> None:
+        """Forget held keys, because their release goes to another screen."""
+        self.peek_held = self.rewind_held = False
 
     def act(self, command: BaseCommand) -> bool:
         return self.session.act(command)
@@ -82,6 +87,7 @@ class PlayerController:
             self.peek_toggle = not self.peek_toggle
         elif slot_id == "bag":
             self.inventory_open = not self.inventory_open
+            self.release_keys()
 
     def pick_up(self) -> None:
         player = self.world.player

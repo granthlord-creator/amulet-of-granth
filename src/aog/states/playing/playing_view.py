@@ -31,6 +31,8 @@ from aog.states.playing.player_controller import PlayerController
 from aog.timeline.future_preview import FuturePreview
 from aog.timeline.peek_service import PeekService
 from aog.ui.character_summary_panel import CharacterSummaryPanel
+from aog.ui.constants import HUD_PLATES
+from aog.ui.context_prompt import ContextPrompt
 from aog.ui.end_screen_overlay import EndScreenOverlay
 from aog.ui.help_overlay import HelpOverlay
 from aog.ui.hotbar import Hotbar
@@ -40,35 +42,49 @@ from aog.ui.hud_state import HudState
 from aog.ui.inventory.inventory_controller import InventoryController
 from aog.ui.inventory.inventory_view import InventoryView
 from aog.ui.message_log_panel import MessageLogPanel
-from aog.ui.peek_banner import PeekBanner
+from aog.ui.notice_stack import NoticeStack
+from aog.ui.pause_menu import PauseMenu
 from aog.ui.tooltip import Tooltip
+from aog.ui.turn_clock import TurnClock
 
 
 class PlayingView:
-    def __init__(self, services: AppServices, hotbar: Hotbar, peek: PeekService) -> None:
-        assets, text = services.assets, services.text
+    def __init__(
+        self, services: AppServices, hotbar: Hotbar, pause: PauseMenu, peek: PeekService
+    ) -> None:
+        assets, theme = services.assets, services.theme
         self._hotbar = hotbar
+        self.pause = pause
         self._peek = peek
-        self._text = text
         self._world = WorldRenderer(
             MapSurfaceBuilder(assets.atlas),
             FloorItemRenderer(assets.icons),
             EntityRenderer(assets.atlas, assets.rules.stats),
             EffectsRenderer(services.fonts),
         )
-        self._peek_ghosts = PeekRenderer(assets.atlas, text)
-        self._overlay = ScreenOverlayRenderer(text, services.cosmetic_rng)
-        tooltip = Tooltip(services.fonts)
-        self._hover = HoverInspector(text, tooltip, assets.describer)
-        self._hud = HudPanel(text)
-        self._summary = CharacterSummaryPanel(text)
-        self._log = MessageLogPanel(text)
-        self._peek_banner = PeekBanner(text)
-        self._end = EndScreenOverlay(text)
-        self._help = HelpOverlay(text)
-        self._inventory = InventoryView(text, assets.atlas, assets.icons, tooltip, assets.describer)
+        self._peek_ghosts = PeekRenderer(assets.atlas, theme.text)
+        self._overlay = ScreenOverlayRenderer(services.cosmetic_rng)
+        tooltip = Tooltip(theme)
+        self._hover = HoverInspector(tooltip, assets.describer)
+        self._hud = HudPanel(theme)
+        self._summary = CharacterSummaryPanel(theme)
+        self._log = MessageLogPanel(theme)
+        self._turns = TurnClock(theme)
+        self._notices = NoticeStack(theme)
+        self._prompt = ContextPrompt(theme)
+        self._end = EndScreenOverlay(theme)
+        self._help = HelpOverlay(theme)
+        self._inventory = InventoryView(
+            theme, assets.atlas, assets.icons, tooltip, assets.describer
+        )
 
-    def hud_state(self, session: GameSession, controller: PlayerController) -> HudState:
+    def hud_state(
+        self,
+        session: GameSession,
+        controller: PlayerController,
+        preview: FuturePreview | None,
+        clock: float,
+    ) -> HudState:
         timeline = session.timeline
         return HudState(
             world=session.world,
@@ -81,6 +97,9 @@ class PlayingView:
             peek_active=controller.peek_active,
             banner_text=session.banner.text,
             banner_visible=session.banner.visible,
+            preview=preview,
+            rewinding=session.impact.rewind_fx > 0,
+            clock=clock,
         )
 
     def draw(
@@ -111,35 +130,36 @@ class PlayingView:
             )
         self._world.draw_fog(screen, world, session.explored, session.timeline.revision, offset)
         self._world.draw_effects(screen, session.effects, offset)
-        if not controller.inventory_open and self._hotbar.slot_at(mouse) is None:
+        covered = controller.inventory_open or controller.paused or controller.show_help
+        on_panel = any(plate.collidepoint(mouse) for plate in HUD_PLATES)
+        if not covered and not on_panel and self._hotbar.slot_at(mouse) is None:
             self._hover.draw(
                 screen, world, session.rules, session.explored, session.camera, offset, mouse
             )
         self._overlay.draw(screen, session.impact)
-        self._draw_interface(screen, session, controller, inventory, preview, mouse)
+        hud = self.hud_state(session, controller, preview, clock)
+        self._draw_interface(screen, hud, controller, inventory, mouse)
 
     def _draw_interface(
         self,
         screen: pygame.Surface,
-        session: GameSession,
+        hud: HudState,
         controller: PlayerController,
         inventory: InventoryController,
-        preview: FuturePreview | None,
         mouse: tuple[int, int],
     ) -> None:
-        hud = self.hud_state(session, controller)
-        self._hud.draw(screen, hud)
-        self._hotbar.draw(screen, hud, mouse)
+        self._turns.draw(screen, hud)
         self._summary.draw(screen, hud)
-        self._log.draw(screen, session.world)
-        self._hud.draw_banners(screen, hud)
-        if controller.peek_active:
-            self._peek_banner.draw(screen, session.world, preview)
+        self._hud.draw(screen, hud)
+        self._log.draw(screen, hud.world)
+        self._prompt.draw(screen, hud)
+        self._notices.draw(screen, hud)
+        self._hotbar.draw(screen, hud, mouse)
         if controller.inventory_open:
-            self._inventory.draw(
-                screen, session.world, session.rules, session.timeline.sand, inventory, mouse
-            )
+            self._inventory.draw(screen, hud, inventory, mouse)
         self._end.draw(screen, hud)
+        if controller.paused:
+            self.pause.draw(screen, hud)
         if controller.show_help:
             self._help.draw(screen)
 

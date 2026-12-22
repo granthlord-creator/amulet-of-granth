@@ -1,39 +1,37 @@
 """
 Classes or Structs:
-    EndScreenOverlay: Draws the death screen and the victory screen.
+    EndScreenOverlay: Draws the death and the victory screen.
 
 Purpose:
-    This module tells the player how the run ended and what to do next.
-    On death it offers a rewind while Sand remains, otherwise death is final.
-    On victory it shows kills and turns before a new run.
+    This module makes the end of a run unmistakable and tells the player what they can do.
+    An hourglass with sand left offers a rewind, and a broken one means death is final.
+    Victory shows how long the run took.
 
 Description:
-    EndScreenOverlay shades the whole screen and draws large centred text.
-    It reads the world and the HudState snapshot for Sand and rewind availability.
-    It runs on the main thread like every widget.
+    EndScreenOverlay picks a screen from the world state inside the HudState.
+    The large glass comes from HourglassPainter, and keys are drawn as key caps.
+    It draws over the game, so the last moment stays visible behind it.
 """
 
 from __future__ import annotations
 
 import pygame
 
-from aog.rendering.constants import CYAN, GOLD, GREY, RED, SCREEN_HEIGHT, SCREEN_WIDTH, WHITE
-from aog.rendering.text_renderer import TextRenderer
+from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from aog.ui.hud_state import HudState
+from aog.ui.theme import UiTheme
+from aog.ui.theme.constants import BODY, BRASS_LIGHT, LOSS, MUTED, SAND, TIME
 
 CENTER_X = SCREEN_WIDTH // 2
-CENTER_Y = SCREEN_HEIGHT // 2
+WINDOW = pygame.Rect(CENTER_X - 300, SCREEN_HEIGHT // 2 - 230, 600, 440)
+GLASS_SIZE = (33, 44)
+GLASS_SCALE = 4
+SAND_CYCLE = 4.0
 
 
 class EndScreenOverlay:
-    def __init__(self, text: TextRenderer) -> None:
-        self._text = text
-
-    @staticmethod
-    def _shade(screen: pygame.Surface, color: tuple[int, int, int, int]) -> None:
-        shade = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
-        shade.fill(color)
-        screen.blit(shade, (0, 0))
+    def __init__(self, theme: UiTheme) -> None:
+        self._theme = theme
 
     def draw(self, screen: pygame.Surface, hud: HudState) -> None:
         if not hud.world.player.alive:
@@ -42,69 +40,49 @@ class EndScreenOverlay:
             self.draw_victory(screen, hud)
 
     def draw_death(self, screen: pygame.Surface, hud: HudState) -> None:
-        t = self._text
-        self._shade(screen, (20, 0, 0, 160))
-        t.draw(screen, "YOU HAVE FALLEN", (CENTER_X, CENTER_Y - 80), RED, 72, center=True)
+        self._theme.frames.dim(screen, (40, 4, 12, 170))
+        self._window(screen, "You have fallen", LOSS, hud, broken=not hud.can_rewind)
+        text, y = self._theme.text, WINDOW.y + 300
         if hud.can_rewind:
-            t.draw(
-                screen,
-                f"Hold R to rewind time ({hud.sand} sand left)",
-                (CENTER_X, CENTER_Y),
-                CYAN,
-                34,
-                center=True,
-            )
-            t.draw(
-                screen,
-                "or press Enter to accept your fate",
-                (CENTER_X, CENTER_Y + 40),
-                GREY,
-                26,
-                center=True,
-            )
+            sands = f"{hud.sand} Sand{'s' * (hud.sand != 1)} left. This does not have to be true."
+            text.draw(screen, sands, (CENTER_X, y), TIME, center=True)
+            self._key_line(screen, "R", "Hold to rewind time", y + 40)
+            self._key_line(screen, "Enter", "Accept your fate", y + 76)
         else:
-            t.draw(
-                screen,
-                "The sands are spent. Death is final.",
-                (CENTER_X, CENTER_Y),
-                GREY,
-                34,
-                center=True,
-            )
-            t.draw(
-                screen,
-                "Press Enter to begin a new run",
-                (CENTER_X, CENTER_Y + 40),
-                WHITE,
-                26,
-                center=True,
-            )
+            text.draw(screen, "The sands are spent. Death is final.", (CENTER_X, y), MUTED,
+                      center=True)
+            self._key_line(screen, "Enter", "Begin again", y + 50)
 
     def draw_victory(self, screen: pygame.Surface, hud: HudState) -> None:
-        t, world = self._text, hud.world
-        self._shade(screen, (20, 14, 0, 150))
-        t.draw(screen, "VICTORY", (CENTER_X, CENTER_Y - 90), GOLD, 72, center=True)
-        t.draw(
-            screen,
-            "You conquered all 10 floors of the Ashen Halls.",
-            (CENTER_X, CENTER_Y),
-            WHITE,
-            34,
-            center=True,
+        world = hud.world
+        self._theme.frames.dim(screen, (30, 22, 6, 160))
+        self._window(screen, "Victory", BRASS_LIGHT, hud)
+        text, y = self._theme.text, WINDOW.y + 300
+        floors = hud.rules.content.last_floor
+        line = f"You conquered all {floors} floors of the Ashen Halls."
+        text.draw(screen, line, (CENTER_X, y), BODY, center=True)
+        facts = f"{world.kills} kills in {world.turn} turns"
+        text.draw(screen, facts, (CENTER_X, y + 28), SAND, center=True)
+        self._key_line(screen, "Enter", "Begin again", y + 70)
+
+    def _window(
+        self,
+        screen: pygame.Surface,
+        title: str,
+        color: tuple[int, int, int],
+        hud: HudState,
+        broken: bool = False,
+    ) -> None:
+        self._theme.frames.window(screen, WINDOW)
+        self._theme.headings.draw(screen, title, CENTER_X, WINDOW.y + 24, 48, color)
+        fill = 1 - hud.clock % SAND_CYCLE / SAND_CYCLE
+        glass = self._theme.hourglass.glass(
+            *GLASS_SIZE, fill, int(hud.clock * 12), GLASS_SCALE, broken=broken
         )
-        t.draw(
-            screen,
-            f"{world.kills} kills in {world.turn} turns",
-            (CENTER_X, CENTER_Y + 40),
-            GREY,
-            26,
-            center=True,
-        )
-        t.draw(
-            screen,
-            "Press Enter to begin a new run",
-            (CENTER_X, CENTER_Y + 80),
-            WHITE,
-            26,
-            center=True,
-        )
+        screen.blit(glass, (CENTER_X - glass.get_width() // 2, WINDOW.y + 100))
+
+    def _key_line(self, screen: pygame.Surface, key: str, label: str, y: int) -> None:
+        keys, text = self._theme.keys, self._theme.text
+        x = CENTER_X - (keys.width(key) + 10 + text.fonts.width(label, 22)) // 2
+        used = keys.draw(screen, key, (x, y))
+        text.draw(screen, label, (x + used + 10, y + 5), BODY)

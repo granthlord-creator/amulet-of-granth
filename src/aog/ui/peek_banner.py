@@ -1,48 +1,37 @@
 """
 Classes or Structs:
-    PeekBanner: Tells the player what waiting would do, according to the peek preview.
+    PeekBanner: Wording of what a peek into the future shows.
 
 Purpose:
-    This module sums up the peek-the-future power in one line.
-    It warns in red when waiting would kill you and otherwise shows your future health.
-    Without Sand it says that the future is hidden.
+    This module says in one sentence what happens if the player waits.
+    The ghosts on the map show where monsters go, but not what they do to you.
+    A deadly future is spelled out so it cannot be missed.
 
 Description:
-    PeekBanner reads a FuturePreview made in the background by the PeekService.
-    While the preview is still being computed it draws nothing, so the frame never waits.
-    It runs on the main thread like every widget.
+    The message method compares the current health with the last simulated frame.
+    It returns the text and a colour, and the NoticeStack draws them.
+    The preview itself is computed on a worker thread by the PeekService.
 """
 
 from __future__ import annotations
 
-import pygame
-
+from aog.core.types import Color
 from aog.ecs.world import World
-from aog.rendering.constants import CYAN, GREY, RED, SCREEN_WIDTH
-from aog.rendering.text_renderer import TextRenderer
 from aog.timeline.future_preview import FuturePreview
+from aog.ui.theme.constants import LOSS, MUTED, TIME
 
 
 class PeekBanner:
-    def __init__(self, text: TextRenderer) -> None:
-        self._text = text
-
     @staticmethod
-    def message(world: World, preview: FuturePreview) -> tuple[str, tuple[int, int, int]]:
+    def message(world: World, preview: FuturePreview) -> tuple[str, Color]:
         frames = preview.frames
         n = len(frames)
         turns = f"{n} turn{'s' * (n > 1)}"
         if not frames:
-            return "PEEK: no Sands left, the future is hidden", GREY
+            return "No Sands left: the future is hidden", MUTED
         if not frames[-1].player_alive:
-            return f"PEEK: if you wait {turns}, YOU DIE", RED
-        return (
-            f"PEEK: if you wait {turns}, HP {world.player.health.hp} -> {frames[-1].player_hp}",
-            CYAN,
-        )
-
-    def draw(self, screen: pygame.Surface, world: World, preview: FuturePreview | None) -> None:
-        if preview is None:
-            return
-        text, color = self.message(world, preview)
-        self._text.draw(screen, text, (SCREEN_WIDTH // 2, 70), color, 26, center=True)
+            return f"If you wait {turns}, YOU DIE", LOSS
+        now, later = world.player.health.hp, frames[-1].player_hp
+        if later == now:
+            return f"If you wait {turns}, your health stays at {now}", TIME
+        return f"If you wait {turns}, your health goes from {now} to {later}", TIME

@@ -1,73 +1,79 @@
 """
 Classes or Structs:
-    HelpOverlay: Full-screen list of controls and rules.
+    HelpOverlay: Full window with the controls and the rules of time.
 
 Purpose:
-    This module teaches the controls without leaving the game.
-    It explains movement, fighting, items, stairs, abilities, rewind, peek and saving.
-    It toggles with F1 and closes with Esc.
+    This module shows the controls and basic rules at any time.
+    Long centred sentences were hard to search for a single key.
+    Keys now stand in columns, and the time magic has its own section.
 
 Description:
-    HelpOverlay darkens the screen and draws centred lines of text in three sizes.
-    The text lives in a module-level tuple so it is easy to edit.
-    It runs on the main thread like every widget.
+    ACTIONS lists key labels with what they do, drawn as key caps in two columns.
+    RULES holds the short sentences below, each with an icon and a colour.
+    The overlay only draws, and HelpMode closes it.
 """
 
 from __future__ import annotations
 
 import pygame
 
-from aog.rendering.constants import CYAN, GOLD, GREY, SCREEN_HEIGHT, SCREEN_WIDTH, WHITE
-from aog.rendering.text_renderer import TextRenderer
+from aog.ui.theme import UiTheme
+from aog.ui.theme.constants import BODY, BRASS_LIGHT, LOSS, MUTED, SAND, TIME
 
-HELP_LINES = (
-    ("HOW TO PLAY", GOLD, 48),
-    ("", WHITE, 22),
-    (
-        "Move: arrow keys, WASD (+ Q E Z C for diagonals), numpad, or click where you want to go",
-        WHITE,
-        26,
-    ),
-    ("Attack: walk into a monster, or click it", WHITE, 26),
-    (
-        "Auto-attack nearest enemy: Space      Auto-explore: O      Wait a turn: . or numpad 5",
-        WHITE,
-        26,
-    ),
-    (
-        "Pick up: G (or click yourself)   Bag: I (double-click scrolls and potions to use them)",
-        WHITE,
-        26,
-    ),
-    (
-        "Stairs: stand on them and press Enter (or click them). Floors stay as you left them.",
-        WHITE,
-        26,
-    ),
-    ("Speed: faster characters act more often. Daggers swing fast, two-handers slow.", WHITE, 26),
-    ("Abilities: 1 Cleave (hits all neighbours)    2 Second Wind (heal)", WHITE, 26),
-    (
-        "Rewind: R, 1 Sand per turn. You have 3 Sands; "
-        "they refill the first time you reach a floor.",
-        CYAN,
-        26,
-    ),
-    ("Peek: hold Tab to see 1 turn ahead per Sand you hold.", CYAN, 26),
-    ("Save: Ctrl+S.  Esc saves and quits. Dying deletes your save: death is permanent.", WHITE, 26),
-    ("", WHITE, 22),
-    ("Press F1 or Esc to close", GREY, 22),
+WINDOW = pygame.Rect(90, 30, 1100, 660)
+ACTIONS: tuple[tuple[tuple[str, ...], str], ...] = (
+    (("W", "A", "S", "D"), "Move (arrows and numpad too)"),
+    (("Q", "E", "Z", "C"), "Move diagonally"),
+    (("Space",), "Attack the nearest enemy"),
+    (("O",), "Explore automatically"),
+    ((".",), "Wait one turn"),
+    (("G",), "Pick up what you stand on"),
+    (("Enter",), "Take the stairs you stand on"),
+    (("1",), "Cleave: hit everyone around you"),
+    (("2",), "Second Wind: heal"),
+    (("R",), "Rewind one turn (hold for more)"),
+    (("Tab",), "Hold to peek into the future"),
+    (("I",), "Character and bag"),
+    (("Ctrl", "S"), "Save now"),
+    (("Esc",), "Pause, save and leave"),
 )
+RULES = (
+    ("sand", TIME, "Each rewound turn costs 1 Sand. Sands refill when you reach a new floor."),
+    ("eye", TIME, "Peeking is free. It shows what waiting brings, one turn per Sand you hold."),
+    ("bolt", SAND, "Fast characters act more often. Daggers swing fast, two-handers slowly."),
+    ("boot", SAND, "Mouse: click to walk, attack or pick up. Point at things to learn about them."),
+    ("heart", LOSS, "Death is final once your Sands are gone. It deletes your save."),
+)
+COLUMN_X = (WINDOW.x + 50, WINDOW.x + 580)
+TOP = WINDOW.y + 100
+ROW = 36
+LABEL_X = 130
 
 
 class HelpOverlay:
-    def __init__(self, text: TextRenderer) -> None:
-        self._text = text
+    def __init__(self, theme: UiTheme) -> None:
+        self._theme = theme
 
     def draw(self, screen: pygame.Surface) -> None:
-        shade = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
-        shade.fill((0, 0, 0, 210))
-        screen.blit(shade, (0, 0))
-        y = 140
-        for line, color, size in HELP_LINES:
-            self._text.draw(screen, line, (SCREEN_WIDTH // 2, y), color, size, center=True)
-            y += size + 10
+        text = self._theme.text
+        self._theme.frames.dim(screen, (6, 5, 12, 200))
+        self._theme.frames.window(screen, WINDOW)
+        self._theme.headings.draw(screen, "How to play", WINDOW.centerx, WINDOW.y + 24, 48)
+        half = (len(ACTIONS) + 1) // 2
+        for i, (keys, label) in enumerate(ACTIONS):
+            x, y = COLUMN_X[i // half], TOP + i % half * ROW
+            key_x = x
+            for key in keys:
+                key_x += self._theme.keys.draw(screen, key, (key_x, y)) + 4
+            text.draw(screen, label, (x + LABEL_X, y + 5), BODY)
+        y = TOP + half * ROW + 16
+        self._theme.frames.divider(screen, WINDOW.x + 50, y, WINDOW.w - 100)
+        text.draw(screen, "Good to know", (COLUMN_X[0], y + 18), BRASS_LIGHT)
+        for i, (icon, color, rule) in enumerate(RULES):
+            row_y = y + 48 + i * 32
+            self._theme.icons.draw(screen, icon, color, (COLUMN_X[0], row_y - 4))
+            text.draw(screen, rule, (COLUMN_X[0] + 34, row_y), BODY)
+        text.draw(
+            screen, "Press any key to close", (WINDOW.centerx, WINDOW.bottom - 34), MUTED,
+            center=True,
+        )

@@ -1,16 +1,16 @@
 """
 Classes or Structs:
-    HudState: Frozen per-frame snapshot of what the interface panels need to know.
+    HudState: Frozen snapshot of everything the interface shows besides the world.
 
 Purpose:
-    This module decouples the interface panels from the game session.
-    Panels read one small snapshot instead of reaching into timelines and controllers.
-    It makes each panel easy to test with hand-made values.
+    This module gathers the numbers and flags the interface needs in one value.
+    Panels should not reach into the timeline or the controller themselves.
+    A snapshot per frame keeps every panel showing the same moment.
 
 Description:
-    HudState is a frozen slotted dataclass built by the playing view once per frame.
-    It holds the current world and rules plus flags such as exploring and peeking.
-    It is created and read only on the main thread.
+    HudState is a frozen slotted dataclass built by the playing view each frame.
+    It carries the world, the rules, the sand counts, screen flags and an animation clock.
+    Panels receive it as an argument and never change it.
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ from dataclasses import dataclass
 
 from aog.ecs.world import World
 from aog.systems.game_rules import GameRules
+from aog.timeline.future_preview import FuturePreview
 
 
 @dataclass(frozen=True, slots=True)
@@ -33,3 +34,11 @@ class HudState:
     peek_active: bool = False
     banner_text: str = ""
     banner_visible: bool = False
+    preview: FuturePreview | None = None
+    rewinding: bool = False
+    clock: float = 0.0
+
+    @property
+    def peek_turns(self) -> int:
+        """How many future turns are being shown right now."""
+        return len(self.preview.frames) if self.preview is not None else 0

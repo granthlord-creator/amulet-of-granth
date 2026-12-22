@@ -64,7 +64,7 @@ class EffectsRenderer:
         font = self._fonts.get(text.size)
         image = font.render(text.text, True, text.color)
         if pop > 1.01:
-            image = pygame.transform.smoothscale_by(image, pop)
+            image = pygame.transform.scale_by(image, pop)
         image.set_alpha(int(255 * min(1.0, a * 2)))
         shadow = font.render(text.text, True, SHADOW)
         shadow.set_alpha(image.get_alpha())

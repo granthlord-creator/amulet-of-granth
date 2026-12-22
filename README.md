@@ -34,11 +34,11 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 | **Peek** into the future | Hold Tab | Click the hotbar to toggle |
 | Save | Ctrl+S | |
 | Help | F1 | |
-| Save and quit | Esc | |
+| Pause menu (help, save and leave) | Esc | |
 
 **Classes.** Start a New Game and pick the **Warrior** (tough, hits hard) or the **Rogue** (fragile, but dodges and crits a lot).
 
-**Your character.** Press **I** to open your character sheet and bag. Drag items onto your character's slots to wear them, or double-click them. Everything you wear shows on your character. Drag an item off the window to drop it. Your four attributes:
+**Your character.** Press **I** to open your character sheet and bag. Drag items onto your character's slots to wear them, or double-click them. Everything you wear shows on your character. Drag an item onto the drop area under the bag to drop it. The table in the middle shows how much of each attribute comes from your class, your levels, your gear and magic, and pointing at any number lists every single source. Pointing at an item in the bag shows what would change if you wore it. Your attributes:
 
 - **Strength** raises weapon damage.
 - **Vitality** raises health.
@@ -50,7 +50,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Levels.** Killing monsters gives experience. Each level gives you +2 Max HP and +1 to an attribute (Warriors grow Strength and Vitality, Rogues mostly Dexterity). The cap is level 30, and anything past level 23 takes an enormous amount of experience.
 
-**Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). Rewinding one turn (R) costs one Sand, and Sands refill the first time you reach each floor. Some rare late-game items give you more. Peeking is free: hold Tab and ghostly outlines show where each monster will be, one turn ahead for each Sand you hold.
+**Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). The watch in the top left steps once per turn and runs backwards when you rewind; while you peek it shows extra hands for the turns ahead. Rewinding one turn (R) costs one Sand, and Sands refill the first time you reach each floor. Some rare late-game items give you more. Peeking is free: hold Tab and ghostly outlines show where each monster will be, one turn ahead for each Sand you hold.
 
 **The Ashen Halls.** Fight down 10 floors, with more monsters on every floor. Rats and goblins come first, then ash cultists, then skeletons near the bottom. Clear floor 10 to win. Every floor looks different: chambers, mazes, caverns, a ruined town, great pillared halls. Floors stay exactly as you left them, so you can go back up.
 
@@ -103,9 +103,9 @@ All code lives in the `aog` package under `src/`; `main.py` only reads the comma
 | `src/aog/ai/` | Monster chase AI, pathfinding, auto-explore and auto-attack. |
 | `src/aog/events/`, `src/aog/core/` | Game events and the event bus that carries them, plus shared types. |
 | `src/aog/concurrency/` | The task runner that runs loading, saving and peeking on worker threads. |
-| `src/aog/rendering/` | Placeholder pixel art generated in code, the camera and the world renderers. |
+| `src/aog/rendering/` | Placeholder pixel art and the pixel font, both generated in code, the camera and the world renderers. |
 | `src/aog/effects/` | Particles, damage numbers, shake and hit-stop, driven by game events. |
-| `src/aog/ui/` | HUD, hotbar, tooltips, overlays, and the character sheet and bag screen. |
+| `src/aog/ui/` | HUD, hotbar, tooltips, menus, and the character sheet and bag screen. `ui/theme/` holds the hourglass look: colours, frames, clocks and icons. |
 | `src/aog/input/` | Key bindings. |
 | `src/aog/states/` | Screens: boot, title, class select, loading and playing. |
 | `src/aog/app/` | Window, main loop and service wiring. |

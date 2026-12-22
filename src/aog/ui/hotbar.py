@@ -1,45 +1,45 @@
 """
 Classes or Structs:
-    Hotbar: The row of ability and power buttons at the bottom of the screen.
+    Hotbar: Row of ability buttons at the bottom of the playing screen.
 
 Purpose:
-    This module lets the player use abilities, rewind, peek and open the bag with the mouse.
-    Buttons show cooldowns, whether rewind is possible and whether peek is active.
-    Hovering a button explains what it does.
+    This module shows the abilities with their keys, cooldowns and costs.
+    Players can click a button or press its key.
+    Hovering explains what a button does and how long it still needs.
 
 Description:
-    Hotbar lays out fixed rectangles centred at the bottom of the logical screen.
-    The slot_at method maps a mouse position to a slot id for the input controller.
-    Drawing reads a HudState snapshot and the ability registry for cooldown lengths.
+    The button rectangles are fixed, and slot_at tells the playing state what was clicked.
+    A cooldown covers the button like a clock face and clears clockwise as turns pass.
+    Icons, frames and key caps come from the injected UiTheme.
 """
 
 from __future__ import annotations
 
 import pygame
 
-from aog.rendering.constants import CYAN, GOLD, SCREEN_HEIGHT, SCREEN_WIDTH, WHITE
-from aog.rendering.text_renderer import TextRenderer
+from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from aog.ui.constants import (
-    CELL_FILL,
     HOTBAR,
+    HOTBAR_COLORS,
     HOTBAR_GAP,
     HOTBAR_HINTS,
     HOTBAR_MARGIN,
     HOTBAR_SIZE,
-    SLOT_HOVER,
+    HOTBAR_WIDTH,
 )
-from aog.ui.hotbar_icon_painter import HotbarIconPainter
 from aog.ui.hud_state import HudState
+from aog.ui.theme import UiTheme
+from aog.ui.theme.constants import BODY, BRASS, BRASS_LIGHT, GLASS_EDGE, LOSS, MUTED, TIME
+from aog.ui.tooltip import Line, Tooltip
 
-IDLE_BORDER = (110, 95, 120)
+ICON_SCALE = 4
 
 
 class Hotbar:
-    def __init__(self, text: TextRenderer) -> None:
-        self._text = text
-        self._icons = HotbarIconPainter(text)
-        total = len(HOTBAR) * HOTBAR_SIZE + (len(HOTBAR) - 1) * HOTBAR_GAP
-        x0 = SCREEN_WIDTH // 2 - total // 2
+    def __init__(self, theme: UiTheme) -> None:
+        self._theme = theme
+        self._tooltip = Tooltip(theme)
+        x0 = SCREEN_WIDTH // 2 - HOTBAR_WIDTH // 2
         top = SCREEN_HEIGHT - HOTBAR_SIZE - HOTBAR_MARGIN
         self.rects = [
             pygame.Rect(x0 + i * (HOTBAR_SIZE + HOTBAR_GAP), top, HOTBAR_SIZE, HOTBAR_SIZE)
@@ -47,42 +47,61 @@ class Hotbar:
         ]
 
     def slot_at(self, pos: tuple[int, int]) -> str | None:
-        for rect, (slot_id, _) in zip(self.rects, HOTBAR):
+        for rect, (slot_id, _, _) in zip(self.rects, HOTBAR):
             if rect.collidepoint(pos):
                 return slot_id
         return None
 
+    @staticmethod
+    def hint(slot_id: str, hud: HudState) -> list[Line]:
+        """The hover text, including why a button cannot be used right now."""
+        title, description = HOTBAR_HINTS[slot_id]
+        lines: list[Line] = [(title, BRASS_LIGHT), (description, BODY)]
+        ability = hud.rules.abilities.get(slot_id)
+        if ability is not None:
+            wait = hud.world.cooldowns.get(slot_id, 0)
+            lines.append(
+                (f"Ready in {wait} turns", LOSS)
+                if wait
+                else (f"Ready. Needs {ability.cooldown} turns between uses.", MUTED)
+            )
+        elif slot_id == "rewind" and not hud.can_rewind:
+            lines.append(("No Sand left" if hud.sand <= 0 else "Nothing to take back yet", LOSS))
+        return lines
+
     def draw(self, screen: pygame.Surface, hud: HudState, mouse: tuple[int, int]) -> None:
-        abilities = hud.rules.abilities
-        for rect, (slot_id, key) in zip(self.rects, HOTBAR):
+        hovered: tuple[str, pygame.Rect] | None = None
+        for rect, (slot_id, key, icon) in zip(self.rects, HOTBAR):
             hover = rect.collidepoint(mouse)
-            pygame.draw.rect(screen, (0, 0, 0), rect.inflate(4, 4))
-            pygame.draw.rect(screen, SLOT_HOVER if hover else CELL_FILL, rect)
-            self._icons.paint(screen, slot_id, rect, hud.sand)
-            ability = abilities.get(slot_id)
-            cooldown = hud.world.cooldowns.get(slot_id, 0)
-            if ability is not None and cooldown > 0:
-                shade = pygame.Surface(
-                    (rect.w, int(rect.h * cooldown / ability.cooldown)), pygame.SRCALPHA
-                )
-                shade.fill((0, 0, 0, 170))
-                screen.blit(shade, (rect.x, rect.bottom - shade.get_height()))
-                self._text.draw(
-                    screen, str(cooldown), (rect.centerx, rect.centery - 12), WHITE, 34, center=True
-                )
-            if slot_id == "rewind" and not hud.can_rewind:
-                shade = pygame.Surface(rect.size, pygame.SRCALPHA)
-                shade.fill((0, 0, 0, 150))
-                screen.blit(shade, rect.topleft)
-            active = slot_id == "peek" and hud.peek_active
-            pygame.draw.rect(screen, CYAN if active else IDLE_BORDER, rect, 2)
-            self._text.draw(screen, key, (rect.x + 4, rect.y + 2), GOLD, 18)
             if hover:
-                self._text.draw(
-                    screen,
-                    HOTBAR_HINTS[slot_id],
-                    (rect.centerx, rect.y - 28),
-                    WHITE,
-                    22,
-                    center=True,
-                )
+                hovered = (slot_id, rect)
+            self._draw_button(screen, hud, rect, slot_id, icon, bool(hover))
+            self._theme.keys.draw(screen, key, (rect.x - 4, rect.y - 8))
+        if hovered is not None:
+            slot_id, rect = hovered
+            self._tooltip.draw_above(screen, self.hint(slot_id, hud), (rect.centerx, rect.y - 14))
+
+    def _draw_button(
+        self,
+        screen: pygame.Surface,
+        hud: HudState,
+        rect: pygame.Rect,
+        slot_id: str,
+        icon: str,
+        hover: bool,
+    ) -> None:
+        ability = hud.rules.abilities.get(slot_id)
+        cooldown = hud.world.cooldowns.get(slot_id, 0) if ability is not None else 0
+        usable = not cooldown and (slot_id != "rewind" or hud.can_rewind)
+        active = slot_id == "peek" and hud.peek_active
+        border = TIME if active else BRASS_LIGHT if hover else BRASS if usable else GLASS_EDGE
+        self._theme.frames.slot(screen, rect, border, hover)
+        color = HOTBAR_COLORS[slot_id] if usable else GLASS_EDGE
+        image = self._theme.icons.icon(icon, color, ICON_SCALE)
+        screen.blit(image, image.get_rect(center=rect.center))
+        if ability is not None and cooldown > 0:
+            wipe = self._theme.clock.wipe(rect.w // 2 - 2, cooldown / ability.cooldown)
+            screen.blit(wipe, (rect.x + 2, rect.y + 2))
+            self._theme.text.draw(
+                screen, str(cooldown), (rect.centerx, rect.centery - 10), BODY, 34, center=True
+            )

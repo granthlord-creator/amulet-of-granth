@@ -5,11 +5,11 @@ Classes or Structs:
 Purpose:
     This module greets the player and lets them start or resume a run.
     Continue only appears when a valid save exists.
-    Drifting sand and a bobbing title set the mood.
+    A giant clock, falling sand and a turning hourglass show what the game is about.
 
 Description:
     TitleState checks for a save with a CheckSaveJob on a worker so the screen never stalls.
-    Options are chosen with the arrow keys, Enter or the mouse.
+    Options live in the shared MenuList, so keys and mouse work as in the pause menu.
     Choices move the GameStateMachine through the StateFactoryProtocol.
 """
 
@@ -21,15 +21,20 @@ import pygame
 
 from aog.app.app_services import AppServices
 from aog.concurrency.task_handle import TaskHandle
-from aog.input.constants import MENU_CONFIRM_KEYS
 from aog.persistence.check_save_job import CheckSaveJob
-from aog.rendering.constants import GOLD, GREY, SCREEN_HEIGHT, SCREEN_WIDTH, WHITE
+from aog.rendering.constants import SCREEN_WIDTH
 from aog.states.base_game_state import BaseGameState
-from aog.states.constants import MENU_BACKGROUND, OPTION_FONT, SAND_COLOR, SAND_GRAINS, TITLE_FONT
+from aog.states.constants import SAND_CYCLE
 from aog.states.game_state_machine import GameStateMachine
 from aog.states.state_factory_protocol import StateFactoryProtocol
+from aog.states.turning_hourglass import TurningHourglass
+from aog.ui.menu_list import MenuList
+from aog.ui.theme.constants import MUTED
 
+GAME_NAME = "The Amulet of Granth"
 SUBTITLE = "Rewind fate. Peek at doom. Die for real."
+CENTER_X = SCREEN_WIDTH // 2
+CONTINUE, NEW_GAME, QUIT = "Continue", "New game", "Quit"
 
 
 class TitleState(BaseGameState):
@@ -40,39 +45,26 @@ class TitleState(BaseGameState):
         self._machine = machine
         self._states = states
         self._check: TaskHandle[bool] | None = None
-        self.options: list[str] = []
-        self.selected = 0
-        self._rects: list[pygame.Rect] = []
+        self.menu = MenuList(services.theme)
+        self._hourglass = TurningHourglass(services.theme)
         self._clock = 0.0
 
     def enter(self) -> None:
         self._check = self._services.runner.submit(CheckSaveJob(self._services.saves))
 
     def handle_event(self, event: pygame.event.Event) -> None:
-        if event.type == pygame.QUIT:
+        escape = event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE
+        if event.type == pygame.QUIT or escape:
             self._machine.quit()
-        elif event.type == pygame.MOUSEMOTION:
-            for i, rect in enumerate(self._rects):
-                if rect.collidepoint(event.pos):
-                    self.selected = i
-        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-            for i, rect in enumerate(self._rects):
-                if rect.collidepoint(event.pos):
-                    self.choose(self.options[i])
-        elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
-            self._machine.quit()
-        elif event.type == pygame.KEYDOWN and self.options:
-            if event.key in (pygame.K_UP, pygame.K_w):
-                self.selected = (self.selected - 1) % len(self.options)
-            elif event.key in (pygame.K_DOWN, pygame.K_s):
-                self.selected = (self.selected + 1) % len(self.options)
-            elif event.key in MENU_CONFIRM_KEYS:
-                self.choose(self.options[self.selected])
+            return
+        option = self.menu.handle_event(event)
+        if option is not None:
+            self.choose(option)
 
     def choose(self, option: str) -> None:
-        if option == "Continue":
+        if option == CONTINUE:
             self._machine.change(self._states.load_game())
-        elif option == "New Game":
+        elif option == NEW_GAME:
             self._machine.change(self._states.class_select(None))
         else:
             self._machine.quit()
@@ -82,25 +74,13 @@ class TitleState(BaseGameState):
         if self._check is not None and self._check.is_done():
             has_save = self._check.result()
             self._check = None
-            self.options = (["Continue"] if has_save else []) + ["New Game", "Quit"]
+            self.menu.show(((CONTINUE,) if has_save else ()) + (NEW_GAME, QUIT))
 
     def draw(self, screen: pygame.Surface) -> None:
-        t, fonts = self._clock, self._services.fonts
-        screen.fill(MENU_BACKGROUND)
-        for i in range(SAND_GRAINS):
-            x = (i * 97 + t * (20 + i % 7 * 6)) % SCREEN_WIDTH
-            y = (i * 53 + t * (30 + i % 5 * 9)) % SCREEN_HEIGHT
-            screen.fill(SAND_COLOR, (x, y, 2, 2))
-        title = fonts.get(TITLE_FONT).render("The Amulet of Granth", True, GOLD)
-        screen.blit(
-            title, (SCREEN_WIDTH // 2 - title.get_width() // 2, 190 + math.sin(t * 1.5) * 4)
-        )
-        sub = fonts.get(OPTION_FONT).render(SUBTITLE, True, GREY)
-        screen.blit(sub, (SCREEN_WIDTH // 2 - sub.get_width() // 2, 280))
-        self._rects = []
-        for i, option in enumerate(self.options):
-            chosen = i == self.selected
-            image = fonts.get(OPTION_FONT).render(
-                ("> " if chosen else "  ") + option, True, WHITE if chosen else GREY
-            )
-            self._rects.append(screen.blit(image, (SCREEN_WIDTH // 2 - 90, 380 + i * 50)))
+        theme, clock = self._services.theme, self._clock
+        theme.backdrop.draw(screen, clock)
+        self._hourglass.draw(screen, (CENTER_X, 322), clock, SAND_CYCLE)
+        bob = round(math.sin(clock * 1.5) * 2) * 2
+        theme.headings.draw(screen, GAME_NAME, CENTER_X, 50 + bob, 96)
+        theme.text.draw(screen, SUBTITLE, (CENTER_X, 150), MUTED, 26, center=True)
+        self.menu.draw(screen, CENTER_X, 474, clock)

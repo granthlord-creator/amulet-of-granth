@@ -4,12 +4,12 @@ Classes or Structs:
 
 Purpose:
     This module holds the layout of the character and bag screen.
-    Slot positions around the character figure and the bag grid are fixed here.
+    The window has three columns for gear, numbers and the bag.
     Gesture timings for double-clicks and drags live here too.
 
 Description:
     PANEL is the screen's rectangle and SLOT_POS gives the top left corner of each gear slot.
-    The bag is a grid of BAG_COLS by BAG_ROWS cells starting at BAG_ORIGIN.
+    The bag is a grid of BAG_COLS by BAG_ROWS cells starting at BAG_ORIGIN, above DROP_ZONE.
     DOUBLE_CLICK_MS and DRAG_THRESHOLD tune how mouse gestures are read.
 """
 
@@ -17,35 +17,35 @@ from __future__ import annotations
 
 import pygame
 
-PANEL = pygame.Rect(120, 40, 1040, 640)
+PANEL = pygame.Rect(20, 16, 1240, 688)
 SLOT = 56
 CELL = 56
 CELL_GAP = 4
 BAG_COLS, BAG_ROWS = 6, 5
-BAG_ORIGIN = (700, 130)
-FIG_SIZE = 168
-FIG_CENTER = (390, 232)
-DIVIDER_X = 650
+BAG_ORIGIN = (880, 84)
+BAG_WIDTH = BAG_COLS * (CELL + CELL_GAP) - CELL_GAP
+FIG_SIZE = 160
+FIG_CENTER = (222, 232)
+DIVIDERS_X = (420, 858)
 SLOT_POS = {
-    "helmet": (362, 66),
-    "cape": (226, 140),
-    "hand1": (226, 204),
-    "gloves": (226, 268),
-    "ring1": (226, 332),
-    "amulet": (498, 140),
-    "hand2": (498, 204),
-    "belt": (498, 268),
-    "ring2": (498, 332),
-    "armor": (326, 332),
-    "boots": (398, 332),
+    "helmet": (194, 84),
+    "cape": (58, 116),
+    "hand1": (58, 188),
+    "gloves": (58, 260),
+    "ring1": (58, 332),
+    "amulet": (330, 116),
+    "hand2": (330, 188),
+    "belt": (330, 260),
+    "ring2": (330, 332),
+    "armor": (158, 332),
+    "boots": (230, 332),
 }
 DOUBLE_CLICK_MS = 350
 DRAG_THRESHOLD = 5
 ICON_SIZE = 48
+DROP_ZONE = pygame.Rect(BAG_ORIGIN[0], 616, BAG_WIDTH, 60)
 HELP_LINES = (
-    "Drag items to equip, unequip or rearrange.",
-    "Double-click (or right-click) to equip, take off or use.",
-    "Drag an item off this window to drop it.",
-    "Equipping takes a turn. Sorting your bag is free.",
-    "Press I or Esc to close.",
+    "Double-click or right-click: wear, take off or use.",
+    "Drag: move an item to another place.",
+    "Wearing something takes a turn. Sorting your bag is free.",
 )

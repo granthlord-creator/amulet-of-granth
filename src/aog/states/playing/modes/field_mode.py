@@ -10,7 +10,7 @@ Purpose:
 Description:
     FieldMode is a concrete State that asks KeyMapper what a key means.
     It calls the PlayerController for actions and the injected save callback for Ctrl with S.
-    It returns PlayOutcome values for quitting and for leaving the death or victory screen.
+    It returns a PlayOutcome only when the death or victory screen is confirmed.
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ class FieldMode(BasePlayMode):
         controller: PlayerController,
         keys: KeyMapper,
         click: Callable[[tuple[int, int]], None],
-        save: Callable[[], None],
+        save: Callable[[], object],
     ) -> None:
         self._c = controller
         self._keys = keys
@@ -68,18 +68,18 @@ class FieldMode(BasePlayMode):
     def _on_key(self, key: MappedKey) -> PlayOutcome | None:
         c, action = self._c, key.action
         if action is InputAction.QUIT:
-            if c.show_help:
-                c.show_help = False
-                return None
-            return PlayOutcome.QUIT
-        if action is InputAction.HELP:
-            c.show_help = not c.show_help
+            c.release_keys()
+            c.paused = True
+        elif action is InputAction.HELP:
+            c.release_keys()
+            c.show_help = True
         elif action is InputAction.SAVE:
             self._save()
             c.session.banner.show("Game saved", SAVED_BANNER_TIME)
         elif action is InputAction.CONFIRM:
             return PlayOutcome.FINISHED
         elif action is InputAction.OPEN_BAG:
+            c.release_keys()
             c.inventory_open = True
         elif action is InputAction.STAIRS:
             c.take_stairs()

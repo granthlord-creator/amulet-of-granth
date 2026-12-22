@@ -4,11 +4,11 @@ Classes or Structs:
 
 Purpose:
     This module lets the player pick a class with full information.
-    Each card shows the class figure, its attributes, its starting numbers and its gear.
+    Each card keeps class bonuses, level growth and starting gear in separate sections.
     Escape goes back to the title screen.
 
 Description:
-    ClassSelectState builds a temporary player with PlayerFactory to compute starting stats.
+    ClassSelectState owns one ClassCard per class and only handles choosing between them.
     Cards are chosen with Left and Right, Enter or the mouse.
     Choosing a class moves to the loading screen through the StateFactoryProtocol.
 """
@@ -18,17 +18,18 @@ from __future__ import annotations
 import pygame
 
 from aog.app.app_services import AppServices
-from aog.content.constants import STAT_NAMES, STATS
-from aog.factories.player_factory import PlayerFactory
 from aog.input.constants import MENU_CONFIRM_KEYS
-from aog.rendering.constants import GOLD, GREY, SCREEN_HEIGHT, SCREEN_WIDTH, WHITE
+from aog.rendering.constants import SCREEN_WIDTH
 from aog.states.base_game_state import BaseGameState
-from aog.states.constants import HEADING_FONT, MENU_BACKGROUND, OPTION_FONT, SMALL_FONT
 from aog.states.game_state_machine import GameStateMachine
 from aog.states.state_factory_protocol import StateFactoryProtocol
+from aog.ui.class_card import SIZE, ClassCard
+from aog.ui.theme.constants import BODY
 
-FIGURE_SIZE = 192
-HINT = "Left/Right to choose, Enter to start, Esc to go back"
+CARD_TOP = 92
+CARD_GAP = 24
+HINTS = (("Left", ""), ("Right", "Choose"), ("Enter", "Start"), ("Esc", "Back"))
+HINT_Y = 672
 
 
 class ClassSelectState(BaseGameState):
@@ -46,31 +47,27 @@ class ClassSelectState(BaseGameState):
         content = services.assets.content
         self.keys = list(content.classes)
         self.selected = 0
-        self._cards: list[pygame.Rect] = []
-        self._rows = {key: self._rows_for(key) for key in self.keys}
+        self._cards = [ClassCard(services.theme, services.assets, key) for key in self.keys]
+        self._rects = self._layout(len(self.keys))
+        self._clock = 0.0
 
-    def _rows_for(self, key: str) -> list[str]:
-        assets = self._services.assets
-        template = assets.content.classes[key]
-        d = assets.rules.stats.derive(PlayerFactory(assets.content).create(key))
-        damage = f"Damage {d.phys_min}-{d.phys_max}" + (
-            f" +{d.elemental} elemental" if d.elemental else ""
-        )
-        return (
-            [f"{STAT_NAMES[s]} {template.stats[s]}" for s in STATS]
-            + [f"Health {d.max_hp}", damage, f"Crit {d.crit}%   Dodge {d.dodge}%", "Starting gear:"]
-            + ["   " + assets.content.item(g).name for g in template.gear.values()]
-        )
+    @staticmethod
+    def _layout(count: int) -> list[pygame.Rect]:
+        total = count * SIZE[0] + (count - 1) * CARD_GAP
+        left = SCREEN_WIDTH // 2 - total // 2
+        return [
+            pygame.Rect((left + i * (SIZE[0] + CARD_GAP), CARD_TOP), SIZE) for i in range(count)
+        ]
 
     def handle_event(self, event: pygame.event.Event) -> None:
         if event.type == pygame.QUIT:
             self._machine.quit()
         elif event.type == pygame.MOUSEMOTION:
-            for i, rect in enumerate(self._cards):
+            for i, rect in enumerate(self._rects):
                 if rect.collidepoint(event.pos):
                     self.selected = i
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-            for i, rect in enumerate(self._cards):
+            for i, rect in enumerate(self._rects):
                 if rect.collidepoint(event.pos):
                     self.choose(self.keys[i])
         elif event.type == pygame.KEYDOWN:
@@ -87,33 +84,21 @@ class ClassSelectState(BaseGameState):
         self._machine.change(self._states.new_game(self._seed, class_key))
 
     def update(self, dt: float) -> None:
-        """Nothing animates on this screen."""
+        self._clock += dt
 
     def draw(self, screen: pygame.Surface) -> None:
-        fonts, content = self._services.fonts, self._services.assets.content
-        screen.fill(MENU_BACKGROUND)
-        heading = fonts.get(HEADING_FONT).render("Choose your class", True, GOLD)
-        screen.blit(heading, (SCREEN_WIDTH // 2 - heading.get_width() // 2, 50))
-        self._cards = []
-        for i, key in enumerate(self.keys):
-            template, chosen = content.classes[key], i == self.selected
-            card = pygame.Rect(SCREEN_WIDTH // 2 - 530 + i * 540, 130, 520, 500)
-            self._cards.append(card)
-            pygame.draw.rect(screen, (0, 0, 0), card.inflate(6, 6))
-            pygame.draw.rect(screen, (44, 36, 54) if chosen else (28, 22, 34), card)
-            pygame.draw.rect(screen, GOLD if chosen else (90, 78, 100), card, 3)
-            name = fonts.get(OPTION_FONT).render(template.name, True, GOLD if chosen else WHITE)
-            screen.blit(name, (card.centerx - name.get_width() // 2, card.y + 18))
-            figure = self._services.assets.atlas.figure(
-                dict(template.gear), template.tunic, FIGURE_SIZE
-            )
-            screen.blit(figure, (card.centerx - FIGURE_SIZE // 2, card.y + 60))
-            blurb = fonts.get(SMALL_FONT).render(template.blurb, True, GREY)
-            screen.blit(blurb, (card.centerx - blurb.get_width() // 2, card.y + 262))
-            for j, row in enumerate(self._rows[key]):
-                image = fonts.get(SMALL_FONT).render(
-                    row, True, GREY if row == "Starting gear:" else WHITE
-                )
-                screen.blit(image, (card.x + 40 + (j // 7) * 240, card.y + 300 + (j % 7) * 26))
-        hint = fonts.get(SMALL_FONT).render(HINT, True, GREY)
-        screen.blit(hint, (SCREEN_WIDTH // 2 - hint.get_width() // 2, SCREEN_HEIGHT - 50))
+        theme = self._services.theme
+        theme.backdrop.draw(screen, self._clock, dial=False)
+        theme.headings.draw(screen, "Choose your class", SCREEN_WIDTH // 2, 30, 48)
+        for i, (card, rect) in enumerate(zip(self._cards, self._rects)):
+            card.draw(screen, rect, i == self.selected)
+        self._draw_hints(screen)
+
+    def _draw_hints(self, screen: pygame.Surface) -> None:
+        keys, text = self._services.theme.keys, self._services.theme.text
+        widths = [keys.width(k) + (text.fonts.width(h, 22) + 32 if h else 4) for k, h in HINTS]
+        x = SCREEN_WIDTH // 2 - sum(widths) // 2
+        for (key, label), width in zip(HINTS, widths):
+            used = keys.draw(screen, key, (x, HINT_Y))
+            text.draw(screen, label, (x + used + 8, HINT_Y + 5), BODY)
+            x += width

@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module tints the whole screen at dramatic moments.
     Taking damage flashes a red vignette around the edges.
-    Rewinding time washes the screen blue with scan lines and a rewind symbol.
+    Rewinding time washes the screen blue with scan lines.
 
 Description:
     ScreenOverlayRenderer builds the vignette once at a small size and scales it up smoothly.
@@ -22,13 +22,11 @@ import pygame
 
 from aog.effects.constants import REWIND_FX_TIME
 from aog.effects.impact_tracker import ImpactTracker
-from aog.rendering.constants import CYAN, SCREEN_HEIGHT, SCREEN_WIDTH
-from aog.rendering.text_renderer import TextRenderer
+from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
 
 
 class ScreenOverlayRenderer:
-    def __init__(self, text: TextRenderer, rng: random.Random) -> None:
-        self._text = text
+    def __init__(self, rng: random.Random) -> None:
         self._rng = rng
         self._vignette = self._make_vignette()
 
@@ -59,9 +57,3 @@ class ScreenOverlayRenderer:
                 tint, (180, 220, 255, int(40 * a)), (jitter, y), (SCREEN_WIDTH + jitter, y)
             )
         screen.blit(tint, (0, 0))
-        cx, cy = SCREEN_WIDTH // 2, 110
-        for dx in (-70, -46):
-            pygame.draw.polygon(
-                screen, CYAN, [(cx + dx, cy), (cx + dx + 22, cy - 14), (cx + dx + 22, cy + 14)]
-            )
-        self._text.draw(screen, "REWIND", (cx - 16, cy - 16), CYAN, 34)

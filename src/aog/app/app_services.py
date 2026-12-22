@@ -25,6 +25,7 @@ from aog.core.event_bus import EventBus
 from aog.persistence.save_repository import SaveRepository
 from aog.rendering.font_book import FontBook
 from aog.rendering.text_renderer import TextRenderer
+from aog.ui.theme import UiTheme
 
 
 @dataclass(slots=True)
@@ -32,11 +33,15 @@ class AppServices:
     runner: TaskRunner
     bus: EventBus
     fonts: FontBook
-    text: TextRenderer
+    theme: UiTheme
     saves: SaveRepository
     options: LaunchOptions
     cosmetic_rng: random.Random = field(default_factory=random.Random)
     _assets: GameAssets | None = None
+
+    @property
+    def text(self) -> TextRenderer:
+        return self.theme.text
 
     @property
     def assets(self) -> GameAssets:

@@ -27,9 +27,9 @@ from aog.core.event_bus import EventBus
 from aog.persistence.save_repository import SaveRepository
 from aog.rendering.constants import FPS, SCREEN_HEIGHT, SCREEN_WIDTH
 from aog.rendering.font_book import FontBook
-from aog.rendering.text_renderer import TextRenderer
 from aog.states.game_state_machine import GameStateMachine
 from aog.states.state_factory import StateFactory
+from aog.ui.theme import UiTheme
 
 logger = logging.getLogger(__name__)
 
@@ -54,7 +54,7 @@ class GameApp:
             runner=TaskRunner(),
             bus=EventBus(),
             fonts=fonts,
-            text=TextRenderer(fonts),
+            theme=UiTheme.build(fonts),
             saves=SaveRepository(),
             options=self._options,
         )

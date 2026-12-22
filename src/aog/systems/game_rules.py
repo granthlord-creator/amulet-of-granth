@@ -26,6 +26,7 @@ from aog.factories.monster_factory import MonsterFactory
 from aog.systems.abilities.ability_registry import AbilityRegistry
 from aog.systems.combat_system import CombatSystem
 from aog.systems.death_system import DeathSystem
+from aog.systems.equip_preview import EquipPreview
 from aog.systems.equipment_system import EquipmentSystem
 from aog.systems.experience_system import ExperienceSystem
 from aog.systems.floor_system import FloorSystem
@@ -34,6 +35,7 @@ from aog.systems.item_effects.item_effect_registry import ItemEffectRegistry
 from aog.systems.item_naming_system import ItemNamingSystem
 from aog.systems.item_use_system import ItemUseSystem
 from aog.systems.loot_system import LootSystem
+from aog.systems.stat_breakdown_system import StatBreakdownSystem
 from aog.systems.stats_system import StatsSystem
 from aog.systems.status_system import StatusSystem
 from aog.systems.time_system import TimeSystem
@@ -56,6 +58,8 @@ class GameRules:
     floors: FloorSystem
     items: ItemUseSystem
     abilities: AbilityRegistry
+    breakdown: StatBreakdownSystem
+    preview: EquipPreview
 
     @classmethod
     def build(cls, content: ContentRegistry) -> GameRules:
@@ -85,4 +89,6 @@ class GameRules:
             floors=FloorSystem(content, dungeon, fov),
             items=ItemUseSystem(content, effects),
             abilities=AbilityRegistry(combat, stats),
+            breakdown=StatBreakdownSystem(content, stats, naming),
+            preview=EquipPreview(content, stats, equipment),
         )

@@ -20,12 +20,17 @@ from aog.content.content_registry import ContentRegistry
 from aog.content.item_template import ItemTemplate
 from aog.core.item_key import ItemKey
 from aog.ecs.world import World
-from aog.rendering.constants import CYAN, GOLD, GREY, PURPLE, WHITE
 from aog.systems.item_naming_system import ItemNamingSystem
+from aog.ui.theme.constants import BODY as WHITE
+from aog.ui.theme.constants import GAIN as STAT_GAIN
+from aog.ui.theme.constants import LOSS as STAT_LOSS
+from aog.ui.theme.constants import MUTED as GREY
+from aog.ui.theme.constants import SAND as GOLD
+from aog.ui.theme.constants import SOURCE_COLORS
+from aog.ui.theme.constants import TIME as CYAN
 from aog.ui.tooltip import Line
 
-STAT_GAIN = (110, 220, 120)
-STAT_LOSS = (230, 80, 70)
+PURPLE = SOURCE_COLORS["magic"]
 KIND_LABELS = {
     "weapon": "Weapon (either hand)",
     "offhand": "Off-hand (either hand)",
@@ -43,6 +48,19 @@ class ItemDescriber:
         if item.consumable:
             return self._consumable(world, key, item)
         return self._gear(world, key, item)
+
+    @staticmethod
+    def summary(item: ItemTemplate) -> str:
+        """Everything a plain item gives, on one line."""
+        parts = [f"{item.attack} damage"] if item.attack else []
+        if item.attack and item.attack_time != 100:
+            parts.append("fast" if item.attack_time < 100 else "slow")
+        if item.defense:
+            parts.append(f"+{item.defense} Defense")
+        if item.max_hp:
+            parts.append(f"+{item.max_hp} Health")
+        parts += [f"{item.stats[s]:+d} {STAT_NAMES[s]}" for s in STATS if item.stats.get(s)]
+        return ", ".join(parts)
 
     def _consumable(self, world: World, key: str, item: ItemTemplate) -> list[Line]:
         verb = "read" if item.kind == "scroll" else "drink"

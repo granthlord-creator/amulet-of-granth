@@ -20,10 +20,12 @@ import pygame
 
 from aog.ecs.world import World
 from aog.rendering.camera import Camera
-from aog.rendering.constants import GREY, RED, TILE, WHITE
-from aog.rendering.text_renderer import TextRenderer
+from aog.rendering.constants import TILE
 from aog.systems.game_rules import GameRules
 from aog.ui.item_describer import ItemDescriber
+from aog.ui.theme.constants import BODY as WHITE
+from aog.ui.theme.constants import BRASS_LIGHT, LOSS
+from aog.ui.theme.constants import MUTED as GREY
 from aog.ui.tooltip import Line, Tooltip
 from aog.world.tile_type import TileType
 
@@ -34,8 +36,7 @@ STAIR_LABELS = {
 
 
 class HoverInspector:
-    def __init__(self, text: TextRenderer, tooltip: Tooltip, describer: ItemDescriber) -> None:
-        self._text = text
+    def __init__(self, tooltip: Tooltip, describer: ItemDescriber) -> None:
         self._tooltip = tooltip
         self._describer = describer
 
@@ -54,7 +55,7 @@ class HoverInspector:
             return
         ox, oy = offset
         pygame.draw.rect(
-            screen, (255, 255, 255), pygame.Rect(tx * TILE + ox, ty * TILE + oy, TILE, TILE), 1
+            screen, BRASS_LIGHT, pygame.Rect(tx * TILE + ox, ty * TILE + oy, TILE, TILE), 2
         )
         anchor = (mouse[0] + 16, mouse[1] + 12)
         monster = world.blocker_at(tx, ty)
@@ -67,18 +68,18 @@ class HoverInspector:
         else:
             label = STAIR_LABELS.get(world.game_map.tile_at(tx, ty))
             if label:
-                self._text.draw(screen, label, anchor, WHITE, 22)
+                self._tooltip.draw(screen, [(label, WHITE)], anchor)
 
     @staticmethod
     def _monster_lines(world: World, rules: GameRules, eid: int) -> list[Line]:
         monster = world.entity(eid)
         template = rules.content.monsters[monster.monster.kind]
         lines: list[Line] = [
-            (monster.name, RED if template.desc else WHITE),
+            (monster.name, LOSS if template.desc else WHITE),
+            (f"Health {monster.health.hp}/{rules.stats.max_hp(monster)}", WHITE),
             (
-                f"HP {monster.health.hp}/{rules.stats.max_hp(monster)}   "
-                f"ATK {monster.combat.base_attack}   "
-                f"DEF {monster.combat.base_defense}   Speed {template.speed}",
+                f"Attack {monster.combat.base_attack}   "
+                f"Defense {monster.combat.base_defense}   Speed {template.speed}",
                 WHITE,
             ),
         ]

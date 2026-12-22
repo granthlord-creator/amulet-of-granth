@@ -44,8 +44,7 @@ class InventoryCommandPlanner:
             self.act(UnequipCommand(ref.slot, FIRST_FREE))
             return
         key = player.inventory.cells[ref.bag_index]
-        slots = self._host.rules.content.item(key).slots
-        slot = next((s for s in slots if s not in player.equipment), slots[0])
+        slot = self._host.rules.preview.slot_for(player, key)
         self.act(EquipCommand(ref.bag_index, slot))
 
     def drop(self, source: CellRef, target: CellRef | None, off_panel: bool) -> None:

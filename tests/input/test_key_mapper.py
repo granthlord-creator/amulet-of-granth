@@ -27,7 +27,8 @@ def test_movement_and_modifiers():
     assert keys.map(pygame.K_s, pygame.KMOD_CTRL, False).action is InputAction.SAVE
     assert keys.map(pygame.K_PERIOD, pygame.KMOD_SHIFT, False).action is InputAction.STAIRS
     assert keys.map(pygame.K_PERIOD, 0, False).action is InputAction.WAIT
-    assert keys.map(pygame.K_c, 0, False).action is InputAction.OPEN_BAG
+    assert keys.map(pygame.K_i, 0, False).action is InputAction.OPEN_BAG
+    assert keys.map(pygame.K_c, 0, False).direction == (1, 1)
 
 
 def test_enter_depends_on_the_run_being_over():

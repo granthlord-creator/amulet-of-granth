@@ -25,13 +25,16 @@ from aog.concurrency.task_handle import TaskHandle
 from aog.content.content_registry import ContentRegistry
 from aog.factories.content_loader import ContentLoader
 from aog.factories.load_content_job import LoadContentJob
-from aog.rendering.constants import GREY, SCREEN_HEIGHT, SCREEN_WIDTH
+from aog.rendering.constants import SCREEN_WIDTH
 from aog.states.base_game_state import BaseGameState
-from aog.states.constants import DEFAULT_CLASS, MENU_BACKGROUND
+from aog.states.constants import DEFAULT_CLASS
 from aog.states.game_state_machine import GameStateMachine
 from aog.states.state_factory_protocol import StateFactoryProtocol
+from aog.states.turning_hourglass import TurningHourglass
 
 logger = logging.getLogger(__name__)
+
+LOADING_CYCLE = 2.0
 
 
 class BootState(BaseGameState):
@@ -42,6 +45,8 @@ class BootState(BaseGameState):
         self._machine = machine
         self._states = states
         self._job: TaskHandle[ContentRegistry] | None = None
+        self._hourglass = TurningHourglass(services.theme)
+        self._clock = 0.0
 
     def enter(self) -> None:
         self._job = self._services.runner.submit(LoadContentJob(ContentLoader()))
@@ -51,6 +56,7 @@ class BootState(BaseGameState):
             self._machine.quit()
 
     def update(self, dt: float) -> None:
+        self._clock += dt
         if self._job is None or not self._job.is_done():
             return
         content = self._job.result()
@@ -70,7 +76,7 @@ class BootState(BaseGameState):
             self._machine.change(self._states.title())
 
     def draw(self, screen: pygame.Surface) -> None:
-        screen.fill(MENU_BACKGROUND)
-        self._services.text.draw(
-            screen, "Loading...", (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2), GREY, 34, center=True
-        )
+        theme = self._services.theme
+        theme.backdrop.draw(screen, self._clock)
+        self._hourglass.draw(screen, (SCREEN_WIDTH // 2, 320), self._clock, LOADING_CYCLE)
+        theme.headings.draw(screen, "Winding the clock...", SCREEN_WIDTH // 2, 490, 34)

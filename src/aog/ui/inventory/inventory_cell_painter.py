@@ -10,7 +10,7 @@ Purpose:
 Description:
     InventoryCellPainter reads item templates from the GameRules content to spot unique items.
     Icons come from the ItemIconResolver so unknown consumables keep their disguise.
-    It runs on the main thread like every widget.
+    The cell itself is a slot of the shared FramePainter.
 """
 
 from __future__ import annotations
@@ -21,16 +21,14 @@ from aog.core.types import Color
 from aog.ecs.world import World
 from aog.rendering.item_icon_resolver import ItemIconResolver
 from aog.systems.game_rules import GameRules
-from aog.ui.constants import CELL_FILL, CELL_HOVER
 from aog.ui.inventory.constants import ICON_SIZE
-
-UNIQUE_FILL = (70, 56, 30)
-UNIQUE_BORDER = (200, 160, 80)
-CELL_BORDER = (80, 68, 90)
+from aog.ui.theme import UiTheme
+from aog.ui.theme.constants import BRASS, BRASS_LIGHT, GLASS, GLASS_EDGE, SAND_DEEP
 
 
 class InventoryCellPainter:
-    def __init__(self, icons: ItemIconResolver) -> None:
+    def __init__(self, theme: UiTheme, icons: ItemIconResolver) -> None:
+        self._theme = theme
         self._icons = icons
 
     def paint(
@@ -44,11 +42,9 @@ class InventoryCellPainter:
         border: Color | None = None,
         hover: bool = False,
     ) -> None:
-        unique = bool(key) and rules.content.item(key).unique
-        pygame.draw.rect(screen, (0, 0, 0), rect.inflate(4, 4))
-        pygame.draw.rect(screen, CELL_HOVER if hover else CELL_FILL, rect)
-        if unique:
-            pygame.draw.rect(screen, UNIQUE_FILL, rect)
-        pygame.draw.rect(screen, border or (UNIQUE_BORDER if unique else CELL_BORDER), rect, 2)
-        if key and not hidden:
-            screen.blit(self._icons.icon(world, key, ICON_SIZE), (rect.x + 4, rect.y + 4))
+        shown = key if key and not hidden else None
+        unique = shown is not None and rules.content.item(shown).unique
+        edge = border or (BRASS_LIGHT if unique else BRASS if hover else GLASS_EDGE)
+        self._theme.frames.slot(screen, rect, edge, hover, SAND_DEEP if unique else GLASS)
+        if shown is not None:
+            screen.blit(self._icons.icon(world, shown, ICON_SIZE), (rect.x + 4, rect.y + 4))

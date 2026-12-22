@@ -20,12 +20,12 @@ import pygame
 from aog.commands.use_item_command import UseItemCommand
 from aog.rendering.constants import GREY
 from aog.ui.inventory.cell_ref import CellRef
-from aog.ui.inventory.constants import DOUBLE_CLICK_MS, DRAG_THRESHOLD, PANEL
+from aog.ui.inventory.constants import DOUBLE_CLICK_MS, DRAG_THRESHOLD, DROP_ZONE, PANEL
 from aog.ui.inventory.inventory_command_planner import InventoryCommandPlanner
 from aog.ui.inventory.inventory_host_protocol import InventoryHostProtocol
 from aog.ui.inventory.inventory_layout import InventoryLayout
 
-CLOSE_KEYS = (pygame.K_i, pygame.K_ESCAPE, pygame.K_c)
+CLOSE_KEYS = (pygame.K_i, pygame.K_ESCAPE)
 
 
 class InventoryController:
@@ -71,9 +71,8 @@ class InventoryController:
             if self.dragging:
                 self.dragging = False
                 self._last_click = (None, 0)
-                self.planner.drop(
-                    source, self.layout.hit(event.pos), not PANEL.collidepoint(event.pos)
-                )
+                thrown = DROP_ZONE.collidepoint(event.pos) or not PANEL.collidepoint(event.pos)
+                self.planner.drop(source, self.layout.hit(event.pos), bool(thrown))
             else:
                 self._last_click = (source, now_ms)
         return True
