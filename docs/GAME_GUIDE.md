@@ -2,7 +2,7 @@
 
 Every rule, formula and number in the game, taken from the current code and data files.
 
-**Version:** 23 December 2026, including the stealth rebalance and speed fix that are not committed yet. If balance numbers change later, this guide needs updating too.
+**Version:** 23 December 2026, including the second stealth rebalance. If balance numbers change later, this guide needs updating too.
 
 **Contents:** 1 Basics · 2 Controls · 3 Turns and speed · 4 Attributes · 5 Dealing damage · 6 Taking damage · 7 Stealth · 8 Status effects · 9 Spells · 10 Bows · 11 Levels and perks · 12 Races · 13 Classes and abilities · 14 Monsters · 15 Floors and loot · 16 Items · 17 Spell list · 18 Time magic · 19 Things that don't work as described
 
@@ -184,9 +184,11 @@ stealth = 10 + Dexterity + class + race + perks + gear - 8 x heavy pieces     (0
 | Source | Stealth |
 |---|---|
 | Everyone | +10 |
-| Rogue | +25 |
-| Halfling | +15 |
-| Ashborn | -15 |
+| Rogue | +10 |
+| Monk, Blood Warlock | +5 |
+| Halfling, Vampire | +5 |
+| Warrior, Paladin, Berserker | -10 |
+| Orc, Minotaur, Ashborn | -10 |
 | Shadow Kin perk (Halfling Rogue) | +10 |
 | Shadow Skin mutation | +15 |
 | Shadow Leathers | +10 |
@@ -208,26 +210,26 @@ distance factor = 30% + 70% x (9 - distance) / 8
 - **Distance factor** is 100% next to the monster, 65% at 5 tiles and 39% at 8.
 - The chance is zero while you are Hidden (Vanish) or out of sight.
 
-**Worked example.** A Halfling Rogue has 10 + 15 Dexterity + 25 + 15 = 65 stealth. A goblin has 60 perception. At 4 tiles: 60 x 61% x 73.75% = **27% per turn**.
+**Worked example.** A Halfling Rogue has 10 + 15 Dexterity + 10 + 5 = 40 stealth. A goblin has 60 perception. At 4 tiles: 60 x 76% x 73.75% = **34% per turn**.
 
-Chance per turn at 1 / 4 / 8 tiles, and how often you reach the monster unseen from 8 tiles away (300 simulated walks each):
+Chance per turn at 1 / 4 / 8 tiles, and how often you reach the monster unseen from 8 tiles away (200 simulated walks each). The last hero is level 20 and wears Shadow Leathers, Ring of Shadows and Shroud of Smoke:
 
-| Monster | Perception | Halfling Rogue (65) | reaches | Human Rogue (47) | reaches | Human Warrior (14) | reaches |
+| Monster | Perception | Halfling Rogue, level 1 (40) | reaches | Human Warrior, level 1 (4) | reaches | Halfling Rogue, late game (87) | reaches |
 |---|---|---|---|---|---|---|---|
-| Giant Rat | 20 | 12% / 9% / 5% | 62% | 14% / 11% / 6% | 56% | 18% / 14% / 7% | 37% |
-| Goblin | 60 | 37% / 27% / 14% | 19% | 43% / 32% / 17% | 12% | 55% / 41% / 21% | 1% |
-| Ash Cultist | 60 | 37% / 27% / 14% | 19% | 43% / 32% / 17% | 12% | 55% / 41% / 21% | 1% |
-| Skeleton | 50 | 30% / 22% / 12% | 28% | 36% / 26% / 14% | 19% | 46% / 34% / 18% | 4% |
-| Hunting Dog | 100 | 61% / 45% / 24% | 5% | 72% / 53% / 28% | 2% | 92% / 68% / 35% | 0% |
-| Deathadder | 75 | 46% / 34% / 18% | 11% | 54% / 40% / 21% | 7% | 69% / 51% / 27% | 0% |
-| The Hunter | 95 | 58% / 43% / 22% | 6% | 68% / 50% / 26% | 3% | 87% / 64% / 34% | 0% |
-| Rime Wolf | 90 | 55% / 40% / 21% | 7% | 65% / 48% / 25% | 4% | 82% / 61% / 32% | 0% |
-| Frost Wraith | 80 | 49% / 36% / 19% | 9% | 57% / 42% / 22% | 6% | 73% / 54% / 28% | 0% |
-| Goblin Archer | 75 | 46% / 34% / 18% | 11% | 54% / 40% / 21% | 7% | 69% / 51% / 27% | 0% |
-| Bog Witch | 65 | 40% / 29% / 15% | 15% | 47% / 34% / 18% | 10% | 60% / 44% / 23% | 1% |
-| Cult Pyromancer | 65 | 40% / 29% / 15% | 15% | 47% / 34% / 18% | 10% | 60% / 44% / 23% | 1% |
-| Frost Shaman | 70 | 43% / 31% / 17% | 13% | 50% / 37% / 19% | 8% | 64% / 47% / 25% | 1% |
-| Storm Caller | 75 | 46% / 34% / 18% | 11% | 54% / 40% / 21% | 7% | 69% / 51% / 27% | 0% |
+| Giant Rat | 20 | 15% / 11% / 6% | 53% | 20% / 14% / 8% | 34% | 10% / 7% / 4% | 79% |
+| Goblin | 60 | 46% / 34% / 18% | 10% | 59% / 43% / 23% | 0% | 29% / 21% / 11% | 37% |
+| Ash Cultist | 60 | 46% / 34% / 18% | 10% | 59% / 43% / 23% | 0% | 29% / 21% / 11% | 37% |
+| Skeleton | 50 | 38% / 28% / 15% | 14% | 49% / 36% / 19% | 1% | 24% / 18% / 9% | 44% |
+| Hunting Dog | 100 | 76% / 56% / 29% | 2% | 98% / 72% / 38% | 0% | 48% / 35% / 19% | 19% |
+| Deathadder | 75 | 57% / 42% / 22% | 7% | 73% / 54% / 28% | 0% | 36% / 26% / 14% | 26% |
+| The Hunter | 95 | 72% / 53% / 28% | 3% | 93% / 68% / 36% | 0% | 45% / 33% / 18% | 20% |
+| Rime Wolf | 90 | 68% / 50% / 27% | 4% | 88% / 65% / 34% | 0% | 43% / 32% / 17% | 21% |
+| Frost Wraith | 80 | 61% / 45% / 24% | 5% | 78% / 58% / 30% | 0% | 38% / 28% / 15% | 23% |
+| Goblin Archer | 75 | 57% / 42% / 22% | 7% | 73% / 54% / 28% | 0% | 36% / 26% / 14% | 26% |
+| Bog Witch | 65 | 49% / 36% / 19% | 9% | 63% / 47% / 25% | 0% | 31% / 23% / 12% | 32% |
+| Cult Pyromancer | 65 | 49% / 36% / 19% | 9% | 63% / 47% / 25% | 0% | 31% / 23% / 12% | 32% |
+| Frost Shaman | 70 | 53% / 39% / 21% | 7% | 68% / 50% / 26% | 0% | 33% / 25% / 13% | 28% |
+| Storm Caller | 75 | 57% / 42% / 22% | 7% | 73% / 54% / 28% | 0% | 36% / 26% / 14% | 26% |
 
 ### After you are noticed
 
@@ -445,6 +447,7 @@ Savage, hard to kill, not much of a reader. **Attributes:** +3 Str, +1 Vit, -3 I
 - Bloodlust: more damage, longer with every kill
 - *Drawback:* Very low Intelligence
 - *Drawback:* Misreads 20% of scrolls
+- *Drawback:* Loud: -10 Stealth
 - **Ability:** Bloodlust
 
 ### Halfling
@@ -452,7 +455,7 @@ Savage, hard to kill, not much of a reader. **Attributes:** +3 Str, +1 Vit, -3 I
 Small, quiet and outrageously lucky. **Attributes:** +3 Dex, -2 Str.
 
 - Lucky: 12% of hits on you miss anyway
-- Stealthy: +15 Stealth
+- Small and quiet: +5 Stealth
 - Vanish: nothing can notice you for 6 turns
 - *Drawback:* -2 Strength
 - *Drawback:* Two-handed weapons do 40% less damage
@@ -467,6 +470,7 @@ A wall of muscle with horns to match. **Attributes:** +3 Str, +2 Vit, -3 Int, -2
 - Charge: rush an enemy
 - *Drawback:* Horns: cannot wear helmets
 - *Drawback:* Low Int and Dex
+- *Drawback:* Loud: -10 Stealth
 - **Ability:** Charge
 
 ### Vampire
@@ -476,6 +480,7 @@ Undying hunger. Heals by feeding, burns in fire. **Attributes:** +1 Str, +1 Dex.
 - Steals 3% of melee damage as health
 - Immune to poison and bleeding
 - Mist Form: nothing can hit you
+- Creature of the night: +5 Stealth
 - *Drawback:* Healing potions work half as well
 - *Drawback:* Takes 50% more fire damage
 - **Ability:** Mist Form
@@ -488,7 +493,7 @@ Demon-blooded. Every few levels the blood changes you. **Attributes:** +2 Int, +
 - A random demonic mutation at the start and every 5 levels
 - Hellfire: burn everything around you
 - *Drawback:* Takes 30% more frost damage
-- *Drawback:* Smells of brimstone: -15 Stealth
+- *Drawback:* Smells of brimstone: -10 Stealth
 - *Drawback:* Some mutations have a cost
 - **Ability:** Hellfire
 
@@ -519,13 +524,13 @@ Born outside of time. Rewinds more, lives less. **Attributes:** -2 Str, +2 Int, 
 
 | Class | Str | Vit | Dex | Int | Spd | Health | Mana | Defense | Stealth | Level-up cycle |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Warrior | 10 | 10 | 4 | 1 | 10 | 30 | 9 | 3 | 14 | Str, Vit, Str, Vit, Dex |
-| Rogue | 5 | 6 | 12 | 3 | 12 | 22 | 15 | 1 | 47 | Dex, Str, Dex, Vit, Dex |
-| Berserker | 12 | 9 | 5 | 0 | 10 | 28 | 6 | 2 | 15 | Str, Vit, Str, Str, Vit |
-| Paladin | 8 | 9 | 3 | 5 | 10 | 28 | 21 | 3 | 13 | Str, Vit, Int, Vit, Str |
-| Monk | 6 | 7 | 10 | 3 | 11 | 24 | 15 | 1 | 20 | Dex, Str, Vit, Dex, Str |
+| Warrior | 10 | 10 | 4 | 1 | 10 | 30 | 9 | 3 | 4 | Str, Vit, Str, Vit, Dex |
+| Rogue | 5 | 6 | 12 | 3 | 12 | 22 | 15 | 1 | 32 | Dex, Str, Dex, Vit, Dex |
+| Berserker | 12 | 9 | 5 | 0 | 10 | 28 | 6 | 2 | 5 | Str, Vit, Str, Str, Vit |
+| Paladin | 8 | 9 | 3 | 5 | 10 | 28 | 21 | 3 | 3 | Str, Vit, Int, Vit, Str |
+| Monk | 6 | 7 | 10 | 3 | 11 | 24 | 15 | 1 | 25 | Dex, Str, Vit, Dex, Str |
 | Alchemist | 4 | 6 | 7 | 9 | 10 | 22 | 33 | 1 | 17 | Int, Vit, Dex, Int, Vit |
-| Blood Warlock | 5 | 6 | 5 | 10 | 10 | 22 | 36 | 1 | 15 | Int, Vit, Int, Vit, Dex |
+| Blood Warlock | 5 | 6 | 5 | 10 | 10 | 22 | 36 | 1 | 20 | Int, Vit, Int, Vit, Dex |
 
 Values are for a human at level 1 with starting gear.
 
@@ -537,6 +542,7 @@ Heavy hitter. Lots of health, wins by trading blows.
 - Cleave, and Brace against heavy blows
 - *Drawback:* No elemental tools
 - *Drawback:* Intelligence never grows
+- *Drawback:* Loud: -10 Stealth
 - **Abilities:** Cleave, Brace
 - **Starts with:** Rusty Sword, Wooden Shield, Leather Armor
 
@@ -545,7 +551,7 @@ Heavy hitter. Lots of health, wins by trading blows.
 Fragile but slippery. Dodges, crits and stabs in the back.
 
 - Backstab: triple damage on enemies that have not noticed you
-- Very stealthy, with an instant Shadowstep
+- Quiet: +10 Stealth, and an instant Shadowstep
 - *Drawback:* Fragile
 - *Drawback:* Each heavy armour piece costs 5% dodge
 - **Abilities:** Shadowstep, Poisoned Blade
@@ -559,6 +565,7 @@ The closer to death, the harder the blows.
 - Rage and War Cry
 - *Drawback:* Cannot use shields
 - *Drawback:* No scrolls or natural regeneration while raging
+- *Drawback:* Loud: -10 Stealth
 - **Abilities:** Rage, War Cry
 - **Starts with:** Wood Axe, Leather Armor
 
@@ -571,6 +578,7 @@ Holy warrior. Smites the undead behind a wall of light.
 - Smite guards you, Aegis absorbs damage
 - *Drawback:* Oath: poison potions or Venom weapons break Smite for the floor
 - *Drawback:* Slow and clumsy
+- *Drawback:* Loud: -10 Stealth
 - **Abilities:** Smite, Aegis
 - **Starts with:** Worn Mace, Wooden Shield, Leather Armor, Stone Ward (spell)
 
@@ -580,6 +588,7 @@ Bare fists, quick feet. No weapons, no armour.
 
 - Martial arts: strong fast fists, +2 Speed, +10% dodge
 - Flurry and Stunning Palm
+- Light on their feet: +5 Stealth
 - *Drawback:* Loses every martial arts bonus while holding a weapon or wearing body armour
 - **Abilities:** Flurry, Stunning Palm
 - **Starts with:** Old Wraps, Old Sandals
@@ -602,6 +611,7 @@ Pays for power in blood, and drinks a little back.
 
 - Steals 2% of melee damage as health
 - Blood Bolt and Hex hit from range
+- Lurks in the dark: +5 Stealth
 - *Drawback:* Spells cost health, not time
 - *Drawback:* Can bleed yourself dry
 - **Abilities:** Blood Bolt, Hex

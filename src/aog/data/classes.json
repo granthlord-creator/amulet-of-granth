@@ -8,9 +8,9 @@
     "tunic": [120, 50, 40],
     "level_stats": ["str", "vit", "str", "vit", "dex"],
     "abilities": ["cleave", "brace"],
-    "mods": {"block": 15},
+    "mods": {"block": 15, "stealth": -10},
     "pros": ["Shieldwall: 15% to block a hit with a shield", "Cleave, and Brace against heavy blows"],
-    "cons": ["No elemental tools", "Intelligence never grows"]
+    "cons": ["No elemental tools", "Intelligence never grows", "Loud: -10 Stealth"]
   },
   {
     "key": "rogue",
@@ -21,8 +21,8 @@
     "tunic": [50, 70, 50],
     "level_stats": ["dex", "str", "dex", "vit", "dex"],
     "abilities": ["shadowstep", "poisoned_blade"],
-    "mods": {"backstab": 200, "stealth": 25, "heavy_dodge_penalty": 5},
-    "pros": ["Backstab: triple damage on enemies that have not noticed you", "Very stealthy, with an instant Shadowstep"],
+    "mods": {"backstab": 200, "stealth": 10, "heavy_dodge_penalty": 5},
+    "pros": ["Backstab: triple damage on enemies that have not noticed you", "Quiet: +10 Stealth, and an instant Shadowstep"],
     "cons": ["Fragile", "Each heavy armour piece costs 5% dodge"]
   },
   {
@@ -34,9 +34,9 @@
     "tunic": [150, 90, 40],
     "level_stats": ["str", "vit", "str", "str", "vit"],
     "abilities": ["rage", "war_cry"],
-    "mods": {"fury": 100, "no_shield": 1},
+    "mods": {"fury": 100, "no_shield": 1, "stealth": -10},
     "pros": ["Fury: +1% damage for every 1% of health missing", "Rage and War Cry"],
-    "cons": ["Cannot use shields", "No scrolls or natural regeneration while raging"]
+    "cons": ["Cannot use shields", "No scrolls or natural regeneration while raging", "Loud: -10 Stealth"]
   },
   {
     "key": "paladin",
@@ -48,9 +48,9 @@
     "level_stats": ["str", "vit", "int", "vit", "str"],
     "abilities": ["smite", "aegis"],
     "spells": ["stone_ward"],
-    "mods": {"holy_bane": 25, "resist_fire": 25, "resist_frost": 25, "block": 5},
+    "mods": {"holy_bane": 25, "resist_fire": 25, "resist_frost": 25, "block": 5, "stealth": -10},
     "pros": ["+25% damage to undead and cultists", "Resists Fire and Frost", "Smite guards you, Aegis absorbs damage"],
-    "cons": ["Oath: poison potions or Venom weapons break Smite for the floor", "Slow and clumsy"]
+    "cons": ["Oath: poison potions or Venom weapons break Smite for the floor", "Slow and clumsy", "Loud: -10 Stealth"]
   },
   {
     "key": "monk",
@@ -61,8 +61,8 @@
     "tunic": [230, 150, 50],
     "level_stats": ["dex", "str", "vit", "dex", "str"],
     "abilities": ["flurry", "stunning_palm"],
-    "mods": {"martial_arts": 3},
-    "pros": ["Martial arts: strong fast fists, +2 Speed, +10% dodge", "Flurry and Stunning Palm"],
+    "mods": {"martial_arts": 3, "stealth": 5},
+    "pros": ["Martial arts: strong fast fists, +2 Speed, +10% dodge", "Flurry and Stunning Palm", "Light on their feet: +5 Stealth"],
     "cons": ["Loses every martial arts bonus while holding a weapon or wearing body armour"]
   },
   {
@@ -90,8 +90,8 @@
     "level_stats": ["int", "vit", "int", "vit", "dex"],
     "abilities": ["blood_bolt", "hex"],
     "spells": ["sanguine_siphon", "hemorrhage"],
-    "mods": {"lifesteal": 2},
-    "pros": ["Steals 2% of melee damage as health", "Blood Bolt and Hex hit from range"],
+    "mods": {"lifesteal": 2, "stealth": 5},
+    "pros": ["Steals 2% of melee damage as health", "Blood Bolt and Hex hit from range", "Lurks in the dark: +5 Stealth"],
     "cons": ["Spells cost health, not time", "Can bleed yourself dry"]
   }
 ]

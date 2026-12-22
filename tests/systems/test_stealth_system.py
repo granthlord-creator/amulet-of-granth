@@ -23,7 +23,7 @@ def chance(kit, klass: str = "rogue", kind: str = "goblin", distance: int = 3) -
 
 
 def test_rogues_are_harder_to_spot_and_dogs_spot_better(kit):
-    assert chance(kit, "rogue") < chance(kit, "alchemist") * 0.8
+    assert chance(kit, "rogue") < chance(kit, "alchemist") < chance(kit, "warrior")
     assert chance(kit, kind="rat") < chance(kit) * 0.5 < chance(kit) < chance(kit, kind="dog")
     assert chance(kit, distance=8) < chance(kit, distance=4) < chance(kit, distance=1)
     assert chance(kit, distance=12) == 0
@@ -65,3 +65,12 @@ def test_only_rats_are_easy_to_sneak_up_on(kit):
     for kind in ("goblin", "skeleton", "cultist"):
         assert 1 <= sneaks(kit, kind) <= 20, kind
     assert sneaks(kit, "dog") <= 8
+
+
+def test_only_chosen_classes_and_races_change_stealth(kit):
+    quiet = {"rogue": 10, "monk": 5, "blood_warlock": 5, "vampire": 5, "halfling": 5}
+    loud = ("warrior", "paladin", "berserker", "orc", "minotaur", "ashborn")
+    expected = quiet | dict.fromkeys(loud, -10)
+    templates = kit.content.classes | kit.content.races
+    found = {key: item.mods["stealth"] for key, item in templates.items() if "stealth" in item.mods}
+    assert found == expected

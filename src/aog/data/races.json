@@ -38,10 +38,10 @@
     "blurb": "Savage, hard to kill, not much of a reader.",
     "skin": [110, 150, 80],
     "stats": {"str": 3, "vit": 1, "int": -3},
-    "mods": {"relentless": 1, "crit_damage_pct": 50, "scroll_misread": 20},
+    "mods": {"relentless": 1, "crit_damage_pct": 50, "scroll_misread": 20, "stealth": -10},
     "ability": "bloodlust",
     "pros": ["Relentless: once per floor, a killing blow leaves you at 1 HP", "Crits deal +50% damage", "Bloodlust: more damage, longer with every kill"],
-    "cons": ["Very low Intelligence", "Misreads 20% of scrolls"]
+    "cons": ["Very low Intelligence", "Misreads 20% of scrolls", "Loud: -10 Stealth"]
   },
   {
     "key": "halfling",
@@ -49,9 +49,9 @@
     "blurb": "Small, quiet and outrageously lucky.",
     "skin": [230, 190, 150],
     "stats": {"dex": 3, "str": -2},
-    "mods": {"luck": 12, "stealth": 15, "two_hand_penalty": 40},
+    "mods": {"luck": 12, "stealth": 5, "two_hand_penalty": 40},
     "ability": "vanish",
-    "pros": ["Lucky: 12% of hits on you miss anyway", "Stealthy: +15 Stealth", "Vanish: nothing can notice you for 6 turns"],
+    "pros": ["Lucky: 12% of hits on you miss anyway", "Small and quiet: +5 Stealth", "Vanish: nothing can notice you for 6 turns"],
     "cons": ["-2 Strength", "Two-handed weapons do 40% less damage"]
   },
   {
@@ -60,10 +60,10 @@
     "blurb": "A wall of muscle with horns to match.",
     "skin": [140, 95, 70],
     "stats": {"str": 3, "vit": 2, "int": -3, "dex": -2},
-    "mods": {"headbutt": 30, "no_helmet": 1},
+    "mods": {"headbutt": 30, "no_helmet": 1, "stealth": -10},
     "ability": "charge",
     "pros": ["Headbutt: 30% chance to strike back when hit", "+Str and +Vit", "Charge: rush an enemy"],
-    "cons": ["Horns: cannot wear helmets", "Low Int and Dex"]
+    "cons": ["Horns: cannot wear helmets", "Low Int and Dex", "Loud: -10 Stealth"]
   },
   {
     "key": "vampire",
@@ -71,9 +71,9 @@
     "blurb": "Undying hunger. Heals by feeding, burns in fire.",
     "skin": [225, 225, 235],
     "stats": {"str": 1, "dex": 1},
-    "mods": {"lifesteal": 3, "poison_resist": 100, "bleed_resist": 100, "healing_pct": -50, "resist_fire": -50},
+    "mods": {"lifesteal": 3, "poison_resist": 100, "bleed_resist": 100, "healing_pct": -50, "resist_fire": -50, "stealth": 5},
     "ability": "mist_form",
-    "pros": ["Steals 3% of melee damage as health", "Immune to poison and bleeding", "Mist Form: nothing can hit you"],
+    "pros": ["Steals 3% of melee damage as health", "Immune to poison and bleeding", "Mist Form: nothing can hit you", "Creature of the night: +5 Stealth"],
     "cons": ["Healing potions work half as well", "Takes 50% more fire damage"]
   },
   {
@@ -82,10 +82,10 @@
     "blurb": "Demon-blooded. Every few levels the blood changes you.",
     "skin": [200, 90, 70],
     "stats": {"int": 2, "str": 1},
-    "mods": {"resist_fire": 50, "resist_frost": -30, "mutations": 1, "stealth": -15},
+    "mods": {"resist_fire": 50, "resist_frost": -30, "mutations": 1, "stealth": -10},
     "ability": "hellfire",
     "pros": ["Resists fire", "A random demonic mutation at the start and every 5 levels", "Hellfire: burn everything around you"],
-    "cons": ["Takes 30% more frost damage", "Smells of brimstone: -15 Stealth", "Some mutations have a cost"]
+    "cons": ["Takes 30% more frost damage", "Smells of brimstone: -10 Stealth", "Some mutations have a cost"]
   },
   {
     "key": "gargoyle",
