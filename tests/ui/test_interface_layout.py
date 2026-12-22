@@ -19,23 +19,87 @@ from itertools import combinations
 
 import pygame
 
+from aog.components.spellbook_component import MAX_MEMORIZED
+from aog.effects.status_feedback import status_label
 from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from aog.rendering.font_book import FontBook
 from aog.rendering.pixel_font.glyphs import GLYPHS
-from aog.ui.constants import HUD_PLATES
-from aog.ui.hotbar import Hotbar
+from aog.states.character_select_state import PREVIEW
+from aog.systems.constants import BUFFS
+from aog.ui.character_preview_panel import COLUMNS_TOP, PADDING, POWER_X, TABLE_TOP, TEXT_LINE
+from aog.ui.constants import HOTBAR_TOOLS, HUD_PLATES
+from aog.ui.hotbar_hints import HotbarHints
+from aog.ui.hotbar_layout import HotbarLayout
+from aog.ui.hud_state import HudState
 from aog.ui.inventory.gear_comparison import GearComparison
+from aog.ui.inventory.inventory_stats_panel import COLUMNS, RIGHT, X
 from aog.ui.item_describer import ItemDescriber
+from aog.ui.power_looks import ABILITY_ICONS, SCHOOL_ICONS, PowerLooks
+from aog.ui.status_chips import BUFF_ICONS, DOTS, StatusChips
 from aog.ui.theme import UiTheme
 from aog.ui.theme.icon_shapes import ICON_SHAPES
 from aog.ui.tooltip import Tooltip
+from aog.ui.trait_lines import TraitLines
 
 
 def test_plates_and_hotbar_never_overlap():
-    areas = [*HUD_PLATES, *Hotbar(UiTheme.build(FontBook())).rects]
-    window = pygame.Rect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT)
-    assert all(window.contains(area) for area in areas)
-    assert not any(a.colliderect(b) for a, b in combinations(areas, 2))
+    window, most = pygame.Rect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT), 3 + MAX_MEMORIZED + 1
+    for count in range(most + 1):
+        slots = HotbarLayout.slots(tuple(f"power{i}" for i in range(count)))
+        assert len(slots) == count + len(HOTBAR_TOOLS)
+        labels = [slot.key for slot in slots if slot.key]
+        assert len(labels) == len(set(labels))
+        areas = [*HUD_PLATES, *(slot.rect for slot in slots)]
+        assert all(window.contains(area) for area in areas)
+        assert not any(a.colliderect(b) for a, b in combinations(areas, 2))
+
+
+def test_every_power_has_its_own_look_and_hint(kit):
+    known = set(ICON_SHAPES)
+    for key in kit.rules.abilities.keys:
+        assert key in ABILITY_ICONS and ABILITY_ICONS[key] in known, key
+    for key, spell in kit.content.spells.items():
+        assert set(PowerLooks.of(kit.rules, key).icons) <= known, key
+        assert set(spell.schools) <= set(SCHOOL_ICONS), key
+    for race in kit.content.races:
+        world = kit.world(1, "paladin", race)
+        hud = HudState(world, kit.rules, 3, 3, False)
+        for key in (*kit.rules.abilities.for_player(world.player), "stone_ward", "rewind"):
+            lines = HotbarHints.lines(hud, key)
+            assert len(lines) >= 3 and all(text for text, _ in lines), key
+
+
+def test_character_screen_text_fits_for_every_pairing(kit):
+    text = UiTheme.build(FontBook()).text
+    width = (PREVIEW.w - PADDING * 3) // 2 - 16
+    for template in (*kit.content.races.values(), *kit.content.classes.values()):
+        sentences = [template.blurb, "points"]
+        sentences += [line for line, _ in TraitLines.pros_and_cons(template)]
+        rows = sum(len(text.wrap(sentence, width)) for sentence in sentences)
+        assert COLUMNS_TOP + 32 + rows * TEXT_LINE <= TABLE_TOP - 14, template.key
+    for key in kit.rules.abilities.keys:
+        used = POWER_X + text.fonts.width(kit.rules.abilities.get(key).description, 22)
+        assert used <= PREVIEW.w - 16, key
+
+
+def test_every_status_is_named_for_the_player(kit):
+    effects = [effect for spell in kit.content.spells.values() for effect in spell.effects]
+    kinds = {effect.text("kind") for effect in effects if effect.type == "dot"} | {"poison_dot"}
+    assert len(kinds) > 1 and kinds <= set(DOTS)
+    assert set(BUFFS) <= set(BUFF_ICONS) and set(BUFF_ICONS.values()) <= set(ICON_SHAPES)
+    for status in kinds | set(BUFFS) | {"slowed", "frozen", "rooted", "hasted"}:
+        assert "_" not in status_label(status)[0]
+    world = kit.world(1)
+    world.player.status.dots["burn"] = [2, 3]
+    chip = StatusChips.chips(HudState(world, kit.rules, 3, 3, False))[0]
+    assert chip.label == "Burning: -2 HP a turn" and chip.turns == 3
+
+
+def test_source_columns_never_touch():
+    fonts, left = FontBook(), X + FontBook().width("Intelligence", 22)
+    for label, right in [*((label, right) for _, label, right in COLUMNS), ("Total", RIGHT)]:
+        assert right - fonts.width(label, 22) >= left + 6, label
+        left = right
 
 
 def test_every_content_letter_has_a_glyph(kit):
@@ -43,6 +107,10 @@ def test_every_content_letter_has_a_glyph(kit):
     texts = [item.name + item.desc for item in content.items.values()]
     texts += [monster.name + monster.desc for monster in content.monsters.values()]
     texts += [template.name + template.blurb for template in content.classes.values()]
+    texts += [spell.name + spell.desc for spell in content.spells.values()]
+    texts += [perk.name + perk.desc for perk in content.perks.values()]
+    texts += [text for race in content.races.values() for text in (*race.pros, *race.cons)]
+    texts += [text for row in content.classes.values() for text in (*row.pros, *row.cons)]
     texts += [spec.name + spec.description for spec in content.elements.values()]
     assert not set("".join(texts)) - set(GLYPHS) - {" "}
 

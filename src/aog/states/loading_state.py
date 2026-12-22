@@ -22,6 +22,7 @@ import pygame
 from aog.app.app_services import AppServices
 from aog.concurrency.base_job import BaseJob
 from aog.concurrency.task_handle import TaskHandle
+from aog.content.character_choice import CharacterChoice
 from aog.persistence.load_game_job import LoadGameJob
 from aog.persistence.new_game_job import NewGameJob
 from aog.persistence.save_game_job import SaveGameJob
@@ -43,20 +44,20 @@ class LoadingState(BaseGameState):
         machine: GameStateMachine,
         states: StateFactoryProtocol,
         seed: int | None = None,
-        class_key: str | None = None,
+        choice: CharacterChoice | None = None,
     ) -> None:
         self._services = services
         self._machine = machine
         self._states = states
         self._seed = seed
-        self._class_key = class_key
+        self._choice = choice
         self._job: TaskHandle[Timeline | None] | None = None
         self._hourglass = TurningHourglass(services.theme)
         self._clock = 0.0
 
     @property
     def loading_save(self) -> bool:
-        return self._class_key is None
+        return self._choice is None
 
     def enter(self) -> None:
         serializer = self._services.assets.serializer
@@ -65,7 +66,8 @@ class LoadingState(BaseGameState):
             job = LoadGameJob(self._services.saves, serializer)
         else:
             seed = self._seed if self._seed is not None else int(time.time() * 1000) % SEED_RANGE
-            job = NewGameJob(serializer, seed, self._class_key)
+            assert self._choice is not None
+            job = NewGameJob(serializer, seed, self._choice)
         self._job = self._services.runner.submit(job)
 
     def handle_event(self, event: pygame.event.Event) -> None:
@@ -79,7 +81,7 @@ class LoadingState(BaseGameState):
         timeline = self._job.result()
         self._job = None
         if timeline is None:
-            self._machine.change(self._states.class_select(None))
+            self._machine.change(self._states.character_select(None))
             return
         if not self._services.options.testing:
             record = self._services.assets.serializer.to_record(timeline)

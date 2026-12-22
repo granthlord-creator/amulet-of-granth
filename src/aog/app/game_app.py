@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module starts pygame, opens the window and runs frames until the game ends.
     It builds the shared services once and hands them to the screens.
-    It shuts the worker threads down cleanly so pending saves are written.
+    It opens the audio mixer and shuts the worker threads down cleanly so pending saves are written.
 
 Description:
     GameApp wires services by Dependency Injection and drives the GameStateMachine.
@@ -22,6 +22,7 @@ import pygame
 from aog.app.app_config import LaunchOptions
 from aog.app.app_services import AppServices
 from aog.app.smoke_test_driver import SmokeTestDriver
+from aog.audio.audio_service_factory import AudioServiceFactory
 from aog.concurrency.task_runner import TaskRunner
 from aog.core.event_bus import EventBus
 from aog.persistence.save_repository import SaveRepository
@@ -43,6 +44,7 @@ class GameApp:
         self._options = options
 
     def run(self) -> None:
+        AudioServiceFactory.configure_mixer()
         pygame.init()
         pygame.display.set_caption(WINDOW_TITLE)
         screen = pygame.display.set_mode(
@@ -50,17 +52,20 @@ class GameApp:
         )
         pygame.key.set_repeat(*KEY_REPEAT)
         fonts = FontBook()
+        runner = TaskRunner()
         services = AppServices(
-            runner=TaskRunner(),
+            runner=runner,
             bus=EventBus(),
             fonts=fonts,
             theme=UiTheme.build(fonts),
             saves=SaveRepository(),
             options=self._options,
+            audio=AudioServiceFactory.create(runner, enabled=not self._options.testing),
         )
         try:
             self._loop(screen, services)
         finally:
+            services.audio.shutdown()
             services.runner.shutdown(wait=True)
             pygame.quit()
 
@@ -74,6 +79,7 @@ class GameApp:
             state = machine.current
             dt = min(clock.tick(FPS) / 1000, MAX_FRAME_TIME)
             services.bus.drain_pending()
+            services.audio.update(dt)
             if smoke is not None:
                 smoke.before_frame(state)
             for event in pygame.event.get():

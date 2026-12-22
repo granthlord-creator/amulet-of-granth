@@ -4,18 +4,18 @@ Classes or Structs:
 
 Purpose:
     This module describes what a character class starts with and how it grows.
-    The class select screen, the player factory and level-ups all read the same template.
+    The character screen, the player factory and level-ups all read the same template.
     Adding a class only needs a new entry in classes json.
 
 Description:
-    PlayerClassTemplate is a frozen slotted dataclass loaded from JSON by ContentLoader.
-    It holds starting attributes, starting gear by slot, tunic colour and the level-up stat cycle.
+    PlayerClassTemplate is a frozen slotted dataclass loaded from JSON by CharacterContentLoader.
+    It holds starting attributes, gear, bag items, abilities, spells, modifiers and the stat cycle.
     The level_stats tuple is walked in a loop, one stat per level gained.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from aog.core.types import Color
 
@@ -29,3 +29,9 @@ class PlayerClassTemplate:
     gear: dict[str, str]
     tunic: Color
     level_stats: tuple[str, ...]
+    abilities: tuple[str, ...] = ()
+    mods: dict[str, int] = field(default_factory=dict)
+    bag: tuple[str, ...] = ()
+    pros: tuple[str, ...] = ()
+    cons: tuple[str, ...] = ()
+    spells: tuple[str, ...] = ()

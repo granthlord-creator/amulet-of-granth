@@ -21,6 +21,7 @@ from aog.ui.theme import UiTheme
 
 GLASS_SIZE = (11, 14)
 SPACING = 28
+ROOM = 244
 DRAIN_TIME = 0.5
 TURN_TIME = 0.4
 STREAM_RATE = 12
@@ -52,9 +53,10 @@ class SandGauge:
     ) -> None:
         self.advance(sand, max_sand, clock)
         width, height = GLASS_SIZE
+        spacing = min(SPACING, ROOM // max(1, len(self.fills)))
         for i, fill in enumerate(self.fills):
             image = self._theme.hourglass.glass(width, height, fill, int(clock * STREAM_RATE))
             if self._turning[i] > 0:
                 image = pygame.transform.rotate(image, self._turning[i] * 180)
-            center = (pos[0] + width + i * SPACING, pos[1] + height)
+            center = (pos[0] + width + i * spacing, pos[1] + height)
             screen.blit(image, image.get_rect(center=center))

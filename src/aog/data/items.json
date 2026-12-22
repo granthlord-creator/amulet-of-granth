@@ -107,6 +107,33 @@
     "attack_time": 90
   },
   {
+    "key": "hatchet",
+    "name": "Hatchet",
+    "kind": "weapon",
+    "style": "axe",
+    "color": [160, 140, 120],
+    "attack": 4
+  },
+  {
+    "key": "pilgrim_mace",
+    "name": "Pilgrim's Mace",
+    "kind": "weapon",
+    "style": "mace",
+    "color": [210, 200, 150],
+    "attack": 3,
+    "defense": 1
+  },
+  {
+    "key": "ritual_knife",
+    "name": "Ritual Knife",
+    "kind": "weapon",
+    "style": "dagger",
+    "color": [150, 30, 50],
+    "attack": 2,
+    "attack_time": 80,
+    "stats": {"int": 1}
+  },
+  {
     "key": "parrying_dagger",
     "name": "Parrying Dagger",
     "kind": "weapon",
@@ -184,7 +211,8 @@
     "kind": "offhand",
     "style": "buckler",
     "color": [130, 90, 50],
-    "defense": 1
+    "defense": 1,
+    "shield": true
   },
   {
     "key": "kite_shield",
@@ -193,7 +221,8 @@
     "style": "kite",
     "color": [60, 80, 150],
     "defense": 2,
-    "min_floor": 3
+    "min_floor": 3,
+    "shield": true
   },
   {
     "key": "ash_tome",
@@ -213,7 +242,9 @@
     "color": [110, 110, 120],
     "defense": 4,
     "stats": {"vit": 2, "spd": -1},
-    "min_floor": 7
+    "min_floor": 7,
+    "heavy": true,
+    "shield": true
   },
   {
     "key": "spiked_shield",
@@ -223,7 +254,8 @@
     "color": [120, 90, 70],
     "defense": 2,
     "min_floor": 4,
-    "thorns": 2
+    "thorns": 2,
+    "shield": true
   },
   {
     "key": "jerkin",
@@ -250,7 +282,8 @@
     "color": [150, 155, 165],
     "defense": 3,
     "max_hp": 4,
-    "min_floor": 2
+    "min_floor": 2,
+    "heavy": true
   },
   {
     "key": "cultist_robe",
@@ -270,7 +303,8 @@
     "color": [200, 205, 215],
     "defense": 5,
     "stats": {"spd": -1},
-    "min_floor": 6
+    "min_floor": 6,
+    "heavy": true
   },
   {
     "key": "shadow_leathers",
@@ -292,7 +326,8 @@
     "defense": 3,
     "min_floor": 7,
     "weight": 5,
-    "lifesteal": 10
+    "lifesteal": 10,
+    "heavy": true
   },
   {
     "key": "thornmail",
@@ -304,7 +339,8 @@
     "stats": {"spd": -1},
     "min_floor": 8,
     "weight": 4,
-    "thorns": 3
+    "thorns": 3,
+    "heavy": true
   },
   {
     "key": "leather_hood",
@@ -330,7 +366,8 @@
     "color": [170, 175, 185],
     "defense": 2,
     "stats": {"vit": 1},
-    "min_floor": 5
+    "min_floor": 5,
+    "heavy": true
   },
   {
     "key": "horned_helm",
@@ -408,7 +445,8 @@
     "color": [180, 185, 195],
     "defense": 3,
     "stats": {"spd": -1},
-    "min_floor": 6
+    "min_floor": 6,
+    "heavy": true
   },
   {
     "key": "cloth_wraps",

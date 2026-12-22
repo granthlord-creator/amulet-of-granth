@@ -81,6 +81,9 @@ class FieldMode(BasePlayMode):
         elif action is InputAction.OPEN_BAG:
             c.release_keys()
             c.inventory_open = True
+        elif action is InputAction.OPEN_SPELLBOOK:
+            c.release_keys()
+            c.spellbook_open = True
         elif action is InputAction.STAIRS:
             c.take_stairs()
         elif action is InputAction.REWIND:
@@ -95,7 +98,7 @@ class FieldMode(BasePlayMode):
     def _on_play_key(self, key: MappedKey) -> None:
         c, action = self._c, key.action
         if action is InputAction.ABILITY:
-            c.use_slot(key.ability)
+            c.use_ability_slot(key.slot)
         elif action is InputAction.PICK_UP:
             c.pick_up()
         elif action is InputAction.EXPLORE:

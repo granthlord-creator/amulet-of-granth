@@ -20,33 +20,36 @@ import pygame
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import BODY, BRASS_LIGHT, LOSS, MUTED, SAND, TIME
 
-WINDOW = pygame.Rect(90, 30, 1100, 660)
+WINDOW = pygame.Rect(90, 20, 1100, 680)
 ACTIONS: tuple[tuple[tuple[str, ...], str], ...] = (
     (("W", "A", "S", "D"), "Move (arrows and numpad too)"),
     (("Q", "E", "Z", "C"), "Move diagonally"),
-    (("Space",), "Attack the nearest enemy"),
+    (("Space",), "Attack the nearest enemy, or aim your bow"),
     (("O",), "Explore automatically"),
     ((".",), "Wait one turn"),
     (("G",), "Pick up what you stand on"),
     (("Enter",), "Take the stairs you stand on"),
-    (("1",), "Cleave: hit everyone around you"),
-    (("2",), "Second Wind: heal"),
+    (("1", "2", "3"), "Abilities of your class and race"),
+    (("4", "...", "0"), "Spells and shooting"),
     (("R",), "Rewind one turn (hold for more)"),
     (("Tab",), "Hold to peek into the future"),
-    (("I",), "Character and bag"),
+    (("I",), "Character, perks and bag"),
+    (("M",), "Spellbook"),
+    (("F1",), "This help"),
     (("Ctrl", "S"), "Save now"),
     (("Esc",), "Pause, save and leave"),
 )
 RULES = (
     ("sand", TIME, "Each rewound turn costs 1 Sand. Sands refill when you reach a new floor."),
     ("eye", TIME, "Peeking is free. It shows what waiting brings, one turn per Sand you hold."),
-    ("bolt", SAND, "Fast characters act more often. Daggers swing fast, two-handers slowly."),
+    ("star", SAND, "Aiming: click a target, or Space for the nearest. Right-click or Esc cancels."),
+    ("book", SAND, "Read tomes to learn spells. You pick a perk every 3 levels."),
     ("boot", SAND, "Mouse: click to walk, attack or pick up. Point at things to learn about them."),
     ("heart", LOSS, "Death is final once your Sands are gone. It deletes your save."),
 )
 COLUMN_X = (WINDOW.x + 50, WINDOW.x + 580)
-TOP = WINDOW.y + 100
-ROW = 36
+TOP = WINDOW.y + 86
+ROW = 34
 LABEL_X = 130
 
 
@@ -70,7 +73,7 @@ class HelpOverlay:
         self._theme.frames.divider(screen, WINDOW.x + 50, y, WINDOW.w - 100)
         text.draw(screen, "Good to know", (COLUMN_X[0], y + 18), BRASS_LIGHT)
         for i, (icon, color, rule) in enumerate(RULES):
-            row_y = y + 48 + i * 32
+            row_y = y + 48 + i * 30
             self._theme.icons.draw(screen, icon, color, (COLUMN_X[0], row_y - 4))
             text.draw(screen, rule, (COLUMN_X[0] + 34, row_y), BODY)
         text.draw(

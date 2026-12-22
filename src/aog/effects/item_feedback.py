@@ -56,6 +56,8 @@ class ItemFeedback:
         item = content.item(event.item_key)
         if item.kind == "scroll":
             color = SCROLL_DUST
+        elif item.kind == "tome":
+            color = item.color
         else:
             look = self._c.source.world.identification.appearance[item.key]
             color = content.appearances.potion_looks[look].color

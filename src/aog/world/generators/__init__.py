@@ -8,16 +8,17 @@ Purpose:
     Every generator is pure, so whole floors can be built on worker threads.
 
 Description:
-    Eight layout Strategies derive from BaseLayoutGenerator and are looked up in LayoutRegistry.
+    Layout Strategies, including the debug arena, derive from BaseLayoutGenerator in LayoutRegistry.
     LevelGenerator runs the layout, stamps vaults, prunes regions, scatters obstacles and places
     stairs.
-    The module re-exports the registry and the level generator for callers.
+    The module re-exports the registry, the level generator and the arena builder for callers.
 """
 
 from __future__ import annotations
 
+from aog.world.generators.arena_map_builder import ArenaMapBuilder
 from aog.world.generators.base_layout_generator import BaseLayoutGenerator
 from aog.world.generators.layout_registry import LayoutRegistry
 from aog.world.generators.level_generator import LevelGenerator
 
-__all__ = ["BaseLayoutGenerator", "LayoutRegistry", "LevelGenerator"]
+__all__ = ["ArenaMapBuilder", "BaseLayoutGenerator", "LayoutRegistry", "LevelGenerator"]

@@ -29,7 +29,39 @@ from aog.ui.theme.constants import LOSS, MUTED, TIME
 from aog.ui.theme.icon_painter import ICON_PIXELS
 
 POISON = (132, 220, 84)
-BUFF_ICONS = {"haste": "bolt", "sloth": "down", "might": "sword", "stoneskin": "shield"}
+DOTS = {
+    "burn": ("flame", "Burning", (255, 140, 60)),
+    "poison_dot": ("skull", "Poisoned", POISON),
+    "venom": ("skull", "Envenomed", POISON),
+    "rot": ("skull", "Rotting", POISON),
+    "blood": ("drop", "Bleeding", LOSS),
+}
+UNKNOWN_DOT = ("drop", "Hurting", LOSS)
+BUFF_ICONS = {
+    "haste": "bolt",
+    "sloth": "down",
+    "might": "sword",
+    "stoneskin": "shield",
+    "rage": "flame",
+    "elven_grace": "boot",
+    "iron_will": "shield",
+    "bloodlust": "drop",
+    "hidden": "cloak",
+    "ambush": "cloak",
+    "mist": "wind",
+    "statue": "mountain",
+    "poisoned_blade": "sword",
+    "stone_ward": "mountain",
+    "earthen_might": "mountain",
+    "mountain_heart": "mountain",
+    "granite_form": "mountain",
+    "blood_pact": "drop",
+    "bloodstone": "drop",
+    "thornrot": "skull",
+    "magma_shell": "flame",
+    "thunder_ward": "bolt",
+    "glacier_shell": "snow",
+}
 HARMFUL = frozenset({"sloth"})
 CHIP_HEIGHT = 30
 
@@ -57,6 +89,9 @@ class StatusChips:
         if status.bleed_turns:
             label = f"Bleeding: -{hud.rules.stats.bleed_damage(player)} HP a turn"
             chips.append(StatusChip("drop", label, status.bleed_turns, LOSS))
+        for kind, (power, turns) in sorted(status.dots.items()):
+            icon, name, color = DOTS.get(kind, UNKNOWN_DOT)
+            chips.append(StatusChip(icon, f"{name}: -{power} HP a turn", turns, color))
         for buff, turns in sorted(status.buffs.items()):
             color = LOSS if buff in HARMFUL else TIME
             icon = BUFF_ICONS.get(buff, "spark")

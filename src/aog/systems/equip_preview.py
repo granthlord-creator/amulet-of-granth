@@ -38,8 +38,8 @@ class EquipPreview(BaseSystem):
         slots = self._content.item(key).slots
         return next((slot for slot in slots if slot not in player.equipment), slots[0])
 
-    def compare(self, player: Entity, bag_index: int) -> tuple[DerivedStats, DerivedStats] | None:
-        """Stats now and after wearing the item, or None when it cannot be worn."""
+    def wearing(self, player: Entity, bag_index: int) -> Entity | None:
+        """A copy of the player wearing the item, or None when it cannot be worn."""
         key = player.inventory.cells[bag_index]
         if key is None or self._content.item(key).consumable:
             return None
@@ -49,6 +49,10 @@ class EquipPreview(BaseSystem):
             equipment=replace(player.equipment, slots=dict(player.equipment.slots)),
             inventory=replace(player.inventory, cells=list(player.inventory.cells)),
         )
-        if not self._equipment.equip(double, bag_index, self.slot_for(player, key)):
-            return None
-        return self._stats.derive(player), self._stats.derive(double)
+        worn = self._equipment.equip(double, bag_index, self.slot_for(player, key))
+        return double if worn else None
+
+    def compare(self, player: Entity, bag_index: int) -> tuple[DerivedStats, DerivedStats] | None:
+        """Stats now and after wearing the item, or None when it cannot be worn."""
+        double = self.wearing(player, bag_index)
+        return None if double is None else (self._stats.derive(player), self._stats.derive(double))

@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     WeaponPainter draws a weapon on a separate canvas so it can be mirrored into the off hand.
-    Two-handed styles are drawn across the body instead of in one hand.
+    Two-handed styles are drawn across the body, and RangedGearPainter draws bows and crossbows.
     Off-hand styles are drawn straight onto the body canvas.
 """
 
@@ -19,6 +19,7 @@ import pygame
 
 from aog.core.types import Color
 from aog.rendering.sprites.pixel_canvas import canvas, shade
+from aog.rendering.sprites.ranged_gear_painter import RangedGearPainter
 
 HANDLE = (120, 85, 50)
 GUARD = (110, 80, 50)
@@ -29,7 +30,9 @@ class WeaponPainter:
     @staticmethod
     def weapon(s: pygame.Surface, style: str, c: Color, off_hand: bool = False) -> None:
         w = canvas()
-        if style == "sword":
+        if RangedGearPainter.held(w, style, c):
+            pass
+        elif style == "sword":
             pygame.draw.line(w, c, (13, 2), (13, 9))
             pygame.draw.line(w, GUARD, (12, 9), (14, 9))
             w.set_at((13, 10), POMMEL)

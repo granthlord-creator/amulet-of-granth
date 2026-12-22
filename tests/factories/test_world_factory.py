@@ -40,7 +40,8 @@ def test_more_monsters_deeper(kit):
 
 def test_consumables_start_unknown_and_differ_per_seed(kit):
     a, b = kit.world(1), kit.world(2)
-    naming, keys = kit.rules.naming, kit.content.consumable_keys
+    naming = kit.rules.naming
+    keys = [k for k in kit.content.consumable_keys if kit.content.items[k].kind != "tome"]
     assert all(not naming.is_known(a, k) for k in keys)
     assert naming.name(a, "potion_healing") != "Potion of Healing"
     names_a = [naming.name(a, k) for k in keys]

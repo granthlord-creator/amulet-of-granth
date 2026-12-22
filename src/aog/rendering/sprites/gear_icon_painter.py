@@ -5,11 +5,11 @@ Classes or Structs:
 Purpose:
     This module draws the icons shown in the bag, in slots and on the floor.
     Each kind of gear has a recognisable shape, coloured by its template.
-    Two-handed weapons get bigger, diagonal icons.
+    Two-handed weapons get bigger, diagonal icons, and bows, crossbows and ammo get their own.
 
 Description:
     GearIconPainter reads the ItemTemplate from the injected ContentRegistry.
-    It dispatches on the item kind and style to small drawing routines on a sixteen pixel canvas.
+    It dispatches on kind and style to drawing routines, handing ranged gear to RangedGearPainter.
     The SpriteAtlas outlines, scales and caches the result.
 """
 
@@ -21,6 +21,7 @@ from aog.content.content_registry import ContentRegistry
 from aog.content.item_template import ItemTemplate
 from aog.rendering.constants import OUTLINE
 from aog.rendering.sprites.pixel_canvas import canvas, shade
+from aog.rendering.sprites.ranged_gear_painter import RangedGearPainter
 
 HANDLE = (120, 85, 50)
 GUARD = (110, 80, 50)
@@ -35,7 +36,11 @@ class GearIconPainter:
         item = self._content.items[base_key]
         s = canvas()
         painter = getattr(self, f"_{item.kind}", None)
-        if item.kind == "weapon":
+        if item.is_launcher:
+            RangedGearPainter.launcher_icon(s, item)
+        elif item.is_ammo:
+            RangedGearPainter.ammo_icon(s, item)
+        elif item.kind == "weapon":
             (self._two_hander if item.two_handed else self._one_hander)(s, item)
         elif painter is not None:
             painter(s, item)
@@ -89,6 +94,14 @@ class GearIconPainter:
         else:
             pygame.draw.polygon(s, c, [(3, 2), (13, 2), (13, 8), (8, 14), (3, 8)])
             pygame.draw.line(s, (220, 190, 60), (8, 3), (8, 12))
+
+    @staticmethod
+    def _tome(s: pygame.Surface, it: ItemTemplate) -> None:
+        c = it.color
+        pygame.draw.rect(s, shade(c, 0.6), (2, 2, 12, 13))
+        pygame.draw.rect(s, c, (3, 2, 11, 12))
+        pygame.draw.rect(s, (235, 225, 195), (3, 13, 11, 2))
+        pygame.draw.circle(s, (240, 210, 110), (9, 7), 2)
 
     @staticmethod
     def _armor(s: pygame.Surface, it: ItemTemplate) -> None:

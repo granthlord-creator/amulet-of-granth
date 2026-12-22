@@ -10,6 +10,10 @@
         {
           "key": "goblin",
           "weight": 3
+        },
+        {
+          "key": "goblin_archer",
+          "weight": 1
         }
       ],
       "rare": []
@@ -24,6 +28,10 @@
         {
           "key": "goblin",
           "weight": 5
+        },
+        {
+          "key": "goblin_archer",
+          "weight": 2
         }
       ],
       "rare": []
@@ -38,6 +46,14 @@
         {
           "key": "goblin",
           "weight": 6
+        },
+        {
+          "key": "goblin_archer",
+          "weight": 2
+        },
+        {
+          "key": "bog_witch",
+          "weight": 1
         }
       ],
       "rare": [
@@ -60,6 +76,18 @@
         },
         {
           "key": "cultist",
+          "weight": 1
+        },
+        {
+          "key": "goblin_archer",
+          "weight": 2
+        },
+        {
+          "key": "bog_witch",
+          "weight": 1
+        },
+        {
+          "key": "pyromancer",
           "weight": 1
         }
       ],
@@ -84,6 +112,18 @@
         {
           "key": "cultist",
           "weight": 3
+        },
+        {
+          "key": "goblin_archer",
+          "weight": 1
+        },
+        {
+          "key": "pyromancer",
+          "weight": 2
+        },
+        {
+          "key": "bog_witch",
+          "weight": 1
         }
       ],
       "rare": [
@@ -107,6 +147,18 @@
         {
           "key": "cultist",
           "weight": 5
+        },
+        {
+          "key": "pyromancer",
+          "weight": 2
+        },
+        {
+          "key": "frost_shaman",
+          "weight": 1
+        },
+        {
+          "key": "bog_witch",
+          "weight": 1
         }
       ],
       "rare": [
@@ -138,6 +190,18 @@
         {
           "key": "skeleton",
           "weight": 1
+        },
+        {
+          "key": "pyromancer",
+          "weight": 2
+        },
+        {
+          "key": "frost_shaman",
+          "weight": 2
+        },
+        {
+          "key": "storm_caller",
+          "weight": 1
         }
       ],
       "rare": [
@@ -165,6 +229,18 @@
         {
           "key": "skeleton",
           "weight": 2
+        },
+        {
+          "key": "frost_shaman",
+          "weight": 2
+        },
+        {
+          "key": "storm_caller",
+          "weight": 1
+        },
+        {
+          "key": "pyromancer",
+          "weight": 1
         }
       ],
       "rare": [
@@ -179,6 +255,10 @@
         {
           "key": "dog_pack",
           "chance": 0.3
+        },
+        {
+          "key": "caster_coven",
+          "chance": 0.2
         }
       ]
     },
@@ -192,6 +272,14 @@
         {
           "key": "skeleton",
           "weight": 3
+        },
+        {
+          "key": "frost_shaman",
+          "weight": 2
+        },
+        {
+          "key": "storm_caller",
+          "weight": 2
         }
       ],
       "rare": [
@@ -202,6 +290,10 @@
         {
           "key": "hunter_pack",
           "chance": 0.45
+        },
+        {
+          "key": "caster_coven",
+          "chance": 0.2
         }
       ]
     },
@@ -215,6 +307,14 @@
         {
           "key": "skeleton",
           "weight": 4
+        },
+        {
+          "key": "storm_caller",
+          "weight": 2
+        },
+        {
+          "key": "frost_shaman",
+          "weight": 2
         }
       ],
       "rare": [
@@ -229,13 +329,18 @@
         {
           "key": "dog_pack",
           "chance": 0.4
+        },
+        {
+          "key": "caster_coven",
+          "chance": 0.2
         }
       ]
     }
   ],
   "groups": {
     "hunter_pack": ["hunter", "dog", "dog"],
-    "dog_pack": ["dog", "dog", "dog"]
+    "dog_pack": ["dog", "dog", "dog"],
+    "caster_coven": ["pyromancer", "frost_shaman", "storm_caller"]
   },
   "fixed_loot": {"horned_helm": 5, "chrono_hourglass": 8},
   "consumables_per_floor": 3

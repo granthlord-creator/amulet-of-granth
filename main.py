@@ -41,6 +41,8 @@ def parse_options(argv: list[str] | None = None) -> LaunchOptions:
         default=None,
         help="render 90 frames, save a screenshot and exit (used by CI)",
     )
+    parser.add_argument("--race", default=None, help="race key for a smoke test, e.g. orc")
+    parser.add_argument("--class", dest="cls", default=None, help="class key for a smoke test")
     args = parser.parse_args(argv)
     if not args.smoke_test:
         return LaunchOptions(seed=args.seed)
@@ -48,7 +50,12 @@ def parse_options(argv: list[str] | None = None) -> LaunchOptions:
     os.environ.setdefault("GRANTH_SAVE_DIR", str(screenshot.parent / "smoke-save"))
     script = (ScriptStep("action", ("wait",)), ScriptStep("peek", True))
     return LaunchOptions(
-        seed=SMOKE_SEED, max_frames=SMOKE_FRAMES, screenshot=str(screenshot), script=script
+        seed=SMOKE_SEED,
+        class_key=args.cls,
+        race_key=args.race,
+        max_frames=SMOKE_FRAMES,
+        screenshot=str(screenshot),
+        script=script,
     )
 
 

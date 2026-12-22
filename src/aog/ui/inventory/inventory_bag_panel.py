@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    InventoryBagPanel: Bag grid with its short instructions and the drop zone.
+    InventoryBagPanel: Bag grid with short instructions, the perk list and the drop zone.
 
 Purpose:
     This module shows everything the player carries but does not wear.
@@ -30,6 +30,7 @@ from aog.ui.inventory.constants import (
 )
 from aog.ui.inventory.inventory_cell_painter import InventoryCellPainter
 from aog.ui.inventory.inventory_controller import InventoryController
+from aog.ui.inventory.perk_list_panel import PerkListPanel
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import BRASS_LIGHT, FAINT, GLASS_EDGE, LOSS, MUTED, TIME
 
@@ -40,6 +41,7 @@ class InventoryBagPanel:
     def __init__(self, theme: UiTheme, cells: InventoryCellPainter) -> None:
         self._theme = theme
         self._cells = cells
+        self.perks = PerkListPanel(theme)
 
     def draw(
         self,
@@ -67,7 +69,7 @@ class InventoryBagPanel:
             for line in text.wrap(sentence, BAG_WIDTH):
                 text.draw(screen, line, (BAG_ORIGIN[0], y), TIME if picking else MUTED)
                 y += 22
-            y += 6
+        self.perks.draw(screen, hud, y + 8, DROP_ZONE.y - 6)
         self._draw_drop_zone(screen, controller, mouse)
 
     def _draw_drop_zone(

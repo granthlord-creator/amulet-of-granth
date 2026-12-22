@@ -19,12 +19,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 BASE = "base"
+RACE = "race"
 CLASS = "class"
 LEVEL = "level"
+PERK = "perk"
 GEAR = "gear"
 MAGIC = "magic"
 ATTRIBUTE = "attribute"
-ORIGIN_KINDS: tuple[str, ...] = (CLASS, LEVEL, GEAR, MAGIC)
+ORIGIN_KINDS: tuple[str, ...] = (RACE, CLASS, LEVEL, PERK, GEAR, MAGIC)
 
 
 @dataclass(frozen=True, slots=True)

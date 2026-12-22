@@ -18,7 +18,7 @@ from __future__ import annotations
 import pygame
 
 from aog.rendering.constants import SCREEN_WIDTH
-from aog.ui.constants import PROMPT_Y
+from aog.ui.constants import PROMPT_RISE
 from aog.ui.hud_state import HudState
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import BODY
@@ -37,7 +37,7 @@ class ContextPrompt:
     @staticmethod
     def prompt(hud: HudState) -> tuple[str, str] | None:
         world = hud.world
-        if not world.player.alive or world.won or hud.blinking:
+        if not world.player.alive or world.won or hud.blinking or hud.aiming:
             return None
         here = world.player.position.point
         if here in world.floor_items:
@@ -46,14 +46,14 @@ class ContextPrompt:
         stairs = STAIR_PROMPTS.get(world.game_map.tile_at(*here))
         return ("Enter", stairs) if stairs else None
 
-    def draw(self, screen: pygame.Surface, hud: HudState) -> None:
+    def draw(self, screen: pygame.Surface, hud: HudState, hotbar_top: int) -> None:
         prompt = self.prompt(hud)
         if prompt is None:
             return
         key, sentence = prompt
         keys, text = self._theme.keys, self._theme.text
         width = (keys.width(key) + text.fonts.width(sentence, 22) + 34) // 2 * 2
-        plate = pygame.Rect(SCREEN_WIDTH // 2 - width // 2, PROMPT_Y - 6, width, 36)
+        plate = pygame.Rect(SCREEN_WIDTH // 2 - width // 2, hotbar_top - PROMPT_RISE, width, 36)
         self._theme.frames.plate(screen, plate)
         used = keys.draw(screen, key, (plate.x + 12, plate.y + 6))
         text.draw(screen, sentence, (plate.x + used + 20, plate.y + 11), BODY)

@@ -41,12 +41,17 @@ GAIN = (124, 222, 128)
 LOSS = (240, 96, 84)
 BLOOD = (206, 48, 52)
 BLOOD_DARK = (66, 20, 34)
+MANA = (84, 128, 236)
+MANA_DARK = (22, 28, 74)
+MANA_TEXT = (148, 184, 255)
 
 SOURCE_COLORS: dict[str, tuple[int, int, int]] = {
     "base": MUTED,
+    "race": (255, 156, 88),
     "class": SAND,
     "level": TIME,
+    "perk": (255, 144, 196),
     "gear": GAIN,
     "magic": (208, 140, 255),
-    "attribute": (244, 164, 96),
+    "attribute": PARCHMENT,
 }

@@ -1,10 +1,10 @@
 """
 Classes or Structs:
-    TitleState: The title screen with Continue, New Game and Quit.
+    TitleState: The title screen with Continue, New Game, Debug Arena and Quit.
 
 Purpose:
     This module greets the player and lets them start or resume a run.
-    Continue only appears when a valid save exists.
+    Continue only appears when a valid save exists, and Debug Arena opens an unsaved test room.
     A giant clock, falling sand and a turning hourglass show what the game is about.
 
 Description:
@@ -34,7 +34,7 @@ from aog.ui.theme.constants import MUTED
 GAME_NAME = "The Amulet of Granth"
 SUBTITLE = "Rewind fate. Peek at doom. Die for real."
 CENTER_X = SCREEN_WIDTH // 2
-CONTINUE, NEW_GAME, QUIT = "Continue", "New game", "Quit"
+CONTINUE, NEW_GAME, DEBUG_ARENA, QUIT = "Continue", "New game", "Debug arena", "Quit"
 
 
 class TitleState(BaseGameState):
@@ -65,7 +65,9 @@ class TitleState(BaseGameState):
         if option == CONTINUE:
             self._machine.change(self._states.load_game())
         elif option == NEW_GAME:
-            self._machine.change(self._states.class_select(None))
+            self._machine.change(self._states.character_select(None))
+        elif option == DEBUG_ARENA:
+            self._machine.change(self._states.debug_arena())
         else:
             self._machine.quit()
 
@@ -74,7 +76,7 @@ class TitleState(BaseGameState):
         if self._check is not None and self._check.is_done():
             has_save = self._check.result()
             self._check = None
-            self.menu.show(((CONTINUE,) if has_save else ()) + (NEW_GAME, QUIT))
+            self.menu.show(((CONTINUE,) if has_save else ()) + (NEW_GAME, DEBUG_ARENA, QUIT))
 
     def draw(self, screen: pygame.Surface) -> None:
         theme, clock = self._services.theme, self._clock

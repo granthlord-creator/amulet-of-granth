@@ -10,7 +10,7 @@ Purpose:
 
 Description:
     KeyMapper checks the binding tables in priority order and returns a MappedKey.
-    MappedKey carries the action plus a direction for moves or an ability key.
+    MappedKey carries the action plus a direction for moves or an ability slot number.
     It is pure logic with no state, so it is easy to test.
 """
 
@@ -28,6 +28,7 @@ from aog.input.constants import (
     MOVE_KEYS,
     PEEK_KEYS,
     REWIND_KEY,
+    SPELLBOOK_KEYS,
     WAIT_KEYS,
 )
 from aog.input.input_action import InputAction
@@ -37,7 +38,7 @@ from aog.input.input_action import InputAction
 class MappedKey:
     action: InputAction
     direction: tuple[int, int] = (0, 0)
-    ability: str = ""
+    slot: int = -1
 
 
 class KeyMapper:
@@ -53,6 +54,8 @@ class KeyMapper:
             return MappedKey(InputAction.CONFIRM)
         if key in BAG_KEYS:
             return MappedKey(InputAction.OPEN_BAG)
+        if key in SPELLBOOK_KEYS:
+            return MappedKey(InputAction.OPEN_SPELLBOOK)
         if key in CONFIRM_KEYS or (key == pygame.K_PERIOD and mod & pygame.KMOD_SHIFT):
             return MappedKey(InputAction.STAIRS)
         return self._play_key(key)
@@ -64,7 +67,7 @@ class KeyMapper:
         if key in PEEK_KEYS:
             return MappedKey(InputAction.PEEK)
         if key in ABILITY_KEYS:
-            return MappedKey(InputAction.ABILITY, ability=ABILITY_KEYS[key])
+            return MappedKey(InputAction.ABILITY, slot=ABILITY_KEYS[key])
         if key == pygame.K_g:
             return MappedKey(InputAction.PICK_UP)
         if key == pygame.K_o:

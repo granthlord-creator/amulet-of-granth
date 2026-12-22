@@ -21,32 +21,40 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 |---|---|---|
 | Move | Arrow keys, WASD (Q E Z C diagonals), numpad, or vi keys | Click where you want to go |
 | Attack | Walk into a monster | Click a monster next to you |
-| **Auto-attack** the nearest enemy (walks to it, then hits) | Space | |
+| **Auto-attack** the nearest enemy (walks to it, then hits); with a bow it aims | Space | |
 | **Auto-explore** (stops when it spots an enemy or reaches an item) | O | |
 | Wait a turn | . or numpad 5 | Click yourself |
 | Pick up the item you're standing on | G | Click yourself |
 | Character sheet and bag | I | Click the bag on the hotbar |
 | Read a scroll or drink a potion | Open the bag (I) | Double-click or right-click it |
 | Take the stairs (up or down) | Enter (while standing on them) | Click the stairs while standing on them |
-| Cleave (hit everything around you) | 1 | Click the hotbar |
-| Second Wind (heal) | 2 | Click the hotbar |
+| Abilities of your class and race | 1, 2, 3 | Click the hotbar |
+| Spells and shooting | 4 to 0 (the number on the button) | Click the hotbar |
+| Aim a spell or shot | Space for the nearest target, Esc to cancel | Click the target, right-click to cancel |
+| Spellbook (choose the spells on the hotbar) | M | Click the book on the hotbar |
 | **Rewind time** one turn (hold to keep going) | R | Click the hotbar |
 | **Peek** into the future | Hold Tab | Click the hotbar to toggle |
 | Save | Ctrl+S | |
 | Help | F1 | |
 | Pause menu (help, save and leave) | Esc | |
 
-**Classes.** Start a New Game and pick the **Warrior** (tough, hits hard) or the **Rogue** (fragile, but dodges and crits a lot).
+**Races and classes.** Start a New Game and build a hero from any of 10 races (Human, High Elf, Dwarf, Orc, Halfling, Minotaur, Vampire, Ashborn, Gargoyle, Chronari) and 7 classes (Warrior, Rogue, Berserker, Paladin, Monk, Alchemist, Blood Warlock). Each has real strengths and real drawbacks. You get two abilities from your class and one from your race, on keys 1-3.
 
-**Your character.** Press **I** to open your character sheet and bag. Drag items onto your character's slots to wear them, or double-click them. Everything you wear shows on your character. Drag an item onto the drop area under the bag to drop it. The table in the middle shows how much of each attribute comes from your class, your levels, your gear and magic, and pointing at any number lists every single source. Pointing at an item in the bag shows what would change if you wore it. Your attributes:
+**Perks.** Every 3 levels you pick one of 3 perks (Humans get 4). Some race and class pairings unlock a secret combo perk, such as a Vampire Blood Warlock. Ashborn also grow a demonic mutation every 5 levels.
+
+**Your character.** Press **I** to open your character sheet and bag. Drag items onto your character's slots to wear them, or double-click them. Everything you wear shows on your character. Drag an item onto the drop area under the bag to drop it. The table in the middle shows how much of each attribute comes from your race, your class, your levels, your perks, your gear and magic, each in its own column, and pointing at any number lists every single source. Pointing at your portrait explains your race and your class separately. Pointing at an item in the bag shows what would change if you wore it. Your attributes:
 
 - **Strength** raises weapon damage.
 - **Vitality** raises health.
 - **Dexterity** raises dodge and critical hit chance.
-- **Intelligence** adds elemental damage to every attack.
+- **Intelligence** adds elemental damage to every attack and gives you mana for spells.
 - **Speed** lets you act more often. At speed 12 you get 6 moves for every 5 of a normal monster's. Daggers swing quickly, and two-handed weapons hit hard but swing slowly.
 
 **Scrolls and potions.** You don't know what a scroll or potion does until you try it: each run they have random labels and colours ("Scroll labelled ZELGO MER", "Murky Potion"). Once you use one, you know that kind for the rest of the run. A Scroll of Identify tells you what one item is without using it. Some potions are bad for you! Scrolls: Enchant Weapon, Enchant Armor, Enchantment (gives your weapon Fire, Frost, Venom or Storm), Noise, Fog, Identify, Teleportation and Blink. Potions: Healing, Purity, Haste, Might, Stoneskin, Fortitude, Poison and Sloth.
+
+**Spells.** Read a tome to learn its spell. Most spells cost mana (the blue bar), blood spells cost health, and the price stands under each hotbar icon. You can know many spells and keep 8 on the hotbar.
+
+**Bows and crossbows.** Wear one with arrows or bolts in the Ammo slot, then press Space to aim and again to shoot the nearest enemy.
 
 **Levels.** Killing monsters gives experience. Each level gives you +2 Max HP and +1 to an attribute (Warriors grow Strength and Vitality, Rogues mostly Dexterity). The cap is level 30, and anything past level 23 takes an enormous amount of experience.
 
@@ -62,8 +70,9 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 ## What's in this prototype
 
-- Warrior and Rogue classes with Strength, Vitality, Dexterity and Intelligence.
-- 11 gear slots (helmet, amulet, cape, armour, gloves, belt, boots, two rings, two hands) and 68 pieces of gear, some with elements, lifesteal, thorns or regeneration. Gear shows on your character, and enchanted gear glows.
+- 10 races and 7 classes with Strength, Vitality, Dexterity and Intelligence, plus a perk pick every 3 levels.
+- 65 spells from tomes in seven schools, and bows and crossbows with many kinds of ammunition.
+- 12 gear slots (helmet, amulet, cape, armour, gloves, belt, boots, two rings, two hands, ammo) and 68 pieces of gear, some with elements, lifesteal, thorns or regeneration. Gear shows on your character, and enchanted gear glows.
 - 8 scrolls and 8 potions, unidentified until you use or identify them.
 - Experience levels (cap 30), auto-explore and auto-attack.
 - Inventory and character sheet with drag and drop and double-click.
@@ -107,7 +116,7 @@ All code lives in the `aog` package under `src/`; `main.py` only reads the comma
 | `src/aog/effects/` | Particles, damage numbers, shake and hit-stop, driven by game events. |
 | `src/aog/ui/` | HUD, hotbar, tooltips, menus, and the character sheet and bag screen. `ui/theme/` holds the hourglass look: colours, frames, clocks and icons. |
 | `src/aog/input/` | Key bindings. |
-| `src/aog/states/` | Screens: boot, title, class select, loading and playing. |
+| `src/aog/states/` | Screens: boot, title, character select, loading and playing. |
 | `src/aog/app/` | Window, main loop and service wiring. |
 | `tests/` | Mirrors `src/aog/`. |
 

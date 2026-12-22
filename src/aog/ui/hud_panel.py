@@ -1,14 +1,14 @@
 """
 Classes or Structs:
-    HudPanel: Vitals plate with health and Sands of Time in the bottom left corner.
+    HudPanel: Vitals plate with health, mana and Sands of Time in the bottom left corner.
 
 Purpose:
-    This module shows the two things that keep the player alive.
-    Health and Sands sit together because losing one is answered by spending the other.
+    This module shows what keeps the player alive: health, mana and Sands.
+    They sit together because losing one is often answered by spending another.
     The bar pulses when health is low, so danger is noticed in time.
 
 Description:
-    HudPanel draws a brass plate, a glass health tube and the SandGauge below it.
+    HudPanel draws a brass plate, glass tubes for health and mana and the SandGauge below.
     A pale section of the tube shows the health that a peek says you are about to lose.
     Status effects are drawn above it by StatusChips.
 """
@@ -24,7 +24,17 @@ from aog.ui.hud_state import HudState
 from aog.ui.sand_gauge import SandGauge
 from aog.ui.status_chips import StatusChips
 from aog.ui.theme import UiTheme
-from aog.ui.theme.constants import BLOOD, BLOOD_DARK, BODY, LOSS, MUTED, TIME
+from aog.ui.theme.constants import (
+    BLOOD,
+    BLOOD_DARK,
+    BODY,
+    LOSS,
+    MANA,
+    MANA_DARK,
+    MANA_TEXT,
+    MUTED,
+    TIME,
+)
 
 LOW_HEALTH = 0.3
 PULSE_SPEED = 7.0
@@ -40,10 +50,22 @@ class HudPanel:
     def draw(self, screen: pygame.Surface, hud: HudState) -> None:
         self._theme.frames.plate(screen, VITALS_PLATE)
         self._draw_health(screen, hud)
-        x, y = VITALS_PLATE.x + 14, VITALS_PLATE.y + 44
+        self._draw_mana(screen, hud)
+        x, y = VITALS_PLATE.x + 14, VITALS_PLATE.y + 72
         label = self._theme.text.draw(screen, "Sands", (x, y + 8), TIME if hud.sand else MUTED)
         self._sand.draw(screen, (x + label + 12, y), hud.sand, hud.max_sand, hud.clock)
         self._chips.draw(screen, hud)
+
+    def _draw_mana(self, screen: pygame.Surface, hud: HudState) -> None:
+        now = hud.rules.mana.current(hud.world.player)
+        most = hud.rules.mana.max_mana(hud.world.player)
+        color = MANA_TEXT if now else MUTED
+        self._theme.icons.draw(
+            screen, "gem", color, (VITALS_PLATE.x + 10, VITALS_PLATE.y + 42)
+        )
+        tube = pygame.Rect(VITALS_PLATE.x + 42, VITALS_PLATE.y + 46, 280, 14)
+        self._theme.frames.bar(screen, tube, now / most if most else 0, MANA, MANA_DARK)
+        self._theme.text.draw(screen, f"{now}/{most}", (tube.centerx, tube.y), BODY, center=True)
 
     def _draw_health(self, screen: pygame.Surface, hud: HudState) -> None:
         health = hud.world.player.health.hp

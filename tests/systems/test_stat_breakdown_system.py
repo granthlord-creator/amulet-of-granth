@@ -3,14 +3,14 @@ Classes or Structs:
     None
 
 Purpose:
-    This module tests that every character number can be traced to its sources.
-    The parts shown on the character sheet must add up to the real number.
-    Class, level, gear and magic bonuses must never be mixed together.
+    This module checks that the character sheet explains its numbers honestly.
+    The listed sources must add up to the real stat for every race, class, perk and item.
+    Race, class, level, perk, gear and magic bonuses must land in their own column.
 
 Description:
-    Random gear and buffs are put on both classes and every breakdown is summed.
-    The totals are compared with StatsSystem, which stays the authority.
-    Single cases check that each bonus lands under the right kind of source.
+    Heroes with random races, classes, perks, gear and spell effects are built from the content.
+    Every breakdown is compared with the StatsSystem and the RangedSystem.
+    A fixed random seed keeps the test repeatable.
 """
 
 from __future__ import annotations
@@ -18,48 +18,70 @@ from __future__ import annotations
 import random
 
 from aog.content.constants import STATS
+from aog.ecs.world import World
+from aog.factories.player_factory import PlayerFactory
+from aog.systems.combat_stat_sources import COMBAT_STATS
 from aog.systems.constants import BUFFS
-from aog.systems.stat_breakdown_system import COMBAT_STATS
-from aog.systems.stat_source import CLASS, GEAR, LEVEL, MAGIC
+from aog.systems.stat_source import CLASS, GEAR, LEVEL, MAGIC, PERK, RACE
+
+CAPPED = frozenset({"crit", "dodge", *STATS})
+LIMITS = frozenset({"Limit reached", "Cannot go lower"})
+
+
+def random_hero(kit, world: World, rng: random.Random) -> None:
+    """Swap a new random hero into the shared world, because building a world is slow."""
+    content = kit.content
+    choice = rng.choice(list(content.classes)), rng.choice(list(content.races))
+    player = PlayerFactory(content).create(*choice)
+    player.position = world.player.position
+    world.entities[world.entities.index(world.player)] = player
+    assert world.player is player
+    player.progression.level = rng.randint(1, 30)
+    for key in rng.sample(list(content.perks), rng.randint(0, 6)):
+        kit.rules.perks.apply(world, content.perks[key])
+    gear = [item for item in content.items.values() if not item.consumable]
+    if rng.random() < 0.8:
+        player.equipment.slots.clear()
+        for item in rng.sample(gear, 12):
+            suffix = "" if item.is_ammo else rng.choice(("", "+2", "+5"))
+            player.equipment.slots[rng.choice(item.slots)] = item.key + suffix
+    player.status.buffs = {key: 5 for key in BUFFS if rng.random() < 0.3}
 
 
 def test_sources_always_add_up_to_the_real_number(kit):
-    rng = random.Random(5)
-    gear = [item for item in kit.content.items.values() if not item.consumable]
-    worlds = [kit.world(1, "warrior"), kit.world(1, "rogue")]
-    for round_number in range(60):
-        world = worlds[round_number % 2]
-        player = world.player
-        player.progression.level = rng.randint(1, 30)
-        player.equipment.slots.clear()
-        for item in rng.sample(gear, 12):
-            suffix = rng.choice(("", "+2", "+5"))
-            player.equipment.slots[rng.choice(item.slots)] = item.key + suffix
-        player.status.buffs = {key: 5 for key in BUFFS if rng.random() < 0.5}
+    rng, shots, world = random.Random(5), 0, kit.world(1)
+    for _ in range(300):
+        random_hero(kit, world, rng)
+        player, explain = world.player, kit.rules.breakdown.breakdown
         derived = kit.rules.stats.derive(player)
         for key in (*STATS, *COMBAT_STATS):
-            parts = kit.rules.breakdown.breakdown(world, key)
+            parts = explain(world, key)
             assert sum(source.amount for source in parts.sources) == parts.total, key
-        assert kit.rules.breakdown.breakdown(world, "damage").total == derived.phys_min
-        limits = [
-            source.label
-            for key in ("max_hp", "damage", "elemental", "defense", "attack_time", "max_sand")
-            for source in kit.rules.breakdown.breakdown(world, key).sources
-        ]
-        assert "Limit reached" not in limits, round_number
+            if key not in CAPPED:
+                assert not LIMITS & {source.label for source in parts.sources}, (key, parts)
+        assert explain(world, "damage").total == derived.phys_min
+        assert explain(world, "max_mana").total == kit.rules.mana.max_mana(player)
+        shots += explain(world, "shot").total > 0
+    assert shots
 
 
 def test_each_bonus_is_listed_under_its_own_source(kit):
-    world = kit.world(1, "rogue")
-    player = world.player
+    world = kit.world(1, "rogue", "high_elf")
+    player, classes = world.player, kit.content.classes
+    kit.rules.perks.apply(world, kit.content.perks["nimble"])
     player.progression.stats["dex"] += 2
     player.progression.level = 4
     player.progression.stats["str"] += 1
     player.progression.stats["vit"] += 1
     player.status.buffs["haste"] = 3
     dexterity = kit.rules.breakdown.breakdown(world, "dex")
-    assert dexterity.amount(CLASS) == kit.content.classes["rogue"].stats["dex"]
+    assert dexterity.amount(RACE) == kit.content.races["high_elf"].stats["dex"] == 2
+    assert dexterity.amount(CLASS) == classes["rogue"].stats["dex"]
     assert dexterity.amount(LEVEL) == 2
+    assert dexterity.amount(PERK) == 2
     assert dexterity.amount(GEAR) == 4
+    assert kit.rules.breakdown.breakdown(world, "vit").amount(RACE) == -1
     assert kit.rules.breakdown.breakdown(world, "vit").amount(MAGIC) == 1
     assert kit.rules.breakdown.breakdown(world, "spd").amount(MAGIC) == 5
+    assert kit.rules.breakdown.breakdown(world, "max_hp").amount(RACE) < 0
+    assert kit.rules.breakdown.breakdown(world, "crit").amount(RACE) == 5

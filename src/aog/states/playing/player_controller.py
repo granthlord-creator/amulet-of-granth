@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module holds every player action the keyboard, mouse and hotbar can trigger.
     It checks simple conditions first and explains refusals with a short floating message.
-    It also keeps interface flags such as peek, help, the open bag and blink targeting.
+    It also keeps interface flags such as peek, help, the open bag and mouse targeting.
 
 Description:
     PlayerController builds Command objects and sends them through the GameSession.
@@ -29,7 +29,10 @@ from aog.ecs.world import World
 from aog.rendering.constants import GREY, RED
 from aog.states.playing.auto_pilot import AutoPilot
 from aog.states.playing.game_session import GameSession
+from aog.states.playing.aim_controller import AimController
+from aog.states.playing.target_request import TargetRequest
 from aog.systems.game_rules import GameRules
+from aog.systems.ranged.ranged_system import FIRE_SLOT
 
 
 class PlayerController:
@@ -44,7 +47,9 @@ class PlayerController:
         self.show_help = False
         self.paused = False
         self.inventory_open = False
+        self.spellbook_open = False
         self.blink_for: int | None = None
+        self.aim = AimController(session)
         self.rewind_held = False
         self.rewind_timer = 0.0
 
@@ -74,19 +79,42 @@ class PlayerController:
         if self.session.rewind():
             self.autopilot.path.clear()
 
+    def hotbar_keys(self) -> tuple[str, ...]:
+        """Numbered hotbar slots: abilities, then memorized spells, then the fire slot."""
+        rules, player = self.rules, self.world.player
+        fire = (FIRE_SLOT,) if rules.ranged.fire_label(player) is not None else ()
+        return rules.abilities.for_player(player) + rules.spells.hotbar_keys(player) + fire
+
+    def use_ability_slot(self, index: int) -> None:
+        keys = self.hotbar_keys()
+        if 0 <= index < len(keys):
+            self.use_slot(keys[index])
+
     def use_slot(self, slot_id: str) -> None:
-        if self.rules.abilities.get(slot_id) is not None:
-            if (
-                not self.act(UseAbilityCommand(slot_id))
-                and self.world.cooldowns.get(slot_id, 0) > 0
-            ):
-                self.flash("Not ready", GREY)
+        abilities = self.rules.abilities
+        if slot_id == FIRE_SLOT:
+            self.inventory_open = False
+            self.release_keys()
+            self.aim.begin_fire()
+        elif self.rules.spells.get(slot_id) is not None:
+            self.inventory_open = False
+            self.release_keys()
+            self.aim.begin_spell(slot_id)
+        elif abilities.get(slot_id) is not None:
+            reason = abilities.unavailable(self.world, self.world.player, slot_id)
+            if reason is not None:
+                self.flash(reason, GREY)
+            else:
+                self.act(UseAbilityCommand(slot_id))
         elif slot_id == "rewind":
             self.rewind()
         elif slot_id == "peek":
             self.peek_toggle = not self.peek_toggle
         elif slot_id == "bag":
             self.inventory_open = not self.inventory_open
+            self.release_keys()
+        elif slot_id == "spells":
+            self.spellbook_open = not self.spellbook_open
             self.release_keys()
 
     def pick_up(self) -> None:
@@ -105,7 +133,15 @@ class PlayerController:
         else:
             self.flash("No stairs here", GREY)
 
+    @property
+    def targeting(self) -> TargetRequest | None:
+        return self.aim.request
+
     def auto_attack(self) -> None:
+        if self.rules.ranged.fire_label(self.world.player) is not None:
+            self.release_keys()
+            self.aim.begin_fire()
+            return
         decision = self._attack.decide(self.world)
         if decision is None:
             self.flash("No enemies in sight", GREY)
@@ -143,10 +179,16 @@ class PlayerController:
             else:
                 self.act(WaitCommand())
             return
+        target = world.blocker_at(tx, ty)
         if (
-            world.blocker_at(tx, ty) is not None
-            and max(abs(tx - player.x), abs(ty - player.y)) == 1
+            target is not None
+            and world.is_visible(tx, ty)
+            and max(abs(tx - player.x), abs(ty - player.y)) > 1
+            and self.rules.ranged.fire_label(world.player) is not None
         ):
+            self.aim.fire_at(tile)
+            return
+        if target is not None and max(abs(tx - player.x), abs(ty - player.y)) == 1:
             self.act(MoveCommand(tx - player.x, ty - player.y))
             return
         self.autopilot.walk(self.path_to(tile))

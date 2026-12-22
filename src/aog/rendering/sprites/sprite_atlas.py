@@ -10,7 +10,7 @@ Purpose:
 Description:
     SpriteAtlas implements the Flyweight pattern with dictionaries keyed by what makes a surface
     unique.
-    Enchanted gear gets a coloured glow, and the Hunter is scaled up to look huge.
+    Enchanted gear glows, the Hunter is scaled up, and ammo counts never split the outfit cache.
     It lives on the main thread only, because pygame surfaces must not be shared with workers.
 """
 
@@ -21,7 +21,7 @@ import pygame
 from aog.content.content_registry import ContentRegistry
 from aog.core.item_key import ItemKey
 from aog.core.types import Color
-from aog.rendering.constants import TILE
+from aog.rendering.constants import SKIN, TILE
 from aog.rendering.sprites.consumable_icon_painter import ConsumableIconPainter
 from aog.rendering.sprites.decor_painter import DecorPainter
 from aog.rendering.sprites.gear_icon_painter import GearIconPainter
@@ -30,6 +30,7 @@ from aog.rendering.sprites.monster_painter import MonsterPainter
 from aog.rendering.sprites.pixel_canvas import finish, white_version
 from aog.rendering.sprites.tile_painter import TilePainter
 
+UNSEEN_SLOTS = ("ammo",)
 BIG_MONSTERS: dict[str, float] = {"hunter": 1.4}
 PLUS_GLOW: Color = (255, 240, 170)
 
@@ -58,18 +59,22 @@ class SpriteAtlas:
         return self._monster_cache[key]
 
     def player(
-        self, equipment: dict[str, str], tunic: Color
+        self, equipment: dict[str, str], tunic: Color, skin: Color = SKIN
     ) -> tuple[pygame.Surface, pygame.Surface]:
-        key = (tuple(sorted(equipment.items())), tunic)
+        equipment = self._visible(equipment)
+        key = (tuple(sorted(equipment.items())), tunic, skin)
         if key not in self._player_cache:
-            sprite = self.humanoids.sprite(equipment, tunic)
+            sprite = self.humanoids.sprite(equipment, tunic, skin)
             self._player_cache[key] = (sprite, white_version(sprite))
         return self._player_cache[key]
 
-    def figure(self, equipment: dict[str, str], tunic: Color, size: int) -> pygame.Surface:
-        key = (tuple(sorted(equipment.items())), tunic, size)
+    def figure(
+        self, equipment: dict[str, str], tunic: Color, size: int, skin: Color = SKIN
+    ) -> pygame.Surface:
+        equipment = self._visible(equipment)
+        key = (tuple(sorted(equipment.items())), tunic, size, skin)
         if key not in self._figure_cache:
-            self._figure_cache[key] = self.humanoids.figure(equipment, tunic, size)
+            self._figure_cache[key] = self.humanoids.figure(equipment, tunic, size, skin)
         return self._figure_cache[key]
 
     def consumable_icon(self, kind: str, look: int, size: int = TILE) -> pygame.Surface:
@@ -90,6 +95,11 @@ class SpriteAtlas:
                 icon = self._with_glow(icon, glow, size)
             self._icon_cache[key] = icon
         return self._icon_cache[key]
+
+    @staticmethod
+    def _visible(equipment: dict[str, str]) -> dict[str, str]:
+        """Worn gear that shows on the body; the ammo slot's changing count is left out."""
+        return {slot: key for slot, key in equipment.items() if slot not in UNSEEN_SLOTS}
 
     @staticmethod
     def _with_glow(icon: pygame.Surface, glow: Color, size: int) -> pygame.Surface:

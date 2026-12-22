@@ -5,12 +5,12 @@ Classes or Structs:
 Purpose:
     This module enforces the rules of wearing gear.
     Two-handed weapons push the off-hand item back into the bag, and the bag must have room.
-    It also finds the main weapon that enchant scrolls work on.
+    It also finds the main weapon that enchant scrolls work on, and tops up quivers.
 
 Description:
     EquipmentSystem swaps a bag cell with a slot and moves displaced items into free bag cells.
     It refuses the swap when the bag cannot hold everything that must come off.
-    Health is clamped after gear changes so losing a Vitality item never leaves you above maximum.
+    Equipping ammunition onto a matching stack merges them through AmmoStacks instead of swapping.
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ from aog.content.constants import HAND_SLOTS
 from aog.content.content_registry import ContentRegistry
 from aog.ecs.base_system import BaseSystem
 from aog.ecs.entity import Entity
+from aog.systems.ranged.ammo_stacks import AmmoStacks
 from aog.systems.stats_system import StatsSystem
 
 
@@ -26,12 +27,16 @@ class EquipmentSystem(BaseSystem):
     def __init__(self, content: ContentRegistry, stats: StatsSystem) -> None:
         super().__init__(content)
         self._stats = stats
+        self._stacks = AmmoStacks(content)
 
     def equip(self, player: Entity, bag_index: int, slot: str) -> bool:
         assert player.inventory is not None and player.equipment is not None
         cells, worn = player.inventory.cells, player.equipment.slots
         key = cells[bag_index]
         assert key is not None
+        if self._stacks.same_kind(worn.get(slot), key):
+            worn[slot], cells[bag_index] = self._stacks.merge(worn[slot], key)
+            return True
         displaced: list[str] = []
         if self._content.item(key).two_handed and "hand2" in worn:
             displaced.append("hand2")

@@ -29,6 +29,7 @@ MEASURES: tuple[tuple[str, str, str, bool], ...] = (
     ("max_hp", "Health", "", False),
     ("crit", "Crit", "%", False),
     ("dodge", "Dodge", "%", False),
+    ("block", "Block", "%", False),
     ("speed", "Speed", "", False),
     ("max_sand", "Sands", "", False),
 )
@@ -40,7 +41,12 @@ class GearComparison:
         player = world.player
         key = player.inventory.cells[bag_index]
         compared = rules.preview.compare(player, bag_index)
-        if key is None or compared is None:
+        if key is None:
+            return []
+        reason = rules.gear_rules.forbidden(player, key)
+        if reason is not None:
+            return [(reason, LOSS)]
+        if compared is None:
             return []
         now, then = compared
         slot = rules.preview.slot_for(player, key)
@@ -52,6 +58,12 @@ class GearComparison:
             if change:
                 better = (change < 0) == lower_is_better
                 lines.append((f"  {label} {change:+d}{unit}", GAIN if better else LOSS))
+        double = rules.preview.wearing(player, bag_index)
+        ranged = rules.ranged
+        shots = [ranged.shot_power(who, ranged.loadout(who)) for who in (player, double)]
+        if shots[0] != shots[1]:
+            change = shots[1] - shots[0]
+            lines.append((f"  Shot damage {change:+d}", GAIN if change > 0 else LOSS))
         if len(lines) == 1:
             lines.append(("  No change to your main numbers", MUTED))
         return lines

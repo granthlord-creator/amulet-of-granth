@@ -34,8 +34,17 @@ class InventoryCommandPlanner:
         self._host = host
 
     def act(self, command: BaseCommand) -> None:
-        if not self._host.act(command):
-            self._host.flash("Can't do that", GREY)
+        if self._host.act(command):
+            return
+        reason = self._refusal(command)
+        self._host.flash(reason or "Can't do that", GREY)
+
+    def _refusal(self, command: BaseCommand) -> str | None:
+        if not isinstance(command, EquipCommand):
+            return None
+        player = self._host.world.player
+        key = player.inventory.cells[command.bag_index]
+        return None if key is None else self._host.rules.gear_rules.forbidden(player, key)
 
     def wear_or_remove(self, ref: CellRef) -> None:
         """Double-click on gear: a slot takes it off, a bag cell puts it on."""

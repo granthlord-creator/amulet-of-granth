@@ -9,8 +9,9 @@ Purpose:
     Keeping it in one place means poison, thorns and blows all kill the same way.
 
 Description:
-    DeathSystem marks the entity dead and records an EntityDiedEvent.
-    Monster kills grant experience scaled by depth through the ExperienceSystem.
+    DeathSystem marks the entity dead and records an EntityDiedEvent unless Relentless or god mode
+    saves them.
+    Monster kills grant experience scaled by depth and the player's bonus through ExperienceSystem.
     Drops roll first for gear and then for a consumable, using the world's random stream.
 """
 
@@ -18,6 +19,7 @@ from __future__ import annotations
 
 from aog.content.content_registry import ContentRegistry
 from aog.core.base_event import BaseEvent
+from aog.content import modifier_keys as mk
 from aog.ecs.base_system import BaseSystem
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
@@ -26,17 +28,30 @@ from aog.events.loot_dropped_event import LootDroppedEvent
 from aog.systems.constants import MONSTER_CONSUMABLE_CHANCE, MONSTER_DROP_CHANCE
 from aog.systems.experience_system import ExperienceSystem
 from aog.systems.loot_system import LootSystem
+from aog.systems.traits.modifier_system import ModifierSystem
+
+RELENTLESS_COUNTER = "relentless"
 
 
 class DeathSystem(BaseSystem):
     def __init__(
-        self, content: ContentRegistry, experience: ExperienceSystem, loot: LootSystem
+        self,
+        content: ContentRegistry,
+        experience: ExperienceSystem,
+        loot: LootSystem,
+        modifiers: ModifierSystem,
     ) -> None:
         super().__init__(content)
         self._experience = experience
         self._loot = loot
+        self._modifiers = modifiers
 
     def kill(self, world: World, victim: Entity, events: list[BaseEvent]) -> None:
+        if victim.is_player and world.debug is not None and world.debug.god_mode:
+            victim.health.hp = max(1, victim.health.hp)
+            return
+        if victim.is_player and self._refuses_to_die(world, victim):
+            return
         victim.health.hp = 0
         victim.alive = False
         events.append(EntityDiedEvent(victim.eid))
@@ -47,8 +62,21 @@ class DeathSystem(BaseSystem):
         world.kills += 1
         world.log(f"The {victim.name} is slain!")
         template = self._content.monsters[victim.monster.kind]
-        self._experience.gain(world, round(template.xp * (1 + 0.1 * (world.floor - 1))), events)
+        xp = template.xp * (1 + 0.1 * (world.floor - 1))
+        xp *= self._modifiers.of(world.player).pct(mk.XP_PCT)
+        self._experience.gain(world, round(xp), events)
         self._roll_drop(world, victim, events)
+
+    def _refuses_to_die(self, world: World, player: Entity) -> bool:
+        """Relentless: survive a killing blow at 1 HP a few times per floor."""
+        charges = self._modifiers.of(player).get(mk.RELENTLESS)
+        used = world.floor_counters.get(RELENTLESS_COUNTER, 0)
+        if used >= charges:
+            return False
+        world.floor_counters[RELENTLESS_COUNTER] = used + 1
+        player.health.hp = 1
+        world.log("You refuse to die! (Relentless)")
+        return True
 
     def _roll_drop(self, world: World, victim: Entity, events: list[BaseEvent]) -> None:
         factory = self._loot.factory

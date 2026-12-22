@@ -5,11 +5,11 @@ Classes or Structs:
 Purpose:
     This module holds the few numbers shared by the menu screens.
     The title and the loading screens show the same large hourglass.
-    New runs without a chosen seed and test runs take their defaults from here.
+    New runs without a chosen seed also take their limit from here.
 
 Description:
     GLASS_DOTS and GLASS_SCALE size the large hourglass, and SAND_CYCLE is one full run of it.
-    DEFAULT_CLASS is used by test runs that skip the class screen.
+    STREAM_RATE is how many drawings of falling sand are shown each second.
     SEED_RANGE limits random seeds to numbers that are easy to write down.
 """
 
@@ -19,5 +19,4 @@ GLASS_DOTS = (41, 60)
 GLASS_SCALE = 4
 SAND_CYCLE = 8.0
 STREAM_RATE = 12
-DEFAULT_CLASS = "warrior"
 SEED_RANGE = 1_000_000

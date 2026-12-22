@@ -9,8 +9,8 @@ Purpose:
 
 Description:
     STATS and STAT_NAMES list the five attributes and their display names.
-    SLOTS lists the eleven equipment slots in character-sheet order, with display names.
-    KIND_SLOTS maps item kinds that fit more than one slot to the slots they may use.
+    SLOTS lists the twelve equipment slots in character-sheet order, ammunition last.
+    KIND_SLOTS maps item kinds to their slots, and the launcher tables name bows and crossbows.
 """
 
 from __future__ import annotations
@@ -36,6 +36,7 @@ SLOTS: tuple[str, ...] = (
     "ring2",
     "hand1",
     "hand2",
+    "ammo",
 )
 SLOT_NAMES: dict[str, str] = {
     "helmet": "Helmet",
@@ -49,12 +50,16 @@ SLOT_NAMES: dict[str, str] = {
     "ring2": "Ring",
     "hand1": "Main hand",
     "hand2": "Off hand",
+    "ammo": "Ammo",
 }
 HAND_SLOTS: tuple[str, ...] = ("hand1", "hand2")
 
-CONSUMABLE_KINDS: tuple[str, ...] = ("scroll", "potion")
+CONSUMABLE_KINDS: tuple[str, ...] = ("scroll", "potion", "tome")
 KIND_SLOTS: dict[str, tuple[str, ...]] = {
     "weapon": ("hand1", "hand2"),
     "offhand": ("hand2", "hand1"),
     "ring": ("ring1", "ring2"),
+    "ammo": ("ammo",),
 }
+LAUNCHER_NAMES: dict[str, str] = {"bow": "Bow", "crossbow": "Crossbow"}
+AMMO_NAMES: dict[str, str] = {"bow": "arrows", "crossbow": "bolts"}

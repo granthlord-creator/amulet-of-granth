@@ -17,8 +17,10 @@ from __future__ import annotations
 
 import pygame
 
+from aog.content.character_choice import CharacterChoice
 from aog.content.constants import SLOT_NAMES, SLOTS, STAT_NAMES
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
+from aog.systems.constants import BASE_CRIT_MULT
 from aog.ui.character_summary_panel import CharacterSummaryPanel
 from aog.ui.hud_state import HudState
 from aog.ui.inventory.cell_ref import CellRef
@@ -38,8 +40,9 @@ from aog.ui.theme.constants import (
     TIME,
 )
 
-LEFT, WIDTH = 44, 356
+LEFT, WIDTH = 44, 348
 LEVEL_TOP = 424
+PORTRAIT = pygame.Rect(130, 156, 184, 164)
 SHORT_NAMES = {"hand1": "Main", "hand2": "Off", "amulet": "Neck", "gloves": "Hands"}
 
 
@@ -57,13 +60,15 @@ class InventoryGearPanel:
         mouse: tuple[int, int],
     ) -> None:
         player = hud.world.player
-        template = hud.rules.content.classes[player.progression.class_key]
-        title = f"Level {player.progression.level} {template.name}"
+        progress, content = player.progression, hud.rules.content
+        template = content.classes[progress.class_key]
+        title = CharacterChoice(progress.class_key, progress.race_key).title(content)
         self._theme.headings.draw(screen, title, FIG_CENTER[0], 32, 34)
         shadow = pygame.Rect(0, 0, 112, 16)
         shadow.center = (FIG_CENTER[0], FIG_CENTER[1] + FIG_SIZE // 2 - 6)
         pygame.draw.rect(screen, OUTLINE, shadow)
-        figure = self._atlas.figure(dict(player.equipment.slots), template.tunic, FIG_SIZE)
+        skin = content.races[progress.race_key].skin
+        figure = self._atlas.figure(dict(player.equipment.slots), template.tunic, FIG_SIZE, skin)
         screen.blit(figure, figure.get_rect(center=FIG_CENTER))
         self._draw_slots(screen, hud, controller, mouse)
         self._draw_level(screen, hud)
@@ -97,7 +102,7 @@ class InventoryGearPanel:
         rules = hud.rules.content.progression
         self._theme.frames.divider(screen, LEFT, LEVEL_TOP - 14, WIDTH)
         fraction, label = CharacterSummaryPanel.experience(hud)
-        text.draw(screen, "Experience", (LEFT, LEVEL_TOP + 6), BRASS_LIGHT)
+        text.draw(screen, f"Level {progress.level}", (LEFT, LEVEL_TOP + 6), BRASS_LIGHT)
         text.draw(screen, label, (LEFT + WIDTH, LEVEL_TOP + 6), MUTED, right=True)
         tube = pygame.Rect(LEFT + 4, LEVEL_TOP + 34, WIDTH - 8, 10)
         self._theme.frames.bar(screen, tube, fraction, SAND, SAND_DEEP)
@@ -111,10 +116,16 @@ class InventoryGearPanel:
         self._draw_powers(screen, hud, y + 34)
 
     def _draw_powers(self, screen: pygame.Surface, hud: HudState, y: int) -> None:
-        """Special powers from gear that have no number in the table."""
+        """Special powers that have no number in the table."""
         derived, text = hud.rules.stats.derive(hud.world.player), self._theme.text
         rows = [hud.rules.content.elements[key] for key in dict.fromkeys(derived.procs)]
         powers = [(f"{spec.name}: {spec.description}", spec.color) for spec in rows]
+        if derived.damage_pct:
+            powers.append((f"All your damage {derived.damage_pct:+d}%", BODY))
+        if derived.crit_mult != BASE_CRIT_MULT:
+            powers.append((f"Crits deal {derived.crit_mult}% damage", SAND))
+        if derived.block:
+            powers.append((f"Block: {derived.block}% of hits, with a shield", TIME))
         if derived.lifesteal:
             powers.append((f"Lifesteal: heals {derived.lifesteal}% of your damage", GAIN))
         if derived.thorns:

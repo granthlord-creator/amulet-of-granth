@@ -4,12 +4,12 @@ Classes or Structs:
 
 Purpose:
     This module explains what an item does in plain words.
-    Gear lists its damage, defence, stats and special powers, and enchanted gear shows its bonus.
+    Gear lists its damage, defence, stats and powers, and ranged gear shows its shots and stacks.
     Unknown scrolls and potions only tell you how to find out what they are.
 
 Description:
     ItemDescriber reads item templates from the ContentRegistry and names from the ItemNamingSystem.
-    It returns a list of text and colour tuples for the Tooltip widget.
+    It returns text and colour tuples for the Tooltip, asking RangedItemLines about ranged gear.
     It is pure logic with no drawing, so it could also be tested without a window.
 """
 
@@ -21,6 +21,7 @@ from aog.content.item_template import ItemTemplate
 from aog.core.item_key import ItemKey
 from aog.ecs.world import World
 from aog.systems.item_naming_system import ItemNamingSystem
+from aog.ui.ranged_item_lines import RangedItemLines
 from aog.ui.theme.constants import BODY as WHITE
 from aog.ui.theme.constants import GAIN as STAT_GAIN
 from aog.ui.theme.constants import LOSS as STAT_LOSS
@@ -42,6 +43,7 @@ class ItemDescriber:
     def __init__(self, content: ContentRegistry, naming: ItemNamingSystem) -> None:
         self._content = content
         self._naming = naming
+        self._ranged = RangedItemLines(content)
 
     def lines(self, world: World, key: str) -> list[Line]:
         item = self._content.item(key)
@@ -63,7 +65,7 @@ class ItemDescriber:
         return ", ".join(parts)
 
     def _consumable(self, world: World, key: str, item: ItemTemplate) -> list[Line]:
-        verb = "read" if item.kind == "scroll" else "drink"
+        verb = "drink" if item.kind == "potion" else "read"
         lines: list[Line] = [(self._naming.name(world, key), WHITE)]
         if self._naming.is_known(world, key):
             lines.append((item.desc, GREY))
@@ -79,11 +81,15 @@ class ItemDescriber:
         parsed = ItemKey.parse(key)
         plus, element = parsed.plus, parsed.element or item.element
         title_color = GOLD if item.unique else (CYAN if plus or element else WHITE)
+        ranged = item.is_launcher or item.is_ammo
+        kind = KIND_LABELS.get(item.kind, item.kind.title())
         lines: list[Line] = [
-            (self._naming.name(world, key), title_color),
-            (KIND_LABELS.get(item.kind, item.kind.title()), GREY),
+            (self._naming.name(world, key) + self._ranged.title_suffix(key, item), title_color),
+            (self._ranged.kind_label(item) if ranged else kind, GREY),
         ]
-        if item.attack:
+        if ranged:
+            lines += self._ranged.lines(key, item)
+        elif item.attack:
             lines.append(
                 (
                     f"Weapon damage {item.attack + plus}"
@@ -95,7 +101,7 @@ class ItemDescriber:
                 "fast" if item.attack_time < 100 else "slow" if item.attack_time > 100 else "normal"
             )
             lines.append((f"Swing time {item.attack_time}% ({speed})", WHITE))
-        if item.two_handed:
+        if item.two_handed and not ranged:
             lines.append(("Two-handed: uses both hands", GOLD))
         if item.elemental:
             lines.append((f"+{item.elemental} elemental damage", PURPLE))
@@ -133,6 +139,10 @@ class ItemDescriber:
             lines.append(
                 (f"Regeneration: heal {'much ' if item.regen > 1 else ''}faster", STAT_GAIN)
             )
+        if item.desc and (item.is_launcher or item.is_ammo):
+            lines.append((item.desc, GREY))
         if item.unique:
             lines.append(("Unique", GOLD))
+        elif item.rare:
+            lines.append(("Rare", PURPLE))
         return lines

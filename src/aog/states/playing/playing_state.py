@@ -8,9 +8,8 @@ Purpose:
     It also saves or deletes the run when the player quits, dies or wins.
 
 Description:
-    PlayingState is a concrete State of the GameStateMachine and picks an input mode State per
-    event.
-    Feedback Observers subscribe to the shared EventBus on construction and unsubscribe on leave.
+    PlayingState is a concrete State of the GameStateMachine and picks an input mode per event.
+    Visual and sound feedback Observers subscribe to the EventBus and unsubscribe on leave.
     Saving, deleting and future peeking run on worker threads through the TaskRunner.
 """
 
@@ -21,6 +20,7 @@ import pygame
 from aog.ai.auto_attack_strategy import AutoAttackStrategy
 from aog.ai.auto_explore_strategy import AutoExploreStrategy
 from aog.app.app_services import AppServices
+from aog.audio.feedback import SOUND_FEEDBACK, MusicDirector, SoundContext
 from aog.concurrency.task_handle import TaskHandle
 from aog.effects.combat_feedback import CombatFeedback
 from aog.effects.effects_layer import EffectsLayer
@@ -28,6 +28,7 @@ from aog.effects.feedback_context import FeedbackContext
 from aog.effects.impact_tracker import ImpactTracker
 from aog.effects.item_feedback import ItemFeedback
 from aog.effects.magic_feedback import MagicFeedback
+from aog.effects.projectile_feedback import ProjectileFeedback
 from aog.effects.status_feedback import StatusFeedback
 from aog.effects.time_feedback import TimeFeedback
 from aog.input.constants import REWIND_REPEAT
@@ -44,6 +45,9 @@ from aog.states.playing.modes.field_mode import FieldMode
 from aog.states.playing.modes.help_mode import HelpMode
 from aog.states.playing.modes.inventory_mode import InventoryMode
 from aog.states.playing.modes.pause_mode import PauseMode
+from aog.states.playing.modes.perk_pick_mode import PerkPickMode
+from aog.states.playing.modes.spellbook_mode import SpellbookMode
+from aog.states.playing.modes.targeting_mode import TargetingMode
 from aog.states.playing.play_outcome import PlayOutcome
 from aog.states.playing.player_controller import PlayerController
 from aog.states.playing.playing_view import PlayingView
@@ -56,6 +60,8 @@ from aog.ui.hotbar import Hotbar
 from aog.ui.inventory.inventory_controller import InventoryController
 from aog.ui.inventory.inventory_layout import InventoryLayout
 from aog.ui.pause_menu import PauseMenu
+from aog.ui.perk_pick_overlay import PerkPickOverlay
+from aog.ui.spellbook.spellbook_view import SpellbookView
 
 
 class PlayingState(BaseGameState):
@@ -80,8 +86,18 @@ class PlayingState(BaseGameState):
         )
         self._feedback = [
             kind(bus, context)
-            for kind in (CombatFeedback, StatusFeedback, ItemFeedback, MagicFeedback, TimeFeedback)
+            for kind in (
+                CombatFeedback,
+                StatusFeedback,
+                ItemFeedback,
+                MagicFeedback,
+                TimeFeedback,
+                ProjectileFeedback,
+            )
         ]
+        sounds = SoundContext(self.session, services.audio)
+        self._feedback += [kind(bus, sounds) for kind in SOUND_FEEDBACK]
+        self._music = MusicDirector(services.audio)
         autopilot = AutoPilot(self.session, AutoExploreStrategy())
         self.session.floor_listeners.append(autopilot.reset)
         self.controller = PlayerController(self.session, autopilot, AutoAttackStrategy())
@@ -90,16 +106,29 @@ class PlayingState(BaseGameState):
         self.hotbar = Hotbar(services.theme)
         peek = PeekService(services.runner, FutureSimulator(timeline.rules))
         pause = PauseMenu(services.theme)
-        self.view = PlayingView(services, self.hotbar, pause, peek)
+        self.perk_overlay = PerkPickOverlay(services.theme)
+        self.spellbook = SpellbookView(services.theme)
+        self.view = PlayingView(
+            services, self.hotbar, pause, peek, self.perk_overlay, self.spellbook
+        )
         self._field = FieldMode(self.controller, KeyMapper(), self.click, self.save)
         self._bag = InventoryMode(self.controller, self.inventory)
         self._pause = PauseMode(self.controller, pause)
         self._help = HelpMode(self.controller)
         self._leaving: TaskHandle[bool] | None = None
         self._blink = BlinkMode(self.controller, self.session.camera)
+        self._perks = PerkPickMode(self.controller, self.perk_overlay)
+        self._book = SpellbookMode(self.controller, self.spellbook)
+        self._aim = TargetingMode(
+            self.controller.aim,
+            self.session.camera,
+            self.click_hotbar,
+            self.controller.use_ability_slot,
+        )
         self.clock = 0.0
 
     def leave(self) -> None:
+        self._music.stop()
         for feedback in self._feedback:
             for subscription in feedback.subscriptions:
                 subscription.close()
@@ -110,11 +139,22 @@ class PlayingState(BaseGameState):
             return self._help
         if self.controller.paused:
             return self._pause
+        if self.choosing_perk:
+            return self._perks
         if self.controller.inventory_open:
             return self._bag
+        if self.controller.spellbook_open:
+            return self._book
         if self.controller.blink_for is not None:
             return self._blink
+        if self.controller.targeting is not None:
+            return self._aim
         return self._field
+
+    @property
+    def choosing_perk(self) -> bool:
+        world = self.session.world
+        return bool(world.perk_offers) and world.player.alive
 
     def handle_event(self, event: pygame.event.Event) -> None:
         if event.type == pygame.QUIT:
@@ -130,13 +170,18 @@ class PlayingState(BaseGameState):
         if self.controller.blink_for is not None:
             self.controller.blink_at(self.session.camera.screen_to_tile(*pos))
             return
-        slot = self.hotbar.slot_at(pos)
-        if slot is not None:
-            self.controller.use_slot(slot)
-        elif any(plate.collidepoint(pos) for plate in HUD_PLATES):
+        if self.click_hotbar(pos) or any(plate.collidepoint(pos) for plate in HUD_PLATES):
             return
-        elif self.session.world.player.alive:
+        if self.session.world.player.alive:
             self.controller.click_tile(self.session.camera.screen_to_tile(*pos))
+
+    def click_hotbar(self, pos: tuple[int, int]) -> bool:
+        slot = self.hotbar.slot_at(pos)
+        if slot is None:
+            return False
+        self.controller.aim.cancel()
+        self.controller.use_slot(slot)
+        return True
 
     def save(self) -> TaskHandle[bool]:
         record = self._services.assets.serializer.to_record(self.session.timeline)
@@ -162,6 +207,7 @@ class PlayingState(BaseGameState):
                 self._machine.change(self._states.title())
             return
         session, controller = self.session, self.controller
+        self._music.update(session.world.floor)
         session.impact.update(dt)
         session.banner.update(dt)
         if controller.rewind_held:
@@ -171,7 +217,11 @@ class PlayingState(BaseGameState):
                 controller.rewind_timer = REWIND_REPEAT
         if session.impact.consume_hitstop(dt):
             return
-        controller.autopilot.update(dt)
+        if self.choosing_perk:
+            controller.autopilot.exploring = False
+            controller.autopilot.path.clear()
+        else:
+            controller.autopilot.update(dt)
         session.update(dt)
 
     def draw(self, screen: pygame.Surface) -> None:

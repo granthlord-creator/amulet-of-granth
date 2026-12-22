@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module shows where every number of the character comes from.
-    Class, level, gear and magic bonuses each have their own column and colour.
+    Race, class, level, perk, gear and magic bonuses each have their own column and colour.
     Pointing at any row lists the single items and effects behind it.
 
 Description:
@@ -19,7 +19,7 @@ import pygame
 
 from aog.content.constants import STAT_NAMES, STATS
 from aog.systems.derived_stats import DerivedStats
-from aog.systems.stat_source import CLASS, GEAR, LEVEL, MAGIC
+from aog.systems.stat_source import CLASS, GEAR, LEVEL, MAGIC, PERK, RACE
 from aog.ui.hud_state import HudState
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import (
@@ -28,6 +28,7 @@ from aog.ui.theme.constants import (
     FAINT,
     GLASS_LIFT,
     LOSS,
+    MANA_TEXT,
     MUTED,
     SAND,
     SOURCE_COLORS,
@@ -35,32 +36,36 @@ from aog.ui.theme.constants import (
 )
 from aog.ui.tooltip import Line
 
-X, RIGHT = 440, 838
+X, RIGHT = 424, 850
 ATTRIBUTE_TOP, COMBAT_TOP, ROW = 114, 298, 29
 COLUMNS = (
-    (CLASS, "Class", 602),
-    (LEVEL, "Levels", 672),
-    (GEAR, "Gear", 724),
-    (MAGIC, "Magic", 784),
+    (RACE, "Race", 564),
+    (CLASS, "Class", 616),
+    (LEVEL, "Lvl", 655),
+    (PERK, "Perk", 702),
+    (GEAR, "Gear", 748),
+    (MAGIC, "Magic", 798),
 )
-ATTRIBUTE_ICONS = {"str": "sword", "vit": "heart", "dex": "boot", "int": "gem", "spd": "bolt"}
 ATTRIBUTE_HINTS = {
     "str": "Every 2 points add 1 damage.",
     "vit": "Each point adds 2 health.",
     "dex": "Each point adds 1% crit and 1.5% dodge.",
-    "int": "Every 2 points add 1 elemental damage.",
+    "int": "Each point adds 3 mana, every 2 add 1 elemental damage.",
     "spd": "10 is normal. Higher means you act more often.",
 }
 COMBAT_ROWS: tuple[tuple[str, str, str, tuple[int, int, int], str], ...] = (
     ("max_hp", "heart", "Health", LOSS, "2 per Vitality"),
+    ("max_mana", "gem", "Mana", MANA_TEXT, "3 per Intelligence"),
     ("damage", "sword", "Damage", BODY, "Weapon + half Strength"),
-    ("elemental", "gem", "Elemental", SOURCE_COLORS[MAGIC], "Gear + half Intelligence"),
+    ("shot", "bow", "Shot damage", BODY, "Bow, ammo and Dexterity"),
+    ("elemental", "flame", "Elemental", SOURCE_COLORS[MAGIC], "Gear + half Intelligence"),
     ("defense", "shield", "Defense", TIME, "Off every hit you take"),
-    ("crit", "star", "Crit", SAND, "Double damage"),
+    ("crit", "star", "Crit", SAND, "Hits much harder"),
     ("dodge", "boot", "Dodge", BRASS_LIGHT, "Avoids a hit fully"),
     ("attack_time", "clock", "Swing time", MUTED, "Lower is faster"),
     ("max_sand", "sand", "Sands", SAND, "Turns you can rewind"),
 )
+ROLLED = frozenset({"damage", "shot"})
 PERCENT = frozenset({"crit", "dodge", "attack_time"})
 
 
@@ -87,17 +92,20 @@ class InventoryStatsPanel:
         parts = hud.rules.breakdown.breakdown(hud.world, key)
         unit = "%" if key in PERCENT else ""
         name = STAT_NAMES.get(key) or next(row[2] for row in COMBAT_ROWS if row[0] == key)
-        spread = f"-{parts.total + 2}" if key == "damage" else ""
+        spread = f"-{parts.total + 2}" if key in ROLLED and parts.total else ""
         lines: list[Line] = [(f"{name} {parts.total}{spread}{unit}", BRASS_LIGHT)]
         for source in parts.sources:
             sign = "" if key == "attack_time" else "+" if source.amount > 0 else ""
             color = LOSS if source.amount < 0 else SOURCE_COLORS[source.kind]
             lines.append((f"  {sign}{source.amount}{unit}  {source.label}", color))
         if not parts.sources:
-            lines.append(("  Nothing adds to this yet", FAINT))
+            empty = "Nothing adds to this yet"
+            if key == "shot":
+                empty = "Wear a bow or crossbow and ammo"
+            lines.append((f"  {empty}", FAINT))
         if key in ATTRIBUTE_HINTS:
             lines.append((ATTRIBUTE_HINTS[key], MUTED))
-        elif key == "damage":
+        elif key in ROLLED and parts.total:
             lines.append(("Each hit rolls up to 2 more.", MUTED))
         return lines
 
@@ -121,8 +129,7 @@ class InventoryStatsPanel:
         text.draw(screen, "Total", (RIGHT, head), BODY, right=True)
         for stat in STATS:
             y = self.row_rect(stat).y + 4
-            self._theme.icons.draw(screen, ATTRIBUTE_ICONS[stat], MUTED, (X, y - 2))
-            text.draw(screen, STAT_NAMES[stat], (X + 28, y + 2), BODY)
+            text.draw(screen, STAT_NAMES[stat], (X, y + 2), BODY)
             parts = hud.rules.breakdown.breakdown(hud.world, stat)
             for kind, _, right in COLUMNS:
                 amount = parts.amount(kind)
@@ -137,15 +144,22 @@ class InventoryStatsPanel:
             y = self.row_rect(key).y + 4
             self._theme.icons.draw(screen, icon, color, (X, y - 2))
             text.draw(screen, label, (X + 28, y + 2), BODY)
-            text.draw(screen, self._value(hud, derived, key), (X + 136, y + 2), color)
+            text.draw(screen, self._value(hud, derived, key), (X + 150, y + 2), color)
             text.draw(screen, note, (RIGHT, y + 2), FAINT, right=True)
 
     @staticmethod
     def _value(hud: HudState, derived: DerivedStats, key: str) -> str:
         if key == "max_hp":
             return f"{hud.world.player.health.hp}/{derived.max_hp}"
+        if key == "max_mana":
+            mana, player = hud.rules.mana, hud.world.player
+            return f"{mana.current(player)}/{mana.max_mana(player)}"
         if key == "damage":
             return f"{derived.phys_min}-{derived.phys_max}"
+        if key == "shot":
+            ranged, player = hud.rules.ranged, hud.world.player
+            power = ranged.shot_power(player, ranged.loadout(player))
+            return f"{power}-{power + 2}" if power else "-"
         if key == "max_sand":
             return f"{hud.sand}/{derived.max_sand}"
         return f"{getattr(derived, key)}{'%' if key in PERCENT else ''}"

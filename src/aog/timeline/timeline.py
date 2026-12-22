@@ -6,7 +6,7 @@ Purpose:
     This module owns the live world and every command executed on it.
     Rewinding a turn costs one Sand of Time, a scarce resource kept outside the world so it never
     refunds itself.
-    Sands refill to the maximum the first time each floor is reached.
+    Sands refill the first time each floor is reached, and race traits can bend these rules.
 
 Description:
     Timeline captures a WorldMemento before every timed command and attaches it to the command.
@@ -19,24 +19,32 @@ Description:
 from __future__ import annotations
 
 from aog.commands.base_command import BaseCommand
+from aog.content import modifier_keys as mk
+from aog.content.character_choice import CharacterChoice
 from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
 from aog.events.floor_changed_event import FloorChangedEvent
 from aog.systems.game_rules import GameRules
+from aog.systems.traits.modifiers import Modifiers
 from aog.timeline.future_preview import FuturePreview
 from aog.timeline.future_simulator import FutureSimulator
 from aog.timeline.world_memento import WorldMemento
 
 
 class Timeline:
-    def __init__(self, rules: GameRules, world: World, class_key: str) -> None:
+    def __init__(self, rules: GameRules, world: World, choice: CharacterChoice) -> None:
         self._rules = rules
         self.world = world
         self.seed = world.seed
-        self.class_key = class_key
+        self.choice = choice
         self.history: list[BaseCommand] = []
         self.revision = 0
-        self.sand = self.max_sand
+        self.rewinds = 0
+        self.sand = self.refill_sand
+
+    @property
+    def class_key(self) -> str:
+        return self.choice.class_key
 
     @property
     def rules(self) -> GameRules:
@@ -45,6 +53,22 @@ class Timeline:
     @property
     def max_sand(self) -> int:
         return self._rules.stats.derive(self.world.player).max_sand
+
+    @property
+    def refill_sand(self) -> int:
+        penalty = self._mods().get(mk.SAND_REFILL_PENALTY)
+        return max(0, self.max_sand - penalty)
+
+    @property
+    def peek_turns(self) -> int:
+        return self.sand + self._mods().get(mk.PEEK_BONUS)
+
+    def _mods(self) -> Modifiers:
+        return self._rules.modifiers.of(self.world.player)
+
+    def _is_free_rewind(self, number: int) -> bool:
+        every = self._mods().get(mk.FREE_REWIND_EVERY)
+        return every > 0 and number % every == 0
 
     @property
     def records(self) -> list[list[str | int]]:
@@ -64,7 +88,7 @@ class Timeline:
         command.remember(memento)
         self.history.append(command)
         if any(isinstance(e, FloorChangedEvent) and e.first_visit for e in events):
-            self.sand = self.max_sand
+            self.sand = self.refill_sand
         self.sand = min(self.sand, self.max_sand)
         self.revision += 1
         return events
@@ -73,17 +97,27 @@ class Timeline:
         return sum(1 for command in self.history if command.takes_time)
 
     def can_rewind(self) -> bool:
-        return self.sand > 0 and self.timed_turns() > 0
+        if self.timed_turns() <= 0:
+            return False
+        return self.sand > 0 or self._is_free_rewind(self.rewinds + 1)
 
     def rewind(self, turns: int = 1) -> bool:
         if not self.can_rewind():
             return False
-        turns = min(turns, self.timed_turns(), self.sand)
+        cost = 0
+        count = 0
+        while count < min(turns, self.timed_turns()):
+            free = self._is_free_rewind(self.rewinds + count + 1)
+            if not free and cost >= self.sand:
+                break
+            cost += 0 if free else 1
+            count += 1
         timed = [i for i, command in enumerate(self.history) if command.takes_time]
-        index = timed[-turns]
+        index = timed[-count]
         self.world = self.history[index].undo()
         del self.history[index:]
-        self.sand -= turns
+        self.sand -= cost
+        self.rewinds += count
         self.revision += 1
         return True
 

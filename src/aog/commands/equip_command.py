@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module puts gear on, which takes a turn.
     Whatever was in the slot goes back into the bag cell the new item came from.
-    The item must fit the slot, or the command is invalid.
+    The item must fit the slot and be allowed for the race and class, or the command is invalid.
 
 Description:
     EquipCommand implements BaseCommand and delegates the swap to the EquipmentSystem.
@@ -38,6 +38,8 @@ class EquipCommand(BaseCommand):
             return None
         key = inventory.cells[self.bag_index]
         if key is None or self.slot not in rules.content.item(key).slots:
+            return None
+        if rules.gear_rules.forbidden(player, key) is not None:
             return None
         cost = rules.stats.move_time(player)
         if not rules.equipment.equip(player, self.bag_index, self.slot):

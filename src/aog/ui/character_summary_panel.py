@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import pygame
 
+from aog.content.character_choice import CharacterChoice
 from aog.core.types import Color
 from aog.ui.constants import SUMMARY_PLATE
 from aog.ui.hud_state import HudState
@@ -64,12 +65,11 @@ class CharacterSummaryPanel:
         plate, text = SUMMARY_PLATE, self._theme.text
         progress = hud.world.player.progression
         self._theme.frames.plate(screen, plate)
-        name = hud.rules.content.classes[progress.class_key].name
-        fraction, label = self.experience(hud)
-        text.draw(
-            screen, f"Level {progress.level} {name}", (plate.x + 14, plate.y + 12), BRASS_LIGHT
-        )
-        text.draw(screen, label, (plate.right - 14, plate.y + 12), MUTED, right=True)
+        title = CharacterChoice(progress.class_key, progress.race_key).title(hud.rules.content)
+        text.draw(screen, title, (plate.x + 14, plate.y + 12), BRASS_LIGHT)
+        level = f"Level {progress.level}"
+        text.draw(screen, level, (plate.right - 14, plate.y + 12), BODY, right=True)
+        fraction, _ = self.experience(hud)
         tube = pygame.Rect(plate.x + 16, plate.y + 36, plate.w - 32, 6)
         self._theme.frames.bar(screen, tube, fraction, SAND, SAND_DEEP)
         screen.fill(GLASS_EDGE, (plate.x + 12, plate.y + 50, plate.w - 24, 2))

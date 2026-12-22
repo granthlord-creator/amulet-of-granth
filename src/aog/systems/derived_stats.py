@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    DerivedStats: Frozen set of every number the player's class, level, gear and buffs produce.
+    DerivedStats: Frozen set of every number the player's race, class, gear and buffs produce.
 
 Purpose:
     This module bundles the player's final combat numbers in one immutable record.
@@ -10,12 +10,14 @@ Purpose:
 Description:
     DerivedStats is a frozen slotted dataclass produced by StatsSystem.
     The attribute method maps the short stat keys to the matching field.
-    Procs lists the elements carried by worn gear, which combat checks on each hit.
+    Procs lists on-hit elements, and mods keeps the summed race, class and perk modifiers.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+
+from aog.systems.traits.modifiers import Modifiers
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,6 +41,11 @@ class DerivedStats:
     lifesteal: int
     thorns: int
     regen_every: int
+    crit_mult: int = 200
+    block: int = 0
+    damage_pct: int = 0
+    martial: bool = False
+    mods: Modifiers = Modifiers()
 
     def attribute(self, key: str) -> int:
         return {

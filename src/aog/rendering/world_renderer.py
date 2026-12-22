@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module is the entry point for drawing the game world each frame.
-    It layers the map, blood stains, items, entities and fog clouds in the right order.
+    It layers the map, stains, items, ground zones, entities, projectiles and fog clouds.
     The fog of war and the effect overlay are drawn by separate calls so overlays can go between.
 
 Description:
@@ -26,7 +26,9 @@ from aog.rendering.floor_item_renderer import FloorItemRenderer
 from aog.rendering.fog_cloud_renderer import FogCloudRenderer
 from aog.rendering.fog_of_war_renderer import FogOfWarRenderer
 from aog.rendering.map_surface_builder import MapSurfaceBuilder
+from aog.rendering.projectile_renderer import ProjectileRenderer
 from aog.rendering.visual_tracker import VisualTracker
+from aog.rendering.zone_renderer import ZoneRenderer
 
 
 class WorldRenderer:
@@ -42,6 +44,8 @@ class WorldRenderer:
         self._entities = entities
         self._clouds = FogCloudRenderer()
         self._fog = FogOfWarRenderer()
+        self._zones = ZoneRenderer()
+        self._projectiles = ProjectileRenderer()
         self.effects = effects
         self._map_id: int | None = None
         self._map_surface: pygame.Surface | None = None
@@ -66,7 +70,9 @@ class WorldRenderer:
         screen.blit(self.map_surface(world), offset)
         self.effects.draw_decals(screen, effects, offset)
         self._items.draw(screen, world, explored, offset, clock)
+        self._zones.draw(screen, world, offset, clock)
         self._entities.draw(screen, world, visuals, offset, clock)
+        self._projectiles.draw(screen, world, offset, clock)
         self._clouds.draw(screen, world, offset, clock)
 
     def draw_fog(

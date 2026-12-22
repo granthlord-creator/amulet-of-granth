@@ -24,6 +24,7 @@ from aog.factories.floor_populator import FloorPopulator
 from aog.factories.loot_factory import LootFactory
 from aog.factories.monster_factory import MonsterFactory
 from aog.systems.abilities.ability_registry import AbilityRegistry
+from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.combat_system import CombatSystem
 from aog.systems.death_system import DeathSystem
 from aog.systems.equip_preview import EquipPreview
@@ -35,10 +36,22 @@ from aog.systems.item_effects.item_effect_registry import ItemEffectRegistry
 from aog.systems.item_naming_system import ItemNamingSystem
 from aog.systems.item_use_system import ItemUseSystem
 from aog.systems.loot_system import LootSystem
+from aog.systems.mana.mana_system import ManaSystem
+from aog.systems.projectiles.payload_registry import PayloadRegistry
+from aog.systems.projectiles.projectile_system import ProjectileSystem
+from aog.systems.ranged.ranged_system import RangedSystem
+from aog.systems.spells.spell_registry import SpellRegistry
 from aog.systems.stat_breakdown_system import StatBreakdownSystem
 from aog.systems.stats_system import StatsSystem
 from aog.systems.status_system import StatusSystem
 from aog.systems.time_system import TimeSystem
+from aog.systems.traits.character_setup import CharacterSetup
+from aog.systems.traits.consumable_rules import ConsumableRules
+from aog.systems.traits.equipment_rules import EquipmentRules
+from aog.systems.traits.modifier_system import ModifierSystem
+from aog.systems.traits.perk_system import PerkSystem
+from aog.systems.zones.zone_effect_registry import ZoneEffectRegistry
+from aog.systems.zones.zone_system import ZoneSystem
 from aog.world.generators.level_generator import LevelGenerator
 
 
@@ -58,18 +71,37 @@ class GameRules:
     floors: FloorSystem
     items: ItemUseSystem
     abilities: AbilityRegistry
+    modifiers: ModifierSystem
+    perks: PerkSystem
+    gear_rules: EquipmentRules
+    setup: CharacterSetup
+    afflictions: AfflictionSystem
+    projectiles: ProjectileSystem
+    zones: ZoneSystem
+    spells: SpellRegistry
+    ranged: RangedSystem
+    mana: ManaSystem
     breakdown: StatBreakdownSystem
     preview: EquipPreview
 
     @classmethod
     def build(cls, content: ContentRegistry) -> GameRules:
-        stats, fov = StatsSystem(content), FovSystem()
+        modifiers = ModifierSystem(content)
+        stats, fov = StatsSystem(content, modifiers), FovSystem()
+        gear_rules = EquipmentRules(content, modifiers)
+        perks = PerkSystem(content, modifiers, stats, gear_rules)
         naming = ItemNamingSystem(content)
         loot_factory, monsters = LootFactory(content), MonsterFactory(content)
         loot = LootSystem(content, loot_factory)
-        death = DeathSystem(content, ExperienceSystem(content), loot)
+        death = DeathSystem(content, ExperienceSystem(content, perks), loot, modifiers)
         combat = CombatSystem(content, stats, death)
-        status = StatusSystem(content, stats, death, fov)
+        afflictions = AfflictionSystem(death)
+        mana = ManaSystem(stats)
+        status = StatusSystem(content, stats, death, fov, afflictions, mana)
+        projectiles = ProjectileSystem(PayloadRegistry())
+        zones = ZoneSystem(ZoneEffectRegistry())
+        spells = SpellRegistry(content, combat, stats, fov, projectiles, zones, afflictions, mana)
+        ranged = RangedSystem(content, combat, stats, projectiles, afflictions, death)
         levels = LevelGenerator(content)
         dungeon = DungeonFactory(content, levels, FloorPopulator(content, monsters, loot_factory))
         equipment = EquipmentSystem(content, stats)
@@ -84,11 +116,21 @@ class GameRules:
             levels=levels,
             combat=combat,
             status=status,
-            time=TimeSystem(stats, status, ChaseAi(combat), fov),
+            time=TimeSystem(stats, status, ChaseAi(combat, spells), fov, projectiles, zones),
             equipment=equipment,
             floors=FloorSystem(content, dungeon, fov),
-            items=ItemUseSystem(content, effects),
-            abilities=AbilityRegistry(combat, stats),
-            breakdown=StatBreakdownSystem(content, stats, naming),
+            items=ItemUseSystem(content, effects, ConsumableRules(content, modifiers)),
+            abilities=AbilityRegistry(content, combat, stats, fov),
+            modifiers=modifiers,
+            perks=perks,
+            gear_rules=gear_rules,
+            setup=CharacterSetup(content, modifiers, perks),
+            afflictions=afflictions,
+            projectiles=projectiles,
+            zones=zones,
+            spells=spells,
+            ranged=ranged,
+            mana=mana,
+            breakdown=StatBreakdownSystem(content, stats, naming, ranged),
             preview=EquipPreview(content, stats, equipment),
         )

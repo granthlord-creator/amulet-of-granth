@@ -4,18 +4,18 @@ Classes or Structs:
 
 Purpose:
     This module describes a monster kind once so each spawned monster only stores its key.
-    Speed, swing time, poison and bleed all come from here.
+    Speed, swing time, poison, bleed, element, tags and the spells it casts come from here.
     It is the Flyweight that the monster factory and combat rules read from.
 
 Description:
     MonsterTemplate is a frozen slotted dataclass filled from monsters json.
     Floor depth scaling is applied by MonsterFactory, not stored here.
-    Defaults match a normal-speed monster with ordinary swings and no status effects.
+    Defaults match a normal-speed monster with ordinary swings, no status effects and no spells.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from aog.core.types import Color
 
@@ -36,3 +36,8 @@ class MonsterTemplate:
     bleed: int = 0
     desc: str = ""
     xp: int = 1
+    element: str = ""
+    tags: tuple[str, ...] = field(default=())
+    spells: tuple[str, ...] = field(default=())
+    cast_range: int = 6
+    cast_chance: int = 60

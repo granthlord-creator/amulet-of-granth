@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    EquipmentComponent: Items worn in each of the eleven equipment slots.
+    EquipmentComponent: Items worn in each of the twelve equipment slots, ammunition included.
 
 Purpose:
     This module stores what the player is wearing.

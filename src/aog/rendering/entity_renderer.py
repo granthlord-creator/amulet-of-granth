@@ -10,7 +10,7 @@ Purpose:
 Description:
     EntityRenderer reads EntityVisual positions from the VisualTracker and sprites from the
     SpriteAtlas.
-    The player's sprite is built from the class tunic and the gear currently worn.
+    The player's sprite is built from the class tunic, the race's skin and the gear worn.
     Monsters outside the field of view are skipped.
 """
 
@@ -37,8 +37,10 @@ class EntityRenderer:
 
     def sprites_for(self, world: World, entity: Entity) -> tuple[pygame.Surface, pygame.Surface]:
         if entity.is_player:
-            tunic = world.content.classes[entity.progression.class_key].tunic
-            return self._atlas.player(dict(entity.equipment.slots), tunic)
+            progression = entity.progression
+            tunic = world.content.classes[progression.class_key].tunic
+            skin = world.content.races[progression.race_key].skin
+            return self._atlas.player(dict(entity.equipment.slots), tunic, skin)
         return self._atlas.monster(entity.monster.kind)
 
     def draw(

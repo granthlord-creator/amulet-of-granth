@@ -52,8 +52,26 @@ CONFIRM_KEYS = frozenset({pygame.K_RETURN, pygame.K_KP_ENTER})
 MENU_CONFIRM_KEYS = frozenset({pygame.K_RETURN, pygame.K_SPACE, pygame.K_KP_ENTER})
 HELP_KEYS = frozenset({pygame.K_F1, pygame.K_SLASH})
 BAG_KEYS = frozenset({pygame.K_i})
+SPELLBOOK_KEYS = frozenset({pygame.K_m})
 PEEK_KEYS = frozenset({pygame.K_TAB, pygame.K_f})
 REWIND_KEY = pygame.K_r
-ABILITY_KEYS = {pygame.K_1: "cleave", pygame.K_2: "second_wind"}
+ABILITY_KEYS = {
+    key: index
+    for index, key in enumerate(
+        (
+            pygame.K_1,
+            pygame.K_2,
+            pygame.K_3,
+            pygame.K_4,
+            pygame.K_5,
+            pygame.K_6,
+            pygame.K_7,
+            pygame.K_8,
+            pygame.K_9,
+            pygame.K_0,
+        )
+    )
+}
+PERK_KEYS = {pygame.K_1: 0, pygame.K_2: 1, pygame.K_3: 2, pygame.K_4: 3}
 REWIND_HOLD_DELAY = 0.35
 REWIND_REPEAT = 0.09

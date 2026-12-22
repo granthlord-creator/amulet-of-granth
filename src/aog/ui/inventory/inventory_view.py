@@ -25,14 +25,15 @@ from aog.ui.inventory.gear_comparison import GearComparison
 from aog.ui.inventory.inventory_bag_panel import InventoryBagPanel
 from aog.ui.inventory.inventory_cell_painter import InventoryCellPainter
 from aog.ui.inventory.inventory_controller import InventoryController
-from aog.ui.inventory.inventory_gear_panel import InventoryGearPanel
+from aog.ui.inventory.inventory_gear_panel import PORTRAIT, InventoryGearPanel
 from aog.ui.inventory.inventory_stats_panel import InventoryStatsPanel
 from aog.ui.item_describer import ItemDescriber
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import BRASS_DARK, OUTLINE, UNIT
 from aog.ui.tooltip import Tooltip
+from aog.ui.trait_lines import TraitLines
 
-STATS_TITLE_X = 640
+STATS_TITLE_X = 634
 TOOLTIP_GAP = 8
 TOOLTIP_RISE = 24
 
@@ -86,6 +87,16 @@ class InventoryView:
             if key:
                 icon = self._icons.icon(world, key, ICON_SIZE)
                 screen.blit(icon, icon.get_rect(center=mouse))
+            return
+        perk = self._bag.perks.perk_at(mouse)
+        if perk is not None:
+            lines = self._bag.perks.hint(hud, perk)
+            left = DIVIDERS_X[1] - TOOLTIP_GAP - self._tooltip.size(lines)[0]
+            self._tooltip.draw(screen, lines, (left, mouse[1] - TOOLTIP_RISE))
+            return
+        if PORTRAIT.collidepoint(mouse):
+            anchor = (DIVIDERS_X[0] + TOOLTIP_GAP, PORTRAIT.y)
+            self._tooltip.draw(screen, TraitLines.sheet(hud), anchor)
             return
         row = self._stats.row_at(mouse)
         if row is not None:

@@ -8,7 +8,7 @@ Purpose:
     Each mode handles input in its own small class.
 
 Description:
-    BasePlayMode is the abstract State, and FieldMode, InventoryMode and BlinkMode are concrete
+    BasePlayMode is the abstract State, and the field, bag, blink and spellbook modes are concrete
     States.
     The playing state picks the mode from the PlayerController's flags before each event.
     Modes return a PlayOutcome when the screen should end, otherwise None.
@@ -22,5 +22,18 @@ from aog.states.playing.modes.field_mode import FieldMode
 from aog.states.playing.modes.help_mode import HelpMode
 from aog.states.playing.modes.inventory_mode import InventoryMode
 from aog.states.playing.modes.pause_mode import PauseMode
+from aog.states.playing.modes.perk_pick_mode import PerkPickMode
+from aog.states.playing.modes.spellbook_mode import SpellbookMode
+from aog.states.playing.modes.targeting_mode import TargetingMode
 
-__all__ = ["BasePlayMode", "BlinkMode", "FieldMode", "HelpMode", "InventoryMode", "PauseMode"]
+__all__ = [
+    "BasePlayMode",
+    "BlinkMode",
+    "FieldMode",
+    "HelpMode",
+    "InventoryMode",
+    "PauseMode",
+    "PerkPickMode",
+    "SpellbookMode",
+    "TargetingMode",
+]

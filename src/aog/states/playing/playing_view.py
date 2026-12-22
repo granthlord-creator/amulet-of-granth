@@ -25,6 +25,7 @@ from aog.rendering.floor_item_renderer import FloorItemRenderer
 from aog.rendering.map_surface_builder import MapSurfaceBuilder
 from aog.rendering.peek_renderer import PeekRenderer
 from aog.rendering.screen_overlay_renderer import ScreenOverlayRenderer
+from aog.rendering.target_preview_renderer import TargetPreviewRenderer
 from aog.rendering.world_renderer import WorldRenderer
 from aog.states.playing.game_session import GameSession
 from aog.states.playing.player_controller import PlayerController
@@ -44,17 +45,27 @@ from aog.ui.inventory.inventory_view import InventoryView
 from aog.ui.message_log_panel import MessageLogPanel
 from aog.ui.notice_stack import NoticeStack
 from aog.ui.pause_menu import PauseMenu
+from aog.ui.perk_pick_overlay import PerkPickOverlay
+from aog.ui.spellbook.spellbook_view import SpellbookView
 from aog.ui.tooltip import Tooltip
 from aog.ui.turn_clock import TurnClock
 
 
 class PlayingView:
     def __init__(
-        self, services: AppServices, hotbar: Hotbar, pause: PauseMenu, peek: PeekService
+        self,
+        services: AppServices,
+        hotbar: Hotbar,
+        pause: PauseMenu,
+        peek: PeekService,
+        perks: PerkPickOverlay,
+        spellbook: SpellbookView,
     ) -> None:
         assets, theme = services.assets, services.theme
         self._hotbar = hotbar
         self.pause = pause
+        self._perks = perks
+        self._spellbook = spellbook
         self._peek = peek
         self._world = WorldRenderer(
             MapSurfaceBuilder(assets.atlas),
@@ -64,6 +75,7 @@ class PlayingView:
         )
         self._peek_ghosts = PeekRenderer(assets.atlas, theme.text)
         self._overlay = ScreenOverlayRenderer(services.cosmetic_rng)
+        self._aim = TargetPreviewRenderer(theme.text)
         tooltip = Tooltip(theme)
         self._hover = HoverInspector(tooltip, assets.describer)
         self._hud = HudPanel(theme)
@@ -85,7 +97,7 @@ class PlayingView:
         preview: FuturePreview | None,
         clock: float,
     ) -> HudState:
-        timeline = session.timeline
+        timeline, aim = session.timeline, controller.targeting
         return HudState(
             world=session.world,
             rules=session.rules,
@@ -97,6 +109,9 @@ class PlayingView:
             peek_active=controller.peek_active,
             banner_text=session.banner.text,
             banner_visible=session.banner.visible,
+            hotbar_keys=controller.hotbar_keys(),
+            aiming=aim.key if aim is not None else "",
+            aiming_label=aim.label if aim is not None else "",
             preview=preview,
             rewinding=session.impact.rewind_fx > 0,
             clock=clock,
@@ -118,6 +133,12 @@ class PlayingView:
         )
         if controller.blink_for is not None:
             self._draw_blink_target(screen, session, offset, mouse)
+        request = controller.targeting
+        if request is not None:
+            tile = session.camera.screen_to_tile(*mouse)
+            aim = controller.aim.target_preview(tile)
+            if aim is not None:
+                self._aim.draw(screen, aim, tile, offset, request.label)
         preview = self._peek.latest(session.timeline) if controller.peek_active else None
         if preview is not None:
             self._peek_ghosts.draw(screen, world, session.visuals, preview, offset)
@@ -130,7 +151,13 @@ class PlayingView:
             )
         self._world.draw_fog(screen, world, session.explored, session.timeline.revision, offset)
         self._world.draw_effects(screen, session.effects, offset)
-        covered = controller.inventory_open or controller.paused or controller.show_help
+        covered = (
+            controller.inventory_open
+            or controller.spellbook_open
+            or controller.paused
+            or controller.show_help
+            or bool(world.perk_offers)
+        )
         on_panel = any(plate.collidepoint(mouse) for plate in HUD_PLATES)
         if not covered and not on_panel and self._hotbar.slot_at(mouse) is None:
             self._hover.draw(
@@ -152,11 +179,16 @@ class PlayingView:
         self._summary.draw(screen, hud)
         self._hud.draw(screen, hud)
         self._log.draw(screen, hud.world)
-        self._prompt.draw(screen, hud)
-        self._notices.draw(screen, hud)
         self._hotbar.draw(screen, hud, mouse)
+        self._prompt.draw(screen, hud, self._hotbar.top)
+        self._notices.draw(screen, hud)
+        self._hotbar.draw_hint(screen, hud, mouse)
         if controller.inventory_open:
             self._inventory.draw(screen, hud, inventory, mouse)
+        if controller.spellbook_open:
+            self._spellbook.draw(screen, hud, mouse)
+        if hud.world.player.alive:
+            self._perks.draw(screen, hud)
         self._end.draw(screen, hud)
         if controller.paused:
             self.pause.draw(screen, hud)

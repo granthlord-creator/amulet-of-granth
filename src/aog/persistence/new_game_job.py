@@ -17,19 +17,20 @@ from __future__ import annotations
 
 from aog.concurrency.base_job import BaseJob
 from aog.concurrency.cancellation_token import CancellationToken
+from aog.content.character_choice import CharacterChoice
 from aog.persistence.timeline_serializer import TimelineSerializer
 from aog.timeline.timeline import Timeline
 
 
 class NewGameJob(BaseJob[Timeline]):
-    def __init__(self, serializer: TimelineSerializer, seed: int, class_key: str) -> None:
+    def __init__(self, serializer: TimelineSerializer, seed: int, choice: CharacterChoice) -> None:
         self._serializer = serializer
         self._seed = seed
-        self._class_key = class_key
+        self._choice = choice
 
     @property
     def key(self) -> str:
         return f"new-game-{self._seed}"
 
     def run(self, token: CancellationToken) -> Timeline:
-        return self._serializer.new_timeline(self._seed, self._class_key)
+        return self._serializer.new_timeline(self._seed, self._choice)

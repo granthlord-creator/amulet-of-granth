@@ -18,18 +18,53 @@ Follow the workflow below for each feature request.
 1. **Survey first.** Look at the existing tree under `src/aog/` (and `tests/`)
    before creating anything. Reuse the existing package, base classes, event bus
    and naming; extend rather than duplicate.
-2. **Design before code.** Briefly state to the user (a few lines):
+2. **Check the request for conflicts and gaps.** Before designing, and again
+   whenever something surfaces mid-task, apply the "Stop and ask" rule below.
+   Do not continue until the owner has answered.
+3. **Design before code.** Briefly state to the user (a few lines):
    - which folders/files you will add or change,
    - which design pattern(s) each piece uses and why,
    - what (if anything) runs off the main thread and how results come back.
-3. **Implement** in small files following the rules below.
-4. **Header check.** Run the header validator on every file you touched:
+4. **Implement** in small files following the rules below.
+5. **Header check.** Run the header validator on every file you touched:
    ```powershell
    .\.venv\Scripts\python.exe .claude\skills\aog-feature-dev\scripts\check_headers.py src tests main.py
    ```
    Fix every reported problem before finishing.
-5. **Test.** Add or update tests under `tests/` mirroring the source path, and
+6. **Test.** Add or update tests under `tests/` mirroring the source path, and
    run them with `.\.venv\Scripts\python.exe -m pytest -q` if pytest is set up.
+
+## Stop and ask — logic conflicts and missing details
+
+The owner wants to be asked, not guessed for. If what the owner described has a
+**logical conflict** or is **missing something needed** to build it correctly,
+stop the task and ask before writing (more) code.
+
+Stop when, for example:
+
+- two parts of the request contradict each other (e.g. "enemies can't see
+  invisible players" and "the boss always targets the player"),
+- the request contradicts existing game rules or code (rewind determinism,
+  an existing mechanic, data already in `src/aog/data/`),
+- a number, rule, edge case or behaviour the feature depends on is not specified
+  and has no obvious answer in the code (damage values, what happens on death,
+  stacking, interaction with rewind/peek, UI placement...),
+- the request is ambiguous enough that two reasonable readings lead to
+  different designs.
+
+How to stop:
+
+1. Halt the work at that point — do not implement a guessed version "for now".
+2. Tell the owner, briefly and concretely, what the conflict or gap is and
+   where it comes from (their words vs. other words or existing code).
+3. Ask clear, numbered questions; where helpful, offer 2–3 options with your
+   recommended one first.
+4. Wait for the answers, then resume the task from where it stopped, applying
+   them. If an answer creates a new conflict, stop and ask again.
+
+Do not stop for things with a conventional default or that the code already
+answers (naming, file placement, pattern choice) — decide those yourself and
+mention them in the design summary.
 
 ## Rule 1 — Design patterns, generously
 

@@ -26,7 +26,7 @@ BAG_ORIGIN = (880, 84)
 BAG_WIDTH = BAG_COLS * (CELL + CELL_GAP) - CELL_GAP
 FIG_SIZE = 160
 FIG_CENTER = (222, 232)
-DIVIDERS_X = (420, 858)
+DIVIDERS_X = (410, 858)
 SLOT_POS = {
     "helmet": (194, 84),
     "cape": (58, 116),
@@ -37,15 +37,15 @@ SLOT_POS = {
     "hand2": (330, 188),
     "belt": (330, 260),
     "ring2": (330, 332),
-    "armor": (158, 332),
-    "boots": (230, 332),
+    "armor": (126, 332),
+    "boots": (194, 332),
+    "ammo": (262, 332),
 }
 DOUBLE_CLICK_MS = 350
 DRAG_THRESHOLD = 5
 ICON_SIZE = 48
 DROP_ZONE = pygame.Rect(BAG_ORIGIN[0], 616, BAG_WIDTH, 60)
 HELP_LINES = (
-    "Double-click or right-click: wear, take off or use.",
-    "Drag: move an item to another place.",
-    "Wearing something takes a turn. Sorting your bag is free.",
+    "Double- or right-click: wear or use.",
+    "Drag: move it, or drop it below.",
 )
