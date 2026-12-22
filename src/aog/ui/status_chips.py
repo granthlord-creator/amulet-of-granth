@@ -42,6 +42,8 @@ BUFF_ICONS = {
     "sloth": "down",
     "might": "sword",
     "stoneskin": "shield",
+    "brace": "shield",
+    "holy_guard": "shield",
     "rage": "flame",
     "elven_grace": "boot",
     "iron_will": "shield",
@@ -86,6 +88,9 @@ class StatusChips:
         if status.poison_turns:
             label = f"Poisoned: -{status.poison} HP a turn"
             chips.append(StatusChip("drop", label, status.poison_turns, POISON))
+        if status.ward:
+            label = f"Shield: absorbs {status.ward}"
+            chips.append(StatusChip("shield", label, status.ward_turns, TIME))
         if status.bleed_turns:
             label = f"Bleeding: -{hud.rules.stats.bleed_damage(player)} HP a turn"
             chips.append(StatusChip("drop", label, status.bleed_turns, LOSS))

@@ -26,7 +26,7 @@ from aog.systems.combat_system import CombatSystem
 from aog.systems.stats_system import StatsSystem
 
 BOMB_RANGE = 7
-BOMB_BASE = 4
+BOMB_BASE = 8
 BOMB_POISON = 2
 BOMB_POISON_TURNS = 4
 
@@ -52,7 +52,7 @@ class BombAbility(BaseAbility):
         target = AbilityTargeting.nearest_visible(world, player, BOMB_RANGE)
         assert target is not None
         stats = self._stats.derive(player)
-        damage = BOMB_BASE + stats.intelligence + stats.mods.get(mk.BOMB_BONUS)
+        damage = self._stats.ability_damage(player, BOMB_BASE + stats.mods.get(mk.BOMB_BONUS))
         blast = sorted(
             (m for m in world.monsters() if m.position.distance_to(target.position) <= 1),
             key=lambda m: m.eid,

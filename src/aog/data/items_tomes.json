@@ -12,7 +12,7 @@
   "teaches": "blood_lance",
   "min_floor": 1,
   "weight": 1.5,
-  "desc": "Teaches Blood Lance: Hurl a lance of your own blood. It heals you for half the damage it deals."
+  "desc": "Teaches Blood Lance: Hurl a lance of your own blood. It heals you for a little of the damage it deals."
  },
  {
   "key": "tome_sanguine_siphon",
@@ -27,7 +27,7 @@
   "teaches": "sanguine_siphon",
   "min_floor": 1,
   "weight": 1.5,
-  "desc": "Teaches Sanguine Siphon: Tear the life out of an enemy and drink all of it."
+  "desc": "Teaches Sanguine Siphon: Tear the life out of an enemy and drink a quarter of it."
  },
  {
   "key": "tome_blood_offering",
@@ -72,7 +72,7 @@
   "teaches": "exsanguinate",
   "min_floor": 3,
   "weight": 1.0,
-  "desc": "Teaches Exsanguinate: Blood bursts from every enemy within 2 tiles, and you heal for each one hit."
+  "desc": "Teaches Exsanguinate: Blood bursts from every enemy within 2 tiles, and you heal a little for each one hit."
  },
  {
   "key": "tome_crimson_pact",
@@ -102,7 +102,7 @@
   "teaches": "blood_feast",
   "min_floor": 6,
   "weight": 0.6,
-  "desc": "Teaches Blood Feast: A 3x3 area of enemies is wrung dry, healing you for half the damage."
+  "desc": "Teaches Blood Feast: A 3x3 area of enemies is wrung dry, healing you for a little of the damage."
  },
  {
   "key": "tome_venom_bolt",
@@ -267,7 +267,7 @@
   "teaches": "mountain_heart",
   "min_floor": 3,
   "weight": 1.0,
-  "desc": "Teaches Mountain Heart: Heal and gain +6 Vitality and faster regeneration for 20 turns."
+  "desc": "Teaches Mountain Heart: The mountain guards you: +3 defense and a shield that absorbs at least 8 damage."
  },
  {
   "key": "tome_granite_form",
@@ -672,7 +672,7 @@
   "teaches": "hellblood",
   "min_floor": 6,
   "weight": 0.15,
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Hellblood: Your blood ignites inside an enemy: huge fire damage that heals you."
+  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Hellblood: Your blood ignites inside an enemy: huge fire damage that heals you slightly."
  },
  {
   "key": "tome_plague_blood",
@@ -687,7 +687,7 @@
   "teaches": "plague_blood",
   "min_floor": 6,
   "weight": 0.15,
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Plague Blood: A bolt of tainted blood: heavy stacking poison, and it drinks for you."
+  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Plague Blood: A bolt of tainted blood: heavy stacking poison, and it drinks a little for you."
  },
  {
   "key": "tome_frozen_heart",
@@ -702,7 +702,7 @@
   "teaches": "frozen_heart",
   "min_floor": 6,
   "weight": 0.15,
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Frozen Heart: Your blood turns to ice: enemies within 2 tiles freeze often, and each heals you."
+  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Frozen Heart: Your blood turns to ice: enemies within 2 tiles freeze often, and each heals you a little."
  },
  {
   "key": "tome_crimson_storm",
@@ -717,7 +717,7 @@
   "teaches": "crimson_storm",
   "min_floor": 6,
   "weight": 0.15,
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Crimson Storm: Blood lightning chains through 4 enemies and heals you from each."
+  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Crimson Storm: Blood lightning chains through 4 enemies and heals you a little from each."
  },
  {
   "key": "tome_sanguine_gale",
@@ -732,7 +732,7 @@
   "teaches": "sanguine_gale",
   "min_floor": 6,
   "weight": 0.15,
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Sanguine Gale: A red wind tears through a line of enemies, throwing them back and draining them."
+  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Sanguine Gale: A red wind tears through a line of enemies, throwing them back and draining them a little."
  },
  {
   "key": "tome_bloodstone_skin",
@@ -747,7 +747,7 @@
   "teaches": "bloodstone_skin",
   "min_floor": 6,
   "weight": 0.15,
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Bloodstone Skin: Pay in blood for +8 defense, thorns and 15% lifesteal for 12 turns."
+  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Bloodstone Skin: Pay in blood for +8 defense, thorns and 4% lifesteal for 12 turns."
  },
  {
   "key": "tome_toxic_pyre",

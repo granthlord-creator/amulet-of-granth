@@ -36,6 +36,7 @@ class GameMap:
         self.variant = np.zeros((width, height), dtype=np.int8)
         self.decor = np.zeros((width, height), dtype=np.int8)
         self.layout = ""
+        self.theme = ""
         self.stairs_down: Point | None = None
         self.stairs_up: Point | None = None
         self.start: Point = (0, 0)

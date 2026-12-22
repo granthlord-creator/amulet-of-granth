@@ -48,5 +48,5 @@ def test_two_handed_weapon_frees_off_hand(kit):
     assert kit.step(tl, "equip", 0, "hand1") is not None
     player = tl.world.player
     assert player.equipment.slots["hand1"] == "greatsword" and "hand2" not in player.equipment
-    assert "buckler" in player.inventory.cells and "rusty_sword" in player.inventory.cells
+    assert "wooden_shield" in player.inventory.cells and "rusty_sword" in player.inventory.cells
     assert kit.rules.stats.derive(player).attack_time == 150

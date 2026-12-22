@@ -41,3 +41,4 @@ class MonsterTemplate:
     spells: tuple[str, ...] = field(default=())
     cast_range: int = 6
     cast_chance: int = 60
+    perception: int = 50

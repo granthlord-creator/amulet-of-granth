@@ -31,15 +31,13 @@ class FeatureScatterer:
     ) -> None:
         tiles = game_map.tiles
         reserved = set(game_map.loot_spots) | set(game_map.monster_spots)
-        for x in range(2, game_map.width - 2):
-            for y in range(2, game_map.height - 2):
-                if tiles[x, y] != TileType.FLOOR:
-                    continue
-                if (
-                    rng.random() < density
-                    and (x, y) not in reserved
-                    and np.all(tiles[x - 1 : x + 2, y - 1 : y + 2] == TileType.FLOOR)
-                ):
-                    tiles[x, y] = TileType.OBSTACLE
-                elif game_map.decor[x, y] == DecorType.NONE and rng.random() < biome.decor_density:
-                    game_map.decor[x, y] = rng.choice(biome.decor)
+        inner = tiles[2 : game_map.width - 2, 2 : game_map.height - 2]
+        for x, y in (np.argwhere(inner == TileType.FLOOR) + 2).tolist():
+            if (
+                rng.random() < density
+                and (x, y) not in reserved
+                and np.all(tiles[x - 1 : x + 2, y - 1 : y + 2] == TileType.FLOOR)
+            ):
+                tiles[x, y] = TileType.OBSTACLE
+            elif game_map.decor[x, y] == DecorType.NONE and rng.random() < biome.decor_density:
+                game_map.decor[x, y] = rng.choice(biome.decor)

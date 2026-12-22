@@ -47,21 +47,22 @@ COLUMNS = (
     (MAGIC, "Magic", 798),
 )
 ATTRIBUTE_HINTS = {
-    "str": "Every 2 points add 1 damage.",
+    "str": "Each point makes weapons hit 3% harder, every 8 add 1.",
     "vit": "Each point adds 2 health.",
-    "dex": "Each point adds 1% crit and 1.5% dodge.",
-    "int": "Each point adds 3 mana, every 2 add 1 elemental damage.",
+    "dex": "Each point adds 1% crit, 1.5% dodge, 1 stealth and 3% bow damage.",
+    "int": "Each point adds 3 mana and 5% spell and ability damage.",
     "spd": "10 is normal. Higher means you act more often.",
 }
 COMBAT_ROWS: tuple[tuple[str, str, str, tuple[int, int, int], str], ...] = (
     ("max_hp", "heart", "Health", LOSS, "2 per Vitality"),
     ("max_mana", "gem", "Mana", MANA_TEXT, "3 per Intelligence"),
-    ("damage", "sword", "Damage", BODY, "Weapon + half Strength"),
+    ("damage", "sword", "Damage", BODY, "Weapon, raised by Strength"),
     ("shot", "bow", "Shot damage", BODY, "Bow, ammo and Dexterity"),
-    ("elemental", "flame", "Elemental", SOURCE_COLORS[MAGIC], "Gear + half Intelligence"),
+    ("elemental", "flame", "Elemental", SOURCE_COLORS[MAGIC], "Only from gear"),
     ("defense", "shield", "Defense", TIME, "Off every hit you take"),
     ("crit", "star", "Crit", SAND, "Hits much harder"),
     ("dodge", "boot", "Dodge", BRASS_LIGHT, "Avoids a hit fully"),
+    ("stealth", "cloak", "Stealth", MUTED, "Harder to notice"),
     ("attack_time", "clock", "Swing time", MUTED, "Lower is faster"),
     ("max_sand", "sand", "Sands", SAND, "Turns you can rewind"),
 )

@@ -22,7 +22,6 @@ from aog.ecs.projectile import Projectile
 from aog.ecs.world import World
 from aog.events.attack_hit_event import AttackHitEvent
 from aog.systems.combat_system import CombatSystem
-from aog.systems.constants import BLOODLUST_HEAL_PCT
 from aog.systems.death_system import DeathSystem
 from aog.systems.ranged.ammo_effects import AmmoEffects
 from aog.systems.stats_system import StatsSystem
@@ -70,12 +69,9 @@ class RangedHitResolver:
         world.log(
             f"Your {missile} hits the {target.name} for {damage}{' CRIT!' if crit else ''}{notes}."
         )
-        if stats.lifesteal:
-            self._combat.heal(player, max(1, damage * stats.lifesteal // 100), events)
+        self._combat.leech(player, stats, damage, events)
         self._effects.on_hit(world, player, target, ammo, damage, events)
         if target.health.hp <= 0 and target.alive:
             self._death.kill(world, target, events)
-            if "bloodlust" in player.status.buffs:
-                max_hp = self._stats.max_hp(player)
-                self._combat.heal(player, max(1, max_hp * BLOODLUST_HEAL_PCT // 100), events)
+            self._combat.feed_bloodlust(player)
         return damage

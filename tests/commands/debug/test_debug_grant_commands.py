@@ -89,7 +89,7 @@ def test_equip_puts_item_in_first_allowed_slot_and_stashes_old_gear(kit):
     player = tl.world.player
     assert step(tl, "debug_equip", "greatsword", "") is not None
     assert player.equipment.slots["hand1"] == "greatsword" and "hand2" not in player.equipment
-    assert "rusty_sword" in player.inventory.cells and "buckler" in player.inventory.cells
+    assert "rusty_sword" in player.inventory.cells and "wooden_shield" in player.inventory.cells
     template = kit.content.item("leather_boots")
     assert step(tl, "debug_equip", "leather_boots", template.slots[0]) is not None
     assert step(tl, "debug_equip", "leather_boots", "hand1") is None

@@ -52,6 +52,7 @@ class StatusSystem(BaseSystem):
         for key in world.cooldowns:
             world.cooldowns[key] = max(0, world.cooldowns[key] - 1)
         self._tick_buffs(world, player)
+        self._tick_ward(world, player)
         self._tick_fog(world)
         for monster in world.monsters():
             self._tick_monster_buffs(monster)
@@ -79,6 +80,16 @@ class StatusSystem(BaseSystem):
             if buffs[key] <= 0:
                 del buffs[key]
                 world.log(f"You are no longer {BUFFS[key].display_name.lower()}.")
+
+    @staticmethod
+    def _tick_ward(world: World, player: Entity) -> None:
+        status = player.status
+        if status.ward_turns <= 0:
+            return
+        status.ward_turns -= 1
+        if status.ward_turns == 0:
+            status.clear_ward()
+            world.log("Your shield fades.")
 
     @staticmethod
     def _tick_monster_buffs(monster: Entity) -> None:

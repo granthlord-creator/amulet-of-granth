@@ -24,7 +24,7 @@ from aog.rendering.constants import TILE
 from aog.systems.game_rules import GameRules
 from aog.ui.item_describer import ItemDescriber
 from aog.ui.theme.constants import BODY as WHITE
-from aog.ui.theme.constants import BRASS_LIGHT, LOSS
+from aog.ui.theme.constants import BRASS_LIGHT, GAIN, LOSS
 from aog.ui.theme.constants import MUTED as GREY
 from aog.ui.tooltip import Line, Tooltip
 from aog.world.tile_type import TileType
@@ -83,6 +83,11 @@ class HoverInspector:
                 WHITE,
             ),
         ]
+        if monster.awareness.aware:
+            lines.append(("It has noticed you", LOSS))
+        else:
+            chance = round(rules.stealth.notice_chance(world, monster))
+            lines.append((f"Unaware of you: {chance}% a turn to notice", GAIN))
         if template.desc:
             lines.append((template.desc, GREY))
         return lines

@@ -45,6 +45,7 @@ from aog.systems.constants import (
     MONSTER_SLOW_PCT,
     STONESKIN_DEFENSE,
 )
+from aog.systems.damage_scaling import DamageScaling
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.traits.gear_profile import GearProfile
 from aog.systems.traits.modifier_system import ModifierSystem
@@ -60,7 +61,7 @@ class StatsSystem(BaseSystem):
         assert player.progression is not None and player.equipment is not None
         normal_speed = self._content.progression.normal_speed
         stats = dict(player.progression.stats)
-        defense = max_hp = elemental = sand = lifesteal = thorns = regen = 0
+        defense = max_hp = elemental = sand = lifesteal = thorns = regen = stealth = 0
         weapons: list[tuple[int, int]] = []
         procs: list[str] = []
         mods = self.modifiers.of(player)
@@ -70,6 +71,7 @@ class StatsSystem(BaseSystem):
             parsed = ItemKey.parse(key)
             element = parsed.element or item.element
             lifesteal += item.lifesteal
+            stealth += item.stealth
             thorns += item.thorns
             regen += item.regen
             for stat, value in item.stats.items():
@@ -112,7 +114,7 @@ class StatsSystem(BaseSystem):
         if "might" in buffs:
             weapon += MIGHT_DAMAGE
         strength, vit, dex, intel = (max(0, stats.get(s, 0)) for s in ("str", "vit", "dex", "int"))
-        phys = traits.two_hand_damage(weapon + strength // 2)
+        phys = traits.two_hand_damage(DamageScaling.melee(weapon, strength))
         hp_per_level = self._content.progression.hp_per_level
         base_hp = BASE_HP + HP_PER_VIT * vit + hp_per_level * (player.progression.level - 1)
         return DerivedStats(
@@ -126,7 +128,7 @@ class StatsSystem(BaseSystem):
             attack_time=attack_time,
             phys_min=phys,
             phys_max=phys + 2,
-            elemental=intel // 2 + elemental + traits.elemental(),
+            elemental=traits.elemental(elemental),
             defense=defense + traits.defense(),
             crit=min(MAX_CRIT, BASE_CRIT + dex + traits.crit()),
             dodge=traits.dodge(min(MAX_DODGE, dex * 3 // 2)),
@@ -139,6 +141,7 @@ class StatsSystem(BaseSystem):
             block=traits.block(),
             damage_pct=traits.damage_pct() + damage_pct,
             martial=traits.martial,
+            stealth=traits.stealth(dex, stealth),
             mods=mods,
         )
 
@@ -152,6 +155,17 @@ class StatsSystem(BaseSystem):
         intelligence = self.derive(entity).intelligence
         level = entity.progression.level
         return BASE_MANA + MANA_PER_INT * intelligence + MANA_PER_LEVEL * (level - 1)
+
+    def ability_damage(self, player: Entity, power: int) -> int:
+        """An ability's base power raised by Intelligence, level and elemental talents."""
+        return max(1, power * self.ability_pct(player) // 100)
+
+    def ability_pct(self, player: Entity) -> int:
+        assert player.progression is not None
+        stats = self.derive(player)
+        return DamageScaling.ability_pct(
+            stats.intelligence, player.progression.level, stats.mods.get(mk.ELEMENTAL_PCT)
+        )
 
     def defense(self, entity: Entity) -> int:
         return self.derive(entity).defense if entity.is_player else entity.combat.base_defense

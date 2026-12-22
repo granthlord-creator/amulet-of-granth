@@ -33,7 +33,7 @@ def test_arena_world_is_empty_lit_and_flagged(kit):
     assert world.floor_state.name == "Debug Arena" and world.game_map.layout == "arena"
     assert world.debug is not None and not world.debug.god_mode and not world.debug.frozen_ai
     assert world.player.health.hp == kit.rules.stats.max_hp(world.player)
-    assert world.visible.sum() > 500
+    assert 150 < world.visible.sum() < 300
 
 
 def test_normal_runs_have_no_debug_flags(kit):

@@ -52,15 +52,21 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Scrolls and potions.** You don't know what a scroll or potion does until you try it: each run they have random labels and colours ("Scroll labelled ZELGO MER", "Murky Potion"). Once you use one, you know that kind for the rest of the run. A Scroll of Identify tells you what one item is without using it. Some potions are bad for you! Scrolls: Enchant Weapon, Enchant Armor, Enchantment (gives your weapon Fire, Frost, Venom or Storm), Noise, Fog, Identify, Teleportation and Blink. Potions: Healing, Purity, Haste, Might, Stoneskin, Fortitude, Poison and Sloth.
 
-**Spells.** Read a tome to learn its spell. Most spells cost mana (the blue bar), blood spells cost health, and the price stands under each hotbar icon. You can know many spells and keep 8 on the hotbar.
+**Spells.** Read a tome to learn its spell. Most spells cost mana (the blue bar), blood spells cost health, and the price stands under each hotbar icon. Each spell needs some Intelligence (4, 8 or 12 by tier): below that you can still try, but every missing point and every heavy piece of armour adds a chance that the spell fizzles and wastes the turn. You can know many spells and keep 8 on the hotbar.
 
 **Bows and crossbows.** Wear one with arrows or bolts in the Ammo slot, then press Space to aim and again to shoot the nearest enemy.
+
+**Damage.** Damage comes from gear and abilities. Strength raises melee damage by a share (plus a tiny flat amount), Dexterity raises bow damage, and Intelligence raises spell and ability damage.
+
+**Sneaking.** Monsters start out unaware, shown by a closed eye. Each turn they may notice you, depending on your Stealth, how close you are and how alert that kind of monster is (dogs are sharp, skeletons are dull). Rogues backstab unaware enemies, and heavy armour is loud.
+
+**Sight and shots.** You see about 8 tiles. Enemy arrows and spells hang in the air for one action before they fly: red tiles are hit next turn, orange ones later, so step aside. The minimap shows explored ground, stairs you have found and enemies in sight.
 
 **Levels.** Killing monsters gives experience. Each level gives you +2 Max HP and +1 to an attribute (Warriors grow Strength and Vitality, Rogues mostly Dexterity). The cap is level 30, and anything past level 23 takes an enormous amount of experience.
 
 **Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). The watch in the top left steps once per turn and runs backwards when you rewind; while you peek it shows extra hands for the turns ahead. Rewinding one turn (R) costs one Sand, and Sands refill the first time you reach each floor. Some rare late-game items give you more. Peeking is free: hold Tab and ghostly outlines show where each monster will be, one turn ahead for each Sand you hold.
 
-**The Ashen Halls.** Fight down 10 floors, with more monsters on every floor. Rats and goblins come first, then ash cultists, then skeletons near the bottom. Clear floor 10 to win. Every floor looks different: chambers, mazes, caverns, a ruined town, great pillared halls. Floors stay exactly as you left them, so you can go back up.
+**The Ashen Halls.** Fight down 10 floors, with more monsters on every floor. Rats and goblins come first, then ash cultists, then skeletons near the bottom. Clear floor 10 to win. Most floors mix several styles, such as a cave that opens into a pillared hall or a court with a small maze inside. Floors stay exactly as you left them, so you can go back up.
 
 **Watch out for:** the **Deathadder**, a fast snake whose poison stacks with every bite, and **The Hunter**, a slow giant whose serrated blade makes you bleed a share of your max health each turn. He brings fast hunting dogs.
 
@@ -76,10 +82,10 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 - 8 scrolls and 8 potions, unidentified until you use or identify them.
 - Experience levels (cap 30), auto-explore and auto-attack.
 - Inventory and character sheet with drag and drop and double-click.
-- The Ashen Halls: 10 procedurally generated floors with 8 layout styles (DCSS-inspired), themed set-pieces, and up and down stairs. Floors persist.
+- The Ashen Halls: 10 procedurally generated floors built from 8 layout styles and 7 kinds of region that mix on one floor, themed set-pieces, and up and down stairs. Floors persist.
 - A Speed stat and weapon swing speeds, with an energy-based turn system.
 - Poison and bleeding, the Deathadder, The Hunter and hunting dogs.
-- You see everything except what's behind walls and pillars.
+- Limited sight, stealth, a minimap and warnings for incoming shots.
 - Random loot (better deeper down, sometimes dropped by monsters) plus fixed uniques: the Warden's Horned Helm on floor 5 and the Chronomancer's Hourglass on floor 8.
 - Hit feedback: freeze-frames, screen shake, white flashes, knockback, blood and spark particles, pop-up damage numbers and crits.
 
@@ -103,7 +109,7 @@ All code lives in the `aog` package under `src/`; `main.py` only reads the comma
 | `src/aog/data/` | Classes, floors, biomes, vaults, monsters, items and progression as JSON. Add content here. |
 | `src/aog/content/` | Frozen templates for that data and the `ContentRegistry` that holds them. |
 | `src/aog/factories/` | Loading content, and building worlds, players, monsters, loot and floors from it. |
-| `src/aog/world/` | The map, tile types and the level generator with its 8 layout strategies, vaults, obstacles and stairs. |
+| `src/aog/world/` | The map, tile types and the level generator with its 8 layout strategies, mixed regions, vaults, obstacles and stairs. |
 | `src/aog/ecs/`, `src/aog/components/` | Entities as plain data components, and the `World` that holds a run's state. |
 | `src/aog/systems/` | Rules: stats, speed and time, combat, status effects, equipment, items, abilities, floors, FOV. No rendering. |
 | `src/aog/commands/` | Every player action as a replayable, undoable command. |

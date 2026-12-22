@@ -45,11 +45,12 @@ RULES = (
     ("star", SAND, "Aiming: click a target, or Space for the nearest. Right-click or Esc cancels."),
     ("book", SAND, "Read tomes to learn spells. You pick a perk every 3 levels."),
     ("boot", SAND, "Mouse: click to walk, attack or pick up. Point at things to learn about them."),
+    ("cloak", SAND, "Closed eye: an enemy has not seen you. Red tiles: a shot flies there next."),
     ("heart", LOSS, "Death is final once your Sands are gone. It deletes your save."),
 )
 COLUMN_X = (WINDOW.x + 50, WINDOW.x + 580)
 TOP = WINDOW.y + 86
-ROW = 34
+ROW = 32
 LABEL_X = 130
 
 
@@ -73,7 +74,7 @@ class HelpOverlay:
         self._theme.frames.divider(screen, WINDOW.x + 50, y, WINDOW.w - 100)
         text.draw(screen, "Good to know", (COLUMN_X[0], y + 18), BRASS_LIGHT)
         for i, (icon, color, rule) in enumerate(RULES):
-            row_y = y + 48 + i * 30
+            row_y = y + 46 + i * 28
             self._theme.icons.draw(screen, icon, color, (COLUMN_X[0], row_y - 4))
             text.draw(screen, rule, (COLUMN_X[0] + 34, row_y), BODY)
         text.draw(

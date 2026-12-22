@@ -21,10 +21,12 @@ from aog.content.item_template import ItemTemplate
 from aog.core.item_key import ItemKey
 from aog.ecs.world import World
 from aog.systems.item_naming_system import ItemNamingSystem
+from aog.systems.spells.spell_failure import SpellFailure
 from aog.ui.ranged_item_lines import RangedItemLines
 from aog.ui.theme.constants import BODY as WHITE
 from aog.ui.theme.constants import GAIN as STAT_GAIN
 from aog.ui.theme.constants import LOSS as STAT_LOSS
+from aog.ui.theme.constants import MANA_TEXT
 from aog.ui.theme.constants import MUTED as GREY
 from aog.ui.theme.constants import SAND as GOLD
 from aog.ui.theme.constants import SOURCE_COLORS
@@ -69,6 +71,9 @@ class ItemDescriber:
         lines: list[Line] = [(self._naming.name(world, key), WHITE)]
         if self._naming.is_known(world, key):
             lines.append((item.desc, GREY))
+            if item.teaches:
+                need = SpellFailure.needed(self._content.spells[item.teaches])
+                lines.append((f"Needs {need} Intelligence to cast safely", MANA_TEXT))
         else:
             lines += [
                 (f"Unknown {item.kind}. {verb.title()} it to find out what it does,", GREY),
@@ -129,6 +134,8 @@ class ItemDescriber:
                         STAT_GAIN if value > 0 else STAT_LOSS,
                     )
                 )
+        if item.stealth:
+            lines.append((f"{item.stealth:+d} Stealth", STAT_GAIN))
         if item.sand:
             lines.append((f"+{item.sand} Sands of Time", CYAN))
         if item.lifesteal:
@@ -141,6 +148,8 @@ class ItemDescriber:
             )
         if item.desc and (item.is_launcher or item.is_ammo):
             lines.append((item.desc, GREY))
+        if item.starter:
+            lines.append(("Plain starting gear", GREY))
         if item.unique:
             lines.append(("Unique", GOLD))
         elif item.rare:

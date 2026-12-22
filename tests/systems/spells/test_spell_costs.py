@@ -86,6 +86,8 @@ def test_fire_arrow_needs_a_bow(kit):
         assert spells.unavailable(world, world.player, "fire_arrow", tile) == "Needs a bow"
         world.player.equipment.slots["hand1"] = "test_bow"
         assert spells.unavailable(world, world.player, "fire_arrow", tile) is None
+        world.player.progression.stats["int"] = 20
+        world.player.equipment.slots.pop("armor", None)
         hunter = world.blocker_at(*tile)
         assert kit.perform(world, "cast", "fire_arrow", *tile) is not None
         assert hunter.health.hp < hunter.health.base_max_hp

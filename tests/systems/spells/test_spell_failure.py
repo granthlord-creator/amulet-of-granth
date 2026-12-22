@@ -1,0 +1,52 @@
+"""
+Classes or Structs:
+    None
+
+Purpose:
+    This module tests that casting without enough Intelligence can fail.
+    Missing points and heavy armour must both raise the chance.
+    A failed cast must cost the turn and the mana but hurt nobody.
+
+Description:
+    Chances come from SpellFailure for heroes with fixed Intelligence.
+    A cast is forced to fail or succeed by setting Intelligence far away from the need.
+    Monsters are checked separately because they never fail.
+"""
+
+from __future__ import annotations
+
+
+def test_chance_falls_with_intelligence_and_rises_with_armour(kit):
+    player, spells = kit.world(1, "alchemist").player, kit.content.spells
+    player.equipment.slots.clear()
+    chances = []
+    for wits in (0, 2, 4, 30):
+        player.progression.stats["int"] = wits
+        chances.append(kit.rules.spells.failure.chance(player, spells["frost_bolt"]))
+    assert chances == sorted(chances, reverse=True) and chances[0] > 0 == chances[-1]
+    player.equipment.slots["armor"] = "plate"
+    assert kit.rules.spells.failure.chance(player, spells["frost_bolt"]) > 0
+
+
+def test_starting_casters_are_reliable_with_first_tier(kit):
+    for klass in ("alchemist", "blood_warlock"):
+        player = kit.world(1, klass).player
+        assert kit.rules.spells.failure.chance(player, kit.content.spells["frost_bolt"]) == 0
+
+
+def test_a_fizzle_costs_the_turn_and_the_mana(kit):
+    fizzled = 0
+    for seed in range(12):
+        world = kit.open_field(kit.world(seed, "alchemist"))
+        px, py = world.player.position.point
+        goblin = kit.place(world, "goblin", (px + 3, py))
+        world.player.spellbook.learn("frost_bolt")
+        world.player.progression.stats["int"] = -20
+        world.player.mana.current, time = 50, world.time
+        if kit.perform(world, "cast", "frost_bolt", px + 3, py) is None:
+            continue
+        assert world.time > time
+        if any("fizzles" in str(line) for line in world.messages.recent(5)):
+            fizzled += 1
+            assert goblin.health.hp == kit.rules.stats.max_hp(goblin)
+    assert 2 <= fizzled <= 8

@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 from aog.core.base_event import BaseEvent
+from aog.core.constants import TICK
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.status_applied_event import StatusAppliedEvent
@@ -46,4 +47,10 @@ class SelfBuffAbility(BaseAbility):
         player.status.buffs[spec.buff] = max(turns, player.status.buffs.get(spec.buff, 0))
         events.append(StatusAppliedEvent(player.eid, spec.buff, turns))
         world.log(spec.message)
+        if spec.channelled:
+            return TICK * spec.time_turns
         return self._stats.move_time(player) * spec.time_turns
+
+    def finish(self, world: World, player: Entity) -> None:
+        if self._spec.channelled:
+            player.status.buffs.pop(self._spec.buff, None)

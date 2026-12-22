@@ -34,6 +34,7 @@ class Projectile:
     style: str = "bolt"
     index: int = -1
     budget: int = 0
+    held: bool = False
     hit_eids: list[int] = field(default_factory=list)
     data: dict[str, int | str] = field(default_factory=dict)
 

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from aog.core.constants import TICK
 from aog.systems.projectiles import BaseProjectilePayload, PayloadRegistry, ProjectileSystem
+from aog.systems.projectiles.threat_forecast import ThreatForecast
 from aog.world.line_of_fire import LineOfFire
 
 
@@ -89,4 +90,24 @@ def test_monster_shots_pass_through_other_monsters(kit):
     path = LineOfFire.trace(world.game_map, shooter.position.point, (px, py), 8)
     system.launch(world, shooter, "test", path, 10, [])
     system.advance(world, TICK, [])
+    assert payload.hits == []
+    system.release(world)
+    system.advance(world, TICK, [])
     assert payload.hits == [world.player.eid]
+
+
+def test_forecast_shows_the_coming_tiles_and_a_sidestep_dodges(kit):
+    world, payload, system = setup(kit)
+    px, py = world.player.position.point
+    shooter = kit.place(world, "goblin", (px + 6, py))
+    path = LineOfFire.trace(world.game_map, shooter.position.point, (px, py), 8)
+    shot = system.launch(world, shooter, "test", path, 4, [])
+    forecast = ThreatForecast.of(world, shot, TICK)
+    assert forecast.soon == tuple((px + d, py) for d in (5, 4, 3, 2))
+    assert (px, py) in forecast.later and ThreatForecast.hostile(world) == [shot]
+    system.release(world)
+    system.advance(world, TICK, [])
+    assert shot.point == forecast.soon[-1]
+    world.player.position.move_to(px, py + 1)
+    system.advance(world, 3 * TICK, [])
+    assert payload.hits == []

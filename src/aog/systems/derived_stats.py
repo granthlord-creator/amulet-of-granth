@@ -45,6 +45,7 @@ class DerivedStats:
     block: int = 0
     damage_pct: int = 0
     martial: bool = False
+    stealth: int = 0
     mods: Modifiers = Modifiers()
 
     def attribute(self, key: str) -> int:

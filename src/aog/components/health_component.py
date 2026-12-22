@@ -22,3 +22,4 @@ from dataclasses import dataclass
 class HealthComponent:
     hp: int
     base_max_hp: int
+    leech: int = 0

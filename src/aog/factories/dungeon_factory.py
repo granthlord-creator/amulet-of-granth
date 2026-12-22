@@ -42,7 +42,8 @@ class DungeonFactory:
                 rng, biome_index, number, up=number > 1, down=number < content.last_floor
             )
             biome = content.biomes[biome_index]
-            floor_state = FloorState(game_map, biome.layout_names.get(game_map.layout, biome.name))
+            style = game_map.theme or game_map.layout
+            floor_state = FloorState(game_map, biome.layout_names.get(style, biome.name))
             self._populator.populate(floor_state, number, spec, rng)
             built[number] = floor_state
         return built

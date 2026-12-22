@@ -16,8 +16,11 @@ Description:
 from __future__ import annotations
 
 SCALE_BASE = 100
-SCALE_PER_INT = 5
-SCALE_PER_LEVEL = 3
+TIER_INTELLIGENCE: dict[int, int] = {1: 4, 2: 8, 3: 12}
+FAIL_PCT_PER_POINT = 8
+FAIL_PCT_PER_HEAVY = 6
+MAX_FAIL_PCT = 95
+FIZZLE = "fizzle"
 MONSTER_SCALE_PER_FLOOR = 8
 DUO_UNLOCK_KNOWN = 2
 MONSTER_COOLDOWN_PREFIX = "cd_"

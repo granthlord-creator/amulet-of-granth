@@ -21,7 +21,7 @@ from aog.world.generators.caves_layout_generator import CavesLayoutGenerator
 from aog.world.generators.city_layout_generator import CityLayoutGenerator
 from aog.world.generators.cross_layout_generator import CrossLayoutGenerator
 from aog.world.generators.hall_layout_generator import HallLayoutGenerator
-from aog.world.generators.maze_layout_generator import MazeLayoutGenerator
+from aog.world.generators.mosaic_layout_generator import MosaicLayoutGenerator
 from aog.world.generators.roguey_layout_generator import RogueyLayoutGenerator
 from aog.world.generators.rooms_layout_generator import RoomsLayoutGenerator
 from aog.world.generators.tunnels_layout_generator import TunnelsLayoutGenerator
@@ -31,7 +31,7 @@ class LayoutRegistry:
     def __init__(self) -> None:
         generators: list[BaseLayoutGenerator] = [
             RoomsLayoutGenerator(),
-            MazeLayoutGenerator(),
+            MosaicLayoutGenerator(),
             RogueyLayoutGenerator(),
             CavesLayoutGenerator(),
             TunnelsLayoutGenerator(),

@@ -22,6 +22,7 @@ from aog.commands.move_command import MoveCommand
 from aog.core.types import Point
 from aog.rendering.constants import GOLD, GREY, RED
 from aog.states.playing.game_session import GameSession
+from aog.systems.projectiles.threat_forecast import ThreatForecast
 
 EXPLORE_STEP_TIME = 0.02
 EXPLORE_STEPS_PER_FRAME = 3
@@ -99,7 +100,10 @@ class AutoPilot:
             return
         hp, floor = world.player.health.hp, world.floor
         moved = session.act(MoveCommand(*decision.direction))
-        if not moved or session.world.player.health.hp < hp or session.world.floor != floor:
+        world = session.world
+        incoming = bool(ThreatForecast.hostile(world))
+        hurt = world.player.health.hp < hp
+        if not moved or incoming or hurt or world.floor != floor:
             self.exploring = False
 
     def _walk_step(self) -> None:
@@ -118,5 +122,6 @@ class AutoPilot:
             m.awareness.aware and m.position.distance_to(player.position) <= DANGER_RANGE
             for m in session.world.monsters()
         )
-        if near or player.health.hp < hp:
+        incoming = bool(ThreatForecast.hostile(session.world))
+        if near or incoming or player.health.hp < hp:
             self.path.clear()

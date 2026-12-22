@@ -44,6 +44,7 @@ from aog.systems.spells.spell_registry import SpellRegistry
 from aog.systems.stat_breakdown_system import StatBreakdownSystem
 from aog.systems.stats_system import StatsSystem
 from aog.systems.status_system import StatusSystem
+from aog.systems.stealth_system import StealthSystem
 from aog.systems.time_system import TimeSystem
 from aog.systems.traits.character_setup import CharacterSetup
 from aog.systems.traits.consumable_rules import ConsumableRules
@@ -82,6 +83,7 @@ class GameRules:
     ranged: RangedSystem
     mana: ManaSystem
     breakdown: StatBreakdownSystem
+    stealth: StealthSystem
     preview: EquipPreview
 
     @classmethod
@@ -105,6 +107,8 @@ class GameRules:
         levels = LevelGenerator(content)
         dungeon = DungeonFactory(content, levels, FloorPopulator(content, monsters, loot_factory))
         equipment = EquipmentSystem(content, stats)
+        stealth = StealthSystem(content, stats)
+        ai = ChaseAi(combat, spells)
         effects = ItemEffectRegistry(content, stats, fov, naming, equipment)
         return cls(
             content=content,
@@ -116,7 +120,7 @@ class GameRules:
             levels=levels,
             combat=combat,
             status=status,
-            time=TimeSystem(stats, status, ChaseAi(combat, spells), fov, projectiles, zones),
+            time=TimeSystem(stats, status, ai, fov, projectiles, zones, stealth),
             equipment=equipment,
             floors=FloorSystem(content, dungeon, fov),
             items=ItemUseSystem(content, effects, ConsumableRules(content, modifiers)),
@@ -132,5 +136,6 @@ class GameRules:
             ranged=ranged,
             mana=mana,
             breakdown=StatBreakdownSystem(content, stats, naming, ranged),
+            stealth=stealth,
             preview=EquipPreview(content, stats, equipment),
         )

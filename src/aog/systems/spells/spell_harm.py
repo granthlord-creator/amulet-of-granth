@@ -25,8 +25,6 @@ from aog.systems.fov_system import FovSystem
 from aog.systems.spells.constants import (
     MONSTER_SCALE_PER_FLOOR,
     SCALE_BASE,
-    SCALE_PER_INT,
-    SCALE_PER_LEVEL,
 )
 from aog.systems.spells.spell_context import SpellContext
 from aog.systems.stats_system import StatsSystem
@@ -47,9 +45,7 @@ class SpellHarm:
 
     def scale(self, world: World, caster: Entity) -> int:
         if caster.is_player and caster.progression is not None:
-            intelligence = self.stats.derive(caster).intelligence
-            level = caster.progression.level
-            return SCALE_BASE + SCALE_PER_INT * intelligence + SCALE_PER_LEVEL * (level - 1)
+            return self.stats.ability_pct(caster)
         return SCALE_BASE + MONSTER_SCALE_PER_FLOOR * max(0, world.floor - 1)
 
     @staticmethod

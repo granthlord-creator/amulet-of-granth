@@ -26,8 +26,10 @@ from aog.systems.constants import (
     BASE_HP,
     BASE_MANA,
     BASE_SAND,
+    BASE_STEALTH,
     ELVEN_GRACE_DODGE,
     FIRE_ELEMENTAL_BONUS,
+    HEAVY_STEALTH_PENALTY,
     HP_PER_VIT,
     IRON_WILL_DEFENSE,
     MANA_PER_INT,
@@ -41,8 +43,9 @@ from aog.systems.constants import (
     STONE_SKIN_LEVELS,
     STONESKIN_DEFENSE,
 )
+from aog.systems.damage_scaling import DamageScaling
 from aog.systems.derived_stats import DerivedStats
-from aog.systems.ranged.ranged_system import DEX_DIVISOR, RangedSystem
+from aog.systems.ranged.ranged_system import RangedSystem
 from aog.systems.stat_source import ATTRIBUTE, BASE, CLASS, GEAR, LEVEL, StatSource
 from aog.systems.trait_sources import TraitSources
 from aog.systems.traits.gear_profile import GearProfile
@@ -56,6 +59,7 @@ COMBAT_STATS: tuple[str, ...] = (
     "defense",
     "crit",
     "dodge",
+    "stealth",
     "attack_time",
     "max_sand",
 )
@@ -102,7 +106,9 @@ class CombatStatSources:
     def _damage(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:
         sources = self._fists(player) if d.martial else self._weapons(world, player)
         sources += self._traits.buff(player, "might", MIGHT_DAMAGE)
-        sources.append(self._attribute(d, "str", 1, 2))
+        weapon = sum(source.amount for source in sources)
+        raised = DamageScaling.melee(weapon, d.strength) - weapon
+        sources.append(StatSource(ATTRIBUTE, f"{STAT_NAMES['str']} {d.strength}", raised))
         if not GearProfile.of(player, self._content).two_handed:
             return sources
         plain = sum(source.amount for source in sources)
@@ -136,10 +142,12 @@ class CombatStatSources:
         if launcher is None or ammo is None:
             return []
         plus = ItemKey.parse(loadout.launcher_key).plus
+        base = launcher.ranged_attack + plus + ammo.ranged_attack
+        raised = DamageScaling.shot(base, d.dexterity, launcher.launcher) - base
         return [
             StatSource(GEAR, launcher.name, launcher.ranged_attack + plus),
             StatSource(GEAR, ammo.name, ammo.ranged_attack),
-            self._attribute(d, "dex", 1, DEX_DIVISOR.get(launcher.launcher, 3)),
+            StatSource(ATTRIBUTE, f"{STAT_NAMES['dex']} {d.dexterity}", raised),
         ]
 
     def _elemental(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:
@@ -150,11 +158,11 @@ class CombatStatSources:
             fire = element == "fire"
             return item.elemental + (FIRE_ELEMENTAL_BONUS if fire else OTHER_ELEMENTAL_BONUS)
 
-        return [
-            self._attribute(d, "int", 1, 2),
-            *self._traits.mods(player, mk.ELEMENTAL),
-            *self._traits.gear(world, player, amount),
-        ]
+        sources = self._traits.gear(world, player, amount)
+        plain = sum(source.amount for source in sources)
+        return sources + self._traits.steps(
+            player, mk.ELEMENTAL_PCT, lambda pct: max(0, plain * (100 + pct) // 100)
+        )
 
     def _defense(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:
         def amount(item, key: ItemKey) -> int:
@@ -187,6 +195,16 @@ class CombatStatSources:
             StatSource(CLASS, MARTIAL_LABEL, MARTIAL_DODGE if d.martial else 0),
             *self._traits.mods(player, mk.HEAVY_DODGE_PENALTY, -heavy),
             *self._traits.buff(player, "elven_grace", ELVEN_GRACE_DODGE),
+        ]
+
+    def _stealth(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:
+        heavy = GearProfile.of(player, self._content).heavy_pieces
+        return [
+            StatSource(BASE, "Everyone", BASE_STEALTH),
+            self._attribute(d, "dex", 1),
+            *self._traits.mods(player, mk.STEALTH),
+            *self._traits.gear(world, player, lambda item, _: item.stealth),
+            StatSource(GEAR, "Heavy armour", -heavy * HEAVY_STEALTH_PENALTY),
         ]
 
     def _attack_time(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:

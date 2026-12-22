@@ -18,12 +18,15 @@ from __future__ import annotations
 from aog.content import modifier_keys as mk
 from aog.systems.constants import (
     BASE_CRIT_MULT,
+    BASE_STEALTH,
     ELVEN_GRACE_DODGE,
+    HEAVY_STEALTH_PENALTY,
     IRON_WILL_DEFENSE,
     MARTIAL_ATTACK_TIME,
     MARTIAL_BASE,
     MARTIAL_DODGE,
     MARTIAL_SPEED,
+    MAX_STEALTH,
     RAGE_DAMAGE_PCT,
     RAGE_DEFENSE,
     STONE_SKIN_BASE,
@@ -93,8 +96,14 @@ class TraitStatRules:
         bonus = self._mods.get(mk.DAMAGE_PCT)
         return bonus + (RAGE_DAMAGE_PCT if "rage" in self._buffs else 0)
 
-    def elemental(self) -> int:
-        return self._mods.get(mk.ELEMENTAL)
+    def elemental(self, gear: int) -> int:
+        """Elemental damage of worn gear, raised by elemental talents."""
+        return max(0, gear * (100 + self._mods.get(mk.ELEMENTAL_PCT)) // 100)
+
+    def stealth(self, dexterity: int, gear: int) -> int:
+        total = BASE_STEALTH + dexterity + gear + self._mods.get(mk.STEALTH)
+        total -= self._gear.heavy_pieces * HEAVY_STEALTH_PENALTY
+        return min(MAX_STEALTH, max(0, total))
 
     def sand(self) -> int:
         return self._mods.get(mk.SAND)

@@ -178,7 +178,7 @@
     "attack_time": 110,
     "min_floor": 5,
     "weight": 6,
-    "lifesteal": 20
+    "lifesteal": 4
   },
   {
     "key": "stormcaller",
@@ -313,6 +313,7 @@
     "style": "cloth",
     "color": [50, 45, 60],
     "defense": 2,
+    "stealth": 10,
     "stats": {"dex": 3, "spd": 1},
     "min_floor": 6,
     "weight": 6
@@ -326,7 +327,7 @@
     "defense": 3,
     "min_floor": 7,
     "weight": 5,
-    "lifesteal": 10,
+    "lifesteal": 3,
     "heavy": true
   },
   {
@@ -493,7 +494,7 @@
     "defense": 1,
     "stats": {"str": 1},
     "min_floor": 6,
-    "lifesteal": 5
+    "lifesteal": 2
   },
   {
     "key": "copper_ring",
@@ -528,6 +529,7 @@
     "kind": "ring",
     "style": "ring",
     "color": [90, 80, 120],
+    "stealth": 8,
     "stats": {"dex": 3},
     "min_floor": 5
   },
@@ -615,7 +617,7 @@
     "color": [170, 20, 40],
     "min_floor": 6,
     "weight": 5,
-    "lifesteal": 10
+    "lifesteal": 3
   },
   {
     "key": "troll_heart",
@@ -671,6 +673,7 @@
     "kind": "cape",
     "style": "cape",
     "color": [120, 120, 130],
+    "stealth": 10,
     "stats": {"dex": 2, "spd": 1},
     "min_floor": 7,
     "weight": 5

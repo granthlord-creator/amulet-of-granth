@@ -42,3 +42,6 @@ class BaseAbility(ABC):
     @abstractmethod
     def activate(self, world: World, player: Entity, events: list[BaseEvent]) -> int:
         """Perform the ability and return its time cost; only called when it is available."""
+
+    def finish(self, world: World, player: Entity) -> None:
+        """Clean up once the ability's own time has passed; most abilities need nothing."""

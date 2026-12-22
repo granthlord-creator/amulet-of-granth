@@ -10,50 +10,50 @@
     "layouts": [
       {
         "name": "rooms",
-        "weight": 30,
+        "weight": 8,
         "min_floor": 1,
         "max_floor": 10
       },
       {
         "name": "roguey",
-        "weight": 20,
+        "weight": 8,
         "min_floor": 1,
         "max_floor": 10
       },
       {
         "name": "tunnels",
-        "weight": 10,
+        "weight": 6,
         "min_floor": 2,
         "max_floor": 10
       },
       {
         "name": "caves",
-        "weight": 10,
+        "weight": 7,
         "min_floor": 3,
         "max_floor": 10
       },
       {
         "name": "city",
-        "weight": 10,
+        "weight": 7,
         "min_floor": 3,
         "max_floor": 10
       },
       {
         "name": "hall",
-        "weight": 8,
+        "weight": 5,
         "min_floor": 4,
         "max_floor": 10
       },
       {
         "name": "cross",
-        "weight": 6,
+        "weight": 5,
         "min_floor": 4,
         "max_floor": 10
       },
       {
-        "name": "maze",
-        "weight": 10,
-        "min_floor": 5,
+        "name": "mosaic",
+        "weight": 60,
+        "min_floor": 1,
         "max_floor": 10
       }
     ],
@@ -65,7 +65,13 @@
       "city": "Ruined Ward",
       "hall": "Great Hall of Cinders",
       "cross": "Crossroads of Ash",
-      "maze": "The Ash Labyrinth"
+      "mosaic": "Shattered Halls",
+      "chambers": "Sundered Chambers",
+      "cave": "Cinder Grottoes",
+      "ruins": "Fallen Quarter",
+      "cells": "Ashen Cells",
+      "maze_court": "Court of Turns",
+      "ring": "The Burnt Ring"
     },
     "vaults": ["ash_shrine", "crypt", "barracks", "colonnade", "altar_of_cinders", "bone_pit"],
     "decor": [1, 1, 2, 3, 4],

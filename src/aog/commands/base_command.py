@@ -44,7 +44,11 @@ class BaseCommand(ABC):
             return None
         if self.takes_time and self.advances_world:
             rules.time.advance(world, cost, events)
+            self._finish(world, rules)
         return events
+
+    def _finish(self, world: World, rules: GameRules) -> None:
+        """Hook that runs after the command's time has passed."""
 
     def remember(self, memento: UndoSnapshotProtocol) -> None:
         self._memento = memento

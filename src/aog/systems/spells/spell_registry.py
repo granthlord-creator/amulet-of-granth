@@ -33,6 +33,7 @@ from aog.systems.spells.effects.spell_effect_registry import SpellEffectRegistry
 from aog.systems.spells.monster_caster import MonsterCaster
 from aog.systems.spells.spell_costs import SpellCosts
 from aog.systems.spells.spell_executor import SpellExecutor
+from aog.systems.spells.spell_failure import SpellFailure
 from aog.systems.spells.spell_harm import SpellHarm
 from aog.systems.spells.spell_learning import SpellLearning
 from aog.systems.spells.spell_payload import SpellPayload
@@ -57,12 +58,14 @@ class SpellRegistry:
         mana: ManaSystem | None = None,
     ) -> None:
         self._content = content
+        self._stats = stats
         self.mana = mana or ManaSystem(stats)
         harm = SpellHarm(combat, afflictions, stats, fov)
         executor = SpellExecutor(SpellEffectRegistry(harm, self.mana, zones))
         targeting = SpellTargeting()
         self.costs = SpellCosts(stats, self.mana)
         self.requirements = SpellRequirements(content)
+        self.failure = SpellFailure(content, stats)
         self.learning = SpellLearning(content)
         self._by_key = {
             key: DataSpell(t, targeting, executor, harm, projectiles)
@@ -128,6 +131,9 @@ class SpellRegistry:
         blood = self.costs.pay(player, spell.template)
         if blood:
             world.log(f"You pay {blood} blood.")
+        if self.failure.fizzles(world, player, spell.template, events):
+            world.cooldowns[key] = 0
+            return self._stats.move_time(player)
         return spell.cast(world, player, tile, events)
 
     def try_cast(self, world: World, monster: Entity, events: list[BaseEvent]) -> bool:

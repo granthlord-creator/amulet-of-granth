@@ -42,6 +42,8 @@ class ItemTemplate:
     desc: str = ""
     element: str = ""
     lifesteal: int = 0
+    stealth: int = 0
+    starter: bool = False
     thorns: int = 0
     regen: int = 0
     heavy: bool = False

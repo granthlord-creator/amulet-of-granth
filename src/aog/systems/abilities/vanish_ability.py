@@ -28,7 +28,7 @@ class VanishAbility(BaseAbility):
     key = "vanish"
     display_name = "Vanish"
     cooldown = 40
-    description = "Vanish: every monster loses track of you for a few turns"
+    description = "Vanish: enemies lose you and cannot notice you for 6 turns"
     glyph = "VA"
     icon_color = (110, 120, 140)
 

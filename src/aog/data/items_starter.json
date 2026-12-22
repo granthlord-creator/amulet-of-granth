@@ -1,0 +1,13 @@
+[
+  {"key": "dull_dagger", "name": "Dull Dagger", "kind": "weapon", "style": "dagger", "color": [140, 135, 130], "attack": 2, "attack_time": 75, "starter": true},
+  {"key": "bent_knife", "name": "Bent Knife", "kind": "weapon", "style": "dagger", "color": [150, 100, 100], "attack": 2, "attack_time": 80, "starter": true},
+  {"key": "wood_axe", "name": "Wood Axe", "kind": "weapon", "style": "axe", "color": [130, 110, 95], "attack": 4, "attack_time": 105, "starter": true},
+  {"key": "worn_mace", "name": "Worn Mace", "kind": "weapon", "style": "mace", "color": [140, 135, 115], "attack": 3, "starter": true},
+  {"key": "wooden_shield", "name": "Wooden Shield", "kind": "offhand", "style": "buckler", "color": [125, 90, 60], "defense": 1, "shield": true, "starter": true},
+  {"key": "leather_armor", "name": "Leather Armor", "kind": "armor", "style": "cloth", "color": [125, 88, 58], "defense": 2, "starter": true},
+  {"key": "patched_leathers", "name": "Patched Leathers", "kind": "armor", "style": "cloth", "color": [88, 80, 66], "defense": 1, "starter": true},
+  {"key": "plain_robe", "name": "Plain Robe", "kind": "armor", "style": "robe", "color": [120, 115, 100], "defense": 1, "starter": true},
+  {"key": "dark_robe", "name": "Dark Robe", "kind": "armor", "style": "robe", "color": [90, 40, 50], "defense": 1, "starter": true},
+  {"key": "old_wraps", "name": "Old Wraps", "kind": "gloves", "style": "gloves", "color": [170, 160, 140], "starter": true},
+  {"key": "old_sandals", "name": "Old Sandals", "kind": "boots", "style": "boots", "color": [120, 95, 70], "defense": 1, "starter": true}
+]

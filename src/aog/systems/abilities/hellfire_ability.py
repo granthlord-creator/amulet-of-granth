@@ -24,7 +24,7 @@ from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.combat_system import CombatSystem
 from aog.systems.stats_system import StatsSystem
 
-HELLFIRE_BASE = 3
+HELLFIRE_BASE = 5
 
 
 class HellfireAbility(BaseAbility):
@@ -43,9 +43,7 @@ class HellfireAbility(BaseAbility):
         return None if AbilityTargeting.adjacent(world, player) else "No enemy in reach"
 
     def activate(self, world: World, player: Entity, events: list[BaseEvent]) -> int:
-        assert player.progression is not None
-        stats = self._stats.derive(player)
-        damage = HELLFIRE_BASE + player.progression.level // 2 + stats.intelligence // 2
+        damage = self._stats.ability_damage(player, HELLFIRE_BASE)
         world.log("Hellfire pours from your skin!")
         for monster in sorted(AbilityTargeting.adjacent(world, player), key=lambda m: m.eid):
             events.append(ElementProcTriggeredEvent(monster.eid, "fire"))

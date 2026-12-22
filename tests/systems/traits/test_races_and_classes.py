@@ -63,7 +63,7 @@ def test_races_change_numbers(kit):
     vampire = stats.derive(kit.world(1, "warrior", "vampire").player)
     chronari = stats.derive(kit.world(1, "warrior", "chronari").player)
     assert elf.max_hp < human.max_hp and elf.crit > human.crit
-    assert vampire.lifesteal >= 15
+    assert human.lifesteal == 0 < vampire.lifesteal <= 5
     assert chronari.max_sand == human.max_sand + 2
 
 

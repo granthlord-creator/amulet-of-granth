@@ -77,7 +77,7 @@ def test_ashborn_mutate_every_five_levels(kit):
 def test_horns_take_the_helmet_off(kit):
     timeline = kit.timeline(24, "paladin", "human")
     world = timeline.world
-    assert "helmet" in world.player.equipment.slots
+    world.player.equipment.slots["helmet"] = "iron_cap"
     kit.rules.perks.apply(world, kit.content.perks["horns"])
     assert "helmet" not in world.player.equipment.slots
     assert "iron_cap" in world.player.inventory.cells

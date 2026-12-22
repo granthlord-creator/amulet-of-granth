@@ -41,6 +41,8 @@ STATUS_LABELS = {
     "hidden": ("HIDDEN", GREY),
     "mist": ("MIST FORM", WHITE),
     "statue": ("STONE!", (170, 170, 180)),
+    "ward": ("SHIELD!", CYAN),
+    "fizzle": ("FIZZLE!", GREY),
     "ambush": ("AMBUSH!", PURPLE),
     "poisoned_blade": ("POISON BLADE", POISON_COLOR),
     "fear": ("AFRAID!", GOLD),

@@ -40,7 +40,7 @@
     "stats": {"str": 3, "vit": 1, "int": -3},
     "mods": {"relentless": 1, "crit_damage_pct": 50, "scroll_misread": 20},
     "ability": "bloodlust",
-    "pros": ["Relentless: once per floor, a killing blow leaves you at 1 HP", "Crits deal +50% damage", "Bloodlust: kills heal you"],
+    "pros": ["Relentless: once per floor, a killing blow leaves you at 1 HP", "Crits deal +50% damage", "Bloodlust: more damage, longer with every kill"],
     "cons": ["Very low Intelligence", "Misreads 20% of scrolls"]
   },
   {
@@ -49,9 +49,9 @@
     "blurb": "Small, quiet and outrageously lucky.",
     "skin": [230, 190, 150],
     "stats": {"dex": 3, "str": -2},
-    "mods": {"luck": 12, "notice_range": -2, "two_hand_penalty": 40},
+    "mods": {"luck": 12, "stealth": 15, "two_hand_penalty": 40},
     "ability": "vanish",
-    "pros": ["Lucky: 12% of hits on you miss anyway", "Monsters notice you 2 tiles later", "Vanish: slip out of sight"],
+    "pros": ["Lucky: 12% of hits on you miss anyway", "Stealthy: +15 Stealth", "Vanish: nothing can notice you for 6 turns"],
     "cons": ["-2 Strength", "Two-handed weapons do 40% less damage"]
   },
   {
@@ -71,9 +71,9 @@
     "blurb": "Undying hunger. Heals by feeding, burns in fire.",
     "skin": [225, 225, 235],
     "stats": {"str": 1, "dex": 1},
-    "mods": {"lifesteal": 15, "poison_resist": 100, "bleed_resist": 100, "healing_pct": -50, "resist_fire": -50},
+    "mods": {"lifesteal": 3, "poison_resist": 100, "bleed_resist": 100, "healing_pct": -50, "resist_fire": -50},
     "ability": "mist_form",
-    "pros": ["Steals 15% of melee damage as health", "Immune to poison and bleeding", "Mist Form: nothing can hit you"],
+    "pros": ["Steals 3% of melee damage as health", "Immune to poison and bleeding", "Mist Form: nothing can hit you"],
     "cons": ["Healing potions work half as well", "Takes 50% more fire damage"]
   },
   {
@@ -82,10 +82,10 @@
     "blurb": "Demon-blooded. Every few levels the blood changes you.",
     "skin": [200, 90, 70],
     "stats": {"int": 2, "str": 1},
-    "mods": {"resist_fire": 50, "resist_frost": -30, "mutations": 1, "notice_range": 2},
+    "mods": {"resist_fire": 50, "resist_frost": -30, "mutations": 1, "stealth": -15},
     "ability": "hellfire",
     "pros": ["Resists fire", "A random demonic mutation at the start and every 5 levels", "Hellfire: burn everything around you"],
-    "cons": ["Takes 30% more frost damage", "Smells of brimstone: noticed 2 tiles sooner", "Some mutations have a cost"]
+    "cons": ["Takes 30% more frost damage", "Smells of brimstone: -15 Stealth", "Some mutations have a cost"]
   },
   {
     "key": "gargoyle",

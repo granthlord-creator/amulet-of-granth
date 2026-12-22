@@ -66,15 +66,24 @@ class ProjectileSystem:
             color=color,
             style=style,
             data=dict(data or {}),
+            held=not owner.is_player,
         )
         world.projectiles.append(projectile)
         ox, oy = projectile.origin
         events.append(ProjectileLaunchedEvent(projectile.pid, payload_key, owner.eid, ox, oy))
         return projectile
 
+    @staticmethod
+    def release(world: World) -> None:
+        """Let hostile shots fly, now that the player has had an action to see them coming."""
+        for projectile in world.projectiles:
+            projectile.held = False
+
     def advance(self, world: World, time_units: int, events: list[BaseEvent]) -> None:
         """Fly every projectile for the given time; each tile costs TICK divided by speed."""
         for projectile in list(world.projectiles):
+            if projectile.held:
+                continue
             projectile.budget += time_units * projectile.speed
             while projectile.budget >= TICK and projectile in world.projectiles:
                 projectile.budget -= TICK

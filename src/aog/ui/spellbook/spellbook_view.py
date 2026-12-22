@@ -104,6 +104,9 @@ class SpellbookView:
         if not template.is_self_cast:
             facts.append(f"Range {template.range}")
         color = LOSS if template.hp_cost else MANA_TEXT
-        text.draw(screen, "   ".join(facts), (x, DETAIL_Y + 22), color)
+        used = text.draw(screen, "   ".join(facts), (x, DETAIL_Y + 22), color)
+        failure, player = hud.rules.spells.failure, hud.world.player
+        color = LOSS if failure.chance(player, template) else MUTED
+        text.draw(screen, failure.label(player, template), (x + used + 20, DETAIL_Y + 22), color)
         for i, line in enumerate(text.wrap(template.desc, WRAP)[:2]):
             text.draw(screen, line, (x, DETAIL_Y + 44 + i * 22), BODY)

@@ -26,7 +26,7 @@ MAX_DODGE = 40
 MONSTER_CRIT = 5
 BASE_SAND = 3
 MIN_SPEED = 3
-AWARE_RANGE = 7
+SIGHT_RADIUS = 9
 REGEN_EVERY = 20
 MIN_REGEN_EVERY = 4
 MONSTER_DROP_CHANCE = 0.05
@@ -69,7 +69,9 @@ BUFFS: dict[str, BuffSpec] = {
     "bloodlust": BuffSpec("Bloodthirsty", 12),
     "hidden": BuffSpec("Hidden", 6),
     "mist": BuffSpec("Mist", 3),
-    "statue": BuffSpec("Stone", 3),
+    "statue": BuffSpec("Stone", 5),
+    "brace": BuffSpec("Braced", 5),
+    "holy_guard": BuffSpec("Guarded by light", 3),
     "ambush": BuffSpec("Ready to ambush", 3),
     "poisoned_blade": BuffSpec("Poison-bladed", 12),
     "stone_ward": BuffSpec("Stone-warded", 15),
@@ -86,10 +88,11 @@ BUFFS: dict[str, BuffSpec] = {
 BUFF_BONUSES: dict[str, BuffBonus] = {
     "stone_ward": BuffBonus(defense=5),
     "earthen_might": BuffBonus(stats={"str": 4}),
-    "mountain_heart": BuffBonus(stats={"vit": 6}, regen=1),
+    "mountain_heart": BuffBonus(defense=3),
+    "bloodlust": BuffBonus(damage_pct=25),
     "granite_form": BuffBonus(stats={"spd": -3}, defense=10, thorns=4),
     "blood_pact": BuffBonus(damage_pct=40),
-    "bloodstone": BuffBonus(defense=8, thorns=4, lifesteal=15),
+    "bloodstone": BuffBonus(defense=8, thorns=4, lifesteal=4),
     "thornrot": BuffBonus(defense=3, thorns=6),
     "magma_shell": BuffBonus(defense=6, thorns=5),
     "thunder_ward": BuffBonus(defense=5, thorns=6),
@@ -120,9 +123,22 @@ BASE_CRIT_MULT = 200
 HEX_DAMAGE_PCT = 30
 HEX_BLEED = 2
 MONSTER_BLEED_DAMAGE = 2
-BLOODLUST_HEAL_PCT = 20
-HEADBUTT_BASE = 2
-MIN_NOTICE_RANGE = 2
+BLOODLUST_KILL_TURNS = 3
+HEADBUTT_BASE = 4
+
+STR_DAMAGE_PCT = 3
+STR_FLAT_DIVISOR = 8
+DEX_SHOT_PCT: dict[str, int] = {"bow": 3, "crossbow": 2}
+ABILITY_PCT_PER_INT = 5
+ABILITY_PCT_PER_LEVEL = 3
+
+BASE_STEALTH = 10
+MAX_STEALTH = 90
+HEAVY_STEALTH_PENALTY = 8
+NOTICE_FAR_PCT = 30
+
+GUARD_BUFFS: dict[str, int] = {"brace": 40, "holy_guard": 25}
+UNTOUCHABLE_BUFFS: tuple[str, ...] = ("statue", "mist")
 
 PERK_EVERY_LEVELS = 3
 MUTATION_EVERY_LEVELS = 5

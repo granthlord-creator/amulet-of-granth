@@ -7,7 +7,7 @@
   ],
   "delivery": "projectile",
   "shape": "single",
-  "desc": "Hurl a lance of your own blood. It heals you for half the damage it deals.",
+  "desc": "Hurl a lance of your own blood. It heals you for a little of the damage it deals.",
   "glyph": "BL",
   "tier": 1,
   "color": [
@@ -27,7 +27,7 @@
    },
    {
     "type": "drain",
-    "pct": 50
+    "pct": 12
    }
   ]
  },
@@ -39,7 +39,7 @@
   ],
   "delivery": "instant",
   "shape": "single",
-  "desc": "Tear the life out of an enemy and drink all of it.",
+  "desc": "Tear the life out of an enemy and drink a quarter of it.",
   "glyph": "SS",
   "tier": 1,
   "color": [
@@ -57,7 +57,7 @@
    },
    {
     "type": "drain",
-    "pct": 100
+    "pct": 25
    }
   ]
  },
@@ -128,7 +128,7 @@
   ],
   "delivery": "instant",
   "shape": "self_area",
-  "desc": "Blood bursts from every enemy within 2 tiles, and you heal for each one hit.",
+  "desc": "Blood bursts from every enemy within 2 tiles, and you heal a little for each one hit.",
   "glyph": "EX",
   "tier": 2,
   "color": [
@@ -146,7 +146,7 @@
    },
    {
     "type": "heal_caster",
-    "amount": 3
+    "amount": 1
    }
   ]
  },
@@ -184,7 +184,7 @@
   ],
   "delivery": "instant",
   "shape": "area",
-  "desc": "A 3x3 area of enemies is wrung dry, healing you for half the damage.",
+  "desc": "A 3x3 area of enemies is wrung dry, healing you for a little of the damage.",
   "glyph": "BF",
   "tier": 3,
   "color": [
@@ -203,7 +203,7 @@
    },
    {
     "type": "drain",
-    "pct": 50
+    "pct": 12
    }
   ]
  },
@@ -531,7 +531,7 @@
   ],
   "delivery": "instant",
   "shape": "self",
-  "desc": "Heal and gain +6 Vitality and faster regeneration for 20 turns.",
+  "desc": "The mountain guards you: +3 defense and a shield that absorbs at least 8 damage.",
   "glyph": "MH",
   "tier": 2,
   "color": [
@@ -548,8 +548,9 @@
     "turns": 20
    },
    {
-    "type": "heal",
-    "power": 8
+    "type": "ward",
+    "power": 8,
+    "turns": 20
    }
   ]
  },
@@ -1414,7 +1415,7 @@
   ],
   "delivery": "instant",
   "shape": "single",
-  "desc": "Your blood ignites inside an enemy: huge fire damage that heals you.",
+  "desc": "Your blood ignites inside an enemy: huge fire damage that heals you slightly.",
   "glyph": "HB",
   "tier": 3,
   "color": [
@@ -1438,7 +1439,7 @@
    },
    {
     "type": "drain",
-    "pct": 30
+    "pct": 8
    }
   ]
  },
@@ -1451,7 +1452,7 @@
   ],
   "delivery": "projectile",
   "shape": "single",
-  "desc": "A bolt of tainted blood: heavy stacking poison, and it drinks for you.",
+  "desc": "A bolt of tainted blood: heavy stacking poison, and it drinks a little for you.",
   "glyph": "PB",
   "tier": 3,
   "color": [
@@ -1478,7 +1479,7 @@
    },
    {
     "type": "drain",
-    "pct": 60
+    "pct": 15
    }
   ]
  },
@@ -1491,7 +1492,7 @@
   ],
   "delivery": "instant",
   "shape": "self_area",
-  "desc": "Your blood turns to ice: enemies within 2 tiles freeze often, and each heals you.",
+  "desc": "Your blood turns to ice: enemies within 2 tiles freeze often, and each heals you a little.",
   "glyph": "FZ",
   "tier": 3,
   "color": [
@@ -1515,7 +1516,7 @@
    },
    {
     "type": "heal_caster",
-    "amount": 2
+    "amount": 1
    }
   ]
  },
@@ -1528,7 +1529,7 @@
   ],
   "delivery": "instant",
   "shape": "single",
-  "desc": "Blood lightning chains through 4 enemies and heals you from each.",
+  "desc": "Blood lightning chains through 4 enemies and heals you a little from each.",
   "glyph": "CS",
   "tier": 3,
   "color": [
@@ -1546,7 +1547,7 @@
    },
    {
     "type": "heal_caster",
-    "amount": 2
+    "amount": 1
    },
    {
     "type": "chain",
@@ -1557,7 +1558,7 @@
     "effects": [
      {
       "type": "heal_caster",
-      "amount": 2
+      "amount": 1
      }
     ]
    }
@@ -1572,7 +1573,7 @@
   ],
   "delivery": "projectile",
   "shape": "line",
-  "desc": "A red wind tears through a line of enemies, throwing them back and draining them.",
+  "desc": "A red wind tears through a line of enemies, throwing them back and draining them a little.",
   "glyph": "SG",
   "tier": 3,
   "color": [
@@ -1598,7 +1599,7 @@
    },
    {
     "type": "drain",
-    "pct": 50
+    "pct": 12
    }
   ]
  },
@@ -1611,7 +1612,7 @@
   ],
   "delivery": "instant",
   "shape": "self",
-  "desc": "Pay in blood for +8 defense, thorns and 15% lifesteal for 12 turns.",
+  "desc": "Pay in blood for +8 defense, thorns and 4% lifesteal for 12 turns.",
   "glyph": "BS",
   "tier": 3,
   "color": [

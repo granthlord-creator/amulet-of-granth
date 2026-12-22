@@ -10,7 +10,7 @@ Purpose:
 Description:
     ShadowstepAbility implements the BaseAbility Strategy using AbilityTargeting for the tile.
     It moves the player, recomputes the field of view and grants the ambush buff.
-    An EntityTeleportedEvent with the old position drives the same effect as Blink.
+    It costs no time, so the player always strikes before the enemy can turn around.
 """
 
 from __future__ import annotations
@@ -24,7 +24,6 @@ from aog.systems.abilities.ability_targeting import AbilityTargeting
 from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.constants import BUFFS
 from aog.systems.fov_system import FovSystem
-from aog.systems.stats_system import StatsSystem
 
 SHADOWSTEP_RANGE = 6
 
@@ -33,13 +32,12 @@ class ShadowstepAbility(BaseAbility):
     key = "shadowstep"
     display_name = "Shadowstep"
     cooldown = 8
-    description = "Shadowstep: appear behind the nearest enemy, next hit is a backstab"
+    description = "Shadowstep: free step behind an enemy, next hit is a backstab"
     glyph = "SS"
     icon_color = (130, 110, 200)
 
-    def __init__(self, fov: FovSystem, stats: StatsSystem) -> None:
+    def __init__(self, fov: FovSystem) -> None:
         self._fov = fov
-        self._stats = stats
 
     def _landing(self, world: World, player: Entity) -> tuple[int, int] | None:
         target = AbilityTargeting.nearest_visible(world, player, SHADOWSTEP_RANGE)
@@ -60,4 +58,4 @@ class ShadowstepAbility(BaseAbility):
         player.status.buffs["ambush"] = BUFFS["ambush"].turns
         events.append(StatusAppliedEvent(player.eid, "ambush", BUFFS["ambush"].turns))
         world.log("You step through the shadows.")
-        return self._stats.move_time(player)
+        return 0

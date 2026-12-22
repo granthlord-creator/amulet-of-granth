@@ -28,7 +28,7 @@ class LootFactory:
         pool = [
             it
             for it in self._content.items.values()
-            if not it.unique and not it.consumable and it.min_floor <= floor
+            if not (it.unique or it.starter or it.consumable) and it.min_floor <= floor
         ]
         weights = [it.weight * (1 + it.min_floor) for it in pool]
         return rng.choices(pool, weights)[0].key

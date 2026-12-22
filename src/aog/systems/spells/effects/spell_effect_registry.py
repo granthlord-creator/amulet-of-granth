@@ -30,6 +30,7 @@ from aog.systems.spells.effects.heal_effect import HealEffect
 from aog.systems.spells.effects.restore_mana_effect import RestoreManaEffect
 from aog.systems.spells.effects.swap_effect import SwapEffect
 from aog.systems.spells.effects.teleport_effect import TeleportEffect
+from aog.systems.spells.effects.ward_effect import WardEffect
 from aog.systems.spells.effects.zone_effect import ZoneEffect
 from aog.systems.spells.spell_harm import SpellHarm
 from aog.systems.zones.zone_system import ZoneSystem
@@ -48,7 +49,7 @@ class SpellEffectRegistry:
             DisplaceEffect(harm, toward=True),
             SwapEffect(harm),
             DrainEffect(harm),
-            HealEffect(harm, "heal", "power"),
+            WardEffect(),
             HealEffect(harm, "heal_caster", "amount"),
             BuffEffect(),
             RestoreManaEffect(mana),

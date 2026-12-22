@@ -43,6 +43,7 @@ from aog.ui.hud_state import HudState
 from aog.ui.inventory.inventory_controller import InventoryController
 from aog.ui.inventory.inventory_view import InventoryView
 from aog.ui.message_log_panel import MessageLogPanel
+from aog.ui.minimap_panel import MinimapPanel
 from aog.ui.notice_stack import NoticeStack
 from aog.ui.pause_menu import PauseMenu
 from aog.ui.perk_pick_overlay import PerkPickOverlay
@@ -72,6 +73,7 @@ class PlayingView:
             FloorItemRenderer(assets.icons),
             EntityRenderer(assets.atlas, assets.rules.stats),
             EffectsRenderer(services.fonts),
+            assets.rules.stats,
         )
         self._peek_ghosts = PeekRenderer(assets.atlas, theme.text)
         self._overlay = ScreenOverlayRenderer(services.cosmetic_rng)
@@ -81,6 +83,7 @@ class PlayingView:
         self._hud = HudPanel(theme)
         self._summary = CharacterSummaryPanel(theme)
         self._log = MessageLogPanel(theme)
+        self._minimap = MinimapPanel(theme)
         self._turns = TurnClock(theme)
         self._notices = NoticeStack(theme)
         self._prompt = ContextPrompt(theme)
@@ -164,6 +167,7 @@ class PlayingView:
                 screen, world, session.rules, session.explored, session.camera, offset, mouse
             )
         self._overlay.draw(screen, session.impact)
+        self._minimap.draw(screen, world, session.explored, session.timeline.revision)
         hud = self.hud_state(session, controller, preview, clock)
         self._draw_interface(screen, hud, controller, inventory, mouse)
 

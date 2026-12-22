@@ -29,7 +29,7 @@ TICK_CUES = {
     "bleed": SoundCue.BLEED_TICK,
     "thorns": SoundCue.THORNS,
 }
-HARMFUL = frozenset({"poison", "bleed"})
+HARMFUL = frozenset({"poison", "bleed", "fizzle"})
 
 
 class StatusSoundFeedback:

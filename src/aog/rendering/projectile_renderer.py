@@ -25,7 +25,7 @@ from aog.rendering.camera import Camera
 from aog.rendering.sprites.pixel_canvas import shade
 
 GLIDE_RATE = 18.0
-ARROW_LENGTH = 14
+ARROW_LENGTH = 18
 
 
 class ProjectileRenderer:
@@ -64,6 +64,7 @@ class ProjectileRenderer:
         ox, oy = Camera.tile_center(*projectile.origin)
         angle = math.atan2(y - offset[1] - oy, x - offset[0] - ox)
         dx, dy = math.cos(angle), math.sin(angle)
+        pygame.draw.circle(screen, shade(color, 0.45), (int(x), int(y)), 9, 2)
         if projectile.style == "arrow":
             tail = (x - dx * ARROW_LENGTH, y - dy * ARROW_LENGTH)
             pygame.draw.line(screen, shade(color, 0.6), tail, (x, y), 3)

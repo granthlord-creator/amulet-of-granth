@@ -30,7 +30,7 @@ from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.constants import (
     BLEED_MAX_STACKS,
     BLEED_TURNS,
-    BLOODLUST_HEAL_PCT,
+    BLOODLUST_KILL_TURNS,
     HEADBUTT_BASE,
     MONSTER_CRIT,
     POISON_TURNS,
@@ -39,9 +39,11 @@ from aog.systems.constants import (
     VENOM_POISON,
     VENOM_TURNS,
 )
+from aog.systems.damage_scaling import DamageScaling
 from aog.systems.death_system import DeathSystem
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.stats_system import StatsSystem
+from aog.systems.traits.guard_rules import GuardRules
 from aog.systems.traits.incoming_hit_rules import IncomingHitRules
 from aog.systems.traits.outgoing_damage_rules import OutgoingDamageRules
 
@@ -82,7 +84,7 @@ class CombatSystem(BaseSystem):
         extra = f" (+{elemental} elemental)" if elemental else ""
         notes = "".join(f" {note}" for note in boost.notes)
         world.log(f"You hit the {target.name} for {total}{extra}{' CRIT!' if crit else ''}{notes}.")
-        self._lifesteal(player, stats.lifesteal, stats.max_hp, total, events)
+        self.leech(player, stats, total, events)
         if target.health.hp > 0:
             self._apply_procs(target, stats.procs, events)
         self._finish(world, player, target, events)
@@ -107,9 +109,13 @@ class CombatSystem(BaseSystem):
         if target.health.hp > 0:
             return
         self._death.kill(world, target, events)
+        self.feed_bloodlust(player)
+
+    @staticmethod
+    def feed_bloodlust(player: Entity) -> None:
+        """Every kill keeps an orc's bloodlust burning longer."""
         if "bloodlust" in player.status.buffs:
-            max_hp = self._stats.max_hp(player)
-            self.heal(player, max(1, max_hp * BLOODLUST_HEAL_PCT // 100), events)
+            player.status.buffs["bloodlust"] += BLOODLUST_KILL_TURNS
 
     def heal(self, player: Entity, amount: int, events: list[BaseEvent]) -> int:
         heal = max(0, min(amount, self._stats.max_hp(player) - player.health.hp))
@@ -132,10 +138,12 @@ class CombatSystem(BaseSystem):
         crit = rng.random() * 100 < MONSTER_CRIT
         damage = max(1, monster.combat.base_attack + rng.randint(0, 2) - stats.defense)
         damage = self._incoming.mitigate(damage * (2 if crit else 1), template, stats)
+        damage = GuardRules.soften(world, player, damage)
         player.health.hp -= damage
         events.append(AttackHitEvent(monster.eid, player.eid, damage, crit, 0))
-        world.log(f"The {monster.name} hits you for {damage}{' (CRIT!)' if crit else ''}.")
-        self._afflict_player(world, player, stats, template.poison, template.bleed, events)
+        if damage:
+            world.log(f"The {monster.name} hits you for {damage}{' (CRIT!)' if crit else ''}.")
+            self._afflict_player(world, player, stats, template.poison, template.bleed, events)
         self._retaliate(world, monster, player, stats, events)
         if player.health.hp <= 0:
             self._death.kill(world, player, events)
@@ -175,7 +183,7 @@ class CombatSystem(BaseSystem):
             return
         damage = stats.thorns
         if stats.mods.has(mk.HEADBUTT) and world.rng.random() * 100 < stats.mods.get(mk.HEADBUTT):
-            damage += HEADBUTT_BASE + stats.strength // 2
+            damage += DamageScaling.melee(HEADBUTT_BASE, stats.strength)
             world.log(f"You headbutt the {monster.name}!")
         if not damage:
             return
@@ -185,15 +193,16 @@ class CombatSystem(BaseSystem):
             world.log(f"The {monster.name} is torn apart.")
             self._death.kill(world, monster, events)
 
-    @staticmethod
-    def _lifesteal(
-        player: Entity, lifesteal: int, max_hp: int, dealt: int, events: list[BaseEvent]
+    def leech(
+        self, player: Entity, stats: DerivedStats, dealt: int, events: list[BaseEvent]
     ) -> None:
-        if not lifesteal or player.health.hp >= max_hp:
+        """Bank hundredths of a health point per hit, so small lifesteal stays small."""
+        health = player.health
+        if stats.lifesteal <= 0 or health.hp >= stats.max_hp:
+            health.leech = 0
             return
-        heal = min(max_hp - player.health.hp, max(1, dealt * lifesteal // 100))
-        player.health.hp += heal
-        events.append(EntityHealedEvent(player.eid, heal))
+        whole, health.leech = divmod(health.leech + dealt * stats.lifesteal, 100)
+        self.heal(player, whole, events)
 
     def _apply_procs(self, target: Entity, procs: tuple[str, ...], events: list[BaseEvent]) -> None:
         if "frost" in procs:

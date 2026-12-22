@@ -30,6 +30,7 @@ MEASURES: tuple[tuple[str, str, str, bool], ...] = (
     ("crit", "Crit", "%", False),
     ("dodge", "Dodge", "%", False),
     ("block", "Block", "%", False),
+    ("stealth", "Stealth", "", False),
     ("speed", "Speed", "", False),
     ("max_sand", "Sands", "", False),
 )

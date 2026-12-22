@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module is the warlock's main ranged attack.
     It costs health instead of a long cooldown, so it can be cast again and again.
-    Damage grows with Intelligence, and lifesteal from melee helps pay the price.
+    Damage grows with Intelligence, but the blood spent does not come back.
 
 Description:
     BloodBoltAbility implements the BaseAbility Strategy with an hp_cost_pct blood price.
@@ -24,7 +24,7 @@ from aog.systems.combat_system import CombatSystem
 from aog.systems.stats_system import StatsSystem
 
 BOLT_RANGE = 7
-BOLT_BASE = 5
+BOLT_BASE = 8
 
 
 class BloodBoltAbility(BaseAbility):
@@ -48,7 +48,7 @@ class BloodBoltAbility(BaseAbility):
     def activate(self, world: World, player: Entity, events: list[BaseEvent]) -> int:
         target = AbilityTargeting.nearest_visible(world, player, BOLT_RANGE)
         assert target is not None
-        damage = BOLT_BASE + self._stats.derive(player).intelligence
+        damage = self._stats.ability_damage(player, BOLT_BASE)
         dealt = self._combat.spell_hit(world, player, target, damage, events)
         world.log(f"Your blood bolt strikes the {target.name} for {dealt}.")
         return self._stats.attack_time(player)

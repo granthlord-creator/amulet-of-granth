@@ -24,6 +24,7 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.combat_system import CombatSystem
+from aog.systems.damage_scaling import DamageScaling
 from aog.systems.death_system import DeathSystem
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.ranged.ammo_effects import AmmoEffects
@@ -39,7 +40,6 @@ from aog.world.line_of_fire import LineOfFire
 
 FIRE_SLOT = "fire"
 STAGGER = TICK // 2
-DEX_DIVISOR = {"bow": 3, "crossbow": 5}
 
 
 class RangedSystem:
@@ -131,9 +131,9 @@ class RangedSystem:
         if launcher is None or ammo is None or loadout.launcher_key is None:
             return 0
         dexterity = self._stats.derive(player).dexterity
-        divisor = DEX_DIVISOR.get(launcher.launcher, 3)
         plus = ItemKey.parse(loadout.launcher_key).plus
-        return max(1, launcher.ranged_attack + plus + ammo.ranged_attack + dexterity // divisor)
+        power = launcher.ranged_attack + plus + ammo.ranged_attack
+        return max(1, DamageScaling.shot(power, dexterity, launcher.launcher))
 
     def _spend(self, world: World, player: Entity, ammo_key: str, shots: int) -> None:
         assert player.equipment is not None

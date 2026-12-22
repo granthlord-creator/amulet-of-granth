@@ -22,6 +22,7 @@ from aog.events.attack_hit_event import AttackHitEvent
 from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.death_system import DeathSystem
+from aog.systems.traits.guard_rules import GuardRules
 
 POWER = 0
 TURNS = 1
@@ -50,6 +51,8 @@ class AfflictionSystem:
         """Start or refresh a damage-over-time effect; stacking adds power, else keeps the best."""
         if not target.alive or power <= 0 or turns <= 0:
             return
+        if target.is_player and GuardRules.untouchable(target):
+            return
         old = target.status.dots.get(kind)
         if old is None:
             target.status.dots[kind] = [power, turns]
@@ -65,7 +68,7 @@ class AfflictionSystem:
             return
         if target.is_player:
             mapped = PLAYER_CONDITIONS.get(key)
-            if mapped is None:
+            if mapped is None or (mapped == "sloth" and GuardRules.untouchable(target)):
                 return
             key = mapped
         buffs = target.status.buffs
@@ -98,6 +101,8 @@ class AfflictionSystem:
         """Deal raw spell damage to any creature, killing it when its health runs out."""
         if not target.alive or amount <= 0:
             return 0
+        if target.is_player:
+            amount = GuardRules.soften(world, target, amount)
         target.health.hp -= amount
         events.append(AttackHitEvent(attacker.eid, target.eid, amount, False, amount))
         if target.health.hp <= 0:

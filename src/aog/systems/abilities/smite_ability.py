@@ -18,14 +18,16 @@ from __future__ import annotations
 from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
+from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.abilities.ability_targeting import AbilityTargeting
 from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.combat_system import CombatSystem
+from aog.systems.constants import BUFFS
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.consumable_rules import OATH_COUNTER
 
 SMITE_MULTIPLIER = 1.5
-HOLY_BASE = 3
+HOLY_BASE = 4
 HOLY_FOE_MULTIPLIER = 3
 
 
@@ -33,7 +35,7 @@ class SmiteAbility(BaseAbility):
     key = "smite"
     display_name = "Smite"
     cooldown = 6
-    description = "Smite: a heavy blow plus holy damage, triple against undead and cultists"
+    description = "Smite: a heavy holy blow, then take 25% less damage for 3 turns"
     glyph = "SM"
     icon_color = (255, 230, 140)
 
@@ -59,9 +61,12 @@ class SmiteAbility(BaseAbility):
         world.log("You smite with holy wrath!")
         self._combat.player_attack(world, player, target, events, multiplier=SMITE_MULTIPLIER)
         if target.alive:
-            holy = HOLY_BASE + self._stats.derive(player).intelligence // 2
+            holy = self._stats.ability_damage(player, HOLY_BASE)
             if self._combat.outgoing.is_holy_target(target):
                 holy *= HOLY_FOE_MULTIPLIER
             dealt = self._combat.spell_hit(world, player, target, holy, events)
             world.log(f"Holy light sears the {target.name} for {dealt}.")
+        turns = BUFFS["holy_guard"].turns
+        player.status.buffs["holy_guard"] = turns
+        events.append(StatusAppliedEvent(player.eid, "holy_guard", turns))
         return self._stats.attack_time(player)

@@ -21,17 +21,20 @@ import numpy as np
 
 from aog.content.content_registry import ContentRegistry
 from aog.world.constants import (
+    FIXED_LAYOUTS,
     GENERATION_ATTEMPTS,
     MAP_HEIGHT,
     MAP_WIDTH,
     MIN_FLOOR_TILES,
-    NO_OBSTACLE_LAYOUTS,
     OPEN_LAYOUTS,
     TILE_VARIANTS,
+    UNBLENDED_LAYOUTS,
 )
 from aog.world.game_map import GameMap
+from aog.world.generators.feature_blender import FeatureBlender
 from aog.world.generators.feature_scatterer import FeatureScatterer
 from aog.world.generators.layout_registry import LayoutRegistry
+from aog.world.generators.region_connector import RegionConnector
 from aog.world.generators.region_pruner import RegionPruner
 from aog.world.generators.stair_placer import StairPlacer
 from aog.world.generators.vault_stamper import VaultStamper
@@ -44,6 +47,8 @@ class LevelGenerator:
     def __init__(self, content: ContentRegistry, layouts: LayoutRegistry | None = None) -> None:
         self._content = content
         self._layouts = layouts or LayoutRegistry()
+        self._blender = FeatureBlender()
+        self._connector = RegionConnector()
         self._vaults = VaultStamper(content)
         self._pruner = RegionPruner()
         self._scatterer = FeatureScatterer()
@@ -71,6 +76,10 @@ class LevelGenerator:
             game_map.biome[:] = biome_index
             game_map.layout = layout or self._pick_layout(rng, biome_index, floor)
             self._layouts.get(game_map.layout).carve(game_map, rng)
+            if game_map.layout not in UNBLENDED_LAYOUTS:
+                self._blender.blend(game_map, rng)
+            if game_map.layout not in FIXED_LAYOUTS:
+                self._connector.connect(game_map, rng, loops=rng.randint(2, 5))
             self._vaults.stamp(game_map, rng, biome, floor)
             self._pruner.prune(game_map)
             if np.count_nonzero(game_map.tiles == TileType.FLOOR) >= MIN_FLOOR_TILES:
@@ -90,6 +99,4 @@ class LevelGenerator:
 
     @staticmethod
     def _obstacle_density(layout: str, base: float) -> float:
-        if layout in NO_OBSTACLE_LAYOUTS:
-            return 0.0
         return base * (2 if layout in OPEN_LAYOUTS else 1)

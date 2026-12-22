@@ -47,6 +47,9 @@ class HotbarHints:
             (template.desc, BODY),
             (f"Costs {cost}", LOSS if template.hp_cost else MANA_TEXT),
         ]
+        failure = hud.rules.spells.failure
+        risky = failure.chance(player, template) > 0
+        lines.append((failure.label(player, template), LOSS if risky else MUTED))
         reason = hud.rules.spells.unavailable(hud.world, player, key)
         return lines + cls._readiness(hud, key, template.cooldown, reason)
 

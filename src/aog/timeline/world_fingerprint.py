@@ -41,7 +41,10 @@ class WorldFingerprint:
             floors,
             tuple(sorted(world.identification.known)),
             tuple(sorted(world.fog.items())),
-            tuple((p.pid, p.index, p.budget, p.payload_key, p.path) for p in world.projectiles),
+            tuple(
+                (p.pid, p.index, p.budget, p.held, p.payload_key, p.path)
+                for p in world.projectiles
+            ),
             tuple((z.zid, z.effect_key, z.tiles, z.turns_left) for z in world.zones),
         )
 
@@ -70,6 +73,9 @@ class WorldFingerprint:
             status.poison_turns,
             status.bleed,
             status.bleed_turns,
+            status.ward,
+            status.ward_turns,
+            e.health.leech,
             e.awareness.last_seen,
             tuple(sorted(status.buffs.items())),
             tuple(sorted((k, tuple(v)) for k, v in status.dots.items())),

@@ -22,7 +22,7 @@ from aog.core.types import Color
 from aog.systems.game_rules import GameRules
 from aog.systems.ranged.ranged_system import FIRE_SLOT
 from aog.ui.constants import TOOL_LOOKS
-from aog.ui.theme.constants import BODY, BRASS_LIGHT, LOSS
+from aog.ui.theme.constants import BODY, BRASS_LIGHT
 
 FALLBACK = "spark"
 SCHOOL_ICONS: dict[str, str] = {
@@ -36,13 +36,13 @@ SCHOOL_ICONS: dict[str, str] = {
 }
 ABILITY_ICONS: dict[str, str] = {
     "cleave": "sword",
-    "second_wind": "heart",
+    "brace": "shield",
     "shadowstep": "cloak",
     "poisoned_blade": "sword",
     "rage": "flame",
     "war_cry": "skull",
     "smite": "star",
-    "lay_on_hands": "heart",
+    "aegis": "shield",
     "flurry": "fist",
     "stunning_palm": "spark",
     "bomb": "flask",
@@ -60,7 +60,7 @@ ABILITY_ICONS: dict[str, str] = {
     "statue_form": "mountain",
     "borrowed_moment": "clock",
 }
-ABILITY_COLORS: dict[str, Color] = {"cleave": BODY, "second_wind": LOSS}
+ABILITY_COLORS: dict[str, Color] = {"cleave": BODY}
 
 
 @dataclass(frozen=True, slots=True)

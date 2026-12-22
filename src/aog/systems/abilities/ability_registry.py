@@ -19,6 +19,7 @@ from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
+from aog.systems.abilities.aegis_ability import AegisAbility
 from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.abilities.blood_bolt_ability import BloodBoltAbility
 from aog.systems.abilities.bomb_ability import BombAbility
@@ -28,9 +29,7 @@ from aog.systems.abilities.distill_ability import DistillAbility
 from aog.systems.abilities.flurry_ability import FlurryAbility
 from aog.systems.abilities.hellfire_ability import HellfireAbility
 from aog.systems.abilities.hex_ability import HexAbility
-from aog.systems.abilities.lay_on_hands_ability import LayOnHandsAbility
 from aog.systems.abilities.rally_ability import RallyAbility
-from aog.systems.abilities.second_wind_ability import SecondWindAbility
 from aog.systems.abilities.self_buff_ability import SelfBuffAbility
 from aog.systems.abilities.self_buff_specs import SELF_BUFF_SPECS
 from aog.systems.abilities.shadowstep_ability import ShadowstepAbility
@@ -52,11 +51,10 @@ class AbilityRegistry:
         self._stats = stats
         abilities: list[BaseAbility] = [
             CleaveAbility(combat, stats),
-            SecondWindAbility(stats),
-            ShadowstepAbility(fov, stats),
+            ShadowstepAbility(fov),
             WarCryAbility(stats),
             SmiteAbility(combat, stats),
-            LayOnHandsAbility(combat, stats),
+            AegisAbility(stats),
             FlurryAbility(combat, stats),
             StunningPalmAbility(combat, stats),
             BombAbility(combat, stats),

@@ -19,6 +19,16 @@ from aog.systems.abilities.self_buff_spec import SelfBuffSpec
 
 SELF_BUFF_SPECS: tuple[SelfBuffSpec, ...] = (
     SelfBuffSpec(
+        "brace",
+        "Brace",
+        "Brace: take 40% less damage for 5 turns",
+        "brace",
+        "You set your feet and brace.",
+        "BR",
+        (190, 190, 210),
+        cooldown=20,
+    ),
+    SelfBuffSpec(
         "rage",
         "Rage",
         "Rage: +50% damage, -3 defense, no scrolls or regeneration",
@@ -62,7 +72,7 @@ SELF_BUFF_SPECS: tuple[SelfBuffSpec, ...] = (
     SelfBuffSpec(
         "bloodlust",
         "Bloodlust",
-        "Bloodlust: kills heal 20% health for 12 turns",
+        "Bloodlust: +25% damage for 12 turns, each kill adds 3 more",
         "bloodlust",
         "You thirst for blood!",
         "BL",
@@ -90,6 +100,7 @@ SELF_BUFF_SPECS: tuple[SelfBuffSpec, ...] = (
         cooldown=30,
         time_turns=3,
         cleanse=True,
+        channelled=True,
     ),
     SelfBuffSpec(
         "borrowed_moment",

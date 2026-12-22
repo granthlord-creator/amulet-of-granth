@@ -34,3 +34,4 @@ class SelfBuffSpec:
     turns: int = 0
     time_turns: int = 1
     cleanse: bool = False
+    channelled: bool = False

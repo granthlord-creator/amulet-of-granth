@@ -24,11 +24,16 @@ class StatusComponent:
     poison_turns: int = 0
     bleed: int = 0
     bleed_turns: int = 0
+    ward: int = 0
+    ward_turns: int = 0
     buffs: dict[str, int] = field(default_factory=dict)
     dots: dict[str, list[int]] = field(default_factory=dict)
 
     def clear_poison(self) -> None:
         self.poison = self.poison_turns = 0
+
+    def clear_ward(self) -> None:
+        self.ward = self.ward_turns = 0
 
     def clear_bleed(self) -> None:
         self.bleed = self.bleed_turns = 0

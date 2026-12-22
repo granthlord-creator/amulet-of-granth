@@ -125,7 +125,9 @@ def test_preview_explains_bad_aim(kit):
     ranged, player = kit.rules.ranged, world.player
     px, py = player.position.point
     assert ranged.preview(world, player, "fire", (px + 3, py)).valid
-    assert "Out of range" in ranged.preview(world, player, "fire", (px + 9, py)).reason
+    player.equipment.slots["hand1"] = "shortbow"
+    assert "Out of range" in ranged.preview(world, player, "fire", (px + 8, py)).reason
+    assert "can't see" in ranged.preview(world, player, "fire", (px + 12, py)).reason
     assert ranged.preview(world, player, "fire", (px, py)).reason == "Aim at another tile"
     world.game_map.walkable[px + 2, py] = False
     world.game_map.transparent[px + 2, py] = False

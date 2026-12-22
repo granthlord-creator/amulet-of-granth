@@ -1,0 +1,56 @@
+"""
+Classes or Structs:
+    StealthSystem: Rolls whether unaware monsters notice the player each turn.
+
+Purpose:
+    This module makes sneaking possible, which a rogue's backstab depends on.
+    Sharp-eyed monsters such as dogs notice quickly, while skeletons barely look around.
+    Quiet heroes can cross a room unseen, but heavy armour gives anyone away.
+
+Description:
+    StealthSystem is called by TimeSystem once per world turn for every unaware monster.
+    The chance multiplies the monster's perception, the player's visibility and the distance.
+    The hover tooltip asks for the same chance, and rolls use the world's own seeded stream.
+"""
+
+from __future__ import annotations
+
+from aog.content.content_registry import ContentRegistry
+from aog.core.base_event import BaseEvent
+from aog.ecs.base_system import BaseSystem
+from aog.ecs.entity import Entity
+from aog.ecs.world import World
+from aog.events.monster_noticed_event import MonsterNoticedEvent
+from aog.systems.constants import NOTICE_FAR_PCT, SIGHT_RADIUS
+from aog.systems.stats_system import StatsSystem
+
+
+class StealthSystem(BaseSystem):
+    def __init__(self, content: ContentRegistry, stats: StatsSystem) -> None:
+        super().__init__(content)
+        self._stats = stats
+
+    def notice_chance(self, world: World, monster: Entity) -> float:
+        """Percent chance that a monster notices the player this turn."""
+        player, position = world.player, monster.position
+        if "hidden" in player.status.buffs or not world.is_visible(position.x, position.y):
+            return 0.0
+        assert monster.monster is not None
+        perception = self._content.monsters[monster.monster.kind].perception
+        seen = (100 - self._stats.derive(player).stealth) / 100
+        steps = min(SIGHT_RADIUS, position.distance_to(player.position))
+        near = (SIGHT_RADIUS - steps) / (SIGHT_RADIUS - 1)
+        distance = NOTICE_FAR_PCT + (100 - NOTICE_FAR_PCT) * near
+        return min(100.0, perception * seen * seen * distance / 100)
+
+    def watch(self, world: World, events: list[BaseEvent]) -> None:
+        """Let every unaware monster look around once."""
+        if world.debug is not None and world.debug.frozen_ai:
+            return
+        for monster in world.monsters():
+            if monster.awareness.aware:
+                continue
+            chance = self.notice_chance(world, monster)
+            if chance > 0 and world.rng.random() * 100 < chance:
+                monster.awareness.notice(world.player.position.point)
+                events.append(MonsterNoticedEvent(monster.eid))

@@ -39,3 +39,8 @@ class UseAbilityCommand(BaseCommand):
         if blood:
             events.append(DamageTickedEvent(player.eid, blood, "blood"))
         return ability.activate(world, player, events)
+
+    def _finish(self, world: World, rules: GameRules) -> None:
+        ability = rules.abilities.get(self.ability_key)
+        if ability is not None:
+            ability.finish(world, world.player)
