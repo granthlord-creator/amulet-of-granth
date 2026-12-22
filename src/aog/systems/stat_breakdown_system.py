@@ -67,20 +67,12 @@ class StatBreakdownSystem(BaseSystem):
             kept.append(StatSource(BASE, "Cannot go lower" if gap > 0 else "Limit reached", gap))
         return StatBreakdown(total, tuple(kept))
 
-    def level_gains(self, class_key: str, level: int) -> dict[str, int]:
-        """Attribute points a class has gained from levels alone."""
-        cycle = self._content.classes[class_key].level_stats or ("vit",)
-        gains = dict.fromkeys(STATS, 0)
-        for step in range(level - 1):
-            gains[cycle[step % len(cycle)]] += 1
-        return gains
-
     def _attribute(
         self, world: World, player: Entity, key: str, martial: bool
     ) -> list[StatSource]:
         progress, traits = player.progression, self._traits
         innate = traits.attribute(player, key)
-        levels = self.level_gains(progress.class_key, progress.level)[key]
+        levels = progress.level_ups.get(key, 0)
         lasting = progress.stats.get(key, 0) - levels - sum(source.amount for source in innate)
         sure_footed = key == "spd" and self._stats.modifiers.of(player).has(mk.HEAVY_NO_SLOW)
 

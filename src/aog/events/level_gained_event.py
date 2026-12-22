@@ -24,4 +24,3 @@ from aog.core.base_event import BaseEvent
 class LevelGainedEvent(BaseEvent):
     eid: int
     level: int
-    stat: str

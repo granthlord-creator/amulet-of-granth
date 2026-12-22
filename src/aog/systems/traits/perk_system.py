@@ -3,8 +3,8 @@ Classes or Structs:
     PerkSystem: Rolls perk offers, applies chosen perks and grants demonic mutations.
 
 Purpose:
-    This module turns level-ups into choices that shape a run.
-    Every few levels the player is offered perks fitting their race, class or exact pairing.
+    This module offers perks that shape a run, fitting the race, class or exact pairing.
+    Offers on level-up are switched off until bosses hand perks out instead.
     Ashborn characters also gain a random mutation at the start and every few levels.
 
 Description:
@@ -21,7 +21,12 @@ from aog.content.perk_template import PerkTemplate
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.factories.max_hp_protocol import MaxHpProtocol
-from aog.systems.constants import BASE_PERK_CHOICES, MUTATION_EVERY_LEVELS, PERK_EVERY_LEVELS
+from aog.systems.constants import (
+    BASE_PERK_CHOICES,
+    LEVEL_UP_PERKS,
+    MUTATION_EVERY_LEVELS,
+    PERK_EVERY_LEVELS,
+)
 from aog.systems.traits.equipment_rules import EquipmentRules
 from aog.systems.traits.modifier_system import ModifierSystem
 
@@ -40,7 +45,7 @@ class PerkSystem:
         self._equipment = equipment
 
     def on_level(self, world: World, level: int) -> None:
-        if level % PERK_EVERY_LEVELS == 0:
+        if LEVEL_UP_PERKS and level % PERK_EVERY_LEVELS == 0:
             self.roll_offer(world)
         if level % MUTATION_EVERY_LEVELS == 0:
             self.mutate(world)

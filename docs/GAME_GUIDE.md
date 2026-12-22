@@ -48,7 +48,7 @@ attack time = move time x weapon swing %   (a 150% weapon at Speed 10 takes 1.5 
 - Your Speed can't drop below 3. With two weapons, the slower one sets your swing time.
 - Monsters save up time while you act and spend it on moves and attacks, so a Speed 16 dog acts 1.6 times per turn.
 - Cooldowns, poison, buffs and noticing rolls all count whole turns, not actions.
-- Using an item takes one move. Rearranging the bag, swapping slots, dropping items, choosing perks and changing hotbar spells are free.
+- Using an item takes one move. Rearranging the bag, swapping slots, dropping items, raising a stat and changing hotbar spells are free.
 
 ## 4. Attributes
 
@@ -84,7 +84,7 @@ Regeneration stops while you are poisoned, bleeding, burning or raging.
 3. roll    = base + (0 to 2)
 4. boosted = roll x ability multiplier x boosts
 5. hit     = boosted - enemy Defense      (at least 1)
-6. crit    = hit x 200%, elemental x 200%   (Orc: 250%)
+6. crit    = hit x 200%, elemental x 200%   (Orc: 250%, backstab: 125%)
 7. TOTAL   = hit + elemental
 ```
 
@@ -125,7 +125,7 @@ Elemental damage ignores Defense and isn't raised by step 4.
 | Alchemist | 2 | 4 | (2 + 0) x 112% = 2 | 2 to 4 | 1 to 3 |
 | Blood Warlock | 2 | 5 | (2 + 0) x 115% = 2 | 2 to 4 | 1 to 3 |
 
-**Worked example.** A human Rogue backstabs a floor 1 skeleton (Defense 3). Base 3, roll 3 to 5, x3 = 9 to 15, minus 3 = **6 to 12**. A crit doubles that to 12 to 24. The skeleton has 15 health.
+**Worked example.** A human Rogue backstabs a floor 1 skeleton (Defense 3). Base 3, roll 3 to 5, x3 = 9 to 15, minus 3 = **6 to 12**. A crit adds 25%: 7 to 15. The skeleton has 15 health.
 
 ### Spells and abilities
 
@@ -244,6 +244,8 @@ First-turn chance at 1 / 4 / 8 tiles, and how often you reach the monster unseen
 
 Only Rogues backstab, with melee weapons or arrows. The target must be unaware, or you must have Shadowstepped in the last 3 turns.
 
+A crit on a backstab adds only 25% damage, for everyone. Bonuses to crit damage don't change that.
+
 ## 8. Status effects
 
 | Effect | On you | On monsters |
@@ -305,7 +307,7 @@ needed Intelligence: tier 1 = 4, tier 2 = 8, tier 3 = 12
 ```
 power  = (launcher + enchantment + ammo) x (100 + 3 x Dexterity) / 100     (crossbow: 2 x)
 damage = (power + (0 to 2)) x boosts - Defense x (100 - pierce %)          (at least 1)
-crit   = damage x 200%
+crit   = damage x 200%        (backstab: 125%)
 ```
 
 - Backstab, Fury, holy damage and lifesteal all work. Your gear's elemental damage does not.
@@ -320,7 +322,7 @@ XP for next level = 12 x Level^1.6       (from level 22: also x 2.2 for each lev
 XP from a kill    = monster XP x (100 + 10 x (Floor - 1))%     (Human: +10%)
 ```
 
-Each level gives +2 max health and +1 to one attribute, following the class's cycle. The cap is level 30. You choose a perk every 3 levels.
+Each level gives +2 max health and one point. You choose where it goes: Strength, Vitality, Dexterity or Intelligence. Each card shows what would change. The choice is free, final and saved, and rewinding past the level-up takes it back. Speed can't be raised this way. The cap is level 30.
 
 | Level | Total XP |
 |---|---|
@@ -341,6 +343,8 @@ Each level gives +2 max health and +1 to one attribute, following the class's cy
 | 30 | 2,532,854 |
 
 ### Perks
+
+**Perks are switched off for now.** They will come from the bosses at the end of each branch. This is the list as it stands.
 
 | Perk | Effect | Who |
 |---|---|---|
@@ -412,7 +416,6 @@ Two-part perks are always offered first when you qualify.
 Adaptable and ambitious. Good at everything, great at nothing.
 
 - +10% experience
-- Perk picks show 4 choices instead of 3
 - Rally: shake off poison, bleed and sloth
 - *Drawback:* No resistances or special senses
 - **Ability:** Rally
@@ -524,15 +527,15 @@ Born outside of time. Rewinds more, lives less. **Attributes:** -2 Str, +2 Int, 
 
 ## 13. Classes and abilities
 
-| Class | Str | Vit | Dex | Int | Spd | Health | Mana | Defense | Stealth | Level-up cycle |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Warrior | 10 | 10 | 4 | 1 | 10 | 30 | 9 | 3 | -6 | Str, Vit, Str, Vit, Dex |
-| Rogue | 5 | 6 | 12 | 3 | 12 | 22 | 15 | 1 | 22 | Dex, Str, Dex, Vit, Dex |
-| Berserker | 12 | 9 | 5 | 0 | 10 | 28 | 6 | 2 | -5 | Str, Vit, Str, Str, Vit |
-| Paladin | 8 | 9 | 3 | 5 | 10 | 28 | 21 | 3 | -7 | Str, Vit, Int, Vit, Str |
-| Monk | 6 | 7 | 10 | 3 | 11 | 24 | 15 | 1 | 15 | Dex, Str, Vit, Dex, Str |
-| Alchemist | 4 | 6 | 7 | 9 | 10 | 22 | 33 | 1 | 7 | Int, Vit, Dex, Int, Vit |
-| Blood Warlock | 5 | 6 | 5 | 10 | 10 | 22 | 36 | 1 | 10 | Int, Vit, Int, Vit, Dex |
+| Class | Str | Vit | Dex | Int | Spd | Health | Mana | Defense | Stealth |
+|---|---|---|---|---|---|---|---|---|---|
+| Warrior | 10 | 10 | 4 | 1 | 10 | 30 | 9 | 3 | -6 |
+| Rogue | 5 | 6 | 12 | 3 | 12 | 22 | 15 | 1 | 22 |
+| Berserker | 12 | 9 | 5 | 0 | 10 | 28 | 6 | 2 | -5 |
+| Paladin | 8 | 9 | 3 | 5 | 10 | 28 | 21 | 3 | -7 |
+| Monk | 6 | 7 | 10 | 3 | 11 | 24 | 15 | 1 | 15 |
+| Alchemist | 4 | 6 | 7 | 9 | 10 | 22 | 33 | 1 | 7 |
+| Blood Warlock | 5 | 6 | 5 | 10 | 10 | 22 | 36 | 1 | 10 |
 
 Values are for a human at level 1 with starting gear.
 
@@ -543,7 +546,6 @@ Heavy hitter. Lots of health, wins by trading blows.
 - Shieldwall: 15% to block a hit with a shield
 - Cleave, and Brace against heavy blows
 - *Drawback:* No elemental tools
-- *Drawback:* Intelligence never grows
 - *Drawback:* Loud: -10 Stealth
 - **Abilities:** Cleave, Brace
 - **Starts with:** Rusty Sword, Wooden Shield, Leather Armor

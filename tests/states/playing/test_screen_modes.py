@@ -25,6 +25,7 @@ from aog.app.app_services import AppServices
 from aog.concurrency.task_runner import TaskRunner
 from aog.core.event_bus import EventBus
 from aog.persistence.save_repository import SaveRepository
+from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from aog.rendering.font_book import FontBook
 from aog.states.game_state_machine import GameStateMachine
 from aog.states.playing.playing_state import PlayingState
@@ -106,3 +107,25 @@ def test_opening_the_bag_releases_a_held_peek(machine):
     assert state.controller.peek_active
     press(state, pygame.K_i)
     assert state.controller.inventory_open and not state.controller.peek_active
+
+
+def test_a_level_up_waits_for_a_stat_to_be_chosen(machine):
+    pygame.init()
+    state = advance(machine, PlayingState)
+    screen = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
+    world = state.session.world
+    world.stat_points = 2
+    before = world.player.progression.stats["int"]
+    state.draw(screen)
+    press(state, pygame.K_4)
+    assert world.stat_points == 2, "a key held in a fight must not choose at once"
+    for left in (1, 0):
+        state.stat_overlay._shown_at = -10_000
+        press(state, pygame.K_PERIOD)
+        assert state.session.world.turn == 0
+        press(state, pygame.K_4)
+        assert state.session.world.stat_points == left
+        state.draw(screen)
+    assert state.session.world.player.progression.stats["int"] == before + 2
+    press(state, pygame.K_PERIOD)
+    assert state.session.world.turn == 1

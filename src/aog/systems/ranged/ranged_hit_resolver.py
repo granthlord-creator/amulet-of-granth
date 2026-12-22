@@ -58,7 +58,7 @@ class RangedHitResolver:
         armour = self._stats.defense(target) * (100 - pierce) // 100
         damage = max(1, int(raw) - armour)
         if crit:
-            damage = damage * stats.crit_mult // 100
+            damage = damage * boost.crit_mult(stats.crit_mult) // 100
         player.status.buffs.pop("ambush", None)
         player.status.buffs.pop("hidden", None)
         target.health.hp -= damage

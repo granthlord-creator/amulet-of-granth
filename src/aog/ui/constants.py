@@ -35,7 +35,7 @@ TOOL_LOOKS: dict[str, tuple[str, tuple[int, int, int]]] = {
 HOTBAR_HINTS: dict[str, tuple[str, str]] = {
     "rewind": ("Rewind", "Takes back one turn for 1 Sand. Hold R to keep going."),
     "peek": ("Peek", "Shows one turn ahead for each Sand you hold. Free."),
-    "bag": ("Character and bag", "Your gear, perks and where your stats come from."),
+    "bag": ("Character and bag", "Your gear and where your stats come from."),
     "spells": ("Spellbook", "Choose which spells sit on this bar."),
 }
 HOTBAR_SIZE = 52

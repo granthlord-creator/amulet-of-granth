@@ -34,6 +34,7 @@ from aog.timeline.future_preview import FuturePreview
 from aog.timeline.peek_service import PeekService
 from aog.ui.character_summary_panel import CharacterSummaryPanel
 from aog.ui.constants import HUD_PLATES
+from aog.ui.base_card_overlay import BaseCardOverlay
 from aog.ui.context_prompt import ContextPrompt
 from aog.ui.end_screen_overlay import EndScreenOverlay
 from aog.ui.help_overlay import HelpOverlay
@@ -47,7 +48,6 @@ from aog.ui.message_log_panel import MessageLogPanel
 from aog.ui.minimap_panel import MinimapPanel
 from aog.ui.notice_stack import NoticeStack
 from aog.ui.pause_menu import PauseMenu
-from aog.ui.perk_pick_overlay import PerkPickOverlay
 from aog.ui.spellbook.spellbook_view import SpellbookView
 from aog.ui.tooltip import Tooltip
 from aog.ui.turn_clock import TurnClock
@@ -60,13 +60,13 @@ class PlayingView:
         hotbar: Hotbar,
         pause: PauseMenu,
         peek: PeekService,
-        perks: PerkPickOverlay,
+        choices: tuple[BaseCardOverlay, ...],
         spellbook: SpellbookView,
     ) -> None:
         assets, theme = services.assets, services.theme
         self._hotbar = hotbar
         self.pause = pause
-        self._perks = perks
+        self._choices = choices
         self._spellbook = spellbook
         self._peek = peek
         self._world = WorldRenderer(
@@ -160,7 +160,7 @@ class PlayingView:
             or controller.spellbook_open
             or controller.paused
             or controller.show_help
-            or bool(world.perk_offers)
+            or world.choice_waiting
         )
         on_panel = any(plate.collidepoint(mouse) for plate in HUD_PLATES)
         if not covered and not on_panel and self._hotbar.slot_at(mouse) is None:
@@ -193,8 +193,9 @@ class PlayingView:
             self._inventory.draw(screen, hud, inventory, mouse)
         if controller.spellbook_open:
             self._spellbook.draw(screen, hud, mouse)
-        if hud.world.player.alive:
-            self._perks.draw(screen, hud)
+        if hud.world.choice_waiting:
+            waiting = next(overlay for overlay in self._choices if overlay.count(hud))
+            waiting.draw(screen, hud)
         self._end.draw(screen, hud)
         if controller.paused:
             self.pause.draw(screen, hud)

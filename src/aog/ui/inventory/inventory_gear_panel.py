@@ -18,7 +18,7 @@ from __future__ import annotations
 import pygame
 
 from aog.content.character_choice import CharacterChoice
-from aog.content.constants import SLOT_NAMES, SLOTS, STAT_NAMES
+from aog.content.constants import SLOT_NAMES, SLOTS
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 from aog.systems.constants import BASE_CRIT_MULT
 from aog.ui.character_summary_panel import CharacterSummaryPanel
@@ -107,10 +107,8 @@ class InventoryGearPanel:
         tube = pygame.Rect(LEFT + 4, LEVEL_TOP + 34, WIDTH - 8, 10)
         self._theme.frames.bar(screen, tube, fraction, SAND, SAND_DEEP)
         y = LEVEL_TOP + 62
-        template = hud.rules.content.classes[progress.class_key]
         if progress.level < rules.max_level:
-            stat = template.level_stats[(progress.level - 1) % len(template.level_stats)]
-            reward = f"+1 {STAT_NAMES[stat]}, +{rules.hp_per_level} Health"
+            reward = f"+1 to a stat, +{rules.hp_per_level} Health"
             text.draw(screen, "Next level", (LEFT, y), BODY)
             text.draw(screen, reward, (LEFT + WIDTH, y), TIME, right=True)
         self._draw_powers(screen, hud, y + 34)

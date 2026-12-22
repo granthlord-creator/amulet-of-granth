@@ -34,7 +34,6 @@ class CharacterContentLoader:
                 stats=self._stats(r["key"], r["stats"]),
                 gear=dict(r["gear"]),
                 tunic=tuple(r["tunic"]),
-                level_stats=tuple(r["level_stats"]),
                 abilities=tuple(r.get("abilities", ())),
                 mods=self._mods(r["key"], r.get("mods", {})),
                 bag=tuple(r.get("bag", ())),

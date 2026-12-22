@@ -10,7 +10,7 @@ Purpose:
 Description:
     ProgressionComponent is a mutable slotted dataclass with race, class, level, xp and stats.
     Stats is a dictionary from attribute key to its base value, and perks lists perk keys in order.
-    ExperienceSystem raises the level and PerkSystem appends perks and mutations.
+    LevelUpSystem counts chosen points in level_ups and PerkSystem appends perks and mutations.
 """
 
 from __future__ import annotations
@@ -28,3 +28,4 @@ class ProgressionComponent:
     stats: dict[str, int] = field(default_factory=dict)
     race_key: str = DEFAULT_RACE
     perks: list[str] = field(default_factory=list)
+    level_ups: dict[str, int] = field(default_factory=dict)

@@ -71,7 +71,8 @@ class CombatSystem(BaseSystem):
         phys = max(1, int(raw) - self._stats.defense(target))
         elemental = stats.elemental
         if crit:
-            phys, elemental = phys * stats.crit_mult // 100, elemental * stats.crit_mult // 100
+            mult = boost.crit_mult(stats.crit_mult)
+            phys, elemental = phys * mult // 100, elemental * mult // 100
         if "storm" in stats.procs and rng.random() * 100 < STORM_CHANCE:
             elemental += STORM_DAMAGE
             events.append(ElementProcTriggeredEvent(target.eid, "storm"))

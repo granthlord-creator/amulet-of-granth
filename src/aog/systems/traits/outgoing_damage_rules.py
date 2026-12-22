@@ -1,7 +1,7 @@
 """
 Classes or Structs:
     OutgoingDamageRules: Works out how much harder the player hits because of who they are.
-    DamageBoost: Frozen multiplier and notes produced for one blow.
+    DamageBoost: Frozen multiplier, notes and crit strength for one blow.
 
 Purpose:
     This module holds the race, class and perk rules that boost the player's damage.
@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.ecs.entity import Entity
-from aog.systems.constants import HEX_DAMAGE_PCT
+from aog.systems.constants import BACKSTAB_CRIT_MULT, HEX_DAMAGE_PCT
 from aog.systems.derived_stats import DerivedStats
 
 HOLY_TAGS = frozenset({"undead", "cultist"})
@@ -32,6 +32,10 @@ class DamageBoost:
     factor: float
     notes: tuple[str, ...]
     backstab: bool
+
+    def crit_mult(self, normal: int) -> int:
+        """Percent a crit multiplies this blow by; a backstab is already a huge hit."""
+        return BACKSTAB_CRIT_MULT if self.backstab else normal
 
 
 class OutgoingDamageRules:

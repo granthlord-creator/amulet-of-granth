@@ -21,7 +21,12 @@ from aog.ai.auto_attack_strategy import AutoAttackStrategy
 from aog.ai.auto_explore_strategy import AutoExploreStrategy
 from aog.app.app_services import AppServices
 from aog.audio.feedback import SOUND_FEEDBACK, MusicDirector, SoundContext
+from aog.commands.base_command import BaseCommand
+from aog.commands.choose_perk_command import ChoosePerkCommand
+from aog.commands.choose_stat_command import ChooseStatCommand
 from aog.concurrency.task_handle import TaskHandle
+from aog.content.constants import LEVEL_UP_STATS
+from aog.ecs.world import World
 from aog.effects.combat_feedback import CombatFeedback
 from aog.effects.effects_layer import EffectsLayer
 from aog.effects.feedback_context import FeedbackContext
@@ -41,11 +46,11 @@ from aog.states.playing.auto_pilot import AutoPilot
 from aog.states.playing.game_session import GameSession
 from aog.states.playing.modes.base_play_mode import BasePlayMode
 from aog.states.playing.modes.blink_mode import BlinkMode
+from aog.states.playing.modes.card_pick_mode import CardPickMode
 from aog.states.playing.modes.field_mode import FieldMode
 from aog.states.playing.modes.help_mode import HelpMode
 from aog.states.playing.modes.inventory_mode import InventoryMode
 from aog.states.playing.modes.pause_mode import PauseMode
-from aog.states.playing.modes.perk_pick_mode import PerkPickMode
 from aog.states.playing.modes.spellbook_mode import SpellbookMode
 from aog.states.playing.modes.targeting_mode import TargetingMode
 from aog.states.playing.play_outcome import PlayOutcome
@@ -62,6 +67,7 @@ from aog.ui.inventory.inventory_layout import InventoryLayout
 from aog.ui.pause_menu import PauseMenu
 from aog.ui.perk_pick_overlay import PerkPickOverlay
 from aog.ui.spellbook.spellbook_view import SpellbookView
+from aog.ui.stat_pick_overlay import StatPickOverlay
 
 
 class PlayingState(BaseGameState):
@@ -107,9 +113,15 @@ class PlayingState(BaseGameState):
         peek = PeekService(services.runner, FutureSimulator(timeline.rules))
         pause = PauseMenu(services.theme)
         self.perk_overlay = PerkPickOverlay(services.theme)
+        self.stat_overlay = StatPickOverlay(services.theme)
         self.spellbook = SpellbookView(services.theme)
         self.view = PlayingView(
-            services, self.hotbar, pause, peek, self.perk_overlay, self.spellbook
+            services,
+            self.hotbar,
+            pause,
+            peek,
+            (self.stat_overlay, self.perk_overlay),
+            self.spellbook,
         )
         self._field = FieldMode(self.controller, KeyMapper(), self.click, self.save)
         self._bag = InventoryMode(self.controller, self.inventory)
@@ -117,7 +129,8 @@ class PlayingState(BaseGameState):
         self._help = HelpMode(self.controller)
         self._leaving: TaskHandle[bool] | None = None
         self._blink = BlinkMode(self.controller, self.session.camera)
-        self._perks = PerkPickMode(self.controller, self.perk_overlay)
+        self._perks = CardPickMode(self.controller, self.perk_overlay, self._perk_command)
+        self._stats = CardPickMode(self.controller, self.stat_overlay, self._stat_command)
         self._book = SpellbookMode(self.controller, self.spellbook)
         self._aim = TargetingMode(
             self.controller.aim,
@@ -139,8 +152,8 @@ class PlayingState(BaseGameState):
             return self._help
         if self.controller.paused:
             return self._pause
-        if self.choosing_perk:
-            return self._perks
+        if self.choosing:
+            return self._stats if self.session.world.stat_points else self._perks
         if self.controller.inventory_open:
             return self._bag
         if self.controller.spellbook_open:
@@ -152,9 +165,18 @@ class PlayingState(BaseGameState):
         return self._field
 
     @property
-    def choosing_perk(self) -> bool:
-        world = self.session.world
-        return bool(world.perk_offers) and world.player.alive
+    def choosing(self) -> bool:
+        """A level-up point or a perk waits for the player's choice."""
+        return self.session.world.choice_waiting
+
+    @staticmethod
+    def _perk_command(world: World, index: int) -> BaseCommand | None:
+        offer = world.perk_offers[0]
+        return ChoosePerkCommand(offer[index]) if index < len(offer) else None
+
+    @staticmethod
+    def _stat_command(world: World, index: int) -> BaseCommand | None:
+        return ChooseStatCommand(LEVEL_UP_STATS[index]) if index < len(LEVEL_UP_STATS) else None
 
     def handle_event(self, event: pygame.event.Event) -> None:
         if event.type == pygame.QUIT:
@@ -217,7 +239,7 @@ class PlayingState(BaseGameState):
                 controller.rewind_timer = REWIND_REPEAT
         if session.impact.consume_hitstop(dt):
             return
-        if self.choosing_perk:
+        if self.choosing:
             controller.autopilot.exploring = False
             controller.autopilot.path.clear()
         else:

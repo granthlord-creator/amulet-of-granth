@@ -40,7 +40,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Races and classes.** Start a New Game and build a hero from any of 10 races (Human, High Elf, Dwarf, Orc, Halfling, Minotaur, Vampire, Ashborn, Gargoyle, Chronari) and 7 classes (Warrior, Rogue, Berserker, Paladin, Monk, Alchemist, Blood Warlock). Each has real strengths and real drawbacks. You get two abilities from your class and one from your race, on keys 1-3.
 
-**Perks.** Every 3 levels you pick one of 3 perks (Humans get 4). Some race and class pairings unlock a secret combo perk, such as a Vampire Blood Warlock. Ashborn also grow a demonic mutation every 5 levels.
+**Growing.** Each level you choose which stat to raise. Perks are switched off for now and will come from bosses later. Ashborn grow a demonic mutation every 5 levels.
 
 **Your character.** Press **I** to open your character sheet and bag. Drag items onto your character's slots to wear them, or double-click them. Everything you wear shows on your character. Drag an item onto the drop area under the bag to drop it. The table in the middle shows how much of each attribute comes from your race, your class, your levels, your perks, your gear and magic, each in its own column, and pointing at any number lists every single source. Pointing at your portrait explains your race and your class separately. Pointing at an item in the bag shows what would change if you wore it. Your attributes:
 
@@ -62,7 +62,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Sight and shots.** You see about 8 tiles. Enemy arrows and spells hang in the air for one action before they fly: red tiles are hit next turn, orange ones later, so step aside. The minimap shows explored ground, stairs you have found and enemies in sight.
 
-**Levels.** Killing monsters gives experience. Each level gives you +2 Max HP and +1 to an attribute (Warriors grow Strength and Vitality, Rogues mostly Dexterity). The cap is level 30, and anything past level 23 takes an enormous amount of experience.
+**Levels.** Killing monsters gives experience. Each level gives you +2 Max HP and +1 to a stat you choose: Strength, Vitality, Dexterity or Intelligence. The cap is level 30, and anything past level 23 takes an enormous amount of experience.
 
 **Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). The watch in the top left steps once per turn and runs backwards when you rewind; while you peek it shows extra hands for the turns ahead. Rewinding one turn (R) costs one Sand, and Sands refill the first time you reach each floor. Some rare late-game items give you more. Peeking is free: hold Tab and ghostly outlines show where each monster will be, one turn ahead for each Sand you hold.
 
@@ -76,7 +76,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 ## What's in this prototype
 
-- 10 races and 7 classes with Strength, Vitality, Dexterity and Intelligence, plus a perk pick every 3 levels.
+- 10 races and 7 classes with Strength, Vitality, Dexterity and Intelligence, raised by your own choice on every level.
 - 65 spells from tomes in seven schools, and bows and crossbows with many kinds of ammunition.
 - 12 gear slots (helmet, amulet, cape, armour, gloves, belt, boots, two rings, two hands, ammo) and 68 pieces of gear, some with elements, lifesteal, thorns or regeneration. Gear shows on your character, and enchanted gear glows.
 - 8 scrolls and 8 potions, unidentified until you use or identify them.

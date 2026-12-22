@@ -69,9 +69,10 @@ def test_each_bonus_is_listed_under_its_own_source(kit):
     world = kit.world(1, "rogue", "high_elf")
     player, classes = world.player, kit.content.classes
     kit.rules.perks.apply(world, kit.content.perks["nimble"])
-    player.progression.stats["dex"] += 2
     player.progression.level = 4
-    player.progression.stats["str"] += 1
+    world.stat_points = 3
+    for key in ("dex", "dex", "str"):
+        assert kit.rules.level_ups.choose(world, key)
     player.progression.stats["vit"] += 1
     player.status.buffs["haste"] = 3
     player.equipment.slots["armor"] = "shadow_leathers"

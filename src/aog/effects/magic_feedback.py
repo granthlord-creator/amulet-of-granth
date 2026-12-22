@@ -15,7 +15,6 @@ Description:
 
 from __future__ import annotations
 
-from aog.content.constants import STAT_NAMES
 from aog.core.event_bus import EventBus
 from aog.effects.constants import FOG_COLOR
 from aog.effects.feedback_context import FeedbackContext
@@ -67,7 +66,7 @@ class MagicFeedback:
         cx, cy = self._c.center(event.eid)
         self._c.effects.ring(cx, cy, 0.3)
         self._c.effects.burst(cx, cy, GOLD, 40, 220, size=3, life=0.9)
-        self._c.banner.show(f"LEVEL {event.level}!  +1 {STAT_NAMES[event.stat]}", LEVEL_BANNER_TIME)
+        self._c.banner.show(f"LEVEL {event.level}!", LEVEL_BANNER_TIME)
 
     def on_won(self, event: GameWonEvent) -> None:
         self._c.banner.show("THE ASHEN HALLS ARE CONQUERED", VICTORY_BANNER_TIME)

@@ -19,7 +19,7 @@ import pygame
 
 from aog.content.perk_template import PerkTemplate
 from aog.core.types import Color
-from aog.systems.constants import PERK_EVERY_LEVELS
+from aog.systems.constants import LEVEL_UP_PERKS, PERK_EVERY_LEVELS
 from aog.ui.hud_state import HudState
 from aog.ui.inventory.constants import BAG_ORIGIN, BAG_WIDTH
 from aog.ui.theme import UiTheme
@@ -56,7 +56,7 @@ class PerkListPanel:
         self._theme.frames.divider(screen, left, top, BAG_WIDTH)
         text.draw(screen, "Perks", (left, top + 12), BRASS_LIGHT)
         if not owned:
-            note = f"One every {PERK_EVERY_LEVELS} levels"
+            note = f"One every {PERK_EVERY_LEVELS} levels" if LEVEL_UP_PERKS else "None yet"
             text.draw(screen, note, (left + BAG_WIDTH, top + 12), FAINT, right=True)
         self._rects = []
         x, y = left, top + 12 + LINE

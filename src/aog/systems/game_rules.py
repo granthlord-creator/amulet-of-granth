@@ -35,6 +35,7 @@ from aog.systems.fov_system import FovSystem
 from aog.systems.item_effects.item_effect_registry import ItemEffectRegistry
 from aog.systems.item_naming_system import ItemNamingSystem
 from aog.systems.item_use_system import ItemUseSystem
+from aog.systems.level_up_system import LevelUpSystem
 from aog.systems.loot_system import LootSystem
 from aog.systems.mana.mana_system import ManaSystem
 from aog.systems.projectiles.payload_registry import PayloadRegistry
@@ -74,6 +75,7 @@ class GameRules:
     abilities: AbilityRegistry
     modifiers: ModifierSystem
     perks: PerkSystem
+    level_ups: LevelUpSystem
     gear_rules: EquipmentRules
     setup: CharacterSetup
     afflictions: AfflictionSystem
@@ -127,6 +129,7 @@ class GameRules:
             abilities=AbilityRegistry(content, combat, stats, fov),
             modifiers=modifiers,
             perks=perks,
+            level_ups=LevelUpSystem(content, stats, ranged),
             gear_rules=gear_rules,
             setup=CharacterSetup(content, modifiers, perks),
             afflictions=afflictions,

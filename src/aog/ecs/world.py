@@ -52,6 +52,7 @@ class World:
         self.cooldowns: dict[str, int] = {}
         self.floor_counters: dict[str, int] = {}
         self.perk_offers: list[tuple[str, ...]] = []
+        self.stat_points = 0
         self.messages = MessageLog()
         self.identification = IdentificationBook()
         self.fog = FogField()
@@ -76,6 +77,12 @@ class World:
     @property
     def floor_state(self) -> FloorState:
         return self.floors[self.floor]
+
+    @property
+    def choice_waiting(self) -> bool:
+        """The player must raise a stat or pick a perk before playing on."""
+        waiting = self.stat_points > 0 or bool(self.perk_offers)
+        return waiting and self.player.alive and not self.won
 
     def monsters(self) -> list[Entity]:
         return [e for e in self.entities[1:] if e.alive]

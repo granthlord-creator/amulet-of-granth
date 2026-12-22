@@ -7,7 +7,7 @@
     "stats": {},
     "mods": {"xp_pct": 10, "perk_choices": 1},
     "ability": "rally",
-    "pros": ["+10% experience", "Perk picks show 4 choices instead of 3", "Rally: shake off poison, bleed and sloth"],
+    "pros": ["+10% experience", "Rally: shake off poison, bleed and sloth"],
     "cons": ["No resistances or special senses"]
   },
   {

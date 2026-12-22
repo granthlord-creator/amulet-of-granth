@@ -23,6 +23,7 @@ from aog.content.constants import STAT_NAMES, STATS
 from aog.core.types import Color
 from aog.ecs.entity import Entity
 from aog.factories.player_factory import PlayerFactory
+from aog.systems.constants import LEVEL_UP_PERKS
 from aog.ui.power_looks import PowerLooks
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import (
@@ -166,7 +167,7 @@ class CharacterPreviewPanel:
             place = (x + i % 2 * 190, y + 22 + i // 2 * 24)
             self._theme.icons.draw(screen, icon, color, place)
             text.draw(screen, label, (place[0] + 28, place[1] + 4), BODY)
-        perks = self._assets.content.perks.values()
+        perks = self._assets.content.perks.values() if LEVEL_UP_PERKS else ()
         if any(p.is_combo and p.allowed_for(choice.race_key, choice.class_key) for p in perks):
             note = "This pairing hides a secret combo perk."
             text.draw(screen, note, (x, y + 124), GAIN)

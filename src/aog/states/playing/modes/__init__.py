@@ -18,22 +18,22 @@ from __future__ import annotations
 
 from aog.states.playing.modes.base_play_mode import BasePlayMode
 from aog.states.playing.modes.blink_mode import BlinkMode
+from aog.states.playing.modes.card_pick_mode import CardPickMode
 from aog.states.playing.modes.field_mode import FieldMode
 from aog.states.playing.modes.help_mode import HelpMode
 from aog.states.playing.modes.inventory_mode import InventoryMode
 from aog.states.playing.modes.pause_mode import PauseMode
-from aog.states.playing.modes.perk_pick_mode import PerkPickMode
 from aog.states.playing.modes.spellbook_mode import SpellbookMode
 from aog.states.playing.modes.targeting_mode import TargetingMode
 
 __all__ = [
     "BasePlayMode",
     "BlinkMode",
+    "CardPickMode",
     "FieldMode",
     "HelpMode",
     "InventoryMode",
     "PauseMode",
-    "PerkPickMode",
     "SpellbookMode",
     "TargetingMode",
 ]

@@ -24,6 +24,8 @@ STAT_NAMES: dict[str, str] = {
     "spd": "Speed",
 }
 
+LEVEL_UP_STATS: tuple[str, ...] = ("str", "vit", "dex", "int")
+
 SLOTS: tuple[str, ...] = (
     "helmet",
     "amulet",

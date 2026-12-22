@@ -32,5 +32,6 @@ def test_killing_gives_xp_and_levels_up(kit):
     hp = kit.rules.stats.max_hp(player)
     events = []
     ExperienceSystem(kit.content).gain(world, kit.content.progression.xp_table[3], events)
+    assert world.stat_points == 2 and world.perk_offers == []
     assert player.progression.level == 3 and kit.rules.stats.max_hp(player) > hp
     assert [type(e) for e in events] == [LevelGainedEvent, LevelGainedEvent]

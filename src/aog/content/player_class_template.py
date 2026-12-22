@@ -3,14 +3,14 @@ Classes or Structs:
     PlayerClassTemplate: Frozen description of a playable class such as Warrior or Rogue.
 
 Purpose:
-    This module describes what a character class starts with and how it grows.
-    The character screen, the player factory and level-ups all read the same template.
+    This module describes what a character class starts with.
+    The character screen and the player factory read the same template.
     Adding a class only needs a new entry in classes json.
 
 Description:
     PlayerClassTemplate is a frozen slotted dataclass loaded from JSON by CharacterContentLoader.
-    It holds starting attributes, gear, bag items, abilities, spells, modifiers and the stat cycle.
-    The level_stats tuple is walked in a loop, one stat per level gained.
+    It holds starting attributes, gear, bag items, abilities, spells and modifiers.
+    How a hero grows is not listed, because the player chooses that on every level.
 """
 
 from __future__ import annotations
@@ -28,7 +28,6 @@ class PlayerClassTemplate:
     stats: dict[str, int]
     gear: dict[str, str]
     tunic: Color
-    level_stats: tuple[str, ...]
     abilities: tuple[str, ...] = ()
     mods: dict[str, int] = field(default_factory=dict)
     bag: tuple[str, ...] = ()

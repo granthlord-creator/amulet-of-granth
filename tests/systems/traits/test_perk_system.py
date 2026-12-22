@@ -4,11 +4,11 @@ Classes or Structs:
 
 Purpose:
     This module tests perk offers, perk choices, combo perks and saving them.
-    Reaching every third level must offer perks fitting the race and class.
+    Offers must fit the race and class, but levels no longer trigger them.
     A chosen perk is saved as a command, and race and class survive a save and reload.
 
 Description:
-    Experience is given through ExperienceSystem via the rules' DeathSystem collaborator.
+    Offers are rolled directly on PerkSystem, as the future bosses will do.
     Choices are made with the perk command record so they go through the Timeline.
     The serializer round trip is compared with WorldFingerprint and the perk lists.
 """
@@ -25,9 +25,15 @@ def level_to(kit, timeline, level: int) -> None:
     kit.rules.combat._death._experience.gain(world, need, [])
 
 
-def test_level_three_offers_perks(kit):
+def test_level_ups_offer_no_perks_for_now(kit):
     timeline = kit.timeline(21, "rogue", "halfling")
-    level_to(kit, timeline, 3)
+    level_to(kit, timeline, 9)
+    assert timeline.world.perk_offers == []
+
+
+def test_an_offer_fits_the_race_and_class(kit):
+    timeline = kit.timeline(21, "rogue", "halfling")
+    kit.rules.perks.roll_offer(timeline.world)
     offers = timeline.world.perk_offers
     assert len(offers) == 1 and len(offers[0]) == 3
     assert offers[0][0] == "shadow_kin"
@@ -38,13 +44,13 @@ def test_level_three_offers_perks(kit):
 
 def test_humans_get_four_choices(kit):
     timeline = kit.timeline(21, "warrior", "human")
-    level_to(kit, timeline, 3)
+    kit.rules.perks.roll_offer(timeline.world)
     assert len(timeline.world.perk_offers[0]) == 4
 
 
 def test_choosing_applies_and_saves(kit):
     timeline = kit.timeline(22, "warrior", "dwarf")
-    level_to(kit, timeline, 3)
+    kit.rules.perks.roll_offer(timeline.world)
     world = timeline.world
     choice = world.perk_offers[0][0]
     assert kit.step(timeline, "perk", "not_offered") is None

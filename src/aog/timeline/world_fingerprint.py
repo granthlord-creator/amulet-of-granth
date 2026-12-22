@@ -34,6 +34,7 @@ class WorldFingerprint:
         return (
             world.time,
             world.floor,
+            world.stat_points,
             world.rng.getstate(),
             tuple(WorldFingerprint._entity(e) for e in world.entities),
             tuple(sorted(world.floor_items.items())),
