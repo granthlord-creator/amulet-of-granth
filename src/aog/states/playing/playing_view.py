@@ -18,6 +18,7 @@ from __future__ import annotations
 import pygame
 
 from aog.app.app_services import AppServices
+from aog.content import modifier_keys as mk
 from aog.rendering.constants import BACKGROUND, CYAN, GOLD, RED, TILE
 from aog.rendering.effects_renderer import EffectsRenderer
 from aog.rendering.entity_renderer import EntityRenderer
@@ -167,7 +168,8 @@ class PlayingView:
                 screen, world, session.rules, session.explored, session.camera, offset, mouse
             )
         self._overlay.draw(screen, session.impact)
-        self._minimap.draw(screen, world, session.explored, session.timeline.revision)
+        senses = session.rules.modifiers.of(world.player).has(mk.SENSE_TREASURE)
+        self._minimap.draw(screen, world, session.explored, session.timeline.revision, senses)
         hud = self.hud_state(session, controller, preview, clock)
         self._draw_interface(screen, hud, controller, inventory, mouse)
 

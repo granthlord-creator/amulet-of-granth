@@ -29,7 +29,7 @@
     "stats": {"vit": 2, "str": 1, "spd": -1, "dex": -1},
     "mods": {"poison_resist": 50, "heavy_no_slow": 1, "sense_treasure": 1, "teleport_fail": 50},
     "ability": "iron_will",
-    "pros": ["Poison does half as much", "Heavy armour never slows you down", "Senses treasure on every floor", "Iron Will: tougher skin, no poison"],
+    "pros": ["Poison does half as much", "Heavy armour never slows you down", "Senses treasure: the minimap shows every item on the floor", "Iron Will: tougher skin, no poison"],
     "cons": ["-1 Speed", "Teleport and Blink scrolls fail half the time"]
   },
   {

@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module hides the difference between a player casting at monsters and a monster casting.
     Player spells go through CombatSystem so traits, experience and kill effects all apply.
-    Monster spells use raw AfflictionSystem harm on the player, and either side may heal itself.
+    Resistances lower monster spells but armour does not, and either side may heal itself.
 
 Description:
     SpellHarm is a small Facade over CombatSystem, AfflictionSystem, StatsSystem and FovSystem.
@@ -25,9 +25,11 @@ from aog.systems.fov_system import FovSystem
 from aog.systems.spells.constants import (
     MONSTER_SCALE_PER_FLOOR,
     SCALE_BASE,
+    SCHOOL_ELEMENTS,
 )
 from aog.systems.spells.spell_context import SpellContext
 from aog.systems.stats_system import StatsSystem
+from aog.systems.traits.incoming_hit_rules import IncomingHitRules
 
 
 class SpellHarm:
@@ -66,10 +68,27 @@ class SpellHarm:
             dealt = self.combat.spell_hit(world, caster, victim, amount, ctx.events)
             world.log(f"Your {ctx.template.name} hits the {victim.name} for {dealt}.")
         else:
+            amount = self._resisted(ctx, victim, amount)
+            if amount <= 0:
+                world.log(f"The {caster.name}'s {ctx.template.name} does not hurt you.")
+                return 0
             dealt = self.afflictions.harm(world, caster, victim, amount, ctx.events)
             world.log(f"The {caster.name}'s {ctx.template.name} hits you for {dealt}.")
         ctx.dealt += dealt
         return dealt
+
+    def _resisted(self, ctx: SpellContext, victim: Entity, amount: int) -> int:
+        """Apply the player's resistance to the element of the spell's first school."""
+        if not victim.is_player:
+            return amount
+        element = SCHOOL_ELEMENTS.get(ctx.template.schools[0], "")
+        return IncomingHitRules.resist_element(amount, element, self.stats.derive(victim))
+
+    def lingering(self, victim: Entity, kind: str, power: int) -> int:
+        """Power of damage over time after the player's resistances; monsters have none."""
+        if not victim.is_player:
+            return power
+        return IncomingHitRules.lingering(power, kind, victim, self.stats.derive(victim))
 
     def heal(self, world: World, entity: Entity, amount: int, events: list[BaseEvent]) -> int:
         if not entity.alive or amount <= 0:

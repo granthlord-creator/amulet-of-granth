@@ -10,7 +10,7 @@ Purpose:
 Description:
     MinimapPanel paints terrain once per timeline revision and caches the scaled surface.
     Markers are drawn on top each frame from the live world, so they are never stale.
-    Only explored tiles and visible enemies are shown, which keeps exploring and sneaking fair.
+    Only explored tiles and visible enemies are shown, but dwarves sense items anywhere.
 """
 
 from __future__ import annotations
@@ -44,15 +44,21 @@ class MinimapPanel:
         return max(1, min(room.w // world.game_map.width, room.h // world.game_map.height))
 
     def draw(
-        self, screen: pygame.Surface, world: World, explored: np.ndarray, revision: int
+        self,
+        screen: pygame.Surface,
+        world: World,
+        explored: np.ndarray,
+        revision: int,
+        senses_items: bool = False,
     ) -> None:
+        """Paint the map; a hero who senses treasure also sees items on unexplored ground."""
         self._theme.frames.plate(screen, MINIMAP_PLATE)
         unit = self.scale(world)
         terrain = self._surface(world, explored, revision, unit)
         corner = terrain.get_rect(center=MINIMAP_PLATE.center)
         screen.blit(terrain, corner)
         for spot in world.floor_items:
-            if explored[spot]:
+            if senses_items or explored[spot]:
                 self._dot(screen, corner, unit, spot, SAND, 0)
         game_map = world.game_map
         stairs = ((game_map.stairs_down, DOWN, True), (game_map.stairs_up, UP, False))

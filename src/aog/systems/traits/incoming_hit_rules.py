@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    IncomingHitRules: Decides how a monster's blow lands on the player given their traits.
+    IncomingHitRules: Decides how a monster's blow or spell lands on the player given their traits.
 
 Purpose:
     This module holds the race, class and perk rules that protect the player.
@@ -8,7 +8,7 @@ Purpose:
     Poison and bleed resistance scale the stacks a monster's bite would add.
 
 Description:
-    IncomingHitRules is a Strategy that CombatSystem asks during every monster attack.
+    IncomingHitRules is a Strategy used by CombatSystem and SpellHarm when a monster attacks.
     The avoid method returns a log line when the blow misses and None when it lands.
     The mitigate and status methods scale damage and stacks by the summed modifiers.
 """
@@ -43,13 +43,29 @@ class IncomingHitRules:
 
     @staticmethod
     def mitigate(damage: int, template: MonsterTemplate, stats: DerivedStats) -> int:
-        resist_key = mk.RESIST_BY_ELEMENT.get(template.element)
+        return IncomingHitRules.resist_element(damage, template.element, stats)
+
+    @staticmethod
+    def resist_element(damage: int, element: str, stats: DerivedStats) -> int:
+        """Damage left after the matching resistance; weaknesses are negative resistances."""
+        resist_key = mk.RESIST_BY_ELEMENT.get(element)
         if resist_key is None:
             return damage
         resist = min(100, stats.mods.get(resist_key))
         if resist >= 100:
             return 0
         return max(1, round(damage * (100 - resist) / 100))
+
+    @classmethod
+    def lingering(cls, power: int, kind: str, player: Entity, stats: DerivedStats) -> int:
+        """Strength left of a spell's damage over time, by what kind of harm it is."""
+        if kind == "burn":
+            return cls.resist_element(power, "fire", stats)
+        if kind == "venom":
+            return cls.poison_stacks(power, player, stats)
+        if kind == "blood":
+            return cls.bleed_stacks(power, stats)
+        return power
 
     @staticmethod
     def poison_stacks(amount: int, player: Entity, stats: DerivedStats) -> int:

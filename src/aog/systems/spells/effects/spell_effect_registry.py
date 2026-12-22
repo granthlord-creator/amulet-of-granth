@@ -41,7 +41,7 @@ class SpellEffectRegistry:
         afflictions = harm.afflictions
         effects: list[BaseSpellEffect] = [
             DamageEffect(harm),
-            DotEffect(afflictions),
+            DotEffect(harm),
             ConditionEffect(afflictions),
             ChillEffect(afflictions),
             ChainEffect(harm),
