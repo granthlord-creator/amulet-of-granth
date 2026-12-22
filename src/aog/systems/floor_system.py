@@ -8,7 +8,8 @@ Purpose:
     The first visit to a biome generates all of its floors at once.
 
 Description:
-    FloorSystem stores the live monsters and items back into the current FloorState.
+    FloorSystem stores the floor you leave as a new FloorState and copies the one you enter,
+    because rewind snapshots share stored floors.
     It asks the injected DungeonFactory for the biome's floors when the target floor is missing.
     The player arrives on the stairs or start tile, and a first visit resets per-floor counters.
 """
@@ -17,6 +18,8 @@ from __future__ import annotations
 
 from aog.content.content_registry import ContentRegistry
 from aog.ecs.base_system import BaseSystem
+from aog.ecs.floor_state import FloorState
+from aog.ecs.state_copier import StateCopier
 from aog.ecs.world import World
 from aog.factories.dungeon_factory import DungeonFactory
 from aog.systems.fov_system import FovSystem
@@ -31,9 +34,10 @@ class FloorSystem(BaseSystem):
     def enter(self, world: World, number: int, arriving_from_below: bool = False) -> bool:
         """Leave the current floor and enter floor `number`; True on a first visit."""
         if world.floor:
-            current = world.floor_state
-            current.monsters = world.entities[1:]
-            current.items = world.floor_items
+            left = world.floor_state
+            world.floors[world.floor] = FloorState(
+                left.game_map, left.name, world.entities[1:], world.floor_items
+            )
         if number not in world.floors:
             spec = self._content.floors[number - 1]
             world.floors.update(
@@ -46,10 +50,11 @@ class FloorSystem(BaseSystem):
         arrival = target.game_map.stairs_down if arriving_from_below else target.game_map.start
         assert arrival is not None
         player.position.move_to(*arrival)
-        world.entities = [player] + target.monsters
-        for monster in target.monsters:
+        monsters = StateCopier.copy(target.monsters)
+        for monster in monsters:
             monster.energy.energy = 0
-        world.floor_items = target.items
+        world.entities = [player] + monsters
+        world.floor_items = dict(target.items)
         world.fog.clear()
         world.projectiles.clear()
         world.zones.clear()

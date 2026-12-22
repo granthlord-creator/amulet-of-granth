@@ -53,6 +53,10 @@ class BaseCommand(ABC):
     def remember(self, memento: UndoSnapshotProtocol) -> None:
         self._memento = memento
 
+    def forget(self) -> None:
+        """Drop the snapshot of a turn that is too old to rewind."""
+        self._memento = None
+
     def undo(self) -> World:
         if self._memento is None:
             raise RuntimeError(f"{type(self).__name__} has no snapshot to undo to")

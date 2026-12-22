@@ -4,8 +4,8 @@ Classes or Structs:
 
 Purpose:
     This module makes sneaking possible, which a rogue's backstab depends on.
-    Sharp-eyed monsters such as dogs notice quickly, while skeletons barely look around.
-    Quiet heroes can cross a room unseen, but heavy armour gives anyone away.
+    Most monsters are alert and dogs notice at once, while only rats barely look around.
+    Quiet heroes sometimes reach a monster unseen, but heavy armour gives anyone away.
 
 Description:
     StealthSystem is called by TimeSystem once per world turn for every unaware monster.
@@ -21,7 +21,7 @@ from aog.ecs.base_system import BaseSystem
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.monster_noticed_event import MonsterNoticedEvent
-from aog.systems.constants import NOTICE_FAR_PCT, SIGHT_RADIUS
+from aog.systems.constants import NOTICE_FAR_PCT, SIGHT_RADIUS, STEALTH_EFFECT_PCT
 from aog.systems.stats_system import StatsSystem
 
 
@@ -37,11 +37,11 @@ class StealthSystem(BaseSystem):
             return 0.0
         assert monster.monster is not None
         perception = self._content.monsters[monster.monster.kind].perception
-        seen = (100 - self._stats.derive(player).stealth) / 100
+        seen = 1 - self._stats.derive(player).stealth * STEALTH_EFFECT_PCT / 10_000
         steps = min(SIGHT_RADIUS, position.distance_to(player.position))
         near = (SIGHT_RADIUS - steps) / (SIGHT_RADIUS - 1)
         distance = NOTICE_FAR_PCT + (100 - NOTICE_FAR_PCT) * near
-        return min(100.0, perception * seen * seen * distance / 100)
+        return min(100.0, perception * seen * distance / 100)
 
     def watch(self, world: World, events: list[BaseEvent]) -> None:
         """Let every unaware monster look around once."""

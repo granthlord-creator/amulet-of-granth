@@ -24,7 +24,7 @@ def chance(kit, klass: str = "rogue", kind: str = "goblin", distance: int = 3) -
 
 def test_rogues_are_harder_to_spot_and_dogs_spot_better(kit):
     assert chance(kit, "rogue") < chance(kit, "alchemist") * 0.8
-    assert chance(kit, kind="skeleton") < chance(kit) < chance(kit, kind="dog")
+    assert chance(kit, kind="rat") < chance(kit) * 0.5 < chance(kit) < chance(kit, kind="dog")
     assert chance(kit, distance=8) < chance(kit, distance=4) < chance(kit, distance=1)
     assert chance(kit, distance=12) == 0
 
@@ -44,13 +44,24 @@ def test_hidden_player_is_never_noticed(kit):
     assert kit.rules.stealth.notice_chance(world, dog) == 0
 
 
-def test_rogue_often_reaches_a_sleeping_goblin(kit):
-    reached = 0
+def sneaks(kit, kind: str) -> int:
+    """How many of 60 approaches by the stealthiest hero arrive unseen."""
+    base, reached = kit.open_field(kit.world(1, "rogue", "halfling")), 0
+    px, py = base.player.position.point
     for seed in range(60):
-        world = kit.open_field(kit.world(seed, "rogue"))
-        px, py = world.player.position.point
-        goblin = kit.place(world, "goblin", (px + 6, py))
-        for _ in range(5):
+        world = base.clone()
+        world.rng.seed(seed)
+        monster = kit.place(world, kind, (px + 8, py))
+        for _ in range(7):
             kit.perform(world, "move", 1, 0)
-        reached += not goblin.awareness.aware
-    assert 15 <= reached <= 55
+            if monster.awareness.aware:
+                break
+        reached += not monster.awareness.aware
+    return reached
+
+
+def test_only_rats_are_easy_to_sneak_up_on(kit):
+    assert sneaks(kit, "rat") >= 30
+    for kind in ("goblin", "skeleton", "cultist"):
+        assert 1 <= sneaks(kit, kind) <= 20, kind
+    assert sneaks(kit, "dog") <= 8

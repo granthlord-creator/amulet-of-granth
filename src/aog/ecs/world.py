@@ -10,12 +10,12 @@ Purpose:
 Description:
     World is a plain container with simple queries such as player, monsters and blocker_at.
     All randomness that affects play comes from its own seeded random stream.
-    The clone method deep-copies it while sharing the immutable maps and content registry.
+    The clone method copies live state but shares maps, content and stored floors, which are
+    replaced instead of changed.
 """
 
 from __future__ import annotations
 
-import copy
 import random
 
 import numpy as np
@@ -31,6 +31,7 @@ from aog.ecs.ground_zone import GroundZone
 from aog.ecs.identification_book import IdentificationBook
 from aog.ecs.message_log import MessageLog
 from aog.ecs.projectile import Projectile
+from aog.ecs.state_copier import StateCopier
 from aog.world.game_map import GameMap
 
 
@@ -102,5 +103,9 @@ class World:
         self.messages.add(text)
 
     def clone(self) -> World:
-        """Deep copy that shares the immutable maps and the content registry."""
-        return copy.deepcopy(self)
+        """Copy of all live state; maps, content and the stored floors are shared."""
+        twin = World.__new__(World)
+        for name, value in vars(self).items():
+            copied = dict(value) if name == "floors" else StateCopier.copy(value)
+            setattr(twin, name, copied)
+        return twin

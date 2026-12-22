@@ -136,6 +136,7 @@ BASE_STEALTH = 10
 MAX_STEALTH = 90
 HEAVY_STEALTH_PENALTY = 8
 NOTICE_FAR_PCT = 30
+STEALTH_EFFECT_PCT = 60
 
 GUARD_BUFFS: dict[str, int] = {"brace": 40, "holy_guard": 25}
 UNTOUCHABLE_BUFFS: tuple[str, ...] = ("statue", "mist")

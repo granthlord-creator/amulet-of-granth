@@ -9,7 +9,8 @@ Purpose:
     Sands refill the first time each floor is reached, and race traits can bend these rules.
 
 Description:
-    Timeline captures a WorldMemento before every timed command and attaches it to the command.
+    Timeline attaches a WorldMemento to every timed command and keeps only the newest hundred,
+    since old snapshots slow a long run down.
     Rewind finds the last timed command, asks it to undo, and drops it with any free commands after
     it.
     A revision counter grows on every change so cached peeks and other views know when they are
@@ -17,6 +18,8 @@ Description:
 """
 
 from __future__ import annotations
+
+from collections import deque
 
 from aog.commands.base_command import BaseCommand
 from aog.content import modifier_keys as mk
@@ -30,6 +33,8 @@ from aog.timeline.future_preview import FuturePreview
 from aog.timeline.future_simulator import FutureSimulator
 from aog.timeline.world_memento import WorldMemento
 
+MAX_SNAPSHOTS = 100
+
 
 class Timeline:
     def __init__(self, rules: GameRules, world: World, choice: CharacterChoice) -> None:
@@ -38,6 +43,7 @@ class Timeline:
         self.seed = world.seed
         self.choice = choice
         self.history: list[BaseCommand] = []
+        self._undoable: deque[BaseCommand] = deque()
         self.revision = 0
         self.rewinds = 0
         self.sand = self.refill_sand
@@ -87,17 +93,21 @@ class Timeline:
             return None
         command.remember(memento)
         self.history.append(command)
+        self._undoable.append(command)
+        if len(self._undoable) > MAX_SNAPSHOTS:
+            self._undoable.popleft().forget()
         if any(isinstance(e, FloorChangedEvent) and e.first_visit for e in events):
             self.sand = self.refill_sand
         self.sand = min(self.sand, self.max_sand)
         self.revision += 1
         return events
 
-    def timed_turns(self) -> int:
-        return sum(1 for command in self.history if command.takes_time)
+    def undoable_turns(self) -> int:
+        """How many past turns still have a snapshot to return to."""
+        return len(self._undoable)
 
     def can_rewind(self) -> bool:
-        if self.timed_turns() <= 0:
+        if not self._undoable:
             return False
         return self.sand > 0 or self._is_free_rewind(self.rewinds + 1)
 
@@ -106,16 +116,17 @@ class Timeline:
             return False
         cost = 0
         count = 0
-        while count < min(turns, self.timed_turns()):
+        while count < min(turns, self.undoable_turns()):
             free = self._is_free_rewind(self.rewinds + count + 1)
             if not free and cost >= self.sand:
                 break
             cost += 0 if free else 1
             count += 1
-        timed = [i for i, command in enumerate(self.history) if command.takes_time]
-        index = timed[-count]
-        self.world = self.history[index].undo()
-        del self.history[index:]
+        for _ in range(count):
+            oldest = self._undoable.pop()
+        self.world = oldest.undo()
+        while self.history.pop() is not oldest:
+            pass
         self.sand -= cost
         self.rewinds += count
         self.revision += 1
