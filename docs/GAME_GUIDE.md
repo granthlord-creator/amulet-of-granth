@@ -2,7 +2,7 @@
 
 Every rule, formula and number in the game, taken from the current code and data files.
 
-**Version:** 23 December 2026, including the second stealth rebalance. If balance numbers change later, this guide needs updating too.
+**Version:** 23 December 2026, including growing suspicion and the removal of the free 10 stealth. If balance numbers change later, this guide needs updating too.
 
 **Contents:** 1 Basics · 2 Controls · 3 Turns and speed · 4 Attributes · 5 Dealing damage · 6 Taking damage · 7 Stealth · 8 Status effects · 9 Spells · 10 Bows · 11 Levels and perks · 12 Races · 13 Classes and abilities · 14 Monsters · 15 Floors and loot · 16 Items · 17 Spell list · 18 Time magic · 19 Things that don't work as described
 
@@ -178,12 +178,11 @@ Shots wait for one of your actions before they fly. Red tiles are hit next turn,
 ### Your stealth score
 
 ```
-stealth = 10 + Dexterity + class + race + perks + gear - 8 x heavy pieces     (0 to 90)
+stealth = Dexterity + class + race + perks + gear - 8 x heavy pieces     (-50 to 90)
 ```
 
 | Source | Stealth |
 |---|---|
-| Everyone | +10 |
 | Rogue | +10 |
 | Monk, Blood Warlock | +5 |
 | Halfling, Vampire | +5 |
@@ -196,40 +195,43 @@ stealth = 10 + Dexterity + class + race + perks + gear - 8 x heavy pieces     (0
 | Shroud of Smoke | +10 |
 | Each heavy armour piece | -8 |
 
+Loud heroes start below zero, so quiet gear first has to pay off that debt.
+
 ### Chance to be noticed
 
 Each unaware monster you can see rolls once per turn:
 
 ```
-chance % = perception x (100 - 0.6 x stealth)% x distance factor
+chance % = perception x (100 - 0.6 x stealth)% x distance factor + suspicion
 distance factor = 30% + 70% x (9 - distance) / 8
 ```
 
 - **Perception** belongs to the monster (table below).
-- **Stealth** removes at most 54% of the chance, at the 90 cap.
+- **Suspicion** starts at 0. After each turn a monster can see you without noticing, it grows by perception x 50% x (100 - stealth)%. It drops by 15 for each turn out of sight. The closed eye turns from blue to orange as it grows.
+- **Stealth** removes at most 54% of the first chance, at the 90 cap, and slows suspicion by up to 90%.
 - **Distance factor** is 100% next to the monster, 65% at 5 tiles and 39% at 8.
 - The chance is zero while you are Hidden (Vanish) or out of sight.
 
-**Worked example.** A Halfling Rogue has 10 + 15 Dexterity + 10 + 5 = 40 stealth. A goblin has 60 perception. At 4 tiles: 60 x 76% x 73.75% = **34% per turn**.
+**Worked example.** A Halfling Rogue has 15 Dexterity + 10 + 5 = 30 stealth. A goblin has 60 perception. At 4 tiles: 60 x 82% x 73.75% = **36%** on the first turn, and 21 more for every turn it keeps looking.
 
-Chance per turn at 1 / 4 / 8 tiles, and how often you reach the monster unseen from 8 tiles away (200 simulated walks each). The last hero is level 20 and wears Shadow Leathers, Ring of Shadows and Shroud of Smoke:
+First-turn chance at 1 / 4 / 8 tiles, and how often you reach the monster unseen from 8 tiles away (200 simulated walks each). The last hero is level 20 and wears Shadow Leathers, Ring of Shadows and Shroud of Smoke:
 
-| Monster | Perception | Halfling Rogue, level 1 (40) | reaches | Human Warrior, level 1 (4) | reaches | Halfling Rogue, late game (87) | reaches |
+| Monster | Perception | Halfling Rogue, level 1 (30) | reaches | Human Paladin, level 1 (-7) | reaches | Halfling Rogue, late game (77) | reaches |
 |---|---|---|---|---|---|---|---|
-| Giant Rat | 20 | 15% / 11% / 6% | 53% | 20% / 14% / 8% | 34% | 10% / 7% / 4% | 79% |
-| Goblin | 60 | 46% / 34% / 18% | 10% | 59% / 43% / 23% | 0% | 29% / 21% / 11% | 37% |
-| Ash Cultist | 60 | 46% / 34% / 18% | 10% | 59% / 43% / 23% | 0% | 29% / 21% / 11% | 37% |
-| Skeleton | 50 | 38% / 28% / 15% | 14% | 49% / 36% / 19% | 1% | 24% / 18% / 9% | 44% |
-| Hunting Dog | 100 | 76% / 56% / 29% | 2% | 98% / 72% / 38% | 0% | 48% / 35% / 19% | 19% |
-| Deathadder | 75 | 57% / 42% / 22% | 7% | 73% / 54% / 28% | 0% | 36% / 26% / 14% | 26% |
-| The Hunter | 95 | 72% / 53% / 28% | 3% | 93% / 68% / 36% | 0% | 45% / 33% / 18% | 20% |
-| Rime Wolf | 90 | 68% / 50% / 27% | 4% | 88% / 65% / 34% | 0% | 43% / 32% / 17% | 21% |
-| Frost Wraith | 80 | 61% / 45% / 24% | 5% | 78% / 58% / 30% | 0% | 38% / 28% / 15% | 23% |
-| Goblin Archer | 75 | 57% / 42% / 22% | 7% | 73% / 54% / 28% | 0% | 36% / 26% / 14% | 26% |
-| Bog Witch | 65 | 49% / 36% / 19% | 9% | 63% / 47% / 25% | 0% | 31% / 23% / 12% | 32% |
-| Cult Pyromancer | 65 | 49% / 36% / 19% | 9% | 63% / 47% / 25% | 0% | 31% / 23% / 12% | 32% |
-| Frost Shaman | 70 | 53% / 39% / 21% | 7% | 68% / 50% / 26% | 0% | 33% / 25% / 13% | 28% |
-| Storm Caller | 75 | 57% / 42% / 22% | 7% | 73% / 54% / 28% | 0% | 36% / 26% / 14% | 26% |
+| Giant Rat | 20 | 16% / 12% / 6% | 18% | 21% / 15% / 8% | 0% | 11% / 8% / 4% | 68% |
+| Goblin | 60 | 49% / 36% / 19% | 0% | 63% / 46% / 24% | 0% | 32% / 24% / 13% | 16% |
+| Ash Cultist | 60 | 49% / 36% / 19% | 0% | 63% / 46% / 24% | 0% | 32% / 24% / 13% | 16% |
+| Skeleton | 50 | 41% / 30% / 16% | 0% | 52% / 38% / 20% | 0% | 27% / 20% / 10% | 24% |
+| Hunting Dog | 100 | 82% / 60% / 32% | 0% | 100% / 77% / 40% | 0% | 54% / 40% / 21% | 4% |
+| Deathadder | 75 | 62% / 45% / 24% | 0% | 78% / 58% / 30% | 0% | 40% / 30% / 16% | 10% |
+| The Hunter | 95 | 78% / 57% / 30% | 0% | 99% / 73% / 38% | 0% | 51% / 38% / 20% | 4% |
+| Rime Wolf | 90 | 74% / 54% / 29% | 0% | 94% / 69% / 36% | 0% | 48% / 36% / 19% | 5% |
+| Frost Wraith | 80 | 66% / 48% / 25% | 0% | 83% / 61% / 32% | 0% | 43% / 32% / 17% | 10% |
+| Goblin Archer | 75 | 62% / 45% / 24% | 0% | 78% / 58% / 30% | 0% | 40% / 30% / 16% | 10% |
+| Bog Witch | 65 | 53% / 39% / 21% | 0% | 68% / 50% / 26% | 0% | 35% / 26% / 14% | 15% |
+| Cult Pyromancer | 65 | 53% / 39% / 21% | 0% | 68% / 50% / 26% | 0% | 35% / 26% / 14% | 15% |
+| Frost Shaman | 70 | 57% / 42% / 22% | 0% | 73% / 54% / 28% | 0% | 38% / 28% / 15% | 12% |
+| Storm Caller | 75 | 62% / 45% / 24% | 0% | 78% / 58% / 30% | 0% | 40% / 30% / 16% | 10% |
 
 ### After you are noticed
 
@@ -524,13 +526,13 @@ Born outside of time. Rewinds more, lives less. **Attributes:** -2 Str, +2 Int, 
 
 | Class | Str | Vit | Dex | Int | Spd | Health | Mana | Defense | Stealth | Level-up cycle |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Warrior | 10 | 10 | 4 | 1 | 10 | 30 | 9 | 3 | 4 | Str, Vit, Str, Vit, Dex |
-| Rogue | 5 | 6 | 12 | 3 | 12 | 22 | 15 | 1 | 32 | Dex, Str, Dex, Vit, Dex |
-| Berserker | 12 | 9 | 5 | 0 | 10 | 28 | 6 | 2 | 5 | Str, Vit, Str, Str, Vit |
-| Paladin | 8 | 9 | 3 | 5 | 10 | 28 | 21 | 3 | 3 | Str, Vit, Int, Vit, Str |
-| Monk | 6 | 7 | 10 | 3 | 11 | 24 | 15 | 1 | 25 | Dex, Str, Vit, Dex, Str |
-| Alchemist | 4 | 6 | 7 | 9 | 10 | 22 | 33 | 1 | 17 | Int, Vit, Dex, Int, Vit |
-| Blood Warlock | 5 | 6 | 5 | 10 | 10 | 22 | 36 | 1 | 20 | Int, Vit, Int, Vit, Dex |
+| Warrior | 10 | 10 | 4 | 1 | 10 | 30 | 9 | 3 | -6 | Str, Vit, Str, Vit, Dex |
+| Rogue | 5 | 6 | 12 | 3 | 12 | 22 | 15 | 1 | 22 | Dex, Str, Dex, Vit, Dex |
+| Berserker | 12 | 9 | 5 | 0 | 10 | 28 | 6 | 2 | -5 | Str, Vit, Str, Str, Vit |
+| Paladin | 8 | 9 | 3 | 5 | 10 | 28 | 21 | 3 | -7 | Str, Vit, Int, Vit, Str |
+| Monk | 6 | 7 | 10 | 3 | 11 | 24 | 15 | 1 | 15 | Dex, Str, Vit, Dex, Str |
+| Alchemist | 4 | 6 | 7 | 9 | 10 | 22 | 33 | 1 | 7 | Int, Vit, Dex, Int, Vit |
+| Blood Warlock | 5 | 6 | 5 | 10 | 10 | 22 | 36 | 1 | 10 | Int, Vit, Int, Vit, Dex |
 
 Values are for a human at level 1 with starting gear.
 

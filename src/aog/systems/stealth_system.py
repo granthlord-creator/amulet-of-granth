@@ -5,11 +5,11 @@ Classes or Structs:
 Purpose:
     This module makes sneaking possible, which a rogue's backstab depends on.
     Most monsters are alert and dogs notice at once, while only rats barely look around.
-    Quiet heroes sometimes reach a monster unseen, but heavy armour gives anyone away.
+    Suspicion builds while a monster can see the player, so nobody can linger in plain sight.
 
 Description:
     StealthSystem is called by TimeSystem once per world turn for every unaware monster.
-    The chance multiplies the monster's perception, the player's visibility and the distance.
+    The chance is perception times visibility and distance, plus the suspicion built up so far.
     The hover tooltip asks for the same chance, and rolls use the world's own seeded stream.
 """
 
@@ -21,7 +21,13 @@ from aog.ecs.base_system import BaseSystem
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.monster_noticed_event import MonsterNoticedEvent
-from aog.systems.constants import NOTICE_FAR_PCT, SIGHT_RADIUS, STEALTH_EFFECT_PCT
+from aog.systems.constants import (
+    NOTICE_FAR_PCT,
+    SIGHT_RADIUS,
+    STEALTH_EFFECT_PCT,
+    SUSPICION_GAIN_PCT,
+    SUSPICION_LOSS,
+)
 from aog.systems.stats_system import StatsSystem
 
 
@@ -35,22 +41,35 @@ class StealthSystem(BaseSystem):
         player, position = world.player, monster.position
         if "hidden" in player.status.buffs or not world.is_visible(position.x, position.y):
             return 0.0
-        assert monster.monster is not None
-        perception = self._content.monsters[monster.monster.kind].perception
+        perception = self._perception(monster)
         seen = 1 - self._stats.derive(player).stealth * STEALTH_EFFECT_PCT / 10_000
         steps = min(SIGHT_RADIUS, position.distance_to(player.position))
         near = (SIGHT_RADIUS - steps) / (SIGHT_RADIUS - 1)
         distance = NOTICE_FAR_PCT + (100 - NOTICE_FAR_PCT) * near
-        return min(100.0, perception * seen * distance / 100)
+        return min(100.0, perception * seen * distance / 100 + monster.awareness.suspicion)
+
+    def suspicion_gain(self, world: World, monster: Entity) -> int:
+        """Percent added to the chance after each turn in sight; Stealth slows it down."""
+        slowed = 100 - self._stats.derive(world.player).stealth
+        return max(1, round(self._perception(monster) * SUSPICION_GAIN_PCT * slowed / 10_000))
+
+    def _perception(self, monster: Entity) -> int:
+        assert monster.monster is not None
+        return self._content.monsters[monster.monster.kind].perception
 
     def watch(self, world: World, events: list[BaseEvent]) -> None:
         """Let every unaware monster look around once."""
         if world.debug is not None and world.debug.frozen_ai:
             return
         for monster in world.monsters():
-            if monster.awareness.aware:
+            awareness = monster.awareness
+            if awareness.aware:
                 continue
             chance = self.notice_chance(world, monster)
-            if chance > 0 and world.rng.random() * 100 < chance:
-                monster.awareness.notice(world.player.position.point)
+            if chance <= 0:
+                awareness.suspicion = max(0, awareness.suspicion - SUSPICION_LOSS)
+            elif world.rng.random() * 100 < chance:
+                awareness.notice(world.player.position.point)
                 events.append(MonsterNoticedEvent(monster.eid))
+            else:
+                awareness.suspicion += self.suspicion_gain(world, monster)

@@ -77,6 +77,7 @@ class WorldFingerprint:
             status.ward_turns,
             e.health.leech,
             e.awareness.last_seen,
+            e.awareness.suspicion,
             tuple(sorted(status.buffs.items())),
             tuple(sorted((k, tuple(v)) for k, v in status.dots.items())),
             spells,

@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module shows at a glance which enemies can still be sneaked up on.
     A rogue needs to know that before spending a backstab.
-    The mark disappears the moment a monster notices the player.
+    It turns from blue to orange with suspicion and disappears once the player is noticed.
 
 Description:
     AwarenessMarkerRenderer reads the AwarenessComponent of every visible monster.
@@ -22,6 +22,8 @@ from aog.rendering.constants import TILE
 from aog.rendering.visual_tracker import VisualTracker
 
 EYE = (150, 215, 255)
+SUSPICIOUS = (255, 176, 64)
+FULL_SUSPICION = 60
 SHADOW = (10, 10, 20)
 
 
@@ -38,7 +40,9 @@ class AwarenessMarkerRenderer:
                 continue
             x = round(visual.px * TILE + offset[0] + TILE / 2)
             y = round(visual.py * TILE + offset[1] - 12)
-            for color, shift in ((SHADOW, 1), (EYE, 0)):
+            doubt = min(1.0, monster.awareness.suspicion / FULL_SUSPICION)
+            eye = tuple(round(a + (b - a) * doubt) for a, b in zip(EYE, SUSPICIOUS))
+            for color, shift in ((SHADOW, 1), (eye, 0)):
                 lid = [(x - 6, y + shift), (x - 3, y + 3 + shift)]
                 lid += [(x + 3, y + 3 + shift), (x + 6, y + shift)]
                 pygame.draw.lines(screen, color, False, lid, 2)

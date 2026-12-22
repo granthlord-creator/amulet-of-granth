@@ -87,7 +87,9 @@ class HoverInspector:
             lines.append(("It has noticed you", LOSS))
         else:
             chance = round(rules.stealth.notice_chance(world, monster))
-            lines.append((f"Unaware of you: {chance}% a turn to notice", GAIN))
+            lines.append((f"Unaware of you: {chance}% to notice this turn", GAIN))
+            if monster.awareness.suspicion:
+                lines.append(("Growing suspicious", BRASS_LIGHT))
         if template.desc:
             lines.append((template.desc, GREY))
         return lines

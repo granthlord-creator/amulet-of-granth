@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    AwarenessComponent: Whether a monster knows about the player and where it last saw them.
+    AwarenessComponent: Whether a monster knows about the player, or how close it is to that.
 
 Purpose:
     This module stores a monster's knowledge of the player.
@@ -8,8 +8,8 @@ Purpose:
     A monster that reaches that spot without finding you gives up.
 
 Description:
-    AwarenessComponent is a mutable slotted dataclass with aware and last_seen.
-    TimeSystem wakes monsters that see the player within range.
+    AwarenessComponent is a mutable slotted dataclass with aware, last_seen and suspicion.
+    StealthSystem raises suspicion while an unaware monster can see the player.
     The chase AI updates last_seen while the monster can see the player.
 """
 
@@ -24,11 +24,14 @@ from aog.core.types import Point
 class AwarenessComponent:
     aware: bool = False
     last_seen: Point | None = None
+    suspicion: int = 0
 
     def notice(self, point: Point) -> None:
         self.aware = True
         self.last_seen = point
+        self.suspicion = 0
 
     def forget(self) -> None:
         self.aware = False
         self.last_seen = None
+        self.suspicion = 0

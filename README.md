@@ -58,7 +58,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Damage.** Damage comes from gear and abilities. Strength raises melee damage by a share (plus a tiny flat amount), Dexterity raises bow damage, and Intelligence raises spell and ability damage.
 
-**Sneaking.** Monsters start out unaware, shown by a closed eye. Each turn they may notice you, depending on your Stealth, how close you are and how alert that kind of monster is (dogs notice almost at once, only rats are oblivious). Rogues backstab unaware enemies, and heavy armour is loud.
+**Sneaking.** Monsters start out unaware, shown by a closed eye. Each turn they may notice you, depending on your Stealth, how close you are, how alert that kind of monster is and how long it has been able to see you (dogs notice almost at once, only rats are oblivious). Rogues backstab unaware enemies, and heavy armour is loud.
 
 **Sight and shots.** You see about 8 tiles. Enemy arrows and spells hang in the air for one action before they fly: red tiles are hit next turn, orange ones later, so step aside. The minimap shows explored ground, stairs you have found and enemies in sight.
 

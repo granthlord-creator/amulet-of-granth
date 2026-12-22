@@ -26,7 +26,6 @@ from aog.systems.constants import (
     BASE_HP,
     BASE_MANA,
     BASE_SAND,
-    BASE_STEALTH,
     ELVEN_GRACE_DODGE,
     FIRE_ELEMENTAL_BONUS,
     HEAVY_STEALTH_PENALTY,
@@ -200,7 +199,6 @@ class CombatStatSources:
     def _stealth(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:
         heavy = GearProfile.of(player, self._content).heavy_pieces
         return [
-            StatSource(BASE, "Everyone", BASE_STEALTH),
             self._attribute(d, "dex", 1),
             *self._traits.mods(player, mk.STEALTH),
             *self._traits.gear(world, player, lambda item, _: item.stealth),

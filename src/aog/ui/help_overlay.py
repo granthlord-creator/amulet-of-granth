@@ -45,7 +45,7 @@ RULES = (
     ("star", SAND, "Aiming: click a target, or Space for the nearest. Right-click or Esc cancels."),
     ("book", SAND, "Read tomes to learn spells. You pick a perk every 3 levels."),
     ("boot", SAND, "Mouse: click to walk, attack or pick up. Point at things to learn about them."),
-    ("cloak", SAND, "Closed eye: an enemy has not seen you. Red tiles: a shot flies there next."),
+    ("cloak", SAND, "Closed eye: not noticed yet; orange is suspicious. Red tiles: a shot comes."),
     ("heart", LOSS, "Death is final once your Sands are gone. It deletes your save."),
 )
 COLUMN_X = (WINDOW.x + 50, WINDOW.x + 580)

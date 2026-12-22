@@ -132,11 +132,13 @@ DEX_SHOT_PCT: dict[str, int] = {"bow": 3, "crossbow": 2}
 ABILITY_PCT_PER_INT = 5
 ABILITY_PCT_PER_LEVEL = 3
 
-BASE_STEALTH = 10
+MIN_STEALTH = -50
 MAX_STEALTH = 90
 HEAVY_STEALTH_PENALTY = 8
 NOTICE_FAR_PCT = 30
 STEALTH_EFFECT_PCT = 60
+SUSPICION_GAIN_PCT = 50
+SUSPICION_LOSS = 15
 
 GUARD_BUFFS: dict[str, int] = {"brace": 40, "holy_guard": 25}
 UNTOUCHABLE_BUFFS: tuple[str, ...] = ("statue", "mist")

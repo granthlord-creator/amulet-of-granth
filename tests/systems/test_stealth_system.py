@@ -60,11 +60,48 @@ def sneaks(kit, kind: str) -> int:
     return reached
 
 
-def test_only_rats_are_easy_to_sneak_up_on(kit):
-    assert sneaks(kit, "rat") >= 30
-    for kind in ("goblin", "skeleton", "cultist"):
-        assert 1 <= sneaks(kit, kind) <= 20, kind
-    assert sneaks(kit, "dog") <= 8
+def test_only_rats_can_be_reached_from_afar_early_on(kit):
+    assert sneaks(kit, "rat") >= 5
+    for kind in ("goblin", "skeleton", "cultist", "dog"):
+        assert sneaks(kit, kind) <= 3, kind
+
+
+def turns_unnoticed(kit, klass: str, seed: int) -> int:
+    world = kit.open_field(kit.world(1, klass))
+    world.rng.seed(seed)
+    px, py = world.player.position.point
+    goblin = kit.place(world, "goblin", (px + 8, py))
+    for turn in range(12):
+        kit.rules.stealth.watch(world, [])
+        if goblin.awareness.aware:
+            return turn
+    return 12
+
+
+def test_suspicion_ends_long_lucky_streaks(kit):
+    loud = [turns_unnoticed(kit, "paladin", seed) for seed in range(40)]
+    quiet = [turns_unnoticed(kit, "rogue", seed) for seed in range(40)]
+    assert max(loud) <= 3 and sum(loud) < sum(quiet) and max(quiet) < 12
+
+
+def test_suspicion_fades_out_of_sight_and_resets(kit):
+    world = kit.open_field(kit.world(7, "rogue"))
+    px, py = world.player.position.point
+    goblin = kit.place(world, "goblin", (px + 12, py))
+    goblin.awareness.suspicion = 40
+    kit.rules.stealth.watch(world, [])
+    assert goblin.awareness.suspicion == 25 and not goblin.awareness.aware
+    goblin.awareness.forget()
+    assert goblin.awareness.suspicion == 0
+
+
+def test_loud_heroes_start_below_zero_and_quiet_gear_pays_it_off(kit):
+    player = kit.world(1, "paladin").player
+    derive = kit.rules.stats.derive
+    dexterity = derive(player).dexterity
+    assert derive(player).stealth == dexterity - 10 < 0
+    player.equipment.slots["cape"] = "smoke_shroud"
+    assert derive(player).stealth == derive(player).dexterity
 
 
 def test_only_chosen_classes_and_races_change_stealth(kit):
