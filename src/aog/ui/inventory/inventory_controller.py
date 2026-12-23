@@ -20,14 +20,19 @@ from collections.abc import Callable
 import pygame
 
 from aog.commands.use_item_command import UseItemCommand
+from aog.input.key_bindings import KeyBindings
 from aog.rendering.constants import GREY
 from aog.ui.inventory.cell_ref import CellRef
-from aog.ui.inventory.constants import DOUBLE_CLICK_MS, DRAG_THRESHOLD, DROP_ZONE, PANEL
+from aog.ui.inventory.constants import (
+    DOUBLE_CLICK_MS,
+    DRAG_THRESHOLD,
+    DROP_ZONE,
+    PANEL,
+    SORT_BUTTON,
+)
 from aog.ui.inventory.inventory_command_planner import InventoryCommandPlanner
 from aog.ui.inventory.inventory_host_protocol import InventoryHostProtocol
 from aog.ui.inventory.inventory_layout import InventoryLayout
-
-CLOSE_KEYS = (pygame.K_i, pygame.K_ESCAPE)
 
 
 class InventoryController:
@@ -36,8 +41,12 @@ class InventoryController:
         host: InventoryHostProtocol,
         layout: InventoryLayout,
         on_grab: Callable[[str], None] = lambda key: None,
+        on_button: Callable[[], None] = lambda: None,
+        keys: KeyBindings | None = None,
     ) -> None:
+        self._keys = keys or KeyBindings()
         self._on_grab = on_grab
+        self._on_button = on_button
         self._host = host
         self.layout = layout
         self.planner = InventoryCommandPlanner(host)
@@ -58,7 +67,9 @@ class InventoryController:
         if self.pick_for is not None:
             self._handle_pick(event)
             return True
-        if event.type == pygame.KEYDOWN and event.key in CLOSE_KEYS:
+        if event.type == pygame.KEYDOWN and (
+            event.key == pygame.K_ESCAPE or self._keys.triggers("bag", event.key)
+        ):
             return False
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:
             ref = self.layout.hit(event.pos)
@@ -86,6 +97,11 @@ class InventoryController:
         return True
 
     def _press(self, pos: tuple[int, int], now_ms: int) -> None:
+        if SORT_BUTTON.collidepoint(pos):
+            self._last_click = (None, 0)
+            self._on_button()
+            self.planner.sort()
+            return
         ref = self.layout.hit(pos)
         key = self.item_at(ref)
         if not ref or not key:

@@ -46,7 +46,7 @@ class EndScreenOverlay:
         if hud.can_rewind:
             sands = f"{hud.sand} Sand{'s' * (hud.sand != 1)} left. This does not have to be true."
             text.draw(screen, sands, (CENTER_X, y), TIME, center=True)
-            self._key_line(screen, "R", "Hold to rewind time", y + 40)
+            self._key_line(screen, "rewind", "Hold to rewind time", y + 40)
             self._key_line(screen, "Enter", "Accept your fate", y + 76)
         else:
             text.draw(screen, "The sands are spent. Death is final.", (CENTER_X, y), MUTED,

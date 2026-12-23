@@ -22,7 +22,9 @@ from aog.states.playing.modes.card_pick_mode import CardPickMode
 from aog.states.playing.modes.field_mode import FieldMode
 from aog.states.playing.modes.help_mode import HelpMode
 from aog.states.playing.modes.inventory_mode import InventoryMode
+from aog.states.playing.modes.map_mode import MapMode
 from aog.states.playing.modes.pause_mode import PauseMode
+from aog.states.playing.modes.settings_mode import SettingsMode
 from aog.states.playing.modes.spellbook_mode import SpellbookMode
 from aog.states.playing.modes.targeting_mode import TargetingMode
 
@@ -33,7 +35,9 @@ __all__ = [
     "FieldMode",
     "HelpMode",
     "InventoryMode",
+    "MapMode",
     "PauseMode",
+    "SettingsMode",
     "SpellbookMode",
     "TargetingMode",
 ]

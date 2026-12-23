@@ -19,7 +19,7 @@ import pygame
 
 from aog.core.types import Color
 from aog.ecs.world import World
-from aog.ui.constants import LINE_HEIGHT, LOG_LINES, LOG_PLATE
+from aog.ui.constants import LOG_PLATE
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import BODY, FAINT, MUTED
 
@@ -32,20 +32,23 @@ class MessageLogPanel:
         self._theme = theme
 
     def lines(self, world: World) -> list[tuple[str, Color]]:
-        width = LOG_PLATE.w - PADDING * 2 - self._theme.text.fonts.width(INDENT, 22)
+        text, reading = self._theme.text, self._theme.reading
+        room = (LOG_PLATE.h - 16) // reading.line_height
+        width = LOG_PLATE.w - PADDING * 2 - text.fonts.width(INDENT, reading.size)
         lines: list[tuple[str, Color]] = []
-        for age, message in enumerate(reversed(world.messages.recent(LOG_LINES))):
+        for age, message in enumerate(reversed(world.messages.recent(room))):
             color = BODY if age == 0 else MUTED if age < 3 else FAINT
-            first, *rest = self._theme.text.wrap(message, width)
+            first, *rest = text.wrap(message, width, reading.size)
             lines = [(first, color), *((INDENT + line, color) for line in rest), *lines]
-            if len(lines) >= LOG_LINES:
+            if len(lines) >= room:
                 break
-        return lines[-LOG_LINES:]
+        return lines[-room:]
 
     def draw(self, screen: pygame.Surface, world: World) -> None:
         self._theme.frames.plate(screen, LOG_PLATE)
-        lines = self.lines(world)
-        y = LOG_PLATE.bottom - 8 - len(lines) * LINE_HEIGHT
+        lines, reading = self.lines(world), self._theme.reading
+        y = LOG_PLATE.bottom - 8 - len(lines) * reading.line_height
         for text, color in lines:
-            self._theme.text.draw(screen, text, (LOG_PLATE.x + PADDING, y), color)
-            y += LINE_HEIGHT
+            place = (LOG_PLATE.x + PADDING, y)
+            self._theme.text.draw(screen, text, place, color, reading.size)
+            y += reading.line_height

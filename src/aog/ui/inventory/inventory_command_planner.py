@@ -20,6 +20,7 @@ from aog.commands.drop_from_bag_command import DropFromBagCommand
 from aog.commands.drop_worn_item_command import DropWornItemCommand
 from aog.commands.equip_command import EquipCommand
 from aog.commands.move_in_bag_command import MoveInBagCommand
+from aog.commands.sort_bag_command import SortBagCommand
 from aog.commands.swap_worn_slots_command import SwapWornSlotsCommand
 from aog.commands.unequip_command import FIRST_FREE, UnequipCommand
 from aog.content.constants import SLOT_NAMES
@@ -38,6 +39,10 @@ class InventoryCommandPlanner:
             return
         reason = self._refusal(command)
         self._host.flash(reason or "Can't do that", GREY)
+
+    def sort(self) -> None:
+        if not self._host.act(SortBagCommand()):
+            self._host.flash("Already tidy", GREY)
 
     def _refusal(self, command: BaseCommand) -> str | None:
         if not isinstance(command, EquipCommand):

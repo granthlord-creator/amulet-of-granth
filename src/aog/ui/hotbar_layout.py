@@ -44,7 +44,7 @@ class HotbarLayout:
     @classmethod
     def slots(cls, powers: tuple[str, ...]) -> tuple[HotbarSlot, ...]:
         entries = [
-            (key, str((i + 1) % NUMBER_KEYS) if i < NUMBER_KEYS else "")
+            (key, f"slot_{i + 1}" if i < NUMBER_KEYS else "")
             for i, key in enumerate(powers)
         ]
         bottom = SCREEN_HEIGHT - HOTBAR_MARGIN - HOTBAR_SIZE

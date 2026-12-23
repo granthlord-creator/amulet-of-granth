@@ -21,6 +21,7 @@ from aog.components.spellbook_component import MAX_MEMORIZED
 from aog.content.spell_template import SpellTemplate
 from aog.systems.spells.constants import SCHOOL_NAMES
 from aog.ui.hud_state import HudState
+from aog.ui.keywords import ExplainedTooltip
 from aog.ui.power_looks import PowerLooks
 from aog.ui.spellbook.spellbook_layout import PANEL, SpellbookLayout, SpellbookRow
 from aog.ui.theme import UiTheme
@@ -35,6 +36,7 @@ EMPTY = "You know no spells yet. Read spell tomes to learn them."
 class SpellbookView:
     def __init__(self, theme: UiTheme) -> None:
         self._theme = theme
+        self._words = ExplainedTooltip(theme)
         self._layout = SpellbookLayout()
         self.rows: list[SpellbookRow] = []
 
@@ -55,8 +57,8 @@ class SpellbookView:
         count = f"On the hotbar: {len(book.memorized)} of {MAX_MEMORIZED}"
         full = len(book.memorized) >= MAX_MEMORIZED
         text.draw(screen, count, (PANEL.x + 24, PANEL.y + 24), LOSS if full else BODY)
-        used = self._theme.keys.width("M")
-        self._theme.keys.draw(screen, "M", (PANEL.right - 82 - used, PANEL.y + 19))
+        used = self._theme.keys.width("spellbook")
+        self._theme.keys.draw(screen, "spellbook", (PANEL.right - 82 - used, PANEL.y + 19))
         text.draw(screen, "Close", (PANEL.right - 74, PANEL.y + 24), BODY)
         self.rows = self._layout.rows(book.known, spells)
         if not self.rows:
@@ -67,6 +69,8 @@ class SpellbookView:
         self._theme.frames.divider(screen, PANEL.x + 20, DETAIL_Y - 12, PANEL.w - 40)
         if hovered is not None:
             self._details(screen, hud, spells[hovered])
+            place = next(row.rect for row in self.rows if row.spell_key == hovered)
+            self._words.explain(screen, place, [(spells[hovered].desc, BODY)])
         elif self.rows:
             text.draw(screen, HINT, (PANEL.centerx, DETAIL_Y + 28), MUTED, center=True)
 

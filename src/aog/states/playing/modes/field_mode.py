@@ -21,7 +21,7 @@ import pygame
 
 from aog.commands.move_command import MoveCommand
 from aog.commands.wait_command import WaitCommand
-from aog.input.constants import PEEK_KEYS, REWIND_HOLD_DELAY, REWIND_KEY
+from aog.input.constants import REWIND_HOLD_DELAY
 from aog.input.input_action import InputAction
 from aog.input.key_mapper import KeyMapper, MappedKey
 from aog.states.playing.modes.base_play_mode import BasePlayMode
@@ -46,19 +46,25 @@ class FieldMode(BasePlayMode):
 
     def handle_event(self, event: pygame.event.Event) -> PlayOutcome | None:
         c = self._c
+        is_key = event.type in (pygame.KEYDOWN, pygame.KEYUP)
+        held = self._keys.action(event.key) if is_key else InputAction.NONE
+        if held is InputAction.LABELS:
+            # Looking at the loot never interrupts a walk.
+            c.labels_held = event.type == pygame.KEYDOWN
+            return None
         if event.type == pygame.KEYDOWN:
             c.autopilot.path.clear()
             if c.autopilot.exploring:
                 c.autopilot.exploring = False
-                if event.key == pygame.K_o:
+                if held is InputAction.EXPLORE:
                     return None
             world = c.world
             run_over = not world.player.alive or world.won
             return self._on_key(self._keys.map(event.key, event.mod, run_over))
         if event.type == pygame.KEYUP:
-            if event.key == REWIND_KEY:
+            if held is InputAction.REWIND:
                 c.rewind_held = False
-            elif event.key in PEEK_KEYS:
+            elif held is InputAction.PEEK:
                 c.peek_held = False
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             c.autopilot.exploring = False
@@ -84,8 +90,11 @@ class FieldMode(BasePlayMode):
         elif action is InputAction.OPEN_SPELLBOOK:
             c.release_keys()
             c.spellbook_open = True
+        elif action is InputAction.OPEN_MAP:
+            c.release_keys()
+            c.map_open = True
         elif action is InputAction.STAIRS:
-            c.take_stairs()
+            c.use_stairs()
         elif action is InputAction.REWIND:
             c.rewind()
             c.rewind_held, c.rewind_timer = True, REWIND_HOLD_DELAY

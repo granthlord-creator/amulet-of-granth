@@ -25,11 +25,12 @@ from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import LOSS, MUTED
 
 RESUME = "Resume"
+SETTINGS = "Settings"
 HELP = "How to play"
 TITLE = "Leave to title"
 QUIT = "Close the game"
-PAUSE_OPTIONS = (RESUME, HELP, TITLE, QUIT)
-WINDOW = pygame.Rect(SCREEN_WIDTH // 2 - 230, 150, 460, 370)
+PAUSE_OPTIONS = (RESUME, SETTINGS, HELP, TITLE, QUIT)
+WINDOW = pygame.Rect(SCREEN_WIDTH // 2 - 230, 130, 460, 412)
 SAVED_NOTE = "Leaving saves your run."
 FALLEN_NOTE = "You have fallen. Leaving ends this run for good."
 
@@ -48,6 +49,6 @@ class PauseMenu:
         self.menu.draw(screen, x, WINDOW.y + 96, hud.clock)
         alive = world.player.alive
         note = SAVED_NOTE if alive else FALLEN_NOTE
-        text.draw(screen, note, (x, WINDOW.y + 284), MUTED if alive else LOSS, center=True)
+        text.draw(screen, note, (x, WINDOW.y + 326), MUTED if alive else LOSS, center=True)
         facts = f"Turn {world.turn}   Kills {world.kills}   Seed {world.seed}"
-        text.draw(screen, facts, (x, WINDOW.y + 322), MUTED, center=True)
+        text.draw(screen, facts, (x, WINDOW.y + 364), MUTED, center=True)

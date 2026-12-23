@@ -52,9 +52,10 @@ class VisualTracker:
         if visual is not None:
             visual.px, visual.py = float(x), float(y)
 
-    def update(self, world: World, dt: float) -> None:
-        k = min(1.0, dt * EASE_RATE)
-        damping = max(0.0, 1 - dt * DAMPING_RATE)
+    def update(self, world: World, dt: float, rate: float = 1.0) -> None:
+        """Rate speeds up movement only; hit flashes keep their length."""
+        k = min(1.0, dt * rate * EASE_RATE)
+        damping = max(0.0, 1 - dt * rate * DAMPING_RATE)
         for eid, visual in self.visuals.items():
             position = world.entity(eid).position
             visual.px += (position.x - visual.px) * k

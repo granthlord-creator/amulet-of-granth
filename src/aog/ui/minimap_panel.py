@@ -8,7 +8,7 @@ Purpose:
     With limited sight, it is the only place where the whole floor comes together.
 
 Description:
-    MinimapPanel paints terrain once per timeline revision and caches the scaled surface.
+    MinimapPanel paints terrain once per timeline revision into the plate given by its MapLayout.
     Markers are drawn on top each frame from the live world, so they are never stale.
     Only explored tiles and visible enemies are shown, but dwarves sense items anywhere.
 """
@@ -23,25 +23,23 @@ import pygame
 from aog.core.types import Point
 from aog.ecs.world import World
 from aog.ui.constants import MINIMAP_PLATE
+from aog.ui.map_layout import MapLayout
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import BODY, FAINT, GAIN, GLASS_LIFT, LOSS, NIGHT, OUTLINE, SAND, TIME
 
-PADDING = 8
 DOWN, UP = (255, 176, 64), TIME
 UNAWARE = (236, 150, 150)
 
 
 class MinimapPanel:
-    def __init__(self, theme: UiTheme) -> None:
+    def __init__(self, theme: UiTheme, plate: pygame.Rect = MINIMAP_PLATE) -> None:
         self._theme = theme
+        self._plate = plate
         self._key: Hashable = None
         self._terrain: pygame.Surface | None = None
 
-    @staticmethod
-    def scale(world: World) -> int:
-        """Pixels per tile, as large as the plate allows."""
-        room = MINIMAP_PLATE.inflate(-PADDING * 2, -PADDING * 2)
-        return max(1, min(room.w // world.game_map.width, room.h // world.game_map.height))
+    def layout(self, world: World) -> MapLayout:
+        return MapLayout.fit(self._plate, world.game_map.walkable.shape)
 
     def draw(
         self,
@@ -52,10 +50,11 @@ class MinimapPanel:
         senses_items: bool = False,
     ) -> None:
         """Paint the map; a hero who senses treasure also sees items on unexplored ground."""
-        self._theme.frames.plate(screen, MINIMAP_PLATE)
-        unit = self.scale(world)
+        self._theme.frames.plate(screen, self._plate)
+        layout = self.layout(world)
+        unit = layout.unit
         terrain = self._surface(world, explored, revision, unit)
-        corner = terrain.get_rect(center=MINIMAP_PLATE.center)
+        corner = terrain.get_rect(topleft=(layout.left, layout.top))
         screen.blit(terrain, corner)
         for spot in world.floor_items:
             if senses_items or explored[spot]:

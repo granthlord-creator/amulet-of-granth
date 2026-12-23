@@ -19,7 +19,7 @@ import pygame
 
 from aog.audio.interface_sounds import InterfaceSounds
 from aog.commands.memorize_spell_command import MemorizeSpellCommand
-from aog.input.constants import SPELLBOOK_KEYS
+from aog.input.key_bindings import KeyBindings
 from aog.rendering.constants import GREY
 from aog.states.playing.modes.base_play_mode import BasePlayMode
 from aog.states.playing.play_outcome import PlayOutcome
@@ -29,8 +29,13 @@ from aog.ui.spellbook.spellbook_view import SpellbookView
 
 class SpellbookMode(BasePlayMode):
     def __init__(
-        self, controller: PlayerController, view: SpellbookView, sounds: InterfaceSounds
+        self,
+        controller: PlayerController,
+        view: SpellbookView,
+        sounds: InterfaceSounds,
+        keys: KeyBindings,
     ) -> None:
+        self._keys = keys
         self._controller = controller
         self._view = view
         self._sounds = sounds
@@ -38,7 +43,7 @@ class SpellbookMode(BasePlayMode):
     def handle_event(self, event: pygame.event.Event) -> PlayOutcome | None:
         c = self._controller
         if event.type == pygame.KEYDOWN and (
-            event.key in SPELLBOOK_KEYS or event.key == pygame.K_ESCAPE
+            self._keys.triggers("spellbook", event.key) or event.key == pygame.K_ESCAPE
         ):
             c.spellbook_open = False
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:

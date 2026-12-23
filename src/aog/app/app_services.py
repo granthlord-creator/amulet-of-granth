@@ -28,6 +28,8 @@ from aog.core.event_bus import EventBus
 from aog.persistence.save_repository import SaveRepository
 from aog.rendering.font_book import FontBook
 from aog.rendering.text_renderer import TextRenderer
+from aog.settings.game_settings import MAX_VOLUME, GameSettings
+from aog.settings.settings_store import SettingsStore
 from aog.ui.theme import UiTheme
 
 
@@ -40,12 +42,21 @@ class AppServices:
     saves: SaveRepository
     options: LaunchOptions
     audio: AudioProtocol = field(default_factory=NullAudioService)
+    settings: SettingsStore = field(default_factory=SettingsStore)
     cosmetic_rng: random.Random = field(default_factory=random.Random)
     sounds: InterfaceSounds = field(init=False)
     _assets: GameAssets | None = None
 
     def __post_init__(self) -> None:
         self.sounds = InterfaceSounds(self.audio)
+        self.settings.listen(self._apply_settings)
+
+    def _apply_settings(self, settings: GameSettings) -> None:
+        """Observer of the settings: sound, text and key labels follow every change."""
+        levels = (settings.music, settings.effects, settings.buttons)
+        self.audio.set_volumes(*(level / MAX_VOLUME for level in levels))
+        self.theme.reading.large = settings.large_text
+        self.theme.keys.bindings = settings.keys
 
     @property
     def text(self) -> TextRenderer:

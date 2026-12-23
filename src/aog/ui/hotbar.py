@@ -21,13 +21,13 @@ from aog.ui.hotbar_hints import HotbarHints
 from aog.ui.hotbar_layout import HotbarLayout, HotbarSlot
 from aog.ui.hotbar_slot_painter import HotbarSlotPainter
 from aog.ui.hud_state import HudState
+from aog.ui.keywords import ExplainedTooltip
 from aog.ui.theme import UiTheme
-from aog.ui.tooltip import Tooltip
 
 
 class Hotbar:
     def __init__(self, theme: UiTheme) -> None:
-        self._tooltip = Tooltip(theme)
+        self._tooltip = ExplainedTooltip(theme)
         self._painter = HotbarSlotPainter(theme)
         self._powers: tuple[str, ...] = ()
         self.slots: tuple[HotbarSlot, ...] = HotbarLayout.slots(())

@@ -15,6 +15,8 @@ Description:
 
 from __future__ import annotations
 
+from aog.ui.inventory.gear_comparison import GearComparison
+
 
 def test_preview_matches_really_wearing_the_item(kit):
     world = kit.world(1)
@@ -33,3 +35,14 @@ def test_preview_matches_really_wearing_the_item(kit):
         slot = kit.rules.preview.slot_for(player, item.key)
         assert kit.rules.equipment.equip(player, index, slot)
         assert compared[1] == kit.rules.stats.derive(player)
+
+
+def test_floor_gear_is_compared_even_with_a_full_bag(kit):
+    world = kit.world(1)
+    player = world.player
+    player.inventory.cells = ["leather_boots"] * len(player.inventory.cells)
+    cells, worn = list(player.inventory.cells), dict(player.equipment.slots)
+    for item in kit.content.items.values():
+        lines = GearComparison.floor_lines(world, kit.rules, item.key)
+        assert bool(lines) is not item.consumable, item.key
+    assert player.inventory.cells == cells and player.equipment.slots == worn

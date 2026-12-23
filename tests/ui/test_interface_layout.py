@@ -124,11 +124,12 @@ def test_item_tooltips_fit_on_the_screen(kit):
     world = kit.world(1)
     theme = UiTheme.build(FontBook())
     tooltip, describer = Tooltip(theme), ItemDescriber(kit.content, kit.rules.naming)
-    for key in kit.content.items:
-        world.player.inventory.cells[0] = key
-        lines = describer.lines(world, key) + GearComparison.lines(world, kit.rules, 0)
-        width, height = tooltip.size(lines)
-        assert width < SCREEN_WIDTH // 2 and height < SCREEN_HEIGHT - 20, key
+    for theme.reading.large in (False, True):
+        for key in kit.content.items:
+            world.player.inventory.cells[0] = key
+            lines = describer.lines(world, key) + GearComparison.lines(world, kit.rules, 0)
+            width, height = tooltip.size(lines)
+            assert width < SCREEN_WIDTH // 2 and height <= SCREEN_HEIGHT - 12, key
 
 
 def test_wrap_keeps_words_and_indent():

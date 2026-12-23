@@ -27,7 +27,10 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 | Pick up the item you're standing on | G | Click yourself |
 | Character sheet and bag | I | Click the bag on the hotbar |
 | Read a scroll or drink a potion | Open the bag (I) | Double-click or right-click it |
-| Take the stairs (up or down) | Enter (while standing on them) | Click the stairs while standing on them |
+| Take the stairs (up or down) | Enter (walks to the stairs down first, once you've seen them) | Click the stairs while standing on them |
+| Travel across the floor | V opens the large map | Click a spot on the minimap or the large map |
+| Name the items on the floor | Hold Alt | Point at one to see what it does |
+| Sort the bag | | Click Sort in the bag |
 | Abilities of your class and race | 1, 2, 3 | Click the hotbar |
 | Spells and shooting | 4 to 0 (the number on the button) | Click the hotbar |
 | Aim a spell or shot | Space for the nearest target, Esc to cancel | Click the target, right-click to cancel |
@@ -36,7 +39,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 | **Peek** into the future | Hold Tab | Click the hotbar to toggle |
 | Save | Ctrl+S | |
 | Help | F1 | |
-| Pause menu (help, save and leave) | Esc | |
+| Pause menu (settings, help, save and leave) | Esc | |
 
 **Races and classes.** Start a New Game and build a hero from any of 10 races (Human, High Elf, Dwarf, Orc, Halfling, Minotaur, Vampire, Ashborn, Gargoyle, Chronari) and 7 classes (Warrior, Rogue, Berserker, Paladin, Monk, Alchemist, Blood Warlock). Each has real strengths and real drawbacks. You get two abilities from your class and one from your race, on keys 1-3.
 

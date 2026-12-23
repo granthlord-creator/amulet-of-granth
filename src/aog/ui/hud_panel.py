@@ -45,7 +45,7 @@ class HudPanel:
     def __init__(self, theme: UiTheme) -> None:
         self._theme = theme
         self._sand = SandGauge(theme)
-        self._chips = StatusChips(theme)
+        self.chips = StatusChips(theme)
 
     def draw(self, screen: pygame.Surface, hud: HudState) -> None:
         self._theme.frames.plate(screen, VITALS_PLATE)
@@ -54,7 +54,7 @@ class HudPanel:
         x, y = VITALS_PLATE.x + 14, VITALS_PLATE.y + 72
         label = self._theme.text.draw(screen, "Sands", (x, y + 8), TIME if hud.sand else MUTED)
         self._sand.draw(screen, (x + label + 12, y), hud.sand, hud.max_sand, hud.clock)
-        self._chips.draw(screen, hud)
+        self.chips.draw(screen, hud)
 
     def _draw_mana(self, screen: pygame.Surface, hud: HudState) -> None:
         now = hud.rules.mana.current(hud.world.player)

@@ -23,12 +23,16 @@ class NullAudioService:
     def __init__(self) -> None:
         self.music: MusicTrack | None = None
         self.played: list[SoundCue] = []
+        self.volumes = (1.0, 1.0, 1.0)
 
     def play(self, cue: SoundCue, volume: float = 1.0, pan: float = 0.0) -> None:
         self.played.append(cue)
 
     def play_music(self, track: MusicTrack | None) -> None:
         self.music = track
+
+    def set_volumes(self, music: float, effects: float, buttons: float) -> None:
+        self.volumes = (music, effects, buttons)
 
     def update(self, dt: float) -> None:
         return None

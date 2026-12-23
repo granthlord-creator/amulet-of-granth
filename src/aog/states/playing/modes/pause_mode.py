@@ -20,7 +20,7 @@ import pygame
 from aog.states.playing.modes.base_play_mode import BasePlayMode
 from aog.states.playing.play_outcome import PlayOutcome
 from aog.states.playing.player_controller import PlayerController
-from aog.ui.pause_menu import HELP, QUIT, TITLE, PauseMenu
+from aog.ui.pause_menu import HELP, QUIT, SETTINGS, TITLE, PauseMenu
 
 
 class PauseMode(BasePlayMode):
@@ -34,6 +34,9 @@ class PauseMode(BasePlayMode):
             return None
         option = self._pause.menu.handle_event(event)
         if option is None:
+            return None
+        if option == SETTINGS:
+            self._controller.settings_open = True
             return None
         self._controller.paused = False
         self._pause.menu.selected = 0

@@ -1,6 +1,6 @@
 [project]
 name = "amulet-of-granth"
-version = "0.1.0"
+version = "0.15.0"
 description = "A turn-based roguelike about rewinding fate and peeking at doom."
 requires-python = ">=3.10"
 dependencies = ["tcod>=16.2", "pygame-ce>=2.4", "numpy>=1.24"]

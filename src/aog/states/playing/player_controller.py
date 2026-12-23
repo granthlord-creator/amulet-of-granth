@@ -10,13 +10,12 @@ Purpose:
 Description:
     PlayerController builds Command objects and sends them through the GameSession.
     It satisfies InventoryHostProtocol so the inventory screen can act through it.
-    It runs on the main thread, and pathfinding for clicks uses the shared PathFinder.
+    It runs on the main thread, and routes for clicks come from the TravelPlanner.
 """
 
 from __future__ import annotations
 
 from aog.ai.auto_attack_strategy import AutoAttackStrategy
-from aog.ai.path_finder import PathFinder
 from aog.commands.base_command import BaseCommand
 from aog.commands.move_command import MoveCommand
 from aog.commands.pick_up_command import PickUpCommand
@@ -31,6 +30,7 @@ from aog.states.playing.auto_pilot import AutoPilot
 from aog.states.playing.game_session import GameSession
 from aog.states.playing.aim_controller import AimController
 from aog.states.playing.target_request import TargetRequest
+from aog.states.playing.travel_planner import TravelPlanner
 from aog.systems.game_rules import GameRules
 from aog.systems.ranged.ranged_system import FIRE_SLOT
 
@@ -44,10 +44,14 @@ class PlayerController:
         self._attack = attack
         self.peek_held = False
         self.peek_toggle = False
+        self.labels_held = False
         self.show_help = False
         self.paused = False
         self.inventory_open = False
         self.spellbook_open = False
+        self.map_open = False
+        self.settings_open = False
+        self.travel = TravelPlanner(session)
         self.blink_for: int | None = None
         self.aim = AimController(session)
         self.rewind_held = False
@@ -67,7 +71,7 @@ class PlayerController:
 
     def release_keys(self) -> None:
         """Forget held keys, because their release goes to another screen."""
-        self.peek_held = self.rewind_held = False
+        self.peek_held = self.rewind_held = self.labels_held = False
 
     def act(self, command: BaseCommand) -> bool:
         return self.session.act(command)
@@ -133,6 +137,30 @@ class PlayerController:
         else:
             self.flash("No stairs here", GREY)
 
+    def use_stairs(self) -> None:
+        """Take the stairs underfoot, or walk to the stairs down once they are known."""
+        position = self.world.player.position
+        if self.world.game_map.is_stairs(position.x, position.y):
+            self.take_stairs()
+            return
+        stairs = self.travel.known_stairs_down()
+        if stairs is None:
+            self.flash("No stairs down found yet", GREY)
+        else:
+            self._walk(self.travel.path_to(stairs))
+
+    def travel_to(self, tile: Point) -> None:
+        """Walk to the best spot near a tile picked on a map."""
+        if self.world.player.alive:
+            self._walk(list(self.travel.route_near(tile)))
+
+    def _walk(self, path: list[Point]) -> None:
+        self.autopilot.exploring = False
+        if path:
+            self.autopilot.walk(path)
+        elif not self.autopilot.path:
+            self.flash("No known way there", GREY)
+
     @property
     def targeting(self) -> TargetRequest | None:
         return self.aim.request
@@ -191,13 +219,4 @@ class PlayerController:
         if target is not None and max(abs(tx - player.x), abs(ty - player.y)) == 1:
             self.act(MoveCommand(tx - player.x, ty - player.y))
             return
-        self.autopilot.walk(self.path_to(tile))
-
-    def path_to(self, tile: Point) -> list[Point]:
-        world, explored = self.world, self.session.explored
-        if not (explored[tile] and world.game_map.walkable[tile]):
-            return []
-        blocked = [m.position.point for m in world.monsters() if m.position.point != tile]
-        return PathFinder.path(
-            world.game_map.walkable & explored, world.player.position.point, tile, blocked
-        )
+        self.autopilot.walk(self.travel.path_to(tile))

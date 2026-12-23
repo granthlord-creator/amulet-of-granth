@@ -25,6 +25,7 @@ from aog.factories.loot_factory import LootFactory
 from aog.factories.monster_factory import MonsterFactory
 from aog.systems.abilities.ability_registry import AbilityRegistry
 from aog.systems.afflictions.affliction_system import AfflictionSystem
+from aog.systems.bag_sorter import BagSorter
 from aog.systems.combat_system import CombatSystem
 from aog.systems.death_system import DeathSystem
 from aog.systems.echo.echo_performer import EchoPerformer
@@ -89,6 +90,7 @@ class GameRules:
     breakdown: StatBreakdownSystem
     stealth: StealthSystem
     preview: EquipPreview
+    sorter: BagSorter
     echoes: EchoSystem
 
     @classmethod
@@ -146,5 +148,6 @@ class GameRules:
             breakdown=StatBreakdownSystem(content, stats, naming, ranged),
             stealth=stealth,
             preview=EquipPreview(content, stats, equipment),
+            sorter=BagSorter(content, naming),
             echoes=echoes,
         )

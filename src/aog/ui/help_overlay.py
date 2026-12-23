@@ -22,29 +22,34 @@ from aog.ui.theme.constants import BODY, BRASS_LIGHT, LOSS, MUTED, SAND, TIME
 
 WINDOW = pygame.Rect(90, 20, 1100, 680)
 ACTIONS: tuple[tuple[tuple[str, ...], str], ...] = (
-    (("W", "A", "S", "D"), "Move (arrows and numpad too)"),
-    (("Q", "E", "Z", "C"), "Move diagonally"),
-    (("Space",), "Attack the nearest enemy, or aim your bow"),
-    (("O",), "Explore automatically"),
-    ((".",), "Wait one turn"),
-    (("G",), "Pick up what you stand on"),
-    (("Enter",), "Take the stairs you stand on"),
-    (("1", "2", "3"), "Abilities of your class and race"),
-    (("4", "...", "0"), "Spells and shooting"),
-    (("R",), "Rewind one turn (hold for more)"),
-    (("Tab",), "Hold to peek into the future"),
-    (("I",), "Character and bag"),
-    (("M",), "Spellbook"),
-    (("F1",), "This help"),
+    (("move_up", "move_left", "move_down", "move_right"), "Move (arrows and numpad too)"),
+    (
+        ("move_up_left", "move_up_right", "move_down_left", "move_down_right"),
+        "Move diagonally",
+    ),
+    (("attack",), "Attack the nearest enemy, or aim your bow"),
+    (("explore",), "Explore automatically"),
+    (("wait",), "Wait one turn"),
+    (("pick_up",), "Pick up what you stand on"),
+    (("stairs",), "Take the stairs, or walk to the stairs down"),
+    (("slot_1", "slot_2", "slot_3"), "Abilities of your class and race"),
+    (("slot_4", "...", "slot_10"), "Spells and shooting"),
+    (("rewind",), "Rewind one turn (hold for more)"),
+    (("peek",), "Hold to peek into the future"),
+    (("bag",), "Character and bag"),
+    (("spellbook",), "Spellbook"),
+    (("map",), "Large map"),
+    (("help",), "This help"),
     (("Ctrl", "S"), "Save now"),
-    (("Esc",), "Pause, save and leave"),
+    (("labels",), "Hold to name the items on the floor"),
+    (("Esc",), "Pause, settings, save and leave"),
 )
 RULES = (
     ("sand", TIME, "A rewound turn costs 1 Sand, and your Echo replays it. New floors refill Sands."),
     ("eye", TIME, "Peeking is free. It shows what waiting brings, one turn per Sand you hold."),
     ("star", SAND, "Aiming: click a target, or Space for the nearest. Right-click or Esc cancels."),
     ("book", SAND, "Read tomes to learn spells. Every level lets you raise one stat."),
-    ("boot", SAND, "Mouse: click to walk, attack or pick up. Point at things to learn about them."),
+    ("boot", SAND, "Mouse: click the floor or map to walk. Rest it on things to learn more."),
     ("cloak", SAND, "Closed eye: not noticed yet; orange is suspicious. Red tiles: a shot comes."),
     ("heart", LOSS, "Death is final once your Sands are gone. It deletes your save."),
 )
@@ -69,7 +74,7 @@ class HelpOverlay:
             key_x = x
             for key in keys:
                 key_x += self._theme.keys.draw(screen, key, (key_x, y)) + 4
-            text.draw(screen, label, (x + LABEL_X, y + 5), BODY)
+            text.draw(screen, label, (max(x + LABEL_X, key_x + 8), y + 5), BODY)
         y = TOP + half * ROW + 16
         self._theme.frames.divider(screen, WINDOW.x + 50, y, WINDOW.w - 100)
         text.draw(screen, "Good to know", (COLUMN_X[0], y + 18), BRASS_LIGHT)

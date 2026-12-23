@@ -21,13 +21,15 @@ from aog.effects.effects_layer import EffectsLayer
 from aog.effects.floating_text import FloatingText
 from aog.rendering.constants import SHADOW
 from aog.rendering.font_book import FontBook
+from aog.rendering.reading_text import ReadingText
 
 RING_COLOR = (255, 235, 190)
 
 
 class EffectsRenderer:
-    def __init__(self, fonts: FontBook) -> None:
+    def __init__(self, fonts: FontBook, reading: ReadingText) -> None:
         self._fonts = fonts
+        self._reading = reading
 
     @staticmethod
     def draw_decals(screen: pygame.Surface, effects: EffectsLayer, offset: tuple[int, int]) -> None:
@@ -61,7 +63,7 @@ class EffectsRenderer:
     def _draw_text(self, screen: pygame.Surface, text: FloatingText, ox: int, oy: int) -> None:
         a = text.fraction
         pop = 1.0 + max(0.0, a - 0.8) * 2.5
-        font = self._fonts.get(text.size)
+        font = self._fonts.get(self._reading.grow(text.size))
         image = font.render(text.text, True, text.color)
         if pop > 1.01:
             image = pygame.transform.scale_by(image, pop)

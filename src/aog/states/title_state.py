@@ -29,12 +29,15 @@ from aog.states.game_state_machine import GameStateMachine
 from aog.states.state_factory_protocol import StateFactoryProtocol
 from aog.states.turning_hourglass import TurningHourglass
 from aog.ui.menu_list import MenuList
+from aog.ui.settings.settings_screen import SettingsScreen
 from aog.ui.theme.constants import MUTED
 
 GAME_NAME = "The Amulet of Granth"
 SUBTITLE = "Rewind fate. Peek at doom. Die for real."
 CENTER_X = SCREEN_WIDTH // 2
-CONTINUE, NEW_GAME, DEBUG_ARENA, QUIT = "Continue", "New game", "Debug arena", "Quit"
+CONTINUE, NEW_GAME, DEBUG_ARENA = "Continue", "New game", "Debug arena"
+SETTINGS, QUIT = "Settings", "Quit"
+MENU = (NEW_GAME, SETTINGS, DEBUG_ARENA, QUIT)
 
 
 class TitleState(BaseGameState):
@@ -46,6 +49,10 @@ class TitleState(BaseGameState):
         self._states = states
         self._check: TaskHandle[bool] | None = None
         self.menu = MenuList(services.theme, services.sounds)
+        self.settings = SettingsScreen(
+            services.theme, services.sounds, services.audio, services.settings, in_run=False
+        )
+        self.settings_open = False
         self._hourglass = TurningHourglass(services.theme)
         self._clock = 0.0
 
@@ -53,6 +60,9 @@ class TitleState(BaseGameState):
         self._check = self._services.runner.submit(CheckSaveJob(self._services.saves))
 
     def handle_event(self, event: pygame.event.Event) -> None:
+        if self.settings_open and event.type != pygame.QUIT:
+            self.settings_open = self.settings.handle_event(event)
+            return
         escape = event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE
         if event.type == pygame.QUIT or escape:
             self._machine.quit()
@@ -66,6 +76,8 @@ class TitleState(BaseGameState):
             self._machine.change(self._states.load_game())
         elif option == NEW_GAME:
             self._machine.change(self._states.character_select(None))
+        elif option == SETTINGS:
+            self.settings_open = True
         elif option == DEBUG_ARENA:
             self._machine.change(self._states.debug_arena())
         else:
@@ -76,7 +88,7 @@ class TitleState(BaseGameState):
         if self._check is not None and self._check.is_done():
             has_save = self._check.result()
             self._check = None
-            self.menu.show(((CONTINUE,) if has_save else ()) + (NEW_GAME, DEBUG_ARENA, QUIT))
+            self.menu.show(((CONTINUE,) if has_save else ()) + MENU)
 
     def draw(self, screen: pygame.Surface) -> None:
         theme, clock = self._services.theme, self._clock
@@ -86,3 +98,5 @@ class TitleState(BaseGameState):
         theme.headings.draw(screen, GAME_NAME, CENTER_X, 50 + bob, 96)
         theme.text.draw(screen, SUBTITLE, (CENTER_X, 150), MUTED, 26, center=True)
         self.menu.draw(screen, CENTER_X, 474, clock)
+        if self.settings_open:
+            self.settings.draw(screen)

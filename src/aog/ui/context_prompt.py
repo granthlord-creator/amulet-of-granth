@@ -42,9 +42,9 @@ class ContextPrompt:
         here = world.player.position.point
         if here in world.floor_items:
             name = hud.rules.naming.name(world, world.floor_items[here])
-            return "G", f"Pick up {name}"
+            return "pick_up", f"Pick up {name}"
         stairs = STAIR_PROMPTS.get(world.game_map.tile_at(*here))
-        return ("Enter", stairs) if stairs else None
+        return ("stairs", stairs) if stairs else None
 
     def draw(self, screen: pygame.Surface, hud: HudState, hotbar_top: int) -> None:
         prompt = self.prompt(hud)

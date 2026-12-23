@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    GearComparison: Wording of how a bag item would change the player's numbers.
+    GearComparison: Wording of how a bag or floor item would change the player's numbers.
 
 Purpose:
     This module answers the question every player asks about a new item.
@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 from aog.content.constants import SLOT_NAMES
+from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.game_rules import GameRules
 from aog.ui.theme.constants import BRASS_LIGHT, GAIN, LOSS, MUTED
@@ -37,9 +38,18 @@ MEASURES: tuple[tuple[str, str, str, bool], ...] = (
 
 
 class GearComparison:
+    @classmethod
+    def lines(cls, world: World, rules: GameRules, bag_index: int) -> list[Line]:
+        """What changes when an item from the bag is worn."""
+        return cls._compare(world, rules, world.player, bag_index)
+
+    @classmethod
+    def floor_lines(cls, world: World, rules: GameRules, key: str) -> list[Line]:
+        """What changes when an item on the floor is worn, even with a full bag."""
+        return cls._compare(world, rules, *rules.preview.carrying(world.player, key))
+
     @staticmethod
-    def lines(world: World, rules: GameRules, bag_index: int) -> list[Line]:
-        player = world.player
+    def _compare(world: World, rules: GameRules, player: Entity, bag_index: int) -> list[Line]:
         key = player.inventory.cells[bag_index]
         compared = rules.preview.compare(player, bag_index)
         if key is None:

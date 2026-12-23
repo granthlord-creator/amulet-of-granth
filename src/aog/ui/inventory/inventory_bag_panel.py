@@ -27,6 +27,7 @@ from aog.ui.inventory.constants import (
     CELL_GAP,
     DROP_ZONE,
     HELP_LINES,
+    SORT_BUTTON,
 )
 from aog.ui.inventory.inventory_cell_painter import InventoryCellPainter
 from aog.ui.inventory.inventory_controller import InventoryController
@@ -55,6 +56,7 @@ class InventoryBagPanel:
         count = f"{world.player.inventory.count()}/{layout.bag_size}"
         text.draw(screen, count, (BAG_ORIGIN[0] + BAG_WIDTH, 48), MUTED, right=True)
         picking = controller.pick_for is not None
+        self._draw_sort_button(screen, not picking and bool(SORT_BUTTON.collidepoint(mouse)))
         for index in range(layout.bag_size):
             rect, key = layout.bag_rect(index), world.player.inventory.cells[index]
             hidden = controller.dragging and controller.press == CellRef.bag(index)
@@ -71,6 +73,11 @@ class InventoryBagPanel:
                 y += 22
         self.perks.draw(screen, hud, y + 8, DROP_ZONE.y - 6)
         self._draw_drop_zone(screen, controller, mouse)
+
+    def _draw_sort_button(self, screen: pygame.Surface, hover: bool) -> None:
+        self._theme.frames.slot(screen, SORT_BUTTON, BRASS_LIGHT if hover else GLASS_EDGE, hover)
+        place = (SORT_BUTTON.centerx, SORT_BUTTON.y + 8)
+        self._theme.text.draw(screen, "Sort", place, BRASS_LIGHT if hover else MUTED, center=True)
 
     def _draw_drop_zone(
         self, screen: pygame.Surface, controller: InventoryController, mouse: tuple[int, int]

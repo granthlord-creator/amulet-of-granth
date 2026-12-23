@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module lets the player learn about the world by pointing at it.
     Monsters show their health, attack, defence, speed and any special danger.
-    Items show their full description and stairs explain how to use them.
+    Items show their description and how they compare with worn gear, and stairs explain themselves.
 
 Description:
     HoverInspector converts the mouse position to a tile with the Camera.
@@ -22,6 +22,7 @@ from aog.ecs.world import World
 from aog.rendering.camera import Camera
 from aog.rendering.constants import TILE
 from aog.systems.game_rules import GameRules
+from aog.ui.inventory.gear_comparison import GearComparison
 from aog.ui.item_describer import ItemDescriber
 from aog.ui.theme.constants import BODY as WHITE
 from aog.ui.theme.constants import BRASS_LIGHT, GAIN, LOSS
@@ -62,9 +63,10 @@ class HoverInspector:
         if monster is not None and not monster.is_player and world.visible[tx, ty]:
             self._tooltip.draw(screen, self._monster_lines(world, rules, monster.eid), anchor)
         elif (tx, ty) in world.floor_items:
-            self._tooltip.draw(
-                screen, self._describer.lines(world, world.floor_items[(tx, ty)]), anchor
-            )
+            key = world.floor_items[(tx, ty)]
+            lines = self._describer.lines(world, key)
+            lines += GearComparison.floor_lines(world, rules, key)
+            self._tooltip.draw(screen, lines, anchor)
         else:
             label = STAIR_LABELS.get(world.game_map.tile_at(tx, ty))
             if label:

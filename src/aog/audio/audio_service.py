@@ -57,6 +57,7 @@ class AudioService:
         self._wanted: MusicTrack | None = None
         self._playing: MusicTrack | None = None
         self._clock = 0.0
+        self._music_volume = self._effects_volume = self._button_volume = 1.0
         self._last_played: dict[SoundCue, float] = {}
 
     @staticmethod
@@ -84,9 +85,18 @@ class AudioService:
             return
         self._last_played[cue] = self._clock
         angle = (max(-1.0, min(1.0, pan)) + 1.0) * math.pi / 4.0
-        gain = max(0.0, min(1.0, volume * SFX_VOLUME))
+        gain = max(0.0, min(1.0, volume * SFX_VOLUME * self._level(cue)))
         left, right = math.cos(angle) * math.sqrt(2), math.sin(angle) * math.sqrt(2)
         channel.set_volume(min(1.0, gain * left), min(1.0, gain * right))
+
+    def _level(self, cue: SoundCue) -> float:
+        return self._button_volume if cue in INTERFACE_CUES else self._effects_volume
+
+    def set_volumes(self, music: float, effects: float, buttons: float) -> None:
+        """The player's own volumes from 0 to 1; running music follows at once."""
+        self._music_volume, self._effects_volume = music, effects
+        self._button_volume = buttons
+        self._channels[self._active].set_volume(MUSIC_VOLUME * music)
 
     def play_music(self, track: MusicTrack | None) -> None:
         self._wanted = track
@@ -122,5 +132,5 @@ class AudioService:
             return
         self._active = (self._active + 1) % len(self._channels)
         channel = self._channels[self._active]
-        channel.set_volume(MUSIC_VOLUME)
+        channel.set_volume(MUSIC_VOLUME * self._music_volume)
         channel.play(self._music[self._wanted], loops=-1, fade_ms=MUSIC_FADE_IN_MS)

@@ -18,7 +18,6 @@ from __future__ import annotations
 import pygame
 
 from aog.app.app_services import AppServices
-from aog.content import modifier_keys as mk
 from aog.rendering.constants import BACKGROUND, CYAN, GOLD, RED, TILE
 from aog.rendering.effects_renderer import EffectsRenderer
 from aog.rendering.entity_renderer import EntityRenderer
@@ -33,7 +32,7 @@ from aog.states.playing.player_controller import PlayerController
 from aog.timeline.future_preview import FuturePreview
 from aog.timeline.peek_service import PeekService
 from aog.ui.character_summary_panel import CharacterSummaryPanel
-from aog.ui.constants import HUD_PLATES
+from aog.ui.constants import HUD_PLATES, MINIMAP_PLATE
 from aog.ui.base_card_overlay import BaseCardOverlay
 from aog.ui.context_prompt import ContextPrompt
 from aog.ui.end_screen_overlay import EndScreenOverlay
@@ -44,12 +43,18 @@ from aog.ui.hud_panel import HudPanel
 from aog.ui.hud_state import HudState
 from aog.ui.inventory.inventory_controller import InventoryController
 from aog.ui.inventory.inventory_view import InventoryView
+from aog.ui.item_label_layer import ItemLabelLayer
+from aog.ui.item_notice_panel import ItemNoticePanel
+from aog.ui.keywords import ExplainedTooltip
+from aog.ui.large_map_overlay import LargeMapOverlay
+from aog.ui.map_hover_panel import MapHoverPanel
+from aog.ui.map_layout import MapLayout
 from aog.ui.message_log_panel import MessageLogPanel
 from aog.ui.minimap_panel import MinimapPanel
 from aog.ui.notice_stack import NoticeStack
 from aog.ui.pause_menu import PauseMenu
+from aog.ui.settings.settings_screen import SettingsScreen
 from aog.ui.spellbook.spellbook_view import SpellbookView
-from aog.ui.tooltip import Tooltip
 from aog.ui.turn_clock import TurnClock
 
 
@@ -62,29 +67,35 @@ class PlayingView:
         peek: PeekService,
         choices: tuple[BaseCardOverlay, ...],
         spellbook: SpellbookView,
+        settings: SettingsScreen,
     ) -> None:
         assets, theme = services.assets, services.theme
         self._hotbar = hotbar
         self.pause = pause
         self._choices = choices
         self._spellbook = spellbook
+        self._settings = settings
         self._peek = peek
         self._world = WorldRenderer(
             MapSurfaceBuilder(assets.atlas),
             FloorItemRenderer(assets.icons),
             EntityRenderer(assets.atlas, assets.rules.stats),
-            EffectsRenderer(services.fonts),
+            EffectsRenderer(services.fonts, theme.reading),
             assets.rules.stats,
         )
         self._peek_ghosts = PeekRenderer(assets.atlas, theme.text)
         self._overlay = ScreenOverlayRenderer(services.cosmetic_rng)
         self._aim = TargetPreviewRenderer(theme.text)
-        tooltip = Tooltip(theme)
+        tooltip = self._tooltip = ExplainedTooltip(theme)
+        self._labels = ItemLabelLayer(theme, assets.describer)
+        self._notice = ItemNoticePanel(theme, assets.icons)
         self._hover = HoverInspector(tooltip, assets.describer)
         self._hud = HudPanel(theme)
         self._summary = CharacterSummaryPanel(theme)
         self._log = MessageLogPanel(theme)
-        self._minimap = MinimapPanel(theme)
+        self.minimap = MinimapPanel(theme)
+        self._large_map = LargeMapOverlay(theme)
+        self._map_hover = MapHoverPanel(tooltip)
         self._turns = TurnClock(theme)
         self._notices = NoticeStack(theme)
         self._prompt = ContextPrompt(theme)
@@ -131,7 +142,8 @@ class PlayingView:
     ) -> None:
         world, mouse = session.world, pygame.mouse.get_pos()
         screen.fill(BACKGROUND)
-        offset = session.camera.offset(*session.impact.shake_offset())
+        shake = session.impact.shake_offset() if session.settings.screen_shake else (0.0, 0.0)
+        offset = session.camera.offset(*shake)
         self._world.draw_world(
             screen, world, session.explored, session.visuals, session.effects, offset, clock
         )
@@ -155,23 +167,52 @@ class PlayingView:
             )
         self._world.draw_fog(screen, world, session.explored, session.timeline.revision, offset)
         self._world.draw_effects(screen, session.effects, offset)
+        if controller.labels_held:
+            self._labels.draw(screen, world, session.explored, offset)
         covered = (
             controller.inventory_open
             or controller.spellbook_open
+            or controller.map_open
             or controller.paused
             or controller.show_help
             or world.choice_waiting
         )
-        on_panel = any(plate.collidepoint(mouse) for plate in HUD_PLATES)
-        if not covered and not on_panel and self._hotbar.slot_at(mouse) is None:
+        status = None if covered else self._hud.chips.hint_at(mouse)
+        on_panel = status or any(plate.collidepoint(mouse) for plate in HUD_PLATES)
+        self._overlay.draw(screen, session.impact)
+        senses, revision = controller.travel.senses_items, session.timeline.revision
+        self.minimap.draw(screen, world, session.explored, revision, senses)
+        hud = self.hud_state(session, controller, preview, clock)
+        self._draw_interface(screen, hud, controller, inventory, mouse)
+        free = not covered and not on_panel and self._hotbar.slot_at(mouse) is None
+        if free and world.player.alive and not world.won:
+            # Drawn over the panels, so a long description is never cut off.
             self._hover.draw(
                 screen, world, session.rules, session.explored, session.camera, offset, mouse
             )
-        self._overlay.draw(screen, session.impact)
-        senses = session.rules.modifiers.of(world.player).has(mk.SENSE_TREASURE)
-        self._minimap.draw(screen, world, session.explored, session.timeline.revision, senses)
-        hud = self.hud_state(session, controller, preview, clock)
-        self._draw_interface(screen, hud, controller, inventory, mouse)
+        if controller.map_open:
+            self._large_map.draw(screen, world, session.explored, revision, senses)
+            self._draw_map_hover(screen, self._large_map.layout(world), controller, mouse)
+        elif not covered and MINIMAP_PLATE.collidepoint(mouse) and world.player.alive:
+            self._draw_map_hover(screen, self.minimap.layout(world), controller, mouse)
+        elif status is not None:
+            lines, label = status
+            self._tooltip.draw(screen, lines, (label.right + 6, label.y))
+        self._notice.draw(screen, world, session.notice)
+
+    def _draw_map_hover(
+        self,
+        screen: pygame.Surface,
+        layout: MapLayout,
+        controller: PlayerController,
+        mouse: tuple[int, int],
+    ) -> None:
+        tile = layout.tile_at(mouse)
+        if tile is not None:
+            travel = controller.travel
+            self._map_hover.draw(
+                screen, layout, travel.route_near(tile), travel.name_near(tile), mouse
+            )
 
     def _draw_interface(
         self,
@@ -201,6 +242,8 @@ class PlayingView:
             self.pause.draw(screen, hud)
         if controller.show_help:
             self._help.draw(screen)
+        if controller.settings_open:
+            self._settings.draw(screen)
 
     @staticmethod
     def _draw_blink_target(

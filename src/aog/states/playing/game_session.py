@@ -21,18 +21,21 @@ from collections.abc import Callable
 import numpy as np
 
 from aog.commands.base_command import BaseCommand
+from aog.commands.move_command import MoveCommand
 from aog.core.event_bus import EventBus
 from aog.core.types import Color
 from aog.ecs.world import World
 from aog.effects.banner import Banner
 from aog.effects.effects_layer import EffectsLayer
 from aog.effects.impact_tracker import ImpactTracker
+from aog.effects.item_notice import ItemNotice
 from aog.events.action_refused_event import ActionRefusedEvent
 from aog.events.time_rewound_event import TimeRewoundEvent
 from aog.rendering.camera import Camera
 from aog.rendering.constants import GREY
 from aog.rendering.visual_tracker import VisualTracker
 from aog.systems.game_rules import GameRules
+from aog.settings.game_settings import GameSettings
 from aog.timeline.timeline import Timeline
 from aog.world.exploration_memory import ExplorationMemory
 
@@ -41,13 +44,21 @@ FLOOR_BANNER_TIME = 2.5
 
 class GameSession:
     def __init__(
-        self, timeline: Timeline, bus: EventBus, effects: EffectsLayer, impact: ImpactTracker
+        self,
+        timeline: Timeline,
+        bus: EventBus,
+        effects: EffectsLayer,
+        impact: ImpactTracker,
+        settings: GameSettings | None = None,
     ) -> None:
+        self.settings = settings or GameSettings()
+        self.arrival_listeners: list[Callable[[], None]] = []
         self.timeline = timeline
         self.bus = bus
         self.effects = effects
         self.impact = impact
         self.banner = Banner()
+        self.notice = ItemNotice()
         self.visuals = VisualTracker()
         self.camera = Camera()
         self.exploration = ExplorationMemory()
@@ -90,6 +101,7 @@ class GameSession:
     def act(self, command: BaseCommand) -> bool:
         if not self.world.player.alive:
             return False
+        before = (self.world.floor, self.world.player.position.point)
         events = self.timeline.step(command)
         if events is None:
             return False
@@ -100,6 +112,10 @@ class GameSession:
             self.impact.rewind_fx = 0.0
         self.sync()
         self.bus.publish_all(events)
+        here = (self.world.floor, self.world.player.position.point)
+        if isinstance(command, MoveCommand) and here != before:
+            for listener in self.arrival_listeners:
+                listener()
         return True
 
     def rewind(self) -> bool:
@@ -109,6 +125,7 @@ class GameSession:
             return False
         before = {e.eid for e in self.world.entities if e.alive}
         self.timeline.rewind(1)
+        self.notice.hide()
         floor_changed = self.check_floor()
         revived = tuple(e.eid for e in self.world.entities if e.alive and e.eid not in before)
         self.sync()
@@ -127,8 +144,9 @@ class GameSession:
         self.bus.publish(ActionRefusedEvent(text))
 
     def update(self, dt: float) -> None:
-        self.visuals.update(self.world, dt)
+        rate = self.settings.animation.rate
+        self.visuals.update(self.world, dt, rate)
         self.effects.update(dt)
         player = self.visuals.get(self.world.player.eid)
         if player is not None:
-            self.camera.follow_tile(player.px, player.py, dt)
+            self.camera.follow_tile(player.px, player.py, dt * rate)

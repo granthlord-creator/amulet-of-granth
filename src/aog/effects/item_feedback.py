@@ -62,7 +62,7 @@ class ItemFeedback:
             look = self._c.source.world.identification.appearance[item.key]
             color = content.appearances.potion_looks[look].color
         self._c.effects.burst(cx, cy, color, 18, 140, size=2, life=0.6)
-        self._c.effects.text(cx, cy - 40, item.name, GOLD, 22, 1.6)
+        self._c.notice.show(event.item_key, item.name)
 
     def on_enchant(self, event: GearEnchantedEvent) -> None:
         cx, cy = self._c.center(event.eid)

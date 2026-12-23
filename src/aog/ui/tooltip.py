@@ -19,30 +19,41 @@ import pygame
 
 from aog.core.types import Color
 from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
-from aog.ui.constants import LINE_HEIGHT
 from aog.ui.theme import UiTheme
 
 Line = tuple[str, Color]
 MAX_TEXT_WIDTH = 380
 PADDING = 14
 SCREEN_GAP = 6
+LARGE_WIDTH = 1.4
+NORMAL = (22, 22)
 
 
 class Tooltip:
-    def __init__(self, theme: UiTheme) -> None:
+    def __init__(self, theme: UiTheme, max_text_width: int = MAX_TEXT_WIDTH) -> None:
         self._theme = theme
+        self._max_text_width = max_text_width
 
-    def _wrapped(self, lines: list[Line]) -> list[Line]:
-        return [
-            (part, color)
-            for text, color in lines
-            for part in self._theme.text.wrap(text, MAX_TEXT_WIDTH)
-        ]
+    def _layout(self, lines: list[Line]) -> tuple[list[Line], int, int, int]:
+        """Wrapped lines, letter size, line height and box height; huge texts stay small."""
+        reading = self._theme.reading
+        styles = [(reading.size, reading.line_height, LARGE_WIDTH)] if reading.large else []
+        for size, line, factor in (*styles, (*NORMAL, 1.0)):
+            width = int(self._max_text_width * factor)
+            wrapped = [
+                (part, color)
+                for text, color in lines
+                for part in self._theme.text.wrap(text, width, size)
+            ]
+            height = len(wrapped) * line + PADDING + 8
+            if height <= SCREEN_HEIGHT - SCREEN_GAP * 2:
+                break
+        return wrapped, size, line, height
 
     def size(self, lines: list[Line]) -> tuple[int, int]:
-        lines = self._wrapped(lines)
-        width = max(self._theme.text.fonts.width(text, 22) for text, _ in lines) + PADDING * 2
-        return (width + 1) // 2 * 2, len(lines) * LINE_HEIGHT + PADDING + 8
+        wrapped, size, _, height = self._layout(lines)
+        width = max(self._theme.text.fonts.width(text, size) for text, _ in wrapped)
+        return (width + PADDING * 2 + 1) // 2 * 2, height
 
     def draw(self, screen: pygame.Surface, lines: list[Line], pos: tuple[int, int]) -> pygame.Rect:
         width, height = self.size(lines)
@@ -53,10 +64,10 @@ class Tooltip:
             height,
         )
         self._theme.frames.window(screen, box)
-        for i, (text, color) in enumerate(self._wrapped(lines)):
-            self._theme.text.draw(
-                screen, text, (box.x + PADDING, box.y + 12 + i * LINE_HEIGHT), color
-            )
+        wrapped, size, line, _ = self._layout(lines)
+        for i, (text, color) in enumerate(wrapped):
+            place = (box.x + PADDING, box.y + 12 + i * line)
+            self._theme.text.draw(screen, text, place, color, size)
         return box
 
     def draw_above(

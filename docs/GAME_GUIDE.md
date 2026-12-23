@@ -25,16 +25,26 @@ Every rule, formula and number in the game, taken from the current code and data
 | O | Explore automatically |
 | . or numpad 5 | Wait one turn |
 | G | Pick up |
-| Enter | Take the stairs |
+| Enter | Take the stairs, or walk to the stairs down once you have seen them |
 | 1 2 3 | Class and race abilities |
 | 4 to 0 | Spells and shooting |
 | R | Rewind one turn |
 | Tab or F (hold) | Peek into the future |
 | I | Character and bag |
 | M | Spellbook |
+| V | Large map |
+| Alt | Hold to name the items on the floor |
 | F1 | Help |
 | Ctrl+S | Save |
-| Esc | Pause |
+| Esc | Pause and settings |
+
+These are the default keys. Esc > Settings > Change keys puts any of them somewhere else.
+
+Click an explored spot on the minimap or the large map to walk there. Every automatic walk stops when a new enemy comes into view.
+
+The **Sort** button in the bag groups gear, potions, scrolls and tomes, and takes no time. Point at gear on the floor to compare it with what you wear. Rest the mouse on a description to have words like Bleed or Backstab explained.
+
+The settings also hold three volumes, the animation speed, screen shake and large text. During a run they offer **auto-pickup** for potions, scrolls, tomes, ammunition and gear. Picking up still costs its normal turn, so it waits while an enemy is in view, and it skips things you dropped yourself.
 
 ## 3. Turns and speed
 

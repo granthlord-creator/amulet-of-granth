@@ -18,6 +18,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from aog.rendering.font_book import FontBook
+from aog.rendering.reading_text import ReadingText
 from aog.rendering.text_renderer import TextRenderer
 from aog.ui.theme.clock_painter import ClockPainter
 from aog.ui.theme.frame_painter import FramePainter
@@ -38,6 +39,7 @@ class UiTheme:
     headings: HeadingPainter
     keys: KeyCapPainter
     backdrop: SandBackdrop
+    reading: ReadingText
 
     @classmethod
     def build(cls, fonts: FontBook) -> UiTheme:
@@ -51,4 +53,5 @@ class UiTheme:
             headings=HeadingPainter(fonts),
             keys=KeyCapPainter(text),
             backdrop=SandBackdrop(),
+            reading=ReadingText(),
         )

@@ -57,8 +57,8 @@ class MoveCommand(BaseCommand):
         tile = world.game_map.tile_at(x, y)
         if (x, y) in world.floor_items:
             name = rules.naming.name(world, world.floor_items[(x, y)])
-            world.log(f"You see a {name} here. [G] to pick up.")
+            world.log(f"You see a {name} here.")
         elif tile == TileType.STAIRS_DOWN:
-            world.log("Stairs lead down. [Enter] or click them to descend.")
+            world.log("Stairs lead down.")
         elif tile == TileType.STAIRS_UP:
-            world.log("Stairs lead up. [Enter] or click them to climb.")
+            world.log("Stairs lead up.")

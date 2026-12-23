@@ -28,6 +28,8 @@ from aog.core.event_bus import EventBus
 from aog.persistence.save_repository import SaveRepository
 from aog.rendering.constants import FPS, SCREEN_HEIGHT, SCREEN_WIDTH
 from aog.rendering.font_book import FontBook
+from aog.settings.settings_repository import SettingsRepository
+from aog.settings.settings_store import SettingsStore
 from aog.states.game_state_machine import GameStateMachine
 from aog.states.state_factory import StateFactory
 from aog.ui.theme import UiTheme
@@ -53,6 +55,10 @@ class GameApp:
         pygame.key.set_repeat(*KEY_REPEAT)
         fonts = FontBook()
         runner = TaskRunner()
+        # Automatic test runs must not depend on the player's own settings.
+        store = SettingsStore() if self._options.testing else SettingsStore(
+            SettingsRepository(), runner
+        )
         services = AppServices(
             runner=runner,
             bus=EventBus(),
@@ -61,10 +67,12 @@ class GameApp:
             saves=SaveRepository(),
             options=self._options,
             audio=AudioServiceFactory.create(runner, enabled=not self._options.testing),
+            settings=store,
         )
         try:
             self._loop(screen, services)
         finally:
+            services.settings.save()
             services.audio.shutdown()
             services.runner.shutdown(wait=True)
             pygame.quit()

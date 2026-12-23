@@ -38,6 +38,14 @@ class EquipPreview(BaseSystem):
         slots = self._content.item(key).slots
         return next((slot for slot in slots if slot not in player.equipment), slots[0])
 
+    @staticmethod
+    def carrying(player: Entity, key: str) -> tuple[Entity, int]:
+        """A copy of the player with one more item in the bag, and its place there."""
+        cells = player.inventory.cells
+        # The second extra cell takes a shield that a two-handed weapon pushes out.
+        bag = replace(player.inventory, cells=[*cells, key, None])
+        return replace(player, inventory=bag), len(cells)
+
     def wearing(self, player: Entity, bag_index: int) -> Entity | None:
         """A copy of the player wearing the item, or None when it cannot be worn."""
         key = player.inventory.cells[bag_index]

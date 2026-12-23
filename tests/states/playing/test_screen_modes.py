@@ -32,7 +32,8 @@ from aog.states.playing.playing_state import PlayingState
 from aog.states.state_factory import StateFactory
 from aog.states.title_state import CONTINUE, TitleState
 from aog.ui.constants import LOG_PLATE
-from aog.ui.pause_menu import TITLE
+from aog.ui.inventory.constants import SORT_BUTTON
+from aog.ui.pause_menu import SETTINGS, TITLE
 from aog.ui.theme import UiTheme
 
 
@@ -129,3 +130,79 @@ def test_a_level_up_waits_for_a_stat_to_be_chosen(machine):
     assert state.session.world.player.progression.stats["int"] == before + 2
     press(state, pygame.K_PERIOD)
     assert state.session.world.turn == 1
+
+
+def test_the_large_map_opens_closes_and_travels(machine):
+    state = advance(machine, PlayingState)
+    press(state, pygame.K_v)
+    assert state.controller.map_open and state.session.world.turn == 0
+    state.draw(pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT)))
+    press(state, pygame.K_ESCAPE)
+    assert not state.controller.map_open and not state.controller.paused
+
+    world, explored = state.session.world, state.session.explored
+    here = world.player.position.point
+    goals = [
+        (int(x), int(y))
+        for x, y in zip(*(explored & world.game_map.walkable).nonzero())
+        if len(state.controller.travel.path_to((int(x), int(y)))) >= 2
+    ]
+    assert goals and here not in goals
+    layout = state.view.minimap.layout(world)
+    click = pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=layout.center(goals[0]))
+    state.handle_event(click)
+    assert state.controller.autopilot.path
+
+
+def test_labels_show_only_while_alt_is_held_and_never_stop_a_walk(machine):
+    state = advance(machine, PlayingState)
+    controller = state.controller
+    controller.autopilot.exploring = True
+    state.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_LALT, mod=0))
+    assert controller.labels_held and controller.autopilot.exploring
+    state.draw(pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT)))
+    state.handle_event(pygame.event.Event(pygame.KEYUP, key=pygame.K_LALT, mod=0))
+    assert not controller.labels_held
+
+
+def test_sort_button_and_used_item_name_work_with_the_bag_open(machine):
+    state = advance(machine, PlayingState)
+    cells = state.session.world.player.inventory.cells
+    cells[:] = [None] * len(cells)
+    cells[5], cells[9] = "potion_haste", "leather_boots"
+    press(state, pygame.K_i)
+    click = pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=SORT_BUTTON.center)
+    state.handle_event(click)
+    assert cells[:3] == ["leather_boots", "potion_haste", None]
+    state.inventory.use(1)
+    notice = state.session.notice
+    assert state.controller.inventory_open and notice.visible
+    assert notice.name == state.session.rules.content.item("potion_haste").name
+    state.draw(pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT)))
+    state.session.notice.update(10)
+    assert not notice.visible
+
+
+def test_settings_open_from_the_pause_menu_and_take_effect(machine):
+    state = advance(machine, PlayingState)
+    services, surface = state._services, pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
+    press(state, pygame.K_ESCAPE)
+    state.view.pause.menu.selected = state.view.pause.menu.options.index(SETTINGS)
+    press(state, pygame.K_RETURN)
+    assert state.controller.settings_open
+    press(state, pygame.K_LEFT)
+    assert services.audio.volumes == (0.9, 1.0, 1.0)
+    settings = services.settings.settings
+    settings.large_text, settings.screen_shake = True, False
+    settings.keys.rebind("bag", pygame.K_x)
+    services.settings.changed()
+    assert services.theme.reading.large
+    state.draw(surface)
+    press(state, pygame.K_ESCAPE)
+    assert state.controller.paused and not state.controller.settings_open
+    press(state, pygame.K_ESCAPE)
+    press(state, pygame.K_x)
+    assert state.controller.inventory_open
+    state.draw(surface)
+    press(state, pygame.K_x)
+    assert not state.controller.inventory_open

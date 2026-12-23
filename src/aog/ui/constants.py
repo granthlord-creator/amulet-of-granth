@@ -21,10 +21,10 @@ from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from aog.ui.theme.constants import SAND, SOURCE_COLORS, TIME
 
 HOTBAR_TOOLS: tuple[tuple[str, str], ...] = (
-    ("rewind", "R"),
-    ("peek", "Tab"),
-    ("bag", "I"),
-    ("spells", "M"),
+    ("rewind", "rewind"),
+    ("peek", "peek"),
+    ("bag", "bag"),
+    ("spells", "spellbook"),
 )
 TOOL_LOOKS: dict[str, tuple[str, tuple[int, int, int]]] = {
     "rewind": ("rewind", TIME),
@@ -33,7 +33,7 @@ TOOL_LOOKS: dict[str, tuple[str, tuple[int, int, int]]] = {
     "spells": ("book", SOURCE_COLORS["magic"]),
 }
 HOTBAR_HINTS: dict[str, tuple[str, str]] = {
-    "rewind": ("Rewind", "Takes back one turn for 1 Sand. Hold R to keep going."),
+    "rewind": ("Rewind", "Takes back one turn for 1 Sand. Hold the key to keep going."),
     "peek": ("Peek", "Shows one turn ahead for each Sand you hold. Free."),
     "bag": ("Character and bag", "Your gear and where your stats come from."),
     "spells": ("Spellbook", "Choose which spells sit on this bar."),
@@ -52,7 +52,6 @@ MINIMAP_PLATE = pygame.Rect(SCREEN_WIDTH - EDGE - 304, EDGE + 112 + 8, 304, 200)
 VITALS_PLATE = pygame.Rect(EDGE, SCREEN_HEIGHT - EDGE - 110, 340, 110)
 LOG_PLATE = pygame.Rect(SCREEN_WIDTH - EDGE - 396, SCREEN_HEIGHT - EDGE - 132, 396, 132)
 HUD_PLATES = (CLOCK_PLATE, SUMMARY_PLATE, MINIMAP_PLATE, VITALS_PLATE, LOG_PLATE)
+LARGE_MAP_PLATE = pygame.Rect(60, 66, SCREEN_WIDTH - 120, SCREEN_HEIGHT - 124)
 
 NOTICE_TOP = 14
-LOG_LINES = 5
-LINE_HEIGHT = 22
