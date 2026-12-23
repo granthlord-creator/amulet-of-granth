@@ -1,0 +1,11 @@
+# Things to add
+
+Features we agreed the game should get, but have not started.
+
+- **Name your hero.** Heroes have no name today. Ask for one when a new run starts.
+- **Your dead hero's weapon comes back.** A monster in a later run can carry the weapon of a hero who died, such as "Steel Axe of Kemal". Needs hero names first, and a record of dead heroes that outlives the save.
+- **Granth's lost belongings.** Four uniques hidden across the main branches. Granth notices when you wear them in the final fight: "Is that my stick?"
+  - *Granth's Walking Stick* (staff): after a rewind, your next spell is free.
+  - *Granth's Slippers* (sandals): unaware enemies never notice you walking past, until you attack.
+  - *Granth's Reading Glasses* (helmet): you always see what each enemy will do next.
+  - *Granth's Other Glove* (gloves): does nothing. With a second one, everything.
