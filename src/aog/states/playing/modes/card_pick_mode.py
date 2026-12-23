@@ -19,6 +19,7 @@ from collections.abc import Callable
 
 import pygame
 
+from aog.audio.interface_sounds import InterfaceSounds
 from aog.commands.base_command import BaseCommand
 from aog.ecs.world import World
 from aog.input.constants import CONFIRM_KEYS, PERK_KEYS
@@ -32,13 +33,25 @@ CommandForCard = Callable[[World, int], BaseCommand | None]
 
 class CardPickMode(BasePlayMode):
     def __init__(
-        self, controller: PlayerController, overlay: BaseCardOverlay, command: CommandForCard
+        self,
+        controller: PlayerController,
+        overlay: BaseCardOverlay,
+        command: CommandForCard,
+        sounds: InterfaceSounds,
     ) -> None:
         self._controller = controller
         self._overlay = overlay
         self._command = command
+        self._sounds = sounds
 
     def handle_event(self, event: pygame.event.Event) -> PlayOutcome | None:
+        before, count = self._overlay.selected, self._sounds.count
+        self._on_event(event)
+        if self._overlay.selected != before and self._sounds.count == count:
+            self._sounds.move()
+        return None
+
+    def _on_event(self, event: pygame.event.Event) -> None:
         overlay = self._overlay
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             self._controller.release_keys()
@@ -49,7 +62,6 @@ class CardPickMode(BasePlayMode):
                 overlay.selected = hovered
         elif overlay.ready and overlay.cards:
             self._pick(event)
-        return None
 
     def _pick(self, event: pygame.event.Event) -> None:
         overlay = self._overlay
@@ -70,4 +82,5 @@ class CardPickMode(BasePlayMode):
     def _choose(self, index: int) -> None:
         command = self._command(self._controller.world, index)
         if command is not None and self._controller.act(command):
+            self._sounds.press()
             self._overlay.new_choice()

@@ -8,7 +8,7 @@ Purpose:
     The chosen line is marked by a small hourglass, so colour is not the only sign.
 
 Description:
-    The handle_event method moves the selection and returns the option once it is confirmed.
+    The handle_event method moves the selection, clicks, and returns the option once confirmed.
     Rectangles for the mouse are remembered from the last draw.
     MenuList knows nothing about what an option does, which is left to its owner.
 """
@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import pygame
 
+from aog.audio.interface_sounds import InterfaceSounds
 from aog.input.constants import MENU_CONFIRM_KEYS
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import BRASS_LIGHT, MUTED
@@ -28,8 +29,11 @@ SAND_CYCLE = 3.0
 
 
 class MenuList:
-    def __init__(self, theme: UiTheme, options: tuple[str, ...] = ()) -> None:
+    def __init__(
+        self, theme: UiTheme, sounds: InterfaceSounds, options: tuple[str, ...] = ()
+    ) -> None:
         self._theme = theme
+        self._sounds = sounds
         self.options = options
         self.selected = 0
         self._rects: list[pygame.Rect] = []
@@ -42,6 +46,15 @@ class MenuList:
         """Returns the option the player confirmed with this event, if any."""
         if not self.options:
             return None
+        before = self.selected
+        confirmed = self._confirmed(event)
+        if confirmed is not None:
+            self._sounds.press()
+        elif self.selected != before:
+            self._sounds.move()
+        return confirmed
+
+    def _confirmed(self, event: pygame.event.Event) -> str | None:
         if event.type == pygame.MOUSEMOTION or (
             event.type == pygame.MOUSEBUTTONDOWN and event.button == 1
         ):

@@ -9,30 +9,27 @@ Purpose:
 
 Description:
     MusicDirector is a small State-watching Observer that compares the current floor each frame.
-    When the floor changes it looks up FLOOR_MUSIC and asks the audio service to cross-fade.
-    Floors without a theme fade the music out, and stop silences it when the run's screen closes.
+    When the floor changes it asks the FloorMusicSelector for a track and the audio service fades.
+    Floors that share a track keep it playing, and stop silences it when the run's screen closes.
 """
 
 from __future__ import annotations
 
 from aog.audio.audio_protocol import AudioProtocol
-from aog.audio.constants import FLOOR_MUSIC
-from aog.audio.music_track import MusicTrack
+from aog.audio.feedback.floor_music_selector import FloorMusicSelector
 
 
 class MusicDirector:
-    def __init__(
-        self, audio: AudioProtocol, floor_music: dict[int, MusicTrack] = FLOOR_MUSIC
-    ) -> None:
+    def __init__(self, audio: AudioProtocol, selector: FloorMusicSelector) -> None:
         self._audio = audio
-        self._floor_music = floor_music
+        self._selector = selector
         self._floor: int | None = None
 
     def update(self, floor: int) -> None:
         if floor == self._floor:
             return
         self._floor = floor
-        self._audio.play_music(self._floor_music.get(floor))
+        self._audio.play_music(self._selector.track(floor))
 
     def stop(self) -> None:
         self._floor = None

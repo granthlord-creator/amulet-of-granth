@@ -18,7 +18,7 @@ from __future__ import annotations
 from aog.commands.base_command import BaseCommand, Record
 from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
-from aog.events.item_unequipped_event import ItemUnequippedEvent
+from aog.events.item_dropped_event import ItemDroppedEvent
 from aog.systems.game_rules import GameRules
 
 
@@ -41,6 +41,6 @@ class DropWornItemCommand(BaseCommand):
             return None
         player.equipment.slots.pop(self.slot)
         rules.stats.clamp_hp(player)
-        events.append(ItemUnequippedEvent(player.eid, key))
+        events.append(ItemDroppedEvent(player.eid, key))
         world.log(f"You drop the {rules.naming.name(world, key)}.")
         return cost

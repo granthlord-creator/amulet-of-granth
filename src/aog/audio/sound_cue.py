@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     SoundCue is a plain Enum whose values double as seeds for each cue's random variants.
-    The members are grouped by theme: weapon impacts, bodies, items, magic and time.
+    The members are grouped by theme: impacts, bodies, items, magic, handling and interface.
     Members are immutable, so render jobs on worker threads can use them as dictionary keys.
 """
 
@@ -58,3 +58,29 @@ class SoundCue(Enum):
     SHRIEK = "shriek"
     FOG = "fog"
     STAIRS = "stairs"
+    TAKE_BLADE = "take_blade"
+    DROP_BLADE = "drop_blade"
+    TAKE_BLUNT = "take_blunt"
+    DROP_BLUNT = "drop_blunt"
+    TAKE_AXE = "take_axe"
+    DROP_AXE = "drop_axe"
+    TAKE_BOW = "take_bow"
+    DROP_BOW = "drop_bow"
+    TAKE_AMMO = "take_ammo"
+    DROP_AMMO = "drop_ammo"
+    TAKE_POTION = "take_potion"
+    DROP_POTION = "drop_potion"
+    TAKE_PAPER = "take_paper"
+    DROP_PAPER = "drop_paper"
+    TAKE_BOOK = "take_book"
+    DROP_BOOK = "drop_book"
+    TAKE_METAL = "take_metal"
+    DROP_METAL = "drop_metal"
+    TAKE_CLOTH = "take_cloth"
+    DROP_CLOTH = "drop_cloth"
+    TAKE_TRINKET = "take_trinket"
+    DROP_TRINKET = "drop_trinket"
+    UI_MOVE = "ui_move"
+    UI_PRESS = "ui_press"
+    UI_BACK = "ui_back"
+    UI_DENIED = "ui_denied"

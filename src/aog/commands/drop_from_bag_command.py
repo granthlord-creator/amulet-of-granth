@@ -19,6 +19,7 @@ from aog.commands.base_command import BaseCommand, Record
 from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
 from aog.events.inventory_changed_event import InventoryChangedEvent
+from aog.events.item_dropped_event import ItemDroppedEvent
 from aog.systems.game_rules import GameRules
 
 
@@ -45,5 +46,5 @@ class DropFromBagCommand(BaseCommand):
             return None
         world.log(f"You drop the {rules.naming.name(world, key)}.")
         inventory.cells[self.bag_index] = None
-        events.append(InventoryChangedEvent())
+        events += [InventoryChangedEvent(), ItemDroppedEvent(player.eid, key)]
         return 0

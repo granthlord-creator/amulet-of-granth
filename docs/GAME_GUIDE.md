@@ -705,6 +705,8 @@ Chance of each monster type when a floor is filled:
 
 **Level styles:** more than half of all floors are mosaics of several regions: caves, chambers, pillar halls, ruins, cells, rings and small maze courts. The rest use a classic layout with 2 to 4 patches of other terrain. Every floor also gets 2 to 5 extra links, so there is usually more than one way round.
 
+**Music:** it grows darker in four stages as you near a biome's last floor. In the Ashen Halls the stages are floors 1-3, 4-6, 7-9 and 10.
+
 ## 16. Items
 
 ### Starting gear (never found as loot)

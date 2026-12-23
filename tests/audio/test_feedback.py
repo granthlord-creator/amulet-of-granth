@@ -17,7 +17,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from aog.audio.feedback import SOUND_FEEDBACK, MusicDirector, SoundContext
+from aog.audio.feedback import (
+    SOUND_FEEDBACK,
+    FloorMusicSelector,
+    MusicDirector,
+    SoundContext,
+)
+from aog.audio.feedback.item_material import ItemMaterial, ItemSoundSelector
 from aog.audio.feedback.hit_sound_selector import HitSoundSelector
 from aog.audio.music_track import MusicTrack
 from aog.audio.null_audio_service import NullAudioService
@@ -35,13 +41,19 @@ class FakeSource:
     rules: GameRules
 
 
-def test_music_director_follows_the_floor() -> None:
+def test_music_director_plays_on_every_floor(kit) -> None:
     audio = NullAudioService()
-    director = MusicDirector(audio)
-    director.update(1)
-    assert audio.music is MusicTrack.ASHEN_HALLS
-    director.update(2)
-    assert audio.music is None
+    director = MusicDirector(audio, FloorMusicSelector(kit.content))
+    heard = []
+    for floor in range(1, kit.content.last_floor + 1):
+        director.update(floor)
+        assert audio.music is not None
+        heard.append(audio.music)
+    order = list(MusicTrack)
+    assert heard[0] is MusicTrack.ASHEN_HALLS
+    assert heard == sorted(heard, key=order.index)
+    assert set(heard) == set(order)
+    assert heard.count(MusicTrack.ASHEN_BOSS) == 1 and heard[-1] is MusicTrack.ASHEN_BOSS
     director.update(1)
     director.stop()
     assert audio.music is None
@@ -60,6 +72,39 @@ def test_selector_layers_weapon_armor_and_gore(kit) -> None:
     player.equipment.slots["armor"] = "chainmail"
     assert selector.armor_cue(player) is SoundCue.HURT_MAIL
     assert selector.death_cue(player) is SoundCue.PLAYER_DEATH
+
+
+def test_items_sound_like_what_they_are_made_of(kit) -> None:
+    selector, item = ItemSoundSelector(), kit.content.item
+    expected = {
+        "rusty_sword": ItemMaterial.BLADE,
+        "flanged_mace+2": ItemMaterial.BLUNT,
+        "war_axe": ItemMaterial.AXE,
+        "longbow": ItemMaterial.BOW,
+        "arrows": ItemMaterial.AMMO,
+        "potion_healing": ItemMaterial.POTION,
+        "scroll_fog": ItemMaterial.PAPER,
+        "tome_spark": ItemMaterial.BOOK,
+        "chainmail": ItemMaterial.METAL,
+        "jerkin": ItemMaterial.CLOTH,
+        "copper_ring": ItemMaterial.TRINKET,
+    }
+    for key, material in expected.items():
+        assert selector.material(item(key)) is material
+
+
+def test_handling_a_potion_is_heard(kit) -> None:
+    world = kit.world(5)
+    bus, audio = EventBus(), NullAudioService()
+    context = SoundContext(FakeSource(world, kit.rules), audio)
+    feedback = [kind(bus, context) for kind in SOUND_FEEDBACK]
+    index = kit.put(world, "potion_healing")
+    free = world.player.inventory.cells.index(None)
+    bus.publish_all(kit.perform(world, "inv_move", index, free))
+    assert audio.played == [SoundCue.DROP_POTION]
+    bus.publish_all(kit.perform(world, "drop_inv", free))
+    assert audio.played == [SoundCue.DROP_POTION] * 2
+    assert feedback
 
 
 def test_every_monster_kind_has_sounds(kit) -> None:

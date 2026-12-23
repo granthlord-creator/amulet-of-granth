@@ -19,6 +19,7 @@ from aog.commands.base_command import BaseCommand, Record
 from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
 from aog.events.inventory_changed_event import InventoryChangedEvent
+from aog.events.item_moved_event import ItemMovedEvent
 from aog.systems.game_rules import GameRules
 
 
@@ -43,9 +44,10 @@ class MoveInBagCommand(BaseCommand):
         ):
             return None
         cells, stacks = inventory.cells, rules.ranged.stacks
+        moved = cells[a]
         if stacks.same_kind(cells[a], cells[b]):
             cells[b], cells[a] = stacks.merge(cells[b], cells[a])
         else:
             cells[a], cells[b] = cells[b], cells[a]
-        events.append(InventoryChangedEvent())
+        events += [InventoryChangedEvent(), ItemMovedEvent(world.player.eid, moved)]
         return 0

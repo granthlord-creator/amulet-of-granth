@@ -25,18 +25,24 @@ from aog.audio.constants import SAMPLE_RATE
 from aog.audio.dsp.mixing import normalize, pan_mono, place, soft_clip
 from aog.audio.dsp.reverb import convolve
 from aog.audio.music.constants import (
+    CHOIR,
     DRONE,
     DRUM,
+    GLASS,
     LUTE,
-    MASTER_DRIVE,
     MASTER_PEAK,
     RECORDER,
+    SHIVER,
+    STRINGS,
     TAIL_SECONDS,
     WIND,
 )
 from aog.audio.music.instruments.base_instrument import BaseInstrument
+from aog.audio.music.instruments.bowed_glass import BowedGlass
+from aog.audio.music.instruments.bowed_strings import BowedStrings
 from aog.audio.music.instruments.drone_voice import DroneVoice
 from aog.audio.music.instruments.frame_drum import FrameDrum
+from aog.audio.music.instruments.ghost_choir import GhostChoir
 from aog.audio.music.instruments.plucked_lute import PluckedLute
 from aog.audio.music.instruments.recorder_voice import RecorderVoice
 from aog.audio.music.instruments.wind_bed import WindBed
@@ -60,8 +66,16 @@ class MusicRenderer:
             RECORDER: RecorderVoice(),
             DRUM: FrameDrum(),
             WIND: WindBed(),
+            STRINGS: BowedStrings(gain=0.2, reverb_send=0.3),
+            SHIVER: BowedStrings(gain=0.2, reverb_send=0.8, tremolo_hz=10.0),
+            CHOIR: GhostChoir(),
+            GLASS: BowedGlass(),
         }
         return cls(band, hall_ir)
+
+    @property
+    def voices(self) -> frozenset[str]:
+        return frozenset(self._instruments)
 
     def render(
         self,
@@ -86,7 +100,7 @@ class MusicRenderer:
         mix = convolve(send, self._hall)
         mix[:total] += dry
         loop = self._fold(mix, loop_n)
-        return normalize(soft_clip(loop, MASTER_DRIVE), MASTER_PEAK).astype(np.float32)
+        return normalize(soft_clip(loop, score.drive), MASTER_PEAK).astype(np.float32)
 
     @staticmethod
     def _fold(signal: np.ndarray, loop_n: int) -> np.ndarray:

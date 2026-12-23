@@ -39,12 +39,12 @@ class AimController:
         spell = spells.get(key)
         reason = spells.unavailable(world, world.player, key)
         if spell is None or reason is not None:
-            self._s.flash(reason or "Unknown spell", GREY)
+            self._s.refuse(reason or "Unknown spell", GREY)
             return
         template = spells.template(key)
         if template is not None and template.is_self_cast:
             if not self._s.act(CastSpellCommand(key, *world.player.position.point)):
-                self._s.flash("Can't cast that now", GREY)
+                self._s.refuse("Can't cast that now", GREY)
             return
         self.request = TargetRequest(SPELL_TARGET, key, spell.display_name)
 
@@ -53,7 +53,7 @@ class AimController:
         label = ranged.fire_label(world.player)
         reason = ranged.unavailable(world, world.player)
         if label is None or reason is not None:
-            self._s.flash(reason or "No ranged weapon", GREY)
+            self._s.refuse(reason or "No ranged weapon", GREY)
             return
         self.request = TargetRequest(FIRE_TARGET, FIRE_SLOT, label)
 
@@ -71,7 +71,7 @@ class AimController:
             return
         preview = self.target_preview(tile)
         if preview is not None and not preview.valid:
-            self._s.flash(preview.reason or "Can't aim there", GREY)
+            self._s.refuse(preview.reason or "Can't aim there", GREY)
             return
         command: BaseCommand = (
             FireRangedCommand(*tile)
@@ -81,14 +81,14 @@ class AimController:
         if self._s.act(command):
             self.request = None
         else:
-            self._s.flash("Can't aim there", GREY)
+            self._s.refuse("Can't aim there", GREY)
 
     def confirm_nearest(self) -> None:
         """Aim at the nearest visible enemy, the keyboard shortcut while targeting."""
         world = self._s.world
         target = AbilityTargeting.nearest_visible(world, world.player, AUTO_AIM_RANGE)
         if target is None:
-            self._s.flash("No enemies in sight", GREY)
+            self._s.refuse("No enemies in sight", GREY)
         else:
             self.confirm_target(target.position.point)
 

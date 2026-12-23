@@ -73,7 +73,7 @@ class PlayerController:
         return self.session.act(command)
 
     def flash(self, text: str, color: Color) -> None:
-        self.session.flash(text, color)
+        self.session.refuse(text, color)
 
     def rewind(self) -> None:
         if self.session.rewind():

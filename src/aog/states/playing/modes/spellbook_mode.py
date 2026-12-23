@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import pygame
 
+from aog.audio.interface_sounds import InterfaceSounds
 from aog.commands.memorize_spell_command import MemorizeSpellCommand
 from aog.input.constants import SPELLBOOK_KEYS
 from aog.rendering.constants import GREY
@@ -27,9 +28,12 @@ from aog.ui.spellbook.spellbook_view import SpellbookView
 
 
 class SpellbookMode(BasePlayMode):
-    def __init__(self, controller: PlayerController, view: SpellbookView) -> None:
+    def __init__(
+        self, controller: PlayerController, view: SpellbookView, sounds: InterfaceSounds
+    ) -> None:
         self._controller = controller
         self._view = view
+        self._sounds = sounds
 
     def handle_event(self, event: pygame.event.Event) -> PlayOutcome | None:
         c = self._controller
@@ -41,6 +45,10 @@ class SpellbookMode(BasePlayMode):
             c.spellbook_open = False
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             key = self._view.spell_at(event.pos)
-            if key is not None and not c.act(MemorizeSpellCommand(key)):
+            if key is None:
+                return None
+            if c.act(MemorizeSpellCommand(key)):
+                self._sounds.press()
+            else:
                 c.flash("Hotbar is full", GREY)
         return None

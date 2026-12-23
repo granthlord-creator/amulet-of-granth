@@ -47,9 +47,13 @@ class RenderMusicJob(BaseJob["RenderedTrack | None"]):
         self._track = track
         self._seed = seed
 
+    @staticmethod
+    def key_of(track: MusicTrack) -> str:
+        return f"render-music-{track.value}"
+
     @property
     def key(self) -> str:
-        return f"render-music-{self._track.value}"
+        return self.key_of(self._track)
 
     def run(self, token: CancellationToken) -> RenderedTrack | None:
         rng = numpy_rng(self._seed, self.key)

@@ -10,7 +10,7 @@ Purpose:
 Description:
     The voice names are plain strings stored in each NoteEvent.
     TAIL_SECONDS is how long notes and reverb may ring past the loop end before wrapping.
-    MASTER_PEAK and MASTER_DRIVE set the final level and the gentle tape-like saturation.
+    MASTER_PEAK is the final level, and MASTER_DRIVE is the default warmth, raised by louder scores.
 """
 
 from __future__ import annotations
@@ -20,6 +20,10 @@ DRONE = "drone"
 RECORDER = "recorder"
 DRUM = "drum"
 WIND = "wind"
+STRINGS = "strings"
+SHIVER = "shiver"
+CHOIR = "choir"
+GLASS = "glass"
 
 TAIL_SECONDS = 10.0
 HALL_SECONDS = 4.5

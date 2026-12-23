@@ -1,10 +1,10 @@
 """
 Classes or Structs:
     RenderedSounds: Frozen result holding every variant clip of every sound cue.
-    RenderSoundBankJob: Background job that synthesizes all sound effects.
+    RenderSoundBankJob: Background job that synthesizes a group of sound effects.
 
 Purpose:
-    This module creates the whole library of sound effects when the game starts.
+    This module creates the library of sound effects when the game starts, menus first.
     Synthesizing them in code means the game ships with no audio files at all.
     Several variants per cue stop repeated hits from sounding like a machine gun.
 
@@ -18,6 +18,7 @@ Description:
 from __future__ import annotations
 
 import logging
+from collections.abc import Iterable
 from dataclasses import dataclass
 
 import numpy as np
@@ -44,13 +45,16 @@ class RenderedSounds:
 
 
 class RenderSoundBankJob(BaseJob[RenderedSounds]):
-    def __init__(self, seed: int, variants: int = SOUND_VARIANTS) -> None:
+    def __init__(
+        self, seed: int, cues: Iterable[SoundCue] = SoundCue, variants: int = SOUND_VARIANTS
+    ) -> None:
+        self._cues = tuple(cues)
         self._seed = seed
         self._variants = variants
 
     @property
     def key(self) -> str:
-        return "render-sound-bank"
+        return f"render-sound-bank-{len(self._cues)}"
 
     def run(self, token: CancellationToken) -> RenderedSounds:
         spaces = {
@@ -59,7 +63,7 @@ class RenderSoundBankJob(BaseJob[RenderedSounds]):
         }
         registry = RecipeRegistry()
         clips: dict[SoundCue, tuple[np.ndarray, ...]] = {}
-        for cue in registry.cues():
+        for cue in self._cues:
             if token.is_cancelled():
                 break
             recipe = registry.recipe(cue)

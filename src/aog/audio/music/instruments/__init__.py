@@ -4,7 +4,8 @@ Classes or Structs:
 
 Purpose:
     This package holds the virtual instruments of the medieval score.
-    There is a plucked lute, a hurdy-gurdy drone, a recorder, a frame drum and a wind bed.
+    The old band plays lute, drone, recorder, drum and wind, and deeper floors add strings,
+    choir and glass.
     Each one turns a NoteEvent into a mono buffer of samples.
 
 Description:

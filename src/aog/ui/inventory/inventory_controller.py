@@ -9,11 +9,13 @@ Purpose:
 
 Description:
     InventoryController is a small State machine over press, drag and pick-target modes.
-    Gear moves are delegated to InventoryCommandPlanner, and scrolls and potions are used here.
+    Gear moves go to InventoryCommandPlanner, and on_grab is told which item the mouse took hold of.
     Everything runs on the main thread and only sends commands, never changes the world directly.
 """
 
 from __future__ import annotations
+
+from collections.abc import Callable
 
 import pygame
 
@@ -29,7 +31,13 @@ CLOSE_KEYS = (pygame.K_i, pygame.K_ESCAPE)
 
 
 class InventoryController:
-    def __init__(self, host: InventoryHostProtocol, layout: InventoryLayout) -> None:
+    def __init__(
+        self,
+        host: InventoryHostProtocol,
+        layout: InventoryLayout,
+        on_grab: Callable[[str], None] = lambda key: None,
+    ) -> None:
+        self._on_grab = on_grab
         self._host = host
         self.layout = layout
         self.planner = InventoryCommandPlanner(host)
@@ -79,7 +87,8 @@ class InventoryController:
 
     def _press(self, pos: tuple[int, int], now_ms: int) -> None:
         ref = self.layout.hit(pos)
-        if not ref or not self.item_at(ref):
+        key = self.item_at(ref)
+        if not ref or not key:
             return
         last_ref, last_time = self._last_click
         if last_ref == ref and now_ms - last_time < DOUBLE_CLICK_MS:
@@ -88,6 +97,7 @@ class InventoryController:
             self.press = None
             return
         self.press, self.press_pos, self.dragging = ref, pos, False
+        self._on_grab(key)
 
     def _handle_pick(self, event: pygame.event.Event) -> None:
         index = self.pick_for

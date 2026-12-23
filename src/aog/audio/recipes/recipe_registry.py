@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.audio.recipes.arms_handling_recipe import ArmsHandlingRecipe
 from aog.audio.recipes.armor_hurt_recipe import ArmorHurtRecipe
 from aog.audio.recipes.base_sound_recipe import BaseSoundRecipe
 from aog.audio.recipes.bell_recipe import BellRecipe
@@ -22,7 +23,9 @@ from aog.audio.recipes.body_fall_recipe import BodyFallRecipe, FallStyle
 from aog.audio.recipes.clink_recipe import ClinkRecipe
 from aog.audio.recipes.equip_recipe import EquipRecipe
 from aog.audio.recipes.fanfare_recipe import FanfareRecipe
+from aog.audio.recipes.goods_handling_recipe import GoodsHandlingRecipe
 from aog.audio.recipes.gore_recipe import GoreRecipe
+from aog.audio.recipes.interface_recipe import InterfaceRecipe, InterfaceTouch
 from aog.audio.recipes.liquid_recipe import LiquidKind, LiquidRecipe
 from aog.audio.recipes.omen_recipe import OmenKind, OmenRecipe
 from aog.audio.recipes.shimmer_recipe import ShimmerRecipe
@@ -79,6 +82,32 @@ class RecipeRegistry:
             SoundCue.SHRIEK: OmenRecipe(OmenKind.SHRIEK, 0.6),
             SoundCue.FOG: OmenRecipe(OmenKind.FOG, 0.45),
             SoundCue.STAIRS: StairsRecipe(),
+            SoundCue.TAKE_BLADE: ArmsHandlingRecipe("blade", False, 0.5),
+            SoundCue.DROP_BLADE: ArmsHandlingRecipe("blade", True, 0.55),
+            SoundCue.TAKE_BLUNT: ArmsHandlingRecipe("blunt", False, 0.6),
+            SoundCue.DROP_BLUNT: ArmsHandlingRecipe("blunt", True, 0.75),
+            SoundCue.TAKE_AXE: ArmsHandlingRecipe("axe", False, 0.55),
+            SoundCue.DROP_AXE: ArmsHandlingRecipe("axe", True, 0.65),
+            SoundCue.TAKE_BOW: ArmsHandlingRecipe("bow", False, 0.5),
+            SoundCue.DROP_BOW: ArmsHandlingRecipe("bow", True, 0.5),
+            SoundCue.TAKE_AMMO: ArmsHandlingRecipe("ammo", False, 0.4),
+            SoundCue.DROP_AMMO: ArmsHandlingRecipe("ammo", True, 0.45),
+            SoundCue.TAKE_METAL: ArmsHandlingRecipe("metal", False, 0.45),
+            SoundCue.DROP_METAL: ArmsHandlingRecipe("metal", True, 0.6),
+            SoundCue.TAKE_POTION: GoodsHandlingRecipe("potion", False, 0.45),
+            SoundCue.DROP_POTION: GoodsHandlingRecipe("potion", True, 0.5),
+            SoundCue.TAKE_PAPER: GoodsHandlingRecipe("paper", False, 0.35),
+            SoundCue.DROP_PAPER: GoodsHandlingRecipe("paper", True, 0.35),
+            SoundCue.TAKE_BOOK: GoodsHandlingRecipe("book", False, 0.45),
+            SoundCue.DROP_BOOK: GoodsHandlingRecipe("book", True, 0.6),
+            SoundCue.TAKE_CLOTH: GoodsHandlingRecipe("cloth", False, 0.35),
+            SoundCue.DROP_CLOTH: GoodsHandlingRecipe("cloth", True, 0.4),
+            SoundCue.TAKE_TRINKET: GoodsHandlingRecipe("trinket", False, 0.35),
+            SoundCue.DROP_TRINKET: GoodsHandlingRecipe("trinket", True, 0.4),
+            SoundCue.UI_MOVE: InterfaceRecipe(InterfaceTouch.MOVE, 0.16),
+            SoundCue.UI_PRESS: InterfaceRecipe(InterfaceTouch.PRESS, 0.3),
+            SoundCue.UI_BACK: InterfaceRecipe(InterfaceTouch.BACK, 0.26),
+            SoundCue.UI_DENIED: InterfaceRecipe(InterfaceTouch.DENIED, 0.3),
         }
         missing = set(SoundCue) - set(self._recipes)
         if missing:

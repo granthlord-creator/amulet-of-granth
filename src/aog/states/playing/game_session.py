@@ -27,6 +27,7 @@ from aog.ecs.world import World
 from aog.effects.banner import Banner
 from aog.effects.effects_layer import EffectsLayer
 from aog.effects.impact_tracker import ImpactTracker
+from aog.events.action_refused_event import ActionRefusedEvent
 from aog.events.time_rewound_event import TimeRewoundEvent
 from aog.rendering.camera import Camera
 from aog.rendering.constants import GREY
@@ -104,7 +105,7 @@ class GameSession:
     def rewind(self) -> bool:
         if not self.timeline.can_rewind():
             if self.timeline.sand <= 0:
-                self.flash("No sand left!", GREY)
+                self.refuse("No sand left!", GREY)
             return False
         before = {e.eid for e in self.world.entities if e.alive}
         self.timeline.rewind(1)
@@ -119,6 +120,11 @@ class GameSession:
         player = self.world.player.position
         cx, cy = Camera.tile_center(player.x, player.y)
         self.effects.text(cx, cy - 20, text, color, 22, 1.0)
+
+    def refuse(self, text: str, color: Color) -> None:
+        """Tell the player, in words and by ear, that an action is not possible."""
+        self.flash(text, color)
+        self.bus.publish(ActionRefusedEvent(text))
 
     def update(self, dt: float) -> None:
         self.visuals.update(self.world, dt)

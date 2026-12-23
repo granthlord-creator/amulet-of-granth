@@ -45,7 +45,7 @@ class TitleState(BaseGameState):
         self._machine = machine
         self._states = states
         self._check: TaskHandle[bool] | None = None
-        self.menu = MenuList(services.theme)
+        self.menu = MenuList(services.theme, services.sounds)
         self._hourglass = TurningHourglass(services.theme)
         self._clock = 0.0
 

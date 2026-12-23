@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     AudioService is a Facade over pygame.mixer that implements AudioProtocol.
-    Render jobs run on the TaskRunner, and update polls their TaskHandles without blocking.
+    Render jobs go through the AudioRenderQueue, and update polls it without blocking.
     It is used only on the main thread, which owns the mixer, so it needs no locks.
 """
 
@@ -18,6 +18,7 @@ from __future__ import annotations
 import logging
 import math
 import random
+from typing import Any
 
 import pygame
 
@@ -25,6 +26,7 @@ from aog.audio.constants import (
     AUDIO_SEED,
     CUE_COOLDOWN,
     CUE_COOLDOWNS,
+    INTERFACE_CUES,
     MUSIC_CHANNELS,
     MUSIC_FADE_IN_MS,
     MUSIC_FADE_OUT_MS,
@@ -35,9 +37,10 @@ from aog.audio.jobs.render_music_job import RenderedTrack, RenderMusicJob
 from aog.audio.jobs.render_sound_bank_job import RenderedSounds, RenderSoundBankJob
 from aog.audio.music_track import MusicTrack
 from aog.audio.pcm_converter import PcmConverter
+from aog.audio.render_queue import AudioRenderQueue
 from aog.audio.sound_bank import SoundBank
 from aog.audio.sound_cue import SoundCue
-from aog.concurrency.task_handle import TaskHandle
+from aog.concurrency.base_job import BaseJob
 from aog.concurrency.task_runner import TaskRunner
 
 logger = logging.getLogger(__name__)
@@ -48,18 +51,26 @@ class AudioService:
         self._converter = converter
         self._bank: SoundBank[pygame.mixer.Sound] = SoundBank(rng)
         self._music: dict[MusicTrack, pygame.mixer.Sound] = {}
-        self._sound_job: TaskHandle[RenderedSounds] | None = runner.submit(
-            RenderSoundBankJob(AUDIO_SEED)
-        )
-        self._music_jobs: dict[MusicTrack, TaskHandle[RenderedTrack | None]] = {
-            track: runner.submit(RenderMusicJob(track, AUDIO_SEED)) for track in MusicTrack
-        }
+        self._renders = AudioRenderQueue(runner, self._sound_jobs(), self._music_jobs())
         self._channels = [pygame.mixer.Channel(i) for i in range(MUSIC_CHANNELS)]
         self._active = 0
         self._wanted: MusicTrack | None = None
         self._playing: MusicTrack | None = None
         self._clock = 0.0
         self._last_played: dict[SoundCue, float] = {}
+
+    @staticmethod
+    def _sound_jobs() -> list[BaseJob[Any]]:
+        """Menu clicks come first, because the title screen needs them at once."""
+        others = [cue for cue in SoundCue if cue not in INTERFACE_CUES]
+        return [
+            RenderSoundBankJob(AUDIO_SEED, INTERFACE_CUES),
+            RenderSoundBankJob(AUDIO_SEED, others),
+        ]
+
+    @staticmethod
+    def _music_jobs() -> list[BaseJob[Any]]:
+        return [RenderMusicJob(track, AUDIO_SEED) for track in MusicTrack]
 
     def play(self, cue: SoundCue, volume: float = 1.0, pan: float = 0.0) -> None:
         cooldown = CUE_COOLDOWNS.get(cue, CUE_COOLDOWN)
@@ -79,56 +90,32 @@ class AudioService:
 
     def play_music(self, track: MusicTrack | None) -> None:
         self._wanted = track
+        if track is not None and track not in self._music:
+            self._renders.prioritize(RenderMusicJob.key_of(track))
         self._sync_music()
 
     def update(self, dt: float) -> None:
         self._clock += dt
-        self._collect_sounds()
-        self._collect_music()
+        self._collect(self._renders.poll())
 
     def shutdown(self) -> None:
-        if self._sound_job is not None:
-            self._sound_job.cancel()
-        for handle in self._music_jobs.values():
-            handle.cancel()
+        self._renders.cancel()
         pygame.mixer.stop()
 
-    def _collect_sounds(self) -> None:
-        job = self._sound_job
-        if job is None or not job.is_done():
-            return
-        self._sound_job = None
-        try:
-            rendered = job.result()
-        except Exception:
-            logger.exception("sound effects failed to render")
-            return
-        for cue, clips in rendered.clips.items():
-            self._bank.install(cue, [self._converter.to_sound(clip) for clip in clips])
-        logger.info("installed %d sound cues", len(self._bank))
-
-    def _collect_music(self) -> None:
-        for track, job in list(self._music_jobs.items()):
-            if not job.is_done():
-                continue
-            del self._music_jobs[track]
-            try:
-                rendered = job.result()
-            except Exception:
-                logger.exception("music %s failed to render", track.value)
-                continue
-            if rendered is not None:
-                self._music[track] = self._converter.to_sound(rendered.loop)
-                self._sync_music()
+    def _collect(self, rendered: RenderedSounds | RenderedTrack | None) -> None:
+        if isinstance(rendered, RenderedSounds):
+            for cue, clips in rendered.clips.items():
+                self._bank.install(cue, [self._converter.to_sound(clip) for clip in clips])
+            logger.info("installed %d sound cues", len(self._bank))
+        elif isinstance(rendered, RenderedTrack):
+            self._music[rendered.track] = self._converter.to_sound(rendered.loop)
+            self._sync_music()
 
     def _sync_music(self) -> None:
         if self._wanted is self._playing:
             return
         if self._wanted is not None and self._wanted not in self._music:
-            if self._playing is not None:
-                self._channels[self._active].fadeout(MUSIC_FADE_OUT_MS)
-                self._playing = None
-            return
+            return  # Keep the old music until the new track is rendered.
         self._channels[self._active].fadeout(MUSIC_FADE_OUT_MS)
         self._playing = self._wanted
         if self._wanted is None:

@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     NoteEvent is a frozen slotted dataclass, so it is safe to hand to a worker thread.
-    Pitch is a MIDI note number, where 62 is the D above middle C.
+    Pitch is a MIDI note number, where 62 is the D above middle C and fractions are out of tune.
     Pan runs from -1 on the left to 1 on the right.
 """
 
@@ -23,6 +23,6 @@ class NoteEvent:
     voice: str
     start: float
     length: float
-    pitch: int
+    pitch: float
     velocity: float = 0.8
     pan: float = 0.0

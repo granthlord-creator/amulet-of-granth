@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from aog.audio.constants import SAMPLE_RATE
 from aog.audio.dsp.reverb import hall_impulse
@@ -38,9 +39,17 @@ def test_ashen_halls_score_is_well_formed() -> None:
             assert 36 <= note.pitch <= 90
 
 
-def test_score_is_deterministic() -> None:
-    registry = TrackRegistry()
-    assert registry.score(MusicTrack.ASHEN_HALLS) == registry.score(MusicTrack.ASHEN_HALLS)
+@pytest.mark.parametrize("track", list(MusicTrack), ids=lambda t: t.value)
+def test_every_score_is_playable_and_deterministic(track: MusicTrack) -> None:
+    score = TrackRegistry().score(track)
+    assert score == TrackRegistry().score(track)
+    assert 60 < score.loop_seconds < 150
+    band = MusicRenderer.with_default_band(np.zeros((1, 2)))
+    assert {note.voice for note in score.notes} <= band.voices
+    for note in score.notes:
+        assert 0 <= note.start < score.loop_beats
+        assert note.length > 0 and note.velocity > 0
+        assert -1.0 <= note.pan <= 1.0
 
 
 def test_renderer_folds_tail_into_a_loop_of_exact_length() -> None:

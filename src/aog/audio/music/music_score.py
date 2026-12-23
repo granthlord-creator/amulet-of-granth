@@ -8,7 +8,7 @@ Purpose:
     Being frozen, it can be rendered on a worker thread without any locking.
 
 Description:
-    MusicScore is a frozen slotted dataclass holding a tuple of NoteEvent values.
+    MusicScore is a frozen slotted dataclass holding NoteEvent values and its mastering drive.
     The seconds_per_beat and loop_seconds properties convert beats to time.
     Notes may ring past the loop end, and the renderer wraps that tail back into the head.
 """
@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from aog.audio.music.constants import MASTER_DRIVE
 from aog.audio.music.note_event import NoteEvent
 
 
@@ -26,6 +27,7 @@ class MusicScore:
     tempo_bpm: float
     loop_beats: float
     notes: tuple[NoteEvent, ...]
+    drive: float = MASTER_DRIVE
 
     @property
     def seconds_per_beat(self) -> float:

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import pygame
 
+from aog.audio.interface_sounds import InterfaceSounds
 from aog.rendering.constants import SCREEN_WIDTH
 from aog.ui.hud_state import HudState
 from aog.ui.menu_list import MenuList
@@ -34,9 +35,9 @@ FALLEN_NOTE = "You have fallen. Leaving ends this run for good."
 
 
 class PauseMenu:
-    def __init__(self, theme: UiTheme) -> None:
+    def __init__(self, theme: UiTheme, sounds: InterfaceSounds) -> None:
         self._theme = theme
-        self.menu = MenuList(theme, PAUSE_OPTIONS)
+        self.menu = MenuList(theme, sounds, PAUSE_OPTIONS)
 
     def draw(self, screen: pygame.Surface, hud: HudState) -> None:
         world, text, x = hud.world, self._theme.text, WINDOW.centerx

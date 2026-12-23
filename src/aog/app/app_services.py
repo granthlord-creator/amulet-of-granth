@@ -21,6 +21,7 @@ from dataclasses import dataclass, field
 from aog.app.app_config import LaunchOptions
 from aog.app.game_assets import GameAssets
 from aog.audio.audio_protocol import AudioProtocol
+from aog.audio.interface_sounds import InterfaceSounds
 from aog.audio.null_audio_service import NullAudioService
 from aog.concurrency.task_runner import TaskRunner
 from aog.core.event_bus import EventBus
@@ -40,7 +41,11 @@ class AppServices:
     options: LaunchOptions
     audio: AudioProtocol = field(default_factory=NullAudioService)
     cosmetic_rng: random.Random = field(default_factory=random.Random)
+    sounds: InterfaceSounds = field(init=False)
     _assets: GameAssets | None = None
+
+    def __post_init__(self) -> None:
+        self.sounds = InterfaceSounds(self.audio)
 
     @property
     def text(self) -> TextRenderer:

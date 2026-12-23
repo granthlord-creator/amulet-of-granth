@@ -83,12 +83,19 @@ class CharacterSelectState(BaseGameState):
     def handle_event(self, event: pygame.event.Event) -> None:
         if event.type == pygame.QUIT:
             self._machine.quit()
-        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            return
+        before = (self.column, *self.selected)
+        self._on_input(event)
+        if (self.column, *self.selected) != before:
+            self._services.sounds.move()
+
+    def _on_input(self, event: pygame.event.Event) -> None:
+        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             hit = self._hit(event.pos)
             if hit is not None:
                 self.column, self.selected[hit[0]] = hit[0], hit[1]
             elif BEGIN.collidepoint(event.pos):
-                self.begin()
+                self._confirm()
         elif event.type == pygame.KEYDOWN:
             self._on_key(event.key)
 
@@ -101,9 +108,14 @@ class CharacterSelectState(BaseGameState):
         elif key in (pygame.K_LEFT, pygame.K_RIGHT, pygame.K_a, pygame.K_d, pygame.K_TAB):
             self.column = 1 - self.column
         elif key in MENU_CONFIRM_KEYS:
-            self.begin()
+            self._confirm()
         elif key == pygame.K_ESCAPE:
+            self._services.sounds.back()
             self._machine.change(self._states.title())
+
+    def _confirm(self) -> None:
+        self._services.sounds.press()
+        self.begin()
 
     def begin(self) -> None:
         self._machine.change(self._states.new_game(self._seed, self.choice))

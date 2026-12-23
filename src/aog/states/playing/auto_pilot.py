@@ -58,7 +58,7 @@ class AutoPilot:
             return
         world = self._session.world
         if self._strategy.visible_monsters(world):
-            self._session.flash("Not with enemies in sight", GREY)
+            self._session.refuse("Not with enemies in sight", GREY)
             return
         self._session.exploration.seen_items(world.floor).add(world.player.position.point)
         self.exploring = True

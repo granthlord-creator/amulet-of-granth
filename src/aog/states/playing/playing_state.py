@@ -20,7 +20,13 @@ import pygame
 from aog.ai.auto_attack_strategy import AutoAttackStrategy
 from aog.ai.auto_explore_strategy import AutoExploreStrategy
 from aog.app.app_services import AppServices
-from aog.audio.feedback import SOUND_FEEDBACK, MusicDirector, SoundContext
+from aog.audio.feedback import (
+    SOUND_FEEDBACK,
+    FloorMusicSelector,
+    ItemSoundFeedback,
+    MusicDirector,
+    SoundContext,
+)
 from aog.commands.base_command import BaseCommand
 from aog.commands.choose_perk_command import ChoosePerkCommand
 from aog.commands.choose_stat_command import ChooseStatCommand
@@ -56,6 +62,7 @@ from aog.states.playing.modes.targeting_mode import TargetingMode
 from aog.states.playing.play_outcome import PlayOutcome
 from aog.states.playing.player_controller import PlayerController
 from aog.states.playing.playing_view import PlayingView
+from aog.states.playing.screen_sounds import ScreenSounds
 from aog.states.state_factory_protocol import StateFactoryProtocol
 from aog.timeline.future_simulator import FutureSimulator
 from aog.timeline.peek_service import PeekService
@@ -102,16 +109,20 @@ class PlayingState(BaseGameState):
             )
         ]
         sounds = SoundContext(self.session, services.audio)
-        self._feedback += [kind(bus, sounds) for kind in SOUND_FEEDBACK]
-        self._music = MusicDirector(services.audio)
+        voices = [kind(bus, sounds) for kind in SOUND_FEEDBACK]
+        self._feedback += voices
+        item_voice = next(v for v in voices if isinstance(v, ItemSoundFeedback))
+        self._music = MusicDirector(services.audio, FloorMusicSelector(timeline.rules.content))
         autopilot = AutoPilot(self.session, AutoExploreStrategy())
         self.session.floor_listeners.append(autopilot.reset)
         self.controller = PlayerController(self.session, autopilot, AutoAttackStrategy())
         bag_size = timeline.rules.content.progression.inventory_size
-        self.inventory = InventoryController(self.controller, InventoryLayout(bag_size))
+        self.inventory = InventoryController(
+            self.controller, InventoryLayout(bag_size), item_voice.on_grab
+        )
         self.hotbar = Hotbar(services.theme)
         peek = PeekService(services.runner, FutureSimulator(timeline.rules))
-        pause = PauseMenu(services.theme)
+        pause = PauseMenu(services.theme, services.sounds)
         self.perk_overlay = PerkPickOverlay(services.theme)
         self.stat_overlay = StatPickOverlay(services.theme)
         self.spellbook = SpellbookView(services.theme)
@@ -129,14 +140,23 @@ class PlayingState(BaseGameState):
         self._help = HelpMode(self.controller)
         self._leaving: TaskHandle[bool] | None = None
         self._blink = BlinkMode(self.controller, self.session.camera)
-        self._perks = CardPickMode(self.controller, self.perk_overlay, self._perk_command)
-        self._stats = CardPickMode(self.controller, self.stat_overlay, self._stat_command)
-        self._book = SpellbookMode(self.controller, self.spellbook)
+        self._perks = CardPickMode(
+            self.controller, self.perk_overlay, self._perk_command, services.sounds
+        )
+        self._stats = CardPickMode(
+            self.controller, self.stat_overlay, self._stat_command, services.sounds
+        )
+        self._book = SpellbookMode(self.controller, self.spellbook, services.sounds)
         self._aim = TargetingMode(
             self.controller.aim,
             self.session.camera,
             self.click_hotbar,
             self.controller.use_ability_slot,
+        )
+        self._screens = ScreenSounds(
+            services.sounds,
+            panels=(self._bag, self._pause, self._help, self._book),
+            aiming=(self._blink, self._aim),
         )
         self.clock = 0.0
 
@@ -184,7 +204,9 @@ class PlayingState(BaseGameState):
             return
         if self._leaving is not None:
             return
-        outcome = self.mode.handle_event(event)
+        before, count = self.mode, self._services.sounds.count
+        outcome = before.handle_event(event)
+        self._screens.react(event, before, self.mode, count)
         if outcome is not None:
             self.finish(outcome)
 
@@ -201,6 +223,7 @@ class PlayingState(BaseGameState):
         slot = self.hotbar.slot_at(pos)
         if slot is None:
             return False
+        self._services.sounds.press()
         self.controller.aim.cancel()
         self.controller.use_slot(slot)
         return True

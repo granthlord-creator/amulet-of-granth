@@ -5,12 +5,12 @@ Classes or Structs:
 Purpose:
     This module holds every tuning number of the audio package in one place.
     Volumes, sample rate, channel counts and variant counts are easy to tweak here.
-    It also maps dungeon floors to music tracks and sets how often each cue may repeat.
+    It also maps biomes to music tracks and sets how often each cue may repeat.
 
 Description:
     The values are plain module constants read by the audio service, recipes and feedback classes.
     SAMPLE_RATE is the rate every sound and track is synthesized at before conversion.
-    FLOOR_MUSIC is keyed by one-based floor number, so floor 1 plays the Ashen Halls theme.
+    BIOME_MUSIC lists each biome's tracks from calm to boss, and other biomes use DEFAULT_MUSIC.
 """
 
 from __future__ import annotations
@@ -42,6 +42,15 @@ CUE_COOLDOWNS: dict[SoundCue, float] = {
     SoundCue.POISON_TICK: 0.25,
     SoundCue.BLEED_TICK: 0.25,
     SoundCue.REWIND: 0.12,
+    SoundCue.UI_DENIED: 0.3,
 }
 
-FLOOR_MUSIC: dict[int, MusicTrack] = {1: MusicTrack.ASHEN_HALLS}
+INTERFACE_CUES = (SoundCue.UI_MOVE, SoundCue.UI_PRESS, SoundCue.UI_BACK, SoundCue.UI_DENIED)
+
+DEFAULT_MUSIC: tuple[MusicTrack, ...] = (
+    MusicTrack.ASHEN_HALLS,
+    MusicTrack.ASHEN_UNEASE,
+    MusicTrack.ASHEN_DREAD,
+    MusicTrack.ASHEN_BOSS,
+)
+BIOME_MUSIC: dict[str, tuple[MusicTrack, ...]] = {"ashen": DEFAULT_MUSIC}

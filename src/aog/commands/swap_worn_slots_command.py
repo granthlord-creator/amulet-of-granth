@@ -20,6 +20,7 @@ from aog.content.constants import SLOTS
 from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
 from aog.events.inventory_changed_event import InventoryChangedEvent
+from aog.events.item_moved_event import ItemMovedEvent
 from aog.systems.game_rules import GameRules
 
 
@@ -49,5 +50,5 @@ class SwapWornSlotsCommand(BaseCommand):
         equipment.slots[b] = item_a
         if item_b:
             equipment.slots[a] = item_b
-        events.append(InventoryChangedEvent())
+        events += [InventoryChangedEvent(), ItemMovedEvent(world.player.eid, item_a)]
         return 0
