@@ -27,6 +27,8 @@ from aog.systems.abilities.ability_registry import AbilityRegistry
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.combat_system import CombatSystem
 from aog.systems.death_system import DeathSystem
+from aog.systems.echo.echo_performer import EchoPerformer
+from aog.systems.echo.echo_system import EchoSystem
 from aog.systems.equip_preview import EquipPreview
 from aog.systems.equipment_system import EquipmentSystem
 from aog.systems.experience_system import ExperienceSystem
@@ -87,6 +89,7 @@ class GameRules:
     breakdown: StatBreakdownSystem
     stealth: StealthSystem
     preview: EquipPreview
+    echoes: EchoSystem
 
     @classmethod
     def build(cls, content: ContentRegistry) -> GameRules:
@@ -111,6 +114,8 @@ class GameRules:
         equipment = EquipmentSystem(content, stats)
         stealth = StealthSystem(content, stats)
         ai = ChaseAi(combat, spells)
+        abilities = AbilityRegistry(content, combat, stats, fov)
+        echoes = EchoSystem(stats, fov, EchoPerformer(combat, abilities, spells, ranged))
         effects = ItemEffectRegistry(content, stats, fov, naming, equipment)
         return cls(
             content=content,
@@ -122,11 +127,11 @@ class GameRules:
             levels=levels,
             combat=combat,
             status=status,
-            time=TimeSystem(stats, status, ai, fov, projectiles, zones, stealth),
+            time=TimeSystem(stats, status, ai, fov, projectiles, zones, stealth, echoes),
             equipment=equipment,
             floors=FloorSystem(content, dungeon, fov),
             items=ItemUseSystem(content, effects, ConsumableRules(content, modifiers)),
-            abilities=AbilityRegistry(content, combat, stats, fov),
+            abilities=abilities,
             modifiers=modifiers,
             perks=perks,
             level_ups=LevelUpSystem(content, stats, ranged),
@@ -141,4 +146,5 @@ class GameRules:
             breakdown=StatBreakdownSystem(content, stats, naming, ranged),
             stealth=stealth,
             preview=EquipPreview(content, stats, equipment),
+            echoes=echoes,
         )

@@ -11,29 +11,30 @@ Purpose:
 Description:
     Timeline attaches a WorldMemento to every timed command and keeps only the newest hundred,
     since old snapshots slow a long run down.
-    Rewind finds the last timed command, asks it to undo, and drops it with any free commands after
-    it.
-    A revision counter grows on every change so cached peeks and other views know when they are
-    stale.
+    Rewound turns are recorded by EchoRecorder, and the next timed command releases them as an Echo.
+    The journal keeps every command and rewind for saving, and a revision counter marks stale views.
 """
 
 from __future__ import annotations
 
 from collections import deque
 
-from aog.commands.base_command import BaseCommand
+from aog.commands.base_command import BaseCommand, Record
 from aog.content import modifier_keys as mk
 from aog.content.character_choice import CharacterChoice
 from aog.core.base_event import BaseEvent
+from aog.ecs.echo_turn import EchoTurn
 from aog.ecs.world import World
 from aog.events.floor_changed_event import FloorChangedEvent
 from aog.systems.game_rules import GameRules
 from aog.systems.traits.modifiers import Modifiers
+from aog.timeline.echo_recorder import EchoRecorder
 from aog.timeline.future_preview import FuturePreview
 from aog.timeline.future_simulator import FutureSimulator
 from aog.timeline.world_memento import WorldMemento
 
 MAX_SNAPSHOTS = 100
+REWIND_TAG = "rewind"
 
 
 class Timeline:
@@ -43,7 +44,9 @@ class Timeline:
         self.seed = world.seed
         self.choice = choice
         self.history: list[BaseCommand] = []
+        self.journal: list[Record] = []
         self._undoable: deque[BaseCommand] = deque()
+        self._recording: tuple[EchoTurn, ...] = ()
         self.revision = 0
         self.rewinds = 0
         self.sand = self.refill_sand
@@ -78,21 +81,37 @@ class Timeline:
 
     @property
     def records(self) -> list[list[str | int]]:
+        """The commands that led to the present, without anything that was rewound."""
         return [command.to_record() for command in self.history]
+
+    @property
+    def echo_turns(self) -> int:
+        """How many turns the Echo waiting for the player's next action would replay."""
+        return len(EchoRecorder.playable(self._recording))
+
+    def _release_echo(self, world: World) -> None:
+        turns = EchoRecorder.playable(self._recording)
+        if turns:
+            self._rules.echoes.summon(world, turns)
 
     def step(self, command: BaseCommand) -> list[BaseEvent] | None:
         if not command.takes_time:
             events = command.execute(self.world, self._rules)
             if events is not None:
                 self.history.append(command)
+                self.journal.append(command.to_record())
                 self.revision += 1
             return events
-        memento = WorldMemento.capture(self.world)
+        memento, old_echo = WorldMemento.capture(self.world), self.world.echo
+        self._release_echo(self.world)
         events = command.execute(self.world, self._rules)
         if events is None:
+            self.world.echo = old_echo
             return None
+        self._recording = ()
         command.remember(memento)
         self.history.append(command)
+        self.journal.append(command.to_record())
         self._undoable.append(command)
         if len(self._undoable) > MAX_SNAPSHOTS:
             self._undoable.popleft().forget()
@@ -122,17 +141,31 @@ class Timeline:
                 break
             cost += 0 if free else 1
             count += 1
-        for _ in range(count):
-            oldest = self._undoable.pop()
-        self.world = oldest.undo()
-        while self.history.pop() is not oldest:
-            pass
+        self.undo_turns(count)
         self.sand -= cost
         self.rewinds += count
-        self.revision += 1
         return True
+
+    def undo_turns(self, count: int) -> None:
+        """Take back turns for free and record them for the Echo; loading a save uses this too."""
+        for _ in range(min(count, self.undoable_turns())):
+            command = self._undoable.pop()
+            before = command.undo()
+            turn = EchoRecorder.record(command, before, self.world.time)
+            self._recording = (turn, *self._recording)
+            self.world = before
+            while self.history.pop() is not command:
+                pass
+            self.journal.append([REWIND_TAG])
+        self.revision += 1
+
+    def future_world(self) -> World:
+        """A copy of the world to look ahead in, with the waiting Echo already released."""
+        world = self.world.clone()
+        self._release_echo(world)
+        return world
 
     def peek(self, turns: int | None = None) -> FuturePreview:
         """Synchronous future simulation; the interface uses PeekService instead."""
         count = self.sand if turns is None else turns
-        return FutureSimulator(self._rules).simulate(self.world.clone(), count, self.revision)
+        return FutureSimulator(self._rules).simulate(self.future_world(), count, self.revision)

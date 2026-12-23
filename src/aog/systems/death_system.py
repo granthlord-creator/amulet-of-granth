@@ -23,6 +23,7 @@ from aog.content import modifier_keys as mk
 from aog.ecs.base_system import BaseSystem
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
+from aog.events.echo_faded_event import EchoFadedEvent
 from aog.events.entity_died_event import EntityDiedEvent
 from aog.events.loot_dropped_event import LootDroppedEvent
 from aog.systems.constants import MONSTER_CONSUMABLE_CHANCE, MONSTER_DROP_CHANCE
@@ -47,6 +48,11 @@ class DeathSystem(BaseSystem):
         self._modifiers = modifiers
 
     def kill(self, world: World, victim: Entity, events: list[BaseEvent]) -> None:
+        if victim.is_echo:
+            victim.health.hp, victim.alive = 0, False
+            events.append(EchoFadedEvent(victim.eid))
+            world.log("Your Echo is cut down.", heard=True)
+            return
         if victim.is_player and world.debug is not None and world.debug.god_mode:
             victim.health.hp = max(1, victim.health.hp)
             return
@@ -58,6 +64,14 @@ class DeathSystem(BaseSystem):
         if victim.is_player:
             world.log("You have fallen...")
             return
+        stand_in, world.stand_in = world.stand_in, None
+        try:
+            self._reward(world, victim, events)
+        finally:
+            world.stand_in = stand_in
+
+    def _reward(self, world: World, victim: Entity, events: list[BaseEvent]) -> None:
+        """Pay out a kill to the real player, even when their Echo landed the blow."""
         assert victim.monster is not None
         world.kills += 1
         world.log(f"The {victim.name} is slain!")

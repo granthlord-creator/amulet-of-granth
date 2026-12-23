@@ -36,7 +36,7 @@ class SpellZoneEffect(BaseZoneEffect):
         self, world: World, zone: GroundZone, victim: Entity, events: list[BaseEvent]
     ) -> None:
         template = self._content.spells.get(str(zone.data.get("spell", "")))
-        caster = next((e for e in world.entities if e.eid == zone.owner_eid), None)
+        caster = world.actor(zone.owner_eid)
         if template is None or caster is None:
             return
         step = next((s for s in template.ground if s.type == "zone"), None)

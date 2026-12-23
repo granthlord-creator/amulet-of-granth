@@ -111,7 +111,8 @@ class GameSession:
         floor_changed = self.check_floor()
         revived = tuple(e.eid for e in self.world.entities if e.alive and e.eid not in before)
         self.sync()
-        self.bus.publish(TimeRewoundEvent(floor_changed, self.world.floor, revived))
+        turns = self.timeline.echo_turns
+        self.bus.publish(TimeRewoundEvent(floor_changed, self.world.floor, revived, turns))
         return True
 
     def flash(self, text: str, color: Color) -> None:

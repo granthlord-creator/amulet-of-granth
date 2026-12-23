@@ -57,5 +57,7 @@ class AmmoPayload(BaseProjectilePayload):
         ammo_key = str(projectile.data.get("ammo", ""))
         if not ammo_key or ItemKey.base_of(ammo_key) not in self._content.items:
             return
-        self._effects.on_land(world, world.player, self._content.item(ammo_key), point, events)
-        self._recovery.roll(world, ammo_key, point)
+        shooter = world.actor(projectile.owner_eid) or world.player
+        self._effects.on_land(world, shooter, self._content.item(ammo_key), point, events)
+        if not shooter.is_echo:  # an Echo's arrows are not real, so they can't be picked up
+            self._recovery.roll(world, ammo_key, point)

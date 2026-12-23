@@ -29,6 +29,7 @@ from aog.factories.monster_factory import MonsterFactory
 
 MONSTERS_FLOOR_ONE = 10
 MONSTERS_PER_FLOOR = 2
+CROWD_PCT = 120
 LOOT_PER_FLOOR = 2
 VAULT_LOOT_CHANCE = 0.6
 FAR_DISTANCE = 20
@@ -57,7 +58,8 @@ class FloorPopulator:
         weights = [m.weight for m in spec.monsters]
         size = np.count_nonzero(game_map.walkable)
         scale = min(1.15, max(0.9, size / 1100))
-        count = round((MONSTERS_FLOOR_ONE + MONSTERS_PER_FLOOR * (floor - 1)) * scale)
+        base = MONSTERS_FLOOR_ONE + MONSTERS_PER_FLOOR * (floor - 1)
+        count = round(base * scale * CROWD_PCT / 100)
         for point in far[:count]:
             self._spawn(floor_state, floor, rng.choices(keys, weights)[0], point, taken, dist)
         for point in game_map.monster_spots:

@@ -10,7 +10,7 @@ Purpose:
 Description:
     Entity is a mutable slotted dataclass in the Entity-Component-System style.
     Every entity has position, health, combat stats, energy, status and awareness components.
-    Monsters add a MonsterComponent, and the player adds progression, gear, a bag, spells and mana.
+    Monsters add a MonsterComponent, and the player and their Echo add gear, spells and the rest.
 """
 
 from __future__ import annotations
@@ -42,6 +42,7 @@ class Entity:
     status: StatusComponent = field(default_factory=StatusComponent)
     awareness: AwarenessComponent = field(default_factory=AwarenessComponent)
     alive: bool = True
+    is_echo: bool = False
     monster: MonsterComponent | None = None
     progression: ProgressionComponent | None = None
     equipment: EquipmentComponent | None = None

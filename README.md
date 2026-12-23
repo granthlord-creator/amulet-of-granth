@@ -64,7 +64,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Levels.** Killing monsters gives experience. Each level gives you +2 Max HP and +1 to a stat you choose: Strength, Vitality, Dexterity or Intelligence. The cap is level 30, and anything past level 23 takes an enormous amount of experience.
 
-**Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). The watch in the top left steps once per turn and runs backwards when you rewind; while you peek it shows extra hands for the turns ahead. Rewinding one turn (R) costs one Sand, and Sands refill the first time you reach each floor. Some rare late-game items give you more. Peeking is free: hold Tab and ghostly outlines show where each monster will be, one turn ahead for each Sand you hold.
+**Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). The watch in the top left steps once per turn and runs backwards when you rewind; while you peek it shows extra hands for the turns ahead. Rewinding one turn (R) costs one Sand, and Sands refill the first time you reach each floor. Some rare late-game items give you more. After a rewind, your next action releases an *Echo*: a ghost of you that repeats the turns you erased at half strength, and that enemies may attack. Peeking is free: hold Tab and ghostly outlines show where each monster will be, one turn ahead for each Sand you hold.
 
 **The Ashen Halls.** Fight down 10 floors, with more monsters on every floor. Rats and goblins come first, then ash cultists, then skeletons near the bottom. Clear floor 10 to win. Most floors mix several styles, such as a cave that opens into a pillared hall or a court with a small maze inside. Floors stay exactly as you left them, so you can go back up.
 
@@ -138,4 +138,4 @@ The tests check these guarantees: replay equals the original, rewind restores th
 
 ### Builds
 
-`.github/workflows/build.yml` runs the tests, packages the game with PyInstaller for Windows, and smoke-tests the build. Pushes to `main` publish the zip on the `latest` release.
+`.github/workflows/build.yml` runs the tests, packages the game with PyInstaller for Windows, and smoke-tests the build. Pushes to `main` publish the zip on the `latest` release. Pushing a version tag such as `v0.1` publishes it as its own release, "AoG Version 0.1".

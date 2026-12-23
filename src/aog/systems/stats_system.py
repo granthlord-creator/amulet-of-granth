@@ -47,6 +47,7 @@ from aog.systems.constants import (
 )
 from aog.systems.damage_scaling import DamageScaling
 from aog.systems.derived_stats import DerivedStats
+from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.traits.gear_profile import GearProfile
 from aog.systems.traits.modifier_system import ModifierSystem
 from aog.systems.traits.trait_stat_rules import TraitStatRules
@@ -117,7 +118,7 @@ class StatsSystem(BaseSystem):
         phys = traits.two_hand_damage(DamageScaling.melee(weapon, strength))
         hp_per_level = self._content.progression.hp_per_level
         base_hp = BASE_HP + HP_PER_VIT * vit + hp_per_level * (player.progression.level - 1)
-        return DerivedStats(
+        derived = DerivedStats(
             strength=strength,
             vitality=vit,
             dexterity=dex,
@@ -144,6 +145,7 @@ class StatsSystem(BaseSystem):
             stealth=traits.stealth(dex, stealth),
             mods=mods,
         )
+        return EchoRules.weaken(derived) if player.is_echo else derived
 
     def max_hp(self, entity: Entity) -> int:
         return self.derive(entity).max_hp if entity.is_player else entity.health.base_max_hp

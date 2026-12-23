@@ -10,7 +10,7 @@ Purpose:
 Description:
     TimeSystem adds the action's cost to world time and runs a StatusSystem tick per hundred units.
     Time is spent in small slices, and each turn's effects tick after monsters used that turn.
-    Unaware monsters roll in StealthSystem, and hostile missiles wait for one player action.
+    EchoSystem replays its turns in the same slices, and monsters may go for the Echo instead.
 """
 
 from __future__ import annotations
@@ -18,9 +18,12 @@ from __future__ import annotations
 from aog.ai.base_monster_ai import BaseMonsterAi
 from aog.core.base_event import BaseEvent
 from aog.core.constants import TICK
+from aog.ecs.echo_scope import EchoScope
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.game_won_event import GameWonEvent
+from aog.systems.echo.echo_system import EchoSystem
+from aog.systems.echo.foe_picker import FoePicker
 from aog.systems.fov_system import FovSystem
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.stats_system import StatsSystem
@@ -41,6 +44,7 @@ class TimeSystem:
         projectiles: ProjectileSystem,
         zones: ZoneSystem,
         stealth: StealthSystem,
+        echoes: EchoSystem,
     ) -> None:
         self._stats = stats
         self._status = status
@@ -49,6 +53,7 @@ class TimeSystem:
         self._projectiles = projectiles
         self._zones = zones
         self._stealth = stealth
+        self._echoes = echoes
 
     def advance(self, world: World, cost: int, events: list[BaseEvent]) -> None:
         player = world.player
@@ -59,8 +64,10 @@ class TimeSystem:
         while remaining > 0 and player.alive:
             step = min(TIME_SLICE, remaining)
             remaining -= step
+            self._echoes.act(world, events)
             self._projectiles.advance(world, step, events)
             self._run_monsters(world, step, events)
+            self._echoes.spend(world, step, events)
             world.tick_accumulator += step
             if world.tick_accumulator >= TICK and player.alive:
                 world.tick_accumulator -= TICK
@@ -96,12 +103,17 @@ class TimeSystem:
     def _spend_energy(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:
         player = world.player
         while player.alive and monster.alive:
-            adjacent = monster.position.distance_to(player.position) <= 1
+            foe = FoePicker.pick(world, monster)
+            adjacent = monster.position.distance_to(foe.position) <= 1
             need = self._stats.attack_time(monster) if adjacent else self._stats.move_time(monster)
             if monster.energy.energy < need:
                 break
             monster.energy.energy -= need
-            self._ai.act(world, monster, events)
+            if foe.is_echo and world.echo is not None:
+                with EchoScope(world, world.echo):
+                    self._ai.act(world, monster, events)
+            else:
+                self._ai.act(world, monster, events)
 
     @staticmethod
     def _check_victory(world: World, events: list[BaseEvent]) -> None:

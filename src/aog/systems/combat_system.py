@@ -42,6 +42,7 @@ from aog.systems.constants import (
 from aog.systems.damage_scaling import DamageScaling
 from aog.systems.death_system import DeathSystem
 from aog.systems.derived_stats import DerivedStats
+from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.guard_rules import GuardRules
 from aog.systems.traits.incoming_hit_rules import IncomingHitRules
@@ -76,7 +77,8 @@ class CombatSystem(BaseSystem):
         if "storm" in stats.procs and rng.random() * 100 < STORM_CHANCE:
             elemental += STORM_DAMAGE
             events.append(ElementProcTriggeredEvent(target.eid, "storm"))
-        total = phys + elemental
+        total = EchoRules.dealt(player, phys + elemental)
+        elemental = min(total, EchoRules.dealt(player, elemental))
         player.status.buffs.pop("ambush", None)
         player.status.buffs.pop("hidden", None)
         target.health.hp -= total
@@ -84,7 +86,8 @@ class CombatSystem(BaseSystem):
         events.append(AttackHitEvent(player.eid, target.eid, total, crit, elemental))
         extra = f" (+{elemental} elemental)" if elemental else ""
         notes = "".join(f" {note}" for note in boost.notes)
-        world.log(f"You hit the {target.name} for {total}{extra}{' CRIT!' if crit else ''}{notes}.")
+        blow = f"{EchoRules.subject(player)} the {target.name} for {total}{extra}"
+        world.log(f"{blow}{' CRIT!' if crit else ''}{notes}.", heard=True)
         self.leech(player, stats, total, events)
         if target.health.hp > 0:
             self._apply_procs(target, stats.procs, events)
@@ -96,7 +99,7 @@ class CombatSystem(BaseSystem):
         """Deal ability damage that ignores armour but still gets trait boosts; returns it."""
         stats = self._stats.derive(player)
         boost = self.outgoing.boost(player, target, stats, stats.max_hp, weapon=False)
-        total = max(1, int(amount * boost.factor))
+        total = EchoRules.dealt(player, max(1, int(amount * boost.factor)))
         player.status.buffs.pop("hidden", None)
         target.health.hp -= total
         target.awareness.notice(player.position.point)
@@ -134,6 +137,8 @@ class CombatSystem(BaseSystem):
         if missed is not None:
             events.append(AttackMissedEvent(monster.eid, player.eid))
             world.log(missed)
+            if player.is_echo:
+                world.log(f"The {monster.name} misses your Echo.", heard=True)
             return
         template = self._content.monsters[monster.monster.kind]
         crit = rng.random() * 100 < MONSTER_CRIT
@@ -143,7 +148,8 @@ class CombatSystem(BaseSystem):
         player.health.hp -= damage
         events.append(AttackHitEvent(monster.eid, player.eid, damage, crit, 0))
         if damage:
-            world.log(f"The {monster.name} hits you for {damage}{' (CRIT!)' if crit else ''}.")
+            blow = f"The {monster.name} hits {EchoRules.victim(player)} for {damage}"
+            world.log(f"{blow}{' (CRIT!)' if crit else ''}.", heard=True)
             self._afflict_player(world, player, stats, template.poison, template.bleed, events)
         self._retaliate(world, monster, player, stats, events)
         if player.health.hp <= 0:
@@ -188,6 +194,7 @@ class CombatSystem(BaseSystem):
             world.log(f"You headbutt the {monster.name}!")
         if not damage:
             return
+        damage = EchoRules.dealt(player, damage)
         monster.health.hp -= damage
         events.append(DamageTickedEvent(monster.eid, damage, "thorns"))
         if monster.health.hp <= 0:

@@ -27,6 +27,7 @@ from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.combat_system import CombatSystem
 from aog.systems.constants import BLEED_MAX_STACKS, BLEED_TURNS
+from aog.systems.echo.echo_rules import EchoRules
 
 DEFAULT_TURNS = 3
 FREEZE_TURNS = 2
@@ -68,7 +69,7 @@ class AmmoEffects:
         events: list[BaseEvent],
     ) -> None:
         """Effects that happen where the missile stops, such as an exploding arrowhead."""
-        if ammo.ammo_effect != "blast" or not player.alive:
+        if ammo.ammo_effect != "blast" or not world.hero.alive:
             return
         px, py = point
         caught = sorted(
@@ -111,7 +112,8 @@ class AmmoEffects:
         events: list[BaseEvent],
     ) -> None:
         turns = ammo.effect_turns or DEFAULT_TURNS
-        self._afflictions.apply_dot(target, "burn", ammo.effect_power, turns, events)
+        power = EchoRules.dealt(player, ammo.effect_power)
+        self._afflictions.apply_dot(target, "burn", power, turns, events)
 
     def _poison(
         self,
@@ -123,7 +125,8 @@ class AmmoEffects:
         events: list[BaseEvent],
     ) -> None:
         turns = ammo.effect_turns or DEFAULT_TURNS
-        self._afflictions.apply_dot(target, "poison_dot", ammo.effect_power, turns, events, True)
+        power = EchoRules.dealt(player, ammo.effect_power)
+        self._afflictions.apply_dot(target, "poison_dot", power, turns, events, True)
 
     def _frost(
         self,

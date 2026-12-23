@@ -40,7 +40,7 @@ ACTIONS: tuple[tuple[tuple[str, ...], str], ...] = (
     (("Esc",), "Pause, save and leave"),
 )
 RULES = (
-    ("sand", TIME, "Each rewound turn costs 1 Sand. Sands refill when you reach a new floor."),
+    ("sand", TIME, "A rewound turn costs 1 Sand, and your Echo replays it. New floors refill Sands."),
     ("eye", TIME, "Peeking is free. It shows what waiting brings, one turn per Sand you hold."),
     ("star", SAND, "Aiming: click a target, or Space for the nearest. Right-click or Esc cancels."),
     ("book", SAND, "Read tomes to learn spells. Every level lets you raise one stat."),

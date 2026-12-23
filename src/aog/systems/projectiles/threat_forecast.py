@@ -19,6 +19,7 @@ from dataclasses import dataclass
 
 from aog.core.constants import TICK
 from aog.core.types import Point
+from aog.ecs.echo_state import ECHO_EID
 from aog.ecs.projectile import Projectile
 from aog.ecs.world import World
 
@@ -39,7 +40,8 @@ class ThreatForecast:
 
     @staticmethod
     def hostile(world: World) -> list[Projectile]:
-        return [p for p in world.projectiles if p.owner_eid != world.player.eid]
+        friendly = (world.hero.eid, ECHO_EID)
+        return [p for p in world.projectiles if p.owner_eid not in friendly]
 
     @staticmethod
     def _blast(world: World, projectile: Projectile) -> tuple[Point, ...]:

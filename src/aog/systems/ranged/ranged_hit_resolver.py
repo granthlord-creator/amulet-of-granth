@@ -23,6 +23,7 @@ from aog.ecs.world import World
 from aog.events.attack_hit_event import AttackHitEvent
 from aog.systems.combat_system import CombatSystem
 from aog.systems.death_system import DeathSystem
+from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.ranged.ammo_effects import AmmoEffects
 from aog.systems.stats_system import StatsSystem
 
@@ -46,8 +47,8 @@ class RangedHitResolver:
         self, world: World, projectile: Projectile, target: Entity, events: list[BaseEvent]
     ) -> int:
         """Hurt the target with the projectile's shot and return the damage dealt."""
-        player = world.player
-        if not player.alive or not target.alive:
+        player = world.actor(projectile.owner_eid) or world.player
+        if not world.hero.alive or not target.alive:
             return 0
         rng, stats = world.rng, self._stats.derive(player)
         ammo = self._content.item(str(projectile.data.get("ammo", "arrows")))
@@ -59,6 +60,7 @@ class RangedHitResolver:
         damage = max(1, int(raw) - armour)
         if crit:
             damage = damage * boost.crit_mult(stats.crit_mult) // 100
+        damage = EchoRules.dealt(player, damage)
         player.status.buffs.pop("ambush", None)
         player.status.buffs.pop("hidden", None)
         target.health.hp -= damage
@@ -66,9 +68,8 @@ class RangedHitResolver:
         events.append(AttackHitEvent(player.eid, target.eid, damage, crit, 0))
         notes = "".join(f" {note}" for note in boost.notes)
         missile = "bolt" if ammo.launcher == "crossbow" else "arrow"
-        world.log(
-            f"Your {missile} hits the {target.name} for {damage}{' CRIT!' if crit else ''}{notes}."
-        )
+        shot = f"{EchoRules.owner(player)} {missile} hits the {target.name} for {damage}"
+        world.log(f"{shot}{' CRIT!' if crit else ''}{notes}.")
         self._combat.leech(player, stats, damage, events)
         self._effects.on_hit(world, player, target, ammo, damage, events)
         if target.health.hp <= 0 and target.alive:

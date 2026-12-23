@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     TimelineSerializer creates a fresh world with the WorldFactory and steps each rebuilt command.
-    Unknown records are skipped, which matches how the live game ignores invalid commands.
+    Rewinds are replayed too, because the Echo is made of the turns that were taken back.
     Sands of Time and the rewind count are restored last, because replay itself changes them.
 """
 
@@ -20,7 +20,7 @@ from aog.content.character_choice import CharacterChoice
 from aog.factories.world_factory import WorldFactory
 from aog.persistence.save_record import SaveRecord
 from aog.systems.game_rules import GameRules
-from aog.timeline.timeline import Timeline
+from aog.timeline.timeline import REWIND_TAG, Timeline
 
 
 class TimelineSerializer:
@@ -37,7 +37,7 @@ class TimelineSerializer:
         return Timeline(self._rules, world, choice)
 
     def to_record(self, timeline: Timeline) -> SaveRecord:
-        actions = tuple(tuple(r) for r in timeline.records)
+        actions = tuple(tuple(r) for r in timeline.journal)
         choice = timeline.choice
         return SaveRecord(
             timeline.seed,
@@ -53,6 +53,9 @@ class TimelineSerializer:
             record.seed, CharacterChoice(record.class_key, record.race_key)
         )
         for action in record.actions:
+            if action[0] == REWIND_TAG:
+                timeline.undo_turns(1)
+                continue
             command = CommandFactory.from_record(action)
             if command is not None:
                 timeline.step(command)

@@ -1,0 +1,62 @@
+"""
+Classes or Structs:
+    EchoRecorder: Turns rewound commands into the recording an Echo will replay.
+
+Purpose:
+    This module remembers what the player did in the turns they are about to erase.
+    Several rewinds in a row add up to one longer recording, so they make a single Echo.
+    A recording stops at the stairs, because an Echo cannot follow you to another floor.
+
+Description:
+    EchoRecorder reads each command's save record and the world as it was before the command.
+    A table maps the record tags an Echo can repeat, and every other action becomes a rest.
+    The player is copied, so later changes to the restored world never reach the recording.
+"""
+
+from __future__ import annotations
+
+from itertools import takewhile
+
+from aog.commands.base_command import BaseCommand
+from aog.ecs.echo_turn import EchoMove, EchoTurn
+from aog.ecs.state_copier import StateCopier
+from aog.ecs.world import World
+
+LEAVING_TAGS = frozenset({"stairs", "descend"})
+
+
+class EchoRecorder:
+    @classmethod
+    def record(cls, command: BaseCommand, before: World, ended: int) -> EchoTurn:
+        """Describe the turn that began in the world `before` and was over at time `ended`."""
+        move, tile, key = cls._describe(command, before)
+        return EchoTurn(
+            move=move,
+            actor=StateCopier.copy(before.player),
+            cost=ended - before.time,
+            tile=tile,
+            key=key,
+            cooldowns=dict(before.cooldowns),
+            counters=dict(before.floor_counters),
+        )
+
+    @staticmethod
+    def playable(turns: tuple[EchoTurn, ...]) -> tuple[EchoTurn, ...]:
+        """The turns up to the first use of stairs."""
+        return tuple(takewhile(lambda turn: turn.move is not EchoMove.LEAVE, turns))
+
+    @staticmethod
+    def _describe(command: BaseCommand, before: World) -> tuple[EchoMove, tuple[int, int], str]:
+        tag, *values = command.to_record()
+        here = before.player.position.point
+        if tag == "move":
+            tile = (here[0] + int(values[0]), here[1] + int(values[1]))
+            struck = before.blocker_at(*tile) is not None
+            return (EchoMove.STRIKE if struck else EchoMove.STEP), tile, ""
+        if tag == "ability":
+            return EchoMove.ABILITY, here, str(values[0])
+        if tag == "cast":
+            return EchoMove.SPELL, (int(values[1]), int(values[2])), str(values[0])
+        if tag == "fire":
+            return EchoMove.SHOT, (int(values[0]), int(values[1])), ""
+        return (EchoMove.LEAVE if tag in LEAVING_TAGS else EchoMove.REST), here, ""

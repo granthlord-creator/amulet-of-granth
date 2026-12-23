@@ -11,7 +11,7 @@ Description:
     EntityRenderer reads EntityVisual positions from the VisualTracker and sprites from the
     SpriteAtlas.
     The player's sprite is built from the class tunic, the race's skin and the gear worn.
-    Monsters outside the field of view are skipped.
+    The Echo is a see-through blue copy, and anything out of sight is skipped.
 """
 
 from __future__ import annotations
@@ -28,6 +28,8 @@ from aog.rendering.visual_tracker import VisualTracker
 from aog.systems.stats_system import StatsSystem
 
 HEALTH_BACK = (40, 0, 0)
+ECHO_TINT = (90, 170, 230, 190)
+ECHO_GLOW = (30, 85, 130, 0)
 
 
 class EntityRenderer:
@@ -40,8 +42,19 @@ class EntityRenderer:
             progression = entity.progression
             tunic = world.content.classes[progression.class_key].tunic
             skin = world.content.races[progression.race_key].skin
-            return self._atlas.player(dict(entity.equipment.slots), tunic, skin)
+            sprites = self._atlas.player(dict(entity.equipment.slots), tunic, skin)
+            return self._ghostly(sprites) if entity.is_echo else sprites
         return self._atlas.monster(entity.monster.kind)
+
+    @staticmethod
+    def _ghostly(
+        sprites: tuple[pygame.Surface, pygame.Surface],
+    ) -> tuple[pygame.Surface, pygame.Surface]:
+        """The player's sprite as pale, see-through light."""
+        ghost = sprites[0].convert_alpha()
+        ghost.fill(ECHO_TINT, special_flags=pygame.BLEND_RGBA_MULT)
+        ghost.fill(ECHO_GLOW, special_flags=pygame.BLEND_RGBA_ADD)
+        return ghost, sprites[1]
 
     def draw(
         self,
@@ -54,7 +67,8 @@ class EntityRenderer:
         ox, oy = offset
         for eid, visual in visuals.by_depth():
             entity = world.entity(eid)
-            if not entity.is_player and not world.visible[entity.position.x, entity.position.y]:
+            is_hero = entity.is_player and not entity.is_echo
+            if not is_hero and not world.visible[entity.position.x, entity.position.y]:
                 continue
             sprite, white = self.sprites_for(world, entity)
             bob = math.sin(clock * 4 + eid) * 1.2
@@ -66,7 +80,7 @@ class EntityRenderer:
                 image, (px - (image.get_width() - TILE) // 2, py - (image.get_height() - TILE))
             )
             max_hp = self._stats.max_hp(entity)
-            if not entity.is_player and entity.health.hp < max_hp:
+            if not is_hero and entity.health.hp < max_hp:
                 pygame.draw.rect(screen, HEALTH_BACK, (px + 4, py - 4, TILE - 8, 4))
                 pygame.draw.rect(
                     screen, RED, (px + 4, py - 4, (TILE - 8) * entity.health.hp / max_hp, 4)

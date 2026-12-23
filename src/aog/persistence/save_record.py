@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module defines exactly what a save file contains.
-    A run is fully described by its seed, its race and class, and the commands taken.
+    A run is fully described by its seed, its race and class, and the commands and rewinds made.
     The Sands of Time left and the rewind count are stored too because they live outside the world.
 
 Description:
@@ -20,7 +20,7 @@ from dataclasses import dataclass
 
 from aog.content.character_choice import DEFAULT_RACE
 
-SAVE_VERSION = 10
+SAVE_VERSION = 11
 
 
 @dataclass(frozen=True, slots=True)

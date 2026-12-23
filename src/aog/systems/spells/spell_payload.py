@@ -70,7 +70,7 @@ class SpellPayload(BaseProjectilePayload):
 
     def _resolve(self, world: World, projectile: Projectile) -> tuple[SpellTemplate, Entity] | None:
         template = self._content.spells.get(str(projectile.data.get("spell", "")))
-        caster = next((e for e in world.entities if e.eid == projectile.owner_eid), None)
+        caster = world.actor(projectile.owner_eid)
         if template is None or caster is None:
             return None
         return template, caster

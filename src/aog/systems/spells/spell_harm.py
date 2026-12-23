@@ -21,6 +21,7 @@ from aog.ecs.world import World
 from aog.events.entity_healed_event import EntityHealedEvent
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.combat_system import CombatSystem
+from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.fov_system import FovSystem
 from aog.systems.spells.constants import (
     MONSTER_SCALE_PER_FLOOR,
@@ -54,7 +55,7 @@ class SpellHarm:
     def enemies(world: World, caster: Entity) -> list[Entity]:
         if caster.is_player:
             return sorted(world.monsters(), key=lambda m: m.eid)
-        return [world.player] if world.player.alive else []
+        return world.party()
 
     @staticmethod
     def is_enemy(caster: Entity, target: Entity) -> bool:
@@ -66,14 +67,16 @@ class SpellHarm:
             return 0
         if caster.is_player and not victim.is_player:
             dealt = self.combat.spell_hit(world, caster, victim, amount, ctx.events)
-            world.log(f"Your {ctx.template.name} hits the {victim.name} for {dealt}.")
+            spell = f"{EchoRules.owner(caster)} {ctx.template.name}"
+            world.log(f"{spell} hits the {victim.name} for {dealt}.", heard=True)
         else:
-            amount = self._resisted(ctx, victim, amount)
+            amount, who = self._resisted(ctx, victim, amount), EchoRules.victim(victim)
+            spell = f"The {caster.name}'s {ctx.template.name}"
             if amount <= 0:
-                world.log(f"The {caster.name}'s {ctx.template.name} does not hurt you.")
+                world.log(f"{spell} does not hurt {who}.", heard=True)
                 return 0
             dealt = self.afflictions.harm(world, caster, victim, amount, ctx.events)
-            world.log(f"The {caster.name}'s {ctx.template.name} hits you for {dealt}.")
+            world.log(f"{spell} hits {who} for {dealt}.", heard=True)
         ctx.dealt += dealt
         return dealt
 

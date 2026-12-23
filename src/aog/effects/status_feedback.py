@@ -83,7 +83,8 @@ class StatusFeedback:
         fx = self._c.effects
         fx.burst(cx, cy, color, 8, 90, size=2, life=0.5)
         fx.text(cx + fx.rng.uniform(-8, 8), cy - 10, str(event.amount), color, 26, 0.8)
-        if self._c.entity(event.eid).is_player:
+        victim = self._c.entity(event.eid)
+        if victim.is_player and not victim.is_echo:
             self._c.impact.hurt = max(self._c.impact.hurt, 0.2)
 
     def on_status(self, event: StatusAppliedEvent) -> None:

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from aog.content.spell_effect_spec import SpellEffectSpec
 from aog.ecs.entity import Entity
+from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.spells.effects.base_spell_effect import BaseSpellEffect
 from aog.systems.spells.spell_context import SpellContext
 from aog.systems.spells.spell_harm import SpellHarm
@@ -31,7 +32,8 @@ class DotEffect(BaseSpellEffect):
     def apply(self, ctx: SpellContext, target: Entity, spec: SpellEffectSpec) -> None:
         turns = spec.num("turns", 3)
         kind = spec.text("kind", "burn")
-        power = self._harm.lingering(target, kind, ctx.scaled(spec.num("power")))
+        power = EchoRules.dealt(ctx.caster, ctx.scaled(spec.num("power")))
+        power = self._harm.lingering(target, kind, power)
         self._harm.afflictions.apply_dot(
             target, kind, power, turns, ctx.events, bool(spec.num("stack"))
         )

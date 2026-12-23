@@ -58,6 +58,7 @@ class FloorSystem(BaseSystem):
         world.fog.clear()
         world.projectiles.clear()
         world.zones.clear()
+        world.echo = None
         first = number not in world.visited
         world.visited.add(number)
         if first:

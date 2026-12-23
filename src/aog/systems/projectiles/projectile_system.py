@@ -20,6 +20,7 @@ import logging
 from aog.core.base_event import BaseEvent
 from aog.core.constants import TICK
 from aog.core.types import Color, Point
+from aog.ecs.echo_state import ECHO_EID
 from aog.ecs.entity import Entity
 from aog.ecs.projectile import Projectile
 from aog.ecs.world import World
@@ -118,15 +119,14 @@ class ProjectileSystem:
 
     @staticmethod
     def _victim_at(world: World, projectile: Projectile, x: int, y: int) -> Entity | None:
-        victim = world.blocker_at(x, y)
-        if victim is None or victim.eid == projectile.owner_eid:
-            return None
-        if victim.eid in projectile.hit_eids:
-            return None
-        owner_is_player = projectile.owner_eid == world.player.eid
-        if not owner_is_player and not victim.is_player:
-            return None
-        return victim
+        if projectile.owner_eid in (world.hero.eid, ECHO_EID):
+            foes = world.monsters()
+        else:
+            foes = world.party()
+        for foe in foes:
+            if foe.position.point == (x, y) and foe.eid not in projectile.hit_eids:
+                return foe
+        return None
 
     def _end(self, world: World, projectile: Projectile, events: list[BaseEvent]) -> None:
         if projectile not in world.projectiles:

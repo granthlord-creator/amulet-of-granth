@@ -2,7 +2,7 @@
 
 Every rule, formula and number in the game, taken from the current code and data files.
 
-**Version:** 23 December 2026, including growing suspicion and the removal of the free 10 stealth. If balance numbers change later, this guide needs updating too.
+**Version:** 23 December 2026, including the first version of the Echo and tougher, more numerous monsters. If balance numbers change later, this guide needs updating too.
 
 **Contents:** 1 Basics · 2 Controls · 3 Turns and speed · 4 Attributes · 5 Dealing damage · 6 Taking damage · 7 Stealth · 8 Status effects · 9 Spells · 10 Bows · 11 Levels and perks · 12 Races · 13 Classes and abilities · 14 Monsters · 15 Floors and loot · 16 Items · 17 Spell list · 18 Time magic · 19 Things that don't work as described
 
@@ -655,27 +655,27 @@ Pays for power in blood, and drinks a little back.
 Floor 1 values. Deeper monsters grow:
 
 ```
-health  = base x (100 + 10 x (Floor - 1))%
+health  = base x (100 + 10 x (Floor - 1))%      (can differ by 1 or 2: the game rounds only at the end)
 attack  = base + (Floor - 1) / 3
 defense = base + (Floor - 1) / 4
 ```
 
 | Monster | Health | Attack | Defense | Speed | Perception | XP | Element | Type | Special |
 |---|---|---|---|---|---|---|---|---|---|
-| Giant Rat | 5 | 3 to 5 | 0 | 11 | 20 | 2 | – | beast | – |
-| Goblin | 9 | 4 to 6 | 1 | 10 | 60 | 4 | – | – | – |
-| Ash Cultist | 12 | 6 to 8 | 1 | 9 | 60 | 7 | Fire | cultist | – |
-| Skeleton | 15 | 7 to 9 | 3 | 8 | 50 | 9 | – | undead | – |
-| Hunting Dog | 6 | 4 to 6 | 0 | 16 | 100 | 3 | – | beast | – |
-| Deathadder | 14 | 3 to 5 | 1 | 13 | 75 | 14 | – | beast | poison 3 |
-| The Hunter | 38 | 12 to 14 | 3 | 7 | 95 | 45 | – | – | bleed 1; swing 150% |
-| Rime Wolf | 10 | 5 to 7 | 1 | 14 | 90 | 1 | Frost | beast | – |
-| Frost Wraith | 15 | 6 to 8 | 2 | 10 | 80 | 1 | Frost | undead | – |
-| Goblin Archer | 7 | 2 to 4 | 0 | 10 | 75 | 5 | – | – | casts Goblin Arrow (75% a turn within 7 tiles) |
-| Bog Witch | 11 | 3 to 5 | 1 | 9 | 65 | 9 | – | – | casts Fetid Hands, Venom Bolt (55% a turn within 6 tiles) |
-| Cult Pyromancer | 12 | 4 to 6 | 1 | 9 | 65 | 11 | Fire | cultist | casts Firebolt (60% a turn within 7 tiles) |
-| Frost Shaman | 14 | 4 to 6 | 2 | 9 | 70 | 12 | Frost | – | casts Frost Nova, Frost Bolt (60% a turn within 6 tiles) |
-| Storm Caller | 16 | 5 to 7 | 2 | 10 | 75 | 15 | Storm | – | casts Chain Lightning, Spark (50% a turn within 7 tiles) |
+| Giant Rat | 6 | 3 to 5 | 0 | 11 | 20 | 2 | – | beast | – |
+| Goblin | 11 | 4 to 6 | 1 | 10 | 60 | 4 | – | – | – |
+| Ash Cultist | 14 | 6 to 8 | 1 | 9 | 60 | 7 | Fire | cultist | – |
+| Skeleton | 18 | 7 to 9 | 3 | 8 | 50 | 9 | – | undead | – |
+| Hunting Dog | 7 | 4 to 6 | 0 | 16 | 100 | 3 | – | beast | – |
+| Deathadder | 17 | 3 to 5 | 1 | 13 | 75 | 14 | – | beast | poison 3 |
+| The Hunter | 46 | 12 to 14 | 3 | 7 | 95 | 45 | – | – | bleed 1; swing 150% |
+| Rime Wolf | 12 | 5 to 7 | 1 | 14 | 90 | 1 | Frost | beast | – |
+| Frost Wraith | 18 | 6 to 8 | 2 | 10 | 80 | 1 | Frost | undead | – |
+| Goblin Archer | 8 | 2 to 4 | 0 | 10 | 75 | 5 | – | – | casts Goblin Arrow (75% a turn within 7 tiles) |
+| Bog Witch | 13 | 3 to 5 | 1 | 9 | 65 | 9 | – | – | casts Fetid Hands, Venom Bolt (55% a turn within 6 tiles) |
+| Cult Pyromancer | 14 | 4 to 6 | 1 | 9 | 65 | 11 | Fire | cultist | casts Firebolt (60% a turn within 7 tiles) |
+| Frost Shaman | 17 | 4 to 6 | 2 | 9 | 70 | 12 | Frost | – | casts Frost Nova, Frost Bolt (60% a turn within 6 tiles) |
+| Storm Caller | 19 | 5 to 7 | 2 | 10 | 75 | 15 | Storm | – | casts Chain Lightning, Spark (50% a turn within 7 tiles) |
 
 Rime Wolves and Frost Wraiths exist in the data but don't appear on any floor yet.
 
@@ -696,7 +696,7 @@ Chance of each monster type when a floor is filled:
 | 9 | Ash Cultist 46%, Skeleton 23%, Frost Shaman 15%, Storm Caller 15% | Deathadder 60%, Hunter with 2 dogs 45%, Coven (pyromancer, shaman, storm caller) 20% |
 | 10 | Ash Cultist 43%, Skeleton 29%, Storm Caller 14%, Frost Shaman 14% | Deathadder 70%, Hunter with 2 dogs 60%, Dog pack (3 dogs) 40%, Coven (pyromancer, shaman, storm caller) 20% |
 
-- **Monster count:** (10 + 2 x (Floor - 1)), times 0.9 to 1.15 by floor size, plus any in set-piece rooms.
+- **Monster count:** (10 + 2 x (Floor - 1)) x 120%, times 0.9 to 1.15 by floor size, plus any in set-piece rooms.
 - **Placement:** monsters start at least 12 steps from where you arrive.
 - **On the ground:** 2 pieces of gear and 3 consumables per floor, plus a 60% chance for each treasure spot in set-piece rooms.
 - **From monsters:** 5% chance of gear, otherwise 8% chance of a consumable.
@@ -1031,7 +1031,21 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 - Peeking is free and shows one turn ahead per Sand you hold, assuming you wait.
 - The Chronari hold 2 more, peek one turn further and get every 4th rewind free, but refill one short.
 - The game remembers the last 100 turns for rewinding.
-- Rewinding also restores the dice, so repeating the same action gives the same result.
+- Rewinding also restores the dice, so repeating the same action gives the same result, unless your Echo changes the fight.
+
+### Your Echo
+
+After you rewind, your next action releases an Echo: a pale blue copy of you that repeats the turns you erased.
+
+- **Length:** one turn for each turn you rewound. Rewinds in a row add up to one Echo. A new rewind replaces the old Echo.
+- **Exact replay:** it takes the same steps and strikes the same tiles. If the enemy has moved away, it misses.
+- **What it repeats:** moves, attacks, abilities, spells and shots. Items, looting and waiting become a pause. Nothing it uses is taken from you, and its arrows can't be picked up.
+- **Abilities that pick their own target** (such as Bomb or Charge) pick again from where the Echo stands.
+- **Damage:** half of the final hit, after Defense and crits, but at least 1. Burning and other damage over time from spells and arrows is halved too. Poison and bleeding from abilities and venom weapons, and effects such as stuns, are not.
+- **Body:** half your maximum health, defense, dodge, block and stealth. Its speed is the same as yours.
+- **Enemies:** they can notice it and attack it. They go for whichever of you is nearer, or pick at random when you are equally near. It doesn't block tiles.
+- **Kills** by your Echo give you the XP and loot. If it is cut down, you lose nothing.
+- It can't follow you up or down stairs. Peeking includes it.
 
 ## 19. Things that don't work as described
 

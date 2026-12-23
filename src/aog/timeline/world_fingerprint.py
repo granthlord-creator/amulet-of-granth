@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     WorldFingerprint turns every changing field of the world into nested tuples.
-    Entities with spells and mana, projectiles, zones, items, cooldowns and floors are included.
+    Entities, the Echo, projectiles, zones, items, cooldowns and floors are included.
     Maps are excluded because they never change after generation.
 """
 
@@ -47,7 +47,15 @@ class WorldFingerprint:
                 for p in world.projectiles
             ),
             tuple((z.zid, z.effect_key, z.tiles, z.turns_left) for z in world.zones),
+            WorldFingerprint._echo(world),
         )
+
+    @staticmethod
+    def _echo(world: World) -> tuple:
+        echo = world.echo
+        if echo is None:
+            return ()
+        return len(echo.turns), echo.next_turn, echo.wait, WorldFingerprint._entity(echo.body)
 
     @staticmethod
     def _entity(e: Entity) -> tuple:

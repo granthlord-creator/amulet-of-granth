@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     TimeRewoundEvent is a frozen slotted dataclass derived from BaseEvent.
-    It carries floor_changed, floor and revived as plain values so it can cross threads safely.
+    It carries floor_changed, floor, revived and echo_turns as plain values so it can cross threads safely.
     It is collected by GameSession and published on the EventBus by the game session.
 """
 
@@ -25,3 +25,4 @@ class TimeRewoundEvent(BaseEvent):
     floor_changed: bool
     floor: int
     revived: tuple[int, ...]
+    echo_turns: int = 0

@@ -53,5 +53,5 @@ class PeekService:
     def _start(self, timeline: Timeline, key: tuple[int, int]) -> None:
         if self._pending is not None:
             self._pending.cancel()
-        job = FutureSimulationJob(self._simulator, timeline.world.clone(), key[1], key[0])
+        job = FutureSimulationJob(self._simulator, timeline.future_world(), key[1], key[0])
         self._pending, self._pending_key = self._runner.submit(job), key

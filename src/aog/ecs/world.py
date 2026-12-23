@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module is the single owner of the simulation's state.
     Rewind, peek and replay all work by copying or rebuilding this one object.
-    It holds entities, projectiles, ground zones, floors, items, time, randomness and debug flags.
+    It holds entities, the Echo, projectiles, zones, floors, items, time, randomness and debug flags.
 
 Description:
     World is a plain container with simple queries such as player, monsters and blocker_at.
@@ -24,6 +24,7 @@ from aog.content.content_registry import ContentRegistry
 from aog.core.constants import TICK
 from aog.core.types import Point
 from aog.ecs.debug_flags import DebugFlags
+from aog.ecs.echo_state import ECHO_EID, EchoState
 from aog.ecs.entity import Entity
 from aog.ecs.floor_state import FloorState
 from aog.ecs.fog_field import FogField
@@ -65,14 +66,22 @@ class World:
         self.game_map = GameMap(1, 1)
         self.visible = np.zeros((1, 1), dtype=bool)
         self.debug: DebugFlags | None = None
+        self.echo: EchoState | None = None
+        self.stand_in: Entity | None = None
 
     @property
     def turn(self) -> int:
         return self.time // TICK
 
     @property
-    def player(self) -> Entity:
+    def hero(self) -> Entity:
+        """The real player, even while their Echo stands in for them."""
         return self.entities[0]
+
+    @property
+    def player(self) -> Entity:
+        """Whoever acts as the player right now: the hero, or the Echo inside an EchoScope."""
+        return self.stand_in or self.entities[0]
 
     @property
     def floor_state(self) -> FloorState:
@@ -87,7 +96,20 @@ class World:
     def monsters(self) -> list[Entity]:
         return [e for e in self.entities[1:] if e.alive]
 
+    def party(self) -> list[Entity]:
+        """Everyone alive that monsters fight: the hero and an active Echo."""
+        echo = [self.echo.body] if self.echo is not None else []
+        return [e for e in (self.hero, *echo) if e.alive]
+
+    def actor(self, eid: int) -> Entity | None:
+        """The owner of a projectile or zone; a faded Echo still counts."""
+        if eid == ECHO_EID:
+            return self.echo.body if self.echo is not None else None
+        return next((e for e in self.entities if e.eid == eid), None)
+
     def entity(self, eid: int) -> Entity:
+        if eid == ECHO_EID and self.echo is not None:
+            return self.echo.body
         if 0 <= eid < len(self.entities) and self.entities[eid].eid == eid:
             return self.entities[eid]
         return next(e for e in self.entities if e.eid == eid)
@@ -106,8 +128,10 @@ class World:
         self.next_effect_id += 1
         return self.next_effect_id - 1
 
-    def log(self, text: str) -> None:
-        self.messages.add(text)
+    def log(self, text: str, heard: bool = False) -> None:
+        """Tell the player something; an Echo's own lines stay silent unless meant to be heard."""
+        if heard or self.stand_in is None:
+            self.messages.add(text)
 
     def clone(self) -> World:
         """Copy of all live state; maps, content and the stored floors are shared."""

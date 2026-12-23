@@ -61,8 +61,7 @@ class ZoneSystem:
 
     def victims(self, world: World, zone: GroundZone) -> list[Entity]:
         if zone.hurts_player:
-            player = world.player
-            return [player] if player.alive and zone.covers(player.position.point) else []
+            return [e for e in world.party() if zone.covers(e.position.point)]
         return sorted(
             (m for m in world.monsters() if zone.covers(m.position.point)), key=lambda m: m.eid
         )

@@ -18,6 +18,7 @@ from __future__ import annotations
 from aog.content.content_registry import ContentRegistry
 from aog.core.base_event import BaseEvent
 from aog.ecs.base_system import BaseSystem
+from aog.ecs.echo_scope import EchoScope
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.monster_noticed_event import MonsterNoticedEvent
@@ -73,3 +74,16 @@ class StealthSystem(BaseSystem):
                 events.append(MonsterNoticedEvent(monster.eid))
             else:
                 awareness.suspicion += self.suspicion_gain(world, monster)
+            if not awareness.aware:
+                self._look_at_echo(world, monster, events)
+
+    def _look_at_echo(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:
+        """An Echo can be noticed too, with its own place and its own weaker Stealth."""
+        echo = world.echo
+        if echo is None or not echo.active:
+            return
+        with EchoScope(world, echo):
+            chance = self.notice_chance(world, monster)
+            if chance > 0 and world.rng.random() * 100 < chance:
+                monster.awareness.notice(echo.body.position.point)
+                events.append(MonsterNoticedEvent(monster.eid))

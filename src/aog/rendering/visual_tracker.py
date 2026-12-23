@@ -34,7 +34,8 @@ class VisualTracker:
 
     def sync(self, world: World, snap: bool = False) -> None:
         alive = set()
-        for entity in world.entities:
+        echo = [world.echo.body] if world.echo is not None else []
+        for entity in (*world.entities, *echo):
             if not entity.alive:
                 continue
             alive.add(entity.eid)

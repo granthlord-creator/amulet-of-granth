@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     MonsterFactory is a Factory that reads the MonsterTemplate Flyweight from the ContentRegistry.
-    Health grows ten percent per floor, attack every three floors and defence every four.
+    Health is raised by HEALTH_PCT and grows per floor, attack every three and defence every four.
     The entity gets a MonsterComponent holding the key, so it keeps sharing the template.
 """
 
@@ -23,6 +23,8 @@ from aog.content.content_registry import ContentRegistry
 from aog.core.types import Point
 from aog.ecs.entity import Entity
 
+HEALTH_PCT = 120
+
 
 class MonsterFactory:
     def __init__(self, content: ContentRegistry) -> None:
@@ -31,7 +33,7 @@ class MonsterFactory:
     def create(self, key: str, floor: int, position: Point, eid: int) -> Entity:
         template = self._content.monsters[key]
         depth = floor - 1
-        hp = round(template.hp * (1 + 0.1 * depth))
+        hp = round(template.hp * (10 + depth) * HEALTH_PCT / 1000)
         return Entity(
             eid=eid,
             name=template.name,

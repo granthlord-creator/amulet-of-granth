@@ -40,6 +40,8 @@ class CombatFeedback:
         ]
 
     def blood_of(self, entity: Entity) -> Color:
+        if entity.is_echo:
+            return CYAN
         if entity.is_player:
             return PLAYER_BLOOD
         return self._c.source.rules.content.monsters[entity.monster.kind].blood
@@ -71,12 +73,16 @@ class CombatFeedback:
         fx.burst(cx, cy, SPARK, 4, 300, dx, dy, size=2, life=0.15)
         color = RED if defender.is_player else (GOLD if event.crit else WHITE)
         label = f"{event.damage}!" if event.crit else str(event.damage)
+        if defender.is_echo:
+            color = CYAN
         if not event.damage:
             label, color = "absorbed", CYAN
         fx.text(cx + fx.rng.uniform(-6, 6), cy - 14, label, color, 48 if event.crit else 34)
         if event.elemental:
             fx.burst(cx, cy, PURPLE, 8, 140, dx, dy, size=2, life=0.4)
             fx.text(cx + 18, cy - 30, f"+{event.elemental}", PURPLE, 22, 0.7)
+        if defender.is_echo:
+            return
         if attacker.is_player:
             c.impact.freeze(0.11 if event.crit else 0.06)
             c.impact.add_shake(0.55 if event.crit else 0.28)
