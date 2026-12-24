@@ -80,11 +80,14 @@ def test_waiting_only_heals_to_half(kit, tired):
 
 
 def test_a_rest_survives_saving_and_loading(kit):
-    """The Paladin's own spell uses mana, so the loaded run can repeat every step."""
+    """The Alchemist's own spell uses mana, so the loaded run can repeat every step."""
     serializer = TimelineSerializer(kit.rules)
     for seed in range(20):
-        timeline = kit.timeline(seed, "paladin")
-        kit.step(timeline, "cast", "stone_ward", *timeline.world.player.position.point)
+        timeline = kit.timeline(seed, "alchemist")
+        x, y = timeline.world.player.position.point
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if kit.step(timeline, "cast", "venom_bolt", x + dx, y + dy) is not None:
+                break
         if kit.step(timeline, "rest") is not None:
             break
     record = serializer.to_record(timeline)

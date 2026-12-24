@@ -616,7 +616,7 @@ Holy warrior who makes a stand on blessed ground.
 - *Drawback:* 25% of bow and crossbow shots miss
 - *Drawback:* Loud: -10 Stealth
 - **Abilities:** Holy Ground, Aegis
-- **Starts with:** Rusty Mace, Rusty Buckler, Worn Jerkin, Stone Ward (spell)
+- **Starts with:** Rusty Mace, Rusty Buckler, Worn Jerkin
 
 ### Monk
 

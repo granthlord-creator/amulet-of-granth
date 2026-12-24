@@ -44,7 +44,6 @@
     "gear": {"hand1": "rusty_mace", "hand2": "rusty_buckler", "armor": "worn_jerkin"},
     "tunic": [220, 210, 170],
     "abilities": ["holy_ground", "aegis"],
-    "spells": ["stone_ward"],
     "mods": {"holy_bane": 25, "resist_fire": 25, "resist_frost": 25, "block": 5, "no_vampiric": 1, "no_demonic": 1, "inaccurate": 25, "stealth": -10},
     "pros": ["+25% damage to undead and cultists", "Resists Fire and Frost", "+5% to block a hit with a shield"],
     "cons": ["Poison breaks the oath: no Holy Ground on that floor", "No Demonic weapons or lifesteal gear", "25% of bow and crossbow shots miss", "Loud: -10 Stealth"]
