@@ -4,13 +4,13 @@ Classes or Structs:
 
 Purpose:
     This module describes a monster kind once so each spawned monster only stores its key.
-    Speed, swing time, poison, bleed, element, tags and the spells it casts come from here.
+    Speed, swing time, poison, bleed, element, tags, spells and behaviours come from here.
     It is the Flyweight that the monster factory and combat rules read from.
 
 Description:
     MonsterTemplate is a frozen slotted dataclass filled from monsters json.
     Floor depth scaling is applied by MonsterFactory, not stored here.
-    Defaults match a normal-speed monster with ordinary swings, no status effects and no spells.
+    Defaults match a normal-speed monster with ordinary swings, no spells and a rusher's brain.
 """
 
 from __future__ import annotations
@@ -42,3 +42,6 @@ class MonsterTemplate:
     cast_range: int = 6
     cast_chance: int = 60
     perception: int = 50
+    behaviours: tuple[str, ...] = field(default=())
+    retreat_range: int = 3
+    brave_pack: int = 0

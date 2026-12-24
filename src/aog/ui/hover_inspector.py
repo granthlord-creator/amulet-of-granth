@@ -75,6 +75,11 @@ class HoverInspector:
     @staticmethod
     def _monster_lines(world: World, rules: GameRules, eid: int) -> list[Line]:
         monster = world.entity(eid)
+        if monster.awareness.lurking:
+            return [
+                ("Something is hiding here", LOSS),
+                ("It strikes when you come close, unless you strike first", GREY),
+            ]
         template = rules.content.monsters[monster.monster.kind]
         lines: list[Line] = [
             (monster.name, LOSS if template.desc else WHITE),
@@ -85,7 +90,11 @@ class HoverInspector:
                 WHITE,
             ),
         ]
-        if monster.awareness.aware:
+        if monster.monster.brain.is_calling:
+            lines.append(("About to wake everything nearby. Stop it!", LOSS))
+        elif monster.monster.brain.flee_turns > 0:
+            lines.append(("Running for help", GAIN))
+        elif monster.awareness.aware:
             lines.append(("It has noticed you", LOSS))
         else:
             chance = round(rules.stealth.notice_chance(world, monster))

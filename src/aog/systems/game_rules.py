@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from aog.ai.chase_ai import ChaseAi
+from aog.ai.monster_brain import MonsterBrain
 from aog.content.content_registry import ContentRegistry
 from aog.factories.dungeon_factory import DungeonFactory
 from aog.factories.floor_populator import FloorPopulator
@@ -25,6 +25,7 @@ from aog.factories.loot_factory import LootFactory
 from aog.factories.monster_factory import MonsterFactory
 from aog.systems.abilities.ability_registry import AbilityRegistry
 from aog.systems.afflictions.affliction_system import AfflictionSystem
+from aog.systems.ambush_system import AmbushSystem
 from aog.systems.bag_sorter import BagSorter
 from aog.systems.combat_system import CombatSystem
 from aog.systems.death_system import DeathSystem
@@ -115,7 +116,8 @@ class GameRules:
         dungeon = DungeonFactory(content, levels, FloorPopulator(content, monsters, loot_factory))
         equipment = EquipmentSystem(content, stats)
         stealth = StealthSystem(content, stats)
-        ai = ChaseAi(combat, spells)
+        ai = MonsterBrain(combat, spells)
+        ambushes = AmbushSystem(stealth)
         abilities = AbilityRegistry(content, combat, stats, fov)
         echoes = EchoSystem(stats, fov, EchoPerformer(combat, abilities, spells, ranged))
         effects = ItemEffectRegistry(content, stats, fov, naming, equipment)
@@ -129,7 +131,7 @@ class GameRules:
             levels=levels,
             combat=combat,
             status=status,
-            time=TimeSystem(stats, status, ai, fov, projectiles, zones, stealth, echoes),
+            time=TimeSystem(stats, status, ai, fov, projectiles, zones, stealth, echoes, ambushes),
             equipment=equipment,
             floors=FloorSystem(content, dungeon, fov),
             items=ItemUseSystem(content, effects, ConsumableRules(content, modifiers)),

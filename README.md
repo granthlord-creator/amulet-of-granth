@@ -71,7 +71,9 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **The Ashen Halls.** Fight down 10 floors, with more monsters on every floor. Rats and goblins come first, then ash cultists, then skeletons near the bottom. Clear floor 10 to win. Most floors mix several styles, such as a cave that opens into a pillared hall or a court with a small maze inside. Floors stay exactly as you left them, so you can go back up.
 
-**Watch out for:** the **Deathadder**, a fast snake whose poison stacks with every bite, and **The Hunter**, a slow giant whose serrated blade makes you bleed a share of your max health each turn. He brings fast hunting dogs.
+**Enemies think differently.** Archers and casters keep their distance, hurt goblins and rats run for help, and hunting dogs bark to wake the floor unless you stop them during their warning.
+
+**Watch out for:** the **Deathadder**, a fast snake that hides under stones (look for its tail) and whose poison stacks with every bite, and **The Hunter**, a slow giant whose serrated blade makes you bleed a share of your max health each turn. He brings fast hunting dogs.
 
 **It's meant to be hard.** You have little health, and good armor makes a real difference. Items are scarce.
 
@@ -118,7 +120,7 @@ All code lives in the `aog` package under `src/`; `main.py` only reads the comma
 | `src/aog/commands/` | Every player action as a replayable, undoable command. |
 | `src/aog/timeline/` | Rewind (mementos), peek (future simulation) and the world fingerprint. |
 | `src/aog/persistence/` | Save records, the save file and background save/load jobs. |
-| `src/aog/ai/` | Monster chase AI, pathfinding, auto-explore and auto-attack. |
+| `src/aog/ai/` | Monster behaviours, pathfinding, auto-explore and auto-attack. |
 | `src/aog/events/`, `src/aog/core/` | Game events and the event bus that carries them, plus shared types. |
 | `src/aog/concurrency/` | The task runner that runs loading, saving and peeking on worker threads. |
 | `src/aog/rendering/` | Placeholder pixel art and the pixel font, both generated in code, the camera and the world renderers. |

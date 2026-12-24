@@ -8,16 +8,19 @@ Purpose:
     Storing only the key keeps monsters cheap to copy for rewind.
 
 Description:
-    MonsterComponent is a mutable slotted dataclass holding the monster kind key.
+    MonsterComponent is a mutable slotted dataclass holding the kind key and a BrainComponent.
     Systems look up the MonsterTemplate in the ContentRegistry by this key.
     An entity without this component is the player.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+
+from aog.components.brain_component import BrainComponent
 
 
 @dataclass(slots=True)
 class MonsterComponent:
     kind: str
+    brain: BrainComponent = field(default_factory=BrainComponent)

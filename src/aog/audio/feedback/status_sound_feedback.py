@@ -21,6 +21,8 @@ from aog.audio.sound_cue import SoundCue
 from aog.core.event_bus import EventBus
 from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.entity_healed_event import EntityHealedEvent
+from aog.events.monster_called_event import MonsterCalledEvent
+from aog.events.monster_calling_event import MonsterCallingEvent
 from aog.events.monster_noticed_event import MonsterNoticedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
 
@@ -40,6 +42,8 @@ class StatusSoundFeedback:
             bus.subscribe(StatusAppliedEvent, self.on_status),
             bus.subscribe(EntityHealedEvent, self.on_heal),
             bus.subscribe(MonsterNoticedEvent, self.on_notice),
+            bus.subscribe(MonsterCallingEvent, self.on_calling),
+            bus.subscribe(MonsterCalledEvent, self.on_called),
         ]
 
     def on_tick(self, event: DamageTickedEvent) -> None:
@@ -56,3 +60,9 @@ class StatusSoundFeedback:
 
     def on_notice(self, event: MonsterNoticedEvent) -> None:
         self._c.play_at(SoundCue.NOTICE, event.eid)
+
+    def on_calling(self, event: MonsterCallingEvent) -> None:
+        self._c.play_at(SoundCue.STATUS_BAD, event.eid)
+
+    def on_called(self, event: MonsterCalledEvent) -> None:
+        self._c.play_at(SoundCue.HIT_BITE, event.eid)

@@ -23,6 +23,7 @@ import pygame
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.rendering.constants import RED, TILE
+from aog.rendering.lurk_hint_renderer import LurkHintRenderer
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 from aog.rendering.visual_tracker import VisualTracker
 from aog.systems.stats_system import StatsSystem
@@ -69,6 +70,11 @@ class EntityRenderer:
             entity = world.entity(eid)
             is_hero = entity.is_player and not entity.is_echo
             if not is_hero and not world.visible[entity.position.x, entity.position.y]:
+                continue
+            if entity.awareness.lurking:
+                color = world.content.monsters[entity.monster.kind].blood
+                spot = (visual.px * TILE + ox, visual.py * TILE + oy)
+                LurkHintRenderer.draw(screen, *spot, color, clock)
                 continue
             sprite, white = self.sprites_for(world, entity)
             bob = math.sin(clock * 4 + eid) * 1.2

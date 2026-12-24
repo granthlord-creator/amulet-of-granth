@@ -247,7 +247,7 @@ First-turn chance at 1 / 4 / 8 tiles, and how often you reach the monster unseen
 
 - The monster chases you to the last place it saw you. If it gets there and can't see you, it becomes unaware again.
 - Hitting, hexing or frightening a monster makes it aware. A Scroll of Noise alerts the whole floor.
-- One monster noticing you does **not** alert the others.
+- One monster noticing you does **not** alert the others, unless it is a Hunting Dog that gets to bark or a coward that reaches a friend. See Behaviours in section 14.
 - A closed eye marks unaware monsters. Point at one to see its exact chance.
 
 ### Backstab
@@ -688,6 +688,19 @@ defense = base + (Floor - 1) / 4
 | Storm Caller | 19 | 5 to 7 | 2 | 10 | 75 | 15 | Storm | – | casts Chain Lightning, Spark (50% a turn within 7 tiles) |
 
 Rime Wolves and Frost Wraiths exist in the data but don't appear on any floor yet.
+
+### Behaviours
+
+| Behaviour | Monsters | What it does |
+|---|---|---|
+| **Rusher** | Skeleton, Ash Cultist, The Hunter | Comes straight at you |
+| **Shooter** | Goblin Archer, Bog Witch, Cult Pyromancer, Frost Shaman, Storm Caller | Comes no closer than 4 tiles. Within 3 tiles it steps back every second action, at most 4 times, and then stands its ground. The Frost Shaman never steps back |
+| **Coward** | Goblin, Giant Rat | At 30% health or less it runs, once, for up to 10 actions. If it reaches a friend who hasn't noticed you, up to 2 of them come for you. Rats stay brave while three are together |
+| **Caller** | Hunting Dog, Rime Wolf | Warns for one action, then wakes everything within 8 tiles. Only calls when someone nearby is still unaware |
+| **Ambusher** | Deathadder | Hides under stones with its tail showing. Strikes at once when you stand next to it. At 2 tiles your Stealth decides |
+
+- **Stopping a call:** kill, stun, freeze or frighten the caller during its warning. It doesn't try again.
+- **Hidden monsters** can be hit first, and count as unaware for a backstab. Auto-explore and walking stop once when a hint comes into view. Abilities that pick their own target ignore them.
 
 ## 15. Floors and loot
 

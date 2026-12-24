@@ -48,6 +48,8 @@ class StunningPalmAbility(BaseAbility):
         self._combat.player_attack(world, player, target, events)
         if target.alive:
             target.energy.energy -= self._stats.move_time(target) * STUN_TURNS
+            if target.monster is not None:
+                target.monster.brain.interrupt()
             events.append(StatusAppliedEvent(target.eid, "stunned", STUN_TURNS))
             world.log(f"The {target.name} is stunned!")
         return self._stats.attack_time(player)

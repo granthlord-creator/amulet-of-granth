@@ -21,6 +21,8 @@ from aog.effects.constants import BLEED_COLOR, POISON_COLOR, THORNS_COLOR
 from aog.effects.feedback_context import FeedbackContext
 from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.entity_healed_event import EntityHealedEvent
+from aog.events.monster_called_event import MonsterCalledEvent
+from aog.events.monster_calling_event import MonsterCallingEvent
 from aog.events.monster_noticed_event import MonsterNoticedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.rendering.constants import CYAN, GOLD, GREEN, GREY, PURPLE, RED, WHITE
@@ -45,6 +47,7 @@ STATUS_LABELS = {
     "fizzle": ("FIZZLE!", GREY),
     "ambush": ("AMBUSH!", PURPLE),
     "poisoned_blade": ("POISON BLADE", POISON_COLOR),
+    "fleeing": ("FLEES!", GOLD),
     "fear": ("AFRAID!", GOLD),
     "hex": ("HEXED!", PURPLE),
     "stunned": ("STUNNED!", GOLD),
@@ -75,6 +78,8 @@ class StatusFeedback:
             bus.subscribe(StatusAppliedEvent, self.on_status),
             bus.subscribe(EntityHealedEvent, self.on_heal),
             bus.subscribe(MonsterNoticedEvent, self.on_notice),
+            bus.subscribe(MonsterCallingEvent, self.on_calling),
+            bus.subscribe(MonsterCalledEvent, self.on_called),
         ]
 
     def on_tick(self, event: DamageTickedEvent) -> None:
@@ -100,3 +105,11 @@ class StatusFeedback:
     def on_notice(self, event: MonsterNoticedEvent) -> None:
         cx, cy = self._c.center(event.eid)
         self._c.effects.text(cx, cy - 24, "!", GOLD, 34, 0.6)
+
+    def on_calling(self, event: MonsterCallingEvent) -> None:
+        cx, cy = self._c.center(event.eid)
+        self._c.effects.text(cx, cy - 36, "GRRR...", GOLD, 24, 1.0)
+
+    def on_called(self, event: MonsterCalledEvent) -> None:
+        cx, cy = self._c.center(event.eid)
+        self._c.effects.text(cx, cy - 36, "WOOF!", RED, 34, 1.0)

@@ -1,0 +1,51 @@
+"""
+Classes or Structs:
+    MonsterBrain: Runs a monster's behaviours in order and falls back to the chase.
+
+Purpose:
+    This module gives each kind of monster its own way of fighting.
+    The behaviours are listed by key in monsters json, so designers can mix them freely.
+    A monster without any is a rusher that comes straight at the player.
+
+Description:
+    MonsterBrain implements the BaseMonsterAi Strategy as a Chain of Responsibility.
+    The first behaviour that uses the action ends the chain, and ChaseAi is the last link.
+    Frightened and rooted monsters skip their behaviours, and fear also breaks a call.
+"""
+
+from __future__ import annotations
+
+from aog.ai.base_monster_ai import BaseMonsterAi
+from aog.ai.behaviours.base_behaviour import BaseBehaviour
+from aog.ai.behaviours.caller_behaviour import CallerBehaviour
+from aog.ai.behaviours.coward_behaviour import CowardBehaviour
+from aog.ai.behaviours.shooter_behaviour import ShooterBehaviour
+from aog.ai.chase_ai import ChaseAi
+from aog.ai.monster_caster_protocol import MonsterCasterProtocol
+from aog.content.constants import CALLER, COWARD, SHOOTER
+from aog.core.base_event import BaseEvent
+from aog.ecs.entity import Entity
+from aog.ecs.world import World
+from aog.systems.combat_system import CombatSystem
+
+
+class MonsterBrain(BaseMonsterAi):
+    def __init__(self, combat: CombatSystem, caster: MonsterCasterProtocol) -> None:
+        self._chase = ChaseAi(combat, caster)
+        self._behaviours: dict[str, BaseBehaviour] = {
+            SHOOTER: ShooterBehaviour(caster),
+            COWARD: CowardBehaviour(),
+            CALLER: CallerBehaviour(),
+        }
+
+    def act(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:
+        assert monster.monster is not None
+        buffs = monster.status.buffs
+        if "fear" in buffs:
+            monster.monster.brain.interrupt()
+        elif "rooted" not in buffs:
+            for key in world.content.monsters[monster.monster.kind].behaviours:
+                behaviour = self._behaviours.get(key)
+                if behaviour is not None and behaviour.try_act(world, monster, events):
+                    return
+        self._chase.act(world, monster, events)

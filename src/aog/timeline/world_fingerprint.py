@@ -43,8 +43,7 @@ class WorldFingerprint:
             tuple(sorted(world.identification.known)),
             tuple(sorted(world.fog.items())),
             tuple(
-                (p.pid, p.index, p.budget, p.held, p.payload_key, p.path)
-                for p in world.projectiles
+                (p.pid, p.index, p.budget, p.held, p.payload_key, p.path) for p in world.projectiles
             ),
             tuple((z.zid, z.effect_key, z.tiles, z.turns_left) for z in world.zones),
             WorldFingerprint._echo(world),
@@ -56,6 +55,20 @@ class WorldFingerprint:
         if echo is None:
             return ()
         return len(echo.turns), echo.next_turn, echo.wait, WorldFingerprint._entity(echo.body)
+
+    @staticmethod
+    def _brain(e: Entity) -> tuple:
+        if e.monster is None:
+            return ()
+        brain = e.monster.brain
+        return (
+            brain.backed_off,
+            brain.retreats,
+            brain.fled,
+            brain.flee_turns,
+            brain.called,
+            brain.calling_since,
+        )
 
     @staticmethod
     def _entity(e: Entity) -> tuple:
@@ -87,6 +100,8 @@ class WorldFingerprint:
             e.health.leech,
             e.awareness.last_seen,
             e.awareness.suspicion,
+            e.awareness.lurking,
+            WorldFingerprint._brain(e),
             tuple(sorted(status.buffs.items())),
             tuple(sorted((k, tuple(v)) for k, v in status.dots.items())),
             spells,

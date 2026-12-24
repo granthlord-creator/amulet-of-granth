@@ -22,6 +22,7 @@ from aog.ecs.echo_scope import EchoScope
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.game_won_event import GameWonEvent
+from aog.systems.ambush_system import AmbushSystem
 from aog.systems.echo.echo_system import EchoSystem
 from aog.systems.echo.foe_picker import FoePicker
 from aog.systems.fov_system import FovSystem
@@ -45,6 +46,7 @@ class TimeSystem:
         zones: ZoneSystem,
         stealth: StealthSystem,
         echoes: EchoSystem,
+        ambushes: AmbushSystem,
     ) -> None:
         self._stats = stats
         self._status = status
@@ -54,6 +56,7 @@ class TimeSystem:
         self._zones = zones
         self._stealth = stealth
         self._echoes = echoes
+        self._ambushes = ambushes
 
     def advance(self, world: World, cost: int, events: list[BaseEvent]) -> None:
         player = world.player
@@ -75,12 +78,21 @@ class TimeSystem:
         self._check_victory(world, events)
 
     def _end_turn(self, world: World, events: list[BaseEvent]) -> None:
-        """Tick timed effects and ground zones, then let unaware monsters look around."""
+        """Tick timed effects and zones, then let monsters look around and lurkers strike."""
         self._status.tick(world, events)
         if world.player.alive:
             self._zones.tick(world, events)
         if world.player.alive:
             self._stealth.watch(world, events)
+            for monster in self._ambushes.spring(world, events):
+                self._strike(world, monster, events)
+
+    def _strike(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:
+        """Give an ambusher exactly enough time to reach the player and hit once."""
+        gap = monster.position.distance_to(world.player.position) - 1
+        walk = max(0, gap) * self._stats.move_time(monster)
+        monster.energy.energy = walk + self._stats.attack_time(monster)
+        self._spend_energy(world, monster, events)
 
     def _run_monsters(self, world: World, step: int, events: list[BaseEvent]) -> None:
         """Give every monster a slice of time, interleaved with flying projectiles."""

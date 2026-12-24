@@ -10,15 +10,17 @@ Purpose:
 Description:
     MonsterFactory is a Factory that reads the MonsterTemplate Flyweight from the ContentRegistry.
     Health is raised by HEALTH_PCT and grows per floor, attack every three and defence every four.
-    The entity gets a MonsterComponent holding the key, so it keeps sharing the template.
+    The entity shares its template by key, and ambushers start out lurking in hiding.
 """
 
 from __future__ import annotations
 
+from aog.components.awareness_component import AwarenessComponent
 from aog.components.combat_stats_component import CombatStatsComponent
 from aog.components.health_component import HealthComponent
 from aog.components.monster_component import MonsterComponent
 from aog.components.position_component import PositionComponent
+from aog.content.constants import AMBUSHER
 from aog.content.content_registry import ContentRegistry
 from aog.core.types import Point
 from aog.ecs.entity import Entity
@@ -42,5 +44,6 @@ class MonsterFactory:
             combat=CombatStatsComponent(
                 template.attack + depth // 3, template.defense + depth // 4
             ),
+            awareness=AwarenessComponent(lurking=AMBUSHER in template.behaviours),
             monster=MonsterComponent(key),
         )

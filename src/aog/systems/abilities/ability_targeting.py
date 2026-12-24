@@ -23,7 +23,11 @@ from aog.ecs.world import World
 class AbilityTargeting:
     @staticmethod
     def adjacent(world: World, player: Entity) -> list[Entity]:
-        return [m for m in world.monsters() if m.position.distance_to(player.position) == 1]
+        return [
+            m
+            for m in world.monsters()
+            if world.spotted(m) and m.position.distance_to(player.position) == 1
+        ]
 
     @staticmethod
     def nearest_visible(
@@ -32,7 +36,7 @@ class AbilityTargeting:
         candidates = [
             m
             for m in world.monsters()
-            if world.is_visible(m.position.x, m.position.y)
+            if world.spotted(m)
             and min_range <= m.position.distance_to(player.position) <= max_range
         ]
         if not candidates:
@@ -44,8 +48,7 @@ class AbilityTargeting:
         return [
             m
             for m in world.monsters()
-            if world.is_visible(m.position.x, m.position.y)
-            and m.position.distance_to(player.position) <= max_range
+            if world.spotted(m) and m.position.distance_to(player.position) <= max_range
         ]
 
     @staticmethod

@@ -64,7 +64,7 @@ class StealthSystem(BaseSystem):
             return
         for monster in world.monsters():
             awareness = monster.awareness
-            if awareness.aware:
+            if awareness.aware or awareness.lurking:
                 continue
             chance = self.notice_chance(world, monster)
             if chance <= 0:

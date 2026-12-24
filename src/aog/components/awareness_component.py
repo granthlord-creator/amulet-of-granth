@@ -8,7 +8,7 @@ Purpose:
     A monster that reaches that spot without finding you gives up.
 
 Description:
-    AwarenessComponent is a mutable slotted dataclass with aware, last_seen and suspicion.
+    AwarenessComponent is a mutable slotted dataclass that also marks monsters lurking in hiding.
     StealthSystem raises suspicion while an unaware monster can see the player.
     The chase AI updates last_seen while the monster can see the player.
 """
@@ -25,11 +25,13 @@ class AwarenessComponent:
     aware: bool = False
     last_seen: Point | None = None
     suspicion: int = 0
+    lurking: bool = False
 
     def notice(self, point: Point) -> None:
         self.aware = True
         self.last_seen = point
         self.suspicion = 0
+        self.lurking = False
 
     def forget(self) -> None:
         self.aware = False

@@ -19,7 +19,7 @@ from __future__ import annotations
 from time import perf_counter
 
 from aog.ai.auto_explore_strategy import AutoExploreStrategy
-from aog.ai.constants import STOP_BLOCKED, STOP_DONE, STOP_ENEMY, STOP_ITEM
+from aog.ai.constants import STOP_BLOCKED, STOP_DONE, STOP_ENEMY, STOP_HINT, STOP_ITEM
 from aog.commands.move_command import MoveCommand
 from aog.core.types import Point
 from aog.rendering.constants import GOLD, GREY, RED
@@ -37,6 +37,7 @@ STOP_MESSAGES = {
     STOP_ENEMY: ("Enemy spotted!", RED),
     STOP_DONE: ("Explored. Head for the stairs.", GREY),
     STOP_BLOCKED: ("The way is blocked", GREY),
+    STOP_HINT: ("Something is hiding nearby!", GOLD),
 }
 
 
@@ -48,6 +49,7 @@ class AutoPilot:
         self.exploring = False
         self._timer = 0.0
         self._in_view: set[int] = set()
+        self._known_hints: set[tuple[int, int]] = set()
 
     def reset(self) -> None:
         self.path.clear()
@@ -60,6 +62,15 @@ class AutoPilot:
 
     def _visible_eids(self) -> set[int]:
         return {m.eid for m in self._strategy.visible_monsters(self._session.world)}
+
+    def _new_hint(self) -> bool:
+        """Warn once about each hidden monster whose hint comes into view."""
+        hints = self._strategy.visible_hints(self._session.world) - self._known_hints
+        if not hints:
+            return False
+        self._known_hints |= hints
+        self._session.flash(*STOP_MESSAGES[STOP_HINT])
+        return True
 
     def toggle_explore(self) -> None:
         if self.exploring:
@@ -125,7 +136,7 @@ class AutoPilot:
         world = session.world
         incoming = bool(ThreatForecast.hostile(world))
         hurt = world.player.health.hp < hp
-        if not moved or incoming or hurt or world.floor != floor:
+        if self._new_hint() or not moved or incoming or hurt or world.floor != floor:
             self.exploring = False
 
     def _walk_step(self) -> None:
@@ -150,5 +161,5 @@ class AutoPilot:
             session.flash(*STOP_MESSAGES[STOP_ENEMY])
             self.path.clear()
         self._in_view = in_view
-        if near or incoming or player.health.hp < hp:
+        if self._new_hint() or near or incoming or player.health.hp < hp:
             self.path.clear()

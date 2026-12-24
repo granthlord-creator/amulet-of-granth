@@ -42,6 +42,8 @@ from aog.events.item_unequipped_event import ItemUnequippedEvent
 from aog.events.item_used_event import ItemUsedEvent
 from aog.events.level_gained_event import LevelGainedEvent
 from aog.events.loot_dropped_event import LootDroppedEvent
+from aog.events.monster_called_event import MonsterCalledEvent
+from aog.events.monster_calling_event import MonsterCallingEvent
 from aog.events.monster_noticed_event import MonsterNoticedEvent
 from aog.events.noise_shrieked_event import NoiseShriekedEvent
 from aog.events.notice_raised_event import NoticeRaisedEvent
@@ -77,6 +79,8 @@ __all__ = [
     "ItemUsedEvent",
     "LevelGainedEvent",
     "LootDroppedEvent",
+    "MonsterCalledEvent",
+    "MonsterCallingEvent",
     "MonsterNoticedEvent",
     "NoiseShriekedEvent",
     "NoticeRaisedEvent",

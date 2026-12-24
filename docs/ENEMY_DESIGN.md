@@ -1,11 +1,11 @@
 # Enemy design
 
-The plan for enemy variety and elites, written before building. None of it is in the game yet.
+The plan for enemy variety and elites. Step 1's behaviours for today's monsters are built (see section 14 of [GAME_GUIDE.md](GAME_GUIDE.md)). The rest is not in the game yet.
 
 - **Decided** means Kemal chose it.
 - *Proposal* means Claude suggested it. Change or cross out anything.
 
-Today all 14 monsters share one brain: they walk to you and hit you, and casters shoot when they can. Until they notice you, they stand still.
+Rusher, Shooter, Coward, Caller and Ambusher are in the game. Protector, Helper and Thief arrive with the monsters that need them. Until monsters notice you, they still stand still.
 
 ## 1. Behaviours
 
@@ -20,7 +20,7 @@ Today all 14 monsters share one brain: they walk to you and hit you, and casters
 | **Helper** | Heals or strengthens others | Kill it first |
 | **Coward** | Flees when hurt and returns with friends | Finish it quickly |
 | **Thief** | Steals an item and runs | Chase it, or let it go |
-| **Caller** | Wakes others or summons more | Silence it, or stay unseen |
+| **Caller** | Wakes others or summons more | Stop it during its warning, or stay unseen |
 
 *Proposals for fairness*
 
@@ -134,8 +134,11 @@ Beasts can't wear gear. They have swallowed it instead.
 
 *Proposal*
 
-1. Behaviours for today's monsters, and life before the fight
-2. Packs
-3. Champions and their powers
-4. New monsters, together with their branch
-5. Legends, once legendary items and monsters with gear exist
+1. **Done.** Behaviours for today's monsters
+2. Life before the fight
+3. New Dungeon monsters (Shieldbearer, Pickpocket, Orc, Drummer, Troll) and packs
+4. Champions and their powers
+5. New monsters for the other branches, together with their branch
+6. Legends and the time powers, once legendary items and monsters with gear exist
+
+**Decided:** all of it ships as one big enemy update.

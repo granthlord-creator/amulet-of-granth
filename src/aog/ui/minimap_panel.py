@@ -65,7 +65,7 @@ class MinimapPanel:
             if spot is not None and explored[spot]:
                 self._stairs(screen, corner, unit, spot, color, down)
         for monster in world.monsters():
-            if world.is_visible(*monster.position.point):
+            if world.spotted(monster):
                 color = LOSS if monster.awareness.aware else UNAWARE
                 self._dot(screen, corner, unit, monster.position.point, color, 1)
         self._dot(screen, corner, unit, world.player.position.point, GAIN, 1)

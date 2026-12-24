@@ -71,6 +71,8 @@ class AfflictionSystem:
             if mapped is None or (mapped == "sloth" and GuardRules.untouchable(target)):
                 return
             key = mapped
+        elif key == "frozen" and target.monster is not None:
+            target.monster.brain.interrupt()
         buffs = target.status.buffs
         buffs[key] = max(buffs.get(key, 0), turns)
         events.append(StatusAppliedEvent(target.eid, key, turns))

@@ -69,7 +69,7 @@ class TravelPlanner:
         world, naming = self._session.world, self._session.rules.naming
         for monster in world.monsters():
             spot = monster.position.point
-            if world.is_visible(*spot) and self._distance(spot, tile) <= MARK_TILES:
+            if world.spotted(monster) and self._distance(spot, tile) <= MARK_TILES:
                 return monster.name
         mark = self._mark_near(tile, self.senses_items)
         if mark is None:

@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module lists the fixed vocabularies that content and rules share.
-    Attribute names, equipment slots and item kinds must be spelled the same everywhere.
+    Attribute names, equipment slots, item kinds and behaviours must be spelled the same everywhere.
     Keeping them here stops typos from silently creating new slots or stats.
 
 Description:
@@ -23,6 +23,10 @@ STAT_NAMES: dict[str, str] = {
     "int": "Intelligence",
     "spd": "Speed",
 }
+
+SHOOTER, COWARD = "shooter", "coward"
+CALLER, AMBUSHER = "caller", "ambusher"
+BEHAVIOURS: frozenset[str] = frozenset({SHOOTER, COWARD, CALLER, AMBUSHER})
 
 LEVEL_UP_STATS: tuple[str, ...] = ("str", "vit", "dex", "int")
 

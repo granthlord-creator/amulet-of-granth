@@ -48,7 +48,7 @@ def _with_colors(record: dict[str, Any]) -> dict[str, Any]:
 
 def _with_tags(record: dict[str, Any]) -> dict[str, Any]:
     out = dict(record)
-    for name in ("tags", "spells"):
+    for name in ("tags", "spells", "behaviours"):
         if name in out:
             out[name] = tuple(out[name])
     return out
