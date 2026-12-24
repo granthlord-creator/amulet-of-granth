@@ -52,7 +52,7 @@ def gap(world, monster):
 
 def act(kit, world, monster):
     events = []
-    MonsterBrain(kit.rules.combat, kit.rules.spells).act(world, monster, events)
+    MonsterBrain(kit.rules.combat, kit.rules.spells, kit.rules.zones).act(world, monster, events)
     return events
 
 

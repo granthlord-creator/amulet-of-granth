@@ -69,7 +69,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). The watch in the top left steps once per turn and runs backwards when you rewind; while you peek it shows extra hands for the turns ahead. Rewinding one turn (R) costs one Sand, and Sands refill the first time you reach each floor. Some rare late-game items give you more. After a rewind, your next action releases an *Echo*: a ghost of you that repeats the turns you erased at half strength, and that enemies may attack. Peeking is free: hold Tab and ghostly outlines show where each monster will be, one turn ahead for each Sand you hold.
 
-**The Ashen Halls.** Fight down 10 floors, with a few more monsters and new kinds as you go. Rats and goblins come first, then ash cultists and orcs, then skeletons and trolls near the bottom. Clear floor 10 to win. Most floors mix several styles, such as a cave that opens into a pillared hall or a court with a small maze inside. Floors stay exactly as you left them, so you can go back up.
+**The Dungeon.** Fight down 15 floors, with a few more monsters and new kinds as you go. Rats and goblins come first, then skeletons and orcs. Special monsters follow no schedule, so no two runs are alike. Old Grumhold, the Troll King, waits on floor 15. Beat him to win, and use his braziers: he heals unless he burns. Most floors mix several styles, such as a cave that opens into a pillared hall or a court with a small maze inside. Floors stay exactly as you left them, so you can go back up.
 
 **Enemies think differently.** Archers and casters keep their distance, hurt goblins and rats run for help, and hunting dogs bark to wake the floor unless you stop them during their warning.
 
@@ -93,12 +93,12 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 - 8 scrolls and 8 potions, unidentified until you use or identify them.
 - Experience levels (cap 30), auto-explore and auto-attack.
 - Inventory and character sheet with drag and drop and double-click.
-- The Ashen Halls: 10 procedurally generated floors built from 8 layout styles and 7 kinds of region that mix on one floor, themed set-pieces, and up and down stairs. Floors persist.
+- The Dungeon: 15 procedurally generated floors built from 8 layout styles and 7 kinds of region that mix on one floor, themed set-pieces, and up and down stairs. Floors persist.
 - A Speed stat and weapon swing speeds, with an energy-based turn system.
 - Poison and bleeding, the Deathadder, The Hunter and hunting dogs.
 - Limited sight, stealth, a minimap and warnings for incoming shots.
 - Random loot (better deeper down, sometimes dropped by monsters) plus fixed uniques: the Warden's Horned Helm on floor 5 and the Chronomancer's Hourglass on floor 8.
-- Lighting: torches with wall shadows, glowing spells, drifting ash and soft edges of sight, with a steady mode and an off switch
+- Lighting: torches with wall shadows, glowing spells, drifting dust and soft edges of sight, with a steady mode and an off switch
 - Hit feedback: freeze-frames, screen shake, white flashes, knockback, blood and spark particles, pop-up damage numbers and crits.
 
 ## For developers

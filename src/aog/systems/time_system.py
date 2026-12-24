@@ -134,4 +134,5 @@ class TimeSystem:
         ):
             world.won = True
             events.append(GameWonEvent())
-            world.log("The Ashen Halls fall silent. You have conquered all 10 floors!")
+            floors = world.content.last_floor
+            world.log(f"The Dungeon falls silent. You have conquered all {floors} floors!")

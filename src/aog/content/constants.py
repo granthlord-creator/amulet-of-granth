@@ -26,7 +26,10 @@ STAT_NAMES: dict[str, str] = {
 
 SHOOTER, COWARD, CALLER = "shooter", "coward", "caller"
 PROTECTOR, HELPER, THIEF = "protector", "helper", "thief"
-BEHAVIOURS: frozenset[str] = frozenset({SHOOTER, COWARD, CALLER, PROTECTOR, HELPER, THIEF})
+TROLL_KING = "troll_king"
+BEHAVIOURS: frozenset[str] = frozenset(
+    {SHOOTER, COWARD, CALLER, PROTECTOR, HELPER, THIEF, TROLL_KING}
+)
 
 GUARDING, SLEEPING, PATROLLING = "guarding", "sleeping", "patrolling"
 WORKING, ARGUING = "working", "arguing"

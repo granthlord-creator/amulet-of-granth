@@ -49,9 +49,8 @@ class TurnClock:
         screen.blit(watch, (plate.x + 8, plate.y + 6))
         x = plate.x + 74
         floors = hud.rules.content.last_floor
-        text.draw(
-            screen, f"Ashen Halls {world.floor}/{floors}", (x, plate.y + 12), BRASS_LIGHT
-        )
+        place = hud.rules.content.biome_of(world.floor).name.removeprefix("The ")
+        text.draw(screen, f"{place} {world.floor}/{floors}", (x, plate.y + 12), BRASS_LIGHT)
         text.draw(
             screen,
             f"Turn {world.turn}",

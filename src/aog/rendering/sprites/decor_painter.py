@@ -3,8 +3,8 @@ Classes or Structs:
     DecorPainter: Paints the translucent cosmetic overlays for floor decor.
 
 Purpose:
-    This module draws ash, bones, cracks and scorch marks on floor tiles.
-    Decor makes the Ashen Halls feel burned and haunted.
+    This module draws ash, bones, cracks, moss and scorch marks on floor tiles.
+    Decor gives every branch its own mood, such as mossy or burned.
     It has no effect on play.
 
 Description:
@@ -50,6 +50,12 @@ class DecorPainter:
         elif kind == DecorType.SCORCH:
             pygame.draw.ellipse(s, (20, 15, 15, 90), (4, 6, 24, 18))
             pygame.draw.ellipse(s, (20, 15, 15, 80), (9, 10, 14, 10))
+        elif kind == DecorType.MOSS:
+            for _ in range(5):
+                x, y = rng.randrange(3, 24), rng.randrange(4, 26)
+                size = rng.randrange(4, 9)
+                pygame.draw.ellipse(s, (66, 98, 52, 190), (x, y, size, size - 2))
+                s.fill((104, 142, 74, 170), (x + 2, y + 1, 2, 2))
         else:
             return None
         return s

@@ -26,6 +26,7 @@ from aog.core.base_event import BaseEvent
 from aog.ecs.echo_turn import EchoTurn
 from aog.ecs.world import World
 from aog.events.floor_changed_event import FloorChangedEvent
+from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.game_rules import GameRules
 from aog.systems.traits.modifiers import Modifiers
 from aog.timeline.echo_recorder import EchoRecorder
@@ -83,6 +84,8 @@ class Timeline:
 
     @property
     def peek_turns(self) -> int:
+        if BossRules.fighting(self.world):
+            return 0
         return self.sand + self._mods().get(mk.PEEK_BONUS)
 
     def _mods(self) -> Modifiers:
@@ -118,6 +121,7 @@ class Timeline:
                 self.journal.append(command.to_record())
                 self.revision += 1
             return events
+        in_fight = BossRules.fighting(self.world)
         memento, old_echo = WorldMemento.capture(self.world), self.world.echo
         self._release_echo(self.world)
         events = command.execute(self.world, self._rules)
@@ -131,11 +135,18 @@ class Timeline:
         self._undoable.append(command)
         if len(self._undoable) > MAX_SNAPSHOTS:
             self._undoable.popleft().forget()
+        if in_fight or BossRules.fighting(self.world):
+            self._seal()
         if any(isinstance(e, FloorChangedEvent) and e.first_visit for e in events):
             self.owned_sand = self.refill_sand
         self.owned_sand = min(self.owned_sand - command.sand_cost, self.max_sand)
         self.revision += 1
         return events
+
+    def _seal(self) -> None:
+        """A boss fight can't be taken back, and neither can anything before it."""
+        while self._undoable:
+            self._undoable.pop().forget()
 
     def undoable_turns(self) -> int:
         """How many past turns still have a snapshot to return to."""

@@ -31,6 +31,8 @@ class BrainComponent:
     drumming: bool = False
     facing: Point = (0, 0)
     flanked: int = 0
+    provoked: bool = False
+    enraged: bool = False
 
     @property
     def is_calling(self) -> bool:

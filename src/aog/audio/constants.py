@@ -53,4 +53,7 @@ DEFAULT_MUSIC: tuple[MusicTrack, ...] = (
     MusicTrack.ASHEN_DREAD,
     MusicTrack.ASHEN_BOSS,
 )
-BIOME_MUSIC: dict[str, tuple[MusicTrack, ...]] = {"ashen": DEFAULT_MUSIC}
+BIOME_MUSIC: dict[str, tuple[MusicTrack, ...]] = {
+    "dungeon": DEFAULT_MUSIC,
+    "ashen": DEFAULT_MUSIC,
+}

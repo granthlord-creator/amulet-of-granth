@@ -45,7 +45,8 @@ class MoveCommand(BaseCommand):
             rules.combat.player_attack(world, player, target, events)
             return rules.stats.attack_time(player)
         if not world.game_map.walkable[tx, ty]:
-            return None
+            kicked = rules.braziers.kick(world, player, (tx, ty), events)
+            return rules.stats.move_time(player) if kicked else None
         cost = rules.stats.move_time(player)
         events.append(EntityMovedEvent(player.eid, position.x, position.y))
         position.move_to(tx, ty)

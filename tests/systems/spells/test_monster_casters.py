@@ -98,4 +98,4 @@ def test_casters_spawn_on_early_floors(kit):
         world = kit.world(seed)
         kinds |= {m.monster.kind for m in world.monsters()}
         kinds |= {m.monster.kind for f in world.floors.values() for m in f.monsters}
-    assert {"goblin_archer", "bog_witch", "pyromancer"} <= kinds
+    assert {"goblin_archer", "bog_witch"} <= kinds

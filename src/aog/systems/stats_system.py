@@ -21,6 +21,7 @@ from aog.content.monster_template import MonsterTemplate
 from aog.core.item_key import ItemKey
 from aog.ecs.base_system import BaseSystem
 from aog.ecs.entity import Entity
+from aog.systems.bosses.constants import ENRAGE_SPEED_PCT
 from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.constants import (
     BASE_CRIT,
@@ -193,6 +194,8 @@ class StatsSystem(BaseSystem):
             speed = speed * (100 + MONSTER_HASTE_PCT) // 100
         elif "drummed" in buffs:
             speed = speed * (100 + DRUM_HASTE_PCT) // 100
+        if entity.monster is not None and entity.monster.brain.enraged:
+            speed = speed * (100 + ENRAGE_SPEED_PCT) // 100
         return max(1, ChampionRules.speed(entity, speed))
 
     def move_time(self, entity: Entity) -> int:

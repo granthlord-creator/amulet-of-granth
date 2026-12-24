@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.constants import REGEN_LIMIT_PCT
 from aog.systems.ranged.ranged_system import FIRE_SLOT
 from aog.ui.constants import HOTBAR_HINTS
@@ -36,13 +37,19 @@ class HotbarHints:
         title, description = HOTBAR_HINTS[slot_id]
         lines: list[Line] = [(title, BRASS_LIGHT), (description, BODY)]
         if slot_id == "rewind" and not hud.can_rewind:
-            lines.append(("No Sand left" if hud.sand <= 0 else "Nothing to take back yet", LOSS))
+            lines.append((cls._no_rewind(hud), LOSS))
         if slot_id == "rest":
             lines.append((f"Without it you only heal to {REGEN_LIMIT_PCT}% health.", MUTED))
             reason = hud.rules.rests.refusal(hud.world, hud.sand)
             if reason is not None:
                 lines.append((reason, LOSS))
         return lines
+
+    @staticmethod
+    def _no_rewind(hud: HudState) -> str:
+        if BossRules.fighting(hud.world):
+            return "Not in a boss fight"
+        return "No Sand left" if hud.sand <= 0 else "Nothing to take back yet"
 
     @classmethod
     def _spell(cls, hud: HudState, key: str) -> list[Line]:

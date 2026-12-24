@@ -8,7 +8,7 @@ Purpose:
     Fixed uniques such as the Warden's Horned Helm always appear on their floor.
 
 Description:
-    FloorPopulator places packs first, then vault guards, then single monsters up to the size.
+    FloorPopulator places specials first, then vault guards, then single monsters up to the size.
     Kinds that are already common become less likely, which keeps every floor varied.
     Loot comes from vault treasure spots, a few random items and a few random consumables.
 """
@@ -21,7 +21,7 @@ from collections import Counter
 import numpy as np
 
 from aog.content.content_registry import ContentRegistry
-from aog.content.floor_spec import FloorSpec
+from aog.content.floor_spec import WeightedKey
 from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.floor_state import FloorState
@@ -43,7 +43,13 @@ class FloorPopulator:
         self._loot = loot
 
     def populate(
-        self, floor_state: FloorState, floor: int, spec: FloorSpec, rng: random.Random
+        self,
+        floor_state: FloorState,
+        floor: int,
+        size: int,
+        monsters: tuple[WeightedKey, ...],
+        specials: list[str],
+        rng: random.Random,
     ) -> list[list[Entity]]:
         """Fill the floor; returns its monsters in the groups they arrived in."""
         game_map = floor_state.game_map
@@ -53,30 +59,31 @@ class FloorPopulator:
         far = [p for p in far if p != game_map.stairs_down and p != game_map.stairs_up]
         rng.shuffle(far)
         taken: set[Point] = set()
-        size = np.count_nonzero(game_map.walkable)
-        scale = min(1.15, max(0.9, size / 1100))
-        count = round(spec.size * scale)
+        scale = min(1.15, max(0.9, np.count_nonzero(game_map.walkable) / 1100))
+        count = round(size * scale)
         crowd: Counter[str] = Counter()
         groups: list[list[Entity]] = []
-        for rare in spec.rare:
-            if rng.random() < rare.chance and far:
+        for special in specials:
+            if far:
                 point = far[rng.randrange(len(far))]
-                groups.append(self._spawn(floor_state, floor, rare.key, point, taken, dist))
+                groups.append(self._spawn(floor_state, floor, special, point, taken, dist))
                 crowd.update(m.monster.kind for m in groups[-1])
         for point in game_map.monster_spots + far:
             if len(groups) >= len(game_map.monster_spots) and crowd.total() >= count:
                 break
-            key = self._pick(spec, crowd, rng)
+            key = self._pick(monsters, crowd, rng)
             groups.append(self._spawn(floor_state, floor, key, point, taken, dist))
             crowd.update(m.monster.kind for m in groups[-1])
         self._place_loot(floor_state, floor, rng, [p for p in far[count:] if p not in taken])
         return groups
 
     @staticmethod
-    def _pick(spec: FloorSpec, crowd: Counter[str], rng: random.Random) -> str:
+    def _pick(
+        monsters: tuple[WeightedKey, ...], crowd: Counter[str], rng: random.Random
+    ) -> str:
         """Draw a kind, favouring those the floor has few of, so no kind takes over by luck."""
-        weights = [m.weight / (1 + crowd[m.key]) for m in spec.monsters]
-        return rng.choices([m.key for m in spec.monsters], weights)[0]
+        weights = [m.weight / (1 + crowd[m.key]) for m in monsters]
+        return rng.choices([m.key for m in monsters], weights)[0]
 
     def _spawn(
         self,

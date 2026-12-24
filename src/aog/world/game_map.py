@@ -55,6 +55,10 @@ class GameMap:
     def in_bounds(self, x: int, y: int) -> bool:
         return 0 <= x < self.width and 0 <= y < self.height
 
+    @property
+    def braziers(self) -> list[Point]:
+        return [(int(x), int(y)) for x, y in np.argwhere(self.tiles == TileType.BRAZIER)]
+
     def tile_at(self, x: int, y: int) -> TileType:
         return TileType(int(self.tiles[x, y]))
 

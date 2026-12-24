@@ -21,9 +21,10 @@ import pygame
 
 from aog.ecs.world import World
 from aog.rendering.constants import TILE
+from aog.systems.bosses.constants import SLAM_ZONE
 from aog.systems.champions.constants import BURST_ZONE, ECHO_ZONE
 
-MARKED = frozenset({BURST_ZONE, ECHO_ZONE})
+MARKED = frozenset({BURST_ZONE, ECHO_ZONE, SLAM_ZONE})
 PULSE = 7.0
 
 

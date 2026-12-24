@@ -23,12 +23,15 @@ from aog.world.constants import STAIRS_DOWN_PERCENTILE
 from aog.world.game_map import GameMap
 from aog.world.tile_type import TileType
 
+UNPLACED = (0, 0)
+
 
 class StairPlacer:
     def place(self, game_map: GameMap, rng: random.Random, up: bool, down: bool) -> None:
-        xs, ys = np.nonzero(game_map.tiles == TileType.FLOOR)
-        i = rng.randrange(len(xs))
-        game_map.start = (int(xs[i]), int(ys[i]))
+        if game_map.start == UNPLACED:
+            xs, ys = np.nonzero(game_map.tiles == TileType.FLOOR)
+            i = rng.randrange(len(xs))
+            game_map.start = (int(xs[i]), int(ys[i]))
         if up:
             game_map.tiles[game_map.start] = TileType.STAIRS_UP
             game_map.stairs_up = game_map.start

@@ -19,6 +19,7 @@ import pygame
 
 from aog.ecs.world import World
 from aog.rendering.awareness_marker_renderer import AwarenessMarkerRenderer
+from aog.rendering.brazier_renderer import BrazierRenderer
 from aog.rendering.champion_glow_renderer import ChampionGlowRenderer
 from aog.rendering.danger_mark_renderer import DangerMarkRenderer
 from aog.rendering.effects_renderer import EffectsRenderer
@@ -91,6 +92,9 @@ class WorldRenderer:
                 screen, scene.fixtures, scene.explored, scene.mood.torch, offset
             )
         self.effects.draw_decals(screen, scene.effects, offset)
+        BrazierRenderer.draw(
+            screen, world, scene.explored, offset, clock, scene.lighting.flickers
+        )
         self._items.draw(screen, world, scene.explored, offset, clock)
         self._zones.draw(screen, world, offset, clock, scene.lighting.lit)
         self._threats.draw(screen, world, offset, clock)

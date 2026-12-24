@@ -271,5 +271,35 @@
     "speed": 7,
     "desc": "Heals every turn. Fire stops it, while poison and bleeding slow it down.",
     "xp": 40
+  },
+  {
+    "key": "grumhold",
+    "name": "Old Grumhold",
+    "hp": 150,
+    "attack": 8,
+    "defense": 20,
+    "perception": 60,
+    "behaviours": [
+      "troll_king"
+    ],
+    "boss": true,
+    "pastimes": [
+      "guarding"
+    ],
+    "regeneration": 7,
+    "spells": [
+      "boulder"
+    ],
+    "cast_range": 7,
+    "cast_chance": 70,
+    "blood": [
+      60,
+      120,
+      110
+    ],
+    "speed": 7,
+    "attack_time": 150,
+    "desc": "The Troll King. He heals every turn unless he burns.",
+    "xp": 200
   }
 ]

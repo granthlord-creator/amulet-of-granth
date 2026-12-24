@@ -67,7 +67,7 @@ def test_flashes_fade_and_are_cleared():
     assert effects.flashes == []
 
 
-@pytest.mark.parametrize("floor", [1, 10])
+@pytest.mark.parametrize("floor", [1, 15])
 def test_the_air_only_moves_in_sight_and_leaves_the_world_alone(kit, floor):
     timeline = kit.timeline(5)
     world = timeline.world

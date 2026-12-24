@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module keeps the window alive while a whole dungeon is generated or a save is replayed.
-    Generating ten floors or replaying hundreds of turns can take a moment.
+    Generating fifteen floors or replaying hundreds of turns can take a moment.
     When the run is ready it starts play and, outside tests, saves right away.
 
 Description:
@@ -92,5 +92,5 @@ class LoadingState(BaseGameState):
         theme = self._services.theme
         theme.backdrop.draw(screen, self._clock)
         self._hourglass.draw(screen, (SCREEN_WIDTH // 2, 320), self._clock, LOADING_CYCLE)
-        label = "Reading the sands..." if self.loading_save else "Shaping the Ashen Halls..."
+        label = "Reading the sands..." if self.loading_save else "Shaping the Dungeon..."
         theme.headings.draw(screen, label, SCREEN_WIDTH // 2, 490, 34)

@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module names the cosmetic decoration layer of a level.
-    Ash, bones, cracks and scorch marks make floors look lived in.
+    Ash, bones, cracks, moss and scorch marks make floors look lived in.
     Decor never affects movement or sight.
 
 Description:
@@ -24,3 +24,4 @@ class DecorType(IntEnum):
     BONES = 2
     CRACK = 3
     SCORCH = 4
+    MOSS = 5

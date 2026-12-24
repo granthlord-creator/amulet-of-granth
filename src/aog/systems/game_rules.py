@@ -27,6 +27,9 @@ from aog.factories.pastime_assigner import PastimeAssigner
 from aog.systems.abilities.ability_registry import AbilityRegistry
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.bag_sorter import BagSorter
+from aog.systems.bosses.brazier_system import BrazierSystem
+from aog.systems.bosses.coals_zone_effect import CoalsZoneEffect
+from aog.systems.bosses.slam_zone_effect import SlamZoneEffect
 from aog.systems.champions.burst_zone_effect import BurstZoneEffect
 from aog.systems.champions.champion_endings import ChampionEndings
 from aog.systems.champions.champion_hits import ChampionHits
@@ -100,6 +103,7 @@ class GameRules:
     preview: EquipPreview
     sorter: BagSorter
     echoes: EchoSystem
+    braziers: BrazierSystem
 
     @classmethod
     def build(cls, content: ContentRegistry) -> GameRules:
@@ -120,6 +124,8 @@ class GameRules:
         projectiles = ProjectileSystem(PayloadRegistry())
         zones.effects.register(BurstZoneEffect())
         zones.effects.register(EchoZoneEffect(content, stats, afflictions))
+        zones.effects.register(CoalsZoneEffect(stats, afflictions))
+        zones.effects.register(SlamZoneEffect(stats, afflictions))
         spells = SpellRegistry(content, combat, stats, fov, projectiles, zones, afflictions, mana)
         ranged = RangedSystem(content, combat, stats, projectiles, afflictions, death)
         levels = LevelGenerator(content)
@@ -127,7 +133,7 @@ class GameRules:
         dungeon = DungeonFactory(content, levels, populator, PastimeAssigner(content))
         equipment = EquipmentSystem(content, stats)
         stealth = StealthSystem(content, stats)
-        ai = MonsterBrain(combat, spells)
+        ai = MonsterBrain(combat, spells, zones)
         pastimes = PastimeSystem()
         abilities = AbilityRegistry(content, combat, stats, fov)
         echoes = EchoSystem(stats, fov, EchoPerformer(combat, abilities, spells, ranged))
@@ -164,4 +170,5 @@ class GameRules:
             preview=EquipPreview(content, stats, equipment),
             sorter=BagSorter(content, naming),
             echoes=echoes,
+            braziers=BrazierSystem(zones),
         )

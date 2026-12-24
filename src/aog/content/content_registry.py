@@ -30,6 +30,7 @@ from aog.content.perk_template import PerkTemplate
 from aog.content.player_class_template import PlayerClassTemplate
 from aog.content.progression_rules import ProgressionRules
 from aog.content.race_template import RaceTemplate
+from aog.content.special_spawns import SpecialTable
 from aog.content.spell_template import SpellTemplate
 from aog.content.vault_template import VaultTemplate
 from aog.core.item_key import ItemKey
@@ -46,6 +47,7 @@ class ContentRegistry:
     biomes: tuple[BiomeTemplate, ...]
     vaults: dict[str, VaultTemplate]
     floors: tuple[FloorSpec, ...]
+    specials: SpecialTable
     groups: dict[str, tuple[str, ...]]
     fixed_loot: dict[str, int]
     consumables_per_floor: int
@@ -65,6 +67,13 @@ class ContentRegistry:
 
     def biome_index(self, key: str) -> int:
         return next(i for i, biome in enumerate(self.biomes) if biome.key == key)
+
+    def biome_of(self, floor: int) -> BiomeTemplate:
+        return self.biomes[self.biome_index(self.floors[floor - 1].biome)]
+
+    def boss_on(self, floor: int) -> str:
+        """The boss that rules a floor, or an empty string."""
+        return self.floors[floor - 1].boss if 0 < floor <= len(self.floors) else ""
 
     @property
     def last_floor(self) -> int:

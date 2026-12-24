@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module builds a new world, including every floor of the first biome, off the main thread.
-    Generating ten floors of terrain and monsters takes noticeable time.
+    Generating fifteen floors of terrain and monsters takes noticeable time.
     The loading screen keeps animating while it runs.
 
 Description:

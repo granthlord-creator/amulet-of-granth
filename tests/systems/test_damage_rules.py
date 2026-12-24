@@ -57,6 +57,6 @@ def test_starting_gear_is_plain_and_never_drops(kit):
             assert not any(getattr(items[key], name, None) for name in PLAIN), key
     rng = random.Random(4)
     loot = LootFactory(kit.content)
-    floors = [floor for floor in range(1, 11) for _ in range(300)]
+    floors = [floor for floor in range(1, 16) for _ in range(300)]
     drops = {loot.random_gear(floor, rng) for floor in floors}
     assert not {key for key in drops if items[key].starter}

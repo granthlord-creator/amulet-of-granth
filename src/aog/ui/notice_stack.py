@@ -22,6 +22,7 @@ import pygame
 
 from aog.core.types import Color
 from aog.rendering.constants import SCREEN_WIDTH
+from aog.systems.bosses.boss_rules import BossRules
 from aog.ui.constants import NOTICE_TOP
 from aog.ui.hud_state import HudState
 from aog.ui.peek_banner import PeekBanner
@@ -31,6 +32,7 @@ from aog.ui.theme.icon_painter import ICON_PIXELS
 
 ROW_HEIGHT = 34
 ROW_GAP = 4
+BOSS_BAR_DROP = 58
 
 
 @dataclass(frozen=True, slots=True)
@@ -63,7 +65,8 @@ class NoticeStack:
         return rows
 
     def draw(self, screen: pygame.Surface, hud: HudState) -> None:
-        text, y = self._theme.text, NOTICE_TOP
+        text = self._theme.text
+        y = NOTICE_TOP + (BOSS_BAR_DROP if BossRules.fighting(hud.world) else 0)
         for notice in self.notices(hud):
             width = (text.fonts.width(notice.text, 22) + ICON_PIXELS + 36) // 2 * 2
             plate = pygame.Rect(SCREEN_WIDTH // 2 - width // 2, y, width, ROW_HEIGHT)

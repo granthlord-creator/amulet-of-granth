@@ -44,7 +44,7 @@ def put(kit, world, kind, dx, dy=0, aware=True):
 
 def act(kit, world, monster):
     events = []
-    MonsterBrain(kit.rules.combat, kit.rules.spells).act(world, monster, events)
+    MonsterBrain(kit.rules.combat, kit.rules.spells, kit.rules.zones).act(world, monster, events)
     return events
 
 

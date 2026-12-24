@@ -22,6 +22,7 @@ from aog.ecs.floor_state import FloorState
 from aog.ecs.state_copier import StateCopier
 from aog.ecs.world import World
 from aog.factories.dungeon_factory import DungeonFactory
+from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.fov_system import FovSystem
 
 
@@ -34,6 +35,7 @@ class FloorSystem(BaseSystem):
     def enter(self, world: World, number: int, arriving_from_below: bool = False) -> bool:
         """Leave the current floor and enter floor `number`; True on a first visit."""
         if world.floor:
+            BossRules.reset(world)
             left = world.floor_state
             world.floors[world.floor] = FloorState(
                 left.game_map, left.name, world.entities[1:], world.floor_items
@@ -59,6 +61,7 @@ class FloorSystem(BaseSystem):
                     monster.monster.champion.settle()
         world.entities = [player] + monsters
         world.floor_items = dict(target.items)
+        world.braziers = set(target.game_map.braziers)
         world.fog.clear()
         world.projectiles.clear()
         world.zones.clear()

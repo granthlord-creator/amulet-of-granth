@@ -30,7 +30,10 @@ class EscapeSystem:
     @staticmethod
     def exit_of(world: World) -> Point | None:
         """The stairs a thief can use, or None when there is no floor to run to."""
-        return world.game_map.stairs_down if world.floor + 1 in world.floors else None
+        below = world.floor + 1
+        if below not in world.floors or world.content.boss_on(below):
+            return None
+        return world.game_map.stairs_down
 
     @staticmethod
     def leave(world: World, thief: Entity, events: list[BaseEvent]) -> None:

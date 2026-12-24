@@ -47,7 +47,8 @@ class ChampionRules:
     @classmethod
     def control(cls, entity: Entity, amount: int) -> int:
         """Turns or energy lost to a stun, freeze, slow or fright."""
-        return (amount + 1) // 2 if cls.has(entity, "unshaken") else amount
+        steady = cls.has(entity, "unshaken") or (entity.monster is not None and entity.monster.boss)
+        return (amount + 1) // 2 if steady else amount
 
     @staticmethod
     def spell_might(caster: Entity) -> int:

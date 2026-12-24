@@ -43,7 +43,7 @@ Granth's Lair 5
 *Proposals*
 
 - The way down on a boss floor stays sealed until the boss is dead.
-- You can walk back upstairs during a boss fight, but the boss heals fully.
+- You can walk back upstairs during a boss fight, but the boss heals fully. **Decided.**
 - When a boss notices you, the turns before the fight can no longer be rewound. Otherwise you could undo the fight from outside it.
 - When a branch has two side staircases, as in the Crypts and the Depths, they are always on different floors.
 - The screen shows "Crypts 4" instead of one floor number. The map marks side stairs you have found.
@@ -88,9 +88,7 @@ Today each floor has one staircase each way, and nothing ever follows you.
 *Proposals*
 
 - **Look:** grey stone, wooden doors, torches, moss.
-- **Floors 1-4:** rats, goblins, goblin archers.
-- **Floors 5-9:** skeletons, orcs, dog packs, the odd Deathadder.
-- **Floors 10-14:** orc groups with a leader, Bog Witches, The Hunter, first trolls.
+- **Monsters (decided):** no schedule. Ordinary kinds arrive a floor earlier or later each run. Special monsters can appear on any floor, but the Deathadder, orc warbands, The Hunter and trolls stay off floors 1-4.
 - **Troll:** heals every turn. Fire stops the healing for a few turns.
 - **Boss: Old Grumhold, the Troll King.** Heals fast and hits slowly. His hall has braziers you can kick over to burn him, so every class has a source of fire.
 
@@ -240,8 +238,8 @@ Balance is checked after each branch, not only at the end.
 
 ## 8. Still open
 
-1. Can you still **peek at the future** in a boss fight, or is that off too?
+1. ~~Can you still peek at the future in a boss fight?~~ **Decided:** no.
 2. Do you like the other proposed **bosses and names**? Vexil and Aurelith are decided.
-3. Do **goblins** stay in the Dungeon? You listed rats, skeletons, orcs and trolls.
+3. ~~Do goblins stay in the Dungeon?~~ **Decided:** yes.
 4. Is the **danger table** right, with side branches harder than the floor you left?
-5. Is a boss that **heals when you walk away** fair, or should it stay hurt?
+5. ~~Is a boss that heals when you walk away fair?~~ **Decided:** yes.

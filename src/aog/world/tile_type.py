@@ -24,6 +24,7 @@ class TileType(IntEnum):
     OBSTACLE = 2
     STAIRS_DOWN = 3
     STAIRS_UP = 4
+    BRAZIER = 5
 
     @property
     def is_stairs(self) -> bool:

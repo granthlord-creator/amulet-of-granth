@@ -34,10 +34,11 @@ def champions(state):
 
 
 def test_one_champion_per_floor_after_a_calm_start(floors):
-    counts = {n: [len(champions(run[n])) for run in floors] for n in range(1, 11)}
+    counts = {n: [len(champions(run[n])) for run in floors] for n in range(1, 16)}
     assert set(counts[1]) == {0}
     assert set(counts[2]) == {0, 1}
-    assert all(set(counts[n]) == {1} for n in range(3, 11)), counts
+    assert all(set(counts[n]) == {1} for n in range(3, 15)), counts
+    assert set(counts[15]) == {0}
 
 
 def test_champions_obey_every_limit(kit):

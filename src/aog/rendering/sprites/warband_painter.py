@@ -30,6 +30,7 @@ TROLL: Color = (95, 125, 120)
 TUSK: Color = (235, 230, 205)
 RED_EYE: Color = (255, 40, 40)
 YELLOW_EYE: Color = (255, 210, 70)
+GOLD: Color = (240, 200, 80)
 
 
 def _eyes(s: pygame.Surface, color: Color, y: int = 4) -> None:
@@ -95,10 +96,22 @@ def _troll(s: pygame.Surface) -> None:
         s.set_at(point, dark)
 
 
+def _grumhold(s: pygame.Surface) -> None:
+    _troll(s)
+    pygame.draw.rect(s, (120, 45, 45), (4, 8, 8, 4))
+    pygame.draw.rect(s, GOLD, (6, 0, 5, 2))
+    s.set_at((7, 0), shade(GOLD, 0.6))
+    s.set_at((9, 0), shade(GOLD, 0.6))
+    pygame.draw.line(s, (95, 65, 40), (15, 6), (15, 14))
+    pygame.draw.rect(s, (125, 88, 55), (13, 1, 3, 6))
+    s.set_at((13, 3), TUSK)
+
+
 WARBAND_DRAWERS: dict[str, Draw] = {
     "goblin_shieldbearer": _shieldbearer,
     "goblin_pickpocket": _pickpocket,
     "orc": _orc,
     "orc_drummer": _orc_drummer,
     "troll": _troll,
+    "grumhold": _grumhold,
 }

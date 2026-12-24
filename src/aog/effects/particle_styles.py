@@ -86,6 +86,14 @@ ASH_MOTE = ParticleStyle(
     sway=16.0,
     veiled=True,
 )
+DUST_MOTE = ParticleStyle(
+    ramp=((30, 32, 36), (118, 118, 112), (104, 106, 104), (30, 32, 36)),
+    gravity=3.0,
+    drag=0.4,
+    lift=0.0,
+    sway=12.0,
+    veiled=True,
+)
 EMBER_MOTE = ParticleStyle(
     ramp=((150, 50, 16), (255, 160, 62), (230, 96, 30), (70, 20, 14)),
     gravity=-9.0,
@@ -132,6 +140,7 @@ ELEMENT_STYLES: dict[str, ParticleStyle] = {
     "storm": BOLT_SPARK,
 }
 DRIFT_STYLES: dict[str, tuple[ParticleStyle, ParticleStyle]] = {
+    "dust": (DUST_MOTE, DUST_MOTE),
     "ash": (ASH_MOTE, EMBER_MOTE),
     "spore": (SPORE, SPORE),
     "snow": (SNOW, SNOW),

@@ -19,7 +19,7 @@ from aog.content.appearance_tables import AppearanceTables, PotionLook
 from aog.content.biome_template import BiomeTemplate, LayoutChoice
 from aog.content.content_registry import ContentRegistry
 from aog.content.element_template import ElementTemplate
-from aog.content.floor_spec import FloorSpec, RareSpawn, WeightedKey
+from aog.content.floor_spec import FloorSpec, WeightedKey
 from aog.content.item_template import ItemTemplate
 from aog.content.light_template import LightTemplate
 from aog.content.monster_template import MonsterTemplate
@@ -40,7 +40,6 @@ __all__ = [
     "PlayerClassTemplate",
     "PotionLook",
     "ProgressionRules",
-    "RareSpawn",
     "VaultTemplate",
     "WeightedKey",
 ]

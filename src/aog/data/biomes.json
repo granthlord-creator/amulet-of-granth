@@ -124,5 +124,135 @@
       "torches_deep": 0.2,
       "drift": "snow"
     }
+  },
+  {
+    "key": "dungeon",
+    "name": "The Dungeon",
+    "theme": "Grey stone, dripping moss and torches somebody keeps lit.",
+    "floor": [
+      60,
+      62,
+      66
+    ],
+    "wall": [
+      92,
+      97,
+      104
+    ],
+    "obstacle": "pillar",
+    "obstacle_density": 0.03,
+    "layouts": [
+      {
+        "name": "rooms",
+        "weight": 8,
+        "min_floor": 1,
+        "max_floor": 99
+      },
+      {
+        "name": "roguey",
+        "weight": 8,
+        "min_floor": 1,
+        "max_floor": 99
+      },
+      {
+        "name": "tunnels",
+        "weight": 6,
+        "min_floor": 2,
+        "max_floor": 99
+      },
+      {
+        "name": "caves",
+        "weight": 7,
+        "min_floor": 3,
+        "max_floor": 99
+      },
+      {
+        "name": "city",
+        "weight": 7,
+        "min_floor": 3,
+        "max_floor": 99
+      },
+      {
+        "name": "hall",
+        "weight": 5,
+        "min_floor": 4,
+        "max_floor": 99
+      },
+      {
+        "name": "cross",
+        "weight": 5,
+        "min_floor": 4,
+        "max_floor": 99
+      },
+      {
+        "name": "mosaic",
+        "weight": 60,
+        "min_floor": 1,
+        "max_floor": 99
+      }
+    ],
+    "layout_names": {
+      "rooms": "Old Cellars",
+      "roguey": "Forgotten Garrison",
+      "tunnels": "Dripping Tunnels",
+      "caves": "Damp Caverns",
+      "city": "Sunken Quarter",
+      "hall": "Great Hall",
+      "cross": "Torchlit Crossroads",
+      "mosaic": "Crumbling Halls",
+      "chambers": "Stone Chambers",
+      "cave": "Mossy Grottoes",
+      "ruins": "Fallen Quarter",
+      "cells": "Old Cells",
+      "maze_court": "Court of Turns",
+      "ring": "The Stone Ring",
+      "throne_hall": "Hall of the Troll King"
+    },
+    "vaults": [
+      "mossy_shrine",
+      "crypt",
+      "barracks",
+      "colonnade",
+      "overgrown_altar",
+      "bone_pit"
+    ],
+    "decor": [
+      5,
+      5,
+      3,
+      3,
+      2
+    ],
+    "decor_density": 0.06,
+    "light": {
+      "ambient": [
+        66,
+        74,
+        86
+      ],
+      "ambient_deep": [
+        50,
+        56,
+        70
+      ],
+      "hero": [
+        76,
+        72,
+        60
+      ],
+      "torch": [
+        112,
+        74,
+        32
+      ],
+      "torch_deep": [
+        112,
+        66,
+        28
+      ],
+      "torches": 0.85,
+      "torches_deep": 0.5,
+      "drift": "dust"
+    }
   }
 ]

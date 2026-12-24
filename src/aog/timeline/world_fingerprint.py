@@ -47,6 +47,7 @@ class WorldFingerprint:
                 (p.pid, p.index, p.budget, p.held, p.payload_key, p.path) for p in world.projectiles
             ),
             tuple((z.zid, z.effect_key, z.tiles, z.turns_left) for z in world.zones),
+            tuple(sorted(world.braziers)),
             WorldFingerprint._echo(world),
         )
 
@@ -72,6 +73,8 @@ class WorldFingerprint:
             brain.drumming,
             brain.facing,
             brain.flanked,
+            brain.provoked,
+            brain.enraged,
             e.monster.carried,
             WorldFingerprint._champion(e.monster.champion),
             pastime.kind,

@@ -1,52 +1,45 @@
 {
   "floors": [
-    {"biome": "ashen", "size": 9, "monsters": [{"key": "rat", "weight": 5}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}], "rare": []},
-    {"biome": "ashen", "size": 11, "monsters": [{"key": "rat", "weight": 4}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}], "rare": [{"key": "goblin_pickpocket", "chance": 0.35}]},
-    {"biome": "ashen", "size": 13, "monsters": [{"key": "rat", "weight": 3}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}, {"key": "bog_witch", "weight": 1}], "rare": [{"key": "deathadder", "chance": 0.35}, {"key": "goblin_patrol", "chance": 0.35}, {"key": "goblin_pickpocket", "chance": 0.4}]},
-    {"biome": "ashen", "size": 15, "monsters": [{"key": "rat", "weight": 3}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}, {"key": "bog_witch", "weight": 1}, {"key": "cultist", "weight": 2}, {"key": "pyromancer", "weight": 1}], "rare": [{"key": "deathadder", "chance": 0.35}, {"key": "dog_pack", "chance": 0.3}, {"key": "goblin_patrol", "chance": 0.4}, {"key": "goblin_pickpocket", "chance": 0.4}]},
-    {"biome": "ashen", "size": 17, "monsters": [{"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 1}, {"key": "cultist", "weight": 3}, {"key": "pyromancer", "weight": 1}, {"key": "bog_witch", "weight": 1}, {"key": "skeleton", "weight": 1}, {"key": "orc", "weight": 2}], "rare": [{"key": "deathadder", "chance": 0.35}, {"key": "hunter_pack", "chance": 0.25}, {"key": "goblin_patrol", "chance": 0.35}, {"key": "goblin_pickpocket", "chance": 0.4}]},
-    {"biome": "ashen", "size": 19, "monsters": [{"key": "goblin", "weight": 3}, {"key": "orc", "weight": 3}, {"key": "cultist", "weight": 3}, {"key": "skeleton", "weight": 2}, {"key": "pyromancer", "weight": 1}, {"key": "bog_witch", "weight": 1}, {"key": "frost_shaman", "weight": 1}], "rare": [{"key": "deathadder", "chance": 0.4}, {"key": "hunter_pack", "chance": 0.3}, {"key": "dog_pack", "chance": 0.25}, {"key": "orc_warband", "chance": 0.35}, {"key": "goblin_patrol", "chance": 0.25}, {"key": "goblin_pickpocket", "chance": 0.35}]},
-    {"biome": "ashen", "size": 22, "monsters": [{"key": "goblin", "weight": 2}, {"key": "orc", "weight": 3}, {"key": "cultist", "weight": 4}, {"key": "skeleton", "weight": 3}, {"key": "pyromancer", "weight": 1}, {"key": "bog_witch", "weight": 1}, {"key": "frost_shaman", "weight": 1}, {"key": "storm_caller", "weight": 1}], "rare": [{"key": "deathadder", "chance": 0.4}, {"key": "hunter_pack", "chance": 0.35}, {"key": "orc_warband", "chance": 0.4}, {"key": "goblin_patrol", "chance": 0.2}, {"key": "goblin_pickpocket", "chance": 0.3}]},
-    {"biome": "ashen", "size": 25, "monsters": [{"key": "orc", "weight": 4}, {"key": "cultist", "weight": 4}, {"key": "skeleton", "weight": 3}, {"key": "pyromancer", "weight": 2}, {"key": "bog_witch", "weight": 1}, {"key": "frost_shaman", "weight": 1}, {"key": "storm_caller", "weight": 1}], "rare": [{"key": "deathadder", "chance": 0.4}, {"key": "hunter_pack", "chance": 0.35}, {"key": "dog_pack", "chance": 0.3}, {"key": "caster_coven", "chance": 0.25}, {"key": "orc_warband_large", "chance": 0.35}, {"key": "troll", "chance": 0.5}, {"key": "goblin_pickpocket", "chance": 0.25}]},
-    {"biome": "ashen", "size": 28, "monsters": [{"key": "orc", "weight": 4}, {"key": "cultist", "weight": 4}, {"key": "skeleton", "weight": 4}, {"key": "pyromancer", "weight": 1}, {"key": "frost_shaman", "weight": 2}, {"key": "storm_caller", "weight": 2}], "rare": [{"key": "deathadder", "chance": 0.5}, {"key": "hunter_pack", "chance": 0.45}, {"key": "dog_pack", "chance": 0.25}, {"key": "caster_coven", "chance": 0.3}, {"key": "orc_warband_large", "chance": 0.4}, {"key": "troll", "chance": 0.75}]},
-    {"biome": "ashen", "size": 31, "monsters": [{"key": "orc", "weight": 4}, {"key": "cultist", "weight": 4}, {"key": "skeleton", "weight": 4}, {"key": "pyromancer", "weight": 2}, {"key": "frost_shaman", "weight": 2}, {"key": "storm_caller", "weight": 2}], "rare": [{"key": "deathadder", "chance": 0.5}, {"key": "hunter_pack", "chance": 0.55}, {"key": "dog_pack", "chance": 0.35}, {"key": "caster_coven", "chance": 0.35}, {"key": "orc_warband_large", "chance": 0.5}, {"key": "troll", "chance": 0.9}, {"key": "troll", "chance": 0.4}]}
+    {"biome": "dungeon", "size": 8, "monsters": [{"key": "rat", "weight": 5}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}]},
+    {"biome": "dungeon", "size": 9, "monsters": [{"key": "rat", "weight": 4}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}]},
+    {"biome": "dungeon", "size": 11, "monsters": [{"key": "rat", "weight": 3}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}]},
+    {"biome": "dungeon", "size": 14, "monsters": [{"key": "rat", "weight": 3}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}]},
+    {"biome": "dungeon", "size": 15, "monsters": [{"key": "rat", "weight": 2}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 3}, {"key": "bog_witch", "weight": 1}]},
+    {"biome": "dungeon", "size": 16, "monsters": [{"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 3}, {"key": "orc", "weight": 2}, {"key": "bog_witch", "weight": 1}]},
+    {"biome": "dungeon", "size": 18, "monsters": [{"key": "goblin", "weight": 3}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 3}, {"key": "orc", "weight": 3}, {"key": "bog_witch", "weight": 1}]},
+    {"biome": "dungeon", "size": 19, "monsters": [{"key": "goblin", "weight": 3}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 4}, {"key": "orc", "weight": 3}, {"key": "bog_witch", "weight": 1}]},
+    {"biome": "dungeon", "size": 21, "monsters": [{"key": "goblin", "weight": 2}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 4}, {"key": "orc", "weight": 4}, {"key": "bog_witch", "weight": 1}]},
+    {"biome": "dungeon", "size": 22, "monsters": [{"key": "goblin", "weight": 2}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 4}, {"key": "orc", "weight": 4}, {"key": "bog_witch", "weight": 2}]},
+    {"biome": "dungeon", "size": 25, "monsters": [{"key": "goblin", "weight": 1}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 4}, {"key": "orc", "weight": 5}, {"key": "bog_witch", "weight": 2}]},
+    {"biome": "dungeon", "size": 25, "monsters": [{"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 5}, {"key": "orc", "weight": 5}, {"key": "bog_witch", "weight": 2}]},
+    {"biome": "dungeon", "size": 26, "monsters": [{"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 5}, {"key": "orc", "weight": 5}, {"key": "bog_witch", "weight": 2}]},
+    {"biome": "dungeon", "size": 29, "monsters": [{"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 5}, {"key": "orc", "weight": 5}, {"key": "bog_witch", "weight": 2}]},
+    {"biome": "dungeon", "size": 1, "layout": "throne_hall", "boss": "grumhold", "monsters": []}
   ],
-  "groups": {
-    "hunter_pack": [
-      "hunter",
-      "dog",
-      "dog"
-    ],
-    "dog_pack": [
-      "dog",
-      "dog",
-      "dog"
-    ],
-    "caster_coven": [
-      "pyromancer",
-      "frost_shaman",
-      "storm_caller"
-    ],
-    "goblin_patrol": [
-      "goblin_shieldbearer",
-      "goblin_archer",
-      "goblin_archer"
-    ],
-    "orc_warband": [
-      "orc_drummer",
-      "orc",
-      "orc"
-    ],
-    "orc_warband_large": [
-      "orc_drummer",
-      "orc",
-      "orc",
-      "orc"
+  "specials": {
+    "draws": 4,
+    "base": 0.25,
+    "per_floor": 0.13,
+    "fade": 0.6,
+    "deep_span": 8,
+    "spawns": [
+      {"key": "goblin_pickpocket", "weight": 1, "common_floor": 1},
+      {"key": "dog_pack", "weight": 1, "common_floor": 3},
+      {"key": "goblin_patrol", "weight": 1, "common_floor": 3},
+      {"key": "deathadder", "weight": 1, "common_floor": 3, "first_floor": 5},
+      {"key": "orc_warband", "weight": 1, "common_floor": 7, "first_floor": 5, "deep_key": "orc_warband_large"},
+      {"key": "hunter_pack", "weight": 0.8, "common_floor": 9, "first_floor": 5},
+      {"key": "troll", "weight": 1.3, "common_floor": 12, "first_floor": 5}
     ]
   },
-  "fixed_loot": {
-    "horned_helm": 5,
-    "chrono_hourglass": 8
+  "groups": {
+    "hunter_pack": ["hunter", "dog", "dog"],
+    "dog_pack": ["dog", "dog", "dog"],
+    "caster_coven": ["pyromancer", "frost_shaman", "storm_caller"],
+    "goblin_patrol": ["goblin_shieldbearer", "goblin_archer", "goblin_archer"],
+    "orc_warband": ["orc_drummer", "orc", "orc"],
+    "orc_warband_large": ["orc_drummer", "orc", "orc", "orc"]
   },
+  "fixed_loot": {"horned_helm": 5, "chrono_hourglass": 8},
   "consumables_per_floor": 3
 }

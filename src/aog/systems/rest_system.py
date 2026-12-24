@@ -19,6 +19,7 @@ from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.entity_healed_event import EntityHealedEvent
+from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.mana.mana_system import ManaSystem
 from aog.systems.stats_system import StatsSystem
 
@@ -31,6 +32,8 @@ class RestSystem:
     def refusal(self, world: World, sand: int | None = None) -> str | None:
         """Why the hero can't rest now, or None; leave sand out to ignore the price."""
         player = world.player
+        if BossRules.fighting(world):
+            return "Can't rest in a boss fight"
         if any(world.spotted(monster) for monster in world.monsters()):
             return "Can't rest with an enemy in view"
         if self._suffers(player):

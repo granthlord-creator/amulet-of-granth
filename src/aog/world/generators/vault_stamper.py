@@ -27,7 +27,7 @@ from aog.world.game_map import GameMap
 from aog.world.tile_type import TileType
 
 CELL_TILES = {"#": TileType.WALL, "P": TileType.OBSTACLE}
-CELL_DECOR = {"b": DecorType.BONES, "a": DecorType.ASH}
+CELL_DECOR = {"b": DecorType.BONES, "a": DecorType.ASH, "m": DecorType.MOSS}
 
 
 class VaultStamper:

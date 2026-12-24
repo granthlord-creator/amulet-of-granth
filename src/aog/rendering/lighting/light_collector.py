@@ -61,6 +61,7 @@ from aog.rendering.visual_tracker import VisualTracker
 SPELL_SHARE = 0.32
 ZONE_SHARE = 0.18
 CHAMPION_PULSE = 2.4
+BRAZIER_REACH = 4.0
 FIXTURES: dict[FixtureKind, tuple[int, Color, float]] = {
     FixtureKind.EMBERS: (EMBER_REACH, EMBER_LIGHT, EMBER_FLICKER),
     FixtureKind.STAIRS_DOWN: (STAIRS_REACH, STAIRS_DOWN_LIGHT, 0.0),
@@ -120,6 +121,11 @@ class LightCollector:
                     dimmed(zone.color, ZONE_SHARE),
                     flicker(clock, zone.zid, 0.08 if moving else 0.0),
                 )
+        for x, y in world.braziers:
+            if cls._seen(world, x, y):
+                strength = flicker(clock, x + y, TORCH_FLICKER if moving else 0.0)
+                spot = Camera.tile_center(x, y)
+                yield LightSource(*spot, BRAZIER_REACH, mood.torch, strength, 0.8)
         for x, y in world.floor_items:
             if cls._seen(world, x, y):
                 yield LightSource(*Camera.tile_center(x, y), ITEM_REACH, ITEM_LIGHT)

@@ -28,14 +28,14 @@ def test_same_seed_same_world(kit):
 
 def test_whole_biome_generated_up_front_and_same_for_same_seed(kit):
     a, b = kit.world(11), kit.world(11)
-    assert set(a.floors) == set(range(1, 11))
+    assert set(a.floors) == set(range(1, 16))
     for number in a.floors:
         assert np.array_equal(a.floors[number].game_map.tiles, b.floors[number].game_map.tiles)
 
 
 def test_more_monsters_deeper(kit):
     world = kit.world(12)
-    assert len(world.floors[10].monsters) > len(world.floors[1].monsters) + 8
+    assert len(world.floors[14].monsters) > len(world.floors[1].monsters) + 8
 
 
 def test_consumables_start_unknown_and_differ_per_seed(kit):

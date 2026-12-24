@@ -18,6 +18,7 @@ from __future__ import annotations
 import pygame
 
 from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
+from aog.systems.bosses.boss_rules import BossRules
 from aog.ui.hud_state import HudState
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import BODY, BRASS_LIGHT, LOSS, MUTED, SAND, TIME
@@ -49,8 +50,9 @@ class EndScreenOverlay:
             self._key_line(screen, "rewind", "Hold to rewind time", y + 40)
             self._key_line(screen, "Enter", "Accept your fate", y + 76)
         else:
-            text.draw(screen, "The sands are spent. Death is final.", (CENTER_X, y), MUTED,
-                      center=True)
+            boss = BossRules.opponent(hud.world)
+            reason = "The sands are spent" if boss is None else f"{boss.name} has won"
+            text.draw(screen, f"{reason}. Death is final.", (CENTER_X, y), MUTED, center=True)
             self._key_line(screen, "Enter", "Begin again", y + 50)
 
     def draw_victory(self, screen: pygame.Surface, hud: HudState) -> None:
@@ -59,7 +61,7 @@ class EndScreenOverlay:
         self._window(screen, "Victory", BRASS_LIGHT, hud)
         text, y = self._theme.text, WINDOW.y + 300
         floors = hud.rules.content.last_floor
-        line = f"You conquered all {floors} floors of the Ashen Halls."
+        line = f"You conquered all {floors} floors of the Dungeon."
         text.draw(screen, line, (CENTER_X, y), BODY, center=True)
         facts = f"{world.kills} kills in {world.turn} turns"
         text.draw(screen, facts, (CENTER_X, y + 28), SAND, center=True)

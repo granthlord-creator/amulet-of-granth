@@ -29,3 +29,4 @@ class MonsterComponent:
     pastime: PastimeComponent = field(default_factory=PastimeComponent)
     carried: str = ""
     champion: ChampionComponent | None = None
+    boss: bool = False

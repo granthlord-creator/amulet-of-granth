@@ -80,11 +80,12 @@ class LevelGenerator:
                 self._blender.blend(game_map, rng)
             if game_map.layout not in FIXED_LAYOUTS:
                 self._connector.connect(game_map, rng, loops=rng.randint(2, 5))
-            self._vaults.stamp(game_map, rng, biome, floor)
+                self._vaults.stamp(game_map, rng, biome, floor)
             self._pruner.prune(game_map)
             if np.count_nonzero(game_map.tiles == TileType.FLOOR) >= MIN_FLOOR_TILES:
                 break
-        density = self._obstacle_density(game_map.layout, biome.obstacle_density)
+        fixed = game_map.layout in FIXED_LAYOUTS
+        density = self._obstacle_density(game_map.layout, 0.0 if fixed else biome.obstacle_density)
         self._scatterer.scatter(game_map, rng, biome, density)
         self._stairs.place(game_map, rng, up, down)
         game_map.variant[:] = np.array(

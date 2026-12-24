@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module is the single owner of the simulation's state.
     Rewind, peek and replay all work by copying or rebuilding this one object.
-    It holds entities, the Echo, projectiles, zones, floors, items, time, randomness and debug flags.
+    It holds entities, the Echo, projectiles, zones, floors, items, time and randomness.
 
 Description:
     World is a plain container with simple queries such as player, monsters and blocker_at.
@@ -62,6 +62,7 @@ class World:
         self.projectiles: list[Projectile] = []
         self.zones: list[GroundZone] = []
         self.next_effect_id = 1
+        self.braziers: set[Point] = set()
         self.floors: dict[int, FloorState] = {}
         self.game_map = GameMap(1, 1)
         self.visible = np.zeros((1, 1), dtype=bool)

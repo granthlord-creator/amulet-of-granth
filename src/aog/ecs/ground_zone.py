@@ -29,6 +29,7 @@ class GroundZone:
     turns_left: int
     power: int = 0
     hurts_player: bool = False
+    hurts_all: bool = False
     color: Color = (120, 160, 80)
     data: dict[str, int | str] = field(default_factory=dict)
 

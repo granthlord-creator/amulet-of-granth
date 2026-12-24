@@ -40,6 +40,7 @@ class ZoneSystem:
         power: int = 0,
         color: Color = (120, 160, 80),
         data: dict[str, int | str] | None = None,
+        hurts_all: bool = False,
     ) -> GroundZone:
         """Lay a zone on the walkable tiles given; it first acts on the next turn tick."""
         game_map = world.game_map
@@ -52,6 +53,7 @@ class ZoneSystem:
             turns_left=max(1, turns),
             power=power,
             hurts_player=not owner.is_player,
+            hurts_all=hurts_all,
             color=color,
             data=dict(data or {}),
         )
@@ -60,11 +62,13 @@ class ZoneSystem:
         return zone
 
     def victims(self, world: World, zone: GroundZone) -> list[Entity]:
-        if zone.hurts_player:
-            return [e for e in world.party() if zone.covers(e.position.point)]
-        return sorted(
+        party = [e for e in world.party() if zone.covers(e.position.point)]
+        if zone.hurts_player and not zone.hurts_all:
+            return party
+        monsters = sorted(
             (m for m in world.monsters() if zone.covers(m.position.point)), key=lambda m: m.eid
         )
+        return party + monsters if zone.hurts_all else monsters
 
     def tick(self, world: World, events: list[BaseEvent]) -> None:
         for zone in list(world.zones):

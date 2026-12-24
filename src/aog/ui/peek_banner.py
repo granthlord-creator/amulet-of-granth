@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from aog.core.types import Color
 from aog.ecs.world import World
+from aog.systems.bosses.boss_rules import BossRules
 from aog.timeline.future_preview import FuturePreview
 from aog.ui.theme.constants import LOSS, MUTED, TIME
 
@@ -27,6 +28,8 @@ class PeekBanner:
         frames = preview.frames
         n = len(frames)
         turns = f"{n} turn{'s' * (n > 1)}"
+        if BossRules.fighting(world):
+            return "The future is hidden in a boss fight", MUTED
         if not frames:
             return "No Sands left: the future is hidden", MUTED
         if not frames[-1].player_alive:

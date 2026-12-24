@@ -10,10 +10,10 @@ Every rule, formula and number in the game, taken from the current code and data
 
 ## 1. Basics
 
-- Fight down 10 floors of the Ashen Halls. You win when you are on floor 10 and every monster there is dead.
+- Fight down 15 floors of the Dungeon. You win by killing Old Grumhold on floor 15.
 - Death is permanent, but you can rewind if you still have Sand.
 - You see about 8 tiles. Walls, pillars and fog block sight.
-- Floors stay as you left them. All 10 are created when the run starts.
+- Floors stay as you left them. All 15 are created when the run starts.
 
 ## 2. Controls
 
@@ -339,29 +339,29 @@ crit   = damage x 200%        (backstab: 125%)
 ## 11. Levels and perks
 
 ```
-XP for next level = 12 x Level^1.6       (from level 22: also x 2.2 for each level past 21)
-XP from a kill    = monster XP x (100 + 10 x (Floor - 1))%     (Human: +10%)
+XP for next level = 9 x Level^1.6       (from level 22: also x 2.2 for each level past 21)
+XP from a kill    = monster XP x (100 + 6 x (Floor - 1))%     (Human: +10%)
 ```
 
 Each level gives +2 max health and one point. You choose where it goes: Strength, Vitality, Dexterity or Intelligence. Each card shows what would change. The choice is free, final and saved, and rewinding past the level-up takes it back. Speed can't be raised this way. The cap is level 30.
 
 | Level | Total XP |
 |---|---|
-| 2 | 12 |
-| 3 | 48 |
-| 4 | 118 |
-| 5 | 228 |
-| 6 | 386 |
-| 8 | 867 |
-| 10 | 1,605 |
-| 12 | 2,639 |
-| 15 | 4,824 |
-| 18 | 7,868 |
-| 20 | 10,426 |
-| 22 | 13,440 |
-| 23 | 17,151 |
-| 25 | 46,562 |
-| 30 | 2,532,854 |
+| 2 | 9 |
+| 3 | 36 |
+| 4 | 88 |
+| 5 | 171 |
+| 6 | 289 |
+| 8 | 649 |
+| 10 | 1,203 |
+| 12 | 1,978 |
+| 15 | 3,617 |
+| 18 | 5,899 |
+| 20 | 7,818 |
+| 22 | 10,078 |
+| 23 | 12,861 |
+| 25 | 34,916 |
+| 30 | 1,899,715 |
 
 ### Perks
 
@@ -677,9 +677,9 @@ Pays for power in blood, and drinks a little back.
 Floor 1 values. Deeper monsters grow:
 
 ```
-health  = base x (100 + 10 x (Floor - 1))%      (can differ by 1 or 2: the game rounds only at the end)
-attack  = about base + 0.8 for every 3 floors
-defense = base + 3 for every 4 floors
+health  = base x (100 + 6 x (Floor - 1))%      (can differ by 1 or 2: the game rounds only at the end)
+attack  = about base + 0.8 for every 5 floors
+defense = base + 3 for every 6 floors
 ```
 
 | Monster | Health | Attack | Defense | Speed | Perception | XP | Element | Type | Special |
@@ -704,7 +704,7 @@ defense = base + 3 for every 4 floors
 | Orc Drummer | 16 | 2 to 4 | 5 | 9 | 60 | 12 | – | – | drums |
 | Troll | 46 | 7 to 9 | 16 | 7 | 45 | 40 | – | – | heals 3 a turn |
 
-Rime Wolves and Frost Wraiths exist in the data but don't appear on any floor yet.
+Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers, Rime Wolves and Frost Wraiths don't appear in the Dungeon. They wait for portals and later branches.
 
 ### Behaviours
 
@@ -721,7 +721,7 @@ Rime Wolves and Frost Wraiths exist in the data but don't appear on any floor ye
 - **Stopping a call:** kill, stun, freeze or frighten the caller during its warning. It doesn't try again. If you Vanish or take the stairs instead, it warns afresh the next time it sees you.
 - **Shields:** the plate drawn beside the monster shows the covered side. Next to you it turns only on its third action after you step around it. The shield does nothing against burning, poison and bleeding, or while its bearer is unaware, frozen or afraid.
 - **Stopping a drum:** kill, stun, freeze or frighten the drummer. The speed fades within 2 turns. Unlike a dog, it can start again.
-- **Thieves:** killing one always returns the item. If it reaches the stairs, it waits on the next floor with your item. On the last floor it has nowhere to run and fights.
+- **Thieves:** killing one always returns the item. If it reaches the stairs, it waits on the next floor with your item. On floor 14 it has nowhere to run and fights.
 - **Trolls:** burning stops the healing, and so does a weapon with fire damage, for 3 turns. Poison, bleeding and other lingering damage lower it to 1 a turn.
 
 ### Champions
@@ -759,6 +759,26 @@ A Champion is a normal monster with a blue glow, **one modifier and one power**.
 - **Sands and rewinding:** rewinding past a theft undoes it, for the usual price. If the last Sand is stolen you can't rewind until you get it back.
 - **Weakened** wears off on its own, and Rally removes it at once.
 
+### Old Grumhold, the Troll King
+
+He waits on floor 15, in one big hall with six burning braziers. His numbers don't grow with the floor.
+
+| Health | Attack | Defense | Speed | Healing | XP |
+|---|---|---|---|---|---|
+| 150 | 8 to 10, swing 150% | 20 | 7, then 9 | 7 a turn | 200 |
+
+| Move | What it does |
+|---|---|
+| **Club slam** | He marks four tiles in front of him and strikes them on the second turn after, for 250% of his attack minus your Defense. Dodge and shields don't help, only stepping out. Freezing him in time stops it. Ready again after 7 turns |
+| **Boulder** | The spell, thrown from up to 7 tiles away. It knocks you back |
+| **Rage** | At half health he gets 30% faster. Every 8 turns he also smashes a brazier near him, which puts it out |
+
+- **Braziers:** walk into one to kick it over. The coals spill in a half circle on the far side and stay for 4 turns. Each brazier works once.
+- **Coals** burn everyone in them for 3 more turns: Grumhold for 4 a turn, you for 3, less with fire resistance. They also stop his healing for 12 turns.
+- **Boss rules:** no rewinding, no peeking and no resting once he has noticed you, and you can't rewind to before the fight afterwards. If you leave the floor he heals fully and the braziers burn again.
+- Stuns, freezes, slows and fear last half as long on him.
+- His perk comes when the Crypts exist.
+
 ### Before they notice you
 
 Every monster is busy with something until it notices you. A pack or party shares one activity.
@@ -781,22 +801,43 @@ Every monster is busy with something until it notices you. A pack or party share
 
 Floors favour variety over numbers. The early ones are small and mixed, and real crowds are saved for later branches.
 
-| Floor | Monsters | First-draw chances | Packs and rare monsters |
-|---|---|---|---|
-| 1 | 9 | Giant Rat 45%, Goblin 36%, Goblin Archer 18% | – |
-| 2 | 11 | Giant Rat 40%, Goblin 40%, Goblin Archer 20% | Goblin Pickpocket 35% |
-| 3 | 13 | Giant Rat 30%, Goblin 40%, Goblin Archer 20%, Bog Witch 10% | Deathadder 35%, Goblin patrol 35%, Goblin Pickpocket 40% |
-| 4 | 15 | Giant Rat 23%, Goblin 31%, Goblin Archer 15%, Bog Witch 8%, Ash Cultist 15%, Cult Pyromancer 8% | Deathadder 35%, Dog pack 30%, Goblin patrol 40%, Goblin Pickpocket 40% |
-| 5 | 17 | Goblin 31%, Goblin Archer 8%, Ash Cultist 23%, Cult Pyromancer 8%, Bog Witch 8%, Skeleton 8%, Orc 15% | Deathadder 35%, Hunter with 2 dogs 25%, Goblin patrol 35%, Goblin Pickpocket 40% |
-| 6 | 19 | Goblin 21%, Orc 21%, Ash Cultist 21%, Skeleton 14%, Cult Pyromancer 7%, Bog Witch 7%, Frost Shaman 7% | Deathadder 40%, Hunter with 2 dogs 30%, Dog pack 25%, Orc warband 35%, Goblin patrol 25%, Goblin Pickpocket 35% |
-| 7 | 22 | Goblin 12%, Orc 19%, Ash Cultist 25%, Skeleton 19%, Cult Pyromancer 6%, Bog Witch 6%, Frost Shaman 6%, Storm Caller 6% | Deathadder 40%, Hunter with 2 dogs 35%, Orc warband 40%, Goblin patrol 20%, Goblin Pickpocket 30% |
-| 8 | 25 | Orc 25%, Ash Cultist 25%, Skeleton 19%, Cult Pyromancer 12%, Bog Witch 6%, Frost Shaman 6%, Storm Caller 6% | Deathadder 40%, Hunter with 2 dogs 35%, Dog pack 30%, Coven 25%, Large orc warband 35%, Troll 50%, Goblin Pickpocket 25% |
-| 9 | 28 | Orc 24%, Ash Cultist 24%, Skeleton 24%, Cult Pyromancer 6%, Frost Shaman 12%, Storm Caller 12% | Deathadder 50%, Hunter with 2 dogs 45%, Dog pack 25%, Coven 30%, Large orc warband 40%, Troll 75% |
-| 10 | 31 | Orc 22%, Ash Cultist 22%, Skeleton 22%, Cult Pyromancer 11%, Frost Shaman 11%, Storm Caller 11% | Deathadder 50%, Hunter with 2 dogs 55%, Dog pack 35%, Coven 35%, Large orc warband 50%, Troll 90%, Troll 40% |
+| Floor | Monsters | First-draw chances of ordinary monsters |
+|---|---|---|
+| 1 | 8 | Giant Rat 45%, Goblin 36%, Goblin Archer 18% |
+| 2 | 9 | Giant Rat 40%, Goblin 40%, Goblin Archer 20% |
+| 3 | 11 | Giant Rat 33%, Goblin 44%, Goblin Archer 22% |
+| 4 | 14 | Giant Rat 30%, Goblin 40%, Goblin Archer 20%, Goblin Shieldbearer 10% |
+| 5 | 15 | Giant Rat 15%, Goblin 31%, Goblin Archer 15%, Goblin Shieldbearer 8%, Skeleton 23%, Bog Witch 8% |
+| 6 | 16 | Goblin 31%, Goblin Archer 15%, Goblin Shieldbearer 8%, Skeleton 23%, Orc 15%, Bog Witch 8% |
+| 7 | 18 | Goblin 23%, Goblin Archer 15%, Goblin Shieldbearer 8%, Skeleton 23%, Orc 23%, Bog Witch 8% |
+| 8 | 19 | Goblin 21%, Goblin Archer 14%, Goblin Shieldbearer 7%, Skeleton 29%, Orc 21%, Bog Witch 7% |
+| 9 | 21 | Goblin 14%, Goblin Archer 14%, Goblin Shieldbearer 7%, Skeleton 29%, Orc 29%, Bog Witch 7% |
+| 10 | 22 | Goblin 13%, Goblin Archer 13%, Goblin Shieldbearer 7%, Skeleton 27%, Orc 27%, Bog Witch 13% |
+| 11 | 25 | Goblin 7%, Goblin Archer 13%, Goblin Shieldbearer 7%, Skeleton 27%, Orc 33%, Bog Witch 13% |
+| 12 | 25 | Goblin Archer 13%, Goblin Shieldbearer 7%, Skeleton 33%, Orc 33%, Bog Witch 13% |
+| 13 | 26 | Goblin Archer 13%, Goblin Shieldbearer 7%, Skeleton 33%, Orc 33%, Bog Witch 13% |
+| 14 | 29 | Goblin Archer 13%, Goblin Shieldbearer 7%, Skeleton 33%, Orc 33%, Bog Witch 13% |
+| 15 | Old Grumhold, alone in his hall | – |
 
-- **Monster count:** the number in the table, times 0.9 to 1.15 by floor size. Packs, rare monsters and guards of set-piece rooms count towards it.
+**No run repeats.** Every ordinary kind arrives on its usual floor, one floor earlier or one later, decided once per run.
+
+**Special monsters** follow no schedule. Each floor makes 4 draws, and each draw has a chance of (0.25 + 0.13 x (Floor - 1)) / 4 to bring one. Depth only shifts the odds. The same special never comes twice on one floor.
+
+| Special | Floor 2 | Floor 5 | Floor 8 | Floor 12 | Floor 14 |
+|---|---|---|---|---|---|
+| Goblin Pickpocket | 12% | 16% | 19% | 22% | 24% |
+| Dog pack | 8% | 16% | 19% | 22% | 24% |
+| Goblin patrol | 8% | 16% | 19% | 22% | 24% |
+| Deathadder | never | 16% | 19% | 22% | 24% |
+| Orc warband | never | 6% | 19% | 22% | 24% |
+| Hunter with 2 dogs | never | 2% | 9% | 18% | 20% |
+| Troll | never | 1% | 3% | 28% | 31% |
+
+The last four never appear on floors 1 to 4.
+
+- **Monster count:** the number in the table, times 0.9 to 1.15 by floor size. Special monsters and guards of set-piece rooms count towards it.
 - **Variety:** each monster already on the floor makes its kind less likely to be drawn again.
-- **Packs:** a dog pack is 3 dogs. A goblin patrol is a Shieldbearer and 2 archers. An orc warband is a Drummer with 2 orcs, or 3 in a large one. A coven is a Pyromancer, a Frost Shaman and a Storm Caller.
+- **Packs:** a dog pack is 3 dogs. A goblin patrol is a Shieldbearer and 2 archers. An orc warband is a Drummer with 2 orcs, or 3 in a large one, which gets more likely below floor 7.
 - **Placement:** monsters start at least 12 steps from where you arrive.
 - **On the ground:** 2 pieces of gear and 3 consumables per floor, plus a 60% chance for each treasure spot in set-piece rooms.
 - **From monsters:** 6.5% chance of gear, otherwise 10.5% chance of a consumable.
@@ -805,9 +846,9 @@ Floors favour variety over numbers. The early ones are small and mixed, and real
 
 **Level styles:** more than half of all floors are mosaics of several regions: caves, chambers, pillar halls, ruins, cells, rings and small maze courts. The rest use a classic layout with 2 to 4 patches of other terrain. Every floor also gets 2 to 5 extra links, so there is usually more than one way round.
 
-**Music:** it grows darker in four stages as you near a biome's last floor. In the Ashen Halls the stages are floors 1-3, 4-6, 7-9 and 10.
+**Music:** it grows darker in four stages as you near a biome's last floor. In the Dungeon the stages are floors 1-5, 6-10, 11-14 and 15.
 
-**Light:** torches, embers, stairs and spells light the halls, and every floor is a little darker and redder than the one above it. Light is only decoration. It does not change what you see, your Stealth or what monsters notice.
+**Light:** torches, stairs and spells light the halls, and every floor is a little darker than the one above it. Light is only decoration. It does not change what you see, your Stealth or what monsters notice.
 
 ## 16. Items
 

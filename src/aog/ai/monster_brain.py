@@ -23,17 +23,21 @@ from aog.ai.behaviours.helper_behaviour import HelperBehaviour
 from aog.ai.behaviours.protector_behaviour import ProtectorBehaviour
 from aog.ai.behaviours.shooter_behaviour import ShooterBehaviour
 from aog.ai.behaviours.thief_behaviour import ThiefBehaviour
+from aog.ai.behaviours.troll_king_behaviour import TrollKingBehaviour
 from aog.ai.chase_ai import ChaseAi
 from aog.ai.monster_caster_protocol import MonsterCasterProtocol
-from aog.content.constants import CALLER, COWARD, HELPER, PROTECTOR, SHOOTER, THIEF
+from aog.content.constants import CALLER, COWARD, HELPER, PROTECTOR, SHOOTER, THIEF, TROLL_KING
 from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.combat_system import CombatSystem
+from aog.systems.zones.zone_system import ZoneSystem
 
 
 class MonsterBrain(BaseMonsterAi):
-    def __init__(self, combat: CombatSystem, caster: MonsterCasterProtocol) -> None:
+    def __init__(
+        self, combat: CombatSystem, caster: MonsterCasterProtocol, zones: ZoneSystem
+    ) -> None:
         self._chase = ChaseAi(combat, caster)
         self._behaviours: dict[str, BaseBehaviour] = {
             SHOOTER: ShooterBehaviour(caster),
@@ -42,6 +46,7 @@ class MonsterBrain(BaseMonsterAi):
             PROTECTOR: ProtectorBehaviour(),
             HELPER: HelperBehaviour(),
             THIEF: ThiefBehaviour(combat),
+            TROLL_KING: TrollKingBehaviour(zones),
         }
 
     def act(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:

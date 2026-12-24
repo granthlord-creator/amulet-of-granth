@@ -41,6 +41,7 @@ MONSTER_ATTACKS: dict[str, SoundCue] = {
     "orc": SoundCue.HIT_AXE,
     "orc_drummer": SoundCue.HIT_BLUNT,
     "troll": SoundCue.HIT_BLUNT,
+    "grumhold": SoundCue.HIT_BLUNT,
     "frost_wraith": SoundCue.HIT_SPECTRAL,
     "goblin_archer": SoundCue.HIT_BLADE,
     "bog_witch": SoundCue.HIT_BLUNT,

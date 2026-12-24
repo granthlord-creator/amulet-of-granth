@@ -19,7 +19,9 @@ from aog.concurrency.seeded_rng import derive_rng
 from aog.content.content_registry import ContentRegistry
 from aog.ecs.floor_state import FloorState
 from aog.factories.champion_promoter import ChampionPromoter
+from aog.factories.encounter_planner import EncounterPlanner
 from aog.factories.floor_populator import FloorPopulator
+from aog.factories.monster_factory import MonsterFactory
 from aog.factories.pastime_assigner import PastimeAssigner
 from aog.world.generators.level_generator import LevelGenerator
 
@@ -36,6 +38,8 @@ class DungeonFactory:
         self._levels = levels
         self._populator = populator
         self._pastimes = pastimes
+        self._monsters = MonsterFactory(content)
+        self._encounters = EncounterPlanner(content)
         self._champions = ChampionPromoter(content)
 
     def build_biome(self, seed: int, biome_key: str, existing: set[int]) -> dict[int, FloorState]:
@@ -47,13 +51,29 @@ class DungeonFactory:
             rng = derive_rng(seed, f"floor:{number}")
             biome_index = content.biome_index(spec.biome)
             game_map = self._levels.generate(
-                rng, biome_index, number, up=number > 1, down=number < content.last_floor
+                rng,
+                biome_index,
+                number,
+                up=number > 1,
+                down=number < content.last_floor,
+                layout=spec.layout or None,
             )
             biome = content.biomes[biome_index]
             style = game_map.theme or game_map.layout
             floor_state = FloorState(game_map, biome.layout_names.get(style, biome.name))
-            groups = self._populator.populate(floor_state, number, spec, rng)
+            built[number] = floor_state
+            if spec.boss:
+                throne = game_map.monster_spots[0]
+                floor_state.monsters.append(self._monsters.create(spec.boss, number, throne, 1))
+                continue
+            groups = self._populator.populate(
+                floor_state,
+                number,
+                spec.size,
+                self._encounters.ordinary(seed, number),
+                self._encounters.specials(number, derive_rng(seed, f"specials:{number}")),
+                rng,
+            )
             self._champions.promote(groups, number, derive_rng(seed, f"champions:{number}"))
             self._pastimes.assign(floor_state, groups, derive_rng(seed, f"pastimes:{number}"))
-            built[number] = floor_state
         return built

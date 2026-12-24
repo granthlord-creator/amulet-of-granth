@@ -64,10 +64,11 @@ class TilePainter:
             pygame.draw.circle(o, (40, 100, 40), (8, 7), 6)
             pygame.draw.circle(o, (70, 140, 60), (6, 5), 3)
         elif style == "pillar":
-            pygame.draw.rect(o, (120, 105, 100), (4, 2, 8, 13))
-            pygame.draw.rect(o, (160, 145, 140), (3, 1, 10, 2))
-            pygame.draw.rect(o, (160, 145, 140), (3, 14, 10, 2))
-            pygame.draw.line(o, (95, 80, 75), (7, 3), (7, 13))
+            stone = self._content.biomes[biome_index].wall
+            pygame.draw.rect(o, shade(stone, 1.25), (4, 2, 8, 13))
+            pygame.draw.rect(o, shade(stone, 1.6), (3, 1, 10, 2))
+            pygame.draw.rect(o, shade(stone, 1.6), (3, 14, 10, 2))
+            pygame.draw.line(o, shade(stone, 0.95), (7, 3), (7, 13))
         elif style == "crystal":
             pygame.draw.polygon(o, (120, 200, 240), [(8, 0), (12, 6), (10, 15), (5, 15), (3, 6)])
             pygame.draw.polygon(o, (200, 240, 255), [(8, 1), (9, 7), (7, 13), (5, 7)])

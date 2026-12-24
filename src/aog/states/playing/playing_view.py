@@ -35,6 +35,7 @@ from aog.timeline.peek_service import PeekService
 from aog.ui.character_summary_panel import CharacterSummaryPanel
 from aog.ui.constants import HUD_PLATES, MINIMAP_PLATE
 from aog.ui.base_card_overlay import BaseCardOverlay
+from aog.ui.boss_bar_panel import BossBarPanel
 from aog.ui.context_prompt import ContextPrompt
 from aog.ui.end_screen_overlay import EndScreenOverlay
 from aog.ui.help_overlay import HelpOverlay
@@ -98,6 +99,7 @@ class PlayingView:
         self._large_map = LargeMapOverlay(theme)
         self._map_hover = MapHoverPanel(tooltip)
         self._turns = TurnClock(theme)
+        self._boss_bar = BossBarPanel(theme)
         self._notices = NoticeStack(theme)
         self._prompt = ContextPrompt(theme)
         self._end = EndScreenOverlay(theme)
@@ -244,6 +246,7 @@ class PlayingView:
         self._log.draw(screen, hud.world)
         self._hotbar.draw(screen, hud, mouse)
         self._prompt.draw(screen, hud, self._hotbar.top)
+        self._boss_bar.draw(screen, hud)
         self._notices.draw(screen, hud)
         self._hotbar.draw_hint(screen, hud, mouse)
         if controller.inventory_open:

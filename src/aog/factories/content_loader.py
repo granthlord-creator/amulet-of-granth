@@ -25,11 +25,12 @@ from aog.content.argument_script import ArgumentScript
 from aog.content.biome_template import BiomeTemplate, LayoutChoice
 from aog.content.content_registry import ContentRegistry
 from aog.content.element_template import ElementTemplate
-from aog.content.floor_spec import FloorSpec, RareSpawn, WeightedKey
+from aog.content.floor_spec import FloorSpec, WeightedKey
 from aog.content.item_template import ItemTemplate
 from aog.content.light_template import LightTemplate
 from aog.content.monster_template import MonsterTemplate
 from aog.content.progression_rules import ProgressionRules
+from aog.content.special_spawns import SpecialSpawn, SpecialTable
 from aog.content.vault_template import VaultTemplate
 from aog.factories.champion_content_loader import ChampionContentLoader
 from aog.factories.character_content_loader import CharacterContentLoader
@@ -90,6 +91,7 @@ class ContentLoader:
                 for r in self._read("vaults.json")
             },
             floors=tuple(self._load_floor(r) for r in floors_data["floors"]),
+            specials=self._load_specials(floors_data["specials"]),
             groups={k: tuple(v) for k, v in floors_data["groups"].items()},
             fixed_loot=dict(floors_data["fixed_loot"]),
             consumables_per_floor=floors_data["consumables_per_floor"],
@@ -130,8 +132,14 @@ class ContentLoader:
             record["biome"],
             record["size"],
             tuple(WeightedKey(m["key"], m["weight"]) for m in record["monsters"]),
-            tuple(RareSpawn(m["key"], m["chance"]) for m in record["rare"]),
+            record.get("layout", ""),
+            record.get("boss", ""),
         )
+
+    @staticmethod
+    def _load_specials(record: dict[str, Any]) -> SpecialTable:
+        spawns = tuple(SpecialSpawn(**s) for s in record["spawns"])
+        return SpecialTable(**{**record, "spawns": spawns})
 
     def _load_appearances(self) -> AppearanceTables:
         r = self._read("appearances.json")

@@ -24,6 +24,7 @@ from aog.world.generators.hall_layout_generator import HallLayoutGenerator
 from aog.world.generators.mosaic_layout_generator import MosaicLayoutGenerator
 from aog.world.generators.roguey_layout_generator import RogueyLayoutGenerator
 from aog.world.generators.rooms_layout_generator import RoomsLayoutGenerator
+from aog.world.generators.throne_hall_layout_generator import ThroneHallLayoutGenerator
 from aog.world.generators.tunnels_layout_generator import TunnelsLayoutGenerator
 
 
@@ -39,6 +40,7 @@ class LayoutRegistry:
             CrossLayoutGenerator(),
             CityLayoutGenerator(),
             ArenaLayoutGenerator(),
+            ThroneHallLayoutGenerator(),
         ]
         self._by_name = {g.name: g for g in generators}
 

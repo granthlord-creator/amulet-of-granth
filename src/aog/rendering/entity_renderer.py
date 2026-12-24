@@ -27,6 +27,7 @@ from aog.rendering.constants import RED, TILE
 from aog.rendering.entity_visual import EntityVisual
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 from aog.rendering.visual_tracker import VisualTracker
+from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.stats_system import StatsSystem
 
 HEALTH_BACK = (40, 0, 0)
@@ -116,7 +117,7 @@ class EntityRenderer:
             if not world.visible[entity.position.x, entity.position.y]:
                 continue
             max_hp = self._stats.max_hp(entity)
-            if entity.health.hp < max_hp:
+            if entity.health.hp < max_hp and not BossRules.is_boss(entity):
                 px = visual.px * TILE + offset[0] + visual.ox
                 py = visual.py * TILE + offset[1] + visual.oy + math.sin(clock * 4 + eid) * 1.2
                 pygame.draw.rect(screen, HEALTH_BACK, (px + 4, py - 4, TILE - 8, 4))
