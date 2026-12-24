@@ -26,6 +26,7 @@ DUO_UNLOCK_KNOWN = 2
 MONSTER_COOLDOWN_PREFIX = "cd_"
 MISSILE_PAYLOAD = "spell_missile"
 ZONE_EFFECT = "spell_zone"
+ARROW_STYLE = "arrow"
 BOW_WORD = "bow"
 CROSSBOW_WORD = "crossbow"
 SCHOOL_ELEMENTS: dict[str, str] = {

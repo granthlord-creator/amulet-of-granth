@@ -18,6 +18,7 @@ from __future__ import annotations
 import numpy as np
 import pygame
 
+from aog.content.constants import ARGUING, PATROLLING, SLEEPING, WORKING
 from aog.ecs.world import World
 from aog.rendering.camera import Camera
 from aog.rendering.constants import TILE
@@ -33,6 +34,13 @@ from aog.world.tile_type import TileType
 STAIR_LABELS = {
     TileType.STAIRS_DOWN: "Stairs down (stand on them and press Enter)",
     TileType.STAIRS_UP: "Stairs up (stand on them and press Enter)",
+}
+
+PASTIME_LINES = {
+    SLEEPING: "Asleep. Loud fights nearby will wake it",
+    PATROLLING: "On patrol",
+    WORKING: "Busy. It can't see behind its back",
+    ARGUING: "Arguing, and not paying much attention",
 }
 
 
@@ -75,11 +83,6 @@ class HoverInspector:
     @staticmethod
     def _monster_lines(world: World, rules: GameRules, eid: int) -> list[Line]:
         monster = world.entity(eid)
-        if monster.awareness.lurking:
-            return [
-                ("Something is hiding here", LOSS),
-                ("It strikes when you come close, unless you strike first", GREY),
-            ]
         template = rules.content.monsters[monster.monster.kind]
         lines: list[Line] = [
             (monster.name, LOSS if template.desc else WHITE),
@@ -97,6 +100,9 @@ class HoverInspector:
         elif monster.awareness.aware:
             lines.append(("It has noticed you", LOSS))
         else:
+            doing = PASTIME_LINES.get(monster.monster.pastime.kind)
+            if doing:
+                lines.append((doing, GAIN))
             chance = round(rules.stealth.notice_chance(world, monster))
             lines.append((f"Unaware of you: {chance}% to notice this turn", GAIN))
             if monster.awareness.suspicion:

@@ -118,7 +118,6 @@ class AfflictionSystem:
                 return
             entry = dots[kind]
             target.health.hp -= entry[POWER]
-            target.awareness.lurking = False
             events.append(DamageTickedEvent(target.eid, entry[POWER], kind))
             entry[TURNS] -= 1
             if entry[TURNS] <= 0:

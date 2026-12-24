@@ -24,6 +24,7 @@ from aog.events.entity_healed_event import EntityHealedEvent
 from aog.events.monster_called_event import MonsterCalledEvent
 from aog.events.monster_calling_event import MonsterCallingEvent
 from aog.events.monster_noticed_event import MonsterNoticedEvent
+from aog.events.monster_spoke_event import MonsterSpokeEvent
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.rendering.constants import CYAN, GOLD, GREEN, GREY, PURPLE, RED, WHITE
 from aog.systems.constants import BUFFS
@@ -80,6 +81,7 @@ class StatusFeedback:
             bus.subscribe(MonsterNoticedEvent, self.on_notice),
             bus.subscribe(MonsterCallingEvent, self.on_calling),
             bus.subscribe(MonsterCalledEvent, self.on_called),
+            bus.subscribe(MonsterSpokeEvent, self.on_spoke),
         ]
 
     def on_tick(self, event: DamageTickedEvent) -> None:
@@ -114,3 +116,7 @@ class StatusFeedback:
     def on_called(self, event: MonsterCalledEvent) -> None:
         cx, cy = self._c.center(event.eid)
         self._c.effects.text(cx, cy - 36, "WOOF!", RED, 34, 1.0)
+
+    def on_spoke(self, event: MonsterSpokeEvent) -> None:
+        cx, cy = self._c.center(event.eid)
+        self._c.effects.text(cx, cy - 30, event.text, WHITE, 22, 2.2)

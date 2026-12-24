@@ -1,11 +1,11 @@
 # Enemy design
 
-The plan for enemy variety and elites. Step 1's behaviours for today's monsters are built (see section 14 of [GAME_GUIDE.md](GAME_GUIDE.md)). The rest is not in the game yet.
+The plan for enemy variety and elites. Steps 1 and 2, the behaviours and the life before the fight, are built for today's monsters (see section 14 of [GAME_GUIDE.md](GAME_GUIDE.md)). The rest is not in the game yet.
 
 - **Decided** means Kemal chose it.
 - *Proposal* means Claude suggested it. Change or cross out anything.
 
-Rusher, Shooter, Coward, Caller and Ambusher are in the game. Protector, Helper and Thief arrive with the monsters that need them. Until monsters notice you, they still stand still.
+Rusher, Shooter, Coward and Caller are in the game. **Decided:** the Deathadder no longer hides. Its hiding was built, tried and removed because it looked silly, so nothing in the game is an Ambusher now. Protector, Helper and Thief arrive with the monsters that need them.
 
 ## 1. Behaviours
 
@@ -32,14 +32,16 @@ Rusher, Shooter, Coward, Caller and Ambusher are in the game. Protector, Helper 
 
 ## 2. Life before the fight
 
-**Decided:** monsters that haven't noticed you do something: sleep, patrol, eat or argue. *Proposal:* what that means for stealth.
+**Decided:** monsters that haven't noticed you do something: sleep, patrol, eat or argue. What that means for stealth is decided too:
 
 | State | Effect |
 |---|---|
 | **Sleeping** | Notices you half as easily, until a loud noise |
 | **Patrolling** | Walks a route between rooms, so waiting in the dark pays off |
 | **Eating or working** | Looks one way only. Its back is safe |
-| **Arguing** | Two monsters watch each other instead of the room. You can read what they say |
+| **Arguing** | Two monsters watch each other instead of the room. You can read what they say. They notice you half as easily |
+
+**Decided:** melee hits and damaging spells are loud and wake sleepers within 5 tiles. Bows and backstabs are quiet. A woken sleeper attacks at once. About 30% sleep, 25% patrol, 25% eat or work, 10% argue and 10% stand guard.
 
 ## 3. Packs
 
@@ -67,7 +69,7 @@ Rusher, Shooter, Coward, Caller and Ambusher are in the game. Protector, Helper 
 | | Goblin Pickpocket (new) | Thief | At most one per floor |
 | | Skeleton | Rusher | Slow, never flees |
 | | Hunting Dog | Rusher, Caller | Barks when it sees you |
-| | Deathadder | Ambusher | |
+| | Deathadder | Rusher | Fast, its poison stacks |
 | | Bog Witch | Shooter | |
 | | The Hunter | Rusher | |
 | | Orc (new) | Rusher | |
@@ -135,7 +137,7 @@ Beasts can't wear gear. They have swallowed it instead.
 *Proposal*
 
 1. **Done.** Behaviours for today's monsters
-2. Life before the fight
+2. **Done.** Life before the fight
 3. New Dungeon monsters (Shieldbearer, Pickpocket, Orc, Drummer, Troll) and packs
 4. Champions and their powers
 5. New monsters for the other branches, together with their branch

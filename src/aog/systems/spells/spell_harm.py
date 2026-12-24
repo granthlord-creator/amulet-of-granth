@@ -23,7 +23,9 @@ from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.combat_system import CombatSystem
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.fov_system import FovSystem
+from aog.systems.noise_system import NoiseSystem
 from aog.systems.spells.constants import (
+    ARROW_STYLE,
     MONSTER_SCALE_PER_FLOOR,
     SCALE_BASE,
     SCHOOL_ELEMENTS,
@@ -65,8 +67,9 @@ class SpellHarm:
         world, caster = ctx.world, ctx.caster
         if not victim.alive or amount <= 0:
             return 0
+        loud = ctx.template.style != ARROW_STYLE
         if caster.is_player and not victim.is_player:
-            dealt = self.combat.spell_hit(world, caster, victim, amount, ctx.events)
+            dealt = self.combat.spell_hit(world, caster, victim, amount, ctx.events, loud)
             spell = f"{EchoRules.owner(caster)} {ctx.template.name}"
             world.log(f"{spell} hits the {victim.name} for {dealt}.", heard=True)
         else:
@@ -77,6 +80,8 @@ class SpellHarm:
                 return 0
             dealt = self.afflictions.harm(world, caster, victim, amount, ctx.events)
             world.log(f"{spell} hits {who} for {dealt}.", heard=True)
+            if loud:
+                NoiseSystem.ring(world, victim.position.point, ctx.events)
         ctx.dealt += dealt
         return dealt
 

@@ -28,16 +28,7 @@ from aog.ecs.world import World
 class AutoExploreStrategy:
     @staticmethod
     def visible_monsters(world: World) -> list[Entity]:
-        return [m for m in world.monsters() if world.spotted(m)]
-
-    @staticmethod
-    def visible_hints(world: World) -> set[tuple[int, int]]:
-        """Floor and id of every hidden monster whose hint is in view."""
-        return {
-            (world.floor, m.eid)
-            for m in world.monsters()
-            if m.awareness.lurking and world.is_visible(*m.position.point)
-        }
+        return [m for m in world.monsters() if world.visible[m.position.x, m.position.y]]
 
     def decide(self, world: World, explored: np.ndarray, ignore_items: set[Point]) -> AutoDecision:
         here = world.player.position.point

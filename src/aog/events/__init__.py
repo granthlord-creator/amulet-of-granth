@@ -45,6 +45,7 @@ from aog.events.loot_dropped_event import LootDroppedEvent
 from aog.events.monster_called_event import MonsterCalledEvent
 from aog.events.monster_calling_event import MonsterCallingEvent
 from aog.events.monster_noticed_event import MonsterNoticedEvent
+from aog.events.monster_spoke_event import MonsterSpokeEvent
 from aog.events.noise_shrieked_event import NoiseShriekedEvent
 from aog.events.notice_raised_event import NoticeRaisedEvent
 from aog.events.player_waited_event import PlayerWaitedEvent
@@ -83,6 +84,7 @@ __all__ = [
     "MonsterCalledEvent",
     "MonsterCallingEvent",
     "MonsterNoticedEvent",
+    "MonsterSpokeEvent",
     "NoiseShriekedEvent",
     "NoticeRaisedEvent",
     "PlayerWaitedEvent",

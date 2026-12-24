@@ -10,7 +10,7 @@ Purpose:
 Description:
     Real floors from the shared GameKit are furnished and lit on plain surfaces.
     Brightness is read back from single pixels of an evenly coloured picture.
-    Hidden, lurking and unseen things are checked to give off no light at all.
+    Things out of sight are checked to give off no light at all.
 """
 
 from __future__ import annotations
@@ -139,14 +139,11 @@ def test_walls_throw_shadows():
     assert free.get_at(behind)[0] > 0 and blocked.get_at(behind)[0] == 0
 
 
-def test_hidden_things_give_no_light_away(kit):
+def test_unseen_things_give_no_light_away(kit):
     world = kit.open_field(kit.world(2))
     world.floor_items.clear()
     x, y = world.player.position.point
     alone = len(moving_lights(world, kit.content))
-    snake = kit.place(world, "deathadder", (x + 2, y))
-    snake.awareness.lurking = True
-    snake.status.dots["burn"] = [3, 3]
     far = kit.place(world, "cultist", (x + 15, y))
     far.status.dots["burn"] = [3, 3]
     world.floor_items[(x + 15, y + 1)] = "potion_healing"
@@ -155,7 +152,8 @@ def test_hidden_things_give_no_light_away(kit):
     effects = EffectsLayer(random.Random(1))
     effects.flash((x + 15) * TILE, y * TILE, (90, 90, 90))
     assert len(moving_lights(world, kit.content, effects)) == alone
-    snake.awareness.lurking = False
+    snake = kit.place(world, "deathadder", (x + 2, y))
+    snake.status.dots["burn"] = [3, 3]
     assert len(moving_lights(world, kit.content, effects)) == alone + 1
 
 

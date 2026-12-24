@@ -693,14 +693,30 @@ Rime Wolves and Frost Wraiths exist in the data but don't appear on any floor ye
 
 | Behaviour | Monsters | What it does |
 |---|---|---|
-| **Rusher** | Skeleton, Ash Cultist, The Hunter | Comes straight at you |
+| **Rusher** | Skeleton, Ash Cultist, Deathadder, The Hunter | Comes straight at you |
 | **Shooter** | Goblin Archer, Bog Witch, Cult Pyromancer, Frost Shaman, Storm Caller | Comes no closer than 4 tiles. Within 3 tiles it steps back every second action, at most 4 times, and then stands its ground. The Frost Shaman never steps back |
 | **Coward** | Goblin, Giant Rat | At 30% health or less it runs, once, for up to 10 actions. If it reaches a friend who hasn't noticed you, up to 2 of them come for you. Rats stay brave while three are together |
 | **Caller** | Hunting Dog, Rime Wolf | Warns for one action, then wakes everything within 8 tiles. Only calls when someone nearby is still unaware |
-| **Ambusher** | Deathadder | Hides under stones with its tail showing. Strikes at once when you stand next to it. At 2 tiles your Stealth decides |
 
 - **Stopping a call:** kill, stun, freeze or frighten the caller during its warning. It doesn't try again. If you Vanish or take the stairs instead, it warns afresh the next time it sees you.
-- **Hidden monsters** can be hit first, and count as unaware for a backstab. Burning, poison and other lingering damage drives them out. Auto-explore and walking stop once when a hint comes into view. Abilities that pick their own target ignore them.
+
+### Before they notice you
+
+Every monster is busy with something until it notices you. A pack or party shares one activity.
+
+| Activity | Share | What it means for you | Sign |
+|---|---|---|---|
+| **Sleeping** | 30% | Its perception is halved. Loud noises wake it | Letters Z |
+| **Patrolling** | 25% | Walks between two places at half speed, and rests at each end | Closed eye |
+| **Working or eating** | 25% | Can't see anything behind its back | Closed eye, arrow for its gaze |
+| **Arguing** | 10% | Two monsters with halved perception. You can overhear them | Closed eye, speech |
+| **On guard** | 10% | Stands still and watches | Closed eye |
+
+- The shares are for monsters that can do everything. Beasts and The Hunter never argue, and undead only patrol or stand guard. Vault guards don't wander off.
+- **Loud noises:** melee hits by you or a monster, and damaging spells. They wake every sleeper within 5 tiles, walls or not, and it attacks at once. A bark wakes everything within 8 tiles.
+- **Quiet:** backstabs, and anything shot from a bow or crossbow. Explosive ammunition is still loud.
+- Burning, poison and bleeding also end a sleep, but the monster doesn't know where you are.
+- A monster that loses track of you stands guard from then on.
 
 ## 15. Floors and loot
 

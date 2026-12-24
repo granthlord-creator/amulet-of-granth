@@ -60,7 +60,7 @@ class WorldFingerprint:
     def _brain(e: Entity) -> tuple:
         if e.monster is None:
             return ()
-        brain = e.monster.brain
+        brain, pastime = e.monster.brain, e.monster.pastime
         return (
             brain.backed_off,
             brain.retreats,
@@ -68,6 +68,15 @@ class WorldFingerprint:
             brain.flee_turns,
             brain.called,
             brain.calling_since,
+            pastime.kind,
+            pastime.facing,
+            pastime.step,
+            pastime.heading,
+            pastime.waits,
+            pastime.partner,
+            pastime.script,
+            pastime.line,
+            pastime.quiet,
         )
 
     @staticmethod
@@ -100,7 +109,6 @@ class WorldFingerprint:
             e.health.leech,
             e.awareness.last_seen,
             e.awareness.suspicion,
-            e.awareness.lurking,
             WorldFingerprint._brain(e),
             tuple(sorted(status.buffs.items())),
             tuple(sorted((k, tuple(v)) for k, v in status.dots.items())),

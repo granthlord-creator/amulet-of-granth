@@ -20,10 +20,10 @@ import math
 
 import pygame
 
+from aog.content.constants import SLEEPING
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.rendering.constants import RED, TILE
-from aog.rendering.lurk_hint_renderer import LurkHintRenderer
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 from aog.rendering.visual_tracker import VisualTracker
 from aog.systems.stats_system import StatsSystem
@@ -71,13 +71,9 @@ class EntityRenderer:
             is_hero = entity.is_player and not entity.is_echo
             if not is_hero and not world.visible[entity.position.x, entity.position.y]:
                 continue
-            if entity.awareness.lurking:
-                color = world.content.monsters[entity.monster.kind].blood
-                spot = (visual.px * TILE + ox, visual.py * TILE + oy)
-                LurkHintRenderer.draw(screen, *spot, color, clock)
-                continue
             sprite, white = self.sprites_for(world, entity)
-            bob = math.sin(clock * 4 + eid) * 1.2
+            asleep = entity.monster is not None and entity.monster.pastime.kind == SLEEPING
+            bob = 0.0 if asleep else math.sin(clock * 4 + eid) * 1.2
             px = visual.px * TILE + ox + visual.ox
             py = visual.py * TILE + oy + visual.oy + bob
             pygame.draw.ellipse(screen, (0, 0, 0), (px + 6, py + TILE - 7, TILE - 12, 6))
@@ -97,7 +93,7 @@ class EntityRenderer:
         """Health bars come after the light, so they are easy to read in the dark."""
         for eid, visual in visuals.by_depth():
             entity = world.entity(eid)
-            if entity.is_player and not entity.is_echo or entity.awareness.lurking:
+            if entity.is_player and not entity.is_echo:
                 continue
             if not world.visible[entity.position.x, entity.position.y]:
                 continue

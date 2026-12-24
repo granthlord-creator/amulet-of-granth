@@ -9,12 +9,13 @@ Purpose:
 
 Description:
     StealthSystem is called by TimeSystem once per world turn for every unaware monster.
-    The chance is perception times visibility and distance, plus the suspicion built up so far.
+    The chance is perception times visibility and distance, plus suspicion, and pastimes lower it.
     The hover tooltip asks for the same chance, and rolls use the world's own seeded stream.
 """
 
 from __future__ import annotations
 
+from aog.content.constants import ARGUING, SLEEPING, WORKING
 from aog.content.content_registry import ContentRegistry
 from aog.core.base_event import BaseEvent
 from aog.ecs.base_system import BaseSystem
@@ -23,6 +24,7 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.monster_noticed_event import MonsterNoticedEvent
 from aog.systems.constants import (
+    DISTRACTED_PCT,
     NOTICE_FAR_PCT,
     SIGHT_RADIUS,
     STEALTH_EFFECT_PCT,
@@ -42,6 +44,8 @@ class StealthSystem(BaseSystem):
         player, position = world.player, monster.position
         if "hidden" in player.status.buffs or not world.is_visible(position.x, position.y):
             return 0.0
+        if self._looks_away(player, monster):
+            return 0.0
         perception = self._perception(monster)
         seen = 1 - self._stats.derive(player).stealth * STEALTH_EFFECT_PCT / 10_000
         steps = min(SIGHT_RADIUS, position.distance_to(player.position))
@@ -56,7 +60,21 @@ class StealthSystem(BaseSystem):
 
     def _perception(self, monster: Entity) -> int:
         assert monster.monster is not None
-        return self._content.monsters[monster.monster.kind].perception
+        perception = self._content.monsters[monster.monster.kind].perception
+        if monster.monster.pastime.kind in (SLEEPING, ARGUING):
+            return perception * DISTRACTED_PCT // 100
+        return perception
+
+    @staticmethod
+    def _looks_away(player: Entity, monster: Entity) -> bool:
+        """A busy monster looks one way only, so everything behind its back is safe."""
+        assert monster.monster is not None
+        pastime = monster.monster.pastime
+        if pastime.kind != WORKING:
+            return False
+        dx = player.position.x - monster.position.x
+        dy = player.position.y - monster.position.y
+        return dx * pastime.facing[0] + dy * pastime.facing[1] < 0
 
     def watch(self, world: World, events: list[BaseEvent]) -> None:
         """Let every unaware monster look around once."""
@@ -64,7 +82,7 @@ class StealthSystem(BaseSystem):
             return
         for monster in world.monsters():
             awareness = monster.awareness
-            if awareness.aware or awareness.lurking:
+            if awareness.aware:
                 continue
             chance = self.notice_chance(world, monster)
             if chance <= 0:

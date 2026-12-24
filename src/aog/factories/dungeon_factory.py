@@ -8,7 +8,7 @@ Purpose:
     Generated floors keep their monsters and items for the rest of the run.
 
 Description:
-    DungeonFactory combines the LevelGenerator and the FloorPopulator for each floor of the biome.
+    DungeonFactory combines the LevelGenerator, FloorPopulator and PastimeAssigner for each floor.
     Each floor's random stream is derived from the game seed and the floor number.
     The work is pure, so it runs inside the new-game job on a worker thread.
 """
@@ -19,16 +19,22 @@ from aog.concurrency.seeded_rng import derive_rng
 from aog.content.content_registry import ContentRegistry
 from aog.ecs.floor_state import FloorState
 from aog.factories.floor_populator import FloorPopulator
+from aog.factories.pastime_assigner import PastimeAssigner
 from aog.world.generators.level_generator import LevelGenerator
 
 
 class DungeonFactory:
     def __init__(
-        self, content: ContentRegistry, levels: LevelGenerator, populator: FloorPopulator
+        self,
+        content: ContentRegistry,
+        levels: LevelGenerator,
+        populator: FloorPopulator,
+        pastimes: PastimeAssigner,
     ) -> None:
         self._content = content
         self._levels = levels
         self._populator = populator
+        self._pastimes = pastimes
 
     def build_biome(self, seed: int, biome_key: str, existing: set[int]) -> dict[int, FloorState]:
         content = self._content
@@ -44,6 +50,7 @@ class DungeonFactory:
             biome = content.biomes[biome_index]
             style = game_map.theme or game_map.layout
             floor_state = FloorState(game_map, biome.layout_names.get(style, biome.name))
-            self._populator.populate(floor_state, number, spec, rng)
+            groups = self._populator.populate(floor_state, number, spec, rng)
+            self._pastimes.assign(floor_state, groups, derive_rng(seed, f"pastimes:{number}"))
             built[number] = floor_state
         return built

@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module shows at a glance which enemies can still be sneaked up on.
     It turns from blue to orange with suspicion and disappears once the player is noticed.
-    A monster about to call for others gets sound waves instead, so it can be stopped in time.
+    Sleepers show letters Z, busy ones an arrow for their gaze, and callers show sound waves.
 
 Description:
     AwarenessMarkerRenderer reads the AwarenessComponent of every visible monster.
@@ -19,6 +19,8 @@ import math
 
 import pygame
 
+from aog.content.constants import SLEEPING, WORKING
+from aog.core.types import Color, Point
 from aog.ecs.world import World
 from aog.rendering.constants import TILE
 from aog.rendering.visual_tracker import VisualTracker
@@ -48,6 +50,12 @@ class AwarenessMarkerRenderer:
                 continue
             doubt = min(1.0, monster.awareness.suspicion / FULL_SUSPICION)
             eye = tuple(round(a + (b - a) * doubt) for a, b in zip(EYE, SUSPICIOUS))
+            pastime = monster.monster.pastime
+            if pastime.kind == SLEEPING:
+                AwarenessMarkerRenderer._snore(screen, x, y, eye)
+                continue
+            if pastime.kind == WORKING:
+                AwarenessMarkerRenderer._gaze(screen, x, y + 12 + TILE // 2, pastime.facing, eye)
             for color, shift in ((SHADOW, 1), (eye, 0)):
                 lid = [(x - 6, y + shift), (x - 3, y + 3 + shift)]
                 lid += [(x + 3, y + 3 + shift), (x + 6, y + shift)]
@@ -55,6 +63,28 @@ class AwarenessMarkerRenderer:
                 for dx in (-4, 0, 4):
                     top = y + 3 + shift
                     pygame.draw.line(screen, color, (x + dx, top), (x + dx, top + 3))
+
+    @staticmethod
+    def _snore(screen: pygame.Surface, x: int, y: int, color: Color) -> None:
+        """Two rising letters Z instead of the eye: this one is asleep."""
+        for ink, shift in ((SHADOW, 1), (color, 0)):
+            for left, top, size in ((x - 7, y + 1, 5), (x + 1, y - 5, 7)):
+                right, low = left + size, top + size + shift
+                top += shift
+                z = [(left, top), (right, top), (left, low), (right, low)]
+                pygame.draw.lines(screen, ink, False, z, 2)
+
+    @staticmethod
+    def _gaze(screen: pygame.Surface, x: int, y: int, facing: Point, color: Color) -> None:
+        """A small arrowhead on the side the monster is looking at."""
+        length = math.hypot(*facing) or 1.0
+        fx, fy = facing[0] / length, facing[1] / length
+        reach = TILE * 0.62
+        for ink, shift in ((SHADOW, 1), (color, 0)):
+            tip = (x + fx * (reach + 6), y + fy * (reach + 6) + shift)
+            base = (x + fx * reach, y + fy * reach + shift)
+            sides = [(base[0] - fy * 6, base[1] + fx * 6), (base[0] + fy * 6, base[1] - fx * 6)]
+            pygame.draw.polygon(screen, ink, [tip, *sides])
 
     @staticmethod
     def _waves(screen: pygame.Surface, x: int, y: int) -> None:

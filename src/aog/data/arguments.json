@@ -1,0 +1,12 @@
+[
+  {"kinds": ["goblin", "goblin_archer"], "lines": ["You ate my rat.", "It had no name on it.", "Its name was Gerald.", "...He was delicious.", "He was my friend!", "He was a delicious friend."]},
+  {"kinds": ["goblin", "goblin_archer"], "lines": ["Your turn to feed the dogs.", "I fed them yesterday.", "You fed them Mug.", "Mug volunteered."]},
+  {"kinds": ["goblin", "goblin_archer"], "lines": ["What was that noise?", "That was me.", "What did you do?", "I'd rather not say."]},
+  {"kinds": ["goblin", "goblin_archer"], "lines": ["I could beat the Hunter.", "At what?", "Hiding from him."]},
+  {"kinds": ["cultist", "pyromancer"], "lines": ["The ash speaks to me.", "What does it say?", "Mostly coughing."]},
+  {"kinds": ["cultist", "pyromancer"], "lines": ["You wore my robe again.", "They are all the same robe.", "Mine has the good pocket.", "So that's whose lunch it was."]},
+  {"kinds": ["cultist", "pyromancer"], "lines": ["When the end comes, we rise first.", "Alphabetically?", "By rank.", "I want that in writing."]},
+  {"kinds": [], "lines": ["Did we do this yesterday?", "We do this every day.", "Then who is winning?", "Whoever is not you."]},
+  {"kinds": [], "lines": ["Someone should guard the stairs.", "Someone should.", "I meant you.", "I know what you meant."]},
+  {"kinds": [], "lines": ["I heard a hero is coming.", "Another one?", "This one is supposed to be sneaky.", "Then how did you hear them?"]}
+]

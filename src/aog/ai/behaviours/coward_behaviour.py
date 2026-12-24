@@ -79,7 +79,7 @@ class CowardBehaviour(BaseBehaviour):
 
     @staticmethod
     def _unaware(world: World) -> list[Entity]:
-        return [m for m in world.monsters() if not m.awareness.aware and not m.awareness.lurking]
+        return [m for m in world.monsters() if not m.awareness.aware]
 
     def _friend(self, world: World, monster: Entity) -> Entity | None:
         """The nearest helper that can be reached without running past the player."""

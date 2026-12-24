@@ -73,7 +73,9 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Enemies think differently.** Archers and casters keep their distance, hurt goblins and rats run for help, and hunting dogs bark to wake the floor unless you stop them during their warning.
 
-**Watch out for:** the **Deathadder**, a fast snake that hides under stones (look for its tail) and whose poison stacks with every bite, and **The Hunter**, a slow giant whose serrated blade makes you bleed a share of your max health each turn. He brings fast hunting dogs.
+**They have lives too.** Until they notice you, monsters sleep, patrol, work or argue. Slip past sleepers, stay behind a busy one's back and wait for patrols to pass, but remember that a loud fight wakes anyone sleeping nearby.
+
+**Watch out for:** the **Deathadder**, a fast snake whose poison stacks with every bite, and **The Hunter**, a slow giant whose serrated blade makes you bleed a share of your max health each turn. He brings fast hunting dogs.
 
 **It's meant to be hard.** You have little health, and good armor makes a real difference. Items are scarce.
 

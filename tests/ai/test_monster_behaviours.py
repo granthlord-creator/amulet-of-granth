@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module tests the habits that make monsters differ from each other.
-    Shooters, cowards, callers and ambushers each have one rule the player can learn and use.
+    Shooters, cowards and callers each have one rule the player can learn and use.
     It also checks that these habits rewind and replay exactly.
 
 Description:
@@ -215,39 +215,10 @@ def test_taking_the_stairs_drops_a_call(kit):
     assert not again.monster.brain.is_calling and not again.monster.brain.called
 
 
-def test_lingering_damage_drives_a_snake_out_of_hiding(kit, field):
-    snake = put(kit, field, "deathadder", 6, aware=False)
-    kit.rules.afflictions.apply_dot(snake, "burn", 1, 3, [])
-    kit.perform(field, "wait")
-    assert not snake.awareness.lurking and field.spotted(snake)
-
-
-def test_an_ambusher_hides_until_the_hero_is_close(kit, field):
+def test_a_deathadder_waits_in_plain_sight(kit, field):
     snake = put(kit, field, "deathadder", 4, aware=False)
-    assert snake.awareness.lurking
-    for _ in range(10):
-        kit.perform(field, "wait")
-    assert snake.awareness.lurking and gap(field, snake) == 4
-    assert AutoExploreStrategy.visible_monsters(field) == []
-    assert AutoExploreStrategy.visible_hints(field) == {(field.floor, snake.eid)}
-    assert AbilityTargeting.nearest_visible(field, field.player, 8) is None
-
-
-def test_an_ambusher_strikes_at_once(kit, field):
-    snake = put(kit, field, "deathadder", 2, aware=False)
-    kit.perform(field, "move", 1, 0)
-    assert not snake.awareness.lurking and snake.awareness.aware
-    assert any("strikes from hiding" in line for line in field.messages.lines)
-    assert gap(field, snake) == 1
-
-
-def test_a_hidden_hero_walks_past_and_a_blow_reveals_the_snake(kit, field):
-    snake = put(kit, field, "deathadder", 1, aware=False)
-    field.player.status.buffs["hidden"] = 9
-    kit.perform(field, "wait")
-    assert snake.awareness.lurking
-    kit.perform(field, "move", 1, 0)
-    assert not snake.awareness.lurking
+    assert AutoExploreStrategy.visible_monsters(field) == [snake]
+    assert AbilityTargeting.nearest_visible(field, field.player, 8) is snake
 
 
 @pytest.mark.parametrize("seed", range(4))

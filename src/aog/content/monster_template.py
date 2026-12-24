@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from aog.content.constants import PASTIMES
 from aog.core.types import Color
 
 NORMAL_SPEED = 10
@@ -45,3 +46,4 @@ class MonsterTemplate:
     behaviours: tuple[str, ...] = field(default=())
     retreat_range: int = 3
     brave_pack: int = 0
+    pastimes: tuple[str, ...] = field(default=PASTIMES)

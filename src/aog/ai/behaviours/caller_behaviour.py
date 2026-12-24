@@ -38,7 +38,7 @@ class CallerBehaviour(BaseBehaviour):
         near = self._in_earshot(world, monster)
         if any(m.monster is not None and m.monster.brain.is_calling for m in near):
             return False
-        if all(m.awareness.aware or m.awareness.lurking for m in near):
+        if all(m.awareness.aware for m in near):
             return False
         brain.calling_since = world.time
         monster.awareness.last_seen = world.player.position.point
@@ -53,7 +53,7 @@ class CallerBehaviour(BaseBehaviour):
         for other in self._in_earshot(world, monster):
             assert other.monster is not None
             other.monster.brain.called = True
-            if not other.awareness.aware and not other.awareness.lurking:
+            if not other.awareness.aware:
                 other.awareness.notice(seen)
                 events.append(MonsterNoticedEvent(other.eid))
         events.append(MonsterCalledEvent(monster.eid))

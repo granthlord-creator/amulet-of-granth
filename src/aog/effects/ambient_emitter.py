@@ -141,7 +141,7 @@ class AmbientEmitter:
     def _bodies(self, dt: float, world: World, visuals: VisualTracker) -> None:
         for eid, visual in visuals.visuals.items():
             entity = world.entity(eid)
-            if entity.awareness.lurking or not self._seen(world, entity.position.point):
+            if not self._seen(world, entity.position.point):
                 continue
             status = entity.status
             cx, cy = Camera.tile_center(visual.px, visual.py)

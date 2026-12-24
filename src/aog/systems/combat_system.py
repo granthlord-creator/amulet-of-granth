@@ -43,6 +43,7 @@ from aog.systems.damage_scaling import DamageScaling
 from aog.systems.death_system import DeathSystem
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.echo.echo_rules import EchoRules
+from aog.systems.noise_system import NoiseSystem
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.guard_rules import GuardRules
 from aog.systems.traits.incoming_hit_rules import IncomingHitRules
@@ -88,13 +89,21 @@ class CombatSystem(BaseSystem):
         notes = "".join(f" {note}" for note in boost.notes)
         blow = f"{EchoRules.subject(player)} the {target.name} for {total}{extra}"
         world.log(f"{blow}{' CRIT!' if crit else ''}{notes}.", heard=True)
+        if not boost.backstab:
+            NoiseSystem.ring(world, target.position.point, events)
         self.leech(player, stats, total, events)
         if target.health.hp > 0:
             self._apply_procs(target, stats.procs, events)
         self._finish(world, player, target, events)
 
     def spell_hit(
-        self, world: World, player: Entity, target: Entity, amount: int, events: list[BaseEvent]
+        self,
+        world: World,
+        player: Entity,
+        target: Entity,
+        amount: int,
+        events: list[BaseEvent],
+        loud: bool = True,
     ) -> int:
         """Deal ability damage that ignores armour but still gets trait boosts; returns it."""
         stats = self._stats.derive(player)
@@ -104,6 +113,8 @@ class CombatSystem(BaseSystem):
         target.health.hp -= total
         target.awareness.notice(player.position.point)
         events.append(AttackHitEvent(player.eid, target.eid, total, False, total))
+        if loud:
+            NoiseSystem.ring(world, target.position.point, events)
         self._finish(world, player, target, events)
         return total
 
@@ -147,6 +158,7 @@ class CombatSystem(BaseSystem):
         damage = GuardRules.soften(world, player, damage)
         player.health.hp -= damage
         events.append(AttackHitEvent(monster.eid, player.eid, damage, crit, 0))
+        NoiseSystem.ring(world, player.position.point, events)
         if damage:
             blow = f"The {monster.name} hits {EchoRules.victim(player)} for {damage}"
             world.log(f"{blow}{' (CRIT!)' if crit else ''}.", heard=True)

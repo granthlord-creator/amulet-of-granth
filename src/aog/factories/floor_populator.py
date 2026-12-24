@@ -23,7 +23,9 @@ import numpy as np
 from aog.content.content_registry import ContentRegistry
 from aog.content.floor_spec import FloorSpec
 from aog.core.types import Point
+from aog.ecs.entity import Entity
 from aog.ecs.floor_state import FloorState
+from aog.factories.constants import NEAR_DISTANCE
 from aog.factories.loot_factory import LootFactory
 from aog.factories.monster_factory import MonsterFactory
 
@@ -33,7 +35,6 @@ CROWD_PCT = 120
 LOOT_PER_FLOOR = 2
 VAULT_LOOT_CHANCE = 0.6
 FAR_DISTANCE = 20
-NEAR_DISTANCE = 12
 
 
 class FloorPopulator:
@@ -46,7 +47,8 @@ class FloorPopulator:
 
     def populate(
         self, floor_state: FloorState, floor: int, spec: FloorSpec, rng: random.Random
-    ) -> None:
+    ) -> list[list[Entity]]:
+        """Fill the floor; returns its monsters in the groups they arrived in."""
         game_map = floor_state.game_map
         dist = game_map.distances_from(*game_map.start)
         mask = game_map.walkable & (dist >= FAR_DISTANCE) & (dist < 10**8)
@@ -60,14 +62,19 @@ class FloorPopulator:
         scale = min(1.15, max(0.9, size / 1100))
         base = MONSTERS_FLOOR_ONE + MONSTERS_PER_FLOOR * (floor - 1)
         count = round(base * scale * CROWD_PCT / 100)
+        groups: list[list[Entity]] = []
         for point in far[:count]:
-            self._spawn(floor_state, floor, rng.choices(keys, weights)[0], point, taken, dist)
+            key = rng.choices(keys, weights)[0]
+            groups.append(self._spawn(floor_state, floor, key, point, taken, dist))
         for point in game_map.monster_spots:
-            self._spawn(floor_state, floor, rng.choices(keys, weights)[0], point, taken, dist)
+            key = rng.choices(keys, weights)[0]
+            groups.append(self._spawn(floor_state, floor, key, point, taken, dist))
         for rare in spec.rare:
             if rng.random() < rare.chance and far:
-                self._spawn(floor_state, floor, rare.key, far[rng.randrange(len(far))], taken, dist)
+                point = far[rng.randrange(len(far))]
+                groups.append(self._spawn(floor_state, floor, rare.key, point, taken, dist))
         self._place_loot(floor_state, floor, rng, [p for p in far[count:] if p not in taken])
+        return groups
 
     def _spawn(
         self,
@@ -77,13 +84,16 @@ class FloorPopulator:
         point: Point,
         taken: set[Point],
         dist: np.ndarray,
-    ) -> None:
+    ) -> list[Entity]:
+        group: list[Entity] = []
         for member in self._content.group_members(key):
             free = self._free_near(floor_state, point, taken, dist)
             if free is not None:
                 taken.add(free)
                 eid = len(floor_state.monsters) + 1
-                floor_state.monsters.append(self._monsters.create(member, floor, free, eid))
+                group.append(self._monsters.create(member, floor, free, eid))
+                floor_state.monsters.append(group[-1])
+        return group
 
     @staticmethod
     def _free_near(

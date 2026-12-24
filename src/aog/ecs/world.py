@@ -124,8 +124,8 @@ class World:
         return bool(self.visible[x, y])
 
     def spotted(self, monster: Entity) -> bool:
-        """The player sees the monster itself, and not just the hint of one in hiding."""
-        return not monster.awareness.lurking and self.is_visible(*monster.position.point)
+        """The monster stands where the player can see it."""
+        return self.is_visible(*monster.position.point)
 
     def new_effect_id(self) -> int:
         """A fresh id for a projectile or ground zone, stable across replays."""

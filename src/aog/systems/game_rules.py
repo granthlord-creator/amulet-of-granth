@@ -23,9 +23,9 @@ from aog.factories.dungeon_factory import DungeonFactory
 from aog.factories.floor_populator import FloorPopulator
 from aog.factories.loot_factory import LootFactory
 from aog.factories.monster_factory import MonsterFactory
+from aog.factories.pastime_assigner import PastimeAssigner
 from aog.systems.abilities.ability_registry import AbilityRegistry
 from aog.systems.afflictions.affliction_system import AfflictionSystem
-from aog.systems.ambush_system import AmbushSystem
 from aog.systems.bag_sorter import BagSorter
 from aog.systems.combat_system import CombatSystem
 from aog.systems.death_system import DeathSystem
@@ -42,6 +42,7 @@ from aog.systems.item_use_system import ItemUseSystem
 from aog.systems.level_up_system import LevelUpSystem
 from aog.systems.loot_system import LootSystem
 from aog.systems.mana.mana_system import ManaSystem
+from aog.systems.pastime_system import PastimeSystem
 from aog.systems.projectiles.payload_registry import PayloadRegistry
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.ranged.ranged_system import RangedSystem
@@ -113,11 +114,12 @@ class GameRules:
         spells = SpellRegistry(content, combat, stats, fov, projectiles, zones, afflictions, mana)
         ranged = RangedSystem(content, combat, stats, projectiles, afflictions, death)
         levels = LevelGenerator(content)
-        dungeon = DungeonFactory(content, levels, FloorPopulator(content, monsters, loot_factory))
+        populator = FloorPopulator(content, monsters, loot_factory)
+        dungeon = DungeonFactory(content, levels, populator, PastimeAssigner(content))
         equipment = EquipmentSystem(content, stats)
         stealth = StealthSystem(content, stats)
         ai = MonsterBrain(combat, spells)
-        ambushes = AmbushSystem(stealth)
+        pastimes = PastimeSystem()
         abilities = AbilityRegistry(content, combat, stats, fov)
         echoes = EchoSystem(stats, fov, EchoPerformer(combat, abilities, spells, ranged))
         effects = ItemEffectRegistry(content, stats, fov, naming, equipment)
@@ -131,7 +133,7 @@ class GameRules:
             levels=levels,
             combat=combat,
             status=status,
-            time=TimeSystem(stats, status, ai, fov, projectiles, zones, stealth, echoes, ambushes),
+            time=TimeSystem(stats, status, ai, fov, projectiles, zones, stealth, echoes, pastimes),
             equipment=equipment,
             floors=FloorSystem(content, dungeon, fov),
             items=ItemUseSystem(content, effects, ConsumableRules(content, modifiers)),

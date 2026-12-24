@@ -140,7 +140,7 @@ class LightCollector:
             if entity.is_player and not entity.is_echo:
                 strength = flicker(clock, 0.0, HERO_FLICKER if moving else 0.0)
                 yield LightSource(x, y, HERO_REACH, mood.hero, strength)
-            elif not cls._seen(world, *entity.position.point) or entity.awareness.lurking:
+            elif not cls._seen(world, *entity.position.point):
                 continue
             elif entity.is_echo:
                 yield LightSource(x, y, ECHO_REACH, ECHO_LIGHT)

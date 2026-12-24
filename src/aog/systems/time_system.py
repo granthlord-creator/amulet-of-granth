@@ -10,7 +10,7 @@ Purpose:
 Description:
     TimeSystem adds the action's cost to world time and runs a StatusSystem tick per hundred units.
     Time is spent in small slices, and each turn's effects tick after monsters used that turn.
-    EchoSystem replays its turns in the same slices, and monsters may go for the Echo instead.
+    Echoes and patrols move in the same slices, and monsters may go for the Echo instead.
 """
 
 from __future__ import annotations
@@ -22,10 +22,11 @@ from aog.ecs.echo_scope import EchoScope
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.game_won_event import GameWonEvent
-from aog.systems.ambush_system import AmbushSystem
+from aog.systems.constants import PATROL_PACE
 from aog.systems.echo.echo_system import EchoSystem
 from aog.systems.echo.foe_picker import FoePicker
 from aog.systems.fov_system import FovSystem
+from aog.systems.pastime_system import PastimeSystem
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.stats_system import StatsSystem
 from aog.systems.status_system import StatusSystem
@@ -46,7 +47,7 @@ class TimeSystem:
         zones: ZoneSystem,
         stealth: StealthSystem,
         echoes: EchoSystem,
-        ambushes: AmbushSystem,
+        pastimes: PastimeSystem,
     ) -> None:
         self._stats = stats
         self._status = status
@@ -56,7 +57,7 @@ class TimeSystem:
         self._zones = zones
         self._stealth = stealth
         self._echoes = echoes
-        self._ambushes = ambushes
+        self._pastimes = pastimes
 
     def advance(self, world: World, cost: int, events: list[BaseEvent]) -> None:
         player = world.player
@@ -78,21 +79,13 @@ class TimeSystem:
         self._check_victory(world, events)
 
     def _end_turn(self, world: World, events: list[BaseEvent]) -> None:
-        """Tick timed effects and zones, then let monsters look around and lurkers strike."""
+        """Tick timed effects and ground zones, then let unaware monsters look around and talk."""
         self._status.tick(world, events)
         if world.player.alive:
             self._zones.tick(world, events)
         if world.player.alive:
             self._stealth.watch(world, events)
-            for monster in self._ambushes.spring(world, events):
-                self._strike(world, monster, events)
-
-    def _strike(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:
-        """Give an ambusher exactly enough time to reach the player and hit once."""
-        gap = monster.position.distance_to(world.player.position) - 1
-        walk = max(0, gap) * self._stats.move_time(monster)
-        monster.energy.energy = walk + self._stats.attack_time(monster)
-        self._spend_energy(world, monster, events)
+            self._pastimes.tick(world, events)
 
     def _run_monsters(self, world: World, step: int, events: list[BaseEvent]) -> None:
         """Give every monster a slice of time, interleaved with flying projectiles."""
@@ -106,7 +99,11 @@ class TimeSystem:
             if not monster.awareness.aware:
                 spare = self._stats.move_time(monster)
                 monster.energy.energy = min(monster.energy.energy, spare)
+                if monster.energy.energy >= spare and self._pastimes.walk(world, monster, events):
+                    monster.energy.energy -= spare * PATROL_PACE
                 continue
+            if monster.monster is not None:
+                monster.monster.pastime.settle()
             if "frozen" in monster.status.buffs:
                 monster.energy.energy = min(monster.energy.energy, 0)
                 continue

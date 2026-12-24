@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from aog.content.appearance_tables import AppearanceTables, PotionLook
+from aog.content.argument_script import ArgumentScript
 from aog.content.biome_template import BiomeTemplate, LayoutChoice
 from aog.content.content_registry import ContentRegistry
 from aog.content.element_template import ElementTemplate
@@ -49,7 +50,7 @@ def _with_colors(record: dict[str, Any]) -> dict[str, Any]:
 
 def _with_tags(record: dict[str, Any]) -> dict[str, Any]:
     out = dict(record)
-    for name in ("tags", "spells", "behaviours"):
+    for name in ("tags", "spells", "behaviours", "pastimes"):
         if name in out:
             out[name] = tuple(out[name])
     return out
@@ -95,6 +96,10 @@ class ContentLoader:
             progression=ProgressionRules(**self._read("progression.json")).with_xp_table(),
             consumable_keys=tuple(k for k, it in items.items() if it.consumable),
             spells=SpellContentLoader().spells(self._read("spells.json")),
+            arguments=tuple(
+                ArgumentScript(tuple(r["lines"]), tuple(r["kinds"]))
+                for r in self._read("arguments.json")
+            ),
         )
         return registry
 

@@ -24,9 +24,12 @@ STAT_NAMES: dict[str, str] = {
     "spd": "Speed",
 }
 
-SHOOTER, COWARD = "shooter", "coward"
-CALLER, AMBUSHER = "caller", "ambusher"
-BEHAVIOURS: frozenset[str] = frozenset({SHOOTER, COWARD, CALLER, AMBUSHER})
+SHOOTER, COWARD, CALLER = "shooter", "coward", "caller"
+BEHAVIOURS: frozenset[str] = frozenset({SHOOTER, COWARD, CALLER})
+
+GUARDING, SLEEPING, PATROLLING = "guarding", "sleeping", "patrolling"
+WORKING, ARGUING = "working", "arguing"
+PASTIMES: tuple[str, ...] = (GUARDING, SLEEPING, PATROLLING, WORKING, ARGUING)
 
 LEVEL_UP_STATS: tuple[str, ...] = ("str", "vit", "dex", "int")
 
