@@ -1,0 +1,326 @@
+"""
+Classes or Structs:
+    PlayingState: The screen where a run is played.
+
+Purpose:
+    This module runs a game in progress from input to drawing.
+    It wires the session, the controls, the autopilot, the feedback effects and the view together.
+    It also saves or deletes the run when the player quits, dies or wins.
+
+Description:
+    PlayingState is a concrete State of the GameStateMachine and picks an input mode per event.
+    Visual and sound feedback Observers subscribe to the EventBus and unsubscribe on leave.
+    Saving, deleting and future peeking run on worker threads through the TaskRunner.
+"""
+
+from __future__ import annotations
+
+import pygame
+
+from aog.ai.auto_attack_strategy import AutoAttackStrategy
+from aog.ai.auto_explore_strategy import AutoExploreStrategy
+from aog.app.app_services import AppServices
+from aog.audio.feedback import (
+    SOUND_FEEDBACK,
+    FloorMusicSelector,
+    ItemSoundFeedback,
+    MusicDirector,
+    SoundContext,
+)
+from aog.commands.base_command import BaseCommand
+from aog.commands.choose_perk_command import ChoosePerkCommand
+from aog.commands.choose_stat_command import ChooseStatCommand
+from aog.concurrency.task_handle import TaskHandle
+from aog.content.constants import LEVEL_UP_STATS
+from aog.ecs.world import World
+from aog.effects.ambient_emitter import AmbientEmitter
+from aog.effects.combat_feedback import CombatFeedback
+from aog.effects.effects_layer import EffectsLayer
+from aog.effects.element_style_book import ElementStyleBook
+from aog.effects.feedback_context import FeedbackContext
+from aog.effects.impact_tracker import ImpactTracker
+from aog.effects.item_feedback import ItemFeedback
+from aog.effects.magic_feedback import MagicFeedback
+from aog.effects.projectile_feedback import ProjectileFeedback
+from aog.effects.spell_feedback import SpellFeedback
+from aog.effects.status_feedback import StatusFeedback
+from aog.effects.time_feedback import TimeFeedback
+from aog.input.constants import REWIND_REPEAT
+from aog.input.key_mapper import KeyMapper
+from aog.persistence.delete_save_job import DeleteSaveJob
+from aog.persistence.save_game_job import SaveGameJob
+from aog.states.base_game_state import BaseGameState
+from aog.states.game_state_machine import GameStateMachine
+from aog.states.playing.auto_pickup import AutoPickup
+from aog.states.playing.auto_pilot import AutoPilot
+from aog.states.playing.game_session import GameSession
+from aog.states.playing.modes.base_play_mode import BasePlayMode
+from aog.states.playing.modes.blink_mode import BlinkMode
+from aog.states.playing.modes.card_pick_mode import CardPickMode
+from aog.states.playing.modes.field_mode import FieldMode
+from aog.states.playing.modes.help_mode import HelpMode
+from aog.states.playing.modes.inventory_mode import InventoryMode
+from aog.states.playing.modes.map_mode import MapMode
+from aog.states.playing.modes.pause_mode import PauseMode
+from aog.states.playing.modes.settings_mode import SettingsMode
+from aog.states.playing.modes.spellbook_mode import SpellbookMode
+from aog.states.playing.modes.targeting_mode import TargetingMode
+from aog.states.playing.play_outcome import PlayOutcome
+from aog.states.playing.player_controller import PlayerController
+from aog.states.playing.playing_view import PlayingView
+from aog.states.playing.screen_sounds import ScreenSounds
+from aog.states.state_factory_protocol import StateFactoryProtocol
+from aog.timeline.future_simulator import FutureSimulator
+from aog.timeline.peek_service import PeekService
+from aog.timeline.timeline import Timeline
+from aog.ui.constants import HUD_PLATES, MINIMAP_PLATE
+from aog.ui.hotbar import Hotbar
+from aog.ui.inventory.inventory_controller import InventoryController
+from aog.ui.inventory.inventory_layout import InventoryLayout
+from aog.ui.pause_menu import PauseMenu
+from aog.ui.perk_pick_overlay import PerkPickOverlay
+from aog.ui.settings.settings_screen import SettingsScreen
+from aog.ui.spellbook.spellbook_view import SpellbookView
+from aog.ui.stat_pick_overlay import StatPickOverlay
+from aog.ui.theme.close_button import CloseButton
+
+
+class PlayingState(BaseGameState):
+    def __init__(
+        self,
+        services: AppServices,
+        machine: GameStateMachine,
+        states: StateFactoryProtocol,
+        timeline: Timeline,
+    ) -> None:
+        self._services = services
+        self._machine = machine
+        self._states = states
+        rng, bus, settings = services.cosmetic_rng, services.bus, services.settings.settings
+        self.session = GameSession(timeline, bus, EffectsLayer(rng), ImpactTracker(rng), settings)
+        context = FeedbackContext(
+            self.session,
+            self.session.effects,
+            self.session.impact,
+            self.session.visuals,
+            self.session.banner,
+            self.session.notice,
+            ElementStyleBook(timeline.rules.content),
+        )
+        self._air = AmbientEmitter(self.session.effects, context.styles)
+        self._feedback = [
+            kind(bus, context)
+            for kind in (
+                CombatFeedback,
+                StatusFeedback,
+                ItemFeedback,
+                MagicFeedback,
+                TimeFeedback,
+                ProjectileFeedback,
+                SpellFeedback,
+            )
+        ]
+        sounds = SoundContext(self.session, services.audio)
+        voices = [kind(bus, sounds) for kind in SOUND_FEEDBACK]
+        self._feedback += voices
+        item_voice = next(v for v in voices if isinstance(v, ItemSoundFeedback))
+        pickup = AutoPickup(self.session, settings)
+        self.session.arrival_listeners.append(pickup.on_arrival)
+        self._music = MusicDirector(services.audio, FloorMusicSelector(timeline.rules.content))
+        autopilot = AutoPilot(self.session, AutoExploreStrategy())
+        self.session.floor_listeners.append(autopilot.reset)
+        self.controller = PlayerController(self.session, autopilot, AutoAttackStrategy())
+        bag_size = timeline.rules.content.progression.inventory_size
+        self.inventory = InventoryController(
+            self.controller,
+            InventoryLayout(bag_size),
+            item_voice.on_grab,
+            services.sounds.press,
+            settings.keys,
+        )
+        self.hotbar = Hotbar(services.theme)
+        peek = PeekService(services.runner, FutureSimulator(timeline.rules))
+        pause = PauseMenu(services.theme, services.sounds)
+        self.perk_overlay = PerkPickOverlay(services.theme)
+        self.stat_overlay = StatPickOverlay(services.theme)
+        self.spellbook = SpellbookView(services.theme)
+        self.settings = SettingsScreen(
+            services.theme, services.sounds, services.audio, services.settings, in_run=True
+        )
+        self.view = PlayingView(
+            services,
+            self.hotbar,
+            pause,
+            peek,
+            (self.stat_overlay, self.perk_overlay),
+            self.spellbook,
+            self.settings,
+        )
+        self._field = FieldMode(self.controller, KeyMapper(settings.keys), self.click, self.save)
+        self._bag = InventoryMode(self.controller, self.inventory)
+        self._pause = PauseMode(self.controller, pause)
+        self._help = HelpMode(self.controller)
+        self._map = MapMode(self.controller, settings.keys)
+        self._settings = SettingsMode(self.controller, self.settings)
+        self._leaving: TaskHandle[bool] | None = None
+        self._blink = BlinkMode(self.controller, self.session.camera)
+        self._perks = CardPickMode(
+            self.controller, self.perk_overlay, self._perk_command, services.sounds
+        )
+        self._stats = CardPickMode(
+            self.controller, self.stat_overlay, self._stat_command, services.sounds
+        )
+        self._book = SpellbookMode(
+            self.controller, self.spellbook, services.sounds, settings.keys
+        )
+        self._aim = TargetingMode(
+            self.controller.aim,
+            self.session.camera,
+            self.click_hotbar,
+            self.controller.use_ability_slot,
+            settings.keys,
+        )
+        self._screens = ScreenSounds(
+            services.sounds,
+            panels=(self._bag, self._pause, self._help, self._book, self._map, self._settings),
+            aiming=(self._blink, self._aim),
+        )
+        self.clock = 0.0
+
+    def leave(self) -> None:
+        self._music.stop()
+        for feedback in self._feedback:
+            for subscription in feedback.subscriptions:
+                subscription.close()
+
+    @property
+    def mode(self) -> BasePlayMode:
+        if self.controller.settings_open:
+            return self._settings
+        if self.controller.show_help:
+            return self._help
+        if self.controller.paused:
+            return self._pause
+        if self.choosing:
+            return self._stats if self.session.world.stat_points else self._perks
+        if self.controller.inventory_open:
+            return self._bag
+        if self.controller.spellbook_open:
+            return self._book
+        if self.controller.map_open:
+            return self._map
+        if self.controller.blink_for is not None:
+            return self._blink
+        if self.controller.targeting is not None:
+            return self._aim
+        return self._field
+
+    @property
+    def choosing(self) -> bool:
+        """A level-up point or a perk waits for the player's choice."""
+        return self.session.world.choice_waiting
+
+    @staticmethod
+    def _perk_command(world: World, index: int) -> BaseCommand | None:
+        offer = world.perk_offers[0]
+        return ChoosePerkCommand(offer[index]) if index < len(offer) else None
+
+    @staticmethod
+    def _stat_command(world: World, index: int) -> BaseCommand | None:
+        return ChooseStatCommand(LEVEL_UP_STATS[index]) if index < len(LEVEL_UP_STATS) else None
+
+    def handle_event(self, event: pygame.event.Event) -> None:
+        if event.type == pygame.QUIT:
+            self.finish(PlayOutcome.QUIT)
+            return
+        if self._leaving is not None:
+            return
+        before, count = self.mode, self._services.sounds.count
+        event = CloseButton.as_escape(event, before.window)
+        outcome = before.handle_event(event)
+        self._screens.react(event, before, self.mode, count)
+        if outcome is not None:
+            self.finish(outcome)
+
+    def click(self, pos: tuple[int, int]) -> None:
+        if self.controller.blink_for is not None:
+            self.controller.blink_at(self.session.camera.screen_to_tile(*pos))
+            return
+        if self.click_hotbar(pos) or self._click_minimap(pos):
+            return
+        if any(plate.collidepoint(pos) for plate in HUD_PLATES):
+            return
+        if self.session.world.player.alive:
+            self.controller.click_tile(self.session.camera.screen_to_tile(*pos))
+
+    def _click_minimap(self, pos: tuple[int, int]) -> bool:
+        if not MINIMAP_PLATE.collidepoint(pos):
+            return False
+        tile = self.view.minimap.layout(self.session.world).tile_at(pos)
+        if tile is not None:
+            self._services.sounds.press()
+            self.controller.travel_to(tile)
+        return True
+
+    def click_hotbar(self, pos: tuple[int, int]) -> bool:
+        slot = self.hotbar.slot_at(pos)
+        if slot is None:
+            return False
+        self._services.sounds.press()
+        self.controller.aim.cancel()
+        self.controller.use_slot(slot)
+        return True
+
+    def save(self) -> TaskHandle[bool]:
+        record = self._services.assets.serializer.to_record(self.session.timeline)
+        return self._services.runner.submit(SaveGameJob(self._services.saves, record))
+
+    def finish(self, outcome: PlayOutcome) -> None:
+        keep = outcome is not PlayOutcome.FINISHED and self.session.world.player.alive
+        job = self.save() if keep else self._services.runner.submit(self._delete_job())
+        if outcome is PlayOutcome.QUIT:
+            self._machine.quit()
+        else:
+            self._leaving = job
+
+    def _delete_job(self) -> DeleteSaveJob:
+        return DeleteSaveJob(self._services.saves)
+
+    def update(self, dt: float) -> None:
+        self.clock += dt
+        if self._leaving is not None:
+            # The title looks for a save, so wait until the file is really up to date.
+            if self._leaving.is_done():
+                self._leaving = None
+                self._machine.change(self._states.title())
+            return
+        session, controller = self.session, self.controller
+        self._music.update(session.world.floor)
+        session.impact.update(dt)
+        session.banner.update(dt)
+        session.notice.update(dt)
+        if controller.rewind_held:
+            controller.rewind_timer -= dt
+            if controller.rewind_timer <= 0:
+                controller.rewind()
+                controller.rewind_timer = REWIND_REPEAT
+        if session.impact.consume_hitstop(dt * session.settings.animation.rate):
+            return
+        if self.choosing:
+            controller.autopilot.exploring = False
+            controller.autopilot.path.clear()
+        else:
+            controller.autopilot.update(dt)
+        session.update(dt)
+        if session.settings.lighting.lit:
+            self._air.update(
+                dt,
+                session.world,
+                session.visuals,
+                session.shots,
+                session.fixtures,
+                session.mood,
+            )
+
+    def draw(self, screen: pygame.Surface) -> None:
+        self.view.draw(screen, self.session, self.controller, self.inventory, self.clock)

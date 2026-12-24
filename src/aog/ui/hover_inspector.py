@@ -1,0 +1,145 @@
+"""
+Classes or Structs:
+    HoverInspector: Describes the monster, item or stairs under the mouse.
+
+Purpose:
+    This module lets the player learn about the world by pointing at it.
+    Monsters show their health, attack, defence, speed and any special danger.
+    Items show their description and how they compare with worn gear, and stairs explain themselves.
+
+Description:
+    HoverInspector converts the mouse position to a tile with the Camera.
+    It outlines the hovered tile and draws a Tooltip or a short label.
+    It is skipped over the hotbar and while the inventory is open.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import pygame
+
+from aog.content.constants import ARGUING, PATROLLING, RESIST_NAMES, SLEEPING, WORKING
+from aog.ecs.world import World
+from aog.rendering.camera import Camera
+from aog.rendering.constants import CHAMPION_BLUE, TILE
+from aog.systems.constants import SPIRIT_WARD, SPIRIT_WARD_PCT
+from aog.systems.defense_rules import DefenseRules
+from aog.systems.game_rules import GameRules
+from aog.ui.inventory.gear_comparison import GearComparison
+from aog.ui.item_describer import ItemDescriber
+from aog.ui.theme.constants import BODY as WHITE
+from aog.ui.theme.constants import BRASS_LIGHT, GAIN, LOSS
+from aog.ui.theme.constants import MUTED as GREY
+from aog.ui.tooltip import Line, Tooltip
+from aog.world.tile_type import TileType
+
+STAIR_LABELS = {
+    TileType.STAIRS_DOWN: "Stairs down (stand on them and press Enter)",
+    TileType.STAIRS_UP: "Stairs up (stand on them and press Enter)",
+}
+
+CRAFT_LINES = {
+    "blood_curse": "Cursed: bleeds, and shares pain with the other cursed",
+    "blade_poison": "Poisoned: every step hurts it",
+    "goaded": "Goaded: it must fight you up close",
+    "melted": "Its armour has melted",
+}
+
+PASTIME_LINES = {
+    SLEEPING: "Asleep. Loud fights nearby will wake it",
+    PATROLLING: "On patrol",
+    WORKING: "Busy. It can't see behind its back",
+    ARGUING: "Arguing, and not paying much attention",
+}
+
+
+class HoverInspector:
+    def __init__(self, tooltip: Tooltip, describer: ItemDescriber) -> None:
+        self._tooltip = tooltip
+        self._describer = describer
+
+    def draw(
+        self,
+        screen: pygame.Surface,
+        world: World,
+        rules: GameRules,
+        explored: np.ndarray,
+        camera: Camera,
+        offset: tuple[int, int],
+        mouse: tuple[int, int],
+    ) -> None:
+        tx, ty = camera.screen_to_tile(*mouse)
+        if not world.game_map.in_bounds(tx, ty) or not explored[tx, ty]:
+            return
+        ox, oy = offset
+        pygame.draw.rect(
+            screen, BRASS_LIGHT, pygame.Rect(tx * TILE + ox, ty * TILE + oy, TILE, TILE), 2
+        )
+        anchor = (mouse[0] + 16, mouse[1] + 12)
+        monster = world.blocker_at(tx, ty)
+        if monster is not None and not monster.is_player and world.visible[tx, ty]:
+            self._tooltip.draw(screen, self._monster_lines(world, rules, monster.eid), anchor)
+        elif (tx, ty) in world.floor_items:
+            key = world.floor_items[(tx, ty)]
+            lines = self._describer.lines(world, key)
+            lines += GearComparison.floor_lines(world, rules, key)
+            self._tooltip.draw(screen, lines, anchor)
+        else:
+            label = STAIR_LABELS.get(world.game_map.tile_at(tx, ty))
+            if label:
+                self._tooltip.draw(screen, [(label, WHITE)], anchor)
+
+    @staticmethod
+    def _monster_lines(world: World, rules: GameRules, eid: int) -> list[Line]:
+        monster = world.entity(eid)
+        template = rules.content.monsters[monster.monster.kind]
+        champion = monster.monster.champion
+        defense = rules.stats.defense(monster)
+        blocked = f" ({DefenseRules.blocked(defense):.0f}%)" if defense else ""
+        lines: list[Line] = [
+            (monster.name, CHAMPION_BLUE if champion else LOSS if template.desc else WHITE),
+            (f"Health {monster.health.hp}/{rules.stats.max_hp(monster)}", WHITE),
+            (
+                f"Attack {monster.combat.base_attack}   "
+                f"Defense {defense}{blocked}   Speed {rules.stats.speed(monster)}",
+                WHITE,
+            ),
+        ]
+        if template.element in RESIST_NAMES:
+            lines.append((f"Half of each blow is {RESIST_NAMES[template.element]}", LOSS))
+        if SPIRIT_WARD in monster.status.buffs:
+            lines.append((f"Shielded: takes {SPIRIT_WARD_PCT}% less from direct hits", LOSS))
+        lines += [
+            (text, GAIN)
+            for key, text in CRAFT_LINES.items()
+            if key in monster.status.buffs or key in monster.status.dots
+        ]
+        if champion is not None:
+            book = rules.content.champions
+            traits = [book.trait(key) for key in (*champion.modifiers, champion.power)]
+            lines += [(f"{trait.name}: {trait.desc}", CHAMPION_BLUE) for trait in traits]
+            if champion.sand:
+                lines.append((f"Holding Sands of Time: {champion.sand}", LOSS))
+            if champion.returned:
+                lines.append(("It can't turn back time again", GAIN))
+        if monster.monster.brain.is_calling:
+            lines.append(("About to wake everything nearby. Stop it!", LOSS))
+        elif monster.monster.brain.drumming:
+            lines.append(("Its drum drives its friends on. Silence it!", LOSS))
+        elif monster.monster.carried:
+            lines.append(("Carrying your stolen item. Kill it to get it back", LOSS))
+        elif monster.monster.brain.flee_turns > 0:
+            lines.append(("Running for help", GAIN))
+        elif monster.awareness.aware:
+            lines.append(("It has noticed you", LOSS))
+        else:
+            doing = PASTIME_LINES.get(monster.monster.pastime.kind)
+            if doing:
+                lines.append((doing, GAIN))
+            chance = round(rules.stealth.notice_chance(world, monster))
+            lines.append((f"Unaware of you: {chance}% to notice this turn", GAIN))
+            if monster.awareness.suspicion:
+                lines.append(("Growing suspicious", BRASS_LIGHT))
+        if template.desc:
+            lines.append((template.desc, GREY))
+        return lines

@@ -1,0 +1,57 @@
+{
+  "scroll_syllables": ["zel", "go", "mer", "xor", "ath", "ul", "kra", "vin", "tho", "pra", "ash", "nek", "rul", "ova", "sim", "dar", "quo", "fel", "yth", "bru", "eth", "lor", "gax", "imm"],
+  "potion_looks": [
+    {
+      "name": "Murky",
+      "color": [110, 100, 60]
+    },
+    {
+      "name": "Bubbling Crimson",
+      "color": [200, 40, 50]
+    },
+    {
+      "name": "Glowing Azure",
+      "color": [70, 150, 255]
+    },
+    {
+      "name": "Inky Black",
+      "color": [40, 30, 50]
+    },
+    {
+      "name": "Fizzy Gold",
+      "color": [240, 200, 60]
+    },
+    {
+      "name": "Milky White",
+      "color": [230, 225, 215]
+    },
+    {
+      "name": "Smoky Violet",
+      "color": [150, 80, 200]
+    },
+    {
+      "name": "Viscous Green",
+      "color": [80, 170, 70]
+    },
+    {
+      "name": "Rusty Orange",
+      "color": [210, 110, 40]
+    },
+    {
+      "name": "Pale Pink",
+      "color": [240, 160, 190]
+    }
+  ],
+  "seal_colors": [
+    [200, 50, 50],
+    [60, 120, 220],
+    [60, 170, 80],
+    [210, 170, 50],
+    [150, 70, 190],
+    [40, 40, 40],
+    [220, 120, 40],
+    [90, 200, 200],
+    [230, 230, 230],
+    [140, 90, 60]
+  ]
+}

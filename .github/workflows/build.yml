@@ -1,0 +1,92 @@
+# Tests the game, then builds a double-clickable Windows version.
+# (Mac builds were removed for now; see git history to bring them back.)
+# Every run keeps its downloads under the Actions tab. Runs on `main` also
+# publish them on the "Latest build" release page. Pushing a version tag such as
+# `v0.1` publishes a permanent "AoG Version 0.1" release instead.
+name: Build game
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest -q
+        env:
+          SDL_VIDEODRIVER: dummy
+
+  build:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pyinstaller
+
+      - name: Build and smoke-test
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --name AmuletOfGranth --paths src --add-data "src/aog/data:aog/data" main.py
+          $env:SDL_VIDEODRIVER = "dummy"
+          Start-Process -Wait -NoNewWindow -FilePath dist/AmuletOfGranth.exe -ArgumentList "--smoke-test", "$PWD/smoke.png"
+          if (-not (Test-Path smoke.png)) { throw "smoke test failed" }
+
+      # Uploaded unzipped so the Actions download is a single zip with the .exe inside.
+      - uses: actions/upload-artifact@v5
+        with:
+          name: AmuletOfGranth-Windows
+          path: dist/AmuletOfGranth.exe
+
+  release:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: AmuletOfGranth-Windows
+      - run: zip AmuletOfGranth-Windows.zip AmuletOfGranth.exe
+      - name: Publish "Latest build" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release delete latest --cleanup-tag --yes || true
+          gh release create latest AmuletOfGranth-Windows.zip \
+            --target "${{ github.sha }}" --latest \
+            --title "Latest build" \
+            --notes "Download AmuletOfGranth-Windows.zip, unzip it, and double-click AmuletOfGranth.exe. Built from ${{ github.sha }}."
+
+  version-release:
+    if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: AmuletOfGranth-Windows
+      - run: zip AmuletOfGranth-Windows.zip AmuletOfGranth.exe
+      - name: Publish the version release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" AmuletOfGranth-Windows.zip \
+            --verify-tag --latest \
+            --title "AoG Version ${GITHUB_REF_NAME#v}" \
+            --notes "Download AmuletOfGranth-Windows.zip, unzip it, and double-click AmuletOfGranth.exe. Saves from earlier versions may not load."

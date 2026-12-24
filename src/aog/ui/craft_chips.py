@@ -1,0 +1,46 @@
+"""
+Classes or Structs:
+    CraftChips: Turns the state of class powers into status plates.
+
+Purpose:
+    This module shows what a class power is doing right now.
+    A blessed floor, the pain in an Aegis and the potion in the next bombs are listed here.
+    Without it a player would have to remember these numbers.
+
+Description:
+    CraftChips reads the CraftComponent and the ground zones without changing them.
+    It returns StatusChip values that StatusChips draws with all the others.
+    Heroes without such a power simply get an empty list.
+"""
+
+from __future__ import annotations
+
+from aog.systems.constants import HOLY_GROUND_GUARD_PCT
+from aog.systems.crafts.constants import BREWS, HOLY_COLOR
+from aog.systems.traits.guard_rules import GuardRules
+from aog.ui.hud_state import HudState
+from aog.ui.status_chip import StatusChip
+from aog.ui.theme.constants import BRASS_LIGHT
+
+
+class CraftChips:
+    @staticmethod
+    def of(hud: HudState) -> list[StatusChip]:
+        player, chips = hud.world.player, []
+        craft = player.craft
+        if craft is None:
+            return chips
+        if GuardRules.on_holy_ground(hud.world, player):
+            about = f"You take {HOLY_GROUND_GUARD_PCT}% less damage while you stand here."
+            chips.append(StatusChip("star", "On Holy Ground", 0, HOLY_COLOR, about))
+        if craft.aegis_up:
+            label = f"Holy Retribution: {craft.aegis_taken}"
+            about = "Your Aegis strikes back with this much damage when it ends."
+            chips.append(StatusChip("star", label, 0, HOLY_COLOR, about))
+        brew = hud.rules.brews.loaded(player)
+        if brew:
+            name = hud.rules.content.item(brew).name.removeprefix("Potion of ")
+            label = f"{name} in {craft.brew_bombs} bomb{'s' if craft.brew_bombs > 1 else ''}"
+            about = f"{BREWS[brew].capitalize()}."
+            chips.append(StatusChip("flask", label, 0, BRASS_LIGHT, about))
+        return chips

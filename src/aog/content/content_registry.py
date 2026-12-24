@@ -1,0 +1,89 @@
+"""
+Classes or Structs:
+    ContentRegistry: Read-only catalogue of every template the game uses.
+
+Purpose:
+    This module is the single source of content for systems, factories and the interface.
+    It replaces module-level global tables with one object passed through constructors.
+    It also resolves enchanted item keys back to their base template.
+
+Description:
+    ContentRegistry is a frozen slotted dataclass built once by ContentLoader.
+    Its deepcopy hook returns itself, so world snapshots share it instead of copying it.
+    Helper methods look up items by full key and list consumables, biome indexes and spells.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any
+
+from aog.content.appearance_tables import AppearanceTables
+from aog.content.argument_script import ArgumentScript
+from aog.content.biome_template import BiomeTemplate
+from aog.content.champion_book import ChampionBook
+from aog.content.element_template import ElementTemplate
+from aog.content.floor_spec import FloorSpec
+from aog.content.gear_catalog import GearCatalog
+from aog.content.item_template import ItemTemplate
+from aog.content.monster_template import MonsterTemplate
+from aog.content.perk_template import PerkTemplate
+from aog.content.player_class_template import PlayerClassTemplate
+from aog.content.progression_rules import ProgressionRules
+from aog.content.race_template import RaceTemplate
+from aog.content.special_spawns import SpecialTable
+from aog.content.spell_template import SpellTemplate
+from aog.content.vault_template import VaultTemplate
+from aog.core.item_key import ItemKey
+
+
+@dataclass(frozen=True, slots=True)
+class ContentRegistry:
+    classes: dict[str, PlayerClassTemplate]
+    races: dict[str, RaceTemplate]
+    perks: dict[str, PerkTemplate]
+    monsters: dict[str, MonsterTemplate]
+    items: dict[str, ItemTemplate]
+    gear: GearCatalog
+    elements: dict[str, ElementTemplate]
+    biomes: tuple[BiomeTemplate, ...]
+    vaults: dict[str, VaultTemplate]
+    floors: tuple[FloorSpec, ...]
+    specials: SpecialTable
+    groups: dict[str, tuple[str, ...]]
+    fixed_loot: dict[str, int]
+    consumables_per_floor: int
+    appearances: AppearanceTables
+    progression: ProgressionRules
+    champions: ChampionBook
+    consumable_keys: tuple[str, ...] = field(default=())
+    spells: dict[str, SpellTemplate] = field(default_factory=dict)
+    arguments: tuple[ArgumentScript, ...] = field(default=())
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> ContentRegistry:
+        return self
+
+    def item(self, key: str) -> ItemTemplate:
+        """The template for an item key, ignoring any enchantment suffix."""
+        return self.items[ItemKey.base_of(key)]
+
+    def max_enchant(self, key: str) -> int:
+        """How often an item can be enchanted; some materials hold more power."""
+        return self.item(key).max_enchant or self.progression.max_enchant
+
+    def biome_index(self, key: str) -> int:
+        return next(i for i, biome in enumerate(self.biomes) if biome.key == key)
+
+    def biome_of(self, floor: int) -> BiomeTemplate:
+        return self.biomes[self.biome_index(self.floors[floor - 1].biome)]
+
+    def boss_on(self, floor: int) -> str:
+        """The boss that rules a floor, or an empty string."""
+        return self.floors[floor - 1].boss if 0 < floor <= len(self.floors) else ""
+
+    @property
+    def last_floor(self) -> int:
+        return len(self.floors)
+
+    def group_members(self, key: str) -> tuple[str, ...]:
+        return self.groups.get(key, (key,))

@@ -1,0 +1,85 @@
+"""
+Classes or Structs:
+    BloodCurseAbility: Binds an enemy to the others by a curse.
+
+Purpose:
+    This module starts everything a Blood Warlock does.
+    A cursed enemy bleeds and shares its pain with the other cursed ones.
+    Its death pays back some of the health that the Warlock spent.
+
+Description:
+    BloodCurseAbility aims at one visible enemy and lays the curse through CurseRules.
+    Up to three enemies carry it, and cursing one again renews its turns.
+    The most that a victim repays is worked out from the hero's health and stored in the curse.
+"""
+
+from __future__ import annotations
+
+from aog.core.base_event import BaseEvent
+from aog.core.types import Point
+from aog.ecs.entity import Entity
+from aog.ecs.world import World
+from aog.systems.abilities.base_targeted_ability import BaseTargetedAbility
+from aog.systems.crafts.constants import (
+    CURSE_BLEED,
+    CURSE_LIMIT,
+    CURSE_RANGE,
+    REFUND_PCT,
+)
+from aog.systems.crafts.curse_rules import CurseRules
+from aog.systems.stats_system import StatsSystem
+from aog.systems.targeting.target_preview import TargetPreview
+
+
+class BloodCurseAbility(BaseTargetedAbility):
+    key = "blood_curse"
+    display_name = "Blood Curse"
+    summary = "Up to 3 enemies share their pain."
+    cooldown = 2
+    hp_cost_pct = 5
+    description = (
+        "Blood Curse: an enemy bleeds for 8 turns, and up to 3 cursed enemies share half of the "
+        "damage you deal to one. When one dies, it pays back health you spent"
+    )
+    glyph = "CU"
+    icon_color = (190, 40, 80)
+    max_range = CURSE_RANGE
+
+    def __init__(self, stats: StatsSystem) -> None:
+        self._stats = stats
+
+    def auto_tile(self, world: World, player: Entity) -> Point | None:
+        """The nearest enemy that isn't cursed yet, else the nearest one."""
+        seen = [m for m in world.monsters() if world.spotted(m)]
+        near = [m for m in seen if m.position.distance_to(player.position) <= self.max_range]
+        near.sort(
+            key=lambda m: (
+                CurseRules.is_cursed(m),
+                m.position.distance_to(player.position),
+                m.eid,
+            )
+        )
+        return near[0].position.point if near else None
+
+    def preview(self, world: World, player: Entity, tile: Point) -> TargetPreview:
+        target = world.blocker_at(*tile)
+        if target is None or target.is_player or not world.spotted(target):
+            return TargetPreview(reason="Choose an enemy")
+        if target.position.distance_to(player.position) > self.max_range:
+            return TargetPreview(reason="Too far away")
+        if not CurseRules.is_cursed(target) and len(CurseRules.cursed(world)) >= CURSE_LIMIT:
+            return TargetPreview(reason="Three enemies are cursed already")
+        return TargetPreview(area=(tile,), valid=True, color=self.icon_color)
+
+    def activate(
+        self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None
+    ) -> int:
+        assert tile is not None
+        target = world.blocker_at(*tile)
+        assert target is not None
+        power = self._stats.ability_damage(player, CURSE_BLEED)
+        repays = max(1, self._stats.max_hp(player) * REFUND_PCT // 100)
+        CurseRules.lay(target, power, repays, events)
+        target.awareness.notice(player.position.point)
+        world.log(f"You curse the {target.name}'s blood.")
+        return self._stats.move_time(player)

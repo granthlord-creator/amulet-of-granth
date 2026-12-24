@@ -1,0 +1,129 @@
+"""
+Classes or Structs:
+    StatusChips: Stack of small plates that lists the effects on the player.
+
+Purpose:
+    This module shows poison, bleeding and magic effects with the turns they have left.
+    They used to share one line that ran underneath the hotbar.
+    A stack grows upwards instead, so any number of effects stays readable.
+
+Description:
+    The chips method turns the status component into StatusChip values without drawing.
+    The draw method stacks one plate per chip above the vitals plate.
+    Harmful effects are red or green and helpful ones are blue, each with its own icon.
+"""
+
+from __future__ import annotations
+
+import pygame
+
+from aog.systems.constants import BUFFS, WAITING_BUFFS
+from aog.ui.constants import VITALS_PLATE
+from aog.ui.craft_chips import CraftChips
+from aog.ui.hud_state import HudState
+from aog.ui.keywords.buff_text import BuffText
+from aog.ui.keywords.constants import KEYWORDS
+from aog.ui.status_chip import StatusChip
+from aog.ui.theme import UiTheme
+from aog.ui.theme.constants import BODY, BRASS_LIGHT, LOSS, MUTED, TIME
+from aog.ui.theme.icon_painter import ICON_PIXELS
+from aog.ui.tooltip import Line
+
+POISON = (132, 220, 84)
+DOTS = {
+    "burn": ("flame", "Burning", (255, 140, 60)),
+    "poison_dot": ("skull", "Poisoned", POISON),
+    "venom": ("skull", "Envenomed", POISON),
+    "rot": ("skull", "Rotting", POISON),
+    "blood": ("drop", "Bleeding", LOSS),
+}
+UNKNOWN_DOT = ("drop", "Hurting", LOSS)
+BUFF_ICONS = {
+    "haste": "bolt",
+    "sloth": "down",
+    "might": "sword",
+    "stoneskin": "shield",
+    "brace": "shield",
+    "brace_firm": "shield",
+    "rampage": "flame",
+    "free_move": "boot",
+    "opening_blow": "sword",
+    "flowing_water": "wind",
+    "keen_moment": "star",
+    "stone_stance": "mountain",
+    "hidden": "cloak",
+    "ambush": "cloak",
+    "poisoned_blade": "sword",
+    "stone_ward": "mountain",
+    "earthen_might": "mountain",
+    "mountain_heart": "mountain",
+    "granite_form": "mountain",
+    "blood_pact": "drop",
+    "bloodstone": "drop",
+    "thornrot": "skull",
+    "magma_shell": "flame",
+    "thunder_ward": "bolt",
+    "glacier_shell": "snow",
+    "weakened": "down",
+}
+HARMFUL = frozenset({"sloth", "weakened"})
+CHIP_HEIGHT = 30
+ABOUT_POISON = KEYWORDS["Poison"][1]
+ABOUT_BLEED = KEYWORDS["Bleed"][1]
+ABOUT_SHIELD = "Takes damage in your place until it breaks or runs out."
+ABOUT_DOT = "Hurts every turn until it wears off."
+
+
+class StatusChips:
+    def __init__(self, theme: UiTheme) -> None:
+        self._theme = theme
+        self._shown: list[tuple[pygame.Rect, StatusChip]] = []
+
+    @staticmethod
+    def chips(hud: HudState) -> list[StatusChip]:
+        player = hud.world.player
+        status = player.status
+        chips: list[StatusChip] = []
+        if status.poison_turns:
+            label = f"Poisoned: -{status.poison} HP a turn"
+            chips.append(StatusChip("drop", label, status.poison_turns, POISON, ABOUT_POISON))
+        if status.ward:
+            label = f"Shield: absorbs {status.ward}"
+            chips.append(StatusChip("shield", label, status.ward_turns, TIME, ABOUT_SHIELD))
+        if status.bleed_turns:
+            label = f"Bleeding: -{hud.rules.stats.bleed_damage(player)} HP a turn"
+            chips.append(StatusChip("drop", label, status.bleed_turns, LOSS, ABOUT_BLEED))
+        for kind, (power, turns, *_) in sorted(status.dots.items()):
+            icon, name, color = DOTS.get(kind, UNKNOWN_DOT)
+            chips.append(StatusChip(icon, f"{name}: -{power} HP a turn", turns, color, ABOUT_DOT))
+        for buff, turns in sorted(status.buffs.items()):
+            color = LOSS if buff in HARMFUL else TIME
+            icon = BUFF_ICONS.get(buff, "spark")
+            name, about = BUFFS[buff].display_name, BuffText.of(buff)
+            left = 0 if buff in WAITING_BUFFS else turns
+            chips.append(StatusChip(icon, name, left, color, about))
+        return chips + CraftChips.of(hud)
+
+    def hint_at(self, pos: tuple[int, int]) -> tuple[list[Line], pygame.Rect] | None:
+        """The explanation of the effect under the mouse, and where its label is."""
+        for rect, chip in self._shown:
+            if rect.collidepoint(pos):
+                plural = "s" if chip.turns != 1 else ""
+                left = f"{chip.turns} turn{plural} left" if chip.turns else ""
+                lines = [(chip.label, BRASS_LIGHT), (chip.about, BODY), (left, MUTED)]
+                return [line for line in lines if line[0]], rect
+        return None
+
+    def draw(self, screen: pygame.Surface, hud: HudState) -> None:
+        text, y = self._theme.text, VITALS_PLATE.y - 6
+        self._shown = []
+        for chip in self.chips(hud):
+            y -= CHIP_HEIGHT + 2
+            turns = f"{chip.turns}t" if chip.turns else ""
+            width = text.fonts.width(chip.label, 22) + text.fonts.width(turns, 22)
+            plate = pygame.Rect(VITALS_PLATE.x, y, (width + ICON_PIXELS + 36) // 2 * 2, CHIP_HEIGHT)
+            self._shown.append((plate, chip))
+            self._theme.frames.plate(screen, plate)
+            self._theme.icons.draw(screen, chip.icon, chip.color, (plate.x + 8, y + 4))
+            text.draw(screen, chip.label, (plate.x + ICON_PIXELS + 14, y + 8), chip.color)
+            text.draw(screen, turns, (plate.right - 10, y + 8), MUTED, right=True)

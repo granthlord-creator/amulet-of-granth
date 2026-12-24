@@ -1,0 +1,96 @@
+"""
+Classes or Structs:
+    MonsterBrain: Runs a monster's behaviours in order and falls back to the chase.
+
+Purpose:
+    This module gives each kind of monster its own way of fighting.
+    The behaviours are listed by key in monsters json, so designers can mix them freely.
+    A monster without any is a rusher that comes straight at the player.
+
+Description:
+    MonsterBrain implements the BaseMonsterAi Strategy as a Chain of Responsibility.
+    The first behaviour that uses the action ends the chain, and ChaseAi is the last link.
+    Frightened and rooted monsters skip their behaviours, and fear also breaks a call.
+"""
+
+from __future__ import annotations
+
+from aog.ai.base_monster_ai import BaseMonsterAi
+from aog.ai.behaviours.base_behaviour import BaseBehaviour
+from aog.ai.behaviours.bomber_behaviour import BomberBehaviour
+from aog.ai.behaviours.caller_behaviour import CallerBehaviour
+from aog.ai.behaviours.charger_behaviour import ChargerBehaviour
+from aog.ai.behaviours.coward_behaviour import CowardBehaviour
+from aog.ai.behaviours.flutter_behaviour import FlutterBehaviour
+from aog.ai.behaviours.helper_behaviour import HelperBehaviour
+from aog.ai.behaviours.mender_behaviour import MenderBehaviour
+from aog.ai.behaviours.protector_behaviour import ProtectorBehaviour
+from aog.ai.behaviours.shooter_behaviour import ShooterBehaviour
+from aog.ai.behaviours.slammer_behaviour import SlammerBehaviour
+from aog.ai.behaviours.splitter_behaviour import SplitterBehaviour
+from aog.ai.behaviours.thief_behaviour import ThiefBehaviour
+from aog.ai.behaviours.troll_king_behaviour import TrollKingBehaviour
+from aog.ai.chase_ai import ChaseAi
+from aog.ai.monster_caster_protocol import MonsterCasterProtocol
+from aog.content.constants import (
+    BOMBER,
+    CALLER,
+    CHARGER,
+    COWARD,
+    FLUTTER,
+    HELPER,
+    MENDER,
+    PROTECTOR,
+    SHOOTER,
+    SLAMMER,
+    SPLITTER,
+    THIEF,
+    TROLL_KING,
+)
+from aog.core.base_event import BaseEvent
+from aog.ecs.entity import Entity
+from aog.ecs.world import World
+from aog.factories.monster_factory import MonsterFactory
+from aog.systems.bones.bone_rules import BoneRules
+from aog.systems.combat_system import CombatSystem
+from aog.systems.zones.zone_system import ZoneSystem
+
+
+class MonsterBrain(BaseMonsterAi):
+    def __init__(
+        self,
+        combat: CombatSystem,
+        caster: MonsterCasterProtocol,
+        zones: ZoneSystem,
+        monsters: MonsterFactory,
+    ) -> None:
+        self._chase = ChaseAi(combat, caster)
+        self._behaviours: dict[str, BaseBehaviour] = {
+            SHOOTER: ShooterBehaviour(caster),
+            COWARD: CowardBehaviour(),
+            CALLER: CallerBehaviour(),
+            PROTECTOR: ProtectorBehaviour(),
+            HELPER: HelperBehaviour(),
+            THIEF: ThiefBehaviour(combat),
+            TROLL_KING: TrollKingBehaviour(zones),
+            FLUTTER: FlutterBehaviour(combat),
+            SPLITTER: SplitterBehaviour(monsters),
+            BOMBER: BomberBehaviour(zones),
+            MENDER: MenderBehaviour(),
+            CHARGER: ChargerBehaviour(zones),
+            SLAMMER: SlammerBehaviour(zones),
+        }
+
+    def act(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:
+        assert monster.monster is not None
+        if BoneRules.is_pile(monster):
+            return
+        buffs = monster.status.buffs
+        if "fear" in buffs:
+            monster.monster.brain.interrupt()
+        elif "rooted" not in buffs and "goaded" not in buffs:
+            for key in world.content.monsters[monster.monster.kind].behaviours:
+                behaviour = self._behaviours.get(key)
+                if behaviour is not None and behaviour.try_act(world, monster, events):
+                    return
+        self._chase.act(world, monster, events)

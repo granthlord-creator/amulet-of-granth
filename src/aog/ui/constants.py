@@ -1,0 +1,61 @@
+"""
+Classes or Structs:
+    None
+
+Purpose:
+    This module holds the layout and labels of the panels on the playing screen.
+    Every panel has a fixed place here, so none of them can overlap another.
+    The hotbar order, its keys and its explanations are defined once too.
+
+Description:
+    HOTBAR_TOOLS and TOOL_LOOKS describe the buttons every hero has, whatever they learn.
+    The rectangles are screen positions of the plates around the edge of the map.
+    HUD_PLATES is also used to stop clicks on a panel from moving the character.
+"""
+
+from __future__ import annotations
+
+import pygame
+
+from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
+from aog.ui.theme.constants import SAND, SOURCE_COLORS, TIME
+
+HOTBAR_TOOLS: tuple[tuple[str, str], ...] = (
+    ("rewind", "rewind"),
+    ("peek", "peek"),
+    ("rest", "rest"),
+    ("bag", "bag"),
+    ("spells", "spellbook"),
+)
+TOOL_LOOKS: dict[str, tuple[str, tuple[int, int, int]]] = {
+    "rewind": ("rewind", TIME),
+    "peek": ("eye", TIME),
+    "rest": ("moon", TIME),
+    "bag": ("bag", SAND),
+    "spells": ("book", SOURCE_COLORS["magic"]),
+}
+HOTBAR_HINTS: dict[str, tuple[str, str]] = {
+    "rewind": ("Rewind", "Takes back one turn for 1 Sand. Hold the key to keep going."),
+    "peek": ("Peek", "Shows one turn ahead for each Sand you hold. Free."),
+    "rest": ("Rest", "Spends 1 Sand to recover all your health and mana."),
+    "bag": ("Character and bag", "Your gear and where your stats come from."),
+    "spells": ("Spellbook", "Choose which spells sit on this bar."),
+}
+HOTBAR_SIZE = 52
+HOTBAR_GAP = 5
+HOTBAR_MARGIN = 14
+HOTBAR_PER_ROW = 9
+HOTBAR_ROW_STEP = HOTBAR_SIZE + 12
+PROMPT_RISE = 46
+
+EDGE = 10
+CLOCK_PLATE = pygame.Rect(EDGE, EDGE, 330, 66)
+SUMMARY_PLATE = pygame.Rect(SCREEN_WIDTH - EDGE - 304, EDGE, 304, 112)
+MINIMAP_PLATE = pygame.Rect(SCREEN_WIDTH - EDGE - 304, EDGE + 112 + 8, 304, 200)
+VITALS_PLATE = pygame.Rect(EDGE, SCREEN_HEIGHT - EDGE - 110, 340, 110)
+LOG_PLATE = pygame.Rect(SCREEN_WIDTH - EDGE - 396, SCREEN_HEIGHT - EDGE - 132, 396, 132)
+HUD_PLATES = (CLOCK_PLATE, SUMMARY_PLATE, MINIMAP_PLATE, VITALS_PLATE, LOG_PLATE)
+HOTBAR_CENTER = (VITALS_PLATE.right + LOG_PLATE.left) // 2
+LARGE_MAP_PLATE = pygame.Rect(60, 66, SCREEN_WIDTH - 120, SCREEN_HEIGHT - 124)
+
+NOTICE_TOP = 14

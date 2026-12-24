@@ -1,0 +1,152 @@
+"""
+Classes or Structs:
+    WorldRenderer: Draws one floor of the dungeon with everything standing on it.
+
+Purpose:
+    This module is the entry point for drawing the game world each frame.
+    It layers the map, stains, items, ground zones and entities and then lights them.
+    Health bars, warnings, flames and missiles come after the light, so they are always clear.
+
+Description:
+    WorldRenderer composes smaller renderers, a Composite of drawing steps.
+    The static map surface is rebuilt by MapSurfaceBuilder only when the floor object changes.
+    Without lighting the classic FogOfWarRenderer hides what is unseen instead of the light map.
+"""
+
+from __future__ import annotations
+
+import pygame
+
+from aog.ecs.world import World
+from aog.rendering.awareness_marker_renderer import AwarenessMarkerRenderer
+from aog.rendering.brazier_renderer import BrazierRenderer
+from aog.rendering.champion_glow_renderer import ChampionGlowRenderer
+from aog.rendering.danger_mark_renderer import DangerMarkRenderer
+from aog.rendering.effects_renderer import EffectsRenderer
+from aog.rendering.entity_renderer import EntityRenderer
+from aog.rendering.floor_item_renderer import FloorItemRenderer
+from aog.rendering.fog_cloud_renderer import FogCloudRenderer
+from aog.rendering.fog_of_war_renderer import FogOfWarRenderer
+from aog.rendering.lighting import (
+    FixtureRenderer,
+    LightCollector,
+    LightMapRenderer,
+    SightVeil,
+)
+from aog.rendering.lighting.light_sprite_book import LightSpriteBook
+from aog.rendering.map_surface_builder import MapSurfaceBuilder
+from aog.rendering.projectile_renderer import ProjectileRenderer
+from aog.rendering.scene import Scene
+from aog.rendering.shield_renderer import ShieldRenderer
+from aog.rendering.threat_renderer import ThreatRenderer
+from aog.rendering.zone_renderer import ZoneRenderer
+from aog.systems.stats_system import StatsSystem
+
+
+class WorldRenderer:
+    def __init__(
+        self,
+        maps: MapSurfaceBuilder,
+        items: FloorItemRenderer,
+        entities: EntityRenderer,
+        effects: EffectsRenderer,
+        stats: StatsSystem,
+    ) -> None:
+        self._maps = maps
+        self._items = items
+        self._entities = entities
+        self._champions = ChampionGlowRenderer(entities)
+        self._marks = DangerMarkRenderer()
+        self._clouds = FogCloudRenderer()
+        self._fog = FogOfWarRenderer()
+        self._cover = FogOfWarRenderer(remembered_alpha=0)
+        self._zones = ZoneRenderer()
+        self._projectiles = ProjectileRenderer()
+        self._threats = ThreatRenderer(stats)
+        self._awareness = AwarenessMarkerRenderer()
+        self._sprites = LightSpriteBook()
+        self._light = LightMapRenderer(self._sprites)
+        self._fixtures = FixtureRenderer(self._sprites)
+        self._veil = SightVeil()
+        self.effects = effects
+        self._clock = 0.0
+        self._map_id: int | None = None
+        self._map_surface: pygame.Surface | None = None
+
+    def map_surface(self, world: World) -> pygame.Surface:
+        if id(world.game_map) != self._map_id or self._map_surface is None:
+            self._map_surface = self._maps.build(world.game_map)
+            self._map_id = id(world.game_map)
+            self._fog.invalidate()
+            self._cover.invalidate()
+            self._sprites.clear()
+        return self._map_surface
+
+    def draw_world(
+        self, screen: pygame.Surface, scene: Scene, offset: tuple[int, int], clock: float
+    ) -> None:
+        world, visuals = scene.world, scene.visuals
+        screen.blit(self.map_surface(world), offset)
+        if scene.lighting.lit:
+            self._fixtures.sconces(
+                screen, scene.fixtures, scene.explored, scene.mood.torch, offset
+            )
+        self.effects.draw_decals(screen, scene.effects, offset)
+        BrazierRenderer.draw(
+            screen, world, scene.explored, offset, clock, scene.lighting.flickers
+        )
+        self._items.draw(screen, world, scene.explored, offset, clock)
+        self._zones.draw(screen, world, offset, clock, scene.lighting.lit)
+        self._threats.draw(screen, world, offset, clock)
+        self._entities.draw(screen, world, visuals, offset, clock)
+        self._clouds.draw(screen, world, offset, clock)
+        dt, self._clock = max(0.0, clock - self._clock), clock
+        if scene.lighting.lit:
+            self._veil.update(self._map_id or 0, world.visible, scene.explored, dt)
+            self._draw_light(screen, scene, offset, clock)
+        self._marks.draw(screen, world, offset, clock)
+        self._champions.draw(screen, world, visuals, offset, clock)
+        self._entities.draw_bars(screen, world, visuals, offset, clock)
+        ShieldRenderer.draw(screen, world, visuals, offset)
+        self._awareness.draw(screen, world, visuals, offset)
+        self._projectiles.draw(screen, world, scene.shots, offset)
+
+    def _draw_light(
+        self, screen: pygame.Surface, scene: Scene, offset: tuple[int, int], clock: float
+    ) -> None:
+        moving, mood = scene.lighting.flickers, scene.mood
+        lights = list(
+            LightCollector.moving(
+                scene.world, scene.visuals, scene.shots, scene.effects, mood, clock, moving
+            )
+        )
+        self._light.apply(
+            screen,
+            mood.ambient,
+            scene.world.game_map.transparent,
+            LightCollector.fixed(scene.fixtures, mood, offset, clock, moving),
+            lights,
+            self._veil,
+            offset,
+        )
+        self._fixtures.flames(
+            screen, scene.world, scene.fixtures, mood.torch, offset, clock, moving
+        )
+        self._fixtures.halos(screen, lights, offset)
+
+    def draw_fog(
+        self, screen: pygame.Surface, scene: Scene, offset: tuple[int, int], overlays: bool
+    ) -> None:
+        """The light map already hides the unseen; only overlays drawn since need covering."""
+        if scene.lighting.lit and not overlays:
+            return
+        fog = self._cover if scene.lighting.lit else self._fog
+        key = (scene.revision, id(scene.world))
+        screen.blit(fog.surface(key, scene.world.visible, scene.explored), offset)
+
+    def draw_effects(
+        self, screen: pygame.Surface, scene: Scene, offset: tuple[int, int]
+    ) -> None:
+        self.effects.draw_overlay(
+            screen, scene.effects, scene.world, offset, scene.lighting.lit
+        )

@@ -1,0 +1,547 @@
+[
+  {
+    "key": "rat",
+    "name": "Giant Rat",
+    "hp": 5,
+    "attack": 3,
+    "defense": 0,
+    "perception": 20,
+    "pastimes": ["guarding", "sleeping", "patrolling", "working"],
+    "behaviours": ["coward"],
+    "brave_pack": 3,
+    "blood": [170, 30, 30],
+    "speed": 11,
+    "xp": 3,
+    "tags": ["beast"]
+  },
+  {
+    "key": "goblin",
+    "tags": [
+      "goblin"
+    ],
+    "name": "Goblin",
+    "hp": 9,
+    "attack": 4,
+    "defense": 5,
+    "perception": 60,
+    "behaviours": ["coward"],
+    "blood": [60, 160, 40],
+    "xp": 5
+  },
+  {
+    "key": "cultist",
+    "name": "Ash Cultist",
+    "hp": 12,
+    "attack": 6,
+    "defense": 5,
+    "perception": 60,
+    "blood": [150, 20, 60],
+    "speed": 9,
+    "xp": 8,
+    "element": "fire",
+    "tags": ["cultist"]
+  },
+  {
+    "key": "skeleton",
+    "name": "Skeleton",
+    "hp": 15,
+    "attack": 7,
+    "defense": 18,
+    "perception": 50,
+    "pastimes": ["guarding", "patrolling"],
+    "blood": [230, 225, 200],
+    "speed": 8,
+    "xp": 14,
+    "tags": ["undead"]
+  },
+  {
+    "key": "dog",
+    "name": "Hunting Dog",
+    "hp": 6,
+    "attack": 4,
+    "defense": 0,
+    "perception": 100,
+    "pastimes": ["guarding", "sleeping", "patrolling", "working"],
+    "behaviours": ["caller"],
+    "blood": [170, 30, 30],
+    "speed": 16,
+    "desc": "Fast. Deadly in packs, and its bark wakes others.",
+    "xp": 3,
+    "tags": ["beast"]
+  },
+  {
+    "key": "deathadder",
+    "name": "Deathadder",
+    "hp": 14,
+    "attack": 3,
+    "defense": 5,
+    "perception": 75,
+    "pastimes": ["guarding", "sleeping", "patrolling", "working"],
+    "blood": [90, 200, 70],
+    "speed": 13,
+    "poison": 3,
+    "desc": "Fast. Its bite poisons, and poison stacks with every bite.",
+    "xp": 14,
+    "tags": ["beast"]
+  },
+  {
+    "key": "hunter",
+    "name": "The Hunter",
+    "hp": 38,
+    "attack": 12,
+    "defense": 18,
+    "perception": 95,
+    "pastimes": ["guarding", "sleeping", "patrolling", "working"],
+    "blood": [170, 30, 30],
+    "speed": 7,
+    "attack_time": 150,
+    "bleed": 1,
+    "desc": "Slow, heavy serrated blade. Makes you bleed a share of your max HP each turn.",
+    "xp": 45
+  },
+  {
+    "key": "wolf",
+    "name": "Rime Wolf",
+    "hp": 10,
+    "attack": 5,
+    "defense": 5,
+    "perception": 90,
+    "pastimes": ["guarding", "sleeping", "patrolling", "working"],
+    "behaviours": ["caller"],
+    "blood": [170, 30, 30],
+    "speed": 14,
+    "element": "frost",
+    "tags": ["beast"]
+  },
+  {
+    "key": "frost_wraith",
+    "name": "Frost Wraith",
+    "hp": 15,
+    "attack": 6,
+    "defense": 12,
+    "perception": 80,
+    "pastimes": ["guarding", "patrolling"],
+    "blood": [140, 220, 255],
+    "element": "frost",
+    "tags": ["undead"]
+  },
+  {
+    "key": "goblin_archer",
+    "tags": [
+      "goblin"
+    ],
+    "name": "Goblin Archer",
+    "hp": 7,
+    "attack": 2,
+    "defense": 0,
+    "perception": 75,
+    "behaviours": ["shooter"],
+    "blood": [60, 160, 40],
+    "desc": "Shoots arrows from a distance. Its arrows fly slowly enough to sidestep.",
+    "xp": 5,
+    "spells": ["goblin_arrow"],
+    "cast_range": 7,
+    "cast_chance": 75
+  },
+  {
+    "key": "bog_witch",
+    "name": "Bog Witch",
+    "hp": 11,
+    "attack": 3,
+    "defense": 5,
+    "perception": 65,
+    "behaviours": ["shooter"],
+    "blood": [90, 140, 60],
+    "speed": 9,
+    "desc": "Spits venom bolts and calls grasping hands from the ground.",
+    "xp": 13,
+    "spells": ["fetid_hands", "venom_bolt"],
+    "cast_range": 6,
+    "cast_chance": 55
+  },
+  {
+    "key": "pyromancer",
+    "name": "Cult Pyromancer",
+    "hp": 12,
+    "attack": 4,
+    "defense": 5,
+    "perception": 65,
+    "behaviours": ["shooter"],
+    "blood": [150, 20, 60],
+    "speed": 9,
+    "desc": "Hurls firebolts that set you burning. Step out of their path.",
+    "xp": 11,
+    "element": "fire",
+    "tags": ["cultist"],
+    "spells": ["firebolt"],
+    "cast_range": 7,
+    "cast_chance": 60
+  },
+  {
+    "key": "frost_shaman",
+    "name": "Frost Shaman",
+    "hp": 14,
+    "attack": 4,
+    "defense": 12,
+    "perception": 70,
+    "behaviours": ["shooter"],
+    "retreat_range": 0,
+    "blood": [140, 220, 255],
+    "speed": 9,
+    "desc": "Throws frost bolts that slow you, and blasts frost when you close in.",
+    "xp": 12,
+    "element": "frost",
+    "spells": ["frost_nova", "frost_bolt"],
+    "cast_range": 6,
+    "cast_chance": 60
+  },
+  {
+    "key": "storm_caller",
+    "name": "Storm Caller",
+    "hp": 16,
+    "attack": 5,
+    "defense": 12,
+    "perception": 75,
+    "behaviours": ["shooter"],
+    "blood": [200, 200, 255],
+    "desc": "Calls fast sparks and lightning down on you from afar.",
+    "xp": 15,
+    "element": "storm",
+    "spells": ["chain_lightning", "spark"],
+    "cast_range": 7,
+    "cast_chance": 50
+  },
+  {
+    "key": "goblin_shieldbearer",
+    "tags": [
+      "goblin"
+    ],
+    "name": "Goblin Shieldbearer",
+    "hp": 13,
+    "attack": 3,
+    "defense": 12,
+    "perception": 60,
+    "behaviours": ["protector"],
+    "shield": true,
+    "blood": [60, 160, 40],
+    "speed": 9,
+    "desc": "Guards its friends. Its shield halves blows from the front, so step around it.",
+    "xp": 9
+  },
+  {
+    "key": "goblin_pickpocket",
+    "tags": [
+      "goblin"
+    ],
+    "name": "Goblin Pickpocket",
+    "hp": 8,
+    "attack": 2,
+    "defense": 0,
+    "perception": 70,
+    "behaviours": ["thief"],
+    "blood": [60, 160, 40],
+    "speed": 13,
+    "laden_speed": 8,
+    "desc": "Steals from your bag and runs for the stairs. Kill it to get your item back.",
+    "xp": 8
+  },
+  {
+    "key": "orc",
+    "name": "Orc",
+    "hp": 20,
+    "attack": 7,
+    "defense": 12,
+    "perception": 55,
+    "blood": [70, 110, 40],
+    "speed": 9,
+    "desc": "Big, tough and a little slow.",
+    "xp": 16
+  },
+  {
+    "key": "orc_drummer",
+    "name": "Orc Drummer",
+    "hp": 13,
+    "attack": 3,
+    "defense": 5,
+    "perception": 60,
+    "behaviours": ["helper"],
+    "blood": [70, 110, 40],
+    "speed": 9,
+    "desc": "Drums from behind its friends to speed them up. The noise wakes sleepers.",
+    "xp": 12
+  },
+  {
+    "key": "troll", "heavy": true,
+    "name": "Troll",
+    "hp": 38,
+    "attack": 9,
+    "defense": 16,
+    "perception": 45,
+    "pastimes": ["guarding", "sleeping"],
+    "regeneration": 3,
+    "blood": [60, 120, 110],
+    "speed": 7,
+    "desc": "Heals every turn. Fire stops it, while poison and bleeding slow it down.",
+    "xp": 40
+  },
+  {
+    "key": "grumhold",
+    "name": "Old Grumhold",
+    "hp": 150,
+    "attack": 8,
+    "defense": 20,
+    "perception": 60,
+    "behaviours": [
+      "troll_king"
+    ],
+    "boss": true,
+    "pastimes": [
+      "guarding"
+    ],
+    "regeneration": 7,
+    "spells": [
+      "boulder"
+    ],
+    "cast_range": 7,
+    "cast_chance": 70,
+    "blood": [
+      60,
+      120,
+      110
+    ],
+    "speed": 7,
+    "attack_time": 150,
+    "desc": "The Troll King. He heals every turn unless he burns.",
+    "xp": 480
+  },
+  {
+    "key": "cave_bat",
+    "name": "Cave Bat",
+    "hp": 6,
+    "attack": 4,
+    "defense": 0,
+    "blood": [
+      170,
+      30,
+      30
+    ],
+    "perception": 70,
+    "behaviours": [
+      "flutter"
+    ],
+    "speed": 15,
+    "xp": 4,
+    "tags": [
+      "beast"
+    ],
+    "desc": "Bites and flies out of reach. Let it come back to you.",
+    "pastimes": [
+      "guarding",
+      "sleeping",
+      "patrolling",
+      "working"
+    ]
+  },
+  {
+    "key": "slime",
+    "name": "Slime",
+    "hp": 14,
+    "attack": 4,
+    "defense": 0,
+    "blood": [
+      110,
+      200,
+      90
+    ],
+    "perception": 35,
+    "behaviours": [
+      "splitter"
+    ],
+    "speed": 7,
+    "xp": 8,
+    "desc": "A heavy blow splits it in two, unless it burns.",
+    "pastimes": [
+      "guarding",
+      "sleeping",
+      "patrolling",
+      "working"
+    ]
+  },
+  {
+    "key": "small_slime",
+    "name": "Small Slime",
+    "hp": 6,
+    "attack": 2,
+    "defense": 0,
+    "blood": [
+      110,
+      200,
+      90
+    ],
+    "perception": 35,
+    "speed": 9,
+    "xp": 4,
+    "desc": "Half of a bigger slime.",
+    "pastimes": [
+      "guarding",
+      "sleeping",
+      "patrolling",
+      "working"
+    ]
+  },
+  {
+    "key": "goblin_bomber",
+    "name": "Goblin Bomber",
+    "hp": 8,
+    "attack": 4,
+    "defense": 0,
+    "blood": [
+      60,
+      160,
+      40
+    ],
+    "perception": 70,
+    "behaviours": [
+      "bomber",
+      "shooter"
+    ],
+    "xp": 8,
+    "tags": [
+      "goblin"
+    ],
+    "desc": "Throws bombs that explode two turns later. They hurt its friends too."
+  },
+  {
+    "key": "goblin_shaman",
+    "name": "Goblin Shaman",
+    "hp": 10,
+    "attack": 3,
+    "defense": 0,
+    "blood": [
+      60,
+      160,
+      40
+    ],
+    "perception": 65,
+    "behaviours": [
+      "mender"
+    ],
+    "speed": 9,
+    "xp": 10,
+    "tags": [
+      "goblin"
+    ],
+    "desc": "Heals and shields other goblins. Weak on its own."
+  },
+  {
+    "key": "orc_chainman",
+    "name": "Orc Chainman",
+    "hp": 17,
+    "attack": 6,
+    "defense": 12,
+    "blood": [
+      70,
+      110,
+      40
+    ],
+    "perception": 60,
+    "speed": 9,
+    "xp": 17,
+    "spells": [
+      "orc_chain"
+    ],
+    "cast_range": 4,
+    "cast_chance": 100,
+    "desc": "Throws a chain and drags you to him."
+  },
+  {
+    "key": "orc_reaver",
+    "name": "Orc Reaver",
+    "hp": 30,
+    "attack": 12,
+    "defense": 12,
+    "blood": [
+      70,
+      110,
+      40
+    ],
+    "perception": 60,
+    "speed": 10,
+    "xp": 32,
+    "behaviours": [
+      "charger"
+    ],
+    "desc": "Charges in a straight line. Step aside and it loses its balance."
+  },
+  {
+    "key": "bone_knight",
+    "name": "Bone Knight",
+    "hp": 27,
+    "attack": 11,
+    "defense": 30,
+    "blood": [
+      230,
+      225,
+      200
+    ],
+    "perception": 50,
+    "speed": 8,
+    "xp": 42,
+    "behaviours": [
+      "riser"
+    ],
+    "tags": [
+      "undead"
+    ],
+    "pastimes": [
+      "guarding",
+      "patrolling"
+    ],
+    "desc": "Rises again once, unless you hit its bones first."
+  },
+  {
+    "key": "bone_pile",
+    "name": "Bones",
+    "hp": 1,
+    "attack": 0,
+    "defense": 0,
+    "blood": [
+      230,
+      225,
+      200
+    ],
+    "perception": 0,
+    "speed": 8,
+    "xp": 42,
+    "tags": [
+      "undead"
+    ],
+    "pastimes": [
+      "guarding"
+    ],
+    "desc": "Hit them before they stand up again."
+  },
+  {
+    "key": "ogre", "heavy": true,
+    "name": "Ogre",
+    "hp": 58,
+    "attack": 17,
+    "defense": 8,
+    "blood": [
+      150,
+      40,
+      40
+    ],
+    "perception": 45,
+    "speed": 7,
+    "xp": 75,
+    "behaviours": [
+      "slammer"
+    ],
+    "pastimes": [
+      "guarding",
+      "sleeping"
+    ],
+    "desc": "Slams the ground all around itself. One step back is enough."
+  }
+]

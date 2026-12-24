@@ -1,0 +1,212 @@
+"""
+Classes or Structs:
+    GameRules: Container that wires every rule system together.
+
+Purpose:
+    This module builds the rule systems once and hands them around as one object.
+    Commands, the timeline and tests all need the same set of collaborators.
+    It is the single place where dependency injection for the rules happens.
+
+Description:
+    GameRules is a frozen dataclass of systems created by the build class method.
+    Systems are constructed in dependency order so each receives the ones it needs.
+    It holds no game state, so one instance serves the live world and every simulated copy.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from aog.ai.monster_brain import MonsterBrain
+from aog.content.content_registry import ContentRegistry
+from aog.factories.dungeon_factory import DungeonFactory
+from aog.factories.floor_populator import FloorPopulator
+from aog.factories.loot_factory import LootFactory
+from aog.factories.monster_factory import MonsterFactory
+from aog.factories.pastime_assigner import PastimeAssigner
+from aog.systems.abilities.ability_registry import AbilityRegistry
+from aog.systems.afflictions.affliction_system import AfflictionSystem
+from aog.systems.bag_sorter import BagSorter
+from aog.systems.bombs.bomb_zone_effect import BombZoneEffect
+from aog.systems.bones.bone_rules import BoneRules
+from aog.systems.bones.rise_zone_effect import RiseZoneEffect
+from aog.systems.bosses.brazier_system import BrazierSystem
+from aog.systems.bosses.coals_zone_effect import CoalsZoneEffect
+from aog.systems.bosses.slam_zone_effect import SlamZoneEffect
+from aog.systems.champions.burst_zone_effect import BurstZoneEffect
+from aog.systems.champions.champion_endings import ChampionEndings
+from aog.systems.champions.champion_hits import ChampionHits
+from aog.systems.champions.echo_zone_effect import EchoZoneEffect
+from aog.systems.charges.charge_zone_effect import ChargeZoneEffect
+from aog.systems.combat_system import CombatSystem
+from aog.systems.crafts.brew_rules import BrewRules
+from aog.systems.crafts.holy_ground_effect import HolyGroundEffect
+from aog.systems.crafts.holy_retribution import HolyRetribution
+from aog.systems.crafts.kunai_payload import KunaiPayload
+from aog.systems.crafts.weapon_sets import WeaponSets
+from aog.systems.death_system import DeathSystem
+from aog.systems.echo.echo_performer import EchoPerformer
+from aog.systems.echo.echo_system import EchoSystem
+from aog.systems.equip_preview import EquipPreview
+from aog.systems.equipment_system import EquipmentSystem
+from aog.systems.experience_system import ExperienceSystem
+from aog.systems.floor_system import FloorSystem
+from aog.systems.fov_system import FovSystem
+from aog.systems.item_effects.item_effect_registry import ItemEffectRegistry
+from aog.systems.item_naming_system import ItemNamingSystem
+from aog.systems.item_use_system import ItemUseSystem
+from aog.systems.level_up_system import LevelUpSystem
+from aog.systems.loot_interest import LootInterest
+from aog.systems.loot_system import LootSystem
+from aog.systems.mana.mana_system import ManaSystem
+from aog.systems.pastime_system import PastimeSystem
+from aog.systems.projectiles.payload_registry import PayloadRegistry
+from aog.systems.projectiles.projectile_system import ProjectileSystem
+from aog.systems.ranged.missile_strike import MissileStrike
+from aog.systems.ranged.ranged_system import RangedSystem
+from aog.systems.rest_system import RestSystem
+from aog.systems.spells.spell_registry import SpellRegistry
+from aog.systems.stat_breakdown_system import StatBreakdownSystem
+from aog.systems.stats_system import StatsSystem
+from aog.systems.status_system import StatusSystem
+from aog.systems.stealth_system import StealthSystem
+from aog.systems.time_system import TimeSystem
+from aog.systems.traits.character_setup import CharacterSetup
+from aog.systems.traits.consumable_rules import ConsumableRules
+from aog.systems.traits.equipment_rules import EquipmentRules
+from aog.systems.traits.modifier_system import ModifierSystem
+from aog.systems.traits.perk_system import PerkSystem
+from aog.systems.zones.zone_effect_registry import ZoneEffectRegistry
+from aog.systems.zones.zone_system import ZoneSystem
+from aog.world.generators.level_generator import LevelGenerator
+
+
+@dataclass(frozen=True, slots=True)
+class GameRules:
+    content: ContentRegistry
+    stats: StatsSystem
+    fov: FovSystem
+    naming: ItemNamingSystem
+    loot: LootSystem
+    monsters: MonsterFactory
+    levels: LevelGenerator
+    combat: CombatSystem
+    status: StatusSystem
+    time: TimeSystem
+    equipment: EquipmentSystem
+    floors: FloorSystem
+    items: ItemUseSystem
+    abilities: AbilityRegistry
+    modifiers: ModifierSystem
+    perks: PerkSystem
+    level_ups: LevelUpSystem
+    gear_rules: EquipmentRules
+    setup: CharacterSetup
+    afflictions: AfflictionSystem
+    projectiles: ProjectileSystem
+    zones: ZoneSystem
+    spells: SpellRegistry
+    ranged: RangedSystem
+    mana: ManaSystem
+    rests: RestSystem
+    breakdown: StatBreakdownSystem
+    stealth: StealthSystem
+    preview: EquipPreview
+    sorter: BagSorter
+    echoes: EchoSystem
+    braziers: BrazierSystem
+    interest: LootInterest
+    sets: WeaponSets
+    brews: BrewRules
+
+    @classmethod
+    def build(cls, content: ContentRegistry) -> GameRules:
+        modifiers = ModifierSystem(content)
+        stats, fov = StatsSystem(content, modifiers), FovSystem()
+        gear_rules = EquipmentRules(content, modifiers)
+        perks = PerkSystem(content, modifiers, stats, gear_rules)
+        naming = ItemNamingSystem(content)
+        loot_factory, monsters = LootFactory(content), MonsterFactory(content)
+        loot = LootSystem(content, loot_factory)
+        zones = ZoneSystem(ZoneEffectRegistry())
+        experience = ExperienceSystem(content, perks)
+        endings, bones = ChampionEndings(zones), BoneRules(zones)
+        death = DeathSystem(content, experience, loot, modifiers, endings, bones)
+        combat = CombatSystem(content, stats, death, ChampionHits(zones))
+        afflictions = AfflictionSystem(death)
+        mana = ManaSystem(stats)
+        status = StatusSystem(content, stats, death, fov, afflictions, mana)
+        projectiles = ProjectileSystem(PayloadRegistry())
+        zones.effects.register(BurstZoneEffect())
+        zones.effects.register(EchoZoneEffect(content, stats, afflictions))
+        zones.effects.register(CoalsZoneEffect(stats, afflictions))
+        zones.effects.register(BombZoneEffect(stats, afflictions))
+        zones.effects.register(SlamZoneEffect(stats, afflictions))
+        zones.effects.register(ChargeZoneEffect(stats, afflictions))
+        zones.effects.register(RiseZoneEffect())
+        zones.effects.register(HolyGroundEffect(combat.outgoing, death))
+        projectiles.payloads.register(KunaiPayload(MissileStrike(combat, stats, death)))
+        spells = SpellRegistry(content, combat, stats, fov, projectiles, zones, afflictions, mana)
+        ranged = RangedSystem(content, combat, stats, projectiles, afflictions, death)
+        levels = LevelGenerator(content)
+        populator = FloorPopulator(content, monsters, loot_factory)
+        dungeon = DungeonFactory(content, levels, populator, PastimeAssigner(content))
+        equipment = EquipmentSystem(content, stats)
+        stealth = StealthSystem(content, stats)
+        ai = MonsterBrain(combat, spells, zones, monsters)
+        pastimes = PastimeSystem()
+        sets = WeaponSets(content, stats, equipment, gear_rules)
+        brews = BrewRules(stats, afflictions)
+        abilities = AbilityRegistry(
+            content, combat, stats, fov, zones, projectiles, sets, brews, gear_rules.oath
+        )
+        echoes = EchoSystem(stats, fov, EchoPerformer(combat, abilities, spells, ranged))
+        effects = ItemEffectRegistry(content, stats, fov, naming, equipment)
+        return cls(
+            content=content,
+            stats=stats,
+            fov=fov,
+            naming=naming,
+            loot=loot,
+            monsters=monsters,
+            levels=levels,
+            combat=combat,
+            status=status,
+            time=TimeSystem(
+                stats,
+                status,
+                ai,
+                fov,
+                projectiles,
+                zones,
+                stealth,
+                echoes,
+                pastimes,
+                HolyRetribution(combat),
+            ),
+            equipment=equipment,
+            floors=FloorSystem(content, dungeon, fov),
+            items=ItemUseSystem(content, effects, ConsumableRules(content, modifiers)),
+            abilities=abilities,
+            modifiers=modifiers,
+            perks=perks,
+            level_ups=LevelUpSystem(content, stats, ranged),
+            gear_rules=gear_rules,
+            setup=CharacterSetup(content, modifiers, perks),
+            afflictions=afflictions,
+            projectiles=projectiles,
+            zones=zones,
+            spells=spells,
+            ranged=ranged,
+            mana=mana,
+            rests=RestSystem(stats, mana),
+            breakdown=StatBreakdownSystem(content, stats, naming, ranged),
+            stealth=stealth,
+            preview=EquipPreview(content, stats, equipment),
+            sorter=BagSorter(content, naming),
+            echoes=echoes,
+            braziers=BrazierSystem(zones),
+            interest=LootInterest(content, naming, stats),
+            sets=sets,
+            brews=brews,
+        )

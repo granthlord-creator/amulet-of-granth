@@ -1,3 +1,153 @@
 # The Amulet of Granth
 
 A high-fantasy, turn-based roguelike where you can rewind time and peek into the future.
+
+## How to play (no coding needed)
+
+1. Open the **[Latest build](https://github.com/granthlord-creator/amulet-of-granth/releases/latest)** page of this repo.
+2. Under **Assets**, click **AmuletOfGranth-Windows.zip**.
+3. Open the downloaded zip and drag **AmuletOfGranth.exe** onto your Desktop.
+4. Double-click **AmuletOfGranth.exe** to play.
+
+**The first time you open it**, Windows may show a blue "Windows protected your PC" box because the game isn't from an app store. Click **More info**, then **Run anyway**. You only have to do this once.
+
+The game is Windows-only for now. Each time the game is updated, download the newest zip from the same page.
+
+> Want to try a version that's still being worked on? Open the **Actions** tab, click the newest run, scroll down to **Artifacts**, and download **AmuletOfGranth-Windows**.
+
+### Controls
+
+| Do this | Keys | Mouse |
+|---|---|---|
+| Move | Arrow keys, WASD (Q E Z C diagonals), numpad, or vi keys | Click where you want to go |
+| Attack | Walk into a monster | Click a monster next to you |
+| **Auto-attack** the nearest enemy (walks to it, then hits); with a bow it aims | Space | |
+| **Auto-explore** (stops when it spots an enemy or reaches an item; skips items you dropped and known bad potions and scrolls) | O | |
+| Wait a turn | . or numpad 5 | Click yourself |
+| Pick up the item you're standing on | G | Click yourself |
+| Character sheet and bag | I | Click the bag on the hotbar |
+| Read a scroll or drink a potion | Open the bag (I) | Double-click or right-click it |
+| Take the stairs (up or down) | Enter (walks to the stairs down first, once you've seen them) | Click the stairs while standing on them |
+| Travel across the floor | V opens the large map | Click a spot on the minimap or the large map |
+| Name the items on the floor | Hold Alt | Point at one to see what it does |
+| Sort the bag | | Click Sort in the bag |
+| Abilities of your class | 1, 2, 3 | Click the hotbar |
+| Spells and shooting | 4 to 0 (the number on the button) | Click the hotbar |
+| Aim a spell or shot | Space for the nearest target, Esc to cancel | Click the target, right-click to cancel |
+| Spellbook (choose the spells on the hotbar) | M | Click the book on the hotbar |
+| **Rewind time** one turn (hold to keep going) | R | Click the hotbar |
+| **Peek** into the future | Hold Tab | Click the hotbar to toggle |
+| Save | Ctrl+S | |
+| Help | F1 | |
+| Pause menu (settings, help, save and leave) | Esc | |
+
+**Races and classes.** Start a New Game and build a hero from any of 10 races (Human, Elf, Dwarf, Orc, Halfling, Minotaur, Vampire, Ashborn, Gargoyle, Chronari) and 7 classes (Warrior, Rogue, Berserker, Paladin, Monk, Alchemist, Blood Warlock). Each has real strengths and real drawbacks. Your race gives passive powers, and your class gives two abilities that nobody else has, on keys 1 and 2 (the Warrior's weapon switch is on 3). Some abilities are aimed like spells: click a target or press Space.
+
+**Growing.** Each level you choose which stat to raise. Perks are switched off for now and will come from bosses later. Ashborn grow a demonic mutation every 5 levels.
+
+**Your character.** Press **I** to open your character sheet and bag. Drag items onto your character's slots to wear them, or double-click them. Everything you wear shows on your character. Drag an item onto the drop area under the bag to drop it. The table in the middle shows how much of each attribute comes from your race, your class, your levels, your perks, your gear and magic, each in its own column, and pointing at any number lists every single source. Pointing at your portrait explains your race and your class separately. Pointing at an item in the bag shows what would change if you wore it. Your attributes:
+
+- **Strength** raises weapon damage.
+- **Vitality** raises health.
+- **Dexterity** raises dodge and critical hit chance.
+- **Intelligence** adds elemental damage to every attack and gives you mana for spells.
+- **Speed** lets you act more often. At speed 12 you get 6 moves for every 5 of a normal monster's. Daggers swing quickly, and two-handed weapons hit hard but swing slowly.
+
+**Scrolls and potions.** You don't know what a scroll or potion does until you try it: each run they have random labels and colours ("Scroll labelled ZELGO MER", "Murky Potion"). Once you use one, you know that kind for the rest of the run. A Scroll of Identify tells you what one item is without using it. Some potions are bad for you! Scrolls: Enchant Weapon, Enchant Armor, Enchantment (gives your weapon Fire, Frost, Venom or Storm), Noise, Fog, Identify, Teleportation and Blink. Potions: Healing, Purity, Haste, Might, Stoneskin, Fortitude, Poison and Sloth.
+
+**Spells.** Read a tome to learn its spell. Most spells cost mana (the blue bar), blood spells cost health, a Blood Warlock pays for everything in health, and the price stands under each hotbar icon. Each spell needs some Intelligence (4, 8 or 12 by tier): below that you can still try, but every missing point and every heavy piece of armour adds a chance that the spell fizzles and wastes the turn. You can know many spells and keep 8 on the hotbar.
+
+**Bows and crossbows.** Wear one with arrows or bolts in the Ammo slot, then press Space to aim and again to shoot the nearest enemy.
+
+**Damage.** Damage comes from gear and abilities. Strength raises melee damage by a share (plus a tiny flat amount), Dexterity raises bow damage, and Intelligence raises spell and ability damage.
+
+**Sneaking.** Monsters start out unaware, shown by a closed eye. Each turn they may notice you, depending on your Stealth, how close you are, how alert that kind of monster is and how long it has been able to see you (dogs notice almost at once, only rats are oblivious). Rogues backstab unaware enemies, and heavy armour is loud.
+
+**Sight and shots.** You see about 8 tiles. Enemy arrows and spells hang in the air for one action before they fly: red tiles are hit next turn, orange ones later, so step aside. The minimap shows explored ground, stairs you have found and enemies in sight.
+
+**Levels.** Killing monsters gives experience. Each level gives you +2 Max HP and +1 to a stat you choose: Strength, Vitality, Dexterity or Intelligence. The cap is level 30, and anything past level 23 takes an enormous amount of experience.
+
+**Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). The watch in the top left steps once per turn and runs backwards when you rewind; while you peek it shows extra hands for the turns ahead. Rewinding one turn (R) costs one Sand, and Sands refill the first time you reach each floor. Some rare late-game items give you more. After a rewind, your next action releases an *Echo*: a ghost of you that repeats the turns you erased at half strength, and that enemies may attack. Peeking is free: hold Tab and ghostly outlines show where each monster will be, one turn ahead for each Sand you hold.
+
+**The Dungeon.** Fight down 15 floors, with a few more monsters and new kinds as you go. Rats and goblins come first, then skeletons and orcs, and at last charging Reavers, Bone Knights and Ogres. Monsters never grow with depth, so the ones that scared you early fall quickly later. Special monsters follow no schedule, so no two runs are alike. Old Grumhold, the Troll King, waits on floor 15. Beat him to win, and use his braziers: he heals unless he burns. Most floors mix several styles, such as a cave that opens into a pillared hall or a court with a small maze inside. Floors stay exactly as you left them, so you can go back up.
+
+**Enemies think differently.** Archers and casters keep their distance, hurt goblins and rats run for help, and hunting dogs bark to wake the floor unless you stop them during their warning.
+
+**Packs are puzzles.** Shieldbearers guard goblin archers, so step around the shield. Orc Drummers speed up their warband until you silence them. Pickpockets run off with your things, and trolls heal until you burn them. Slimes split under heavy blows, bombers blow up their own friends, and shamans keep goblins alive until you reach them. Step aside when an Orc Reaver charges, step back when an Ogre raises its fists, and break a Bone Knight's bones before it stands up again.
+
+**Champions glow blue.** From floor 2, one monster per floor can carry a modifier and a power, such as an Armored Vampiric Orc. Some steal your Sands, and some take back their own death. They always leave better gear.
+
+**They have lives too.** Until they notice you, monsters sleep, patrol, work or argue. Slip past sleepers, stay behind a busy one's back and wait for patrols to pass, but remember that a loud fight wakes anyone sleeping nearby.
+
+**Watch out for:** the **Deathadder**, a fast snake whose poison stacks with every bite, and **The Hunter**, a slow giant whose serrated blade makes you bleed a share of your max health each turn. He brings fast hunting dogs.
+
+**It's meant to be hard.** You have little health, and good armor makes a real difference. Items are scarce.
+
+**Death is permanent.** You can save and quit at any time, but dying deletes your save. If you start a run as **Merciful**, you can press **R** after falling to spend all your Sands and go back that many turns. Boss fights are always final.
+
+## What's in this prototype
+
+- 10 races and 7 classes with Strength, Vitality, Dexterity and Intelligence, raised by your own choice on every level.
+- 65 spells from tomes in seven schools, and bows and crossbows with many kinds of ammunition.
+- 12 gear slots (helmet, amulet, cape, armour, gloves, belt, boots, two rings, two hands, ammo) and 29 kinds of weapons, shields and armour in rising materials, from rusty to steel in the Dungeon. Jewellery, belts and capes add lifesteal, thorns, regeneration and more. Gear shows on your character, and enchanted gear glows.
+- 8 scrolls and 8 potions, unidentified until you use or identify them.
+- Experience levels (cap 30), auto-explore and auto-attack.
+- Inventory and character sheet with drag and drop and double-click.
+- The Dungeon: 15 procedurally generated floors built from 8 layout styles and 7 kinds of region that mix on one floor, themed set-pieces, and up and down stairs. Floors persist.
+- A Speed stat and weapon swing speeds, with an energy-based turn system.
+- Poison and bleeding, the Deathadder, The Hunter and hunting dogs.
+- Limited sight, stealth, a minimap and warnings for incoming shots.
+- Random loot (better deeper down, sometimes dropped by monsters) plus fixed uniques: the Warden's Horned Helm on floor 5 and the Chronomancer's Hourglass on floor 8.
+- Lighting: torches with wall shadows, glowing spells, drifting dust and soft edges of sight, with a steady mode and an off switch
+- Hit feedback: freeze-frames, screen shake, white flashes, knockback, blood and spark particles, pop-up damage numbers and crits.
+
+## For developers
+
+Requires Python 3.10+.
+
+```bash
+pip install -r requirements.txt
+python main.py            # title screen
+python main.py --seed 42  # new run with a fixed map
+SDL_VIDEODRIVER=dummy python -m pytest -q
+```
+
+### Layout
+
+All code lives in the `aog` package under `src/`; `main.py` only reads the command line and starts `GameApp`. Every module is small, has one main class and starts with a fixed header (classes, purpose, description).
+
+| Folder | What it does |
+|---|---|
+| `src/aog/data/` | Classes, floors, biomes, vaults, monsters, items and progression as JSON. Add content here. |
+| `src/aog/content/` | Frozen templates for that data and the `ContentRegistry` that holds them. |
+| `src/aog/factories/` | Loading content, and building worlds, players, monsters, loot and floors from it. |
+| `src/aog/world/` | The map, tile types and the level generator with its 8 layout strategies, mixed regions, vaults, obstacles and stairs. |
+| `src/aog/ecs/`, `src/aog/components/` | Entities as plain data components, and the `World` that holds a run's state. |
+| `src/aog/systems/` | Rules: stats, speed and time, combat, status effects, equipment, items, abilities, floors, FOV. No rendering. |
+| `src/aog/commands/` | Every player action as a replayable, undoable command. |
+| `src/aog/timeline/` | Rewind (mementos), peek (future simulation) and the world fingerprint. |
+| `src/aog/persistence/` | Save records, the save file and background save/load jobs. |
+| `src/aog/ai/` | Monster behaviours, pathfinding, auto-explore and auto-attack. |
+| `src/aog/events/`, `src/aog/core/` | Game events and the event bus that carries them, plus shared types. |
+| `src/aog/concurrency/` | The task runner that runs loading, saving and peeking on worker threads. |
+| `src/aog/rendering/` | Placeholder pixel art and the pixel font, both generated in code, the camera and the world renderers. |
+| `src/aog/effects/` | Particles, damage numbers, shake and hit-stop, driven by game events. |
+| `src/aog/ui/` | HUD, hotbar, tooltips, menus, and the character sheet and bag screen. `ui/theme/` holds the hourglass look: colours, frames, clocks and icons. |
+| `src/aog/input/` | Key bindings. |
+| `src/aog/states/` | Screens: boot, title, character select, loading and playing. |
+| `src/aog/app/` | Window, main loop and service wiring. |
+| `tests/` | Mirrors `src/aog/`. |
+
+### How time manipulation works
+
+The simulation is **deterministic**. All randomness comes from one seeded RNG inside the `World`, and the only way to change the world is to execute a command. So:
+
+- A run is just `seed + list of actions`. That's what the save file stores, and loading replays it.
+- The timeline keeps a memento before every turn. **Rewind** restores them. Sand lives outside the world, so rewinding can't refund itself. Free actions (sorting the bag) are recorded for replay but don't get a memento, so one rewind always steps back one whole turn.
+- **Peek** clones the world on a worker thread and simulates "wait" once per Sand held. Because it's deterministic, the preview is exactly what will happen, including dice rolls.
+
+The tests check these guarantees: replay equals the original, rewind restores the exact state, peek matches the real future (also when computed in the background), and every floor tile is reachable.
+
+### Builds
+
+`.github/workflows/build.yml` runs the tests, packages the game with PyInstaller for Windows, and smoke-tests the build. Pushes to `main` publish the zip on the `latest` release. Pushing a version tag such as `v0.1` publishes it as its own release, "AoG Version 0.1".

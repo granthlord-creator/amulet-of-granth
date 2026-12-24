@@ -1,0 +1,13 @@
+[project]
+name = "amulet-of-granth"
+version = "0.2.0"
+description = "A turn-based roguelike about rewinding fate and peeking at doom."
+requires-python = ">=3.10"
+dependencies = ["tcod>=16.2", "pygame-ce>=2.4", "numpy>=1.24"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 100

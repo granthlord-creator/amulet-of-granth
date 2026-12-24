@@ -1,0 +1,258 @@
+[
+  {
+    "key": "ashen",
+    "name": "Ashen Halls",
+    "theme": "A burned-out fortress, choked with ash and old bones.",
+    "floor": [62, 54, 52],
+    "wall": [96, 72, 66],
+    "obstacle": "pillar",
+    "obstacle_density": 0.03,
+    "layouts": [
+      {
+        "name": "rooms",
+        "weight": 8,
+        "min_floor": 1,
+        "max_floor": 10
+      },
+      {
+        "name": "roguey",
+        "weight": 8,
+        "min_floor": 1,
+        "max_floor": 10
+      },
+      {
+        "name": "tunnels",
+        "weight": 6,
+        "min_floor": 2,
+        "max_floor": 10
+      },
+      {
+        "name": "caves",
+        "weight": 7,
+        "min_floor": 3,
+        "max_floor": 10
+      },
+      {
+        "name": "city",
+        "weight": 7,
+        "min_floor": 3,
+        "max_floor": 10
+      },
+      {
+        "name": "hall",
+        "weight": 5,
+        "min_floor": 4,
+        "max_floor": 10
+      },
+      {
+        "name": "cross",
+        "weight": 5,
+        "min_floor": 4,
+        "max_floor": 10
+      },
+      {
+        "name": "mosaic",
+        "weight": 60,
+        "min_floor": 1,
+        "max_floor": 10
+      }
+    ],
+    "layout_names": {
+      "rooms": "Scorched Chambers",
+      "roguey": "Old Garrison",
+      "tunnels": "Collapsed Tunnels",
+      "caves": "Smoke Caverns",
+      "city": "Ruined Ward",
+      "hall": "Great Hall of Cinders",
+      "cross": "Crossroads of Ash",
+      "mosaic": "Shattered Halls",
+      "chambers": "Sundered Chambers",
+      "cave": "Cinder Grottoes",
+      "ruins": "Fallen Quarter",
+      "cells": "Ashen Cells",
+      "maze_court": "Court of Turns",
+      "ring": "The Burnt Ring"
+    },
+    "vaults": ["ash_shrine", "crypt", "barracks", "colonnade", "altar_of_cinders", "bone_pit"],
+    "decor": [1, 1, 2, 3, 4],
+    "decor_density": 0.05,
+    "light": {
+      "ambient": [74, 68, 84],
+      "ambient_deep": [66, 48, 54],
+      "hero": [76, 72, 60],
+      "torch": [104, 68, 32],
+      "torch_deep": [112, 48, 24],
+      "torches": 0.75,
+      "torches_deep": 0.4,
+      "drift": "ash"
+    }
+  },
+  {
+    "key": "barrows",
+    "name": "Mossy Barrows",
+    "theme": "",
+    "floor": [58, 66, 44],
+    "wall": [74, 86, 60],
+    "obstacle": "tree",
+    "obstacle_density": 0.06,
+    "light": {
+      "ambient": [62, 78, 70],
+      "ambient_deep": [50, 66, 62],
+      "hero": [76, 74, 58],
+      "torch": [66, 104, 52],
+      "torch_deep": [66, 104, 52],
+      "torches": 0.4,
+      "torches_deep": 0.3,
+      "drift": "spore"
+    }
+  },
+  {
+    "key": "frost",
+    "name": "Frost Hollow",
+    "theme": "",
+    "floor": [52, 66, 84],
+    "wall": [96, 120, 146],
+    "obstacle": "crystal",
+    "obstacle_density": 0.06,
+    "light": {
+      "ambient": [64, 74, 98],
+      "ambient_deep": [52, 60, 90],
+      "hero": [76, 70, 58],
+      "torch": [44, 84, 116],
+      "torch_deep": [44, 84, 116],
+      "torches": 0.3,
+      "torches_deep": 0.2,
+      "drift": "snow"
+    }
+  },
+  {
+    "key": "dungeon",
+    "name": "The Dungeon",
+    "theme": "Grey stone, dripping moss and torches somebody keeps lit.",
+    "floor": [
+      60,
+      62,
+      66
+    ],
+    "wall": [
+      92,
+      97,
+      104
+    ],
+    "obstacle": "pillar",
+    "obstacle_density": 0.03,
+    "layouts": [
+      {
+        "name": "rooms",
+        "weight": 8,
+        "min_floor": 1,
+        "max_floor": 99
+      },
+      {
+        "name": "roguey",
+        "weight": 8,
+        "min_floor": 1,
+        "max_floor": 99
+      },
+      {
+        "name": "tunnels",
+        "weight": 6,
+        "min_floor": 2,
+        "max_floor": 99
+      },
+      {
+        "name": "caves",
+        "weight": 7,
+        "min_floor": 3,
+        "max_floor": 99
+      },
+      {
+        "name": "city",
+        "weight": 7,
+        "min_floor": 3,
+        "max_floor": 99
+      },
+      {
+        "name": "hall",
+        "weight": 5,
+        "min_floor": 4,
+        "max_floor": 99
+      },
+      {
+        "name": "cross",
+        "weight": 5,
+        "min_floor": 4,
+        "max_floor": 99
+      },
+      {
+        "name": "mosaic",
+        "weight": 60,
+        "min_floor": 1,
+        "max_floor": 99
+      }
+    ],
+    "layout_names": {
+      "rooms": "Old Cellars",
+      "roguey": "Forgotten Garrison",
+      "tunnels": "Dripping Tunnels",
+      "caves": "Damp Caverns",
+      "city": "Sunken Quarter",
+      "hall": "Great Hall",
+      "cross": "Torchlit Crossroads",
+      "mosaic": "Crumbling Halls",
+      "chambers": "Stone Chambers",
+      "cave": "Mossy Grottoes",
+      "ruins": "Fallen Quarter",
+      "cells": "Old Cells",
+      "maze_court": "Court of Turns",
+      "ring": "The Stone Ring",
+      "throne_hall": "Hall of the Troll King"
+    },
+    "vaults": [
+      "mossy_shrine",
+      "crypt",
+      "barracks",
+      "colonnade",
+      "overgrown_altar",
+      "bone_pit"
+    ],
+    "decor": [
+      5,
+      5,
+      3,
+      3,
+      2
+    ],
+    "decor_density": 0.06,
+    "light": {
+      "ambient": [
+        66,
+        74,
+        86
+      ],
+      "ambient_deep": [
+        50,
+        56,
+        70
+      ],
+      "hero": [
+        76,
+        72,
+        60
+      ],
+      "torch": [
+        112,
+        74,
+        32
+      ],
+      "torch_deep": [
+        112,
+        66,
+        28
+      ],
+      "torches": 0.85,
+      "torches_deep": 0.5,
+      "drift": "dust"
+    }
+  }
+]

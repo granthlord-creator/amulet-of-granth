@@ -1,0 +1,80 @@
+"""
+Classes or Structs:
+    LootFactory: Rolls random gear and consumables suited to a floor's depth.
+
+Purpose:
+    This module decides which item keys appear as loot.
+    Deeper floors offer better materials, and rarer gear has a lower weight.
+    Floor generation and monster drops share the same rolls.
+
+Description:
+    LootFactory is a Factory over the item templates in the ContentRegistry.
+    Forged gear takes its material from the floor's odds, and loose items favour deep finds.
+    Every roll takes an explicit random stream, which keeps generation deterministic.
+"""
+
+from __future__ import annotations
+
+import random
+
+from aog.content.content_registry import ContentRegistry
+from aog.core.item_key import ItemKey
+
+CHAMPION_PLUS_TWO = 6
+FORGED_CHANCE = 0.65
+ELEMENT_CHANCE = 0.1
+CHAMPION_ELEMENT_CHANCE = 0.5
+
+
+class LootFactory:
+    def __init__(self, content: ContentRegistry) -> None:
+        self._content = content
+
+    def random_gear(self, floor: int, rng: random.Random) -> str:
+        """Forged gear in one of the floor's materials, or a trinket or ammunition."""
+        if rng.random() >= FORGED_CHANCE:
+            return self._loose(floor, rng, ammo=True)
+        key = self.forged(floor, rng)
+        if self._takes_element(key) and rng.random() < ELEMENT_CHANCE:
+            return self._with_element(key, rng)
+        return key
+
+    def champion_gear(self, floor: int, rng: random.Random) -> str:
+        """Better gear: enchanted, or a plain weapon with an element."""
+        forged = rng.random() < FORGED_CHANCE
+        key = self.forged(floor, rng) if forged else self._loose(floor, rng, ammo=False)
+        if self._takes_element(key) and rng.random() < CHAMPION_ELEMENT_CHANCE:
+            return self._with_element(key, rng)
+        return ItemKey(key).with_plus(2 if floor >= CHAMPION_PLUS_TWO else 1).text
+
+    def forged(self, floor: int, rng: random.Random) -> str:
+        catalog, odds = self._content.gear, self._content.floors[floor - 1].gear_tiers
+        base = rng.choices(catalog.bases, [b.weight for b in catalog.bases])[0]
+        tier = rng.choices(range(1, len(odds) + 1), odds)[0]
+        return rng.choice(catalog.keys[base.key, tier])
+
+    def _loose(self, floor: int, rng: random.Random, ammo: bool) -> str:
+        """An item without a material, favouring those of deeper floors."""
+        pool = [
+            it
+            for it in self._content.items.values()
+            if not (it.tier or it.unique or it.consumable)
+            and it.min_floor <= floor
+            and (ammo or not it.is_ammo)
+        ]
+        return rng.choices(pool, [it.weight * (1 + it.min_floor) for it in pool])[0].key
+
+    def _takes_element(self, key: str) -> bool:
+        item = self._content.item(key)
+        return item.kind == "weapon" and not item.launcher
+
+    def _with_element(self, key: str, rng: random.Random) -> str:
+        return ItemKey(key).with_element(rng.choice(sorted(self._content.elements))).text
+
+    def random_consumable(self, floor: int, rng: random.Random) -> str:
+        pool = [
+            self._content.items[k]
+            for k in self._content.consumable_keys
+            if self._content.items[k].min_floor <= floor
+        ]
+        return rng.choices(pool, [it.weight for it in pool])[0].key

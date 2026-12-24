@@ -1,0 +1,74 @@
+"""
+Classes or Structs:
+    BuffText: Says in plain words what an active effect does.
+
+Purpose:
+    This module explains the effect labels above the health bar.
+    Names like Granite or Braced mean nothing until someone says what they change.
+    Every number comes from the rules, so the text can never disagree with the game.
+
+Description:
+    BuffText builds a sentence from the effect's BuffBonus when it has one.
+    The remaining effects have a sentence in TEXTS that is filled in with rule constants.
+    It is pure logic and returns a plain string.
+"""
+
+from __future__ import annotations
+
+from aog.content.constants import STAT_NAMES
+from aog.systems.constants import (
+    BUFF_BONUSES,
+    GUARD_BUFFS,
+    HASTE_SPEED,
+    MIGHT_DAMAGE,
+    OPENING_BLOW_PCT,
+    RAMPAGE_DEFENSE,
+    SLOTH_SPEED,
+    STONESKIN_DEFENSE,
+)
+
+TEXTS: dict[str, str] = {
+    "haste": f"+{HASTE_SPEED} Speed.",
+    "sloth": f"-{SLOTH_SPEED} Speed.",
+    "might": f"+{MIGHT_DAMAGE} weapon damage.",
+    "stoneskin": f"+{STONESKIN_DEFENSE} Defense.",
+    "rampage": (
+        f"Fury counts double, and a kill makes your next step or attack free, "
+        f"but -{RAMPAGE_DEFENSE} Defense. You can't read scrolls or heal over time."
+    ),
+    "free_move": "Your next step or attack takes no time.",
+    "opening_blow": f"Your next hit deals {OPENING_BLOW_PCT}% more.",
+    "flowing_water": "The first attack each turn turns back on your enemies.",
+    "keen_moment": "Your next hit is a crit.",
+    "stone_stance": f"You take {GUARD_BUFFS['stone_stance']}% less damage until you act.",
+    "hidden": "Enemies can't notice you. It ends when you hit something.",
+    "brace": f"You take {GUARD_BUFFS['brace']}% less damage.",
+    "brace_firm": (
+        f"You take {GUARD_BUFFS['brace_firm']}% less damage, "
+        "and nothing can push, pull or stun you."
+    ),
+    "ambush": "Your next hit counts as a backstab.",
+    "poisoned_blade": (
+        "Your next melee hit poisons. "
+        "The poison hurts again with every step the enemy takes."
+    ),
+}
+
+
+class BuffText:
+    @staticmethod
+    def of(buff: str) -> str:
+        bonus = BUFF_BONUSES.get(buff)
+        if bonus is None:
+            return TEXTS.get(buff, "")
+        parts = [f"{value:+d} {STAT_NAMES[stat]}" for stat, value in bonus.stats.items()]
+        for value, unit in (
+            (bonus.damage_pct, "% damage"),
+            (bonus.defense, " Defense"),
+            (bonus.thorns, " thorns"),
+            (bonus.lifesteal, "% lifesteal"),
+            (bonus.regen, " regeneration"),
+        ):
+            if value:
+                parts.append(f"{value:+d}{unit}")
+        return ", ".join(parts) + "."

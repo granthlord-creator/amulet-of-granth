@@ -1,0 +1,171 @@
+"""
+Classes or Structs:
+    GameSession: One run in progress, with its timeline and its on-screen presentation state.
+
+Purpose:
+    This module is the single gateway through which the interface changes the game.
+    Every command and rewind goes through it, so visuals, exploration and effects stay in step.
+    It notices floor changes and resets what belongs to the old floor.
+
+Description:
+    GameSession steps the Timeline and publishes the returned events on the EventBus for feedback
+    Observers.
+    Rewinds publish a TimeRewoundEvent naming the enemies brought back to life.
+    It satisfies WorldSourceProtocol and lives on the main thread only.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+import numpy as np
+
+from aog.commands.base_command import BaseCommand
+from aog.commands.move_command import MoveCommand
+from aog.core.event_bus import EventBus
+from aog.core.types import Color
+from aog.ecs.world import World
+from aog.effects.banner import Banner
+from aog.effects.effects_layer import EffectsLayer
+from aog.effects.impact_tracker import ImpactTracker
+from aog.effects.item_notice import ItemNotice
+from aog.events.action_refused_event import ActionRefusedEvent
+from aog.events.time_rewound_event import TimeRewoundEvent
+from aog.rendering.camera import Camera
+from aog.rendering.constants import GREY
+from aog.rendering.lighting import FixturePlacer, LightFixture, LightMood
+from aog.rendering.projectile_tracker import ProjectileTracker
+from aog.rendering.visual_tracker import VisualTracker
+from aog.systems.bosses.boss_rules import BossRules
+from aog.systems.game_rules import GameRules
+from aog.settings.game_settings import GameSettings
+from aog.timeline.timeline import Timeline
+from aog.world.exploration_memory import ExplorationMemory
+
+FLOOR_BANNER_TIME = 2.5
+
+
+class GameSession:
+    def __init__(
+        self,
+        timeline: Timeline,
+        bus: EventBus,
+        effects: EffectsLayer,
+        impact: ImpactTracker,
+        settings: GameSettings | None = None,
+    ) -> None:
+        self.settings = settings or GameSettings()
+        self.arrival_listeners: list[Callable[[], None]] = []
+        self.timeline = timeline
+        self.bus = bus
+        self.effects = effects
+        self.impact = impact
+        self.banner = Banner()
+        self.notice = ItemNotice()
+        self.visuals = VisualTracker()
+        self.shots = ProjectileTracker()
+        self.camera = Camera()
+        self.exploration = ExplorationMemory()
+        self.floor_listeners: list[Callable[[], None]] = []
+        self.mood: LightMood
+        self.fixtures: tuple[LightFixture, ...] = ()
+        self._map_id: int | None = None
+        self.check_floor()
+
+    @property
+    def world(self) -> World:
+        return self.timeline.world
+
+    @property
+    def rules(self) -> GameRules:
+        return self.timeline.rules
+
+    @property
+    def explored(self) -> np.ndarray:
+        world = self.world
+        return self.exploration.explored(world.floor, world.visible.shape)
+
+    def check_floor(self) -> bool:
+        """Reset per-floor presentation when the current floor object changed."""
+        world = self.world
+        if id(world.game_map) == self._map_id:
+            return False
+        self._map_id = id(world.game_map)
+        self._furnish()
+        self.effects.clear()
+        self.visuals.clear()
+        self.sync(snap=True)
+        player = world.player.position
+        self.camera.snap_to_tile(player.x, player.y)
+        for listener in self.floor_listeners:
+            listener()
+        return True
+
+    def _furnish(self) -> None:
+        """Work out the light of the floor; it follows from the map, so it is never saved."""
+        world, content = self.world, self.rules.content
+        self.mood = LightMood.for_floor(content, world.floor)
+        crystals = frozenset(i for i, b in enumerate(content.biomes) if b.obstacle == "crystal")
+        self.fixtures = FixturePlacer.place(world.game_map, self.mood.torches, crystals)
+
+    def sync(self, snap: bool = False) -> None:
+        self.visuals.sync(self.world, snap)
+        self.exploration.reveal(self.world.floor, self.world.visible)
+
+    def act(self, command: BaseCommand) -> bool:
+        if not self.world.player.alive:
+            return False
+        before = (self.world.floor, self.world.player.position.point)
+        events = self.timeline.step(command)
+        if events is None:
+            return False
+        if self.check_floor():
+            self.banner.show(
+                f"Floor {self.world.floor}: {self.world.floor_state.name}", FLOOR_BANNER_TIME
+            )
+            self.impact.rewind_fx = 0.0
+        self.sync()
+        self.bus.publish_all(events)
+        here = (self.world.floor, self.world.player.position.point)
+        if isinstance(command, MoveCommand) and here != before:
+            for listener in self.arrival_listeners:
+                listener()
+        return True
+
+    def rewind(self) -> bool:
+        if not self.timeline.can_rewind():
+            if not self.world.player.alive:
+                self.refuse("Death is final", GREY)
+            elif self.timeline.sand <= 0:
+                self.refuse("No sand left!", GREY)
+            elif BossRules.fighting(self.world):
+                self.refuse("No rewinding in a boss fight", GREY)
+            return False
+        before = {e.eid for e in self.world.entities if e.alive}
+        self.timeline.rewind(1)
+        self.notice.hide()
+        floor_changed = self.check_floor()
+        revived = tuple(e.eid for e in self.world.entities if e.alive and e.eid not in before)
+        self.sync()
+        turns = self.timeline.echo_turns
+        self.bus.publish(TimeRewoundEvent(floor_changed, self.world.floor, revived, turns))
+        return True
+
+    def flash(self, text: str, color: Color) -> None:
+        player = self.world.player.position
+        cx, cy = Camera.tile_center(player.x, player.y)
+        self.effects.text(cx, cy - 20, text, color, 22, 1.0)
+
+    def refuse(self, text: str, color: Color) -> None:
+        """Tell the player, in words and by ear, that an action is not possible."""
+        self.flash(text, color)
+        self.bus.publish(ActionRefusedEvent(text))
+
+    def update(self, dt: float) -> None:
+        rate = self.settings.animation.rate
+        self.visuals.update(self.world, dt, rate)
+        self.shots.update(self.world, dt)
+        self.effects.update(dt)
+        player = self.visuals.get(self.world.player.eid)
+        if player is not None:
+            self.camera.follow_tile(player.px, player.py, dt * rate)

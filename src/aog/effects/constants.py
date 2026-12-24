@@ -1,0 +1,44 @@
+"""
+Classes or Structs:
+    None
+
+Purpose:
+    This module holds the tuning numbers for visual effects.
+    Gravity, ring lifetimes and decay rates decide how punchy hits feel.
+    Keeping them together makes the game feel easy to tune.
+
+Description:
+    PARTICLE_GRAVITY pulls burst particles down, and PARTICLE_DRAG slows them sideways.
+    RING_LIFE is the default lifetime of a shock ring, also used to scale its growth.
+    SHAKE_DECAY, TEXT_RISE and the hit and flash colours are read by the effect classes.
+"""
+
+from __future__ import annotations
+
+PARTICLE_GRAVITY = 500.0
+PARTICLE_DRAG = 3.0
+PARTICLE_POOL_SIZE = 512
+TEXT_RISE = 40.0
+RING_LIFE = 0.3
+SHAKE_DECAY = 2.2
+REWIND_FX_TIME = 0.35
+PLAYER_BLOOD = (200, 30, 30)
+SPARK = (255, 240, 200)
+RING_COLOR = (255, 235, 190)
+POISON_COLOR = (120, 230, 80)
+THORNS_COLOR = (170, 220, 110)
+BLEED_COLOR = (230, 40, 40)
+SCROLL_DUST = (230, 210, 160)
+PLUS_GLOW = (255, 240, 170)
+FOG_COLOR = (170, 170, 180)
+CLEAVE_COLOR = (255, 230, 170)
+DEATH_SPARK = (255, 200, 120)
+
+# Colours that a flash adds to the light map, where 128 is an unchanged picture.
+FLASH_SHARE = 0.55
+CRIT_FLASH = (120, 100, 60)
+DEATH_FLASH = (70, 40, 24)
+TELEPORT_FLASH = (90, 50, 130)
+LEVEL_FLASH = (150, 120, 50)
+REWIND_FLASH = (30, 90, 130)
+HEAL_FLASH = (30, 90, 44)

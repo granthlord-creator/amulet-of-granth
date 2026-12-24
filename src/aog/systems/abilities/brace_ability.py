@@ -1,0 +1,58 @@
+"""
+Classes or Structs:
+    BraceAbility: Lets a Warrior stand firm for a few turns.
+
+Purpose:
+    This module gives the Warrior a way to survive heavy blows.
+    A shield stops more, while two free hands keep the feet on the ground.
+    Switching weapons in the middle changes the kind of guard as well.
+
+Description:
+    BraceAbility gives one of two buffs that GuardRules turns into less damage.
+    The guard method chooses the buff from the GearProfile, and WeaponSets asks it again.
+    The brace_firm buff also stops pushes, pulls and stuns.
+"""
+
+from __future__ import annotations
+
+from aog.content.content_registry import ContentRegistry
+from aog.core.base_event import BaseEvent
+from aog.core.types import Point
+from aog.ecs.entity import Entity
+from aog.ecs.world import World
+from aog.events.status_applied_event import StatusAppliedEvent
+from aog.systems.abilities.base_ability import BaseAbility
+from aog.systems.constants import BUFFS
+from aog.systems.stats_system import StatsSystem
+from aog.systems.traits.gear_profile import GearProfile
+
+
+class BraceAbility(BaseAbility):
+    key = "brace"
+    display_name = "Brace"
+    summary = "Take less damage for 5 turns."
+    cooldown = 20
+    description = (
+        "Brace: for 5 turns take 40% less damage with a shield, "
+        "or 20% less and stand too firm to be pushed or stunned"
+    )
+    glyph = "BR"
+    icon_color = (190, 190, 210)
+
+    def __init__(self, content: ContentRegistry, stats: StatsSystem) -> None:
+        self._content = content
+        self._stats = stats
+
+    @staticmethod
+    def guard(content: ContentRegistry, player: Entity) -> str:
+        return "brace" if GearProfile.of(player, content).shield else "brace_firm"
+
+    def activate(
+        self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None
+    ) -> int:
+        buff = self.guard(self._content, player)
+        turns = BUFFS[buff].turns
+        player.status.buffs[buff] = turns
+        events.append(StatusAppliedEvent(player.eid, buff, turns))
+        world.log("You set your feet and brace.")
+        return self._stats.move_time(player)

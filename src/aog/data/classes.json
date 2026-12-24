@@ -1,0 +1,90 @@
+[
+  {
+    "key": "warrior",
+    "name": "Warrior",
+    "blurb": "Weapon master who switches weapons mid-fight.",
+    "stats": {"str": 10, "vit": 10, "dex": 4, "int": 1, "spd": 10},
+    "gear": {"hand1": "rusty_sword", "hand2": "rusty_buckler", "armor": "worn_jerkin"},
+    "spare": {"hand1": "rusty_greatsword"},
+    "tunic": [120, 50, 40],
+    "abilities": ["cleave", "brace", "switch"],
+    "mods": {"block": 15, "weapon_sets": 1, "inaccurate": 25, "stealth": -10},
+    "pros": ["Carries two sets of weapons", "+15% to block a hit with a shield"],
+    "cons": ["25% of bow and crossbow shots miss", "Loud: -10 Stealth"]
+  },
+  {
+    "key": "rogue",
+    "name": "Rogue",
+    "blurb": "Fragile but slippery. Strikes once, then runs.",
+    "stats": {"str": 5, "vit": 6, "dex": 12, "int": 3, "spd": 12},
+    "gear": {"hand1": "rusty_dagger", "hand2": "rusty_dagger", "armor": "worn_jerkin"},
+    "tunic": [50, 70, 50],
+    "abilities": ["kunai", "poisoned_blade"],
+    "mods": {"backstab": 200, "stealth": 10, "frail": 1, "two_hand_clumsy": 40},
+    "pros": ["Triple damage on enemies that have not noticed you", "Quiet: +10 Stealth"],
+    "cons": ["Frail: a quarter less health from Vitality", "Two-handed weapons do 40% less damage"]
+  },
+  {
+    "key": "berserker",
+    "name": "Berserker",
+    "blurb": "The closer to death, the harder the blows.",
+    "stats": {"str": 12, "vit": 9, "dex": 5, "int": 0, "spd": 10},
+    "gear": {"hand1": "rusty_axe", "armor": "worn_jerkin"},
+    "tunic": [150, 90, 40],
+    "abilities": ["rampage", "blood_call"],
+    "mods": {"fury": 100, "no_shield": 1, "inaccurate": 25, "stealth": -10},
+    "pros": ["Fury: +1% damage for every 1% of health missing"],
+    "cons": ["Cannot use shields", "25% of bow and crossbow shots miss", "Loud: -10 Stealth"]
+  },
+  {
+    "key": "paladin",
+    "name": "Paladin",
+    "blurb": "Holy warrior who makes a stand on blessed ground.",
+    "stats": {"str": 8, "vit": 9, "dex": 3, "int": 5, "spd": 10},
+    "gear": {"hand1": "rusty_mace", "hand2": "rusty_buckler", "armor": "worn_jerkin"},
+    "tunic": [220, 210, 170],
+    "abilities": ["holy_ground", "aegis"],
+    "mods": {"holy_bane": 25, "resist_fire": 25, "resist_frost": 25, "block": 5, "no_vampiric": 1, "no_demonic": 1, "inaccurate": 25, "stealth": -10},
+    "pros": ["+25% damage to undead and cultists", "Resists Fire and Frost", "+5% to block a hit with a shield"],
+    "cons": ["Poison breaks the oath: no Holy Ground on that floor", "No Demonic weapons or lifesteal gear", "25% of bow and crossbow shots miss", "Loud: -10 Stealth"]
+  },
+  {
+    "key": "monk",
+    "name": "Monk",
+    "blurb": "Bare fists, quick feet. Uses enemies against each other.",
+    "stats": {"str": 6, "vit": 7, "dex": 10, "int": 3, "spd": 11},
+    "gear": {"gloves": "ragged_wraps", "boots": "ragged_sandals"},
+    "tunic": [230, 150, 50],
+    "abilities": ["throw", "flowing_water"],
+    "mods": {"martial_arts": 2, "stealth": 5},
+    "pros": ["Fast fists that grow with Dexterity, +2 Speed, +10% dodge", "Light on their feet: +5 Stealth"],
+    "cons": ["Loses every martial arts bonus while holding a weapon or wearing body armour"]
+  },
+  {
+    "key": "alchemist",
+    "name": "Alchemist",
+    "blurb": "Drinks brews, throws them or distills them.",
+    "stats": {"str": 4, "vit": 6, "dex": 7, "int": 9, "spd": 10},
+    "gear": {"hand1": "rusty_dagger", "armor": "ragged_robe"},
+    "bag": ["potion_healing", "potion_poison", "potion_might"],
+    "tunic": [90, 120, 130],
+    "abilities": ["bomb", "distill"],
+    "spells": ["venom_bolt"],
+    "mods": {"know_potions": 1, "potion_power": 50, "scroll_misread": 10, "frail": 1, "stealth": -10},
+    "pros": ["Knows every potion from the start", "Potions work 50% better"],
+    "cons": ["Frail: a quarter less health from Vitality", "Misreads 10% of scrolls", "Coughs from the fumes: -10 Stealth"]
+  },
+  {
+    "key": "blood_warlock",
+    "name": "Blood Warlock",
+    "blurb": "Borrows power from their own blood.",
+    "stats": {"str": 5, "vit": 6, "dex": 5, "int": 10, "spd": 10},
+    "gear": {"hand1": "rusty_dagger", "armor": "ragged_robe"},
+    "tunic": [110, 20, 40],
+    "abilities": ["blood_curse", "blood_harvest"],
+    "spells": ["blood_bolt"],
+    "mods": {"blood_magic": 1, "frail": 1, "no_heavenly": 1, "stealth": 5},
+    "pros": ["Cursed enemies that die pay back health you spent", "Starts with the Blood Bolt spell", "Lurks in the dark: +5 Stealth"],
+    "cons": ["No mana: every spell costs health", "Frail: a quarter less health from Vitality", "Can't use Heavenly weapons"]
+  }
+]

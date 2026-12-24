@@ -1,0 +1,152 @@
+"""
+Classes or Structs:
+    WorldFingerprint: Builds a compact comparable summary of a world.
+
+Purpose:
+    This module lets tests prove that two worlds are identical.
+    Replays, rewinds and peeks must match the real game down to the random stream state.
+    Comparing a tuple is far easier than comparing nested objects.
+
+Description:
+    WorldFingerprint turns every changing field of the world into nested tuples.
+    Entities, the Echo, projectiles, zones, items, cooldowns and floors are included.
+    Maps are excluded because they never change after generation.
+"""
+
+from __future__ import annotations
+
+from dataclasses import astuple
+
+from aog.components.champion_component import ChampionComponent
+from aog.ecs.entity import Entity
+from aog.ecs.world import World
+
+
+class WorldFingerprint:
+    @staticmethod
+    def of(world: World) -> tuple:
+        floors = tuple(
+            (
+                number,
+                tuple((m.position.point, m.health.hp, m.alive) for m in state.monsters),
+                tuple(sorted(state.items.items())),
+            )
+            for number, state in sorted(world.floors.items())
+            if number != world.floor
+        )
+        return (
+            world.time,
+            world.floor,
+            world.stat_points,
+            world.rng.getstate(),
+            tuple(WorldFingerprint._entity(e) for e in world.entities),
+            tuple(sorted(world.floor_items.items())),
+            tuple(sorted(world.cooldowns.items())),
+            floors,
+            tuple(sorted(world.identification.known)),
+            tuple(sorted(world.fog.items())),
+            tuple(
+                (p.pid, p.index, p.budget, p.held, p.payload_key, p.path) for p in world.projectiles
+            ),
+            tuple((z.zid, z.effect_key, z.tiles, z.turns_left) for z in world.zones),
+            tuple(sorted(world.braziers)),
+            tuple(sorted(world.left_behind)),
+            WorldFingerprint._echo(world),
+        )
+
+    @staticmethod
+    def _echo(world: World) -> tuple:
+        echo = world.echo
+        if echo is None:
+            return ()
+        return len(echo.turns), echo.next_turn, echo.wait, WorldFingerprint._entity(echo.body)
+
+    @staticmethod
+    def _brain(e: Entity) -> tuple:
+        if e.monster is None:
+            return ()
+        brain, pastime = e.monster.brain, e.monster.pastime
+        return (
+            brain.backed_off,
+            brain.retreats,
+            brain.fled,
+            brain.flee_turns,
+            brain.called,
+            brain.calling_since,
+            brain.drumming,
+            brain.facing,
+            brain.flanked,
+            brain.provoked,
+            brain.enraged,
+            brain.flutter,
+            brain.last_health,
+            brain.fallen_kind,
+            e.monster.kind,
+            e.monster.carried,
+            WorldFingerprint._champion(e.monster.champion),
+            pastime.kind,
+            pastime.facing,
+            pastime.step,
+            pastime.heading,
+            pastime.waits,
+            pastime.partner,
+            pastime.script,
+            pastime.line,
+            pastime.quiet,
+        )
+
+    @staticmethod
+    def _champion(champion: ChampionComponent | None) -> tuple:
+        if champion is None:
+            return ()
+        return (
+            champion.power,
+            champion.modifiers,
+            champion.pace,
+            champion.leech,
+            champion.sand,
+            champion.past,
+            champion.returned,
+        )
+
+    @staticmethod
+    def _entity(e: Entity) -> tuple:
+        status = e.status
+        player = ()
+        book = e.spellbook
+        spells = (tuple(book.known), tuple(book.memorized)) if book is not None else ()
+        mana = (e.mana.current, e.mana.maximum, e.mana.progress) if e.mana is not None else ()
+        if e.progression is not None and e.equipment is not None and e.inventory is not None:
+            player = (
+                e.progression.level,
+                e.progression.xp,
+                tuple(sorted(e.progression.stats.items())),
+                tuple(sorted(e.equipment.slots.items())),
+                tuple(e.inventory.cells),
+                tuple(sorted(e.equipment.spare.items())),
+                astuple(e.craft) if e.craft is not None else (),
+            )
+        return (
+            e.position.point,
+            e.health.hp,
+            e.alive,
+            e.awareness.aware,
+            e.energy.energy,
+            status.poison,
+            status.poison_turns,
+            status.bleed,
+            status.bleed_turns,
+            status.ward,
+            status.ward_turns,
+            e.health.leech,
+            e.awareness.last_seen,
+            e.awareness.suspicion,
+            e.awareness.lost_turns,
+            status.poison_trail,
+            WorldFingerprint._brain(e),
+            tuple(sorted(status.buffs.items())),
+            tuple(sorted((k, tuple(v)) for k, v in status.dots.items())),
+            spells,
+            mana,
+            player,
+        )
