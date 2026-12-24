@@ -95,6 +95,10 @@ class HoverInspector:
         ]
         if monster.monster.brain.is_calling:
             lines.append(("About to wake everything nearby. Stop it!", LOSS))
+        elif monster.monster.brain.drumming:
+            lines.append(("Its drum drives its friends on. Silence it!", LOSS))
+        elif monster.monster.carried:
+            lines.append(("Carrying your stolen item. Kill it to get it back", LOSS))
         elif monster.monster.brain.flee_turns > 0:
             lines.append(("Running for help", GAIN))
         elif monster.awareness.aware:

@@ -21,6 +21,7 @@ from aog.ecs.base_system import BaseSystem
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.damage_ticked_event import DamageTickedEvent
+from aog.events.entity_healed_event import EntityHealedEvent
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.constants import BUFFS, MONSTER_BLEED_DAMAGE
 from aog.systems.death_system import DeathSystem
@@ -60,6 +61,7 @@ class StatusSystem(BaseSystem):
             self._tick_monster_bleed(world, monster, events)
             if monster.alive:
                 self._afflictions.tick_dots(world, monster, events)
+                self._regrow(world, monster, events)
         self._tick_player_poison(world, player, events)
         self._afflictions.tick_dots(world, player, events)
         self._tick_player_bleed(world, player, events)
@@ -111,6 +113,22 @@ class StatusSystem(BaseSystem):
             status.bleed = 0
         if monster.health.hp <= 0:
             self._death.kill(world, monster, events)
+
+    def _regrow(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:
+        """Trolls heal every turn; fire stops it, and poison or bleeding slows it down."""
+        assert monster.monster is not None
+        amount = self._content.monsters[monster.monster.kind].regeneration
+        status, health = monster.status, monster.health
+        if not amount or not monster.alive or "burn" in status.dots or "scorched" in status.buffs:
+            return
+        if status.poison or status.bleed or status.dots:
+            amount //= 2
+        healed = min(amount, health.base_max_hp - health.hp)
+        if healed <= 0:
+            return
+        health.hp += healed
+        if world.spotted(monster):
+            events.append(EntityHealedEvent(monster.eid, healed))
 
     def _tick_fog(self, world: World) -> None:
         if not world.fog:

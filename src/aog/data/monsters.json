@@ -11,7 +11,7 @@
     "brave_pack": 3,
     "blood": [170, 30, 30],
     "speed": 11,
-    "xp": 2,
+    "xp": 3,
     "tags": ["beast"]
   },
   {
@@ -23,7 +23,7 @@
     "perception": 60,
     "behaviours": ["coward"],
     "blood": [60, 160, 40],
-    "xp": 4
+    "xp": 5
   },
   {
     "key": "cultist",
@@ -34,7 +34,7 @@
     "perception": 60,
     "blood": [150, 20, 60],
     "speed": 9,
-    "xp": 7,
+    "xp": 8,
     "element": "fire",
     "tags": ["cultist"]
   },
@@ -48,7 +48,7 @@
     "pastimes": ["guarding", "patrolling"],
     "blood": [230, 225, 200],
     "speed": 8,
-    "xp": 9,
+    "xp": 10,
     "tags": ["undead"]
   },
   {
@@ -204,5 +204,72 @@
     "spells": ["chain_lightning", "spark"],
     "cast_range": 7,
     "cast_chance": 50
+  },
+  {
+    "key": "goblin_shieldbearer",
+    "name": "Goblin Shieldbearer",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "perception": 60,
+    "behaviours": ["protector"],
+    "shield": true,
+    "blood": [60, 160, 40],
+    "speed": 9,
+    "desc": "Guards its friends. Its shield halves blows from the front, so step around it.",
+    "xp": 7
+  },
+  {
+    "key": "goblin_pickpocket",
+    "name": "Goblin Pickpocket",
+    "hp": 8,
+    "attack": 2,
+    "defense": 0,
+    "perception": 70,
+    "behaviours": ["thief"],
+    "blood": [60, 160, 40],
+    "speed": 13,
+    "laden_speed": 8,
+    "desc": "Steals from your bag and runs for the stairs. Kill it to get your item back.",
+    "xp": 8
+  },
+  {
+    "key": "orc",
+    "name": "Orc",
+    "hp": 20,
+    "attack": 7,
+    "defense": 2,
+    "perception": 55,
+    "blood": [70, 110, 40],
+    "speed": 9,
+    "desc": "Big, tough and a little slow.",
+    "xp": 11
+  },
+  {
+    "key": "orc_drummer",
+    "name": "Orc Drummer",
+    "hp": 13,
+    "attack": 3,
+    "defense": 1,
+    "perception": 60,
+    "behaviours": ["helper"],
+    "blood": [70, 110, 40],
+    "speed": 9,
+    "desc": "Drums from behind its friends to speed them up. The noise wakes sleepers.",
+    "xp": 12
+  },
+  {
+    "key": "troll",
+    "name": "Troll",
+    "hp": 38,
+    "attack": 9,
+    "defense": 2,
+    "perception": 45,
+    "pastimes": ["guarding", "sleeping"],
+    "regeneration": 3,
+    "blood": [60, 120, 110],
+    "speed": 7,
+    "desc": "Heals every turn. Fire stops it, while poison and bleeding slow it down.",
+    "xp": 40
   }
 ]

@@ -32,6 +32,7 @@ from aog.systems.loot_system import LootSystem
 from aog.systems.traits.modifier_system import ModifierSystem
 
 RELENTLESS_COUNTER = "relentless"
+STOLEN_REACH = 30
 
 
 class DeathSystem(BaseSystem):
@@ -79,6 +80,7 @@ class DeathSystem(BaseSystem):
         xp = template.xp * (1 + 0.1 * (world.floor - 1))
         xp *= self._modifiers.of(world.player).pct(mk.XP_PCT)
         self._experience.gain(world, round(xp), events)
+        self._return_stolen(world, victim, events)
         self._roll_drop(world, victim, events)
 
     def _refuses_to_die(self, world: World, player: Entity) -> bool:
@@ -91,6 +93,15 @@ class DeathSystem(BaseSystem):
         player.health.hp = 1
         world.log("You refuse to die! (Relentless)")
         return True
+
+    def _return_stolen(self, world: World, victim: Entity, events: list[BaseEvent]) -> None:
+        """A dead thief always leaves what it took, however crowded the floor is."""
+        assert victim.monster is not None
+        key, victim.monster.carried = victim.monster.carried, ""
+        x, y = victim.position.point
+        if key and self._loot.drop_near(world, x, y, key, STOLEN_REACH):
+            world.log(f"The {victim.name} drops what it stole.")
+            events.append(LootDroppedEvent(x, y))
 
     def _roll_drop(self, world: World, victim: Entity, events: list[BaseEvent]) -> None:
         factory = self._loot.factory

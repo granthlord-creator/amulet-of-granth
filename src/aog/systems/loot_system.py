@@ -26,9 +26,9 @@ class LootSystem(BaseSystem):
         super().__init__(content)
         self.factory = factory
 
-    def drop_near(self, world: World, x: int, y: int, key: str) -> bool:
+    def drop_near(self, world: World, x: int, y: int, key: str, reach: int = 2) -> bool:
         game_map = world.game_map
-        for radius in range(0, 3):
+        for radius in range(0, reach + 1):
             for dy in range(-radius, radius + 1):
                 for dx in range(-radius, radius + 1):
                     tx, ty = x + dx, y + dy

@@ -672,10 +672,10 @@ defense = base + (Floor - 1) / 4
 
 | Monster | Health | Attack | Defense | Speed | Perception | XP | Element | Type | Special |
 |---|---|---|---|---|---|---|---|---|---|
-| Giant Rat | 6 | 3 to 5 | 0 | 11 | 20 | 2 | – | beast | – |
-| Goblin | 11 | 4 to 6 | 1 | 10 | 60 | 4 | – | – | – |
-| Ash Cultist | 14 | 6 to 8 | 1 | 9 | 60 | 7 | Fire | cultist | – |
-| Skeleton | 18 | 7 to 9 | 3 | 8 | 50 | 9 | – | undead | – |
+| Giant Rat | 6 | 3 to 5 | 0 | 11 | 20 | 3 | – | beast | – |
+| Goblin | 11 | 4 to 6 | 1 | 10 | 60 | 5 | – | – | – |
+| Ash Cultist | 14 | 6 to 8 | 1 | 9 | 60 | 8 | Fire | cultist | – |
+| Skeleton | 18 | 7 to 9 | 3 | 8 | 50 | 10 | – | undead | – |
 | Hunting Dog | 7 | 4 to 6 | 0 | 16 | 100 | 3 | – | beast | – |
 | Deathadder | 17 | 3 to 5 | 1 | 13 | 75 | 14 | – | beast | poison 3 |
 | The Hunter | 46 | 12 to 14 | 3 | 7 | 95 | 45 | – | – | bleed 1; swing 150% |
@@ -686,6 +686,11 @@ defense = base + (Floor - 1) / 4
 | Cult Pyromancer | 14 | 4 to 6 | 1 | 9 | 65 | 11 | Fire | cultist | casts Firebolt (60% a turn within 7 tiles) |
 | Frost Shaman | 17 | 4 to 6 | 2 | 9 | 70 | 12 | Frost | – | casts Frost Nova, Frost Bolt (60% a turn within 6 tiles) |
 | Storm Caller | 19 | 5 to 7 | 2 | 10 | 75 | 15 | Storm | – | casts Chain Lightning, Spark (50% a turn within 7 tiles) |
+| Goblin Shieldbearer | 16 | 3 to 5 | 2 | 9 | 60 | 7 | – | – | shield |
+| Goblin Pickpocket | 10 | 2 to 4 | 0 | 13 (8 with loot) | 70 | 8 | – | – | steals |
+| Orc | 24 | 7 to 9 | 2 | 9 | 55 | 11 | – | – | – |
+| Orc Drummer | 16 | 3 to 5 | 1 | 9 | 60 | 12 | – | – | drums |
+| Troll | 46 | 9 to 11 | 2 | 7 | 45 | 40 | – | – | heals 3 a turn |
 
 Rime Wolves and Frost Wraiths exist in the data but don't appear on any floor yet.
 
@@ -693,12 +698,19 @@ Rime Wolves and Frost Wraiths exist in the data but don't appear on any floor ye
 
 | Behaviour | Monsters | What it does |
 |---|---|---|
-| **Rusher** | Skeleton, Ash Cultist, Deathadder, The Hunter | Comes straight at you |
+| **Rusher** | Skeleton, Ash Cultist, Deathadder, The Hunter, Orc, Troll | Comes straight at you |
 | **Shooter** | Goblin Archer, Bog Witch, Cult Pyromancer, Frost Shaman, Storm Caller | Comes no closer than 4 tiles. Within 3 tiles it steps back every second action, at most 4 times, and then stands its ground. The Frost Shaman never steps back |
 | **Coward** | Goblin, Giant Rat | At 30% health or less it runs, once, for up to 10 actions. If it reaches a friend who hasn't noticed you, up to 2 of them come for you. Rats stay brave while three are together |
 | **Caller** | Hunting Dog, Rime Wolf | Warns for one action, then wakes everything within 8 tiles. Only calls when someone nearby is still unaware |
+| **Protector** | Goblin Shieldbearer | Stands in front of the nearest shooter or drummer. Its shield halves direct hits from its three front tiles |
+| **Helper** | Orc Drummer | Raises its sticks for one action, then drums. Aware friends within 6 tiles move and strike 30% faster. Every beat also wakes sleepers within 5 tiles |
+| **Thief** | Goblin Pickpocket | A hit that hurts you also takes one random item from your bag, never worn gear. Then it runs for the stairs down |
 
 - **Stopping a call:** kill, stun, freeze or frighten the caller during its warning. It doesn't try again. If you Vanish or take the stairs instead, it warns afresh the next time it sees you.
+- **Shields:** the plate drawn beside the monster shows the covered side. Next to you it turns only on its third action after you step around it. The shield does nothing against burning, poison and bleeding, or while its bearer is unaware, frozen or afraid.
+- **Stopping a drum:** kill, stun, freeze or frighten the drummer. The speed fades within 2 turns. Unlike a dog, it can start again.
+- **Thieves:** killing one always returns the item. If it reaches the stairs, it waits on the next floor with your item. On the last floor it has nowhere to run and fights.
+- **Trolls:** burning stops the healing, and so does a weapon with fire damage, for 3 turns. Poison, bleeding and other lingering damage lower it to 1 a turn.
 
 ### Before they notice you
 
@@ -712,7 +724,7 @@ Every monster is busy with something until it notices you. A pack or party share
 | **Arguing** | 10% | Two monsters with halved perception. You can overhear them | Closed eye, speech |
 | **On guard** | 10% | Stands still and watches | Closed eye |
 
-- The shares are for monsters that can do everything. Beasts and The Hunter never argue, and undead only patrol or stand guard. Vault guards don't wander off.
+- The shares are for monsters that can do everything. Beasts and The Hunter never argue, and undead only patrol or stand guard. Trolls only sleep or stand guard. Vault guards don't wander off.
 - **Loud noises:** melee hits by you or a monster, and damaging spells. They wake every sleeper within 5 tiles, walls or not, and it attacks at once. A bark wakes everything within 8 tiles.
 - **Quiet:** backstabs, and anything shot from a bow or crossbow. Explosive ammunition is still loud.
 - Burning, poison and bleeding also end a sleep, but the monster doesn't know where you are.
@@ -720,25 +732,27 @@ Every monster is busy with something until it notices you. A pack or party share
 
 ## 15. Floors and loot
 
-Chance of each monster type when a floor is filled:
+Floors favour variety over numbers. The early ones are small and mixed, and real crowds are saved for later branches.
 
-| Floor | Monsters | Rare extras |
-|---|---|---|
-| 1 | Giant Rat 60%, Goblin 30%, Goblin Archer 10% | – |
-| 2 | Giant Rat 42%, Goblin 42%, Goblin Archer 17% | – |
-| 3 | Giant Rat 25%, Goblin 50%, Goblin Archer 17%, Bog Witch 8% | Deathadder 25% |
-| 4 | Giant Rat 15%, Goblin 46%, Ash Cultist 8%, Goblin Archer 15%, Bog Witch 8%, Cult Pyromancer 8% | Deathadder 30%, Dog pack (3 dogs) 20% |
-| 5 | Goblin 42%, Ash Cultist 25%, Goblin Archer 8%, Cult Pyromancer 17%, Bog Witch 8% | Deathadder 35%, Hunter with 2 dogs 25% |
-| 6 | Goblin 31%, Ash Cultist 38%, Cult Pyromancer 15%, Frost Shaman 8%, Bog Witch 8% | Deathadder 40%, Hunter with 2 dogs 30%, Dog pack (3 dogs) 25% |
-| 7 | Goblin 14%, Ash Cultist 43%, Skeleton 7%, Cult Pyromancer 14%, Frost Shaman 14%, Storm Caller 7% | Deathadder 45%, Hunter with 2 dogs 35% |
-| 8 | Goblin 8%, Ash Cultist 46%, Skeleton 15%, Frost Shaman 15%, Storm Caller 8%, Cult Pyromancer 8% | Deathadder 50%, Hunter with 2 dogs 40%, Dog pack (3 dogs) 30%, Coven (pyromancer, shaman, storm caller) 20% |
-| 9 | Ash Cultist 46%, Skeleton 23%, Frost Shaman 15%, Storm Caller 15% | Deathadder 60%, Hunter with 2 dogs 45%, Coven (pyromancer, shaman, storm caller) 20% |
-| 10 | Ash Cultist 43%, Skeleton 29%, Storm Caller 14%, Frost Shaman 14% | Deathadder 70%, Hunter with 2 dogs 60%, Dog pack (3 dogs) 40%, Coven (pyromancer, shaman, storm caller) 20% |
+| Floor | Monsters | First-draw chances | Packs and rare monsters |
+|---|---|---|---|
+| 1 | 9 | Giant Rat 45%, Goblin 36%, Goblin Archer 18% | – |
+| 2 | 11 | Giant Rat 40%, Goblin 40%, Goblin Archer 20% | Goblin Pickpocket 35% |
+| 3 | 13 | Giant Rat 30%, Goblin 40%, Goblin Archer 20%, Bog Witch 10% | Deathadder 35%, Goblin patrol 35%, Goblin Pickpocket 40% |
+| 4 | 15 | Giant Rat 23%, Goblin 31%, Goblin Archer 15%, Bog Witch 8%, Ash Cultist 15%, Cult Pyromancer 8% | Deathadder 35%, Dog pack 30%, Goblin patrol 40%, Goblin Pickpocket 40% |
+| 5 | 17 | Goblin 31%, Goblin Archer 8%, Ash Cultist 23%, Cult Pyromancer 8%, Bog Witch 8%, Skeleton 8%, Orc 15% | Deathadder 35%, Hunter with 2 dogs 25%, Goblin patrol 35%, Goblin Pickpocket 40% |
+| 6 | 19 | Goblin 21%, Orc 21%, Ash Cultist 21%, Skeleton 14%, Cult Pyromancer 7%, Bog Witch 7%, Frost Shaman 7% | Deathadder 40%, Hunter with 2 dogs 30%, Dog pack 25%, Orc warband 35%, Goblin patrol 25%, Goblin Pickpocket 35% |
+| 7 | 22 | Goblin 12%, Orc 19%, Ash Cultist 25%, Skeleton 19%, Cult Pyromancer 6%, Bog Witch 6%, Frost Shaman 6%, Storm Caller 6% | Deathadder 40%, Hunter with 2 dogs 35%, Orc warband 40%, Goblin patrol 20%, Goblin Pickpocket 30% |
+| 8 | 25 | Orc 25%, Ash Cultist 25%, Skeleton 19%, Cult Pyromancer 12%, Bog Witch 6%, Frost Shaman 6%, Storm Caller 6% | Deathadder 40%, Hunter with 2 dogs 35%, Dog pack 30%, Coven 25%, Large orc warband 35%, Troll 50%, Goblin Pickpocket 25% |
+| 9 | 28 | Orc 24%, Ash Cultist 24%, Skeleton 24%, Cult Pyromancer 6%, Frost Shaman 12%, Storm Caller 12% | Deathadder 50%, Hunter with 2 dogs 45%, Dog pack 25%, Coven 30%, Large orc warband 40%, Troll 75% |
+| 10 | 31 | Orc 22%, Ash Cultist 22%, Skeleton 22%, Cult Pyromancer 11%, Frost Shaman 11%, Storm Caller 11% | Deathadder 50%, Hunter with 2 dogs 55%, Dog pack 35%, Coven 35%, Large orc warband 50%, Troll 90%, Troll 40% |
 
-- **Monster count:** (10 + 2 x (Floor - 1)) x 120%, times 0.9 to 1.15 by floor size, plus any in set-piece rooms.
+- **Monster count:** the number in the table, times 0.9 to 1.15 by floor size. Packs, rare monsters and guards of set-piece rooms count towards it.
+- **Variety:** each monster already on the floor makes its kind less likely to be drawn again.
+- **Packs:** a dog pack is 3 dogs. A goblin patrol is a Shieldbearer and 2 archers. An orc warband is a Drummer with 2 orcs, or 3 in a large one. A coven is a Pyromancer, a Frost Shaman and a Storm Caller.
 - **Placement:** monsters start at least 12 steps from where you arrive.
 - **On the ground:** 2 pieces of gear and 3 consumables per floor, plus a 60% chance for each treasure spot in set-piece rooms.
-- **From monsters:** 5% chance of gear, otherwise 8% chance of a consumable.
+- **From monsters:** 6.5% chance of gear, otherwise 10.5% chance of a consumable.
 - **Fixed finds:** Warden's Horned Helm on floor 5, Chronomancer's Hourglass on floor 8.
 - **Gear chance** is weighted by rarity x (1 + the item's first floor), so deeper gear becomes more common.
 

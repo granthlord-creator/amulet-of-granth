@@ -4,19 +4,19 @@ Classes or Structs:
 
 Purpose:
     This module decides what lives on each floor and what lies on the ground.
-    Monster counts grow with depth, rare dangerous packs roll their own chances and loot stays
-    scarce.
+    Monster counts grow slowly with depth, packs count towards them and loot stays scarce.
     Fixed uniques such as the Warden's Horned Helm always appear on their floor.
 
 Description:
-    FloorPopulator spawns monsters far from the arrival point, filling vault monster spots too.
-    Groups such as the Hunter pack spawn their members on free tiles near one another.
+    FloorPopulator places packs first, then vault guards, then single monsters up to the size.
+    Kinds that are already common become less likely, which keeps every floor varied.
     Loot comes from vault treasure spots, a few random items and a few random consumables.
 """
 
 from __future__ import annotations
 
 import random
+from collections import Counter
 
 import numpy as np
 
@@ -29,9 +29,6 @@ from aog.factories.constants import NEAR_DISTANCE
 from aog.factories.loot_factory import LootFactory
 from aog.factories.monster_factory import MonsterFactory
 
-MONSTERS_FLOOR_ONE = 10
-MONSTERS_PER_FLOOR = 2
-CROWD_PCT = 120
 LOOT_PER_FLOOR = 2
 VAULT_LOOT_CHANCE = 0.6
 FAR_DISTANCE = 20
@@ -56,25 +53,30 @@ class FloorPopulator:
         far = [p for p in far if p != game_map.stairs_down and p != game_map.stairs_up]
         rng.shuffle(far)
         taken: set[Point] = set()
-        keys = [m.key for m in spec.monsters]
-        weights = [m.weight for m in spec.monsters]
         size = np.count_nonzero(game_map.walkable)
         scale = min(1.15, max(0.9, size / 1100))
-        base = MONSTERS_FLOOR_ONE + MONSTERS_PER_FLOOR * (floor - 1)
-        count = round(base * scale * CROWD_PCT / 100)
+        count = round(spec.size * scale)
+        crowd: Counter[str] = Counter()
         groups: list[list[Entity]] = []
-        for point in far[:count]:
-            key = rng.choices(keys, weights)[0]
-            groups.append(self._spawn(floor_state, floor, key, point, taken, dist))
-        for point in game_map.monster_spots:
-            key = rng.choices(keys, weights)[0]
-            groups.append(self._spawn(floor_state, floor, key, point, taken, dist))
         for rare in spec.rare:
             if rng.random() < rare.chance and far:
                 point = far[rng.randrange(len(far))]
                 groups.append(self._spawn(floor_state, floor, rare.key, point, taken, dist))
+                crowd.update(m.monster.kind for m in groups[-1])
+        for point in game_map.monster_spots + far:
+            if len(groups) >= len(game_map.monster_spots) and crowd.total() >= count:
+                break
+            key = self._pick(spec, crowd, rng)
+            groups.append(self._spawn(floor_state, floor, key, point, taken, dist))
+            crowd.update(m.monster.kind for m in groups[-1])
         self._place_loot(floor_state, floor, rng, [p for p in far[count:] if p not in taken])
         return groups
+
+    @staticmethod
+    def _pick(spec: FloorSpec, crowd: Counter[str], rng: random.Random) -> str:
+        """Draw a kind, favouring those the floor has few of, so no kind takes over by luck."""
+        weights = [m.weight / (1 + crowd[m.key]) for m in spec.monsters]
+        return rng.choices([m.key for m in spec.monsters], weights)[0]
 
     def _spawn(
         self,

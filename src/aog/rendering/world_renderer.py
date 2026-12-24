@@ -34,6 +34,7 @@ from aog.rendering.lighting.light_sprite_book import LightSpriteBook
 from aog.rendering.map_surface_builder import MapSurfaceBuilder
 from aog.rendering.projectile_renderer import ProjectileRenderer
 from aog.rendering.scene import Scene
+from aog.rendering.shield_renderer import ShieldRenderer
 from aog.rendering.threat_renderer import ThreatRenderer
 from aog.rendering.zone_renderer import ZoneRenderer
 from aog.systems.stats_system import StatsSystem
@@ -96,6 +97,7 @@ class WorldRenderer:
             self._veil.update(self._map_id or 0, world.visible, scene.explored, dt)
             self._draw_light(screen, scene, offset, clock)
         self._entities.draw_bars(screen, world, visuals, offset, clock)
+        ShieldRenderer.draw(screen, world, visuals, offset)
         self._awareness.draw(screen, world, visuals, offset)
         self._projectiles.draw(screen, world, scene.shots, offset)
 

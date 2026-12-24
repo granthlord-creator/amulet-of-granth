@@ -36,5 +36,6 @@ class RareSpawn:
 @dataclass(frozen=True, slots=True)
 class FloorSpec:
     biome: str
+    size: int
     monsters: tuple[WeightedKey, ...]
     rare: tuple[RareSpawn, ...] = ()

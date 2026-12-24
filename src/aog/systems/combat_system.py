@@ -32,6 +32,7 @@ from aog.systems.constants import (
     BLEED_TURNS,
     BLOODLUST_KILL_TURNS,
     HEADBUTT_BASE,
+    MONSTER_BUFFS,
     MONSTER_CRIT,
     POISON_TURNS,
     STORM_CHANCE,
@@ -44,6 +45,7 @@ from aog.systems.death_system import DeathSystem
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.noise_system import NoiseSystem
+from aog.systems.shield_rules import ShieldRules
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.guard_rules import GuardRules
 from aog.systems.traits.incoming_hit_rules import IncomingHitRules
@@ -79,6 +81,7 @@ class CombatSystem(BaseSystem):
             elemental += STORM_DAMAGE
             events.append(ElementProcTriggeredEvent(target.eid, "storm"))
         total = EchoRules.dealt(player, phys + elemental)
+        total = ShieldRules.soften(world, player, target, total, events)
         elemental = min(total, EchoRules.dealt(player, elemental))
         player.status.buffs.pop("ambush", None)
         player.status.buffs.pop("hidden", None)
@@ -109,6 +112,7 @@ class CombatSystem(BaseSystem):
         stats = self._stats.derive(player)
         boost = self.outgoing.boost(player, target, stats, stats.max_hp, weapon=False)
         total = EchoRules.dealt(player, max(1, int(amount * boost.factor)))
+        total = ShieldRules.soften(world, player, target, total, events)
         player.status.buffs.pop("hidden", None)
         target.health.hp -= total
         target.awareness.notice(player.position.point)
@@ -228,6 +232,8 @@ class CombatSystem(BaseSystem):
         if "frost" in procs:
             target.energy.energy -= self._stats.move_time(target) // 2
             events.append(ElementProcTriggeredEvent(target.eid, "frost"))
+        if "fire" in procs:
+            target.status.buffs["scorched"] = MONSTER_BUFFS["scorched"].turns
         if "venom" in procs:
             target.status.poison += VENOM_POISON
             target.status.poison_turns = VENOM_TURNS

@@ -46,4 +46,7 @@ class MonsterTemplate:
     behaviours: tuple[str, ...] = field(default=())
     retreat_range: int = 3
     brave_pack: int = 0
+    shield: bool = False
+    regeneration: int = 0
+    laden_speed: int = 0
     pastimes: tuple[str, ...] = field(default=PASTIMES)

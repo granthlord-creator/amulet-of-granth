@@ -126,6 +126,7 @@ class ContentLoader:
     def _load_floor(record: dict[str, Any]) -> FloorSpec:
         return FloorSpec(
             record["biome"],
+            record["size"],
             tuple(WeightedKey(m["key"], m["weight"]) for m in record["monsters"]),
             tuple(RareSpawn(m["key"], m["chance"]) for m in record["rare"]),
         )

@@ -23,6 +23,7 @@ from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.entity_healed_event import EntityHealedEvent
 from aog.events.monster_called_event import MonsterCalledEvent
 from aog.events.monster_calling_event import MonsterCallingEvent
+from aog.events.monster_drummed_event import MonsterDrummedEvent
 from aog.events.monster_noticed_event import MonsterNoticedEvent
 from aog.events.monster_spoke_event import MonsterSpokeEvent
 from aog.events.status_applied_event import StatusAppliedEvent
@@ -50,6 +51,10 @@ STATUS_LABELS = {
     "poisoned_blade": ("POISON BLADE", POISON_COLOR),
     "fleeing": ("FLEES!", GOLD),
     "fear": ("AFRAID!", GOLD),
+    "shielded": ("BLOCKED", GREY),
+    "drumming": ("DRUMS!", GOLD),
+    "stolen": ("STOLEN!", RED),
+    "escaped": ("ESCAPED!", RED),
     "hex": ("HEXED!", PURPLE),
     "stunned": ("STUNNED!", GOLD),
     "burn": ("BURNING!", (255, 140, 60)),
@@ -82,6 +87,7 @@ class StatusFeedback:
             bus.subscribe(MonsterCallingEvent, self.on_calling),
             bus.subscribe(MonsterCalledEvent, self.on_called),
             bus.subscribe(MonsterSpokeEvent, self.on_spoke),
+            bus.subscribe(MonsterDrummedEvent, self.on_drummed),
         ]
 
     def on_tick(self, event: DamageTickedEvent) -> None:
@@ -120,3 +126,6 @@ class StatusFeedback:
     def on_spoke(self, event: MonsterSpokeEvent) -> None:
         cx, cy = self._c.center(event.eid)
         self._c.effects.text(cx, cy - 30, event.text, WHITE, 22, 2.2)
+
+    def on_drummed(self, event: MonsterDrummedEvent) -> None:
+        self._c.effects.ring(*self._c.center(event.eid))

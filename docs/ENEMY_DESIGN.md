@@ -1,11 +1,13 @@
 # Enemy design
 
-The plan for enemy variety and elites. Steps 1 and 2, the behaviours and the life before the fight, are built for today's monsters (see section 14 of [GAME_GUIDE.md](GAME_GUIDE.md)). The rest is not in the game yet.
+The plan for enemy variety and elites. Steps 1 to 3 are built: the behaviours, the life before the fight, and the new Dungeon monsters and packs (see section 14 of [GAME_GUIDE.md](GAME_GUIDE.md)). The rest is not in the game yet.
 
 - **Decided** means Kemal chose it.
 - *Proposal* means Claude suggested it. Change or cross out anything.
 
-Rusher, Shooter, Coward and Caller are in the game. **Decided:** the Deathadder no longer hides. Its hiding was built, tried and removed because it looked silly, so nothing in the game is an Ambusher now. Protector, Helper and Thief arrive with the monsters that need them.
+Every behaviour except Ambusher is in the game. **Decided:** the Deathadder no longer hides. Its hiding was built, tried and removed because it looked silly, so nothing in the game is an Ambusher now.
+
+**Decided:** variety over numbers. Early Dungeon floors have many kinds of monsters but few of them, and packs count towards a floor's total. Overwhelming crowds belong to the late game. Until the 15-floor Dungeon exists, its new monsters live in today's 10 floors.
 
 ## 1. Behaviours
 
@@ -65,16 +67,16 @@ Rusher, Shooter, Coward and Caller are in the game. **Decided:** the Deathadder 
 | **Dungeon** | Giant Rat | Coward | Brave once three are together |
 | | Goblin | Coward | |
 | | Goblin Archer | Shooter | |
-| | Goblin Shieldbearer (new) | Protector | Carries a real shield |
-| | Goblin Pickpocket (new) | Thief | At most one per floor |
+| | Goblin Shieldbearer | Protector | Carries a real shield |
+| | Goblin Pickpocket | Thief | At most one per floor |
 | | Skeleton | Rusher | Slow, never flees |
 | | Hunting Dog | Rusher, Caller | Barks when it sees you |
 | | Deathadder | Rusher | Fast, its poison stacks |
 | | Bog Witch | Shooter | |
 | | The Hunter | Rusher | |
-| | Orc (new) | Rusher | |
-| | Orc Drummer (new) | Helper | |
-| | Troll (new) | Rusher | Regenerates, fire stops it |
+| | Orc | Rusher | |
+| | Orc Drummer | Helper | |
+| | Troll | Rusher | Regenerates, fire stops it |
 | **Crypts** | Skeleton Archer (new) | Shooter | |
 | | Ghoul (new) | Ambusher | Hides in coffins |
 | | Frost Wraith | Ambusher | Comes through walls |
@@ -138,7 +140,7 @@ Beasts can't wear gear. They have swallowed it instead.
 
 1. **Done.** Behaviours for today's monsters
 2. **Done.** Life before the fight
-3. New Dungeon monsters (Shieldbearer, Pickpocket, Orc, Drummer, Troll) and packs
+3. **Done.** New Dungeon monsters (Shieldbearer, Pickpocket, Orc, Drummer, Troll) and packs
 4. Champions and their powers
 5. New monsters for the other branches, together with their branch
 6. Legends and the time powers, once legendary items and monsters with gear exist

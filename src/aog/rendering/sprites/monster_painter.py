@@ -23,6 +23,7 @@ from aog.rendering.constants import OUTLINE
 from aog.rendering.sprites.body_painter import BodyPainter
 from aog.rendering.sprites.caster_painter import CASTER_DRAWERS
 from aog.rendering.sprites.pixel_canvas import canvas, finish, shade
+from aog.rendering.sprites.warband_painter import WARBAND_DRAWERS
 
 Draw = Callable[[pygame.Surface], None]
 
@@ -145,6 +146,7 @@ class MonsterPainter:
         "deathadder": _deathadder,
         "hunter": _hunter,
         **CASTER_DRAWERS,
+        **WARBAND_DRAWERS,
     }
 
     def paint(self, key: str) -> pygame.Surface:

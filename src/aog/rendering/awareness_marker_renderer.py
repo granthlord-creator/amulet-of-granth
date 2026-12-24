@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module shows at a glance which enemies can still be sneaked up on.
     It turns from blue to orange with suspicion and disappears once the player is noticed.
-    Sleepers show letters Z, busy ones an arrow for their gaze, and callers show sound waves.
+    Letters Z, a gaze arrow, sound waves and a sack mark sleepers, workers, callers and thieves.
 
 Description:
     AwarenessMarkerRenderer reads the AwarenessComponent of every visible monster.
@@ -29,6 +29,7 @@ EYE = (150, 215, 255)
 SUSPICIOUS = (255, 176, 64)
 FULL_SUSPICION = 60
 SHADOW = (10, 10, 20)
+LOOT = (240, 200, 90)
 
 
 class AwarenessMarkerRenderer:
@@ -37,8 +38,10 @@ class AwarenessMarkerRenderer:
         screen: pygame.Surface, world: World, visuals: VisualTracker, offset: tuple[int, int]
     ) -> None:
         for monster in world.monsters():
-            calling = monster.monster is not None and monster.monster.brain.is_calling
-            if not world.spotted(monster) or (monster.awareness.aware and not calling):
+            assert monster.monster is not None
+            brain, laden = monster.monster.brain, bool(monster.monster.carried)
+            calling = brain.is_calling or brain.drumming
+            if not world.spotted(monster) or (monster.awareness.aware and not (calling or laden)):
                 continue
             visual = visuals.get(monster.eid)
             if visual is None:
@@ -47,6 +50,9 @@ class AwarenessMarkerRenderer:
             y = round(visual.py * TILE + offset[1] - 12)
             if calling:
                 AwarenessMarkerRenderer._waves(screen, x, y)
+                continue
+            if laden:
+                AwarenessMarkerRenderer._sack(screen, x, y)
                 continue
             doubt = min(1.0, monster.awareness.suspicion / FULL_SUSPICION)
             eye = tuple(round(a + (b - a) * doubt) for a, b in zip(EYE, SUSPICIOUS))
@@ -63,6 +69,13 @@ class AwarenessMarkerRenderer:
                 for dx in (-4, 0, 4):
                     top = y + 3 + shift
                     pygame.draw.line(screen, color, (x + dx, top), (x + dx, top + 3))
+
+    @staticmethod
+    def _sack(screen: pygame.Surface, x: int, y: int) -> None:
+        """A small tied bag: this one is carrying something it stole."""
+        for color, shift in ((SHADOW, 1), (LOOT, 0)):
+            pygame.draw.circle(screen, color, (x, y + 2 + shift), 5)
+            pygame.draw.line(screen, color, (x - 3, y - 5 + shift), (x + 3, y - 5 + shift), 2)
 
     @staticmethod
     def _snore(screen: pygame.Surface, x: int, y: int, color: Color) -> None:

@@ -22,6 +22,7 @@ from aog.core.item_key import ItemKey
 from aog.ecs.base_system import BaseSystem
 from aog.ecs.entity import Entity
 from aog.systems.constants import (
+    DRUM_HASTE_PCT,
     BASE_CRIT,
     BASE_HP,
     BASE_MANA,
@@ -175,12 +176,16 @@ class StatsSystem(BaseSystem):
     def speed(self, entity: Entity) -> int:
         if entity.is_player:
             return self.derive(entity).speed
-        speed = self._template(entity).speed
+        template = self._template(entity)
+        laden = entity.monster is not None and entity.monster.carried
+        speed = template.laden_speed if laden and template.laden_speed else template.speed
         buffs = entity.status.buffs
         if "slowed" in buffs:
             speed = speed * (100 - MONSTER_SLOW_PCT) // 100
         if "hasted" in buffs:
             speed = speed * (100 + MONSTER_HASTE_PCT) // 100
+        elif "drummed" in buffs:
+            speed = speed * (100 + DRUM_HASTE_PCT) // 100
         return max(1, speed)
 
     def move_time(self, entity: Entity) -> int:

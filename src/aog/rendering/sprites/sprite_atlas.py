@@ -31,7 +31,7 @@ from aog.rendering.sprites.pixel_canvas import finish, white_version
 from aog.rendering.sprites.tile_painter import TilePainter
 
 UNSEEN_SLOTS = ("ammo",)
-BIG_MONSTERS: dict[str, float] = {"hunter": 1.4}
+BIG_MONSTERS: dict[str, float] = {"hunter": 1.4, "orc": 1.15, "troll": 1.5}
 PLUS_GLOW: Color = (255, 240, 170)
 
 

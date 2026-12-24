@@ -1,347 +1,52 @@
 {
   "floors": [
-    {
-      "biome": "ashen",
-      "monsters": [
-        {
-          "key": "rat",
-          "weight": 6
-        },
-        {
-          "key": "goblin",
-          "weight": 3
-        },
-        {
-          "key": "goblin_archer",
-          "weight": 1
-        }
-      ],
-      "rare": []
-    },
-    {
-      "biome": "ashen",
-      "monsters": [
-        {
-          "key": "rat",
-          "weight": 5
-        },
-        {
-          "key": "goblin",
-          "weight": 5
-        },
-        {
-          "key": "goblin_archer",
-          "weight": 2
-        }
-      ],
-      "rare": []
-    },
-    {
-      "biome": "ashen",
-      "monsters": [
-        {
-          "key": "rat",
-          "weight": 3
-        },
-        {
-          "key": "goblin",
-          "weight": 6
-        },
-        {
-          "key": "goblin_archer",
-          "weight": 2
-        },
-        {
-          "key": "bog_witch",
-          "weight": 1
-        }
-      ],
-      "rare": [
-        {
-          "key": "deathadder",
-          "chance": 0.25
-        }
-      ]
-    },
-    {
-      "biome": "ashen",
-      "monsters": [
-        {
-          "key": "rat",
-          "weight": 2
-        },
-        {
-          "key": "goblin",
-          "weight": 6
-        },
-        {
-          "key": "cultist",
-          "weight": 1
-        },
-        {
-          "key": "goblin_archer",
-          "weight": 2
-        },
-        {
-          "key": "bog_witch",
-          "weight": 1
-        },
-        {
-          "key": "pyromancer",
-          "weight": 1
-        }
-      ],
-      "rare": [
-        {
-          "key": "deathadder",
-          "chance": 0.3
-        },
-        {
-          "key": "dog_pack",
-          "chance": 0.2
-        }
-      ]
-    },
-    {
-      "biome": "ashen",
-      "monsters": [
-        {
-          "key": "goblin",
-          "weight": 5
-        },
-        {
-          "key": "cultist",
-          "weight": 3
-        },
-        {
-          "key": "goblin_archer",
-          "weight": 1
-        },
-        {
-          "key": "pyromancer",
-          "weight": 2
-        },
-        {
-          "key": "bog_witch",
-          "weight": 1
-        }
-      ],
-      "rare": [
-        {
-          "key": "deathadder",
-          "chance": 0.35
-        },
-        {
-          "key": "hunter_pack",
-          "chance": 0.25
-        }
-      ]
-    },
-    {
-      "biome": "ashen",
-      "monsters": [
-        {
-          "key": "goblin",
-          "weight": 4
-        },
-        {
-          "key": "cultist",
-          "weight": 5
-        },
-        {
-          "key": "pyromancer",
-          "weight": 2
-        },
-        {
-          "key": "frost_shaman",
-          "weight": 1
-        },
-        {
-          "key": "bog_witch",
-          "weight": 1
-        }
-      ],
-      "rare": [
-        {
-          "key": "deathadder",
-          "chance": 0.4
-        },
-        {
-          "key": "hunter_pack",
-          "chance": 0.3
-        },
-        {
-          "key": "dog_pack",
-          "chance": 0.25
-        }
-      ]
-    },
-    {
-      "biome": "ashen",
-      "monsters": [
-        {
-          "key": "goblin",
-          "weight": 2
-        },
-        {
-          "key": "cultist",
-          "weight": 6
-        },
-        {
-          "key": "skeleton",
-          "weight": 1
-        },
-        {
-          "key": "pyromancer",
-          "weight": 2
-        },
-        {
-          "key": "frost_shaman",
-          "weight": 2
-        },
-        {
-          "key": "storm_caller",
-          "weight": 1
-        }
-      ],
-      "rare": [
-        {
-          "key": "deathadder",
-          "chance": 0.45
-        },
-        {
-          "key": "hunter_pack",
-          "chance": 0.35
-        }
-      ]
-    },
-    {
-      "biome": "ashen",
-      "monsters": [
-        {
-          "key": "goblin",
-          "weight": 1
-        },
-        {
-          "key": "cultist",
-          "weight": 6
-        },
-        {
-          "key": "skeleton",
-          "weight": 2
-        },
-        {
-          "key": "frost_shaman",
-          "weight": 2
-        },
-        {
-          "key": "storm_caller",
-          "weight": 1
-        },
-        {
-          "key": "pyromancer",
-          "weight": 1
-        }
-      ],
-      "rare": [
-        {
-          "key": "deathadder",
-          "chance": 0.5
-        },
-        {
-          "key": "hunter_pack",
-          "chance": 0.4
-        },
-        {
-          "key": "dog_pack",
-          "chance": 0.3
-        },
-        {
-          "key": "caster_coven",
-          "chance": 0.2
-        }
-      ]
-    },
-    {
-      "biome": "ashen",
-      "monsters": [
-        {
-          "key": "cultist",
-          "weight": 6
-        },
-        {
-          "key": "skeleton",
-          "weight": 3
-        },
-        {
-          "key": "frost_shaman",
-          "weight": 2
-        },
-        {
-          "key": "storm_caller",
-          "weight": 2
-        }
-      ],
-      "rare": [
-        {
-          "key": "deathadder",
-          "chance": 0.6
-        },
-        {
-          "key": "hunter_pack",
-          "chance": 0.45
-        },
-        {
-          "key": "caster_coven",
-          "chance": 0.2
-        }
-      ]
-    },
-    {
-      "biome": "ashen",
-      "monsters": [
-        {
-          "key": "cultist",
-          "weight": 6
-        },
-        {
-          "key": "skeleton",
-          "weight": 4
-        },
-        {
-          "key": "storm_caller",
-          "weight": 2
-        },
-        {
-          "key": "frost_shaman",
-          "weight": 2
-        }
-      ],
-      "rare": [
-        {
-          "key": "deathadder",
-          "chance": 0.7
-        },
-        {
-          "key": "hunter_pack",
-          "chance": 0.6
-        },
-        {
-          "key": "dog_pack",
-          "chance": 0.4
-        },
-        {
-          "key": "caster_coven",
-          "chance": 0.2
-        }
-      ]
-    }
+    {"biome": "ashen", "size": 9, "monsters": [{"key": "rat", "weight": 5}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}], "rare": []},
+    {"biome": "ashen", "size": 11, "monsters": [{"key": "rat", "weight": 4}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}], "rare": [{"key": "goblin_pickpocket", "chance": 0.35}]},
+    {"biome": "ashen", "size": 13, "monsters": [{"key": "rat", "weight": 3}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}, {"key": "bog_witch", "weight": 1}], "rare": [{"key": "deathadder", "chance": 0.35}, {"key": "goblin_patrol", "chance": 0.35}, {"key": "goblin_pickpocket", "chance": 0.4}]},
+    {"biome": "ashen", "size": 15, "monsters": [{"key": "rat", "weight": 3}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}, {"key": "bog_witch", "weight": 1}, {"key": "cultist", "weight": 2}, {"key": "pyromancer", "weight": 1}], "rare": [{"key": "deathadder", "chance": 0.35}, {"key": "dog_pack", "chance": 0.3}, {"key": "goblin_patrol", "chance": 0.4}, {"key": "goblin_pickpocket", "chance": 0.4}]},
+    {"biome": "ashen", "size": 17, "monsters": [{"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 1}, {"key": "cultist", "weight": 3}, {"key": "pyromancer", "weight": 1}, {"key": "bog_witch", "weight": 1}, {"key": "skeleton", "weight": 1}, {"key": "orc", "weight": 2}], "rare": [{"key": "deathadder", "chance": 0.35}, {"key": "hunter_pack", "chance": 0.25}, {"key": "goblin_patrol", "chance": 0.35}, {"key": "goblin_pickpocket", "chance": 0.4}]},
+    {"biome": "ashen", "size": 19, "monsters": [{"key": "goblin", "weight": 3}, {"key": "orc", "weight": 3}, {"key": "cultist", "weight": 3}, {"key": "skeleton", "weight": 2}, {"key": "pyromancer", "weight": 1}, {"key": "bog_witch", "weight": 1}, {"key": "frost_shaman", "weight": 1}], "rare": [{"key": "deathadder", "chance": 0.4}, {"key": "hunter_pack", "chance": 0.3}, {"key": "dog_pack", "chance": 0.25}, {"key": "orc_warband", "chance": 0.35}, {"key": "goblin_patrol", "chance": 0.25}, {"key": "goblin_pickpocket", "chance": 0.35}]},
+    {"biome": "ashen", "size": 22, "monsters": [{"key": "goblin", "weight": 2}, {"key": "orc", "weight": 3}, {"key": "cultist", "weight": 4}, {"key": "skeleton", "weight": 3}, {"key": "pyromancer", "weight": 1}, {"key": "bog_witch", "weight": 1}, {"key": "frost_shaman", "weight": 1}, {"key": "storm_caller", "weight": 1}], "rare": [{"key": "deathadder", "chance": 0.4}, {"key": "hunter_pack", "chance": 0.35}, {"key": "orc_warband", "chance": 0.4}, {"key": "goblin_patrol", "chance": 0.2}, {"key": "goblin_pickpocket", "chance": 0.3}]},
+    {"biome": "ashen", "size": 25, "monsters": [{"key": "orc", "weight": 4}, {"key": "cultist", "weight": 4}, {"key": "skeleton", "weight": 3}, {"key": "pyromancer", "weight": 2}, {"key": "bog_witch", "weight": 1}, {"key": "frost_shaman", "weight": 1}, {"key": "storm_caller", "weight": 1}], "rare": [{"key": "deathadder", "chance": 0.4}, {"key": "hunter_pack", "chance": 0.35}, {"key": "dog_pack", "chance": 0.3}, {"key": "caster_coven", "chance": 0.25}, {"key": "orc_warband_large", "chance": 0.35}, {"key": "troll", "chance": 0.5}, {"key": "goblin_pickpocket", "chance": 0.25}]},
+    {"biome": "ashen", "size": 28, "monsters": [{"key": "orc", "weight": 4}, {"key": "cultist", "weight": 4}, {"key": "skeleton", "weight": 4}, {"key": "pyromancer", "weight": 1}, {"key": "frost_shaman", "weight": 2}, {"key": "storm_caller", "weight": 2}], "rare": [{"key": "deathadder", "chance": 0.5}, {"key": "hunter_pack", "chance": 0.45}, {"key": "dog_pack", "chance": 0.25}, {"key": "caster_coven", "chance": 0.3}, {"key": "orc_warband_large", "chance": 0.4}, {"key": "troll", "chance": 0.75}]},
+    {"biome": "ashen", "size": 31, "monsters": [{"key": "orc", "weight": 4}, {"key": "cultist", "weight": 4}, {"key": "skeleton", "weight": 4}, {"key": "pyromancer", "weight": 2}, {"key": "frost_shaman", "weight": 2}, {"key": "storm_caller", "weight": 2}], "rare": [{"key": "deathadder", "chance": 0.5}, {"key": "hunter_pack", "chance": 0.55}, {"key": "dog_pack", "chance": 0.35}, {"key": "caster_coven", "chance": 0.35}, {"key": "orc_warband_large", "chance": 0.5}, {"key": "troll", "chance": 0.9}, {"key": "troll", "chance": 0.4}]}
   ],
   "groups": {
-    "hunter_pack": ["hunter", "dog", "dog"],
-    "dog_pack": ["dog", "dog", "dog"],
-    "caster_coven": ["pyromancer", "frost_shaman", "storm_caller"]
+    "hunter_pack": [
+      "hunter",
+      "dog",
+      "dog"
+    ],
+    "dog_pack": [
+      "dog",
+      "dog",
+      "dog"
+    ],
+    "caster_coven": [
+      "pyromancer",
+      "frost_shaman",
+      "storm_caller"
+    ],
+    "goblin_patrol": [
+      "goblin_shieldbearer",
+      "goblin_archer",
+      "goblin_archer"
+    ],
+    "orc_warband": [
+      "orc_drummer",
+      "orc",
+      "orc"
+    ],
+    "orc_warband_large": [
+      "orc_drummer",
+      "orc",
+      "orc",
+      "orc"
+    ]
   },
-  "fixed_loot": {"horned_helm": 5, "chrono_hourglass": 8},
+  "fixed_loot": {
+    "horned_helm": 5,
+    "chrono_hourglass": 8
+  },
   "consumables_per_floor": 3
 }
