@@ -4,8 +4,8 @@ Classes or Structs:
 
 Purpose:
     This module owns the live world and every command executed on it.
-    Rewinding a turn costs one Sand of Time, a scarce resource kept outside the world so it never
-    refunds itself.
+    Rewinding a turn or resting costs a Sand of Time, which is kept outside the world so a rewind
+    never refunds itself.
     Sands refill the first time each floor is reached, and race traits can bend these rules.
 
 Description:
@@ -107,7 +107,10 @@ class Timeline:
         if turns:
             self._rules.echoes.summon(world, turns)
 
-    def step(self, command: BaseCommand) -> list[BaseEvent] | None:
+    def step(self, command: BaseCommand, replaying: bool = False) -> list[BaseEvent] | None:
+        """Run a command; a replayed save skips the price, because it stores the Sands itself."""
+        if not replaying and command.sand_cost > self.sand:
+            return None
         if not command.takes_time:
             events = command.execute(self.world, self._rules)
             if events is not None:
@@ -130,7 +133,7 @@ class Timeline:
             self._undoable.popleft().forget()
         if any(isinstance(e, FloorChangedEvent) and e.first_visit for e in events):
             self.owned_sand = self.refill_sand
-        self.owned_sand = min(self.owned_sand, self.max_sand)
+        self.owned_sand = min(self.owned_sand - command.sand_cost, self.max_sand)
         self.revision += 1
         return events
 
@@ -154,8 +157,10 @@ class Timeline:
                 break
             cost += 0 if free else 1
             count += 1
+        undone = list(self._undoable)[len(self._undoable) - count :]
+        refund = sum(command.sand_cost for command in undone)
         self.undo_turns(count)
-        self.owned_sand -= cost
+        self.owned_sand = min(self.max_sand, self.owned_sand - cost + refund)
         self.rewinds += count
         return True
 

@@ -46,7 +46,7 @@ class HotbarSlotPainter:
         rect, slot_id = slot.rect, slot.slot_id
         cooldown = hud.world.cooldowns.get(slot_id, 0)
         footer, usable = self._footer(hud, slot_id)
-        usable = usable and not cooldown and (slot_id != "rewind" or hud.can_rewind)
+        usable = usable and not cooldown and self._tool_ready(hud, slot_id)
         active = (slot_id == "peek" and hud.peek_active) or slot_id == hud.aiming
         border = TIME if active else BRASS_LIGHT if hover else BRASS if usable else GLASS_EDGE
         self._theme.frames.slot(screen, rect, border, hover)
@@ -64,6 +64,12 @@ class HotbarSlotPainter:
             )
         if slot.key:
             self._theme.keys.draw(screen, slot.key, (rect.x - 4, rect.y - 8))
+
+    @staticmethod
+    def _tool_ready(hud: HudState, slot_id: str) -> bool:
+        if slot_id == "rest":
+            return hud.rules.rests.refusal(hud.world, hud.sand) is None
+        return slot_id != "rewind" or hud.can_rewind
 
     def _draw_icon(
         self, screen: pygame.Surface, hud: HudState, slot: HotbarSlot, usable: bool, low: bool

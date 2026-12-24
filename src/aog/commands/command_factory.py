@@ -31,6 +31,7 @@ from aog.commands.memorize_spell_command import MemorizeSpellCommand
 from aog.commands.move_command import MoveCommand
 from aog.commands.move_in_bag_command import MoveInBagCommand
 from aog.commands.pick_up_command import PickUpCommand
+from aog.commands.rest_command import RestCommand
 from aog.commands.sort_bag_command import SortBagCommand
 from aog.commands.swap_worn_slots_command import SwapWornSlotsCommand
 from aog.commands.take_stairs_command import TakeStairsCommand
@@ -44,6 +45,7 @@ logger = logging.getLogger(__name__)
 COMMANDS: dict[str, type[BaseCommand]] = {
     "move": MoveCommand,
     "wait": WaitCommand,
+    "rest": RestCommand,
     "pickup": PickUpCommand,
     "stairs": TakeStairsCommand,
     "descend": TakeStairsCommand,

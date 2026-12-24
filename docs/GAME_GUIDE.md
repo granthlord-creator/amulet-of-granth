@@ -24,6 +24,7 @@ Every rule, formula and number in the game, taken from the current code and data
 | Space | Attack the nearest enemy, or aim and shoot a bow |
 | O | Explore automatically |
 | . or numpad 5 | Wait one turn |
+| T | Rest: spend 1 Sand for full health and mana |
 | G | Pick up |
 | Enter | Take the stairs, or walk to the stairs down once you have seen them |
 | 1 2 3 | Class and race abilities |
@@ -79,7 +80,9 @@ dodge %    = 1.5 x Dexterity (this part max 40) + bonuses
 regen      = 1 health every 20 / (1 + regeneration) turns    (fastest: every 4)
 ```
 
-Regeneration stops while you are poisoned, bleeding, burning or raging.
+Natural healing only works **up to half of your max health**, and stops while you are poisoned, bleeding, burning or raging. Regeneration gear and perks make it faster, but don't raise that limit. Potions, lifesteal and spells can heal you fully.
+
+**Resting** takes one turn and 1 Sand, and recovers all your health and mana. You can't rest with an enemy in view, or while you are poisoned, bleeding or burning.
 
 ## 5. Dealing damage
 
@@ -376,7 +379,7 @@ Each level gives +2 max health and one point. You choose where it goes: Strength
 | Iron Skin | +6 defense | Anyone |
 | Evasion | +6% dodge | Anyone |
 | Pocket Hourglass | +1 Sand of Time | Anyone |
-| Regenerator | Heal over time twice as fast | Anyone |
+| Regenerator | Heal over time twice as fast, up to half health | Anyone |
 | Thick Blood | Poison and bleeding are 40% weaker | Anyone |
 | Vampiric Touch | Steal 2% of melee damage as health | Anyone |
 | Spiked Hide | Melee attackers take 2 damage | Anyone |
@@ -1128,6 +1131,7 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 ## 18. Time magic
 
 - You start with 3 Sands of Time. Rewinding one turn costs one.
+- Resting also costs one Sand. If you rewind past a rest, that Sand comes back.
 - Sands refill the first time you reach each floor.
 - Peeking is free and shows one turn ahead per Sand you hold, assuming you wait.
 - The Chronari hold 2 more, peek one turn further and get every 4th rewind free, but refill one short.

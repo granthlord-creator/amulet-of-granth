@@ -9,7 +9,7 @@
   {"key": "iron_skin", "name": "Iron Skin", "desc": "+6 defense", "tags": ["any"], "mods": {"defense": 6}},
   {"key": "evasion", "name": "Evasion", "desc": "+6% dodge", "tags": ["any"], "mods": {"dodge": 6}},
   {"key": "hourglass", "name": "Pocket Hourglass", "desc": "+1 Sand of Time", "tags": ["any"], "mods": {"sand": 1}},
-  {"key": "regenerator", "name": "Regenerator", "desc": "Heal over time twice as fast", "tags": ["any"], "mods": {"regen": 1}},
+  {"key": "regenerator", "name": "Regenerator", "desc": "Heal over time twice as fast, up to half health", "tags": ["any"], "mods": {"regen": 1}},
   {"key": "thick_blood", "name": "Thick Blood", "desc": "Poison and bleeding are 40% weaker", "tags": ["any"], "mods": {"resist_venom": 40, "bleed_resist": 40}},
   {"key": "vampiric_touch", "name": "Vampiric Touch", "desc": "Steal 2% of melee damage as health", "tags": ["any"], "mods": {"lifesteal": 2}},
   {"key": "spiked_hide", "name": "Spiked Hide", "desc": "Melee attackers take 2 damage", "tags": ["any"], "mods": {"thorns": 2}},

@@ -50,6 +50,7 @@ from aog.systems.pastime_system import PastimeSystem
 from aog.systems.projectiles.payload_registry import PayloadRegistry
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.ranged.ranged_system import RangedSystem
+from aog.systems.rest_system import RestSystem
 from aog.systems.spells.spell_registry import SpellRegistry
 from aog.systems.stat_breakdown_system import StatBreakdownSystem
 from aog.systems.stats_system import StatsSystem
@@ -93,6 +94,7 @@ class GameRules:
     spells: SpellRegistry
     ranged: RangedSystem
     mana: ManaSystem
+    rests: RestSystem
     breakdown: StatBreakdownSystem
     stealth: StealthSystem
     preview: EquipPreview
@@ -156,6 +158,7 @@ class GameRules:
             spells=spells,
             ranged=ranged,
             mana=mana,
+            rests=RestSystem(stats, mana),
             breakdown=StatBreakdownSystem(content, stats, naming, ranged),
             stealth=stealth,
             preview=EquipPreview(content, stats, equipment),

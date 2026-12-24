@@ -193,7 +193,7 @@ A wand with an orb is about as strong as a staff. Wand and buckler is the safer 
 
 **Decided:** resistances are part of the item system, and random legendaries are a main source of them.
 
-**Built, waiting for a playtest:** the formula, the 75% limit, split hits, enemy arrows meeting Defense and shields, and four resistances (not Void). Today's items use about three times their old Defense, and monsters hit 20% softer. Until Magic items exist, eight normal items carry a small resistance.
+**Built and playtested:** the formula, the 75% limit, split hits, enemy arrows meeting Defense and shields, and four resistances (not Void). Today's items use about three times their old Defense, and monsters hit 20% softer. Until Magic items exist, eight normal items carry a small resistance.
 
 *Proposal:* everything else below, except the rules marked as decided.
 
@@ -430,7 +430,7 @@ Rings and amulets are never plain.
 
 *Proposal*
 
-1. New Defense formula and resistances (built, waiting for a playtest)
+1. New Defense formula and resistances (done)
 2. Item system, bases and materials
 3. Weapon habits, staves and wands
 4. Monsters wearing gear

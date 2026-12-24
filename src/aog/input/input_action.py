@@ -36,4 +36,5 @@ class InputAction(Enum):
     EXPLORE = auto()
     AUTO_ATTACK = auto()
     WAIT = auto()
+    REST = auto()
     MOVE = auto()

@@ -58,7 +58,7 @@ class TimelineSerializer:
                 continue
             command = CommandFactory.from_record(action)
             if command is not None:
-                timeline.step(command)
+                timeline.step(command, replaying=True)
         timeline.owned_sand = record.sand
         timeline.rewinds = record.rewinds
         return timeline

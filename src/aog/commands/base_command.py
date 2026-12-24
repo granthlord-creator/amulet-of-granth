@@ -30,6 +30,7 @@ Record = list[str | int]
 class BaseCommand(ABC):
     takes_time: ClassVar[bool] = True
     advances_world: ClassVar[bool] = True
+    sand_cost: ClassVar[int] = 0
 
     def __init__(self) -> None:
         self._memento: UndoSnapshotProtocol | None = None

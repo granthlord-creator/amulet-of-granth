@@ -20,8 +20,9 @@ from dataclasses import dataclass
 
 import pygame
 
-from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
+from aog.rendering.constants import SCREEN_HEIGHT
 from aog.ui.constants import (
+    HOTBAR_CENTER,
     HOTBAR_GAP,
     HOTBAR_MARGIN,
     HOTBAR_PER_ROW,
@@ -58,7 +59,7 @@ class HotbarLayout:
     @staticmethod
     def _row(entries: list[tuple[str, str]], top: int) -> tuple[HotbarSlot, ...]:
         step = HOTBAR_SIZE + HOTBAR_GAP
-        left = SCREEN_WIDTH // 2 - (len(entries) * step - HOTBAR_GAP) // 2
+        left = HOTBAR_CENTER - (len(entries) * step - HOTBAR_GAP) // 2
         return tuple(
             HotbarSlot(slot_id, key, pygame.Rect(left + i * step, top, HOTBAR_SIZE, HOTBAR_SIZE))
             for i, (slot_id, key) in enumerate(entries)

@@ -147,9 +147,8 @@ class ItemDescriber:
         if item.thorns:
             lines.append((f"Thorns: {item.thorns} damage to anything that hits you", STAT_GAIN))
         if item.regen:
-            lines.append(
-                (f"Regeneration: heal {'much ' if item.regen > 1 else ''}faster", STAT_GAIN)
-            )
+            pace = "much faster" if item.regen > 1 else "faster"
+            lines.append((f"Regeneration: heal {pace}, up to half health", STAT_GAIN))
         if item.desc and (item.is_launcher or item.is_ammo):
             lines.append((item.desc, GREY))
         if item.starter:

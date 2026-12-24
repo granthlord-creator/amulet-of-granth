@@ -47,6 +47,7 @@ BINDINGS: tuple[KeyBinding, ...] = (
     _move("down_right", "down-right", 1, 1, pygame.K_c, pygame.K_KP3, pygame.K_n),
     KeyBinding("attack", "Attack nearest", InputAction.AUTO_ATTACK, (pygame.K_SPACE,)),
     KeyBinding("wait", "Wait one turn", InputAction.WAIT, (pygame.K_PERIOD, pygame.K_KP5)),
+    KeyBinding("rest", "Rest", InputAction.REST, (pygame.K_t,)),
     KeyBinding("explore", "Explore", InputAction.EXPLORE, (pygame.K_o,)),
     KeyBinding("pick_up", "Pick up", InputAction.PICK_UP, (pygame.K_g,)),
     KeyBinding(

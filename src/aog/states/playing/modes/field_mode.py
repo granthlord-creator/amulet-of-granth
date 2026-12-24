@@ -116,5 +116,7 @@ class FieldMode(BasePlayMode):
             c.auto_attack()
         elif action is InputAction.WAIT:
             c.act(WaitCommand())
+        elif action is InputAction.REST:
+            c.rest()
         elif action is InputAction.MOVE:
             c.act(MoveCommand(*key.direction))

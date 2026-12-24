@@ -30,6 +30,7 @@ ACTIONS: tuple[tuple[tuple[str, ...], str], ...] = (
     (("attack",), "Attack the nearest enemy, or aim your bow"),
     (("explore",), "Explore automatically"),
     (("wait",), "Wait one turn"),
+    (("rest",), "Rest: 1 Sand for full health and mana"),
     (("pick_up",), "Pick up what you stand on"),
     (("stairs",), "Take the stairs, or walk to the stairs down"),
     (("slot_1", "slot_2", "slot_3"), "Abilities of your class and race"),
@@ -45,7 +46,7 @@ ACTIONS: tuple[tuple[tuple[str, ...], str], ...] = (
     (("Esc",), "Pause, settings, save and leave"),
 )
 RULES = (
-    ("sand", TIME, "A rewound turn costs 1 Sand, and your Echo replays it. New floors refill Sands."),
+    ("sand", TIME, "A rewind or a rest costs 1 Sand. Waiting heals to half. New floors refill."),
     ("eye", TIME, "Peeking is free. It shows what waiting brings, one turn per Sand you hold."),
     ("star", SAND, "Aiming: click a target, or Space for the nearest. Right-click or Esc cancels."),
     ("book", SAND, "Read tomes to learn spells. Every level lets you raise one stat."),
@@ -55,7 +56,7 @@ RULES = (
 )
 COLUMN_X = (WINDOW.x + 50, WINDOW.x + 580)
 TOP = WINDOW.y + 86
-ROW = 32
+ROW = 29
 LABEL_X = 130
 
 

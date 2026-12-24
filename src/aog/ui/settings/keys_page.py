@@ -27,9 +27,9 @@ from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import BODY, BRASS_LIGHT, GLASS_LIFT, MUTED, TIME
 
 WINDOW = pygame.Rect(70, 40, 1140, 640)
-PER_COLUMN = 10
+PER_COLUMN = 11
 COLUMN_W = 360
-ROW = 44
+ROW = 41
 TOP = 84
 HINT = "Click an action, then press its new key. The arrows and the numpad move you too."
 WAITING = "Press the new key for {}. Esc cancels."

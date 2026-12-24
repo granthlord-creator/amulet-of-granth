@@ -10,7 +10,7 @@ Purpose:
 Description:
     StatusSystem is called by TimeSystem for every full tick that passes.
     Poison, bleeding and AfflictionSystem damage over time can kill, and timed buffs wear off.
-    Health regenerates only when unharmed by lingering effects, while mana always regenerates.
+    Health regenerates up to REGEN_LIMIT_PCT when nothing lingers, while mana always does.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.entity_healed_event import EntityHealedEvent
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.champions.champion_turns import ChampionTurns
-from aog.systems.constants import BUFFS, MONSTER_BLEED_DAMAGE
+from aog.systems.constants import BUFFS, MONSTER_BLEED_DAMAGE, REGEN_LIMIT_PCT
 from aog.systems.death_system import DeathSystem
 from aog.systems.fov_system import FovSystem
 from aog.systems.mana.mana_system import ManaSystem
@@ -180,7 +180,7 @@ class StatusSystem(BaseSystem):
         stats = self._stats.derive(player)
         if (
             world.ticks % stats.regen_every == 0
-            and player.health.hp < stats.max_hp
+            and player.health.hp < stats.max_hp * REGEN_LIMIT_PCT // 100
             and not status.poison_turns
             and not status.bleed_turns
             and not status.dots

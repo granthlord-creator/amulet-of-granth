@@ -128,7 +128,7 @@ class InventoryGearPanel:
             powers.append((f"Lifesteal: heals {derived.lifesteal}% of your damage", GAIN))
         if derived.thorns:
             powers.append((f"Thorns: {derived.thorns} damage to attackers", GAIN))
-        powers.append((f"Regeneration: 1 health every {derived.regen_every} turns", MUTED))
+        powers.append((f"Heals 1 every {derived.regen_every} turns, up to half health", MUTED))
         text.draw(screen, "Powers", (LEFT, y), BRASS_LIGHT)
         y += 26
         for sentence, color in powers:

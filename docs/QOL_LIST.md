@@ -37,7 +37,7 @@ Items marked **Done** are in the game (14 of 22). Kemal paused this work on 23 D
 ## Brainstorm later
 
 - **Low health warning.** No red pulse at the screen edge. It should be something more creative.
-- **Rest until healed.** Wait automatically until recovered. Needs a balance check.
+- **Done.** **Rest until healed.** Costs 1 Sand and recovers all health and mana, while natural healing stops at half health.
 
 ## Needs design: melee and ranged together
 

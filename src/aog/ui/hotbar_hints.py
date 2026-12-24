@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.systems.constants import REGEN_LIMIT_PCT
 from aog.systems.ranged.ranged_system import FIRE_SLOT
 from aog.ui.constants import HOTBAR_HINTS
 from aog.ui.hud_state import HudState
@@ -36,6 +37,11 @@ class HotbarHints:
         lines: list[Line] = [(title, BRASS_LIGHT), (description, BODY)]
         if slot_id == "rewind" and not hud.can_rewind:
             lines.append(("No Sand left" if hud.sand <= 0 else "Nothing to take back yet", LOSS))
+        if slot_id == "rest":
+            lines.append((f"Without it you only heal to {REGEN_LIMIT_PCT}% health.", MUTED))
+            reason = hud.rules.rests.refusal(hud.world, hud.sand)
+            if reason is not None:
+                lines.append((reason, LOSS))
         return lines
 
     @classmethod

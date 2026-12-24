@@ -19,6 +19,7 @@ from aog.ai.auto_attack_strategy import AutoAttackStrategy
 from aog.commands.base_command import BaseCommand
 from aog.commands.move_command import MoveCommand
 from aog.commands.pick_up_command import PickUpCommand
+from aog.commands.rest_command import RestCommand
 from aog.commands.take_stairs_command import TakeStairsCommand
 from aog.commands.use_ability_command import UseAbilityCommand
 from aog.commands.use_item_command import UseItemCommand
@@ -83,6 +84,13 @@ class PlayerController:
         if self.session.rewind():
             self.autopilot.path.clear()
 
+    def rest(self) -> None:
+        reason = self.rules.rests.refusal(self.world, self.session.timeline.sand)
+        if reason is not None:
+            self.flash(reason, GREY)
+        elif self.act(RestCommand()):
+            self.autopilot.path.clear()
+
     def hotbar_keys(self) -> tuple[str, ...]:
         """Numbered hotbar slots: abilities, then memorized spells, then the fire slot."""
         rules, player = self.rules, self.world.player
@@ -112,6 +120,8 @@ class PlayerController:
                 self.act(UseAbilityCommand(slot_id))
         elif slot_id == "rewind":
             self.rewind()
+        elif slot_id == "rest":
+            self.rest()
         elif slot_id == "peek":
             self.peek_toggle = not self.peek_toggle
         elif slot_id == "bag":
