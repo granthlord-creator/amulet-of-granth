@@ -263,6 +263,7 @@
   },
   {
     "key": "scroll_noise",
+    "harmful": true,
     "name": "Scroll of Noise",
     "kind": "scroll",
     "style": "scroll",
@@ -363,6 +364,7 @@
   },
   {
     "key": "potion_poison",
+    "harmful": true,
     "name": "Potion of Poison",
     "kind": "potion",
     "style": "potion",
@@ -372,6 +374,7 @@
   },
   {
     "key": "potion_sloth",
+    "harmful": true,
     "name": "Potion of Sloth",
     "kind": "potion",
     "style": "potion",

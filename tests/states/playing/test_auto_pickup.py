@@ -35,7 +35,7 @@ def session_for(kit, seed, settings):
     rng, bus = random.Random(1), EventBus()
     effects, impact = EffectsLayer(rng), ImpactTracker(rng)
     session = GameSession(kit.timeline(seed), bus, effects, impact, settings)
-    pickup = AutoPickup(session, bus, settings)
+    pickup = AutoPickup(session, settings)
     session.arrival_listeners.append(pickup.on_arrival)
     return session
 

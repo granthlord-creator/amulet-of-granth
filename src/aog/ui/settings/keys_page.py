@@ -24,6 +24,7 @@ from aog.settings.settings_store import SettingsStore
 from aog.ui.settings.base_settings_page import BaseSettingsPage, PageAction
 from aog.ui.settings.settings_page import DOWN_KEYS, LEFT_KEYS, RIGHT_KEYS, UP_KEYS
 from aog.ui.theme import UiTheme
+from aog.ui.theme.close_button import CloseButton
 from aog.ui.theme.constants import BODY, BRASS_LIGHT, GLASS_LIFT, MUTED, TIME
 
 WINDOW = pygame.Rect(70, 40, 1140, 640)
@@ -39,6 +40,7 @@ RESET, DONE = "Back to default keys", "Done"
 class KeysPage(BaseSettingsPage):
     def __init__(self, theme: UiTheme, sounds: InterfaceSounds, store: SettingsStore) -> None:
         self._theme = theme
+        self.window = WINDOW
         self._sounds = sounds
         self._store = store
         self._keys = store.settings.keys
@@ -130,6 +132,7 @@ class KeysPage(BaseSettingsPage):
     def draw(self, screen: pygame.Surface) -> None:
         text, caps = self._theme.text, self._theme.keys
         self._theme.frames.window(screen, WINDOW)
+        CloseButton.draw(screen, WINDOW)
         self._theme.headings.draw(screen, "Keys", WINDOW.centerx, WINDOW.y + 20, 34)
         for i, rect in enumerate(self.rects):
             chosen = i == self.selected

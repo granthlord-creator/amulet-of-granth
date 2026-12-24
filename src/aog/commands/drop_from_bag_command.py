@@ -40,9 +40,7 @@ class DropFromBagCommand(BaseCommand):
         if not inventory.is_valid(self.bag_index):
             return None
         key = inventory.cells[self.bag_index]
-        if key is None or not rules.loot.drop_near(
-            world, player.position.x, player.position.y, key
-        ):
+        if key is None or not rules.loot.leave(world, player.position.point, key):
             return None
         world.log(f"You drop the {rules.naming.name(world, key)}.")
         inventory.cells[self.bag_index] = None

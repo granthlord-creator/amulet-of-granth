@@ -18,6 +18,7 @@ from __future__ import annotations
 from aog.events.action_refused_event import ActionRefusedEvent
 from aog.events.attack_hit_event import AttackHitEvent
 from aog.events.attack_missed_event import AttackMissedEvent
+from aog.events.bomb_exploded_event import BombExplodedEvent
 from aog.events.cleave_swung_event import CleaveSwungEvent
 from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.echo_appeared_event import EchoAppearedEvent
@@ -58,6 +59,7 @@ __all__ = [
     "ActionRefusedEvent",
     "AttackHitEvent",
     "AttackMissedEvent",
+    "BombExplodedEvent",
     "CleaveSwungEvent",
     "DamageTickedEvent",
     "EchoAppearedEvent",

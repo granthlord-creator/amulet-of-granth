@@ -134,7 +134,9 @@ class GameSession:
 
     def rewind(self) -> bool:
         if not self.timeline.can_rewind():
-            if self.timeline.sand <= 0:
+            if not self.world.player.alive:
+                self.refuse("Death is final", GREY)
+            elif self.timeline.sand <= 0:
                 self.refuse("No sand left!", GREY)
             elif BossRules.fighting(self.world):
                 self.refuse("No rewinding in a boss fight", GREY)

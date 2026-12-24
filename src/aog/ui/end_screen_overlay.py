@@ -45,14 +45,16 @@ class EndScreenOverlay:
         self._window(screen, "You have fallen", LOSS, hud, broken=not hud.can_rewind)
         text, y = self._theme.text, WINDOW.y + 300
         if hud.can_rewind:
-            sands = f"{hud.sand} Sand{'s' * (hud.sand != 1)} left. This does not have to be true."
+            plural = "s" * (hud.sand != 1)
+            sands = f"Spend all your Sands to go back {hud.sand} turn{plural}."
             text.draw(screen, sands, (CENTER_X, y), TIME, center=True)
-            self._key_line(screen, "rewind", "Hold to rewind time", y + 40)
+            self._key_line(screen, "rewind", "Take back your death", y + 40)
             self._key_line(screen, "Enter", "Accept your fate", y + 76)
         else:
             boss = BossRules.opponent(hud.world)
-            reason = "The sands are spent" if boss is None else f"{boss.name} has won"
-            text.draw(screen, f"{reason}. Death is final.", (CENTER_X, y), MUTED, center=True)
+            reason = "Your Sands are spent. " if hud.sands_revive else ""
+            reason = reason if boss is None else f"{boss.name} has won. "
+            text.draw(screen, f"{reason}Death is final.", (CENTER_X, y), MUTED, center=True)
             self._key_line(screen, "Enter", "Begin again", y + 50)
 
     def draw_victory(self, screen: pygame.Surface, hud: HudState) -> None:

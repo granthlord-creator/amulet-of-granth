@@ -52,6 +52,7 @@ STATUS_LABELS = {
     "fleeing": ("FLEES!", GOLD),
     "fear": ("AFRAID!", GOLD),
     "shielded": ("BLOCKED", GREY),
+    "split": ("SPLITS!", GREEN),
     "drumming": ("DRUMS!", GOLD),
     "stolen": ("STOLEN!", RED),
     "sand_stolen": ("SAND STOLEN!", GOLD),

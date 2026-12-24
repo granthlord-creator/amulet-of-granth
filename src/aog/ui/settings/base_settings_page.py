@@ -29,6 +29,8 @@ class PageAction(Enum):
 
 
 class BaseSettingsPage(ABC):
+    window: pygame.Rect
+
     @abstractmethod
     def handle_event(self, event: pygame.event.Event) -> PageAction:
         """React to one event and say where to go next."""

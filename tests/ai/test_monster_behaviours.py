@@ -52,7 +52,9 @@ def gap(world, monster):
 
 def act(kit, world, monster):
     events = []
-    MonsterBrain(kit.rules.combat, kit.rules.spells, kit.rules.zones).act(world, monster, events)
+    rules = kit.rules
+    brain = MonsterBrain(rules.combat, rules.spells, rules.zones, rules.monsters)
+    brain.act(world, monster, events)
     return events
 
 
@@ -234,7 +236,11 @@ def test_every_turn_with_behaviours_rewinds_exactly(kit, seed):
         timeline.sand = 3
         before = WorldFingerprint.of(timeline.world)
         kit.step(timeline, "wait")
-        assert timeline.rewind()
+        if timeline.world.player.alive:
+            assert timeline.rewind()
+        else:
+            assert not timeline.can_rewind()
+            timeline.undo_turns(1)
         assert WorldFingerprint.of(timeline.world) == before
         kit.step(timeline, "wait")
 

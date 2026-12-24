@@ -25,6 +25,7 @@ from aog.ui.settings.keys_page import KeysPage
 from aog.ui.settings.setting_rows import SettingRows
 from aog.ui.settings.settings_page import SettingsPage
 from aog.ui.theme import UiTheme
+from aog.ui.theme.close_button import CloseButton
 
 
 class SettingsScreen:
@@ -45,7 +46,7 @@ class SettingsScreen:
 
     def handle_event(self, event: pygame.event.Event) -> bool:
         """Returns False when the screen should close."""
-        action = self.page.handle_event(event)
+        action = self.page.handle_event(CloseButton.as_escape(event, self.page.window))
         if action is PageAction.OPEN_KEYS:
             self._sounds.press()
             self.page = self.keys

@@ -51,7 +51,7 @@ def test_every_special_can_appear_on_every_later_floor(planner, kit):
 
 def test_depth_only_shifts_the_odds(planner):
     early, late = shares(planner, 5), shares(planner, 15)
-    assert early["deathadder"] == pytest.approx(0.16, abs=0.03)
+    assert early["deathadder"] == pytest.approx(0.13, abs=0.03)
     assert early["troll"] < 0.03 and early["hunter_pack"] < 0.04
     assert late["troll"] == pytest.approx(0.33, abs=0.03)
     assert max(late.values()) < 0.4

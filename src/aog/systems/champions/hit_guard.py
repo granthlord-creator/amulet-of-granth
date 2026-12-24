@@ -22,6 +22,7 @@ from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.champions.constants import AURA_PCT, AURA_RANGE, BOND_RANGE, WARDED_PCT
+from aog.systems.constants import SPIRIT_WARD, SPIRIT_WARD_PCT
 from aog.systems.death_system import DeathSystem
 from aog.systems.shield_rules import ShieldRules
 
@@ -46,6 +47,8 @@ class HitGuard:
         if self._sheltered(world, target):
             amount = max(1, amount * (100 - AURA_PCT) // 100)
             events.append(StatusAppliedEvent(target.eid, "sheltered", 0))
+        if SPIRIT_WARD in target.status.buffs:
+            amount = max(1, amount * (100 - SPIRIT_WARD_PCT) // 100)
         if ChampionRules.has(target, "bonded"):
             amount = self._share(world, attacker, target, amount, events)
         return amount

@@ -22,6 +22,7 @@ from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from aog.ui.settings.base_settings_page import BaseSettingsPage, PageAction
 from aog.ui.settings.setting_row import SettingRow
 from aog.ui.theme import UiTheme
+from aog.ui.theme.close_button import CloseButton
 from aog.ui.theme.constants import (
     BODY,
     BRASS_DARK,
@@ -126,6 +127,7 @@ class SettingsPage(BaseSettingsPage):
     def draw(self, screen: pygame.Surface) -> None:
         window, text = self.window, self._theme.text
         self._theme.frames.window(screen, window)
+        CloseButton.draw(screen, window)
         self._theme.headings.draw(screen, "Settings", window.centerx, window.y + 20, 34)
         for i, (row, rect) in enumerate(zip(self.rows, self.rects, strict=True)):
             if row.header:

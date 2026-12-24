@@ -46,12 +46,12 @@ class TimelineSerializer:
             timeline.owned_sand,
             choice.race_key,
             timeline.rewinds,
+            sands_revive=choice.sands_revive,
         )
 
     def restore(self, record: SaveRecord) -> Timeline:
-        timeline = self.new_timeline(
-            record.seed, CharacterChoice(record.class_key, record.race_key)
-        )
+        choice = CharacterChoice(record.class_key, record.race_key, record.sands_revive)
+        timeline = self.new_timeline(record.seed, choice)
         for action in record.actions:
             if action[0] == REWIND_TAG:
                 timeline.undo_turns(1)

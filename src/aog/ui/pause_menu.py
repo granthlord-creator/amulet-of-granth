@@ -22,6 +22,7 @@ from aog.rendering.constants import SCREEN_WIDTH
 from aog.ui.hud_state import HudState
 from aog.ui.menu_list import MenuList
 from aog.ui.theme import UiTheme
+from aog.ui.theme.close_button import CloseButton
 from aog.ui.theme.constants import LOSS, MUTED
 
 RESUME = "Resume"
@@ -44,6 +45,7 @@ class PauseMenu:
         world, text, x = hud.world, self._theme.text, WINDOW.centerx
         self._theme.frames.dim(screen, (6, 5, 12, 170))
         self._theme.frames.window(screen, WINDOW)
+        CloseButton.draw(screen, WINDOW)
         self._theme.headings.draw(screen, "Time stands still", x, WINDOW.y + 24, 34)
         self._theme.frames.divider(screen, WINDOW.x + 40, WINDOW.y + 74, WINDOW.w - 80)
         self.menu.draw(screen, x, WINDOW.y + 96, hud.clock)

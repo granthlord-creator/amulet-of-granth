@@ -37,7 +37,7 @@ class DropWornItemCommand(BaseCommand):
         if key is None:
             return None
         cost = rules.stats.move_time(player)
-        if not rules.loot.drop_near(world, player.position.x, player.position.y, key):
+        if not rules.loot.leave(world, player.position.point, key):
             return None
         player.equipment.slots.pop(self.slot)
         rules.stats.clamp_hp(player)

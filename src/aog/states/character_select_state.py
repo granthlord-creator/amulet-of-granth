@@ -20,15 +20,17 @@ import pygame
 from aog.app.app_services import AppServices
 from aog.content.character_choice import CharacterChoice
 from aog.input.constants import MENU_CONFIRM_KEYS
-from aog.rendering.constants import SCREEN_WIDTH
+from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from aog.states.base_game_state import BaseGameState
 from aog.states.game_state_machine import GameStateMachine
 from aog.states.state_factory_protocol import StateFactoryProtocol
 from aog.ui.character_preview_panel import CharacterPreviewPanel
+from aog.ui.theme.close_button import CloseButton
 from aog.ui.theme.constants import (
     BODY,
     BRASS_LIGHT,
     GLASS_EDGE,
+    LOSS,
     MUTED,
     SOURCE_COLORS,
 )
@@ -38,6 +40,14 @@ ROW = 44
 COLUMN_X = (20, 212)
 COLUMN_W = 180
 TITLES = (("Race", "race"), ("Class", "class"))
+DEATH_COLUMN = 2
+DEATH_Y = 604
+DEATH_NAMES = {"final": "Final death", "merciful": "Merciful"}
+DEATH_HINTS = {
+    "final": "Sands can't bring you back once you die.",
+    "merciful": "Dying costs all your Sands, not the run.",
+}
+SCREEN = pygame.Rect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT).inflate(-28, -28)
 PREVIEW = pygame.Rect(406, 84, 856, 572)
 BEGIN = pygame.Rect(SCREEN_WIDTH - 218, 666, 200, 40)
 HINT_Y = 674
@@ -59,18 +69,24 @@ class CharacterSelectState(BaseGameState):
         self._states = states
         self._seed = seed
         content = services.assets.content
-        self.lists: tuple[list[str], list[str]] = (list(content.races), list(content.classes))
-        self.selected = [0, 0]
+        self.lists: tuple[list[str], ...] = (
+            list(content.races),
+            list(content.classes),
+            list(DEATH_NAMES),
+        )
+        self.selected = [0, 0, 0]
         self.column = 0
         self._preview = CharacterPreviewPanel(services.theme, services.assets)
         self._clock = 0.0
 
     @property
     def choice(self) -> CharacterChoice:
-        races, classes = self.lists
-        return CharacterChoice(classes[self.selected[1]], races[self.selected[0]])
+        race, klass, death = (keys[i] for keys, i in zip(self.lists, self.selected))
+        return CharacterChoice(klass, race, death == "merciful")
 
     def _row_rect(self, column: int, index: int) -> pygame.Rect:
+        if column == DEATH_COLUMN:
+            return pygame.Rect(COLUMN_X[index], DEATH_Y, COLUMN_W, ROW - 6)
         return pygame.Rect(COLUMN_X[column], LIST_TOP + index * ROW, COLUMN_W, ROW - 6)
 
     def _hit(self, pos: tuple[int, int]) -> tuple[int, int] | None:
@@ -85,7 +101,7 @@ class CharacterSelectState(BaseGameState):
             self._machine.quit()
             return
         before = (self.column, *self.selected)
-        self._on_input(event)
+        self._on_input(CloseButton.as_escape(event, SCREEN))
         if (self.column, *self.selected) != before:
             self._services.sounds.move()
 
@@ -105,8 +121,10 @@ class CharacterSelectState(BaseGameState):
             self.selected[self.column] = (self.selected[self.column] - 1) % size
         elif key in (pygame.K_DOWN, pygame.K_s):
             self.selected[self.column] = (self.selected[self.column] + 1) % size
-        elif key in (pygame.K_LEFT, pygame.K_RIGHT, pygame.K_a, pygame.K_d, pygame.K_TAB):
-            self.column = 1 - self.column
+        elif key in (pygame.K_LEFT, pygame.K_a):
+            self.column = (self.column - 1) % len(self.lists)
+        elif key in (pygame.K_RIGHT, pygame.K_d, pygame.K_TAB):
+            self.column = (self.column + 1) % len(self.lists)
         elif key in MENU_CONFIRM_KEYS:
             self._confirm()
         elif key == pygame.K_ESCAPE:
@@ -127,10 +145,27 @@ class CharacterSelectState(BaseGameState):
         theme, mouse = self._services.theme, pygame.mouse.get_pos()
         theme.backdrop.draw(screen, self._clock, dial=False)
         theme.headings.draw(screen, self.title, SCREEN_WIDTH // 2, 24, 48)
-        for column in range(len(self.lists)):
+        for column in range(DEATH_COLUMN):
             self._draw_list(screen, column, mouse)
+        self._draw_death_choice(screen, mouse)
         self._preview.draw(screen, PREVIEW, self.choice)
         self._draw_hints(screen, mouse)
+        CloseButton.draw(screen, SCREEN)
+
+    def _draw_death_choice(self, screen: pygame.Surface, mouse: tuple[int, int]) -> None:
+        text, frames = self._services.theme.text, self._services.theme.frames
+        active, chosen = self.column == DEATH_COLUMN, self.selected[DEATH_COLUMN]
+        middle = (COLUMN_X[0] + COLUMN_X[1] + COLUMN_W) // 2
+        color = LOSS if active else MUTED
+        text.draw(screen, "Difficulty", (middle, DEATH_Y - 28), color, 26, center=True)
+        for index, key in enumerate(self.lists[DEATH_COLUMN]):
+            rect, picked = self._row_rect(DEATH_COLUMN, index), index == chosen
+            border = (LOSS if active else BRASS_LIGHT) if picked else GLASS_EDGE
+            frames.slot(screen, rect, border, picked or bool(rect.collidepoint(mouse)))
+            place = (rect.centerx, rect.y + 12)
+            text.draw(screen, DEATH_NAMES[key], place, LOSS if picked else BODY, center=True)
+        hint = DEATH_HINTS[self.lists[DEATH_COLUMN][chosen]]
+        text.draw(screen, hint, (middle, DEATH_Y + 46), MUTED, center=True)
 
     def _draw_list(self, screen: pygame.Surface, column: int, mouse: tuple[int, int]) -> None:
         theme, content = self._services.theme, self._services.assets.content

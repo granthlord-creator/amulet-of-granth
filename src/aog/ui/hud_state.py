@@ -40,6 +40,7 @@ class HudState:
     preview: FuturePreview | None = None
     rewinding: bool = False
     clock: float = 0.0
+    sands_revive: bool = False
 
     @property
     def peek_turns(self) -> int:

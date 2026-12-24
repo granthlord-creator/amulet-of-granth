@@ -18,6 +18,7 @@ from __future__ import annotations
 import pygame
 
 from aog.ui.theme import UiTheme
+from aog.ui.theme.close_button import CloseButton
 from aog.ui.theme.constants import BODY, BRASS_LIGHT, LOSS, MUTED, SAND, TIME
 
 WINDOW = pygame.Rect(90, 20, 1100, 680)
@@ -52,7 +53,7 @@ RULES = (
     ("book", SAND, "Read tomes to learn spells. Every level lets you raise one stat."),
     ("boot", SAND, "Mouse: click the floor or map to walk. Rest it on things to learn more."),
     ("cloak", SAND, "Closed eye: not noticed yet; orange is suspicious. Red tiles: a shot comes."),
-    ("heart", LOSS, "Death is final once your Sands are gone. It deletes your save."),
+    ("heart", LOSS, "Death ends the run and deletes your save, unless you chose Merciful."),
 )
 COLUMN_X = (WINDOW.x + 50, WINDOW.x + 580)
 TOP = WINDOW.y + 86
@@ -68,6 +69,7 @@ class HelpOverlay:
         text = self._theme.text
         self._theme.frames.dim(screen, (6, 5, 12, 200))
         self._theme.frames.window(screen, WINDOW)
+        CloseButton.draw(screen, WINDOW)
         self._theme.headings.draw(screen, "How to play", WINDOW.centerx, WINDOW.y + 24, 48)
         half = (len(ACTIONS) + 1) // 2
         for i, (keys, label) in enumerate(ACTIONS):
@@ -84,6 +86,6 @@ class HelpOverlay:
             self._theme.icons.draw(screen, icon, color, (COLUMN_X[0], row_y - 4))
             text.draw(screen, rule, (COLUMN_X[0] + 34, row_y), BODY)
         text.draw(
-            screen, "Press any key to close", (WINDOW.centerx, WINDOW.bottom - 34), MUTED,
+            screen, "Press any key or click to close", (WINDOW.centerx, WINDOW.bottom - 34), MUTED,
             center=True,
         )

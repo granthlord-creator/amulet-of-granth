@@ -8,7 +8,7 @@
   "modifier_count": 1,
   "brutal_floors": [2, 5, 8],
   "armored_floors": [3, 5, 8],
-  "never": ["hunter", "deathadder"],
+  "never": ["hunter", "deathadder", "slime"],
   "modifiers": [
     {"key": "brutal", "name": "Brutal", "min_floor": 2, "desc": "Its attacks deal more damage."},
     {"key": "hardy", "name": "Hardy", "min_floor": 2, "desc": "It has much more health.", "clashes": ["vampiric", "timeworn"], "barred": ["troll"]},

@@ -20,7 +20,7 @@ from dataclasses import dataclass
 
 from aog.content.character_choice import DEFAULT_RACE
 
-SAVE_VERSION = 19
+SAVE_VERSION = 20
 
 
 @dataclass(frozen=True, slots=True)
@@ -32,6 +32,7 @@ class SaveRecord:
     race_key: str = DEFAULT_RACE
     rewinds: int = 0
     version: int = SAVE_VERSION
+    sands_revive: bool = False
 
     def to_json(self) -> str:
         return json.dumps(
@@ -43,6 +44,7 @@ class SaveRecord:
                 "sand": self.sand,
                 "race": self.race_key,
                 "rewinds": self.rewinds,
+                "revive": self.sands_revive,
             }
         )
 
@@ -59,4 +61,5 @@ class SaveRecord:
             int(data["sand"]),
             str(data.get("race", DEFAULT_RACE)),
             int(data.get("rewinds", 0)),
+            sands_revive=bool(data.get("revive", False)),
         )

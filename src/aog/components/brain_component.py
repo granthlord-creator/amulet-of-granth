@@ -33,6 +33,8 @@ class BrainComponent:
     flanked: int = 0
     provoked: bool = False
     enraged: bool = False
+    flutter: int = 0
+    last_health: int = 0
 
     @property
     def is_calling(self) -> bool:

@@ -1,6 +1,6 @@
 # Enemy design
 
-The plan for enemy variety and elites. Steps 1 to 4 are built: the behaviours, the life before the fight, the new Dungeon monsters and packs, and Champions (see section 14 of [GAME_GUIDE.md](GAME_GUIDE.md)). The rest is not in the game yet.
+The plan for enemy variety and elites. Steps 1 to 4 and 6 are built: the behaviours, the life before the fight, the new Dungeon monsters and packs, and Champions (see section 14 of [GAME_GUIDE.md](GAME_GUIDE.md)). The rest is not in the game yet.
 
 - **Decided** means Kemal chose it.
 - *Proposal* means Claude suggested it. Change or cross out anything.
@@ -148,6 +148,7 @@ Beasts can't wear gear. They have swallowed it instead.
 3. **Done.** New Dungeon monsters (Shieldbearer, Pickpocket, Orc, Drummer, Troll) and packs
 4. **Done.** Champions with modifiers and powers
 5. New monsters for the other branches, together with their branch
-6. Legends and the time powers, once legendary items and monsters with gear exist
+6. **Done.** Cave Bat, Slime, Goblin Bomber, Goblin Shaman and Orc Chainman, for more variety in the Dungeon
+7. Legends and the time powers, once legendary items and monsters with gear exist
 
 **Decided:** all of it ships as one big enemy update.

@@ -82,6 +82,7 @@ from aog.ui.perk_pick_overlay import PerkPickOverlay
 from aog.ui.settings.settings_screen import SettingsScreen
 from aog.ui.spellbook.spellbook_view import SpellbookView
 from aog.ui.stat_pick_overlay import StatPickOverlay
+from aog.ui.theme.close_button import CloseButton
 
 
 class PlayingState(BaseGameState):
@@ -123,9 +124,8 @@ class PlayingState(BaseGameState):
         voices = [kind(bus, sounds) for kind in SOUND_FEEDBACK]
         self._feedback += voices
         item_voice = next(v for v in voices if isinstance(v, ItemSoundFeedback))
-        pickup = AutoPickup(self.session, bus, settings)
+        pickup = AutoPickup(self.session, settings)
         self.session.arrival_listeners.append(pickup.on_arrival)
-        self._feedback.append(pickup)
         self._music = MusicDirector(services.audio, FloorMusicSelector(timeline.rules.content))
         autopilot = AutoPilot(self.session, AutoExploreStrategy())
         self.session.floor_listeners.append(autopilot.reset)
@@ -236,6 +236,7 @@ class PlayingState(BaseGameState):
         if self._leaving is not None:
             return
         before, count = self.mode, self._services.sounds.count
+        event = CloseButton.as_escape(event, before.window)
         outcome = before.handle_event(event)
         self._screens.react(event, before, self.mode, count)
         if outcome is not None:

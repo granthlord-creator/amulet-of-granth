@@ -11,7 +11,23 @@ Every rule, formula and number in the game, taken from the current code and data
 ## 1. Basics
 
 - Fight down 15 floors of the Dungeon. You win by killing Old Grumhold on floor 15.
-- Death is permanent, but you can rewind if you still have Sand.
+- Death is permanent, unless you start the run as Merciful (see Difficulty).
+- Every window has an X in its top right corner. Clicking it does the same as Esc.
+
+### Difficulty
+
+You choose this next to your race and class. It is saved with the run and can't be changed later.
+
+| Difficulty | When you die |
+|---|---|
+| **Final death** (default) | The run is over, even if you still hold Sands. |
+| **Merciful** | You may spend all the Sands you hold (at least 1) to go back that many turns. |
+
+Dying in a boss fight is final on both.
+
+### Auto-explore and items
+
+Auto-explore and automatic pickup ignore items you dropped yourself, until you pick them up by hand. They also ignore Poison and Sloth potions and Noise scrolls once you know what they are. Alchemists still collect bad potions, because Distill turns them into Healing.
 - You see about 8 tiles. Walls, pillars and fog block sight.
 - Floors stay as you left them. All 15 are created when the run starts.
 
@@ -686,7 +702,7 @@ defense = base + 3 for every 6 floors
 | Monster | Health | Attack | Defense | Speed | Perception | XP | Element | Type | Special |
 |---|---|---|---|---|---|---|---|---|---|
 | Giant Rat | 6 | 2 to 4 | 0 | 11 | 20 | 3 | – | beast | – |
-| Goblin | 11 | 3 to 5 | 5 | 10 | 60 | 5 | – | – | – |
+| Goblin | 11 | 3 to 5 | 5 | 10 | 60 | 5 | – | goblin | – |
 | Ash Cultist | 14 | 5 to 7 | 5 | 9 | 60 | 8 | Fire | cultist | – |
 | Skeleton | 18 | 6 to 8 | 18 | 8 | 50 | 10 | – | undead | – |
 | Hunting Dog | 7 | 3 to 5 | 0 | 16 | 100 | 3 | – | beast | – |
@@ -694,16 +710,22 @@ defense = base + 3 for every 6 floors
 | The Hunter | 46 | 10 to 12 | 18 | 7 | 95 | 45 | – | – | bleed 1; swing 150% |
 | Rime Wolf | 12 | 4 to 6 | 5 | 14 | 90 | 1 | Frost | beast | – |
 | Frost Wraith | 18 | 5 to 7 | 12 | 10 | 80 | 1 | Frost | undead | – |
-| Goblin Archer | 8 | 2 to 4 | 0 | 10 | 75 | 5 | – | – | casts Goblin Arrow (75% a turn within 7 tiles) |
+| Goblin Archer | 8 | 2 to 4 | 0 | 10 | 75 | 5 | – | goblin | casts Goblin Arrow (75% a turn within 7 tiles) |
 | Bog Witch | 13 | 2 to 4 | 5 | 9 | 65 | 9 | – | – | casts Fetid Hands, Venom Bolt (55% a turn within 6 tiles) |
 | Cult Pyromancer | 14 | 3 to 5 | 5 | 9 | 65 | 11 | Fire | cultist | casts Firebolt (60% a turn within 7 tiles) |
 | Frost Shaman | 17 | 3 to 5 | 12 | 9 | 70 | 12 | Frost | – | casts Frost Nova, Frost Bolt (60% a turn within 6 tiles) |
 | Storm Caller | 19 | 4 to 6 | 12 | 10 | 75 | 15 | Storm | – | casts Chain Lightning, Spark (50% a turn within 7 tiles) |
-| Goblin Shieldbearer | 16 | 2 to 4 | 12 | 9 | 60 | 7 | – | – | shield |
-| Goblin Pickpocket | 10 | 2 to 4 | 0 | 13 (8 with loot) | 70 | 8 | – | – | steals |
+| Goblin Shieldbearer | 16 | 2 to 4 | 12 | 9 | 60 | 7 | – | goblin | shield |
+| Goblin Pickpocket | 10 | 2 to 4 | 0 | 13 (8 with loot) | 70 | 8 | – | goblin | steals |
 | Orc | 24 | 6 to 8 | 12 | 9 | 55 | 11 | – | – | – |
 | Orc Drummer | 16 | 2 to 4 | 5 | 9 | 60 | 12 | – | – | drums |
 | Troll | 46 | 7 to 9 | 16 | 7 | 45 | 40 | – | – | heals 3 a turn |
+| Cave Bat | 7 | 3 to 5 | 0 | 15 | 70 | 4 | – | beast | bites and flies off |
+| Slime | 17 | 3 to 5 | 0 | 7 | 35 | 8 | – | – | splits |
+| Small Slime | 7 | 2 to 4 | 0 | 9 | 35 | 4 | – | – | – |
+| Goblin Bomber | 10 | 3 to 5 | 0 | 10 | 70 | 8 | – | goblin | bombs |
+| Goblin Shaman | 12 | 2 to 4 | 0 | 9 | 65 | 10 | – | goblin | heals goblins |
+| Orc Chainman | 20 | 5 to 7 | 12 | 9 | 60 | 12 | – | – | casts Chain (every 7 turns within 4 tiles) |
 
 Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers, Rime Wolves and Frost Wraiths don't appear in the Dungeon. They wait for portals and later branches.
 
@@ -711,18 +733,26 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers, Rime Wolves and Fr
 
 | Behaviour | Monsters | What it does |
 |---|---|---|
-| **Rusher** | Skeleton, Ash Cultist, Deathadder, The Hunter, Orc, Troll | Comes straight at you |
-| **Shooter** | Goblin Archer, Bog Witch, Cult Pyromancer, Frost Shaman, Storm Caller | Comes no closer than 4 tiles. Within 3 tiles it steps back every second action, at most 4 times, and then stands its ground. The Frost Shaman never steps back |
+| **Rusher** | Skeleton, Ash Cultist, Deathadder, The Hunter, Orc, Orc Chainman, Troll | Comes straight at you |
+| **Shooter** | Goblin Archer, Goblin Bomber, Bog Witch, Cult Pyromancer, Frost Shaman, Storm Caller | Comes no closer than 4 tiles. Within 3 tiles it steps back every second action, at most 4 times, and then stands its ground. The Frost Shaman never steps back |
 | **Coward** | Goblin, Giant Rat | At 30% health or less it runs, once, for up to 10 actions. If it reaches a friend who hasn't noticed you, up to 2 of them come for you. Rats stay brave while three are together |
 | **Caller** | Hunting Dog, Rime Wolf | Warns for one action, then wakes everything within 8 tiles. Only calls when someone nearby is still unaware |
-| **Protector** | Goblin Shieldbearer | Stands in front of the nearest shooter or drummer. Its shield halves direct hits from its three front tiles |
+| **Protector** | Goblin Shieldbearer | Stands in front of the nearest shooter, drummer or shaman. Its shield halves direct hits from its three front tiles |
 | **Helper** | Orc Drummer | Raises its sticks for one action, then drums. Aware friends within 6 tiles move and strike 30% faster. Every beat also wakes sleepers within 5 tiles |
 | **Thief** | Goblin Pickpocket | A hit that hurts you also takes one random item from your bag, never worn gear. Then it runs for the stairs down |
+| **Flutterer** | Cave Bat | Bites, flies two steps away and comes back. With no room to fly, it stays and bites |
+| **Splitter** | Slime | On its action, if it lost 40% of its full health since its last one, it becomes two Small Slimes that share what health is left |
+| **Bomber** | Goblin Bomber | Every 5 turns, within 6 tiles, throws a bomb at your tile. It marks 3 x 3 tiles and explodes two turns later for 300% of the thrower's attack. Never throws one that would reach itself |
+| **Mender** | Goblin Shaman | Every 4 turns, heals the weakest goblin at 70% health or less within 5 tiles for 35%. If none needs it, shields the goblin nearest to you: 40% less damage from direct hits for 4 turns |
 
 - **Stopping a call:** kill, stun, freeze or frighten the caller during its warning. It doesn't try again. If you Vanish or take the stairs instead, it warns afresh the next time it sees you.
 - **Shields:** the plate drawn beside the monster shows the covered side. Next to you it turns only on its third action after you step around it. The shield does nothing against burning, poison and bleeding, or while its bearer is unaware, frozen or afraid.
 - **Stopping a drum:** kill, stun, freeze or frighten the drummer. The speed fades within 2 turns. Unlike a dog, it can start again.
 - **Thieves:** killing one always returns the item. If it reaches the stairs, it waits on the next floor with your item. On floor 14 it has nowhere to run and fights.
+- **Slimes:** a killing blow, many light hits, or fire all prevent the split. A split slime gives the same experience as a whole one.
+- **Bombs:** they hurt monsters as well, and Defense softens them. They explode even if the bomber is dead. Two steps straight away from the middle always get you out.
+- **Shamans:** they only help goblins who have noticed you, and only while you can see the shaman. Alone, a shaman walks up and fights.
+- **Chains:** the chain deals 2 damage and drags you up to 3 tiles towards the orc. Walls stop it.
 - **Trolls:** burning stops the healing, and so does a weapon with fire damage, for 3 turns. Poison, bleeding and other lingering damage lower it to 1 a turn.
 
 ### Champions
@@ -804,20 +834,20 @@ Floors favour variety over numbers. The early ones are small and mixed, and real
 
 | Floor | Monsters | First-draw chances of ordinary monsters |
 |---|---|---|
-| 1 | 8 | Giant Rat 45%, Goblin 36%, Goblin Archer 18% |
-| 2 | 9 | Giant Rat 40%, Goblin 40%, Goblin Archer 20% |
-| 3 | 11 | Giant Rat 33%, Goblin 44%, Goblin Archer 22% |
-| 4 | 14 | Giant Rat 30%, Goblin 40%, Goblin Archer 20%, Goblin Shieldbearer 10% |
-| 5 | 15 | Giant Rat 15%, Goblin 31%, Goblin Archer 15%, Goblin Shieldbearer 8%, Skeleton 23%, Bog Witch 8% |
-| 6 | 16 | Goblin 31%, Goblin Archer 15%, Goblin Shieldbearer 8%, Skeleton 23%, Orc 15%, Bog Witch 8% |
-| 7 | 18 | Goblin 23%, Goblin Archer 15%, Goblin Shieldbearer 8%, Skeleton 23%, Orc 23%, Bog Witch 8% |
-| 8 | 19 | Goblin 21%, Goblin Archer 14%, Goblin Shieldbearer 7%, Skeleton 29%, Orc 21%, Bog Witch 7% |
-| 9 | 21 | Goblin 14%, Goblin Archer 14%, Goblin Shieldbearer 7%, Skeleton 29%, Orc 29%, Bog Witch 7% |
-| 10 | 22 | Goblin 13%, Goblin Archer 13%, Goblin Shieldbearer 7%, Skeleton 27%, Orc 27%, Bog Witch 13% |
-| 11 | 25 | Goblin 7%, Goblin Archer 13%, Goblin Shieldbearer 7%, Skeleton 27%, Orc 33%, Bog Witch 13% |
-| 12 | 25 | Goblin Archer 13%, Goblin Shieldbearer 7%, Skeleton 33%, Orc 33%, Bog Witch 13% |
-| 13 | 26 | Goblin Archer 13%, Goblin Shieldbearer 7%, Skeleton 33%, Orc 33%, Bog Witch 13% |
-| 14 | 29 | Goblin Archer 13%, Goblin Shieldbearer 7%, Skeleton 33%, Orc 33%, Bog Witch 13% |
+| 1 | 8 | Giant Rat 33%, Goblin 33%, Goblin Archer 17%, Cave Bat 17% |
+| 2 | 9 | Giant Rat 29%, Goblin 29%, Goblin Archer 14%, Cave Bat 14%, Slime 14% |
+| 3 | 11 | Giant Rat 21%, Goblin 29%, Goblin Archer 14%, Cave Bat 14%, Slime 14%, Goblin Bomber 7% |
+| 4 | 14 | Giant Rat 19%, Goblin 25%, Goblin Archer 12%, Goblin Shieldbearer 6%, Cave Bat 12%, Slime 12%, Goblin Bomber 6%, Goblin Shaman 6% |
+| 5 | 15 | Giant Rat 11%, Goblin 21%, Goblin Archer 11%, Goblin Shieldbearer 5%, Skeleton 16%, Bog Witch 5%, Cave Bat 11%, Slime 11%, Goblin Bomber 5%, Goblin Shaman 5% |
+| 6 | 16 | Goblin 20%, Goblin Archer 10%, Goblin Shieldbearer 5%, Skeleton 15%, Orc 10%, Bog Witch 5%, Cave Bat 10%, Slime 10%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 5% |
+| 7 | 18 | Goblin 14%, Goblin Archer 10%, Goblin Shieldbearer 5%, Skeleton 14%, Orc 14%, Bog Witch 5%, Cave Bat 10%, Slime 10%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 10% |
+| 8 | 19 | Goblin 14%, Goblin Archer 9%, Goblin Shieldbearer 5%, Skeleton 18%, Orc 14%, Bog Witch 5%, Cave Bat 9%, Slime 9%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 9% |
+| 9 | 21 | Goblin 9%, Goblin Archer 9%, Goblin Shieldbearer 5%, Skeleton 18%, Orc 18%, Bog Witch 5%, Cave Bat 9%, Slime 9%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 9% |
+| 10 | 22 | Goblin 9%, Goblin Archer 9%, Goblin Shieldbearer 5%, Skeleton 18%, Orc 18%, Bog Witch 9%, Cave Bat 5%, Slime 9%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 9% |
+| 11 | 25 | Goblin 5%, Goblin Archer 10%, Goblin Shieldbearer 5%, Skeleton 19%, Orc 24%, Bog Witch 10%, Cave Bat 5%, Slime 5%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 10% |
+| 12 | 25 | Goblin Archer 10%, Goblin Shieldbearer 5%, Skeleton 24%, Orc 24%, Bog Witch 10%, Cave Bat 5%, Slime 5%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 10% |
+| 13 | 26 | Goblin Archer 10%, Goblin Shieldbearer 5%, Skeleton 24%, Orc 24%, Bog Witch 10%, Cave Bat 5%, Slime 5%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 10% |
+| 14 | 29 | Goblin Archer 10%, Goblin Shieldbearer 5%, Skeleton 24%, Orc 24%, Bog Witch 10%, Cave Bat 5%, Slime 5%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 10% |
 | 15 | Old Grumhold, alone in his hall | – |
 
 **No run repeats.** Every ordinary kind arrives on its usual floor, one floor earlier or one later, decided once per run.
@@ -826,19 +856,20 @@ Floors favour variety over numbers. The early ones are small and mixed, and real
 
 | Special | Floor 2 | Floor 5 | Floor 8 | Floor 12 | Floor 14 |
 |---|---|---|---|---|---|
-| Goblin Pickpocket | 12% | 16% | 19% | 22% | 24% |
-| Dog pack | 8% | 16% | 19% | 22% | 24% |
-| Goblin patrol | 8% | 16% | 19% | 22% | 24% |
-| Deathadder | never | 16% | 19% | 22% | 24% |
-| Orc warband | never | 6% | 19% | 22% | 24% |
-| Hunter with 2 dogs | never | 2% | 9% | 18% | 20% |
-| Troll | never | 1% | 3% | 28% | 31% |
+| Goblin Pickpocket | 12% | 13% | 17% | 19% | 21% |
+| Dog pack | 7% | 13% | 16% | 19% | 22% |
+| Goblin patrol | 7% | 13% | 17% | 19% | 22% |
+| Shaman band | 4% | 13% | 16% | 20% | 21% |
+| Deathadder | never | 13% | 16% | 19% | 22% |
+| Orc warband | never | 5% | 16% | 19% | 22% |
+| Hunter with 2 dogs | never | 1% | 8% | 16% | 19% |
+| Troll | never | 1% | 3% | 25% | 29% |
 
 The last four never appear on floors 1 to 4.
 
 - **Monster count:** the number in the table, times 0.9 to 1.15 by floor size. Special monsters and guards of set-piece rooms count towards it.
 - **Variety:** each monster already on the floor makes its kind less likely to be drawn again.
-- **Packs:** a dog pack is 3 dogs. A goblin patrol is a Shieldbearer and 2 archers. An orc warband is a Drummer with 2 orcs, or 3 in a large one, which gets more likely below floor 7.
+- **Packs:** a dog pack is 3 dogs. A goblin patrol is a Shieldbearer and 2 archers. A shaman band is a Shaman, 2 goblins and a Shieldbearer. An orc warband is a Drummer with 2 orcs, or 3 in a large one, which gets more likely below floor 7.
 - **Placement:** monsters start at least 12 steps from where you arrive.
 - **On the ground:** 2 pieces of gear and 3 consumables per floor, plus a 60% chance for each treasure spot in set-piece rooms.
 - **From monsters:** 6.5% chance of gear, otherwise 10.5% chance of a consumable.

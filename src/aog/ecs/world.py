@@ -59,6 +59,7 @@ class World:
         self.fog = FogField()
         self.entities: list[Entity] = [player]
         self.floor_items: dict[Point, str] = {}
+        self.left_behind: set[tuple[int, Point]] = set()
         self.projectiles: list[Projectile] = []
         self.zones: list[GroundZone] = []
         self.next_effect_id = 1

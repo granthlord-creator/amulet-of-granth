@@ -155,11 +155,16 @@ class Timeline:
     def can_rewind(self) -> bool:
         if not self._undoable:
             return False
+        if not self.world.player.alive:
+            return self.choice.sands_revive and self.sand > 0
         return self.sand > 0 or self._is_free_rewind(self.rewinds + 1)
 
     def rewind(self, turns: int = 1) -> bool:
         if not self.can_rewind():
             return False
+        if not self.world.player.alive:
+            self._revive()
+            return True
         cost = 0
         count = 0
         while count < min(turns, self.undoable_turns()):
@@ -174,6 +179,13 @@ class Timeline:
         self.owned_sand = min(self.max_sand, self.owned_sand - cost + refund)
         self.rewinds += count
         return True
+
+    def _revive(self) -> None:
+        """Undo a death: one turn back per Sand, and every Sand is spent."""
+        turns = min(self.sand, self.undoable_turns())
+        self.undo_turns(turns)
+        self.sand = 0
+        self.rewinds += turns
 
     def undo_turns(self, count: int) -> None:
         """Take back turns for free and record them for the Echo; loading a save uses this too."""

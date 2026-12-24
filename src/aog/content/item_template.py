@@ -72,6 +72,7 @@ class ItemTemplate:
     spell_power: int = 0
     fists: int = 0
     mana: int = 0
+    harmful: bool = False
 
     @property
     def consumable(self) -> bool:

@@ -18,7 +18,7 @@ from __future__ import annotations
 from aog.ai.behaviours.base_behaviour import BaseBehaviour
 from aog.ai.behaviours.constants import GUARD_RANGE, TURN_ACTIONS
 from aog.ai.path_finder import PathFinder
-from aog.content.constants import HELPER, SHOOTER
+from aog.content.constants import HELPER, MENDER, SHOOTER
 from aog.core.base_event import BaseEvent
 from aog.core.directions import in_front, toward
 from aog.core.types import Point
@@ -64,7 +64,7 @@ class ProtectorBehaviour(BaseBehaviour):
             if m is not monster
             and m.monster is not None
             and m.awareness.aware
-            and {SHOOTER, HELPER} & set(world.content.monsters[m.monster.kind].behaviours)
+            and {SHOOTER, HELPER, MENDER} & set(world.content.monsters[m.monster.kind].behaviours)
             and m.position.distance_to(monster.position) <= GUARD_RANGE
         ]
         if not friends:

@@ -23,6 +23,7 @@ from aog.ui.constants import LARGE_MAP_PLATE
 from aog.ui.map_layout import MapLayout
 from aog.ui.minimap_panel import MinimapPanel
 from aog.ui.theme import UiTheme
+from aog.ui.theme.close_button import CloseButton
 from aog.ui.theme.constants import BODY, MUTED
 
 HINT = "Click to walk there"
@@ -50,6 +51,7 @@ class LargeMapOverlay:
         title = f"Floor {world.floor}: {world.floor_state.name}"
         self._theme.headings.draw(screen, title, plate.centerx, plate.y - 44, 34)
         self._panel.draw(screen, world, explored, revision, senses_items)
+        CloseButton.draw(screen, plate)
         y = plate.bottom + 12
         text.draw(screen, HINT, (plate.x + 4, y + 5), MUTED)
         used = self._theme.keys.width("map")

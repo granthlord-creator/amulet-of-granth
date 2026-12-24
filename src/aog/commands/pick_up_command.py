@@ -47,6 +47,7 @@ class PickUpCommand(BaseCommand):
             return None
         if left is None:
             del world.floor_items[point]
+            world.left_behind.discard((world.floor, point))
         else:
             world.floor_items[point] = left
         events.append(ItemPickedUpEvent(player.eid, key))

@@ -17,26 +17,47 @@ from __future__ import annotations
 
 from aog.ai.base_monster_ai import BaseMonsterAi
 from aog.ai.behaviours.base_behaviour import BaseBehaviour
+from aog.ai.behaviours.bomber_behaviour import BomberBehaviour
 from aog.ai.behaviours.caller_behaviour import CallerBehaviour
 from aog.ai.behaviours.coward_behaviour import CowardBehaviour
+from aog.ai.behaviours.flutter_behaviour import FlutterBehaviour
 from aog.ai.behaviours.helper_behaviour import HelperBehaviour
+from aog.ai.behaviours.mender_behaviour import MenderBehaviour
 from aog.ai.behaviours.protector_behaviour import ProtectorBehaviour
 from aog.ai.behaviours.shooter_behaviour import ShooterBehaviour
+from aog.ai.behaviours.splitter_behaviour import SplitterBehaviour
 from aog.ai.behaviours.thief_behaviour import ThiefBehaviour
 from aog.ai.behaviours.troll_king_behaviour import TrollKingBehaviour
 from aog.ai.chase_ai import ChaseAi
 from aog.ai.monster_caster_protocol import MonsterCasterProtocol
-from aog.content.constants import CALLER, COWARD, HELPER, PROTECTOR, SHOOTER, THIEF, TROLL_KING
+from aog.content.constants import (
+    BOMBER,
+    CALLER,
+    COWARD,
+    FLUTTER,
+    HELPER,
+    MENDER,
+    PROTECTOR,
+    SHOOTER,
+    SPLITTER,
+    THIEF,
+    TROLL_KING,
+)
 from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
+from aog.factories.monster_factory import MonsterFactory
 from aog.systems.combat_system import CombatSystem
 from aog.systems.zones.zone_system import ZoneSystem
 
 
 class MonsterBrain(BaseMonsterAi):
     def __init__(
-        self, combat: CombatSystem, caster: MonsterCasterProtocol, zones: ZoneSystem
+        self,
+        combat: CombatSystem,
+        caster: MonsterCasterProtocol,
+        zones: ZoneSystem,
+        monsters: MonsterFactory,
     ) -> None:
         self._chase = ChaseAi(combat, caster)
         self._behaviours: dict[str, BaseBehaviour] = {
@@ -47,6 +68,10 @@ class MonsterBrain(BaseMonsterAi):
             HELPER: HelperBehaviour(),
             THIEF: ThiefBehaviour(combat),
             TROLL_KING: TrollKingBehaviour(zones),
+            FLUTTER: FlutterBehaviour(combat),
+            SPLITTER: SplitterBehaviour(monsters),
+            BOMBER: BomberBehaviour(zones),
+            MENDER: MenderBehaviour(),
         }
 
     def act(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:

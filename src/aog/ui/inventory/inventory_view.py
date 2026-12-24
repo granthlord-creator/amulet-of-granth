@@ -29,6 +29,7 @@ from aog.ui.inventory.inventory_gear_panel import PORTRAIT, InventoryGearPanel
 from aog.ui.inventory.inventory_stats_panel import InventoryStatsPanel
 from aog.ui.item_describer import ItemDescriber
 from aog.ui.theme import UiTheme
+from aog.ui.theme.close_button import CloseButton
 from aog.ui.theme.constants import BRASS_DARK, OUTLINE, UNIT
 from aog.ui.tooltip import Tooltip
 from aog.ui.trait_lines import TraitLines
@@ -65,6 +66,7 @@ class InventoryView:
     ) -> None:
         self._theme.frames.dim(screen, (6, 5, 12, 170))
         self._theme.frames.window(screen, PANEL)
+        CloseButton.draw(screen, PANEL)
         for x in DIVIDERS_X:
             screen.fill(OUTLINE, (x, PANEL.y + 24, UNIT, PANEL.h - 48))
             screen.fill(BRASS_DARK, (x + UNIT, PANEL.y + 24, UNIT, PANEL.h - 48))

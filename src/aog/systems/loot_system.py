@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 from aog.content.content_registry import ContentRegistry
+from aog.core.types import Point
 from aog.ecs.base_system import BaseSystem
 from aog.ecs.world import World
 from aog.factories.loot_factory import LootFactory
@@ -26,7 +27,18 @@ class LootSystem(BaseSystem):
         super().__init__(content)
         self.factory = factory
 
-    def drop_near(self, world: World, x: int, y: int, key: str, reach: int = 2) -> bool:
+    def leave(self, world: World, point: Point, key: str) -> bool:
+        """The hero puts an item down on purpose, so nothing picks it up again by itself."""
+        spot = self.drop_near(world, *point, key)
+        if spot is None:
+            return False
+        world.left_behind.add((world.floor, spot))
+        return True
+
+    def drop_near(
+        self, world: World, x: int, y: int, key: str, reach: int = 2
+    ) -> Point | None:
+        """Put an item on the nearest free tile and return that tile."""
         game_map = world.game_map
         for radius in range(0, reach + 1):
             for dy in range(-radius, radius + 1):
@@ -39,5 +51,5 @@ class LootSystem(BaseSystem):
                         and not game_map.is_stairs(tx, ty)
                     ):
                         world.floor_items[(tx, ty)] = key
-                        return True
-        return False
+                        return tx, ty
+        return None

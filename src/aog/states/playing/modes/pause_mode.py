@@ -20,10 +20,12 @@ import pygame
 from aog.states.playing.modes.base_play_mode import BasePlayMode
 from aog.states.playing.play_outcome import PlayOutcome
 from aog.states.playing.player_controller import PlayerController
-from aog.ui.pause_menu import HELP, QUIT, SETTINGS, TITLE, PauseMenu
+from aog.ui.pause_menu import HELP, QUIT, SETTINGS, TITLE, WINDOW, PauseMenu
 
 
 class PauseMode(BasePlayMode):
+    window = WINDOW
+
     def __init__(self, controller: PlayerController, pause: PauseMenu) -> None:
         self._controller = controller
         self._pause = pause

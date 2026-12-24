@@ -22,6 +22,7 @@ from aog.content.constants import ARGUING, PATROLLING, RESIST_NAMES, SLEEPING, W
 from aog.ecs.world import World
 from aog.rendering.camera import Camera
 from aog.rendering.constants import CHAMPION_BLUE, TILE
+from aog.systems.constants import SPIRIT_WARD, SPIRIT_WARD_PCT
 from aog.systems.defense_rules import DefenseRules
 from aog.systems.game_rules import GameRules
 from aog.ui.inventory.gear_comparison import GearComparison
@@ -99,6 +100,8 @@ class HoverInspector:
         ]
         if template.element in RESIST_NAMES:
             lines.append((f"Half of each blow is {RESIST_NAMES[template.element]}", LOSS))
+        if SPIRIT_WARD in monster.status.buffs:
+            lines.append((f"Shielded: takes {SPIRIT_WARD_PCT}% less from direct hits", LOSS))
         if champion is not None:
             book = rules.content.champions
             traits = [book.trait(key) for key in (*champion.modifiers, champion.power)]

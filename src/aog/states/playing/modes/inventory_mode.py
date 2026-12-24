@@ -20,10 +20,13 @@ import pygame
 from aog.states.playing.modes.base_play_mode import BasePlayMode
 from aog.states.playing.play_outcome import PlayOutcome
 from aog.states.playing.player_controller import PlayerController
+from aog.ui.inventory.constants import PANEL
 from aog.ui.inventory.inventory_controller import InventoryController
 
 
 class InventoryMode(BasePlayMode):
+    window = PANEL
+
     def __init__(self, controller: PlayerController, inventory: InventoryController) -> None:
         self._controller = controller
         self._inventory = inventory

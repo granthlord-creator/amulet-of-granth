@@ -25,6 +25,7 @@ from aog.ui.keywords import ExplainedTooltip
 from aog.ui.power_looks import PowerLooks
 from aog.ui.spellbook.spellbook_layout import PANEL, SpellbookLayout, SpellbookRow
 from aog.ui.theme import UiTheme
+from aog.ui.theme.close_button import CloseButton
 from aog.ui.theme.constants import BODY, BRASS_LIGHT, FAINT, GLASS_LIFT, LOSS, MANA_TEXT, MUTED
 
 DETAIL_Y = PANEL.bottom - 96
@@ -53,6 +54,7 @@ class SpellbookView:
         text = self._theme.text
         self._theme.frames.dim(screen, (6, 5, 12, 170))
         self._theme.frames.window(screen, PANEL)
+        CloseButton.draw(screen, PANEL)
         self._theme.headings.draw(screen, "Spellbook", PANEL.centerx, PANEL.y + 14, 34)
         count = f"On the hotbar: {len(book.memorized)} of {MAX_MEMORIZED}"
         full = len(book.memorized) >= MAX_MEMORIZED

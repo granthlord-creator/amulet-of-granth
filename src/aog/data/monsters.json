@@ -16,6 +16,9 @@
   },
   {
     "key": "goblin",
+    "tags": [
+      "goblin"
+    ],
     "name": "Goblin",
     "hp": 9,
     "attack": 4,
@@ -124,6 +127,9 @@
   },
   {
     "key": "goblin_archer",
+    "tags": [
+      "goblin"
+    ],
     "name": "Goblin Archer",
     "hp": 7,
     "attack": 2,
@@ -207,6 +213,9 @@
   },
   {
     "key": "goblin_shieldbearer",
+    "tags": [
+      "goblin"
+    ],
     "name": "Goblin Shieldbearer",
     "hp": 13,
     "attack": 3,
@@ -221,6 +230,9 @@
   },
   {
     "key": "goblin_pickpocket",
+    "tags": [
+      "goblin"
+    ],
     "name": "Goblin Pickpocket",
     "hp": 8,
     "attack": 2,
@@ -301,5 +313,145 @@
     "attack_time": 150,
     "desc": "The Troll King. He heals every turn unless he burns.",
     "xp": 200
+  },
+  {
+    "key": "cave_bat",
+    "name": "Cave Bat",
+    "hp": 6,
+    "attack": 4,
+    "defense": 0,
+    "blood": [
+      170,
+      30,
+      30
+    ],
+    "perception": 70,
+    "behaviours": [
+      "flutter"
+    ],
+    "speed": 15,
+    "xp": 4,
+    "tags": [
+      "beast"
+    ],
+    "desc": "Bites and flies out of reach. Let it come back to you.",
+    "pastimes": [
+      "guarding",
+      "sleeping",
+      "patrolling",
+      "working"
+    ]
+  },
+  {
+    "key": "slime",
+    "name": "Slime",
+    "hp": 14,
+    "attack": 4,
+    "defense": 0,
+    "blood": [
+      110,
+      200,
+      90
+    ],
+    "perception": 35,
+    "behaviours": [
+      "splitter"
+    ],
+    "speed": 7,
+    "xp": 8,
+    "desc": "A heavy blow splits it in two, unless it burns.",
+    "pastimes": [
+      "guarding",
+      "sleeping",
+      "patrolling",
+      "working"
+    ]
+  },
+  {
+    "key": "small_slime",
+    "name": "Small Slime",
+    "hp": 6,
+    "attack": 2,
+    "defense": 0,
+    "blood": [
+      110,
+      200,
+      90
+    ],
+    "perception": 35,
+    "speed": 9,
+    "xp": 4,
+    "desc": "Half of a bigger slime.",
+    "pastimes": [
+      "guarding",
+      "sleeping",
+      "patrolling",
+      "working"
+    ]
+  },
+  {
+    "key": "goblin_bomber",
+    "name": "Goblin Bomber",
+    "hp": 8,
+    "attack": 4,
+    "defense": 0,
+    "blood": [
+      60,
+      160,
+      40
+    ],
+    "perception": 70,
+    "behaviours": [
+      "bomber",
+      "shooter"
+    ],
+    "xp": 8,
+    "tags": [
+      "goblin"
+    ],
+    "desc": "Throws bombs that explode two turns later. They hurt its friends too."
+  },
+  {
+    "key": "goblin_shaman",
+    "name": "Goblin Shaman",
+    "hp": 10,
+    "attack": 3,
+    "defense": 0,
+    "blood": [
+      60,
+      160,
+      40
+    ],
+    "perception": 65,
+    "behaviours": [
+      "mender"
+    ],
+    "speed": 9,
+    "xp": 10,
+    "tags": [
+      "goblin"
+    ],
+    "desc": "Heals and shields other goblins. Weak on its own."
+  },
+  {
+    "key": "orc_chainman",
+    "name": "Orc Chainman",
+    "hp": 17,
+    "attack": 6,
+    "defense": 12,
+    "blood": [
+      70,
+      110,
+      40
+    ],
+    "perception": 60,
+    "speed": 9,
+    "xp": 12,
+    "spells": [
+      "orc_chain"
+    ],
+    "cast_range": 4,
+    "cast_chance": 100,
+    "desc": "Throws a chain and drags you to him."
   }
 ]

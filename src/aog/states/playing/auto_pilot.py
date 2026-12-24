@@ -106,7 +106,8 @@ class AutoPilot:
         session = self._session
         world = session.world
         seen = session.exploration.seen_items(world.floor)
-        decision = self._strategy.decide(world, session.explored, seen)
+        ignored = seen | session.rules.interest.unwanted(world)
+        decision = self._strategy.decide(world, session.explored, ignored)
         if decision.is_stop:
             self.exploring = False
             message = STOP_MESSAGES.get(decision.stop_reason)

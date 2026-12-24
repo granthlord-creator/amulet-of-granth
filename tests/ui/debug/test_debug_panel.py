@@ -111,6 +111,7 @@ def test_toggles_send_flag_commands(setup):
 
 def test_spawn_selected_monster_at_tile_and_ring(setup):
     panel, ctx, host = setup
+    ctx.retained["text:spawn.kind.filter"] = "goblin"
     click(panel, ctx, host, "list:spawn.kind:goblin")
     assert ctx.retained["list:spawn.kind.selected"] == "goblin"
     click(panel, ctx, host, "button:Spawn at tile")

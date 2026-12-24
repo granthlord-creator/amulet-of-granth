@@ -2282,5 +2282,38 @@
     "power": 4
    }
   ]
+ },
+ {
+  "key": "orc_chain",
+  "name": "Chain",
+  "schools": [
+   "earth"
+  ],
+  "delivery": "projectile",
+  "shape": "single",
+  "desc": "A hooked chain that drags its target closer.",
+  "glyph": "CH",
+  "tier": 1,
+  "color": [
+   185,
+   190,
+   200
+  ],
+  "cooldown": 7,
+  "range": 5,
+  "speed": 8,
+  "style": "beam",
+  "monster_only": true,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 2
+   },
+   {
+    "type": "pull",
+    "distance": 3,
+    "from": "caster"
+   }
+  ]
  }
 ]

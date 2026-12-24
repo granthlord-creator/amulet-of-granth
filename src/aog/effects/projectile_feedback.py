@@ -21,6 +21,7 @@ from aog.effects.color_math import dimmed
 from aog.effects.constants import FLASH_SHARE, SPARK
 from aog.effects.feedback_context import FeedbackContext
 from aog.effects.particle_styles import EMBER, MAGIC, SMOKE, SPARK_STREAK
+from aog.events.bomb_exploded_event import BombExplodedEvent
 from aog.events.projectile_impacted_event import ProjectileImpactedEvent
 from aog.events.zone_created_event import ZoneCreatedEvent
 from aog.rendering.camera import Camera
@@ -39,6 +40,7 @@ class ProjectileFeedback:
         self.subscriptions = [
             bus.subscribe(ProjectileImpactedEvent, self.on_impact),
             bus.subscribe(ZoneCreatedEvent, self.on_zone),
+            bus.subscribe(BombExplodedEvent, self.on_bomb),
         ]
 
     def on_impact(self, event: ProjectileImpactedEvent) -> None:
@@ -64,31 +66,32 @@ class ProjectileFeedback:
             )
         light = dimmed(event.color, FLASH_SHARE)
         if spell.burst:
-            self._blast(event, spell.burst, light)
+            self._blast(event.x, event.y, spell.burst, event.color)
         else:
             fx.flash(cx, cy, light, 4.0, 0.3)
 
-    def _blast(self, event: ProjectileImpactedEvent, burst: int, light: Color) -> None:
+    def on_bomb(self, event: BombExplodedEvent) -> None:
+        self._blast(event.x, event.y, event.radius, event.color)
+
+    def _blast(self, tile_x: int, tile_y: int, burst: int, color: Color) -> None:
         """Flames on every tile of the explosion, a ring, smoke and a bright flash."""
         fx, world = self._c.effects, self._c.source.world
-        styles = self._c.styles.of(event.color) or (MAGIC,)
-        for x in range(event.x - burst, event.x + burst + 1):
-            for y in range(event.y - burst, event.y + burst + 1):
+        styles = self._c.styles.of(color) or (EMBER,)
+        for x in range(tile_x - burst, tile_x + burst + 1):
+            for y in range(tile_y - burst, tile_y + burst + 1):
                 if not world.game_map.in_bounds(x, y) or not world.visible[x, y]:
                     continue
                 cx, cy = Camera.tile_center(x, y)
                 for style in styles:
                     count = BLAST_PARTICLES // len(styles)
                     fx.burst(
-                        cx, cy, event.color, count, 120, size=4, life=0.8, style=style, spread=15
+                        cx, cy, color, count, 120, size=4, life=0.8, style=style, spread=15
                     )
                 if EMBER in styles:
-                    fx.burst(
-                        cx, cy, event.color, 2, 60, size=5, life=1.3, style=SMOKE, spread=15
-                    )
-        cx, cy = Camera.tile_center(event.x, event.y)
+                    fx.burst(cx, cy, color, 2, 60, size=5, life=1.3, style=SMOKE, spread=15)
+        cx, cy = Camera.tile_center(tile_x, tile_y)
         fx.ring(cx, cy, 0.3)
-        fx.flash(cx, cy, light, burst + 5.0, 0.55)
+        fx.flash(cx, cy, dimmed(color, FLASH_SHARE), burst + 5.0, 0.55)
         self._c.impact.at_least_shake(BLAST_SHAKE)
 
     def on_zone(self, event: ZoneCreatedEvent) -> None:

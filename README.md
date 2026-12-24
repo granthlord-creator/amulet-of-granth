@@ -22,7 +22,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 | Move | Arrow keys, WASD (Q E Z C diagonals), numpad, or vi keys | Click where you want to go |
 | Attack | Walk into a monster | Click a monster next to you |
 | **Auto-attack** the nearest enemy (walks to it, then hits); with a bow it aims | Space | |
-| **Auto-explore** (stops when it spots an enemy or reaches an item) | O | |
+| **Auto-explore** (stops when it spots an enemy or reaches an item; skips items you dropped and known bad potions and scrolls) | O | |
 | Wait a turn | . or numpad 5 | Click yourself |
 | Pick up the item you're standing on | G | Click yourself |
 | Character sheet and bag | I | Click the bag on the hotbar |
@@ -73,7 +73,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Enemies think differently.** Archers and casters keep their distance, hurt goblins and rats run for help, and hunting dogs bark to wake the floor unless you stop them during their warning.
 
-**Packs are puzzles.** Shieldbearers guard goblin archers, so step around the shield. Orc Drummers speed up their warband until you silence them. Pickpockets run off with your things, and trolls heal until you burn them.
+**Packs are puzzles.** Shieldbearers guard goblin archers, so step around the shield. Orc Drummers speed up their warband until you silence them. Pickpockets run off with your things, and trolls heal until you burn them. Slimes split under heavy blows, bombers blow up their own friends, and shamans keep goblins alive until you reach them.
 
 **Champions glow blue.** From floor 2, one monster per floor can carry a modifier and a power, such as an Armored Vampiric Orc. Some steal your Sands, and some take back their own death. They always leave better gear.
 
@@ -83,7 +83,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **It's meant to be hard.** You have little health, and good armor makes a real difference. Items are scarce.
 
-**Death is permanent.** You can save and quit at any time, but dying deletes your save. If you fall and still have sand left, hold **R** to rewind and undo your mistake.
+**Death is permanent.** You can save and quit at any time, but dying deletes your save. If you start a run as **Merciful**, you can press **R** after falling to spend all your Sands and go back that many turns. Boss fights are always final.
 
 ## What's in this prototype
 

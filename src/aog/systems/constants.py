@@ -121,11 +121,14 @@ MONSTER_BUFFS: dict[str, BuffSpec] = {
     "rooted": BuffSpec("Rooted", 3),
     "drummed": BuffSpec("Driven by drums", 2),
     "scorched": BuffSpec("Scorched", 3),
+    "spirit_ward": BuffSpec("Spirit-shielded", 4),
 }
 MONSTER_SLOW_PCT = 40
 MONSTER_HASTE_PCT = 50
 DRUM_HASTE_PCT = 30
 SHIELD_BLOCK_PCT = 50
+SPIRIT_WARD = "spirit_ward"
+SPIRIT_WARD_PCT = 40
 
 RAGE_DAMAGE_PCT = 50
 RAGE_DEFENSE = 9

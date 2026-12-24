@@ -27,6 +27,7 @@ from aog.factories.pastime_assigner import PastimeAssigner
 from aog.systems.abilities.ability_registry import AbilityRegistry
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.bag_sorter import BagSorter
+from aog.systems.bombs.bomb_zone_effect import BombZoneEffect
 from aog.systems.bosses.brazier_system import BrazierSystem
 from aog.systems.bosses.coals_zone_effect import CoalsZoneEffect
 from aog.systems.bosses.slam_zone_effect import SlamZoneEffect
@@ -47,6 +48,7 @@ from aog.systems.item_effects.item_effect_registry import ItemEffectRegistry
 from aog.systems.item_naming_system import ItemNamingSystem
 from aog.systems.item_use_system import ItemUseSystem
 from aog.systems.level_up_system import LevelUpSystem
+from aog.systems.loot_interest import LootInterest
 from aog.systems.loot_system import LootSystem
 from aog.systems.mana.mana_system import ManaSystem
 from aog.systems.pastime_system import PastimeSystem
@@ -104,6 +106,7 @@ class GameRules:
     sorter: BagSorter
     echoes: EchoSystem
     braziers: BrazierSystem
+    interest: LootInterest
 
     @classmethod
     def build(cls, content: ContentRegistry) -> GameRules:
@@ -125,6 +128,7 @@ class GameRules:
         zones.effects.register(BurstZoneEffect())
         zones.effects.register(EchoZoneEffect(content, stats, afflictions))
         zones.effects.register(CoalsZoneEffect(stats, afflictions))
+        zones.effects.register(BombZoneEffect(stats, afflictions))
         zones.effects.register(SlamZoneEffect(stats, afflictions))
         spells = SpellRegistry(content, combat, stats, fov, projectiles, zones, afflictions, mana)
         ranged = RangedSystem(content, combat, stats, projectiles, afflictions, death)
@@ -133,7 +137,7 @@ class GameRules:
         dungeon = DungeonFactory(content, levels, populator, PastimeAssigner(content))
         equipment = EquipmentSystem(content, stats)
         stealth = StealthSystem(content, stats)
-        ai = MonsterBrain(combat, spells, zones)
+        ai = MonsterBrain(combat, spells, zones, monsters)
         pastimes = PastimeSystem()
         abilities = AbilityRegistry(content, combat, stats, fov)
         echoes = EchoSystem(stats, fov, EchoPerformer(combat, abilities, spells, ranged))
@@ -171,4 +175,5 @@ class GameRules:
             sorter=BagSorter(content, naming),
             echoes=echoes,
             braziers=BrazierSystem(zones),
+            interest=LootInterest(content, naming, stats),
         )

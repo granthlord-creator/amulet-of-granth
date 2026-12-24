@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from typing import ClassVar
 
 import pygame
 
@@ -23,6 +24,8 @@ from aog.states.playing.play_outcome import PlayOutcome
 
 
 class BasePlayMode(ABC):
+    window: ClassVar[pygame.Rect | None] = None
+
     @abstractmethod
     def handle_event(self, event: pygame.event.Event) -> PlayOutcome | None:
         """React to one event, returning an outcome when the screen should end."""

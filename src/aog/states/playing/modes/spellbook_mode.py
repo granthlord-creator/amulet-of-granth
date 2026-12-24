@@ -24,10 +24,13 @@ from aog.rendering.constants import GREY
 from aog.states.playing.modes.base_play_mode import BasePlayMode
 from aog.states.playing.play_outcome import PlayOutcome
 from aog.states.playing.player_controller import PlayerController
+from aog.ui.spellbook.spellbook_layout import PANEL
 from aog.ui.spellbook.spellbook_view import SpellbookView
 
 
 class SpellbookMode(BasePlayMode):
+    window = PANEL
+
     def __init__(
         self,
         controller: PlayerController,

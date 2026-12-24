@@ -27,6 +27,7 @@ DEFAULT_RACE = "human"
 class CharacterChoice:
     class_key: str = DEFAULT_CLASS
     race_key: str = DEFAULT_RACE
+    sands_revive: bool = False
 
     def title(self, content: ContentRegistry) -> str:
         return f"{content.races[self.race_key].name} {content.classes[self.class_key].name}"

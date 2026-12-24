@@ -48,6 +48,7 @@ class WorldFingerprint:
             ),
             tuple((z.zid, z.effect_key, z.tiles, z.turns_left) for z in world.zones),
             tuple(sorted(world.braziers)),
+            tuple(sorted(world.left_behind)),
             WorldFingerprint._echo(world),
         )
 
