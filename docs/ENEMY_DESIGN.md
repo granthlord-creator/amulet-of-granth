@@ -1,0 +1,141 @@
+# Enemy design
+
+The plan for enemy variety and elites, written before building. None of it is in the game yet.
+
+- **Decided** means Kemal chose it.
+- *Proposal* means Claude suggested it. Change or cross out anything.
+
+Today all 14 monsters share one brain: they walk to you and hit you, and casters shoot when they can. Until they notice you, they stand still.
+
+## 1. Behaviours
+
+**Decided:** these eight. A monster has one, sometimes two.
+
+| Behaviour | What it does | Your answer |
+|---|---|---|
+| **Rusher** | Comes straight at you | Use doorways |
+| **Shooter** | Keeps its distance and backs away | Break its line of sight |
+| **Ambusher** | Waits hidden and strikes first | Watch for hints |
+| **Protector** | Stands between you and its friends | Go around it, or push it |
+| **Helper** | Heals or strengthens others | Kill it first |
+| **Coward** | Flees when hurt and returns with friends | Finish it quickly |
+| **Thief** | Steals an item and runs | Chase it, or let it go |
+| **Caller** | Wakes others or summons more | Silence it, or stay unseen |
+
+*Proposals for fairness*
+
+- **Ambushers always leave a hint**, such as bubbles, a crooked coffin lid or a tail behind a rock.
+- **Shooters get cornered.** They back away, but slower than you walk.
+- **Cowards run once.** After that they fight to the end.
+- **Thieves** only take things from your bag, never worn gear. Killing one returns the item. If it escapes, you meet it on the next floor, still carrying it.
+- **Summoned monsters** give no experience and no loot.
+
+## 2. Life before the fight
+
+**Decided:** monsters that haven't noticed you do something: sleep, patrol, eat or argue. *Proposal:* what that means for stealth.
+
+| State | Effect |
+|---|---|
+| **Sleeping** | Notices you half as easily, until a loud noise |
+| **Patrolling** | Walks a route between rooms, so waiting in the dark pays off |
+| **Eating or working** | Looks one way only. Its back is safe |
+| **Arguing** | Two monsters watch each other instead of the room. You can read what they say |
+
+## 3. Packs
+
+**Decided.** Packs are puzzles about whom to hit first.
+
+| Pack | Members | The puzzle |
+|---|---|---|
+| **Goblin patrol** | Shieldbearer, 2 archers | The shield guards the archers |
+| **Orc warband** | Drummer, 2-3 orcs | The drum speeds everyone up |
+| **Dog pack** | 3 dogs | The first bark wakes the others |
+| **The Hunter's party** | The Hunter, 2 dogs | The dogs hold you, the Hunter hits you |
+| **Funeral** | Bone Priest, 3 skeletons | The dead stand up until the priest falls |
+| **Coven** | Pyromancer, Frost Shaman, Storm Caller | Three elements, so no single resistance helps |
+
+## 4. Who does what
+
+**Decided.** "New" monsters don't exist yet. Side branches come later.
+
+| Branch | Monster | Behaviour | Note |
+|---|---|---|---|
+| **Dungeon** | Giant Rat | Coward | Brave once three are together |
+| | Goblin | Coward | |
+| | Goblin Archer | Shooter | |
+| | Goblin Shieldbearer (new) | Protector | Carries a real shield |
+| | Goblin Pickpocket (new) | Thief | At most one per floor |
+| | Skeleton | Rusher | Slow, never flees |
+| | Hunting Dog | Rusher, Caller | Barks when it sees you |
+| | Deathadder | Ambusher | |
+| | Bog Witch | Shooter | |
+| | The Hunter | Rusher | |
+| | Orc (new) | Rusher | |
+| | Orc Drummer (new) | Helper | |
+| | Troll (new) | Rusher | Regenerates, fire stops it |
+| **Crypts** | Skeleton Archer (new) | Shooter | |
+| | Ghoul (new) | Ambusher | Hides in coffins |
+| | Frost Wraith | Ambusher | Comes through walls |
+| | Bone Priest (new) | Helper | Raises each corpse once |
+| | Rime Wolf | Rusher, Caller | Howls |
+| | Grave Robber (new) | Thief | Carries what it already stole |
+| **Sewer** | Rat swarm | Rusher | |
+| | Giant Slug (new) | Protector | Leaves slowing slime |
+| | Crocodile (new) | Ambusher | Bubbles in the water |
+| | Sewer Witch (new) | Caller | Calls snakes |
+| | Bandit (new) | Coward, Thief | |
+| **Depths** | Ash Cultist | Rusher | |
+| | Cult Pyromancer | Shooter | |
+| | Necromancer (new) | Caller | |
+| | Ashen Knight (new) | Protector | Rises from its ash once |
+| **Granth's Lair** | Monsters from every branch | Mixed | |
+| | Hourglass Guard (new) | Helper | Undoes the last hit on a friend |
+
+The Frost Shaman and Storm Caller appear with covens, from the lower Dungeon on.
+
+## 5. Elites
+
+**Decided:** Champions, Legends, the eight powers and everything below. The numbers are drafts until we can play them.
+
+| | Champion | Legend |
+|---|---|---|
+| **Look** | Blue glow | Gold glow and a random name |
+| **Powers** | 1 | 2 |
+| **Health** | x1.6 | x2.5 |
+| **Damage** | +15% | +25% |
+| **Experience** | x3 | x8 |
+| **Pack** | Sometimes | Always |
+| **Drops** | A Magic or Awakened item | The Legendary item it wears |
+| **How often** | About one per floor | About one every 3-4 floors, from danger 3 |
+
+Beasts can't wear gear. They have swallowed it instead.
+
+### Powers
+
+| Power | Effect | Your answer | From danger |
+|---|---|---|---|
+| **Volatile** | Explodes two turns after death | Step away, or use it on its friends | 1 |
+| **Vampiric** | Heals from hitting you | Dodge, block, keep away | 1 |
+| **Frenzied** | Gets faster each turn until it hits you | Let a weak hit through on purpose | 3 |
+| **Shielding** | Nearby friends take half damage | Pull it away, or kill it first | 3 |
+| **Bonded** | Shares the damage it takes with its pack | Hit many at once | 3 |
+| **Sandthief** | A hit steals a Sand, returned when it dies | Rewind before it reaches you | 5 |
+| **Echoing** | Every attack strikes the same tile again a turn later | Keep moving | 8 |
+| **Timeworn** | When killed, it rewinds three turns, once | Save your strength for the second kill | 8 |
+
+### Rules
+
+- **You see it coming.** Glow and powers show as soon as the monster is in sight.
+- **Elites may block stairs.** Floors get several staircases, so you can fight, dance around them, or take another way. See the stairs in [BRANCH_DESIGN.md](BRANCH_DESIGN.md), section 2.
+- **Shielding and Bonded** never come together, and neither appears without a pack.
+- **An elite keeps its behaviour.** A Volatile Thief is as much trouble as it sounds.
+
+## 6. Building order
+
+*Proposal*
+
+1. Behaviours for today's monsters, and life before the fight
+2. Packs
+3. Champions and their powers
+4. New monsters, together with their branch
+5. Legends, once legendary items and monsters with gear exist

@@ -9,3 +9,4 @@ Features we agreed the game should get, but have not started.
   - *Granth's Slippers* (sandals): unaware enemies never notice you walking past, until you attack.
   - *Granth's Reading Glasses* (helmet): you always see what each enemy will do next.
   - *Granth's Other Glove* (gloves): does nothing. With a second one, everything.
+- **The Nemesis.** The monster that killed you comes back promoted in a later run: it keeps your weapon, gains a power and remembers you, such as "Grik, Slayer of Kemal". Each kill promotes it again. Beat it to take your weapon back. Needs hero names and the dead hero's weapon.

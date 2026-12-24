@@ -48,6 +48,19 @@ Granth's Lair 5
 - When a branch has two side staircases, as in the Crypts and the Depths, they are always on different floors.
 - The screen shows "Crypts 4" instead of one floor number. The map marks side stairs you have found.
 
+### Stairs
+
+**Decided:** every normal floor gets more than one staircase up and down, so that stair dancing is a real tactic. Elites may stand on them.
+
+- **Three down and three up** on a normal floor, spread far apart. Each one leads to its own staircase on the other floor, and back.
+- **Monsters next to you follow you.** Everyone else stays behind. That is the dance: pull one enemy out of a pack and fight it alone.
+- **Shooters and casters** only follow when they are next to you, so stairs are a good answer to them.
+- **Monsters left behind heal** while you are away, so you can't wear down an elite for free.
+- **Boss floors** have one way in and one way out.
+- *Proposal:* side branches still have a single entrance. Inside them, normal floors have three staircases each way as well.
+
+Today each floor has one staircase each way, and nothing ever follows you.
+
 ### How dangerous each branch is
 
 *Proposal.* Each floor gets a danger number, which sets how strong monsters and loot are. A side branch starts harder than the floor you left, so coming back later is a real choice.
