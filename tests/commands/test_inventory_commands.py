@@ -28,25 +28,25 @@ def test_invalid_action_does_not_pass_a_turn(kit):
 
 def test_inventory_actions_and_free_moves(kit):
     tl = kit.timeline(2, "rogue")
-    kit.give(tl, "leather_boots")
+    kit.give(tl, "hide_boots")
     turn = tl.world.turn
     assert kit.step(tl, "inv_move", 0, 7) is not None
     assert tl.world.turn == turn
     assert kit.step(tl, "equip", 7, "boots") is not None
-    assert tl.world.player.equipment.slots["boots"] == "leather_boots"
+    assert tl.world.player.equipment.slots["boots"] == "hide_boots"
     assert tl.world.turn == turn + 1
     assert kit.step(tl, "equip", 0, "helmet") is None
     assert kit.step(tl, "slot_swap", "hand1", "ring1") is None
     assert kit.step(tl, "slot_swap", "hand1", "hand2") is not None
     assert kit.step(tl, "unequip", "boots", -1) is not None
-    assert tl.world.player.inventory.cells[0] == "leather_boots"
+    assert tl.world.player.inventory.cells[0] == "hide_boots"
 
 
 def test_two_handed_weapon_frees_off_hand(kit):
     tl = kit.timeline(3, "warrior")
-    kit.give(tl, "greatsword")
+    kit.give(tl, "iron_greatsword")
     assert kit.step(tl, "equip", 0, "hand1") is not None
     player = tl.world.player
-    assert player.equipment.slots["hand1"] == "greatsword" and "hand2" not in player.equipment
-    assert "wooden_shield" in player.inventory.cells and "rusty_sword" in player.inventory.cells
+    assert player.equipment.slots["hand1"] == "iron_greatsword" and "hand2" not in player.equipment
+    assert "rusty_buckler" in player.inventory.cells and "rusty_sword" in player.inventory.cells
     assert kit.rules.stats.derive(player).attack_time == 150

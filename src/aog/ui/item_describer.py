@@ -121,7 +121,22 @@ class ItemDescriber:
             lines.append((f"+{item.defense} Defense", WHITE))
         if item.max_hp:
             lines.append((f"+{item.max_hp} Max HP", WHITE))
+        lines += self._base_bonuses(item)
         lines += self._powers(item)
+        return lines
+
+    @staticmethod
+    def _base_bonuses(item: ItemTemplate) -> list[Line]:
+        rows = (
+            (item.block, f"Blocks {item.block}% of melee hits and arrows"),
+            (item.spell_power, f"+{item.spell_power}% spell power"),
+            (item.mana, f"+{item.mana} Mana"),
+            (item.crit, f"+{item.crit}% crit chance"),
+            (item.fists, f"+{item.fists} fist damage for Monks"),
+        )
+        lines: list[Line] = [(text, STAT_GAIN) for value, text in rows if value]
+        if item.heavy:
+            lines.append((f"Heavy: -{item.noise} Stealth", STAT_LOSS))
         return lines
 
     @staticmethod
@@ -151,8 +166,6 @@ class ItemDescriber:
             lines.append((f"Regeneration: heal {pace}, up to half health", STAT_GAIN))
         if item.desc and (item.is_launcher or item.is_ammo):
             lines.append((item.desc, GREY))
-        if item.starter:
-            lines.append(("Plain starting gear", GREY))
         if item.unique:
             lines.append(("Unique", GOLD))
         elif item.rare:

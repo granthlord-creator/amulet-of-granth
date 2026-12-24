@@ -41,7 +41,7 @@ class ItemNamingSystem(BaseSystem):
         parsed = ItemKey.parse(key)
         name = item.name + (f" +{parsed.plus}" if parsed.plus else "")
         if parsed.element:
-            name += f" of {self._content.elements[parsed.element].name}"
+            name = f"{self._content.elements[parsed.element].adjective} {name}"
         return name
 
     def look(self, world: World, key: str) -> tuple[str, int]:

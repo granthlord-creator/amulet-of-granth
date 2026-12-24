@@ -89,7 +89,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 - 10 races and 7 classes with Strength, Vitality, Dexterity and Intelligence, raised by your own choice on every level.
 - 65 spells from tomes in seven schools, and bows and crossbows with many kinds of ammunition.
-- 12 gear slots (helmet, amulet, cape, armour, gloves, belt, boots, two rings, two hands, ammo) and 68 pieces of gear, some with elements, lifesteal, thorns or regeneration. Gear shows on your character, and enchanted gear glows.
+- 12 gear slots (helmet, amulet, cape, armour, gloves, belt, boots, two rings, two hands, ammo) and 29 kinds of weapons, shields and armour in rising materials, from rusty to steel in the Dungeon. Jewellery, belts and capes add lifesteal, thorns, regeneration and more. Gear shows on your character, and enchanted gear glows.
 - 8 scrolls and 8 potions, unidentified until you use or identify them.
 - Experience levels (cap 30), auto-explore and auto-attack.
 - Inventory and character sheet with drag and drop and double-click.

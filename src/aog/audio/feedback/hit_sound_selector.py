@@ -69,7 +69,7 @@ class HitSoundSelector:
     @staticmethod
     def armor_cue(defender: Entity) -> SoundCue:
         armor = defender.equipment.get("armor") if defender.equipment else None
-        if armor is not None and ItemKey.base_of(armor) in METAL_ARMOR:
+        if armor is not None and ItemKey.base_of(armor).endswith(METAL_ARMOR):
             return SoundCue.HURT_MAIL
         return SoundCue.HURT_LEATHER
 

@@ -24,5 +24,6 @@ from aog.core.types import Color
 class ElementTemplate:
     key: str
     name: str
+    adjective: str
     color: Color
     description: str

@@ -44,7 +44,6 @@ class ItemTemplate:
     element: str = ""
     lifesteal: int = 0
     stealth: int = 0
-    starter: bool = False
     thorns: int = 0
     regen: int = 0
     heavy: bool = False
@@ -63,6 +62,16 @@ class ItemTemplate:
     stack: int = 0
     recover: int = 0
     rare: bool = False
+    base: str = ""
+    tier: int = 0
+    family: str = ""
+    max_enchant: int = 0
+    noise: int = 0
+    block: int = 0
+    crit: int = 0
+    spell_power: int = 0
+    fists: int = 0
+    mana: int = 0
 
     @property
     def consumable(self) -> bool:

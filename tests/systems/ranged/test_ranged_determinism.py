@@ -15,13 +15,26 @@ Description:
 
 from __future__ import annotations
 
+from dataclasses import replace
+
+import pytest
+
 from aog.timeline.world_fingerprint import WorldFingerprint
+
+TWIN_BOW = "twin_bow"
+
+
+@pytest.fixture(autouse=True)
+def twin_bow(kit, monkeypatch):
+    """No bow shoots twice until traits exist, so the tests bring their own."""
+    double = replace(kit.content.items["oak_hunting_bow"], key=TWIN_BOW, shots=2)
+    monkeypatch.setitem(kit.content.items, TWIN_BOW, double)
 
 
 def arm(world) -> None:
     worn = world.player.equipment.slots
     worn.pop("hand2", None)
-    worn["hand1"], worn["ammo"] = "twin_string_bow", "frost_arrows"
+    worn["hand1"], worn["ammo"] = TWIN_BOW, "frost_arrows"
 
 
 def test_same_shots_on_a_clone_give_the_same_world(kit):

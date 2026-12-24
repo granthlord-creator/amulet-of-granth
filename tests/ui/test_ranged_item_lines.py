@@ -15,7 +15,20 @@ Description:
 
 from __future__ import annotations
 
+from dataclasses import replace
+
+import pytest
+
 from aog.ui.item_describer import ItemDescriber
+
+TWIN_BOW = "twin_bow"
+
+
+@pytest.fixture(autouse=True)
+def twin_bow(kit, monkeypatch):
+    """No bow shoots twice until traits exist, so the tests bring their own."""
+    double = replace(kit.content.items["oak_hunting_bow"], key=TWIN_BOW, shots=2)
+    monkeypatch.setitem(kit.content.items, TWIN_BOW, double)
 
 
 def texts(kit, key: str) -> list[str]:
@@ -31,13 +44,13 @@ def test_ammo_shows_its_count(kit):
 
 
 def test_launcher_shows_volley_and_range(kit):
-    lines = texts(kit, "twin_string_bow")
+    lines = texts(kit, TWIN_BOW)
     assert any("Volley" in line for line in lines)
     assert any("Range" in line for line in lines)
     assert any("two-handed" in line for line in lines)
 
 
 def test_melee_weapon_lines_are_unchanged(kit):
-    lines = texts(kit, "greatsword")
+    lines = texts(kit, "iron_greatsword")
     assert "Two-handed: uses both hands" in lines
     assert not any("Range" in line for line in lines)

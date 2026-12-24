@@ -71,7 +71,7 @@ def test_debug_commands_are_refused_in_normal_runs(kit):
     for record in (
         ["debug_flag", "god", 1],
         ["debug_spawn", "rat", px + 1, py, 1],
-        ["debug_give", "greatsword"],
+        ["debug_give", "iron_greatsword"],
         ["debug_learn", "all"],
         ["debug_restore", "hp"],
     ):
@@ -87,7 +87,7 @@ def test_rewind_after_debug_actions_stays_consistent(kit):
     before_wait = WorldFingerprint.of(tl.world)
     kit.step(tl, "wait")
     kit.step(tl, "debug_flag", "god", 1)
-    kit.step(tl, "debug_give", "greatsword")
+    kit.step(tl, "debug_give", "iron_greatsword")
     assert tl.rewind(1)
     assert WorldFingerprint.of(tl.world) == before_wait
     assert tl.world.debug.frozen_ai and not tl.world.debug.god_mode
@@ -99,7 +99,7 @@ def test_replaying_debug_records_rebuilds_the_same_world(kit):
     px, py = tl.world.player.position.point
     for record in (
         ["debug_ring", "goblin", 5, 4, 2],
-        ["debug_equip", "greatsword", ""],
+        ["debug_equip", "iron_greatsword", ""],
         ["move", 1, 0],
         ["debug_spawn", "rat", px + 6, py, 1],
         ["wait"],

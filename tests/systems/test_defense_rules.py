@@ -40,7 +40,7 @@ def test_defense_below_zero_hurts_more_and_hits_never_vanish():
 
 def test_elemental_blows_are_split_in_halves(kit):
     player = kit.world(1).player
-    player.equipment.slots["armor"] = "plate"
+    player.equipment.slots["armor"] = "iron_plate"
     stats = kit.rules.stats.derive(player)
     plain = IncomingHitRules.blow(100, "", stats)
     assert plain == DefenseRules.hit(100, stats.defense)
@@ -54,7 +54,7 @@ def shoot(kit, shield: bool, armour: str) -> list[int]:
     player.equipment.slots.clear()
     player.equipment.slots["armor"] = armour
     if shield:
-        player.equipment.slots["hand2"] = "wooden_shield"
+        player.equipment.slots["hand2"] = "rusty_buckler"
     archer = kit.place(world, "goblin_archer", (player.position.x + 3, player.position.y))
     combat = kit.rules.combat
     harm = SpellHarm(combat, AfflictionSystem(combat._death), kit.rules.stats, kit.rules.fov)
@@ -70,9 +70,9 @@ def shoot(kit, shield: bool, armour: str) -> list[int]:
 
 
 def test_defense_softens_arrows(kit):
-    assert set(shoot(kit, False, "plate")) == {DefenseRules.hit(20, 15)}
+    assert set(shoot(kit, False, "iron_plate")) == {DefenseRules.hit(20, 15)}
 
 
 def test_shields_stop_some_arrows(kit):
-    lost = shoot(kit, True, "plate")
+    lost = shoot(kit, True, "iron_plate")
     assert 0 in lost and max(lost) > 0

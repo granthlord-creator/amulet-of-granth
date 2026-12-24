@@ -58,7 +58,7 @@ ATTRIBUTE_HINTS = {
 COMBAT_ROWS: tuple[tuple[str, str, str, tuple[int, int, int], str], ...] = (
     ("max_hp", "heart", "Health", LOSS, "2 per Vitality"),
     ("max_mana", "gem", "Mana", MANA_TEXT, "3 per Intelligence"),
-    ("damage", "sword", "Damage", BODY, "Weapon, raised by Strength"),
+    ("damage", "sword", "Damage", BODY, "Weapon and Strength"),
     ("shot", "bow", "Shot damage", BODY, "Bow, ammo and Dexterity"),
     ("elemental", "flame", "Elemental", SOURCE_COLORS[MAGIC], "Only from gear"),
     ("defense", "shield", "Defense", TIME, "Softens physical hits"),

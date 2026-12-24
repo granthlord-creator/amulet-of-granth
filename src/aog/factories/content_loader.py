@@ -34,6 +34,7 @@ from aog.content.special_spawns import SpecialSpawn, SpecialTable
 from aog.content.vault_template import VaultTemplate
 from aog.factories.champion_content_loader import ChampionContentLoader
 from aog.factories.character_content_loader import CharacterContentLoader
+from aog.factories.gear_forge import GearForge
 from aog.factories.spell_content_loader import SpellContentLoader
 
 logger = logging.getLogger(__name__)
@@ -69,7 +70,10 @@ class ContentLoader:
 
     def load(self) -> ContentRegistry:
         logger.info("loading content from %s", self._data_dir)
-        items = {r["key"]: ItemTemplate(**_with_colors(r)) for r in self._item_records()}
+        forged, gear = GearForge(self._read("gear.json")).forge()
+        items = forged | {
+            r["key"]: ItemTemplate(**_with_colors(r)) for r in self._item_records()
+        }
         floors_data = self._read("floors.json")
         characters = CharacterContentLoader()
         registry = ContentRegistry(
@@ -81,8 +85,9 @@ class ContentLoader:
                 for r in self._read("monsters.json")
             },
             items=items,
+            gear=gear,
             elements={
-                r["key"]: ElementTemplate(r["key"], r["name"], tuple(r["color"]), r["description"])
+                r["key"]: ElementTemplate(**_with_colors(r))
                 for r in self._read("elements.json")
             },
             biomes=tuple(self._load_biome(r) for r in self._read("biomes.json")),
@@ -132,6 +137,7 @@ class ContentLoader:
             record["biome"],
             record["size"],
             tuple(WeightedKey(m["key"], m["weight"]) for m in record["monsters"]),
+            tuple(record["gear"]),
             record.get("layout", ""),
             record.get("boss", ""),
         )

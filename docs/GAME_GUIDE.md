@@ -115,7 +115,7 @@ Elemental damage ignores Defense and isn't raised by step 4.
 
 **Ability multipliers:** Cleave 1.25, Charge 1.5, Smite 1.5, Flurry 3 hits at 0.6.
 
-**Monk fists** replace the weapon when you hold no weapon and wear no body armour: weapon = 6 + Level / 2, plus perks. They swing at 80% and give +2 Speed and +10% dodge.
+**Monk fists** replace the weapon when you hold no weapon and wear no body armour: weapon = 6 + Level / 2, plus wraps and perks. They swing at 80% and give +2 Speed and +10% dodge.
 
 **Elemental damage** is the sum of gear with elemental damage, plus the element on each piece:
 
@@ -132,9 +132,9 @@ Elemental damage ignores Defense and isn't raised by step 4.
 |---|---|---|---|---|---|
 | Warrior | 3 | 10 | (3 + 1) x 130% = 5 | 5 to 7 | 5 to 6 |
 | Rogue | 3 | 5 | (3 + 0) x 115% = 3 | 3 to 5 | 3 to 5 |
-| Berserker | 4 | 12 | (4 + 1) x 136% = 6 | 6 to 8 | 5 to 7 |
-| Paladin | 3 | 8 | (3 + 1) x 124% = 4 | 4 to 6 | 4 to 5 |
-| Monk | 6 | 6 | (6 + 0) x 118% = 7 | 7 to 9 | 6 to 8 |
+| Berserker | 3 | 12 | (3 + 1) x 136% = 5 | 5 to 7 | 5 to 6 |
+| Paladin | 4 | 8 | (4 + 1) x 124% = 6 | 6 to 8 | 5 to 7 |
+| Monk | 7 | 6 | (7 + 0) x 118% = 8 | 8 to 10 | 7 to 9 |
 | Alchemist | 2 | 4 | (2 + 0) x 112% = 2 | 2 to 4 | 2 to 4 |
 | Blood Warlock | 2 | 5 | (2 + 0) x 115% = 2 | 2 to 4 | 2 to 4 |
 
@@ -143,7 +143,7 @@ Elemental damage ignores Defense and isn't raised by step 4.
 ### Spells and abilities
 
 ```
-spell % = 100 + 5 x Intelligence + 3 x (Level - 1) + elemental perks (15 or 20 each)
+spell % = 100 + 5 x Intelligence + 3 x (Level - 1) + robe and cowl + elemental perks (15 or 20 each)
 damage  = power x spell % / 100, then x boosts
 ```
 
@@ -172,7 +172,7 @@ A monster's melee attack is checked in this order:
 
 ```
 1. Statue Form or Mist Form: no damage
-2. Luck (Halfling 12%), then dodge %, then block % (needs a shield)
+2. Luck (Halfling 12%), then dodge %, then block % (from your shield, plus your class and perks)
 3. damage = attack + (0 to 2);  5% chance to crit: x2
 4. physical part:  x 50 / (50 + your Defense)
 5. elemental part: x (100 - resistance %)          (half of the blow, if the monster has an element)
@@ -199,7 +199,7 @@ Below 0, which Rage can cause, you take more damage instead.
 ### Your stealth score
 
 ```
-stealth = Dexterity + class + race + perks + gear - 8 x heavy pieces     (-50 to 90)
+stealth = Dexterity + class + race + perks + gear - 8 x heavy pieces (4 for Elven)     (-50 to 90)
 ```
 
 | Source | Stealth |
@@ -211,7 +211,8 @@ stealth = Dexterity + class + race + perks + gear - 8 x heavy pieces     (-50 to
 | Orc, Minotaur, Ashborn | -10 |
 | Shadow Kin perk (Halfling Rogue) | +10 |
 | Shadow Skin mutation | +15 |
-| Shadow Leathers | +10 |
+| Leather body armour | +6 |
+| Leather hood or boots | +3 each |
 | Ring of Shadows | +8 |
 | Shroud of Smoke | +10 |
 | Each heavy armour piece | -8 |
@@ -551,13 +552,13 @@ Born outside of time. Rewinds more, lives less. **Attributes:** -2 Str, +2 Int, 
 
 | Class | Str | Vit | Dex | Int | Spd | Health | Mana | Defense | Stealth |
 |---|---|---|---|---|---|---|---|---|---|
-| Warrior | 10 | 10 | 4 | 1 | 10 | 30 | 9 | 9 | -6 |
-| Rogue | 5 | 6 | 12 | 3 | 12 | 22 | 15 | 3 | 22 |
-| Berserker | 12 | 9 | 5 | 0 | 10 | 28 | 6 | 6 | -5 |
-| Paladin | 8 | 9 | 3 | 5 | 10 | 28 | 21 | 9 | -7 |
-| Monk | 6 | 7 | 10 | 3 | 11 | 24 | 15 | 3 | 15 |
-| Alchemist | 4 | 6 | 7 | 9 | 10 | 22 | 33 | 3 | 7 |
-| Blood Warlock | 5 | 6 | 5 | 10 | 10 | 22 | 36 | 3 | 10 |
+| Warrior | 10 | 10 | 4 | 1 | 10 | 30 | 9 | 6 | 0 |
+| Rogue | 5 | 6 | 12 | 3 | 12 | 22 | 15 | 4 | 28 |
+| Berserker | 12 | 9 | 5 | 0 | 10 | 28 | 6 | 4 | 1 |
+| Paladin | 8 | 9 | 3 | 5 | 10 | 28 | 21 | 6 | -1 |
+| Monk | 6 | 7 | 10 | 3 | 11 | 24 | 17 | 4 | 15 |
+| Alchemist | 4 | 6 | 7 | 9 | 10 | 22 | 33 | 2 | 7 |
+| Blood Warlock | 5 | 6 | 5 | 10 | 10 | 22 | 36 | 2 | 10 |
 
 Values are for a human at level 1 with starting gear.
 
@@ -565,12 +566,12 @@ Values are for a human at level 1 with starting gear.
 
 Heavy hitter. Lots of health, wins by trading blows.
 
-- Shieldwall: 15% to block a hit with a shield
+- Shieldwall: +15% to block a hit with a shield
 - Cleave, and Brace against heavy blows
 - *Drawback:* No elemental tools
 - *Drawback:* Loud: -10 Stealth
 - **Abilities:** Cleave, Brace
-- **Starts with:** Rusty Sword, Wooden Shield, Leather Armor
+- **Starts with:** Rusty Sword, Rusty Buckler, Worn Jerkin
 
 ### Rogue
 
@@ -581,7 +582,7 @@ Fragile but slippery. Dodges, crits and stabs in the back.
 - *Drawback:* Fragile
 - *Drawback:* Each heavy armour piece costs 5% dodge
 - **Abilities:** Shadowstep, Poisoned Blade
-- **Starts with:** Dull Dagger, Dull Dagger, Patched Leathers
+- **Starts with:** Rusty Dagger, Rusty Dagger, Worn Jerkin
 
 ### Berserker
 
@@ -593,7 +594,7 @@ The closer to death, the harder the blows.
 - *Drawback:* No scrolls or natural regeneration while raging
 - *Drawback:* Loud: -10 Stealth
 - **Abilities:** Rage, War Cry
-- **Starts with:** Wood Axe, Leather Armor
+- **Starts with:** Rusty Axe, Worn Jerkin
 
 ### Paladin
 
@@ -606,7 +607,7 @@ Holy warrior. Smites the undead behind a wall of light.
 - *Drawback:* Slow and clumsy
 - *Drawback:* Loud: -10 Stealth
 - **Abilities:** Smite, Aegis
-- **Starts with:** Worn Mace, Wooden Shield, Leather Armor, Stone Ward (spell)
+- **Starts with:** Rusty Mace, Rusty Buckler, Worn Jerkin, Stone Ward (spell)
 
 ### Monk
 
@@ -617,7 +618,7 @@ Bare fists, quick feet. No weapons, no armour.
 - Light on their feet: +5 Stealth
 - *Drawback:* Loses every martial arts bonus while holding a weapon or wearing body armour
 - **Abilities:** Flurry, Stunning Palm
-- **Starts with:** Old Wraps, Old Sandals
+- **Starts with:** Ragged Wraps, Ragged Sandals
 
 ### Alchemist
 
@@ -629,7 +630,7 @@ Knows every brew. Turns bad potions into bombs and cures.
 - *Drawback:* Low health and weak in melee
 - *Drawback:* Misreads 10% of scrolls
 - **Abilities:** Bomb, Distill
-- **Starts with:** Dull Dagger, Plain Robe, Potion of Healing, Potion of Poison, Potion of Might, Venom Bolt (spell)
+- **Starts with:** Rusty Dagger, Ragged Robe, Potion of Healing, Potion of Poison, Potion of Might, Venom Bolt (spell)
 
 ### Blood Warlock
 
@@ -641,7 +642,7 @@ Pays for power in blood, and drinks a little back.
 - *Drawback:* Spells cost health, not time
 - *Drawback:* Can bleed yourself dry
 - **Abilities:** Blood Bolt, Hex
-- **Starts with:** Bent Knife, Dark Robe, Sanguine Siphon (spell), Hemorrhage (spell)
+- **Starts with:** Rusty Dagger, Ragged Robe, Sanguine Siphon (spell), Hemorrhage (spell)
 
 ### All abilities
 
@@ -841,8 +842,8 @@ The last four never appear on floors 1 to 4.
 - **Placement:** monsters start at least 12 steps from where you arrive.
 - **On the ground:** 2 pieces of gear and 3 consumables per floor, plus a 60% chance for each treasure spot in set-piece rooms.
 - **From monsters:** 6.5% chance of gear, otherwise 10.5% chance of a consumable.
-- **Fixed finds:** Warden's Horned Helm on floor 5, Chronomancer's Hourglass on floor 8.
-- **Gear chance** is weighted by rarity x (1 + the item's first floor), so deeper gear becomes more common.
+- **Fixed find:** Chronomancer's Hourglass on floor 8.
+- **Gear chance:** weapons, shields and armour follow the material table in section 16. Everything else is weighted by rarity x (1 + the item's first floor).
 
 **Level styles:** more than half of all floors are mosaics of several regions: caves, chambers, pillar halls, ruins, cells, rings and small maze courts. The rest use a classic layout with 2 to 4 patches of other terrain. Every floor also gets 2 to 5 extra links, so there is usually more than one way round.
 
@@ -852,99 +853,81 @@ The last four never appear on floors 1 to 4.
 
 ## 16. Items
 
-### Starting gear (never found as loot)
+### Materials
 
-| Item | Stats |
-|---|---|
-| Dull Dagger | 2 attack, swing 75% |
-| Bent Knife | 2 attack, swing 80% |
-| Wood Axe | 4 attack, swing 105% |
-| Worn Mace | 3 attack |
-| Wooden Shield | +3 Defense, shield |
-| Leather Armor | +6 Defense |
-| Patched Leathers | +3 Defense |
-| Plain Robe | +3 Defense |
-| Dark Robe | +3 Defense |
-| Old Wraps | – |
-| Old Sandals | +3 Defense |
+Weapons, shields and most armour are a **base** in a **material**, such as Iron Axe or Hide Hood. A better material raises the numbers of the base.
 
-### Weapons
+| Tier | Metal | Wood | Leather | Cloth | Extra |
+|---|---|---|---|---|---|
+| T1 | Rusty | Cracked | Worn | Ragged | – |
+| T2 | Iron | Oak | Hide | Linen | – |
+| T3 | Steel | Yew | Hardened | Silk | – |
+| T4 | Orichalcum | Ironwood | Wyvern | Runewoven | Can be enchanted up to +7 |
+| T5 | Elven | Elven | Elven | Elven | Weapons swing 10% faster, heavy pieces cost half the Stealth |
+| T6 | Void, Heavenly or Demonic | the same | the same | the same | Equally strong for now |
 
-| Item | From floor | Stats |
-|---|---|---|
-| Bone Club | 1 | 3 attack, swing 90% |
-| Dagger | 1 | 2 attack, +1 Dex, swing 75% |
-| Hatchet | 1 | 4 attack |
-| Pilgrim's Mace | 1 | 3 attack, +3 Defense |
-| Ritual Knife | 1 | 2 attack, +1 Int, swing 80% |
-| Rusty Sword | 1 | 3 attack |
-| Flanged Mace | 2 | 4 attack, +3 Defense, swing 110% |
-| Parrying Dagger | 2 | 1 attack, +3 Defense, +2 Dex, swing 75% |
-| Greatsword | 3 | 8 attack, swing 150%, two-handed |
-| War Axe | 3 | 5 attack, swing 110% |
-| Frostbite | 4 | 4 attack, Frost |
-| Viper Fang | 4 | 3 attack, Venom, swing 75% |
-| Bloodletter | 5 | 5 attack, 4% lifesteal, swing 110% |
-| Ember Blade | 5 | 4 attack, +3 elemental |
-| Warhammer | 5 | 10 attack, swing 170%, two-handed |
-| Assassin's Kris | 6 | 3 attack, +3 Dex, swing 70% |
-| Executioner's Axe | 6 | 11 attack, +2 Dex, swing 150%, two-handed |
-| Stormcaller | 6 | 5 attack, Storm, swing 110% |
-| Ashbringer | 8 | 12 attack, +3 elemental, +2 Str, swing 160%, two-handed |
+The Dungeon only holds T1 to T3. The others wait for deeper branches.
 
-### Off hand
+| Floors | T1 | T2 | T3 |
+|---|---|---|---|
+| 1-3 | 100% | – | – |
+| 4 | 80% | 20% | – |
+| 5 | 50% | 50% | – |
+| 6 | 25% | 75% | – |
+| 7-11 | – | 100% | – |
+| 12 | – | 92% | 8% |
+| 13 | – | 86% | 14% |
+| 14 | – | 80% | 20% |
 
-| Item | From floor | Stats |
-|---|---|---|
-| Buckler | 1 | +3 Defense, shield |
-| Kite Shield | 3 | +6 Defense, shield |
-| Ashen Tome | 4 | +2 elemental, +3 Int |
-| Spiked Shield | 4 | +6 Defense, 2 thorns, shield |
-| Tower Shield | 7 | +12 Defense, +2 Vit, -1 Spd, shield, heavy |
+- 65% of the gear you find has a material. The rest is jewellery, belts, capes, tomes for the off hand and ammunition.
+- 1 in 10 melee weapons has an element, such as Fiery Iron Sword.
+- Every class starts with T1 gear.
 
-### Body armour
+### Melee weapons (metal, damage)
 
-| Item | From floor | Stats |
-|---|---|---|
-| Padded Jerkin | 1 | +3 Defense |
-| Worn Leathers | 1 | +3 Defense, +1 Dex |
-| Chainmail | 2 | +9 Defense, +4 health, heavy |
-| Cultist Robe | 4 | +3 Defense, +3 Int, 10% Fire resistance |
-| Knight's Plate | 6 | +15 Defense, -1 Spd, heavy |
-| Shadow Leathers | 6 | +6 Defense, +3 Dex, +1 Spd, +10 stealth |
-| Bloodsoaked Hauberk | 7 | +9 Defense, 3% lifesteal, heavy |
-| Thornmail | 8 | +12 Defense, -1 Spd, 3 thorns, heavy |
+| Base | T1 | T2 | T3 | T4 | T5 | T6 | Swing |
+|---|---|---|---|---|---|---|---|
+| Dagger | 2 | 3 | 4 | 5 | 7 | 8 | 75% |
+| Sword | 3 | 4 | 6 | 7 | 9 | 11 | 100% |
+| Axe | 3 | 4 | 6 | 7 | 9 | 11 | 105% |
+| Mace | 4 | 5 | 7 | 9 | 11 | 14 | 120% |
+| Greatsword | 6 | 8 | 11 | 14 | 18 | 22 | 150%, two-handed |
+| Greataxe | 6 | 9 | 13 | 16 | 20 | 25 | 160%, two-handed |
+| Warhammer | 7 | 10 | 14 | 18 | 22 | 28 | 170%, two-handed |
 
-### Helmets
+### Shields (metal, Defense)
 
-| Item | From floor | Stats |
-|---|---|---|
-| Iron Cap | 1 | +3 Defense |
-| Leather Hood | 1 | +1 Dex |
-| Cultist Cowl | 4 | +1 elemental, +2 Int |
-| Great Helm | 5 | +6 Defense, +1 Vit, heavy |
-| Warden's Horned Helm | 5 | +6 Defense, +6 health, +2 Vit, unique |
-| Skull Helm | 6 | +3 Defense, +2 Str |
+| Base | T1 | T2 | T3 | T4 | T5 | T6 | Extra |
+|---|---|---|---|---|---|---|---|
+| Buckler | 2 | 3 | 4 | 5 | 7 | 8 | blocks 5% |
+| Kite Shield | 4 | 6 | 8 | 11 | 13 | 17 | blocks 10% |
+| Tower Shield | 8 | 12 | 17 | 22 | 26 | 34 | blocks 15%, heavy, -1 Speed |
 
-### Gloves
+Warriors and Paladins add their class bonus to the block chance.
 
-| Item | From floor | Stats |
-|---|---|---|
-| Cloth Wraps | 1 | +1 Str |
-| Gauntlets | 3 | +3 Defense, +1 Str |
-| Strangler's Grips | 4 | +2 Dex, +1 Str |
-| Cinder Gloves | 5 | +2 elemental |
-| Leech Gauntlets | 6 | +3 Defense, +1 Str, 2% lifesteal |
+### Armour (Defense)
 
-### Boots
+| Base | T1 | T2 | T3 | T4 | T5 | T6 | Slot | Extra |
+|---|---|---|---|---|---|---|---|---|
+| Robe | 2 | 3 | 4 | 5 | 7 | 8 | Body | spell power +3/5/9/13/17/22% |
+| Jerkin | 4 | 6 | 8 | 11 | 13 | 17 | Body | +6 Stealth |
+| Chainmail | 8 | 12 | 17 | 22 | 26 | 34 | Body | heavy |
+| Plate | 13 | 18 | 25 | 32 | 40 | 50 | Body | heavy, -1 Speed |
+| Cowl | 2 | 3 | 4 | 5 | 7 | 8 | Helmet | spell power +1/2/3/4/6/7% |
+| Hood | 2 | 3 | 4 | 5 | 7 | 8 | Helmet | +3 Stealth |
+| Helm | 4 | 6 | 8 | 11 | 13 | 17 | Helmet | heavy |
+| Wraps | 2 | 3 | 4 | 5 | 7 | 8 | Gloves | Monk fist damage +1/2/3/4/5/6 |
+| Gloves | 2 | 3 | 4 | 5 | 7 | 8 | Gloves | +3% crit chance |
+| Gauntlets | 4 | 6 | 8 | 11 | 13 | 17 | Gloves | heavy |
+| Sandals | 2 | 3 | 4 | 5 | 7 | 8 | Boots | mana +2/4/6/8/10/12 |
+| Boots | 2 | 3 | 4 | 5 | 7 | 8 | Boots | +3 Stealth |
+| Greaves | 4 | 6 | 8 | 11 | 13 | 17 | Boots | heavy |
 
-| Item | From floor | Stats |
-|---|---|---|
-| Leather Boots | 1 | +3 Defense |
-| Swift Boots | 3 | +1 Spd, +1 Dex, 10% Lightning resistance |
-| Iron Greaves | 4 | +6 Defense |
-| Sabatons | 6 | +9 Defense, -1 Spd, heavy |
-| Boots of Haste | 7 | +3 Spd, 15% Lightning resistance |
+Robes, cowls, wraps and sandals are cloth. Jerkins, hoods, gloves and boots are leather. The rest is metal. Each heavy piece costs 8 Stealth.
+
+### Ashen Tome
+
+An off-hand item from floor 4: +2 elemental damage and +3 Intelligence. It stays until Orbs exist.
 
 ### Belts
 
@@ -985,33 +968,22 @@ The last four never appear on floors 1 to 4.
 | Ring of Embers | 4 | +1 elemental, +2 Int |
 | Ring of Regeneration | 4 | +1 regeneration |
 | Ring of Shadows | 5 | +3 Dex, +8 stealth |
-| Ring of Haste | 6 | +1 Spd |
+| Ring of Haste | 6 | +1 Spd, 15% Lightning resistance |
 | Band of the Bear | 7 | +3 Vit, +1 Str |
 | Ring of Borrowed Time | 7 | +1 Sand |
 
-### Bows and crossbows
+### Bows and crossbows (wood, shot damage)
 
-| Weapon | From floor | Power | Reach | Swing | Other |
-|---|---|---|---|---|---|
-| Shortbow | 1 | 3 | 7 | 90% | – |
-| Hunting Bow | 1 | 4 | 8 | 100% | – |
-| Recurve Bow | 3 | 6 | 9 | 100% | +1 Dex |
-| Twin-String Bow | 3 | 3 | 7 | 110% | 2 shots |
-| Sparrow Bow | 4 | 3 | 7 | 55% | +1 Spd |
-| Longbow | 4 | 10 | 11 | 145% | – |
-| Hydra Bow | 6 | 6 | 8 | 120% | 2 shots |
-| Great Warbow | 6 | 15 | 12 | 160% | +1 Str |
-| Windrunner | 7 | 6 | 10 | 55% | +2 Dex, +2 Spd |
-| Heartseeker | 8 | 13 | 12 | 115% | passes through enemies, +3 Dex |
-| Thousand-Leaf Bow | 9 | 7 | 9 | 120% | 3 shots |
-| Light Crossbow | 1 | 7 | 9 | 130% | ignores 25% Defense |
-| Repeating Crossbow | 3 | 5 | 7 | 80% | ignores 10% Defense |
-| Heavy Crossbow | 3 | 12 | 10 | 170% | ignores 40% Defense |
-| Double Crossbow | 5 | 8 | 9 | 175% | 2 shots, ignores 25% Defense |
-| Arbalest | 5 | 17 | 12 | 195% | ignores 50% Defense, passes through enemies |
-| Siege Arbalest | 8 | 24 | 13 | 225% | ignores 60% Defense, passes through enemies, +1 Str |
-| Thunderlock | 7 | 18 | 11 | 150% | ignores 75% Defense, passes through enemies |
-| Dragonbone Crossbow | 9 | 14 | 11 | 120% | 2 shots, ignores 50% Defense |
+All need two hands.
+
+| Base | T1 | T2 | T3 | T4 | T5 | T6 | Draw | Reach | Ignores Defense |
+|---|---|---|---|---|---|---|---|---|---|
+| Shortbow | 3 | 4 | 5 | 6 | 9 | 10 | 85% | 6 | – |
+| Hunting Bow | 4 | 5 | 8 | 9 | 11 | 14 | 100% | 7 | – |
+| Longbow | 6 | 9 | 13 | 16 | 19 | 25 | 150% | 8 | – |
+| Repeating Crossbow | 3 | 4 | 5 | 6 | 9 | 10 | 80% | 6 | 10% |
+| Light Crossbow | 5 | 6 | 9 | 11 | 14 | 18 | 130% | 7 | 25% |
+| Heavy Crossbow | 8 | 10 | 14 | 18 | 23 | 28 | 175% | 8 | 40% |
 
 ### Ammunition
 
@@ -1041,7 +1013,7 @@ For drain, the number is the percent of damage healed. For frost, it is the chan
 
 | Item | From floor | Rarity weight | Effect |
 |---|---|---|---|
-| Scroll of Enchant Weapon | 1 | 8 | Your main weapon gains +1 damage (up to +5). |
+| Scroll of Enchant Weapon | 1 | 8 | Your main weapon gains +1 damage (up to +5, or +7 for T4). |
 | Scroll of Enchant Armor | 1 | 8 | Your body armor gains +3 Defense (at most 5 times). |
 | Scroll of Enchantment | 2 | 4 | Imbues your main weapon with a random element: Fire, Frost, Venom or Storm. |
 | Scroll of Noise | 1 | 7 | A deafening shriek. Every monster on the floor comes looking for you. |

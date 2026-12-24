@@ -68,6 +68,7 @@ class StatsSystem(BaseSystem):
         normal_speed = self._content.progression.normal_speed
         stats = dict(player.progression.stats)
         defense = max_hp = elemental = sand = lifesteal = thorns = regen = stealth = 0
+        block = crit = spell_power = fists = mana = 0
         weapons: list[tuple[int, int]] = []
         procs: list[str] = []
         worn_resists: dict[str, int] = {}
@@ -79,6 +80,11 @@ class StatsSystem(BaseSystem):
             element = parsed.element or item.element
             lifesteal += item.lifesteal
             stealth += item.stealth
+            block += item.block
+            crit += item.crit
+            spell_power += item.spell_power
+            fists += item.fists
+            mana += item.mana
             thorns += item.thorns
             regen += item.regen
             for stat, value in item.stats.items():
@@ -119,7 +125,7 @@ class StatsSystem(BaseSystem):
             mods, GearProfile.of(player, self._content), player.progression.level, buffs
         )
         if traits.martial:
-            weapon, attack_time = traits.martial_weapon(), traits.martial_attack_time()
+            weapon, attack_time = traits.martial_weapon() + fists, traits.martial_attack_time()
         if "might" in buffs:
             weapon += MIGHT_DAMAGE
         strength, vit, dex, intel = (max(0, stats.get(s, 0)) for s in ("str", "vit", "dex", "int"))
@@ -139,7 +145,7 @@ class StatsSystem(BaseSystem):
             phys_max=phys + 2,
             elemental=traits.elemental(elemental),
             defense=defense + traits.defense(),
-            crit=min(MAX_CRIT, BASE_CRIT + dex + traits.crit()),
+            crit=min(MAX_CRIT, BASE_CRIT + dex + crit + traits.crit()),
             dodge=traits.dodge(min(MAX_DODGE, dex * 3 // 2)),
             max_sand=BASE_SAND + sand + traits.sand(),
             procs=traits.procs(procs),
@@ -147,10 +153,12 @@ class StatsSystem(BaseSystem):
             thorns=thorns + traits.thorns(),
             regen_every=max(MIN_REGEN_EVERY, REGEN_EVERY // (1 + regen + traits.regen())),
             crit_mult=traits.crit_mult(),
-            block=traits.block(),
+            block=traits.block() + block,
             damage_pct=traits.damage_pct() + damage_pct,
             martial=traits.martial,
             stealth=traits.stealth(dex, stealth),
+            spell_power=spell_power,
+            mana=mana,
             mods=mods,
             resists=ResistanceRules.of(mods, worn_resists),
         )
@@ -163,9 +171,14 @@ class StatsSystem(BaseSystem):
         """Maximum mana from Intelligence and level; creatures without progression have none."""
         if entity.progression is None:
             return 0
-        intelligence = self.derive(entity).intelligence
+        derived = self.derive(entity)
         level = entity.progression.level
-        return BASE_MANA + MANA_PER_INT * intelligence + MANA_PER_LEVEL * (level - 1)
+        return (
+            BASE_MANA
+            + MANA_PER_INT * derived.intelligence
+            + MANA_PER_LEVEL * (level - 1)
+            + derived.mana
+        )
 
     def ability_damage(self, player: Entity, power: int) -> int:
         """An ability's base power raised by Intelligence, level and elemental talents."""
@@ -175,7 +188,9 @@ class StatsSystem(BaseSystem):
         assert player.progression is not None
         stats = self.derive(player)
         return DamageScaling.ability_pct(
-            stats.intelligence, player.progression.level, stats.mods.get(mk.ELEMENTAL_PCT)
+            stats.intelligence,
+            player.progression.level,
+            stats.mods.get(mk.ELEMENTAL_PCT) + stats.spell_power,
         )
 
     def defense(self, entity: Entity) -> int:

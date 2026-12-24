@@ -34,7 +34,7 @@ class ArmorySection:
         kind = selectable_list(ctx, "armory.kind", kind_entries, rows=5, filtered=False)
         kind = kind or ALL_KINDS
         pool = [t for t in items.values() if kind == ALL_KINDS or t.kind == kind]
-        pool.sort(key=lambda t: (t.kind, t.min_floor, t.name))
+        pool.sort(key=lambda t: (t.kind, t.min_floor, t.base, t.tier, t.name))
         entries = [(t.key, f"{t.name}  [{t.kind}]") for t in pool]
         key = selectable_list(ctx, "armory.items", entries, rows=10)
         free = self._free_cells(host)

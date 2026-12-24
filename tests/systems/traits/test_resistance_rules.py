@@ -38,9 +38,9 @@ def test_every_element_has_a_perk_and_an_item(kit):
 
 def test_worn_gear_adds_and_is_explained(kit):
     world = kit.world(1, "warrior", "ashborn")
-    world.player.equipment.slots |= {"armor": "cultist_robe", "cape": "ashen_mantle"}
-    assert kit.rules.stats.derive(world.player).resists["fire"] == 75
-    world.player.equipment.slots.pop("cape")
+    world.player.equipment.slots |= {"ring1": "ring_of_haste", "cape": "ashen_mantle"}
+    resists = kit.rules.stats.derive(world.player).resists
+    assert resists["fire"] == 65 and resists["storm"] == 15
     parts = kit.rules.breakdown.breakdown(world, "fire")
-    assert parts.total == 60
-    assert sorted(source.amount for source in parts.sources) == [10, 50]
+    assert parts.total == 65
+    assert sorted(source.amount for source in parts.sources) == [15, 50]

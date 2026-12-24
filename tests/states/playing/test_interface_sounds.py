@@ -76,7 +76,7 @@ def test_refused_action_knocks(state) -> None:
 
 
 def test_grabbing_an_item_in_the_bag_is_heard(state, kit) -> None:
-    index = kit.put(state.session.world, "flanged_mace")
+    index = kit.put(state.session.world, "iron_mace")
     heard(state, pygame.K_i)
     pos = state.inventory.layout.bag_rect(index).center
     state._services.audio.played.clear()

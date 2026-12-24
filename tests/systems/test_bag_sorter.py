@@ -31,7 +31,7 @@ def test_every_item_kind_has_a_place(kit):
 
 def test_sorting_groups_kinds_and_merges_arrows(kit):
     world = kit.world(1)
-    fill(world, "scroll_fog", "arrows", "potion_haste", "leather_boots", "arrows", "greatsword")
+    fill(world, "scroll_fog", "arrows", "potion_haste", "hide_boots", "arrows", "iron_greatsword")
     shots = kit.rules.ranged.stacks.count("arrows")
     assert kit.perform(world, "sort_bag") is not None
     cells = world.player.inventory.cells
@@ -59,7 +59,7 @@ def test_sorting_takes_no_turn_and_rewinds_with_the_turn_before(kit):
     kit.give(timeline, "scroll_fog")
     before = list(timeline.world.player.inventory.cells)
     turn = timeline.world.turn
-    kit.give(timeline, "leather_boots")
+    kit.give(timeline, "hide_boots")
     assert kit.step(timeline, "sort_bag") is not None
     assert timeline.world.turn == turn + 1
     timeline.rewind(1)

@@ -33,9 +33,9 @@ def test_drop_uses_a_neighbour_when_the_tile_holds_other_loot(kit):
     world.floor_items.clear()
     px, py = world.player.position.point
     spot = (px + 2, py)
-    world.floor_items[spot] = "dagger"
+    world.floor_items[spot] = "iron_dagger"
     assert kit.rules.ranged.recovery.drop(world, "bolts", spot)
-    assert world.floor_items[spot] == "dagger"
+    assert world.floor_items[spot] == "iron_dagger"
     assert "bolts*1" in world.floor_items.values()
 
 
@@ -52,7 +52,7 @@ def test_some_shot_arrows_land_on_the_floor(kit):
     world = kit.open_field(kit.world(8))
     worn = world.player.equipment.slots
     worn.pop("hand2", None)
-    worn["hand1"], worn["ammo"] = "hunting_bow", "arrows"
+    worn["hand1"], worn["ammo"] = "oak_hunting_bow", "arrows"
     world.floor_items.clear()
     px, py = world.player.position.point
     for _ in range(12):

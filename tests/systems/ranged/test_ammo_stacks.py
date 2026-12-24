@@ -22,7 +22,7 @@ def test_bare_key_is_a_full_stack(kit):
     stacks = kit.rules.ranged.stacks
     assert stacks.count("arrows") == kit.content.items["arrows"].stack
     assert stacks.count("arrows*7") == 7
-    assert stacks.count("hunting_bow") == 1
+    assert stacks.count("oak_hunting_bow") == 1
     assert stacks.count(None) == 0
 
 
@@ -46,4 +46,4 @@ def test_same_kind_ignores_counts_only(kit):
     assert stacks.same_kind("arrows*3", "arrows")
     assert not stacks.same_kind("arrows", "arrows+1")
     assert not stacks.same_kind("arrows", "bolts")
-    assert not stacks.same_kind("dagger", "dagger")
+    assert not stacks.same_kind("iron_dagger", "iron_dagger")

@@ -10,7 +10,7 @@ Purpose:
 Description:
     WEAPON_KEYWORDS matches parts of a weapon's key, such as axe or mace, to an impact cue.
     MONSTER_ATTACKS, MONSTER_BODIES and MONSTER_DEATHS are keyed by monster template key.
-    METAL_ARMOR lists the body armour keys that jingle like mail when struck.
+    METAL_ARMOR lists the body armour bases that jingle like mail when struck.
 """
 
 from __future__ import annotations
@@ -22,7 +22,6 @@ WEAPON_KEYWORDS: tuple[tuple[str, SoundCue], ...] = (
     ("mace", SoundCue.HIT_BLUNT),
     ("hammer", SoundCue.HIT_BLUNT),
     ("club", SoundCue.HIT_BLUNT),
-    ("stormcaller", SoundCue.HIT_BLUNT),
 )
 DEFAULT_WEAPON = SoundCue.HIT_BLADE
 UNARMED = SoundCue.HIT_BLUNT
@@ -57,7 +56,7 @@ MONSTER_DEATHS: dict[str, SoundCue] = {
     "skeleton": SoundCue.DEATH_BONES,
     "frost_wraith": SoundCue.DEATH_SPECTRAL,
 }
-METAL_ARMOR = frozenset({"chainmail", "plate", "blood_hauberk", "thornmail"})
+METAL_ARMOR = ("chainmail", "plate")
 
 WEAPON_VOLUME = 1.0
 MATERIAL_VOLUME = 0.6

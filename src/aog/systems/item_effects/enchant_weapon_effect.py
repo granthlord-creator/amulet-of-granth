@@ -43,7 +43,7 @@ class EnchantWeaponEffect(BaseItemEffect):
             world.log("Your hands glow for a moment, but you hold no weapon.")
             return
         key = ItemKey.parse(player.equipment.slots[slot])
-        if key.plus >= self._content.progression.max_enchant:
+        if key.plus >= self._content.max_enchant(player.equipment.slots[slot]):
             world.log("Your weapon can hold no more power.")
             return
         player.equipment.slots[slot] = key.with_plus(key.plus + 1).text

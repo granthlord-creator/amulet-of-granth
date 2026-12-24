@@ -24,7 +24,7 @@ def test_chance_falls_with_intelligence_and_rises_with_armour(kit):
         player.progression.stats["int"] = wits
         chances.append(kit.rules.spells.failure.chance(player, spells["frost_bolt"]))
     assert chances == sorted(chances, reverse=True) and chances[0] > 0 == chances[-1]
-    player.equipment.slots["armor"] = "plate"
+    player.equipment.slots["armor"] = "iron_plate"
     assert kit.rules.spells.failure.chance(player, spells["frost_bolt"]) > 0
 
 

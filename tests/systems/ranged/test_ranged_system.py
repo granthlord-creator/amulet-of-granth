@@ -15,10 +15,23 @@ Description:
 
 from __future__ import annotations
 
+from dataclasses import replace
+
+import pytest
+
 from aog.events.attack_hit_event import AttackHitEvent
 
+TWIN_BOW = "twin_bow"
 
-def armed(kit, launcher: str = "hunting_bow", ammo: str | None = "arrows", seed: int = 5):
+
+@pytest.fixture(autouse=True)
+def twin_bow(kit, monkeypatch):
+    """No bow shoots twice until traits exist, so the tests bring their own."""
+    double = replace(kit.content.items["oak_hunting_bow"], key=TWIN_BOW, shots=2)
+    monkeypatch.setitem(kit.content.items, TWIN_BOW, double)
+
+
+def armed(kit, launcher: str = "oak_hunting_bow", ammo: str | None = "arrows", seed: int = 5):
     world = kit.open_field(kit.world(seed))
     worn = world.player.equipment.slots
     worn.pop("hand2", None)
@@ -43,15 +56,15 @@ def test_fire_label_needs_launcher_and_matching_ammo(kit):
     ranged = kit.rules.ranged
     assert ranged.fire_label(kit.open_field(kit.world(5)).player) is None
     assert ranged.fire_label(armed(kit).player) == "Fire Bow"
-    assert ranged.fire_label(armed(kit, "light_crossbow", "bolts").player) == "Fire Crossbow"
-    assert ranged.fire_label(armed(kit, "hunting_bow", None).player) is None
-    wrong = armed(kit, "hunting_bow", "bolts")
+    assert ranged.fire_label(armed(kit, "oak_light_crossbow", "bolts").player) == "Fire Crossbow"
+    assert ranged.fire_label(armed(kit, "oak_hunting_bow", None).player) is None
+    wrong = armed(kit, "oak_hunting_bow", "bolts")
     assert ranged.fire_label(wrong.player) is None
     assert "don't fit" in ranged.unavailable(wrong, wrong.player)
 
 
 def test_mismatched_ammo_refuses_to_fire(kit):
-    world = armed(kit, "hunting_bow", "bolts")
+    world = armed(kit, "oak_hunting_bow", "bolts")
     px, py = world.player.position.point
     assert kit.perform(world, "fire", px + 3, py) is None
     assert world.player.equipment.slots["ammo"] == "bolts"
@@ -70,18 +83,18 @@ def test_shot_spends_one_arrow_and_hurts_the_target(kit):
 
 def test_time_cost_follows_the_launcher(kit):
     costs = {}
-    for launcher in ("sparrow_bow", "hunting_bow", "longbow"):
+    for launcher in ("oak_shortbow", "oak_hunting_bow", "oak_longbow"):
         world = armed(kit, launcher)
         px, py = world.player.position.point
         cost = kit.rules.ranged.fire(world, world.player, (px + 4, py), [])
         move = kit.rules.stats.move_time(world.player)
         assert cost == move * kit.content.items[launcher].attack_time // 100
         costs[launcher] = cost
-    assert costs["sparrow_bow"] < costs["hunting_bow"] < costs["longbow"]
+    assert costs["oak_shortbow"] < costs["oak_hunting_bow"] < costs["oak_longbow"]
 
 
 def test_double_shot_looses_two_arrows(kit):
-    world = armed(kit, "twin_string_bow")
+    world = armed(kit, TWIN_BOW)
     goblin = sturdy(kit, world, 3)
     events = kit.perform(world, "fire", *goblin.position.point)
     assert hits_on(events, goblin.eid) == 2
@@ -89,7 +102,7 @@ def test_double_shot_looses_two_arrows(kit):
 
 
 def test_double_shot_with_one_arrow_left_fires_once(kit):
-    world = armed(kit, "twin_string_bow", "arrows*1")
+    world = armed(kit, TWIN_BOW, "arrows*1")
     goblin = sturdy(kit, world, 3)
     events = kit.perform(world, "fire", *goblin.position.point)
     assert hits_on(events, goblin.eid) == 1
@@ -106,7 +119,7 @@ def test_plain_arrow_stops_at_the_first_enemy(kit):
 
 
 def test_piercing_ammo_hits_every_enemy_in_line(kit):
-    world = armed(kit, "hunting_bow", "needle_arrows")
+    world = armed(kit, "oak_hunting_bow", "needle_arrows")
     first, second = sturdy(kit, world, 2), sturdy(kit, world, 4)
     events = kit.perform(world, "fire", *second.position.point)
     assert hits_on(events, first.eid) == 1
@@ -114,7 +127,7 @@ def test_piercing_ammo_hits_every_enemy_in_line(kit):
 
 
 def test_crossbow_bolts_ignore_part_of_armour(kit):
-    world = armed(kit, "heavy_crossbow", "bolts")
+    world = armed(kit, "oak_heavy_crossbow", "bolts")
     goblin = sturdy(kit, world, 3)
     kit.perform(world, "fire", *goblin.position.point)
     assert goblin.health.hp < 999
@@ -125,7 +138,7 @@ def test_preview_explains_bad_aim(kit):
     ranged, player = kit.rules.ranged, world.player
     px, py = player.position.point
     assert ranged.preview(world, player, "fire", (px + 3, py)).valid
-    player.equipment.slots["hand1"] = "shortbow"
+    player.equipment.slots["hand1"] = "oak_shortbow"
     assert "Out of range" in ranged.preview(world, player, "fire", (px + 8, py)).reason
     assert "can't see" in ranged.preview(world, player, "fire", (px + 12, py)).reason
     assert ranged.preview(world, player, "fire", (px, py)).reason == "Aim at another tile"
@@ -138,7 +151,7 @@ def test_preview_explains_bad_aim(kit):
 
 
 def test_blast_ammo_previews_an_area_and_explodes(kit):
-    world = armed(kit, "hunting_bow", "blasting_arrows")
+    world = armed(kit, "oak_hunting_bow", "blasting_arrows")
     target, neighbour = sturdy(kit, world, 4), sturdy(kit, world, 5, 1)
     preview = kit.rules.ranged.preview(world, world.player, "fire", target.position.point)
     assert len(preview.area) == 9
@@ -147,7 +160,7 @@ def test_blast_ammo_previews_an_area_and_explodes(kit):
 
 
 def test_fire_arrows_set_the_target_burning(kit):
-    world = armed(kit, "hunting_bow", "fire_arrows")
+    world = armed(kit, "oak_hunting_bow", "fire_arrows")
     goblin = sturdy(kit, world, 3)
     kit.perform(world, "fire", *goblin.position.point)
     assert "burn" in goblin.status.dots

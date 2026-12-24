@@ -40,7 +40,7 @@ def test_preview_matches_really_wearing_the_item(kit):
 def test_floor_gear_is_compared_even_with_a_full_bag(kit):
     world = kit.world(1)
     player = world.player
-    player.inventory.cells = ["leather_boots"] * len(player.inventory.cells)
+    player.inventory.cells = ["hide_boots"] * len(player.inventory.cells)
     cells, worn = list(player.inventory.cells), dict(player.equipment.slots)
     for item in kit.content.items.values():
         lines = GearComparison.floor_lines(world, kit.rules, item.key)

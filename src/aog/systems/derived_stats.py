@@ -48,6 +48,8 @@ class DerivedStats:
     damage_pct: int = 0
     martial: bool = False
     stealth: int = 0
+    spell_power: int = 0
+    mana: int = 0
     mods: Modifiers = Modifiers()
     resists: Mapping[str, int] = field(default_factory=lambda: MappingProxyType({}))
 

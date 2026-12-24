@@ -87,12 +87,12 @@ def test_give_by_base_key_until_bag_is_full(kit):
 def test_equip_puts_item_in_first_allowed_slot_and_stashes_old_gear(kit):
     tl = arena(kit.rules)
     player = tl.world.player
-    assert step(tl, "debug_equip", "greatsword", "") is not None
-    assert player.equipment.slots["hand1"] == "greatsword" and "hand2" not in player.equipment
-    assert "rusty_sword" in player.inventory.cells and "wooden_shield" in player.inventory.cells
-    template = kit.content.item("leather_boots")
-    assert step(tl, "debug_equip", "leather_boots", template.slots[0]) is not None
-    assert step(tl, "debug_equip", "leather_boots", "hand1") is None
+    assert step(tl, "debug_equip", "iron_greatsword", "") is not None
+    assert player.equipment.slots["hand1"] == "iron_greatsword" and "hand2" not in player.equipment
+    assert "rusty_sword" in player.inventory.cells and "rusty_buckler" in player.inventory.cells
+    template = kit.content.item("hide_boots")
+    assert step(tl, "debug_equip", "hide_boots", template.slots[0]) is not None
+    assert step(tl, "debug_equip", "hide_boots", "hand1") is None
 
 
 def test_set_level_and_stats(kit):

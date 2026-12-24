@@ -169,11 +169,11 @@ def test_sort_button_and_used_item_name_work_with_the_bag_open(machine):
     state = advance(machine, PlayingState)
     cells = state.session.world.player.inventory.cells
     cells[:] = [None] * len(cells)
-    cells[5], cells[9] = "potion_haste", "leather_boots"
+    cells[5], cells[9] = "potion_haste", "hide_boots"
     press(state, pygame.K_i)
     click = pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=SORT_BUTTON.center)
     state.handle_event(click)
-    assert cells[:3] == ["leather_boots", "potion_haste", None]
+    assert cells[:3] == ["hide_boots", "potion_haste", None]
     state.inventory.use(1)
     notice = state.session.notice
     assert state.controller.inventory_open and notice.visible

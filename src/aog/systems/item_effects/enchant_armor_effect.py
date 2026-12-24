@@ -39,7 +39,7 @@ class EnchantArmorEffect(BaseItemEffect):
             world.log("Your skin tingles. You wear no armor to enchant.")
             return
         key = ItemKey.parse(worn["armor"])
-        if key.plus >= self._content.progression.max_enchant:
+        if key.plus >= self._content.max_enchant(worn["armor"]):
             world.log("Your armor can hold no more power.")
             return
         worn["armor"] = key.with_plus(key.plus + 1).text

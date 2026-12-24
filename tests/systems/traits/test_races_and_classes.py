@@ -91,13 +91,13 @@ def test_gargoyle_shrugs_off_poison_but_dwarf_halves_it(kit):
 def test_minotaur_cannot_wear_helmets(kit):
     world = kit.world(4, "rogue", "minotaur")
     assert "helmet" not in world.player.equipment.slots
-    index = kit.put(world, "iron_cap")
+    index = kit.put(world, "iron_helm")
     assert kit.perform(world, "equip", index, "helmet") is None
 
 
 def test_berserker_cannot_use_shields(kit):
     world = kit.world(4, "berserker", "human")
-    index = kit.put(world, "buckler")
+    index = kit.put(world, "iron_buckler")
     assert kit.perform(world, "equip", index, "hand2") is None
 
 
@@ -106,7 +106,7 @@ def test_monk_loses_martial_arts_in_body_armor(kit):
     stats = kit.rules.stats
     bare = stats.derive(world.player)
     assert bare.martial
-    world.player.equipment.slots["armor"] = "plate"
+    world.player.equipment.slots["armor"] = "iron_plate"
     armored = stats.derive(world.player)
     assert not armored.martial and armored.speed < bare.speed
 
@@ -115,7 +115,7 @@ def test_dwarf_is_not_slowed_by_heavy_armor(kit):
     for race, slowed in (("dwarf", False), ("human", True)):
         world = kit.world(5, "warrior", race)
         before = kit.rules.stats.derive(world.player).speed
-        world.player.equipment.slots["armor"] = "plate"
+        world.player.equipment.slots["armor"] = "iron_plate"
         after = kit.rules.stats.derive(world.player).speed
         assert (after < before) == slowed, race
 
@@ -127,7 +127,7 @@ def test_halfling_two_handers_hit_softer(kit):
         player = world.player
         player.progression.stats["str"] = 10
         player.equipment.slots.pop("hand2", None)
-        player.equipment.slots["hand1"] = "greatsword"
+        player.equipment.slots["hand1"] = "iron_greatsword"
         damage[race] = kit.rules.stats.derive(player).phys_min
     assert damage["halfling"] < damage["human"]
 

@@ -32,7 +32,7 @@ def test_rogues_are_harder_to_spot_and_dogs_spot_better(kit):
 def test_heavy_armour_is_loud(kit):
     world = kit.world(7, "warrior")
     before = kit.rules.stats.derive(world.player).stealth
-    world.player.equipment.slots["armor"] = "plate"
+    world.player.equipment.slots["armor"] = "iron_plate"
     assert kit.rules.stats.derive(world.player).stealth < before
 
 
@@ -98,6 +98,7 @@ def test_suspicion_fades_out_of_sight_and_resets(kit):
 def test_loud_heroes_start_below_zero_and_quiet_gear_pays_it_off(kit):
     player = kit.world(1, "paladin").player
     derive = kit.rules.stats.derive
+    player.equipment.slots.pop("armor")
     dexterity = derive(player).dexterity
     assert derive(player).stealth == dexterity - 10 < 0
     player.equipment.slots["cape"] = "smoke_shroud"

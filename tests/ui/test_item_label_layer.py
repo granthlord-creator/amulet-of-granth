@@ -37,7 +37,7 @@ def test_tags_never_overlap():
 def test_only_explored_items_get_a_tag(kit):
     world = kit.world(1)
     x, y = world.player.position.point
-    world.floor_items = {(x, y): "greatsword"}
+    world.floor_items = {(x, y): "iron_greatsword"}
     layer = ItemLabelLayer(
         UiTheme.build(FontBook()), ItemDescriber(kit.content, kit.rules.naming)
     )

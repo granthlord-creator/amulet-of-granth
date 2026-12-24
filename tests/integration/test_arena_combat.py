@@ -43,8 +43,8 @@ def wait(kit, timeline, turns: int) -> None:
 
 def test_bow_shot_flies_and_hits(kit):
     timeline = arena(kit)
-    for key in ("longbow", "arrows"):
-        slot = "hand1" if key == "longbow" else "ammo"
+    for key in ("oak_longbow", "arrows"):
+        slot = "hand1" if key == "oak_longbow" else "ammo"
         assert kit.step(timeline, "debug_equip", key, slot) is not None
     assert kit.step(timeline, "debug_flag", "god", 1) is not None
     goblin = spawn(kit, timeline, "goblin", 6)
@@ -62,7 +62,7 @@ def test_every_spell_is_castable_in_the_arena(kit):
     for key in kit.rules.spells.keys:
         assert kit.step(timeline, "debug_learn", key) is not None
     kit.step(timeline, "debug_flag", "god", 1)
-    kit.step(timeline, "debug_equip", "longbow", "hand1")
+    kit.step(timeline, "debug_equip", "oak_longbow", "hand1")
     kit.step(timeline, "debug_stat", "int", 30)
     cast = 0
     for key in kit.rules.spells.keys:

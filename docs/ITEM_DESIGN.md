@@ -1,6 +1,6 @@
 # Item design
 
-The plan for items, written before building. None of it is in the game yet.
+The plan for items. Step 1 and step 2 of the building order are in the game, the rest is not.
 
 - **Decided** means Kemal chose it.
 - *Proposal* means Claude suggested it. Change or cross out anything.
@@ -431,7 +431,7 @@ Rings and amulets are never plain.
 *Proposal*
 
 1. New Defense formula and resistances (done)
-2. Item system, bases and materials
+2. Item system, bases and materials (built: 29 bases. Spear, Staff, Wand and Orb come with step 3, and the effects of Void, Heavenly and Demonic with their branches)
 3. Weapon habits, staves and wands
 4. Monsters wearing gear
 5. Magic items and legendaries, then Awakened items with general traits

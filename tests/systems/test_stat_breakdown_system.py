@@ -75,13 +75,13 @@ def test_each_bonus_is_listed_under_its_own_source(kit):
         assert kit.rules.level_ups.choose(world, key)
     player.progression.stats["vit"] += 1
     player.status.buffs["haste"] = 3
-    player.equipment.slots["armor"] = "shadow_leathers"
+    player.equipment.slots["cape"] = "smoke_shroud"
     dexterity = kit.rules.breakdown.breakdown(world, "dex")
     assert dexterity.amount(RACE) == kit.content.races["high_elf"].stats["dex"] == 2
     assert dexterity.amount(CLASS) == classes["rogue"].stats["dex"]
     assert dexterity.amount(LEVEL) == 2
     assert dexterity.amount(PERK) == 2
-    assert dexterity.amount(GEAR) == kit.content.items["shadow_leathers"].stats["dex"]
+    assert dexterity.amount(GEAR) == kit.content.items["smoke_shroud"].stats["dex"]
     assert kit.rules.breakdown.breakdown(world, "vit").amount(RACE) == -1
     assert kit.rules.breakdown.breakdown(world, "vit").amount(MAGIC) == 1
     assert kit.rules.breakdown.breakdown(world, "spd").amount(MAGIC) == 5

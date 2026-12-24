@@ -142,7 +142,7 @@ def test_echo_arrows_cost_nothing_and_leave_nothing(kit):
     tl = field(kit, "rogue")
     slots = tl.world.player.equipment.slots
     slots.clear()
-    slots["hand1"], slots["ammo"] = "longbow", "arrows*20"
+    slots["hand1"], slots["ammo"] = "oak_longbow", "arrows*20"
     monster = dummy(kit, tl, 4)
     target = monster.position.point
     assert kit.step(tl, "fire", *target) is not None

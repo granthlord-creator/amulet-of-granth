@@ -24,18 +24,19 @@ def launchers(kit, kind: str):
 
 def test_many_tiered_launchers(kit):
     bows, crossbows = launchers(kit, "bow"), launchers(kit, "crossbow")
-    assert len(bows) >= 8 and len(crossbows) >= 6
-    assert len({it.min_floor for it in bows}) >= 4
+    assert len({it.base for it in bows}) == 3 and len({it.base for it in crossbows}) == 3
+    assert {it.tier for it in bows} == set(range(1, 7))
     for it in bows + crossbows:
+        assert it.reach <= 8 and it.shots == 1
         assert it.two_handed and it.reach > 0 and it.velocity > 0 and it.ranged_attack > 0
 
 
 def test_bow_identities_exist(kit):
-    bows = launchers(kit, "bow")
-    assert any(it.shots >= 2 for it in bows)
-    assert any(it.attack_time >= 140 and it.ranged_attack >= 10 for it in bows)
-    assert any(it.attack_time <= 60 and it.ranged_attack <= 6 for it in bows)
-    assert any(it.pierce or it.armor_pierce for it in launchers(kit, "crossbow"))
+    items = kit.content.items
+    quick, slow = items["oak_shortbow"], items["oak_longbow"]
+    assert quick.attack_time < 100 < slow.attack_time
+    assert quick.ranged_attack < slow.ranged_attack and quick.reach < slow.reach
+    assert all(it.armor_pierce for it in launchers(kit, "crossbow"))
 
 
 def test_every_ammo_fits_a_launcher_and_stacks(kit):

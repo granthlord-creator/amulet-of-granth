@@ -24,6 +24,7 @@ from aog.content.biome_template import BiomeTemplate
 from aog.content.champion_book import ChampionBook
 from aog.content.element_template import ElementTemplate
 from aog.content.floor_spec import FloorSpec
+from aog.content.gear_catalog import GearCatalog
 from aog.content.item_template import ItemTemplate
 from aog.content.monster_template import MonsterTemplate
 from aog.content.perk_template import PerkTemplate
@@ -43,6 +44,7 @@ class ContentRegistry:
     perks: dict[str, PerkTemplate]
     monsters: dict[str, MonsterTemplate]
     items: dict[str, ItemTemplate]
+    gear: GearCatalog
     elements: dict[str, ElementTemplate]
     biomes: tuple[BiomeTemplate, ...]
     vaults: dict[str, VaultTemplate]
@@ -64,6 +66,10 @@ class ContentRegistry:
     def item(self, key: str) -> ItemTemplate:
         """The template for an item key, ignoring any enchantment suffix."""
         return self.items[ItemKey.base_of(key)]
+
+    def max_enchant(self, key: str) -> int:
+        """How often an item can be enchanted; some materials hold more power."""
+        return self.item(key).max_enchant or self.progression.max_enchant
 
     def biome_index(self, key: str) -> int:
         return next(i for i, biome in enumerate(self.biomes) if biome.key == key)

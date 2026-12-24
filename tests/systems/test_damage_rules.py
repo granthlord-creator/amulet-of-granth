@@ -10,16 +10,14 @@ Purpose:
 Description:
     Stats are derived by the real StatsSystem for heroes from the GameKit.
     Lifesteal is checked through CombatSystem.leech with fixed damage numbers.
-    Loot rolls are sampled on every floor to prove starter gear never drops.
+    Starting gear is read from the class data and must hold no special bonuses.
 """
 
 from __future__ import annotations
 
-import random
 
-from aog.factories.loot_factory import LootFactory
 
-PLAIN = ("stats", "lifesteal", "stealth", "elemental")
+PLAIN = ("stats", "lifesteal", "elemental", "element", "resists", "thorns", "regen")
 
 
 def test_intelligence_adds_no_flat_damage(kit):
@@ -50,13 +48,9 @@ def test_small_lifesteal_adds_up_slowly(kit):
     assert player.health.hp == 1 + stats.lifesteal
 
 
-def test_starting_gear_is_plain_and_never_drops(kit):
+def test_starting_gear_is_plain_and_of_the_weakest_material(kit):
     items = kit.content.items
     for template in kit.content.classes.values():
         for key in template.gear.values():
             assert not any(getattr(items[key], name, None) for name in PLAIN), key
-    rng = random.Random(4)
-    loot = LootFactory(kit.content)
-    floors = [floor for floor in range(1, 16) for _ in range(300)]
-    drops = {loot.random_gear(floor, rng) for floor in floors}
-    assert not {key for key in drops if items[key].starter}
+            assert items[key].tier == 1, key

@@ -1,20 +1,20 @@
 {
   "floors": [
-    {"biome": "dungeon", "size": 8, "monsters": [{"key": "rat", "weight": 5}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}]},
-    {"biome": "dungeon", "size": 9, "monsters": [{"key": "rat", "weight": 4}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}]},
-    {"biome": "dungeon", "size": 11, "monsters": [{"key": "rat", "weight": 3}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}]},
-    {"biome": "dungeon", "size": 14, "monsters": [{"key": "rat", "weight": 3}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}]},
-    {"biome": "dungeon", "size": 15, "monsters": [{"key": "rat", "weight": 2}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 3}, {"key": "bog_witch", "weight": 1}]},
-    {"biome": "dungeon", "size": 16, "monsters": [{"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 3}, {"key": "orc", "weight": 2}, {"key": "bog_witch", "weight": 1}]},
-    {"biome": "dungeon", "size": 18, "monsters": [{"key": "goblin", "weight": 3}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 3}, {"key": "orc", "weight": 3}, {"key": "bog_witch", "weight": 1}]},
-    {"biome": "dungeon", "size": 19, "monsters": [{"key": "goblin", "weight": 3}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 4}, {"key": "orc", "weight": 3}, {"key": "bog_witch", "weight": 1}]},
-    {"biome": "dungeon", "size": 21, "monsters": [{"key": "goblin", "weight": 2}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 4}, {"key": "orc", "weight": 4}, {"key": "bog_witch", "weight": 1}]},
-    {"biome": "dungeon", "size": 22, "monsters": [{"key": "goblin", "weight": 2}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 4}, {"key": "orc", "weight": 4}, {"key": "bog_witch", "weight": 2}]},
-    {"biome": "dungeon", "size": 25, "monsters": [{"key": "goblin", "weight": 1}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 4}, {"key": "orc", "weight": 5}, {"key": "bog_witch", "weight": 2}]},
-    {"biome": "dungeon", "size": 25, "monsters": [{"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 5}, {"key": "orc", "weight": 5}, {"key": "bog_witch", "weight": 2}]},
-    {"biome": "dungeon", "size": 26, "monsters": [{"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 5}, {"key": "orc", "weight": 5}, {"key": "bog_witch", "weight": 2}]},
-    {"biome": "dungeon", "size": 29, "monsters": [{"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 5}, {"key": "orc", "weight": 5}, {"key": "bog_witch", "weight": 2}]},
-    {"biome": "dungeon", "size": 1, "layout": "throne_hall", "boss": "grumhold", "monsters": []}
+    {"biome": "dungeon", "size": 8, "gear": [100], "monsters": [{"key": "rat", "weight": 5}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}]},
+    {"biome": "dungeon", "size": 9, "gear": [100], "monsters": [{"key": "rat", "weight": 4}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}]},
+    {"biome": "dungeon", "size": 11, "gear": [100], "monsters": [{"key": "rat", "weight": 3}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}]},
+    {"biome": "dungeon", "size": 14, "gear": [80, 20], "monsters": [{"key": "rat", "weight": 3}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}]},
+    {"biome": "dungeon", "size": 15, "gear": [50, 50], "monsters": [{"key": "rat", "weight": 2}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 3}, {"key": "bog_witch", "weight": 1}]},
+    {"biome": "dungeon", "size": 16, "gear": [25, 75], "monsters": [{"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 3}, {"key": "orc", "weight": 2}, {"key": "bog_witch", "weight": 1}]},
+    {"biome": "dungeon", "size": 18, "gear": [0, 100], "monsters": [{"key": "goblin", "weight": 3}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 3}, {"key": "orc", "weight": 3}, {"key": "bog_witch", "weight": 1}]},
+    {"biome": "dungeon", "size": 19, "gear": [0, 100], "monsters": [{"key": "goblin", "weight": 3}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 4}, {"key": "orc", "weight": 3}, {"key": "bog_witch", "weight": 1}]},
+    {"biome": "dungeon", "size": 21, "gear": [0, 100], "monsters": [{"key": "goblin", "weight": 2}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 4}, {"key": "orc", "weight": 4}, {"key": "bog_witch", "weight": 1}]},
+    {"biome": "dungeon", "size": 22, "gear": [0, 100], "monsters": [{"key": "goblin", "weight": 2}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 4}, {"key": "orc", "weight": 4}, {"key": "bog_witch", "weight": 2}]},
+    {"biome": "dungeon", "size": 25, "gear": [0, 100], "monsters": [{"key": "goblin", "weight": 1}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 4}, {"key": "orc", "weight": 5}, {"key": "bog_witch", "weight": 2}]},
+    {"biome": "dungeon", "size": 25, "gear": [0, 92, 8], "monsters": [{"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 5}, {"key": "orc", "weight": 5}, {"key": "bog_witch", "weight": 2}]},
+    {"biome": "dungeon", "size": 26, "gear": [0, 86, 14], "monsters": [{"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 5}, {"key": "orc", "weight": 5}, {"key": "bog_witch", "weight": 2}]},
+    {"biome": "dungeon", "size": 29, "gear": [0, 80, 20], "monsters": [{"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "skeleton", "weight": 5}, {"key": "orc", "weight": 5}, {"key": "bog_witch", "weight": 2}]},
+    {"biome": "dungeon", "size": 1, "layout": "throne_hall", "boss": "grumhold", "gear": [0, 80, 20], "monsters": []}
   ],
   "specials": {
     "draws": 4,
@@ -40,6 +40,6 @@
     "orc_warband": ["orc_drummer", "orc", "orc"],
     "orc_warband_large": ["orc_drummer", "orc", "orc", "orc"]
   },
-  "fixed_loot": {"horned_helm": 5, "chrono_hourglass": 8},
+  "fixed_loot": {"chrono_hourglass": 8},
   "consumables_per_floor": 3
 }

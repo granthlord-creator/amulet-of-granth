@@ -19,7 +19,6 @@ from aog.content import modifier_keys as mk
 from aog.systems.constants import (
     BASE_CRIT_MULT,
     ELVEN_GRACE_DODGE,
-    HEAVY_STEALTH_PENALTY,
     IRON_WILL_DEFENSE,
     MARTIAL_ATTACK_TIME,
     MARTIAL_BASE,
@@ -102,7 +101,7 @@ class TraitStatRules:
     def stealth(self, dexterity: int, gear: int) -> int:
         """Below zero for loud heroes, so quiet gear must first pay off that debt."""
         total = dexterity + gear + self._mods.get(mk.STEALTH)
-        total -= self._gear.heavy_pieces * HEAVY_STEALTH_PENALTY
+        total -= self._gear.noise
         return min(MAX_STEALTH, max(MIN_STEALTH, total))
 
     def sand(self) -> int:

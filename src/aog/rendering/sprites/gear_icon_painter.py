@@ -26,6 +26,7 @@ from aog.rendering.sprites.ranged_gear_painter import RangedGearPainter
 HANDLE = (120, 85, 50)
 GUARD = (110, 80, 50)
 GOLD_TRIM = (220, 190, 80)
+METAL = "metal"
 
 
 class GearIconPainter:
@@ -106,6 +107,12 @@ class GearIconPainter:
     @staticmethod
     def _armor(s: pygame.Surface, it: ItemTemplate) -> None:
         c = it.color
+        if it.style == "robe":
+            cut = [(5, 1), (11, 1), (14, 6), (12, 8), (14, 15), (2, 15), (4, 8), (2, 6)]
+            pygame.draw.polygon(s, c, cut)
+            pygame.draw.line(s, shade(c, 0.7), (8, 2), (8, 14))
+            pygame.draw.line(s, GOLD_TRIM, (5, 8), (11, 8))
+            return
         pygame.draw.polygon(
             s,
             c,
@@ -114,6 +121,10 @@ class GearIconPainter:
         pygame.draw.line(s, shade(c, 0.7), (8, 3), (8, 13))
         if it.style == "plate":
             pygame.draw.rect(s, shade(c, 1.2), (5, 4, 2, 6))
+            pygame.draw.line(s, shade(c, 0.6), (4, 11), (12, 11))
+        elif it.style == "chain":
+            for x, y in ((x, y) for y in range(4, 14, 2) for x in range(5 + y // 2 % 2, 12, 2)):
+                s.set_at((x, y), shade(c, 0.6))
 
     @staticmethod
     def _helmet(s: pygame.Surface, it: ItemTemplate) -> None:
@@ -138,6 +149,9 @@ class GearIconPainter:
         pygame.draw.polygon(
             s, shade(c, 0.8), [(8, 2), (12, 2), (12, 9), (15, 10), (15, 12), (8, 12)]
         )
+        if it.family == METAL:
+            pygame.draw.line(s, shade(c, 1.3), (2, 7), (6, 7))
+            pygame.draw.line(s, shade(c, 1.3), (8, 5), (12, 5))
 
     @staticmethod
     def _gloves(s: pygame.Surface, it: ItemTemplate) -> None:
@@ -147,6 +161,8 @@ class GearIconPainter:
             pygame.draw.rect(s, c, (x, 2, 2, 5))
         pygame.draw.rect(s, c, (12, 7, 2, 4))
         pygame.draw.line(s, shade(c, 0.7), (4, 12), (11, 12))
+        if it.family == METAL:
+            pygame.draw.rect(s, shade(c, 1.3), (3, 13, 10, 2))
 
     @staticmethod
     def _ring(s: pygame.Surface, it: ItemTemplate) -> None:

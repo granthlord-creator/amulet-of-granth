@@ -43,7 +43,8 @@ def test_enchant_scrolls_change_gear(kit):
     assert player.equipment.slots["hand1"] == "rusty_sword+1"
     kit.perform(world, "use", kit.put(world, "scroll_enchantment"))
     assert "~" in player.equipment.slots["hand1"] and stats.derive(player).procs
-    assert "+1 of" in kit.rules.naming.name(world, player.equipment.slots["hand1"])
+    name = kit.rules.naming.name(world, player.equipment.slots["hand1"])
+    assert name.endswith(" Rusty Sword +1") and not name.startswith("Rusty")
 
 
 def test_blink_and_teleport_move_you(kit):

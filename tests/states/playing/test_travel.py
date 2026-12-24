@@ -74,7 +74,7 @@ def test_unexplored_ground_is_refused(controller):
 
 def test_a_click_beside_an_item_goes_to_the_item(controller):
     x, y = controller.world.player.position.point
-    controller.world.floor_items[(x + 6, y)] = "dagger"
+    controller.world.floor_items[(x + 6, y)] = "iron_dagger"
     assert controller.travel.route_near((x + 6, y + 1))[-1] == (x + 6, y)
     assert "agger" in controller.travel.name_near((x + 6, y + 1))
 

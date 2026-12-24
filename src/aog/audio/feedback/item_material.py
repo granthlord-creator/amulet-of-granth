@@ -50,9 +50,7 @@ WEAPON_STYLES = {
     "axe": ItemMaterial.AXE,
     "greataxe": ItemMaterial.AXE,
 }
-METAL_STYLES = frozenset({"chain", "plate", "cap", "greathelm", "horned"})
-METAL_KEYS = frozenset({"iron_greaves", "sabatons", "gauntlets", "leech_gauntlets"})
-WOODEN_KEYS = frozenset({"wooden_shield"})
+METAL = "metal"
 
 TAKE_CUES = {m: SoundCue(f"take_{m.value}") for m in ItemMaterial}
 DROP_CUES = {m: SoundCue(f"drop_{m.value}") for m in ItemMaterial}
@@ -73,11 +71,8 @@ class ItemSoundSelector:
                 return ItemMaterial.BOW
             return WEAPON_STYLES.get(item.style, ItemMaterial.BLADE)
         if item.kind == "offhand":
-            if item.style == "tome":
-                return ItemMaterial.BOOK
-            return ItemMaterial.BLUNT if item.key in WOODEN_KEYS else ItemMaterial.METAL
-        metal = item.style in METAL_STYLES or item.key in METAL_KEYS
-        return ItemMaterial.METAL if metal else ItemMaterial.CLOTH
+            return ItemMaterial.BOOK if item.style == "tome" else ItemMaterial.METAL
+        return ItemMaterial.METAL if item.family == METAL else ItemMaterial.CLOTH
 
     def take(self, item: ItemTemplate) -> SoundCue:
         return TAKE_CUES[self.material(item)]

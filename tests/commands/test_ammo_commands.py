@@ -19,15 +19,15 @@ from __future__ import annotations
 def test_ammo_slot_accepts_only_ammo(kit):
     tl = kit.timeline(2, "rogue")
     kit.give(tl, "arrows")
-    kit.give(tl, "shortbow")
+    kit.give(tl, "oak_shortbow")
     cells = tl.world.player.inventory.cells
-    arrows, bow = cells.index("arrows"), cells.index("shortbow")
+    arrows, bow = cells.index("arrows"), cells.index("oak_shortbow")
     assert kit.step(tl, "equip", bow, "ammo") is None
     assert kit.step(tl, "equip", arrows, "hand1") is None
     assert kit.step(tl, "equip", arrows, "ammo") is not None
     assert kit.step(tl, "equip", bow, "hand1") is not None
     worn = tl.world.player.equipment.slots
-    assert worn["ammo"] == "arrows" and worn["hand1"] == "shortbow" and "hand2" not in worn
+    assert worn["ammo"] == "arrows" and worn["hand1"] == "oak_shortbow" and "hand2" not in worn
     assert kit.rules.ranged.fire_label(tl.world.player) == "Fire Bow"
 
 
@@ -56,7 +56,7 @@ def test_pick_up_merges_even_with_a_full_bag(kit):
     cells = tl.world.player.inventory.cells
     for index, key in enumerate(cells):
         if key is None:
-            cells[index] = "dagger"
+            cells[index] = "iron_dagger"
     cells[0] = "bolts*2"
     kit.give(tl, "bolts*5")
     assert cells[0] == "bolts*7"

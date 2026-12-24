@@ -64,12 +64,12 @@ def test_selector_layers_weapon_armor_and_gore(kit) -> None:
     player = world.player
     monster = world.monsters()[0]
     selector = HitSoundSelector()
-    player.equipment.slots["hand1"] = "war_axe+2"
+    player.equipment.slots["hand1"] = "iron_axe+2"
     layers = dict(selector.hit_layers(player, monster, crit=True))
     assert SoundCue.HIT_AXE in layers
     if monster.monster.kind not in ("skeleton", "frost_wraith"):
         assert SoundCue.CRIT_GORE in layers
-    player.equipment.slots["armor"] = "chainmail"
+    player.equipment.slots["armor"] = "iron_chainmail"
     assert selector.armor_cue(player) is SoundCue.HURT_MAIL
     assert selector.death_cue(player) is SoundCue.PLAYER_DEATH
 
@@ -78,15 +78,15 @@ def test_items_sound_like_what_they_are_made_of(kit) -> None:
     selector, item = ItemSoundSelector(), kit.content.item
     expected = {
         "rusty_sword": ItemMaterial.BLADE,
-        "flanged_mace+2": ItemMaterial.BLUNT,
-        "war_axe": ItemMaterial.AXE,
-        "longbow": ItemMaterial.BOW,
+        "iron_mace+2": ItemMaterial.BLUNT,
+        "iron_axe": ItemMaterial.AXE,
+        "oak_longbow": ItemMaterial.BOW,
         "arrows": ItemMaterial.AMMO,
         "potion_healing": ItemMaterial.POTION,
         "scroll_fog": ItemMaterial.PAPER,
         "tome_spark": ItemMaterial.BOOK,
-        "chainmail": ItemMaterial.METAL,
-        "jerkin": ItemMaterial.CLOTH,
+        "iron_chainmail": ItemMaterial.METAL,
+        "hide_jerkin": ItemMaterial.CLOTH,
         "copper_ring": ItemMaterial.TRINKET,
     }
     for key, material in expected.items():

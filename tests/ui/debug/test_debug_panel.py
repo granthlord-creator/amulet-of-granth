@@ -128,12 +128,12 @@ def test_spawn_selected_monster_at_tile_and_ring(setup):
 def test_armory_gives_and_equips(setup):
     panel, ctx, host = setup
     click(panel, ctx, host, "header:Armory")
-    ctx.retained["text:armory.items.filter"] = "greatsword"
-    click(panel, ctx, host, "list:armory.items:greatsword")
+    ctx.retained["text:armory.items.filter"] = "iron greatsword"
+    click(panel, ctx, host, "list:armory.items:iron_greatsword")
     click(panel, ctx, host, "button:Give to bag")
-    assert "greatsword" in host.world.player.inventory.cells
+    assert "iron_greatsword" in host.world.player.inventory.cells
     click(panel, ctx, host, "armory.equip.hand1")
-    assert host.world.player.equipment.slots["hand1"] == "greatsword"
+    assert host.world.player.equipment.slots["hand1"] == "iron_greatsword"
 
 
 def test_cheat_buttons(setup):

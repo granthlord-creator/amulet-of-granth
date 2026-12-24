@@ -29,7 +29,6 @@ from aog.systems.constants import (
     ELVEN_GRACE_DODGE,
     ENCHANT_DEFENSE,
     FIRE_ELEMENTAL_BONUS,
-    HEAVY_STEALTH_PENALTY,
     HP_PER_VIT,
     IRON_WILL_DEFENSE,
     MANA_PER_INT,
@@ -100,10 +99,11 @@ class CombatStatSources:
             StatSource(BASE, "Everyone", BASE_MANA),
             self._attribute(d, "int", MANA_PER_INT),
             StatSource(LEVEL, "Level-ups", MANA_PER_LEVEL * (player.progression.level - 1)),
+            *self._traits.gear(world, player, lambda item, _: item.mana),
         ]
 
     def _damage(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:
-        sources = self._fists(player) if d.martial else self._weapons(world, player)
+        sources = self._fists(world, player) if d.martial else self._weapons(world, player)
         sources += self._traits.buff(player, "might", MIGHT_DAMAGE)
         weapon = sum(source.amount for source in sources)
         raised = DamageScaling.melee(weapon, d.strength) - weapon
@@ -115,11 +115,12 @@ class CombatStatSources:
             player, mk.TWO_HAND_PENALTY, lambda pct: max(1, plain * max(0, 100 - pct) // 100)
         )
 
-    def _fists(self, player: Entity) -> list[StatSource]:
+    def _fists(self, world: World, player: Entity) -> list[StatSource]:
         return [
             StatSource(BASE, "Trained fists", MARTIAL_BASE),
             StatSource(LEVEL, "Half your level", player.progression.level // 2),
             *self._traits.mods(player, mk.MARTIAL_ARTS),
+            *self._traits.gear(world, player, lambda item, _: item.fists),
         ]
 
     def _weapons(self, world: World, player: Entity) -> list[StatSource]:
@@ -184,6 +185,7 @@ class CombatStatSources:
             StatSource(BASE, "Everyone", BASE_CRIT),
             self._attribute(d, "dex", 1),
             *self._traits.mods(player, mk.CRIT),
+            *self._traits.gear(world, player, lambda item, _: item.crit),
         ]
 
     def _dodge(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:
@@ -197,12 +199,12 @@ class CombatStatSources:
         ]
 
     def _stealth(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:
-        heavy = GearProfile.of(player, self._content).heavy_pieces
+        noise = GearProfile.of(player, self._content).noise
         return [
             self._attribute(d, "dex", 1),
             *self._traits.mods(player, mk.STEALTH),
             *self._traits.gear(world, player, lambda item, _: item.stealth),
-            StatSource(GEAR, "Heavy armour", -heavy * HEAVY_STEALTH_PENALTY),
+            StatSource(GEAR, "Heavy armour", -noise),
         ]
 
     def _attack_time(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:

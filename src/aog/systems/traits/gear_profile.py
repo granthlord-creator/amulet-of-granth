@@ -27,6 +27,7 @@ BODY_SLOT = "armor"
 class GearProfile:
     weapons: int
     heavy_pieces: int
+    noise: int
     shield: bool
     two_handed: bool
     body_armor: bool
@@ -40,6 +41,7 @@ class GearProfile:
         return cls(
             weapons=sum(1 for item in items.values() if item.kind == "weapon"),
             heavy_pieces=sum(1 for item in items.values() if item.heavy),
+            noise=sum(item.noise for item in items.values()),
             shield=any(item.shield for item in items.values()),
             two_handed=any(item.two_handed for item in items.values()),
             body_armor=body is not None,
