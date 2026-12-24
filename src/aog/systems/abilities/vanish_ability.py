@@ -38,6 +38,8 @@ class VanishAbility(BaseAbility):
     def activate(self, world: World, player: Entity, events: list[BaseEvent]) -> int:
         for monster in world.monsters():
             monster.awareness.forget()
+            if monster.monster is not None:
+                monster.monster.brain.settle()
         turns = BUFFS["hidden"].turns
         player.status.buffs["hidden"] = turns
         events.append(StatusAppliedEvent(player.eid, "hidden", turns))

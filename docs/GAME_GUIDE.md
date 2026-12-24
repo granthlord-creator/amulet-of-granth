@@ -699,8 +699,8 @@ Rime Wolves and Frost Wraiths exist in the data but don't appear on any floor ye
 | **Caller** | Hunting Dog, Rime Wolf | Warns for one action, then wakes everything within 8 tiles. Only calls when someone nearby is still unaware |
 | **Ambusher** | Deathadder | Hides under stones with its tail showing. Strikes at once when you stand next to it. At 2 tiles your Stealth decides |
 
-- **Stopping a call:** kill, stun, freeze or frighten the caller during its warning. It doesn't try again.
-- **Hidden monsters** can be hit first, and count as unaware for a backstab. Auto-explore and walking stop once when a hint comes into view. Abilities that pick their own target ignore them.
+- **Stopping a call:** kill, stun, freeze or frighten the caller during its warning. It doesn't try again. If you Vanish or take the stairs instead, it warns afresh the next time it sees you.
+- **Hidden monsters** can be hit first, and count as unaware for a backstab. Burning, poison and other lingering damage drives them out. Auto-explore and walking stop once when a hint comes into view. Abilities that pick their own target ignore them.
 
 ## 15. Floors and loot
 

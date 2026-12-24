@@ -190,6 +190,38 @@ def test_a_stunning_palm_stops_a_call(kit):
     assert dog.monster.brain.called and not dog.monster.brain.is_calling
 
 
+def test_vanishing_makes_a_dog_warn_again(kit):
+    world = kit.open_field(kit.world(7, "rogue"))
+    dog = put(kit, world, "dog", 3)
+    put(kit, world, "skeleton", 9, aware=False)
+    kit.perform(world, "wait")
+    assert dog.monster.brain.is_calling
+    kit.rules.abilities.get("vanish").activate(world, world.player, [])
+    assert not dog.monster.brain.is_calling and not dog.monster.brain.called
+    world.player.status.buffs.clear()
+    dog.awareness.notice(world.player.position.point)
+    events = kit.perform(world, "wait")
+    assert any(isinstance(e, MonsterCallingEvent) for e in events)
+    assert not any(isinstance(e, MonsterCalledEvent) for e in events)
+
+
+def test_taking_the_stairs_drops_a_call(kit):
+    world = kit.world(3)
+    dog = kit.spawn(world, "dog", 2)
+    dog.monster.brain.calling_since = world.time
+    kit.rules.floors.enter(world, 2)
+    kit.rules.floors.enter(world, 1)
+    again = world.entity(dog.eid)
+    assert not again.monster.brain.is_calling and not again.monster.brain.called
+
+
+def test_lingering_damage_drives_a_snake_out_of_hiding(kit, field):
+    snake = put(kit, field, "deathadder", 6, aware=False)
+    kit.rules.afflictions.apply_dot(snake, "burn", 1, 3, [])
+    kit.perform(field, "wait")
+    assert not snake.awareness.lurking and field.spotted(snake)
+
+
 def test_an_ambusher_hides_until_the_hero_is_close(kit, field):
     snake = put(kit, field, "deathadder", 4, aware=False)
     assert snake.awareness.lurking

@@ -53,6 +53,8 @@ class FloorSystem(BaseSystem):
         monsters = StateCopier.copy(target.monsters)
         for monster in monsters:
             monster.energy.energy = 0
+            if monster.monster is not None:
+                monster.monster.brain.settle()
         world.entities = [player] + monsters
         world.floor_items = dict(target.items)
         world.fog.clear()

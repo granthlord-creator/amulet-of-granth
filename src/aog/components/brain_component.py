@@ -10,7 +10,7 @@ Purpose:
 Description:
     BrainComponent is a mutable slotted dataclass of plain values that StateCopier can copy.
     Each Strategy in aog.ai.behaviours reads and writes only its own fields.
-    The interrupt method breaks a call that has started, and stuns, freezing and fear use it.
+    Interrupt breaks a call for good, while settle drops plans when the player gets away.
 """
 
 from __future__ import annotations
@@ -36,3 +36,8 @@ class BrainComponent:
         if self.is_calling:
             self.calling_since = None
             self.called = True
+
+    def settle(self) -> None:
+        """Drop what was under way when the player disappears, so it starts afresh next time."""
+        self.calling_since = None
+        self.flee_turns = 0
