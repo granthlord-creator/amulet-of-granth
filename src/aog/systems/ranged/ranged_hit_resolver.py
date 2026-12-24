@@ -23,6 +23,7 @@ from aog.ecs.world import World
 from aog.events.attack_hit_event import AttackHitEvent
 from aog.systems.combat_system import CombatSystem
 from aog.systems.death_system import DeathSystem
+from aog.systems.defense_rules import DefenseRules
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.ranged.ammo_effects import AmmoEffects
 from aog.systems.stats_system import StatsSystem
@@ -57,7 +58,7 @@ class RangedHitResolver:
         raw = (projectile.power + rng.randint(0, 2)) * boost.factor
         pierce = min(100, max(0, int(projectile.data.get("ap", 0))))
         armour = self._stats.defense(target) * (100 - pierce) // 100
-        damage = max(1, int(raw) - armour)
+        damage = DefenseRules.hit(int(raw), armour)
         if crit:
             damage = damage * boost.crit_mult(stats.crit_mult) // 100
         damage = EchoRules.dealt(player, damage)

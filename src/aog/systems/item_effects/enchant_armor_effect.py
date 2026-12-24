@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    EnchantArmorEffect: Scroll of Enchant Armor, adding one point of defence to body armour.
+    EnchantArmorEffect: Scroll of Enchant Armor, adding Defense to body armour.
 
 Purpose:
     This module makes the worn body armour a little tougher.
@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     EnchantArmorEffect implements BaseItemEffect and rewrites the armour slot's item key.
-    The StatsSystem counts the plus of non-weapon gear as extra defence.
+    The StatsSystem counts the plus of non-weapon gear as extra Defense, ENCHANT_DEFENSE for each.
     A GearEnchantedEvent with the word plus drives the glow effect.
 """
 

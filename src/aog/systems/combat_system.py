@@ -45,6 +45,7 @@ from aog.systems.constants import (
 )
 from aog.systems.damage_scaling import DamageScaling
 from aog.systems.death_system import DeathSystem
+from aog.systems.defense_rules import DefenseRules
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.noise_system import NoiseSystem
@@ -78,7 +79,7 @@ class CombatSystem(BaseSystem):
         boost = self.outgoing.boost(player, target, stats, stats.max_hp, weapon=True)
         crit = rng.random() * 100 < stats.crit
         raw = (stats.phys_min + rng.randint(0, 2)) * multiplier * boost.factor
-        phys = max(1, int(raw) - self._stats.defense(target))
+        phys = DefenseRules.hit(int(raw), self._stats.defense(target))
         elemental = stats.elemental
         if crit:
             mult = boost.crit_mult(stats.crit_mult)
@@ -165,8 +166,8 @@ class CombatSystem(BaseSystem):
             return
         template = self._content.monsters[monster.monster.kind]
         crit = rng.random() * 100 < MONSTER_CRIT
-        damage = max(1, monster.combat.base_attack + rng.randint(0, 2) - stats.defense)
-        damage = self._incoming.mitigate(damage * (2 if crit else 1), template, stats)
+        damage = (monster.combat.base_attack + rng.randint(0, 2)) * (2 if crit else 1)
+        damage = self._incoming.blow(damage, template.element, stats)
         damage = GuardRules.soften(world, player, damage)
         player.health.hp -= damage
         events.append(AttackHitEvent(monster.eid, player.eid, damage, crit, 0))

@@ -93,7 +93,7 @@ Regeneration stops while you are poisoned, bleeding, burning or raging.
              Halfling with a two-handed weapon: x 60%
 3. roll    = base + (0 to 2)
 4. boosted = roll x ability multiplier x boosts
-5. hit     = boosted - enemy Defense      (at least 1)
+5. hit     = boosted x 50 / (50 + enemy Defense)      (rounded, at least 1)
 6. crit    = hit x 200%, elemental x 200%   (Orc: 250%, backstab: 125%)
 7. TOTAL   = hit + elemental
 ```
@@ -125,17 +125,17 @@ Elemental damage ignores Defense and isn't raised by step 4.
 
 **Starting damage of each class** (human, level 1):
 
-| Class | Weapon | Str | Base | Damage | Against a goblin (Defense 1) |
+| Class | Weapon | Str | Base | Damage | Against a goblin (Defense 5) |
 |---|---|---|---|---|---|
-| Warrior | 3 | 10 | (3 + 1) x 130% = 5 | 5 to 7 | 4 to 6 |
-| Rogue | 3 | 5 | (3 + 0) x 115% = 3 | 3 to 5 | 2 to 4 |
+| Warrior | 3 | 10 | (3 + 1) x 130% = 5 | 5 to 7 | 5 to 6 |
+| Rogue | 3 | 5 | (3 + 0) x 115% = 3 | 3 to 5 | 3 to 5 |
 | Berserker | 4 | 12 | (4 + 1) x 136% = 6 | 6 to 8 | 5 to 7 |
-| Paladin | 3 | 8 | (3 + 1) x 124% = 4 | 4 to 6 | 3 to 5 |
+| Paladin | 3 | 8 | (3 + 1) x 124% = 4 | 4 to 6 | 4 to 5 |
 | Monk | 6 | 6 | (6 + 0) x 118% = 7 | 7 to 9 | 6 to 8 |
-| Alchemist | 2 | 4 | (2 + 0) x 112% = 2 | 2 to 4 | 1 to 3 |
-| Blood Warlock | 2 | 5 | (2 + 0) x 115% = 2 | 2 to 4 | 1 to 3 |
+| Alchemist | 2 | 4 | (2 + 0) x 112% = 2 | 2 to 4 | 2 to 4 |
+| Blood Warlock | 2 | 5 | (2 + 0) x 115% = 2 | 2 to 4 | 2 to 4 |
 
-**Worked example.** A human Rogue backstabs a floor 1 skeleton (Defense 3). Base 3, roll 3 to 5, x3 = 9 to 15, minus 3 = **6 to 12**. A crit adds 25%: 7 to 15. The skeleton has 15 health.
+**Worked example.** A human Rogue backstabs a floor 1 skeleton (Defense 18, which blocks 26%). Base 3, roll 3 to 5, x3 = 9 to 15, and 74% of that = **7 to 11**. A crit adds 25%: 8 to 13. The skeleton has 18 health.
 
 ### Spells and abilities
 
@@ -170,18 +170,26 @@ A monster's melee attack is checked in this order:
 ```
 1. Statue Form or Mist Form: no damage
 2. Luck (Halfling 12%), then dodge %, then block % (needs a shield)
-3. damage = attack + (0 to 2) - your Defense      (at least 1)
-4. 5% chance to crit: x2
-5. resistance: x (100 - resist %)                 (monsters with an element)
+3. damage = attack + (0 to 2);  5% chance to crit: x2
+4. physical part:  x 50 / (50 + your Defense)
+5. elemental part: x (100 - resistance %)          (half of the blow, if the monster has an element)
 6. Brace: x 60%;  Smite's guard: x 75%            (at least 1, both can apply)
 7. your shield points absorb what is left
 ```
 
-Enemy arrows and spells skip steps 2 to 4: Defense, dodge and block do nothing, so you have to step aside. Resistances, Statue and Mist Form, Brace and shields still protect you. Fire resistance also weakens burning, and poison and bleeding resistance weaken spells that poison or bleed. Their damage is power x (100 + 8 x (Floor - 1))%.
+Enemy arrows can't be dodged by chance, but **a shield can block them and Defense softens them**. Enemy spells ignore Defense, dodge and block, so step aside. Resistances, Statue and Mist Form, Brace and shields still protect you. Fire resistance also weakens burning, and poison and bleeding resistance weaken spells that poison or bleed. Their damage is power x (100 + 8 x (Floor - 1))%.
 
 Shots wait for one of your actions before they fly. Red tiles are hit next turn, orange ones later.
 
-**Defense** = armour + enchantment + perks + buffs. A Gargoyle also gets 2 + Level / 3.
+**Defense** = armour + 3 for each enchantment + perks + buffs. A Gargoyle also gets 5 + Level.
+
+| Defense | 5 | 10 | 25 | 50 | 100 | 150 and more |
+|---|---|---|---|---|---|---|
+| Physical damage blocked | 9% | 17% | 33% | 50% | 67% | 75% |
+
+Below 0, which Rage can cause, you take more damage instead.
+
+**Resistances** cover Fire, Frost, Lightning and Venom (which includes all poison). Traits and gear add up to **at most 75%**. A race or perk that makes you immune ignores that limit, but items never can. Negative numbers are weaknesses.
 
 ## 7. Stealth
 
@@ -274,10 +282,10 @@ A crit on a backstab adds only 25% damage, for everyone. Bonuses to crit damage 
 | Hasted | 15 | +5 Speed |
 | Slowed | 10 | -4 Speed |
 | Mighty | 20 | +3 weapon damage |
-| Stoneskin | 20 | +4 Defense |
-| Raging | 10 | +50% damage, -3 Defense, no scrolls or regeneration |
+| Stoneskin | 20 | +12 Defense |
+| Raging | 10 | +50% damage, -9 Defense, no scrolls or regeneration |
 | Graceful | 8 | +20% dodge |
-| Iron-willed | 10 | +4 Defense, no new poison |
+| Iron-willed | 10 | +12 Defense, no new poison |
 | Bloodthirsty | 12 | +25% damage |
 | Hidden | 6 | Can't be noticed; ends when you hit something |
 | Mist | 3 | Nothing can hit you |
@@ -286,16 +294,16 @@ A crit on a backstab adds only 25% damage, for everyone. Bonuses to crit damage 
 | Guarded by light | 3 | 25% less damage |
 | Ready to ambush | 3 | Next hit counts as a backstab |
 | Poison-bladed | 12 | Hits add 2 poison |
-| Stone-warded | 15 | +5 Defense |
+| Stone-warded | 15 | +15 Defense |
 | Earth-strong | 15 | +4 Str |
-| Mountain-hearted | 20 | +3 Defense |
-| Granite | 10 | -3 Spd, +10 Defense, +4 thorns |
+| Mountain-hearted | 20 | +9 Defense |
+| Granite | 10 | -3 Spd, +30 Defense, +4 thorns |
 | Blood-pacted | 10 | +40% damage |
-| Bloodstone-skinned | 12 | +8 Defense, +4 thorns, +4% lifesteal |
-| Thornrot-hided | 12 | +3 Defense, +6 thorns |
-| Magma-shelled | 12 | +6 Defense, +5 thorns |
-| Thunder-warded | 12 | +5 Defense, +6 thorns |
-| Glacier-shelled | 14 | +8 Defense |
+| Bloodstone-skinned | 12 | +24 Defense, +4 thorns, +4% lifesteal |
+| Thornrot-hided | 12 | +9 Defense, +6 thorns |
+| Magma-shelled | 12 | +18 Defense, +5 thorns |
+| Thunder-warded | 12 | +15 Defense, +6 thorns |
+| Glacier-shelled | 14 | +24 Defense |
 
 Bloodlust gains 3 turns per kill. Spells can set their own duration.
 
@@ -316,7 +324,7 @@ needed Intelligence: tier 1 = 4, tier 2 = 8, tier 3 = 12
 
 ```
 power  = (launcher + enchantment + ammo) x (100 + 3 x Dexterity) / 100     (crossbow: 2 x)
-damage = (power + (0 to 2)) x boosts - Defense x (100 - pierce %)          (at least 1)
+damage = (power + (0 to 2)) x boosts x 50 / (50 + Defense x (100 - pierce %))      (at least 1)
 crit   = damage x 200%        (backstab: 125%)
 ```
 
@@ -365,7 +373,7 @@ Each level gives +2 max health and one point. You choose where it goes: Strength
 | Scholar | +2 Intelligence | Anyone |
 | Fleet Foot | +1 Speed | Anyone |
 | Keen Edge | +6% crit chance | Anyone |
-| Iron Skin | +2 defense | Anyone |
+| Iron Skin | +6 defense | Anyone |
 | Evasion | +6% dodge | Anyone |
 | Pocket Hourglass | +1 Sand of Time | Anyone |
 | Regenerator | Heal over time twice as fast | Anyone |
@@ -377,6 +385,7 @@ Each level gives +2 max health and one point. You choose where it goes: Strength
 | Deadly Crits | Crits deal +40% damage | Anyone |
 | Fire Ward | Take 35% less fire damage | Anyone |
 | Frost Ward | Take 35% less frost damage | Anyone |
+| Storm Ward | Take 35% less lightning damage | Anyone |
 | Quick Study | +15% experience | Anyone |
 | Versatile | +1 to every attribute | Human |
 | Eagle Eye | +6% crit, recognise 25% more items | High Elf |
@@ -386,7 +395,7 @@ Each level gives +2 max health and one point. You choose where it goes: Strength
 | Bull Rush | Headbutt 20% more often | Minotaur |
 | Night Hunger | Steal another 3% of damage as health | Vampire |
 | Infernal Core | Magic and elemental gear deal 20% more, fire immunity | Ashborn |
-| Granite Body | +3 defense | Gargoyle |
+| Granite Body | +9 defense | Gargoyle |
 | Temporal Echo | +1 Sand, peek one more turn | Chronari |
 | Shield Master | Block 15% more often with a shield | Warrior, Paladin |
 | Assassin | Backstabs deal 4x instead of 3x | Rogue |
@@ -396,12 +405,12 @@ Each level gives +2 max health and one point. You choose where it goes: Strength
 | Potent Brews | Potions 25% stronger, bombs hit 3 harder | Alchemist |
 | Crimson Pact | Spells cost 30% less blood, +2% lifesteal | Blood Warlock |
 | Blood Moon | spells cost half, +3% lifesteal | Vampire + Blood Warlock |
-| Living Statue | +3 defense, fists hit 2 harder | Gargoyle + Monk |
+| Living Statue | +9 defense, fists hit 2 harder | Gargoyle + Monk |
 | Deathless Fury | Relentless twice per floor | Orc + Berserker |
 | Shadow Kin | +10 Stealth, 4x backstabs | Halfling + Rogue |
 | Poison Brewer | poison immunity, bombs hit 4 harder | Dwarf + Alchemist |
 | Hellforged | fire immunity, +25% holy damage | Ashborn + Paladin |
-| Iron Hide | +3 defense, 10% more blocks | Dwarf + Warrior |
+| Iron Hide | +9 defense, 10% more blocks | Dwarf + Warrior |
 
 Two-part perks are always offered first when you qualify.
 
@@ -411,7 +420,7 @@ Two-part perks are always offered first when you qualify.
 |---|---|
 | Demonic Horns | +2 Strength, but no helmet fits |
 | Leathery Wings | +2 Speed, 10% less health |
-| Ember Scales | +3 defense, -1 Dexterity |
+| Ember Scales | +9 defense, -1 Dexterity |
 | Venom Fangs | Your attacks poison |
 | Third Eye | +6% crit, recognise 30% of items |
 | Furnace Heart | Magic and elemental gear deal 20% more, 20% more frost damage taken |
@@ -445,7 +454,7 @@ Graceful, keen-eyed and steeped in lore. **Attributes:** +2 Dex, +2 Int, -1 Vit.
 
 Stout, stubborn and at home in heavy steel. **Attributes:** +2 Vit, +1 Str, -1 Spd, -1 Dex.
 
-- Poison does half as much
+- Poison and venom do half as much
 - Heavy armour never slows you down
 - Senses treasure: the minimap shows every item on the floor
 - Iron Will: tougher skin, no poison
@@ -539,13 +548,13 @@ Born outside of time. Rewinds more, lives less. **Attributes:** -2 Str, +2 Int, 
 
 | Class | Str | Vit | Dex | Int | Spd | Health | Mana | Defense | Stealth |
 |---|---|---|---|---|---|---|---|---|---|
-| Warrior | 10 | 10 | 4 | 1 | 10 | 30 | 9 | 3 | -6 |
-| Rogue | 5 | 6 | 12 | 3 | 12 | 22 | 15 | 1 | 22 |
-| Berserker | 12 | 9 | 5 | 0 | 10 | 28 | 6 | 2 | -5 |
-| Paladin | 8 | 9 | 3 | 5 | 10 | 28 | 21 | 3 | -7 |
-| Monk | 6 | 7 | 10 | 3 | 11 | 24 | 15 | 1 | 15 |
-| Alchemist | 4 | 6 | 7 | 9 | 10 | 22 | 33 | 1 | 7 |
-| Blood Warlock | 5 | 6 | 5 | 10 | 10 | 22 | 36 | 1 | 10 |
+| Warrior | 10 | 10 | 4 | 1 | 10 | 30 | 9 | 9 | -6 |
+| Rogue | 5 | 6 | 12 | 3 | 12 | 22 | 15 | 3 | 22 |
+| Berserker | 12 | 9 | 5 | 0 | 10 | 28 | 6 | 6 | -5 |
+| Paladin | 8 | 9 | 3 | 5 | 10 | 28 | 21 | 9 | -7 |
+| Monk | 6 | 7 | 10 | 3 | 11 | 24 | 15 | 3 | 15 |
+| Alchemist | 4 | 6 | 7 | 9 | 10 | 22 | 33 | 3 | 7 |
+| Blood Warlock | 5 | 6 | 5 | 10 | 10 | 22 | 36 | 3 | 10 |
 
 Values are for a human at level 1 with starting gear.
 
@@ -651,10 +660,10 @@ Pays for power in blood, and drinks a little back.
 | Charge | Minotaur | 10 | rush the nearest enemy up to 5 tiles away and gore it |
 | Hellfire | Ashborn | 12 | burn every adjacent enemy, ignoring armour |
 | Brace | Warrior | 20 | take 40% less damage for 5 turns |
-| Rage | Berserker | 30 | +50% damage, -3 defense, no scrolls or regeneration |
+| Rage | Berserker | 30 | +50% damage, -9 defense, no scrolls or regeneration |
 | Poisoned Blade | Rogue | 25 | your hits poison for 12 turns |
 | Elven Grace | High Elf | 30 | +20% dodge for 8 turns |
-| Iron Will | Dwarf | 30 | +4 defense and no poison for 10 turns |
+| Iron Will | Dwarf | 30 | +12 defense and no poison for 10 turns |
 | Bloodlust | Orc | 30 | +25% damage for 12 turns, each kill adds 3 more |
 | Mist Form | Vampire | 35 | nothing can hit you for 3 turns |
 | Statue Form | Gargoyle | 30 | untouchable stone for 3 turns, can't act |
@@ -666,31 +675,31 @@ Floor 1 values. Deeper monsters grow:
 
 ```
 health  = base x (100 + 10 x (Floor - 1))%      (can differ by 1 or 2: the game rounds only at the end)
-attack  = base + (Floor - 1) / 3
-defense = base + (Floor - 1) / 4
+attack  = about base + 0.8 for every 3 floors
+defense = base + 3 for every 4 floors
 ```
 
 | Monster | Health | Attack | Defense | Speed | Perception | XP | Element | Type | Special |
 |---|---|---|---|---|---|---|---|---|---|
-| Giant Rat | 6 | 3 to 5 | 0 | 11 | 20 | 3 | – | beast | – |
-| Goblin | 11 | 4 to 6 | 1 | 10 | 60 | 5 | – | – | – |
-| Ash Cultist | 14 | 6 to 8 | 1 | 9 | 60 | 8 | Fire | cultist | – |
-| Skeleton | 18 | 7 to 9 | 3 | 8 | 50 | 10 | – | undead | – |
-| Hunting Dog | 7 | 4 to 6 | 0 | 16 | 100 | 3 | – | beast | – |
-| Deathadder | 17 | 3 to 5 | 1 | 13 | 75 | 14 | – | beast | poison 3 |
-| The Hunter | 46 | 12 to 14 | 3 | 7 | 95 | 45 | – | – | bleed 1; swing 150% |
-| Rime Wolf | 12 | 5 to 7 | 1 | 14 | 90 | 1 | Frost | beast | – |
-| Frost Wraith | 18 | 6 to 8 | 2 | 10 | 80 | 1 | Frost | undead | – |
+| Giant Rat | 6 | 2 to 4 | 0 | 11 | 20 | 3 | – | beast | – |
+| Goblin | 11 | 3 to 5 | 5 | 10 | 60 | 5 | – | – | – |
+| Ash Cultist | 14 | 5 to 7 | 5 | 9 | 60 | 8 | Fire | cultist | – |
+| Skeleton | 18 | 6 to 8 | 18 | 8 | 50 | 10 | – | undead | – |
+| Hunting Dog | 7 | 3 to 5 | 0 | 16 | 100 | 3 | – | beast | – |
+| Deathadder | 17 | 2 to 4 | 5 | 13 | 75 | 14 | – | beast | poison 3 |
+| The Hunter | 46 | 10 to 12 | 18 | 7 | 95 | 45 | – | – | bleed 1; swing 150% |
+| Rime Wolf | 12 | 4 to 6 | 5 | 14 | 90 | 1 | Frost | beast | – |
+| Frost Wraith | 18 | 5 to 7 | 12 | 10 | 80 | 1 | Frost | undead | – |
 | Goblin Archer | 8 | 2 to 4 | 0 | 10 | 75 | 5 | – | – | casts Goblin Arrow (75% a turn within 7 tiles) |
-| Bog Witch | 13 | 3 to 5 | 1 | 9 | 65 | 9 | – | – | casts Fetid Hands, Venom Bolt (55% a turn within 6 tiles) |
-| Cult Pyromancer | 14 | 4 to 6 | 1 | 9 | 65 | 11 | Fire | cultist | casts Firebolt (60% a turn within 7 tiles) |
-| Frost Shaman | 17 | 4 to 6 | 2 | 9 | 70 | 12 | Frost | – | casts Frost Nova, Frost Bolt (60% a turn within 6 tiles) |
-| Storm Caller | 19 | 5 to 7 | 2 | 10 | 75 | 15 | Storm | – | casts Chain Lightning, Spark (50% a turn within 7 tiles) |
-| Goblin Shieldbearer | 16 | 3 to 5 | 2 | 9 | 60 | 7 | – | – | shield |
+| Bog Witch | 13 | 2 to 4 | 5 | 9 | 65 | 9 | – | – | casts Fetid Hands, Venom Bolt (55% a turn within 6 tiles) |
+| Cult Pyromancer | 14 | 3 to 5 | 5 | 9 | 65 | 11 | Fire | cultist | casts Firebolt (60% a turn within 7 tiles) |
+| Frost Shaman | 17 | 3 to 5 | 12 | 9 | 70 | 12 | Frost | – | casts Frost Nova, Frost Bolt (60% a turn within 6 tiles) |
+| Storm Caller | 19 | 4 to 6 | 12 | 10 | 75 | 15 | Storm | – | casts Chain Lightning, Spark (50% a turn within 7 tiles) |
+| Goblin Shieldbearer | 16 | 2 to 4 | 12 | 9 | 60 | 7 | – | – | shield |
 | Goblin Pickpocket | 10 | 2 to 4 | 0 | 13 (8 with loot) | 70 | 8 | – | – | steals |
-| Orc | 24 | 7 to 9 | 2 | 9 | 55 | 11 | – | – | – |
-| Orc Drummer | 16 | 3 to 5 | 1 | 9 | 60 | 12 | – | – | drums |
-| Troll | 46 | 9 to 11 | 2 | 7 | 45 | 40 | – | – | heals 3 a turn |
+| Orc | 24 | 6 to 8 | 12 | 9 | 55 | 11 | – | – | – |
+| Orc Drummer | 16 | 2 to 4 | 5 | 9 | 60 | 12 | – | – | drums |
+| Troll | 46 | 7 to 9 | 16 | 7 | 45 | 40 | – | – | heals 3 a turn |
 
 Rime Wolves and Frost Wraiths exist in the data but don't appear on any floor yet.
 
@@ -727,7 +736,7 @@ A Champion is a normal monster with a blue glow, **one modifier and one power**.
 | **Hardy** | x1.7 health instead of x1.3 | 2 |
 | **Swift** | +20% speed | 2 |
 | **Watchful** | x1.5 perception, up to 100 | 2 |
-| **Armored** | +1 Defense, +2 from floor 5, +3 from floor 8 | 3 |
+| **Armored** | +3 Defense, +6 from floor 5, +9 from floor 8 | 3 |
 | **Precise** | Your dodge chance is halved against it | 3 |
 | **Warded** | 30% less damage from spells and abilities that ignore Defense | 4 |
 | **Unshaken** | Stuns, freezes, slows, roots and fear last half as long, rounded up | 4 |
@@ -807,13 +816,13 @@ Floors favour variety over numbers. The early ones are small and mixed, and real
 | Bent Knife | 2 attack, swing 80% |
 | Wood Axe | 4 attack, swing 105% |
 | Worn Mace | 3 attack |
-| Wooden Shield | +1 Defense, shield |
-| Leather Armor | +2 Defense |
-| Patched Leathers | +1 Defense |
-| Plain Robe | +1 Defense |
-| Dark Robe | +1 Defense |
+| Wooden Shield | +3 Defense, shield |
+| Leather Armor | +6 Defense |
+| Patched Leathers | +3 Defense |
+| Plain Robe | +3 Defense |
+| Dark Robe | +3 Defense |
 | Old Wraps | – |
-| Old Sandals | +1 Defense |
+| Old Sandals | +3 Defense |
 
 ### Weapons
 
@@ -822,11 +831,11 @@ Floors favour variety over numbers. The early ones are small and mixed, and real
 | Bone Club | 1 | 3 attack, swing 90% |
 | Dagger | 1 | 2 attack, +1 Dex, swing 75% |
 | Hatchet | 1 | 4 attack |
-| Pilgrim's Mace | 1 | 3 attack, +1 Defense |
+| Pilgrim's Mace | 1 | 3 attack, +3 Defense |
 | Ritual Knife | 1 | 2 attack, +1 Int, swing 80% |
 | Rusty Sword | 1 | 3 attack |
-| Flanged Mace | 2 | 4 attack, +1 Defense, swing 110% |
-| Parrying Dagger | 2 | 1 attack, +1 Defense, +2 Dex, swing 75% |
+| Flanged Mace | 2 | 4 attack, +3 Defense, swing 110% |
+| Parrying Dagger | 2 | 1 attack, +3 Defense, +2 Dex, swing 75% |
 | Greatsword | 3 | 8 attack, swing 150%, two-handed |
 | War Axe | 3 | 5 attack, swing 110% |
 | Frostbite | 4 | 4 attack, Frost |
@@ -843,84 +852,84 @@ Floors favour variety over numbers. The early ones are small and mixed, and real
 
 | Item | From floor | Stats |
 |---|---|---|
-| Buckler | 1 | +1 Defense, shield |
-| Kite Shield | 3 | +2 Defense, shield |
+| Buckler | 1 | +3 Defense, shield |
+| Kite Shield | 3 | +6 Defense, shield |
 | Ashen Tome | 4 | +2 elemental, +3 Int |
-| Spiked Shield | 4 | +2 Defense, 2 thorns, shield |
-| Tower Shield | 7 | +4 Defense, +2 Vit, -1 Spd, shield, heavy |
+| Spiked Shield | 4 | +6 Defense, 2 thorns, shield |
+| Tower Shield | 7 | +12 Defense, +2 Vit, -1 Spd, shield, heavy |
 
 ### Body armour
 
 | Item | From floor | Stats |
 |---|---|---|
-| Padded Jerkin | 1 | +1 Defense |
-| Worn Leathers | 1 | +1 Defense, +1 Dex |
-| Chainmail | 2 | +3 Defense, +4 health, heavy |
-| Cultist Robe | 4 | +1 Defense, +3 Int |
-| Knight's Plate | 6 | +5 Defense, -1 Spd, heavy |
-| Shadow Leathers | 6 | +2 Defense, +3 Dex, +1 Spd, +10 stealth |
-| Bloodsoaked Hauberk | 7 | +3 Defense, 3% lifesteal, heavy |
-| Thornmail | 8 | +4 Defense, -1 Spd, 3 thorns, heavy |
+| Padded Jerkin | 1 | +3 Defense |
+| Worn Leathers | 1 | +3 Defense, +1 Dex |
+| Chainmail | 2 | +9 Defense, +4 health, heavy |
+| Cultist Robe | 4 | +3 Defense, +3 Int, 10% Fire resistance |
+| Knight's Plate | 6 | +15 Defense, -1 Spd, heavy |
+| Shadow Leathers | 6 | +6 Defense, +3 Dex, +1 Spd, +10 stealth |
+| Bloodsoaked Hauberk | 7 | +9 Defense, 3% lifesteal, heavy |
+| Thornmail | 8 | +12 Defense, -1 Spd, 3 thorns, heavy |
 
 ### Helmets
 
 | Item | From floor | Stats |
 |---|---|---|
-| Iron Cap | 1 | +1 Defense |
+| Iron Cap | 1 | +3 Defense |
 | Leather Hood | 1 | +1 Dex |
 | Cultist Cowl | 4 | +1 elemental, +2 Int |
-| Great Helm | 5 | +2 Defense, +1 Vit, heavy |
-| Warden's Horned Helm | 5 | +2 Defense, +6 health, +2 Vit, unique |
-| Skull Helm | 6 | +1 Defense, +2 Str |
+| Great Helm | 5 | +6 Defense, +1 Vit, heavy |
+| Warden's Horned Helm | 5 | +6 Defense, +6 health, +2 Vit, unique |
+| Skull Helm | 6 | +3 Defense, +2 Str |
 
 ### Gloves
 
 | Item | From floor | Stats |
 |---|---|---|
 | Cloth Wraps | 1 | +1 Str |
-| Gauntlets | 3 | +1 Defense, +1 Str |
+| Gauntlets | 3 | +3 Defense, +1 Str |
 | Strangler's Grips | 4 | +2 Dex, +1 Str |
 | Cinder Gloves | 5 | +2 elemental |
-| Leech Gauntlets | 6 | +1 Defense, +1 Str, 2% lifesteal |
+| Leech Gauntlets | 6 | +3 Defense, +1 Str, 2% lifesteal |
 
 ### Boots
 
 | Item | From floor | Stats |
 |---|---|---|
-| Leather Boots | 1 | +1 Defense |
-| Swift Boots | 3 | +1 Spd, +1 Dex |
-| Iron Greaves | 4 | +2 Defense |
-| Sabatons | 6 | +3 Defense, -1 Spd, heavy |
-| Boots of Haste | 7 | +3 Spd |
+| Leather Boots | 1 | +3 Defense |
+| Swift Boots | 3 | +1 Spd, +1 Dex, 10% Lightning resistance |
+| Iron Greaves | 4 | +6 Defense |
+| Sabatons | 6 | +9 Defense, -1 Spd, heavy |
+| Boots of Haste | 7 | +3 Spd, 15% Lightning resistance |
 
 ### Belts
 
 | Item | From floor | Stats |
 |---|---|---|
 | Rope Belt | 1 | +1 Vit |
-| Studded Belt | 3 | +1 Defense, +1 Str |
-| Wolfhide Belt | 5 | +1 Spd, +1 Dex |
+| Studded Belt | 3 | +3 Defense, +1 Str |
+| Wolfhide Belt | 5 | +1 Spd, +1 Dex, 15% Frost resistance |
 | Girdle of Might | 6 | +3 Str, +1 Vit |
 
 ### Capes
 
 | Item | From floor | Stats |
 |---|---|---|
-| Tattered Cloak | 1 | +1 Defense |
-| Traveler's Cape | 2 | +1 Dex |
-| Cloak of Thorns | 4 | +1 Defense, 2 thorns |
-| Ashen Mantle | 5 | +2 Defense, +2 Int |
+| Tattered Cloak | 1 | +3 Defense |
+| Traveler's Cape | 2 | +1 Dex, 10% Frost resistance |
+| Cloak of Thorns | 4 | +3 Defense, 2 thorns |
+| Ashen Mantle | 5 | +6 Defense, +2 Int, 15% Fire resistance |
 | Shroud of Smoke | 7 | +2 Dex, +1 Spd, +10 stealth |
 
 ### Amulets
 
 | Item | From floor | Stats |
 |---|---|---|
-| Bone Charm | 1 | +1 Vit |
+| Bone Charm | 1 | +1 Vit, 10% Venom resistance |
 | Amulet of Focus | 3 | +2 Int, +1 Dex |
 | Amulet of Vampirism | 6 | 3% lifesteal |
 | Chronomancer's Hourglass | 8 | +2 Int, +2 Sand, unique |
-| Troll Heart | 8 | +2 Vit, +2 regeneration |
+| Troll Heart | 8 | +2 Vit, +2 regeneration, 15% Venom resistance |
 
 ### Rings
 
@@ -989,7 +998,7 @@ For drain, the number is the percent of damage healed. For frost, it is the chan
 | Item | From floor | Rarity weight | Effect |
 |---|---|---|---|
 | Scroll of Enchant Weapon | 1 | 8 | Your main weapon gains +1 damage (up to +5). |
-| Scroll of Enchant Armor | 1 | 8 | Your body armor gains +1 Defense (up to +5). |
+| Scroll of Enchant Armor | 1 | 8 | Your body armor gains +3 Defense (at most 5 times). |
 | Scroll of Enchantment | 2 | 4 | Imbues your main weapon with a random element: Fire, Frost, Venom or Storm. |
 | Scroll of Noise | 1 | 7 | A deafening shriek. Every monster on the floor comes looking for you. |
 | Scroll of Fog | 1 | 7 | Thick fog fills the 3x3 area around you for 12 turns. Nothing sees in or out. |
@@ -1000,7 +1009,7 @@ For drain, the number is the percent of damage healed. For frost, it is the chan
 | Potion of Purity | 1 | 7 | Cures poison and bleeding and heals a little. |
 | Potion of Haste | 1 | 6 | +5 Speed for 15 turns. |
 | Potion of Might | 1 | 6 | +3 weapon damage for 20 turns. |
-| Potion of Stoneskin | 1 | 6 | +4 Defense for 20 turns. |
+| Potion of Stoneskin | 1 | 6 | +12 Defense for 20 turns. |
 | Potion of Fortitude | 3 | 2 | Permanently +1 Vitality. |
 | Potion of Poison | 1 | 5 | Bad! Poisons you (4 damage per turn for 5 turns). |
 | Potion of Sloth | 1 | 4 | Bad! -4 Speed for 10 turns. |
@@ -1040,10 +1049,10 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 |---|---|---|---|---|---|---|
 | Boulder | 1 | 7 mana | 6 | 7 | 12 damage, push 1 | Hurl a slow, heavy boulder that knocks its target back. |
 | Earthen Might | 1 | 6 mana | 20 | self | you: Earth-strong 15t | Draw strength from the ground: +4 Strength for 15 turns. |
-| Stone Ward | 1 | 6 mana | 20 | self | you: Stone-warded 15t | Stone plates cover you: +5 defense for 15 turns. |
-| Mountain Heart | 2 | 10 mana | 30 | self | you: Mountain-hearted 20t, you: shield 8 for 20t | The mountain guards you: +3 defense and a shield that absorbs at least 8 damage. |
+| Stone Ward | 1 | 6 mana | 20 | self | you: Stone-warded 15t | Stone plates cover you: +15 defense for 15 turns. |
+| Mountain Heart | 2 | 10 mana | 30 | self | you: Mountain-hearted 20t, you: shield 8 for 20t | The mountain guards you: +9 defense and a shield that absorbs at least 8 damage. |
 | Tremor | 2 | 9 mana | 12 | self | 5 damage, rooted 3t | The ground heaves: enemies within 2 tiles are hurt and rooted for 3 turns. |
-| Granite Form | 3 | 12 mana | 35 | self | you: Granite 10t | Become living granite: +10 defense and thorns, but -3 speed, for 10 turns. |
+| Granite Form | 3 | 12 mana | 35 | self | you: Granite 10t | Become living granite: +30 defense and thorns, but -3 speed, for 10 turns. |
 
 ### Fire
 
@@ -1094,12 +1103,12 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 
 | Spell | Schools | Tier | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|---|
-| Bloodstone Skin | Blood + Earth | 3 | 15% health | 30 | self | you: Bloodstone-skinned 12t | Pay in blood for +8 defense, thorns and 4% lifesteal for 12 turns. |
+| Bloodstone Skin | Blood + Earth | 3 | 15% health | 30 | self | you: Bloodstone-skinned 12t | Pay in blood for +24 defense, thorns and 4% lifesteal for 12 turns. |
 | Crimson Storm | Blood + Lightning | 3 | 8% health | 12 | 7 | 12 damage, heals 1 per target, jumps 4x, 10 damage, 85% each, then heals 1 per target | Blood lightning chains through 4 enemies and heals you a little from each. |
 | Frozen Heart | Blood + Frost | 3 | 10% health | 18 | self | 6 damage, slow 3t, 60% freeze, heals 1 per target | Your blood turns to ice: enemies within 2 tiles freeze often, and each heals you a little. |
-| Glacier Shell | Frost + Earth | 3 | 12 mana | 26 | self | slow 4t, 50% freeze, you: Glacier-shelled 14t | Encase yourself in glacier ice: +8 defense, and adjacent enemies freeze often. |
+| Glacier Shell | Frost + Earth | 3 | 12 mana | 26 | self | slow 4t, 50% freeze, you: Glacier-shelled 14t | Encase yourself in glacier ice: +24 defense, and adjacent enemies freeze often. |
 | Hellblood | Blood + Fire | 3 | 10% health | 20 | 7 | 20 damage, burn 5 x4t, heals 8% of damage | Your blood ignites inside an enemy: huge fire damage that heals you slightly. |
-| Magma Shell | Fire + Earth | 3 | 14 mana | 28 | self | burn 4 x4t, you: Magma-shelled 12t | Molten rock armours you (+6 defense, thorns) and burns adjacent enemies. |
+| Magma Shell | Fire + Earth | 3 | 14 mana | 28 | self | burn 4 x4t, you: Magma-shelled 12t | Molten rock armours you (+18 defense, thorns) and burns adjacent enemies. |
 | Noxious Gust | Poison + Wind | 3 | 10 mana | 10 | 8 | 3 damage, push 2, venom 3 x5t stacking | A toxic wind blows through a line of enemies, pushing and poisoning them. |
 | Plague Blood | Blood + Poison | 3 | 6% health | 8 | 8 | 6 damage, venom 5 x6t stacking, heals 15% of damage | A bolt of tainted blood: heavy stacking poison, and it drinks a little for you. |
 | Plasma Storm | Fire + Lightning | 3 | 18 mana | 24 | 7 | 14 damage, burn 3 x3t, jumps 1x, 8 damage, 80% each | Plasma erupts in a 3x3 area, burning and arcing to more enemies. |
@@ -1110,8 +1119,8 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 | Static Frost | Lightning + Frost | 3 | 13 mana | 12 | 7 | 10 damage, slow 2t, 25% freeze, jumps 3x, 8 damage, 80% each, then slow 2t, 25% freeze | Frozen lightning chains through 3 more enemies, chilling each. |
 | Tempest | Lightning + Wind | 3 | 16 mana | 22 | self | 6 damage, push 2, jumps 1x, 5 damage, 80% each, you: Hasted 8t | A storm bursts from you: enemies within 3 are shocked and blown away, and you are hasted. |
 | Thermal Shock | Fire + Frost | 3 | 14 mana | 16 | 7 | 12 damage (+100% if chilled), burn 3 x3t, slow 3t, 30% freeze | Fire and ice at once: double damage against chilled enemies, then chills. |
-| Thornrot Hide | Poison + Earth | 3 | 12 mana | 26 | self | venom 4 x5t, you: Thornrot-hided 12t | Grow a hide of rotten thorns: +3 defense and thorns, and adjacent enemies are poisoned. |
-| Thunder Ward | Lightning + Earth | 3 | 14 mana | 28 | self | 6 damage, jumps 1x, 5 damage, 80% each, you: Thunder-warded 12t | A lodestone ward: +5 defense and shocking thorns, and nearby enemies are struck. |
+| Thornrot Hide | Poison + Earth | 3 | 12 mana | 26 | self | venom 4 x5t, you: Thornrot-hided 12t | Grow a hide of rotten thorns: +9 defense and thorns, and adjacent enemies are poisoned. |
+| Thunder Ward | Lightning + Earth | 3 | 14 mana | 28 | self | 6 damage, jumps 1x, 5 damage, 80% each, you: Thunder-warded 12t | A lodestone ward: +15 defense and shocking thorns, and nearby enemies are struck. |
 | Toxic Pyre | Poison + Fire | 3 | 14 mana | 18 | 7 | ground 6t, each turn: burn 3 x2t, each turn: venom 3 x3t stacking | A 3x3 pyre of poisoned flame burns and poisons for 6 turns. |
 | Venom Arc | Poison + Lightning | 3 | 12 mana | 10 | 7 | 8 damage, venom 3 x5t, jumps 3x, 6 damage, 80% each, then venom 3 x5t | Poisoned lightning arcs through 3 more enemies, poisoning each. |
 | Wildfire | Fire + Wind | 3 | 14 mana | 16 | 8 | 9 damage, push 1, burn 3 x4t | Wind-driven flame rolls through a line of enemies, burning and pushing. |
@@ -1143,7 +1152,6 @@ After you rewind, your next action releases an Echo: a pale blue copy of you tha
 
 Found in the code while writing this guide. None are fixed yet.
 
-- **Defense, dodge and block ignore enemy arrows and spells.** This may be what you want, since you can sidestep them, but heavy armour gives no protection from archers.
 - **Some ranges are longer than your sight.** Thirteen bows and crossbows reach 9 to 13 tiles, and a few spells reach 10, but you see about 8.
 - **Lifesteal texts say "melee damage"**, but arrows also heal you.
 

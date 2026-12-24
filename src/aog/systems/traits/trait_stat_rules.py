@@ -30,7 +30,6 @@ from aog.systems.constants import (
     RAGE_DAMAGE_PCT,
     RAGE_DEFENSE,
     STONE_SKIN_BASE,
-    STONE_SKIN_LEVELS,
 )
 from aog.systems.traits.gear_profile import GearProfile
 from aog.systems.traits.modifiers import Modifiers
@@ -68,7 +67,7 @@ class TraitStatRules:
     def defense(self) -> int:
         bonus = self._mods.get(mk.DEFENSE)
         if self._mods.has(mk.STONE_SKIN):
-            stone = STONE_SKIN_BASE + self._level // STONE_SKIN_LEVELS
+            stone = STONE_SKIN_BASE + self._level
             bonus += stone * self._mods.get(mk.STONE_SKIN)
         if "iron_will" in self._buffs:
             bonus += IRON_WILL_DEFENSE

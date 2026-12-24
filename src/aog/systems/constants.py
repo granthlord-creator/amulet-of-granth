@@ -60,7 +60,11 @@ FOG_TURNS = 12
 HASTE_SPEED = 5
 SLOTH_SPEED = 4
 MIGHT_DAMAGE = 3
-STONESKIN_DEFENSE = 4
+STONESKIN_DEFENSE = 12
+DEFENSE_HALF = 50
+MAX_MITIGATION = 75
+IMMUNE = 100
+ENCHANT_DEFENSE = 3
 POISON_POTION_DAMAGE = 4
 POISON_POTION_KEY = "potion_poison"
 
@@ -93,18 +97,18 @@ BUFFS: dict[str, BuffSpec] = {
     "glacier_shell": BuffSpec("Glacier-shelled", 14),
 }
 BUFF_BONUSES: dict[str, BuffBonus] = {
-    "stone_ward": BuffBonus(defense=5),
+    "stone_ward": BuffBonus(defense=15),
     "earthen_might": BuffBonus(stats={"str": 4}),
-    "mountain_heart": BuffBonus(defense=3),
+    "mountain_heart": BuffBonus(defense=9),
     "bloodlust": BuffBonus(damage_pct=25),
-    "granite_form": BuffBonus(stats={"spd": -3}, defense=10, thorns=4),
+    "granite_form": BuffBonus(stats={"spd": -3}, defense=30, thorns=4),
     "blood_pact": BuffBonus(damage_pct=40),
-    "bloodstone": BuffBonus(defense=8, thorns=4, lifesteal=4),
-    "thornrot": BuffBonus(defense=3, thorns=6),
-    "magma_shell": BuffBonus(defense=6, thorns=5),
-    "thunder_ward": BuffBonus(defense=5, thorns=6),
+    "bloodstone": BuffBonus(defense=24, thorns=4, lifesteal=4),
+    "thornrot": BuffBonus(defense=9, thorns=6),
+    "magma_shell": BuffBonus(defense=18, thorns=5),
+    "thunder_ward": BuffBonus(defense=15, thorns=6),
     "weakened": BuffBonus(damage_pct=-25),
-    "glacier_shell": BuffBonus(defense=8),
+    "glacier_shell": BuffBonus(defense=24),
 }
 MONSTER_BUFFS: dict[str, BuffSpec] = {
     "fear": BuffSpec("Afraid", 5),
@@ -122,11 +126,10 @@ DRUM_HASTE_PCT = 30
 SHIELD_BLOCK_PCT = 50
 
 RAGE_DAMAGE_PCT = 50
-RAGE_DEFENSE = 3
-IRON_WILL_DEFENSE = 4
+RAGE_DEFENSE = 9
+IRON_WILL_DEFENSE = 12
 ELVEN_GRACE_DODGE = 20
-STONE_SKIN_BASE = 2
-STONE_SKIN_LEVELS = 3
+STONE_SKIN_BASE = 5
 MARTIAL_BASE = 3
 MARTIAL_SPEED = 2
 MARTIAL_DODGE = 10

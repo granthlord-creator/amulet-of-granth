@@ -18,10 +18,11 @@ from __future__ import annotations
 import numpy as np
 import pygame
 
-from aog.content.constants import ARGUING, PATROLLING, SLEEPING, WORKING
+from aog.content.constants import ARGUING, PATROLLING, RESIST_NAMES, SLEEPING, WORKING
 from aog.ecs.world import World
 from aog.rendering.camera import Camera
 from aog.rendering.constants import CHAMPION_BLUE, TILE
+from aog.systems.defense_rules import DefenseRules
 from aog.systems.game_rules import GameRules
 from aog.ui.inventory.gear_comparison import GearComparison
 from aog.ui.item_describer import ItemDescriber
@@ -85,15 +86,19 @@ class HoverInspector:
         monster = world.entity(eid)
         template = rules.content.monsters[monster.monster.kind]
         champion = monster.monster.champion
+        defense = monster.combat.base_defense
+        blocked = f" ({DefenseRules.blocked(defense):.0f}%)" if defense else ""
         lines: list[Line] = [
             (monster.name, CHAMPION_BLUE if champion else LOSS if template.desc else WHITE),
             (f"Health {monster.health.hp}/{rules.stats.max_hp(monster)}", WHITE),
             (
                 f"Attack {monster.combat.base_attack}   "
-                f"Defense {monster.combat.base_defense}   Speed {rules.stats.speed(monster)}",
+                f"Defense {defense}{blocked}   Speed {rules.stats.speed(monster)}",
                 WHITE,
             ),
         ]
+        if template.element in RESIST_NAMES:
+            lines.append((f"Half of each blow is {RESIST_NAMES[template.element]}", LOSS))
         if champion is not None:
             book = rules.content.champions
             traits = [book.trait(key) for key in (*champion.modifiers, champion.power)]

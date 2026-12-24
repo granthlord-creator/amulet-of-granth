@@ -27,6 +27,7 @@ from aog.systems.constants import (
     BASE_MANA,
     BASE_SAND,
     ELVEN_GRACE_DODGE,
+    ENCHANT_DEFENSE,
     FIRE_ELEMENTAL_BONUS,
     HEAVY_STEALTH_PENALTY,
     HP_PER_VIT,
@@ -39,7 +40,6 @@ from aog.systems.constants import (
     OTHER_ELEMENTAL_BONUS,
     RAGE_DEFENSE,
     STONE_SKIN_BASE,
-    STONE_SKIN_LEVELS,
     STONESKIN_DEFENSE,
 )
 from aog.systems.damage_scaling import DamageScaling
@@ -165,9 +165,9 @@ class CombatStatSources:
 
     def _defense(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:
         def amount(item, key: ItemKey) -> int:
-            return item.defense + (0 if item.kind == "weapon" else key.plus)
+            return item.defense + (0 if item.kind == "weapon" else ENCHANT_DEFENSE * key.plus)
 
-        stone = STONE_SKIN_BASE + player.progression.level // STONE_SKIN_LEVELS
+        stone = STONE_SKIN_BASE + player.progression.level
         traits = self._traits
         return [
             *traits.mods(player, mk.DEFENSE),

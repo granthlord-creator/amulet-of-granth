@@ -17,14 +17,14 @@ from __future__ import annotations
 
 import random
 
-from aog.content.constants import STATS
+from aog.content.constants import RESIST_NAMES, STATS
 from aog.ecs.world import World
 from aog.factories.player_factory import PlayerFactory
 from aog.systems.combat_stat_sources import COMBAT_STATS
 from aog.systems.constants import BUFFS
 from aog.systems.stat_source import CLASS, GEAR, LEVEL, MAGIC, PERK, RACE
 
-CAPPED = frozenset({"crit", "dodge", "stealth", *STATS})
+CAPPED = frozenset({"crit", "dodge", "stealth", *STATS, *RESIST_NAMES})
 LIMITS = frozenset({"Limit reached", "Cannot go lower"})
 
 
@@ -54,7 +54,7 @@ def test_sources_always_add_up_to_the_real_number(kit):
         random_hero(kit, world, rng)
         player, explain = world.player, kit.rules.breakdown.breakdown
         derived = kit.rules.stats.derive(player)
-        for key in (*STATS, *COMBAT_STATS):
+        for key in (*STATS, *COMBAT_STATS, *RESIST_NAMES):
             parts = explain(world, key)
             assert sum(source.amount for source in parts.sources) == parts.total, key
             if key not in CAPPED:

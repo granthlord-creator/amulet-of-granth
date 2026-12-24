@@ -36,6 +36,7 @@ class ItemTemplate:
     attack_time: int = 100
     two_handed: bool = False
     stats: dict[str, int] = field(default_factory=dict)
+    resists: dict[str, int] = field(default_factory=dict)
     min_floor: int = 1
     weight: int = 10
     unique: bool = False

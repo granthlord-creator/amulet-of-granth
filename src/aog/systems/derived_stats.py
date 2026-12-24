@@ -15,7 +15,9 @@ Description:
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from types import MappingProxyType
 
 from aog.systems.traits.modifiers import Modifiers
 
@@ -47,6 +49,7 @@ class DerivedStats:
     martial: bool = False
     stealth: int = 0
     mods: Modifiers = Modifiers()
+    resists: Mapping[str, int] = field(default_factory=lambda: MappingProxyType({}))
 
     def attribute(self, key: str) -> int:
         return {

@@ -23,13 +23,14 @@ from aog.ecs.base_system import BaseSystem
 from aog.ecs.entity import Entity
 from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.constants import (
-    DRUM_HASTE_PCT,
     BASE_CRIT,
     BASE_HP,
     BASE_MANA,
     BASE_SAND,
     BLEED_PCT,
     BUFF_BONUSES,
+    DRUM_HASTE_PCT,
+    ENCHANT_DEFENSE,
     FIRE_ELEMENTAL_BONUS,
     HASTE_SPEED,
     HP_PER_VIT,
@@ -52,6 +53,7 @@ from aog.systems.derived_stats import DerivedStats
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.traits.gear_profile import GearProfile
 from aog.systems.traits.modifier_system import ModifierSystem
+from aog.systems.traits.resistance_rules import ResistanceRules
 from aog.systems.traits.trait_stat_rules import TraitStatRules
 
 
@@ -67,6 +69,7 @@ class StatsSystem(BaseSystem):
         defense = max_hp = elemental = sand = lifesteal = thorns = regen = stealth = 0
         weapons: list[tuple[int, int]] = []
         procs: list[str] = []
+        worn_resists: dict[str, int] = {}
         mods = self.modifiers.of(player)
         sure_footed = mods.has(mk.HEAVY_NO_SLOW)
         for key in player.equipment.slots.values():
@@ -81,6 +84,8 @@ class StatsSystem(BaseSystem):
                 if sure_footed and item.heavy and stat == "spd" and value < 0:
                     continue
                 stats[stat] = stats.get(stat, 0) + value
+            for kind, value in item.resists.items():
+                worn_resists[kind] = worn_resists.get(kind, 0) + value
             defense += item.defense
             max_hp += item.max_hp
             elemental += item.elemental
@@ -88,7 +93,7 @@ class StatsSystem(BaseSystem):
             if item.kind == "weapon":
                 weapons.append((item.attack + parsed.plus, item.attack_time))
             else:
-                defense += parsed.plus
+                defense += ENCHANT_DEFENSE * parsed.plus
             if element:
                 procs.append(element)
                 elemental += FIRE_ELEMENTAL_BONUS if element == "fire" else OTHER_ELEMENTAL_BONUS
@@ -146,6 +151,7 @@ class StatsSystem(BaseSystem):
             martial=traits.martial,
             stealth=traits.stealth(dex, stealth),
             mods=mods,
+            resists=ResistanceRules.of(mods, worn_resists),
         )
         return EchoRules.weaken(derived) if player.is_echo else derived
 

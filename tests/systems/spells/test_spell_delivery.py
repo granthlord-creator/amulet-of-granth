@@ -97,4 +97,4 @@ def test_self_buff_raises_defense(kit):
     before = kit.rules.stats.derive(world.player).defense
     px, py = world.player.position.point
     assert kit.perform(world, "cast", "stone_ward", px, py) is not None
-    assert kit.rules.stats.derive(world.player).defense == before + 5
+    assert kit.rules.stats.derive(world.player).defense == before + 15

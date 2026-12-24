@@ -414,7 +414,7 @@
   ],
   "delivery": "instant",
   "shape": "self",
-  "desc": "Stone plates cover you: +5 defense for 15 turns.",
+  "desc": "Stone plates cover you: +15 defense for 15 turns.",
   "glyph": "SW",
   "tier": 1,
   "color": [
@@ -531,7 +531,7 @@
   ],
   "delivery": "instant",
   "shape": "self",
-  "desc": "The mountain guards you: +3 defense and a shield that absorbs at least 8 damage.",
+  "desc": "The mountain guards you: +9 defense and a shield that absorbs at least 8 damage.",
   "glyph": "MH",
   "tier": 2,
   "color": [
@@ -562,7 +562,7 @@
   ],
   "delivery": "instant",
   "shape": "self",
-  "desc": "Become living granite: +10 defense and thorns, but -3 speed, for 10 turns.",
+  "desc": "Become living granite: +30 defense and thorns, but -3 speed, for 10 turns.",
   "glyph": "GF",
   "tier": 3,
   "color": [
@@ -1612,7 +1612,7 @@
   ],
   "delivery": "instant",
   "shape": "self",
-  "desc": "Pay in blood for +8 defense, thorns and 4% lifesteal for 12 turns.",
+  "desc": "Pay in blood for +24 defense, thorns and 4% lifesteal for 12 turns.",
   "glyph": "BS",
   "tier": 3,
   "color": [
@@ -1766,7 +1766,7 @@
   ],
   "delivery": "instant",
   "shape": "self_area",
-  "desc": "Grow a hide of rotten thorns: +3 defense and thorns, and adjacent enemies are poisoned.",
+  "desc": "Grow a hide of rotten thorns: +9 defense and thorns, and adjacent enemies are poisoned.",
   "glyph": "TH",
   "tier": 3,
   "color": [
@@ -1925,7 +1925,7 @@
   ],
   "delivery": "instant",
   "shape": "self_area",
-  "desc": "Molten rock armours you (+6 defense, thorns) and burns adjacent enemies.",
+  "desc": "Molten rock armours you (+18 defense, thorns) and burns adjacent enemies.",
   "glyph": "MS",
   "tier": 3,
   "color": [
@@ -2050,7 +2050,7 @@
   ],
   "delivery": "instant",
   "shape": "self_area",
-  "desc": "A lodestone ward: +5 defense and shocking thorns, and nearby enemies are struck.",
+  "desc": "A lodestone ward: +15 defense and shocking thorns, and nearby enemies are struck.",
   "glyph": "TD",
   "tier": 3,
   "color": [
@@ -2137,7 +2137,7 @@
   ],
   "delivery": "instant",
   "shape": "self_area",
-  "desc": "Encase yourself in glacier ice: +8 defense, and adjacent enemies freeze often.",
+  "desc": "Encase yourself in glacier ice: +24 defense, and adjacent enemies freeze often.",
   "glyph": "GL",
   "tier": 3,
   "color": [

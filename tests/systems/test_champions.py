@@ -61,7 +61,7 @@ def test_modifiers_change_the_numbers(kit, field):
     for floor, bonus in ((2, 1), (5, 2), (8, 3)):
         brutal = crown(kit, field, "orc", "volatile", "brutal", "armored", floor=floor)
         assert brutal.combat.base_attack == plain.combat.base_attack + bonus
-        assert brutal.combat.base_defense == plain.combat.base_defense + bonus
+        assert brutal.combat.base_defense == plain.combat.base_defense + 3 * bonus
 
 
 def test_watchful_precise_warded_and_unshaken(kit, field):

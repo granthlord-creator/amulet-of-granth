@@ -16,7 +16,7 @@ Description:
 from __future__ import annotations
 
 from aog.content import modifier_keys as mk
-from aog.content.constants import STATS
+from aog.content.constants import RESIST_NAMES, STATS
 from aog.content.content_registry import ContentRegistry
 from aog.ecs.base_system import BaseSystem
 from aog.ecs.entity import Entity
@@ -25,6 +25,7 @@ from aog.systems.combat_stat_sources import MARTIAL_LABEL, CombatStatSources
 from aog.systems.constants import HASTE_SPEED, MARTIAL_SPEED, SLOTH_SPEED
 from aog.systems.item_naming_system import ItemNamingSystem
 from aog.systems.ranged.ranged_system import RangedSystem
+from aog.systems.resistance_sources import ResistanceSources
 from aog.systems.stat_source import BASE, CLASS, LEVEL, MAGIC, StatBreakdown, StatSource
 from aog.systems.stats_system import StatsSystem
 from aog.systems.trait_sources import TraitSources
@@ -43,13 +44,16 @@ class StatBreakdownSystem(BaseSystem):
         self._ranged = ranged
         self._traits = TraitSources(content, stats.modifiers, naming)
         self._combat = CombatStatSources(content, self._traits, ranged)
+        self._resists = ResistanceSources(self._traits)
 
     def breakdown(self, world: World, key: str) -> StatBreakdown:
-        """The sources of an attribute such as str, or of one of COMBAT_STATS."""
+        """The sources of an attribute, one of COMBAT_STATS, or the resistance to an element."""
         derived = self._stats.derive(world.player)
         if key in STATS:
             sources = self._attribute(world, world.player, key, derived.martial)
             return self._balanced(derived.attribute(key), sources)
+        if key in RESIST_NAMES:
+            return self._balanced(derived.resists[key], self._resists.of(world, key))
         return self._balanced(self._total(world.player, key), self._combat.of(world, key, derived))
 
     def _total(self, player: Entity, key: str) -> int:

@@ -27,9 +27,9 @@
     "blurb": "Stout, stubborn and at home in heavy steel.",
     "skin": [210, 150, 120],
     "stats": {"vit": 2, "str": 1, "spd": -1, "dex": -1},
-    "mods": {"poison_resist": 50, "heavy_no_slow": 1, "sense_treasure": 1, "teleport_fail": 50},
+    "mods": {"resist_venom": 50, "heavy_no_slow": 1, "sense_treasure": 1, "teleport_fail": 50},
     "ability": "iron_will",
-    "pros": ["Poison does half as much", "Heavy armour never slows you down", "Senses treasure: the minimap shows every item on the floor", "Iron Will: tougher skin, no poison"],
+    "pros": ["Poison and venom do half as much", "Heavy armour never slows you down", "Senses treasure: the minimap shows every item on the floor", "Iron Will: tougher skin, no poison"],
     "cons": ["-1 Speed", "Teleport and Blink scrolls fail half the time"]
   },
   {
@@ -71,7 +71,7 @@
     "blurb": "Undying hunger. Heals by feeding, burns in fire.",
     "skin": [225, 225, 235],
     "stats": {"str": 1, "dex": 1},
-    "mods": {"lifesteal": 3, "poison_resist": 100, "bleed_resist": 100, "healing_pct": -50, "resist_fire": -50, "stealth": 5},
+    "mods": {"lifesteal": 3, "resist_venom": 100, "bleed_resist": 100, "healing_pct": -50, "resist_fire": -50, "stealth": 5},
     "ability": "mist_form",
     "pros": ["Steals 3% of melee damage as health", "Immune to poison and bleeding", "Mist Form: nothing can hit you", "Creature of the night: +5 Stealth"],
     "cons": ["Healing potions work half as well", "Takes 50% more fire damage"]
@@ -93,7 +93,7 @@
     "blurb": "Living stone. Slow, hard, and nearly unbreakable.",
     "skin": [140, 140, 150],
     "stats": {"vit": 1, "spd": -1},
-    "mods": {"stone_skin": 1, "poison_resist": 100, "bleed_resist": 100, "max_hp_pct": -20, "resist_frost": -30},
+    "mods": {"stone_skin": 1, "resist_venom": 100, "bleed_resist": 100, "max_hp_pct": -20, "resist_frost": -30},
     "ability": "statue_form",
     "pros": ["Stone skin: armour that grows with your level", "Immune to poison and bleeding", "Statue Form: untouchable for a moment"],
     "cons": ["-1 Speed and 20% less health", "Frost cracks stone: 30% more frost damage"]

@@ -117,7 +117,7 @@ class GameRules:
         status = StatusSystem(content, stats, death, fov, afflictions, mana)
         projectiles = ProjectileSystem(PayloadRegistry())
         zones.effects.register(BurstZoneEffect())
-        zones.effects.register(EchoZoneEffect(stats, afflictions))
+        zones.effects.register(EchoZoneEffect(content, stats, afflictions))
         spells = SpellRegistry(content, combat, stats, fov, projectiles, zones, afflictions, mana)
         ranged = RangedSystem(content, combat, stats, projectiles, afflictions, death)
         levels = LevelGenerator(content)

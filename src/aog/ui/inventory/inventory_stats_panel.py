@@ -17,7 +17,9 @@ from __future__ import annotations
 
 import pygame
 
-from aog.content.constants import STAT_NAMES, STATS
+from aog.content.constants import RESIST_NAMES, STAT_NAMES, STATS
+from aog.systems.constants import IMMUNE, MAX_MITIGATION
+from aog.systems.defense_rules import DefenseRules
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.stat_source import CLASS, GEAR, LEVEL, MAGIC, PERK, RACE
 from aog.ui.hud_state import HudState
@@ -59,7 +61,7 @@ COMBAT_ROWS: tuple[tuple[str, str, str, tuple[int, int, int], str], ...] = (
     ("damage", "sword", "Damage", BODY, "Weapon, raised by Strength"),
     ("shot", "bow", "Shot damage", BODY, "Bow, ammo and Dexterity"),
     ("elemental", "flame", "Elemental", SOURCE_COLORS[MAGIC], "Only from gear"),
-    ("defense", "shield", "Defense", TIME, "Off every hit you take"),
+    ("defense", "shield", "Defense", TIME, "Softens physical hits"),
     ("crit", "star", "Crit", SAND, "Hits much harder"),
     ("dodge", "boot", "Dodge", BRASS_LIGHT, "Avoids a hit fully"),
     ("stealth", "cloak", "Stealth", MUTED, "Harder to notice"),
@@ -67,7 +69,14 @@ COMBAT_ROWS: tuple[tuple[str, str, str, tuple[int, int, int], str], ...] = (
     ("max_sand", "sand", "Sands", SAND, "Turns you can rewind"),
 )
 ROLLED = frozenset({"damage", "shot"})
-PERCENT = frozenset({"crit", "dodge", "attack_time"})
+PERCENT = frozenset({"crit", "dodge", "attack_time", *RESIST_NAMES})
+RESIST_TOP = COMBAT_TOP + len(COMBAT_ROWS) * ROW + 24
+RESIST_COLORS = {
+    "fire": (240, 130, 70),
+    "frost": (130, 200, 240),
+    "storm": (235, 220, 110),
+    "venom": (130, 210, 100),
+}
 
 
 class InventoryStatsPanel:
@@ -76,6 +85,10 @@ class InventoryStatsPanel:
 
     @staticmethod
     def row_rect(key: str) -> pygame.Rect:
+        if key in RESIST_NAMES:
+            row, column = divmod(list(RESIST_NAMES).index(key), 2)
+            half = (RIGHT - X) // 2
+            return pygame.Rect(X - 8 + column * half, RESIST_TOP - 4 + row * ROW, half, ROW)
         if key in STATS:
             top = ATTRIBUTE_TOP + STATS.index(key) * ROW
         else:
@@ -84,7 +97,7 @@ class InventoryStatsPanel:
 
     @classmethod
     def row_at(cls, pos: tuple[int, int]) -> str | None:
-        keys = (*STATS, *(row[0] for row in COMBAT_ROWS))
+        keys = (*STATS, *(row[0] for row in COMBAT_ROWS), *RESIST_NAMES)
         return next((key for key in keys if cls.row_rect(key).collidepoint(pos)), None)
 
     @staticmethod
@@ -92,7 +105,8 @@ class InventoryStatsPanel:
         """Tooltip with every single source of one row."""
         parts = hud.rules.breakdown.breakdown(hud.world, key)
         unit = "%" if key in PERCENT else ""
-        name = STAT_NAMES.get(key) or next(row[2] for row in COMBAT_ROWS if row[0] == key)
+        names = STAT_NAMES | {element: f"{n} resistance" for element, n in RESIST_NAMES.items()}
+        name = names.get(key) or next(row[2] for row in COMBAT_ROWS if row[0] == key)
         spread = f"-{parts.total + 2}" if key in ROLLED and parts.total else ""
         lines: list[Line] = [(f"{name} {parts.total}{spread}{unit}", BRASS_LIGHT)]
         for source in parts.sources:
@@ -106,6 +120,13 @@ class InventoryStatsPanel:
             lines.append((f"  {empty}", FAINT))
         if key in ATTRIBUTE_HINTS:
             lines.append((ATTRIBUTE_HINTS[key], MUTED))
+        elif key == "defense":
+            lines.append((f"You take {DefenseRules.summary(parts.total)}.", MUTED))
+            lines.append((f"The limit is {MAX_MITIGATION}%.", MUTED))
+        elif key in RESIST_NAMES:
+            immune = parts.total >= IMMUNE
+            note = "You are immune." if immune else f"The limit is {MAX_MITIGATION}%."
+            lines.append((note, MUTED))
         elif key in ROLLED and parts.total:
             lines.append(("Each hit rolls up to 2 more.", MUTED))
         return lines
@@ -117,11 +138,8 @@ class InventoryStatsPanel:
         self._draw_attributes(screen, hud)
         self._theme.frames.divider(screen, X, COMBAT_TOP - 28, RIGHT - X)
         self._draw_combat(screen, hud)
-        y = COMBAT_TOP + len(COMBAT_ROWS) * ROW + 12
-        self._theme.frames.divider(screen, X, y, RIGHT - X)
-        for i, line in enumerate(("Point at any number to see", "exactly where it comes from.")):
-            self._theme.text.draw(screen, line, ((X + RIGHT) // 2, y + 20 + i * 22), TIME,
-                                  center=True)
+        self._theme.frames.divider(screen, X, RESIST_TOP - 12, RIGHT - X)
+        self._draw_resists(screen, hud)
 
     def _draw_attributes(self, screen: pygame.Surface, hud: HudState) -> None:
         text, head = self._theme.text, ATTRIBUTE_TOP - 28
@@ -146,7 +164,18 @@ class InventoryStatsPanel:
             self._theme.icons.draw(screen, icon, color, (X, y - 2))
             text.draw(screen, label, (X + 28, y + 2), BODY)
             text.draw(screen, self._value(hud, derived, key), (X + 150, y + 2), color)
+            if key == "defense":
+                note = DefenseRules.summary(derived.defense)
             text.draw(screen, note, (RIGHT, y + 2), FAINT, right=True)
+
+    def _draw_resists(self, screen: pygame.Surface, hud: HudState) -> None:
+        resists = hud.rules.stats.derive(hud.world.player).resists
+        for element, name in RESIST_NAMES.items():
+            rect, value = self.row_rect(element), resists[element]
+            shown = "immune" if value >= IMMUNE else f"{value}%"
+            color = LOSS if value < 0 else RESIST_COLORS[element] if value else FAINT
+            self._theme.text.draw(screen, f"{name} resist", (rect.x + 8, rect.y + 6), BODY)
+            self._theme.text.draw(screen, shown, (rect.right - 20, rect.y + 6), color, right=True)
 
     @staticmethod
     def _value(hud: HudState, derived: DerivedStats, key: str) -> str:

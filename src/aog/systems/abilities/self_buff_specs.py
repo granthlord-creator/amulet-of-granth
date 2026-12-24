@@ -31,7 +31,7 @@ SELF_BUFF_SPECS: tuple[SelfBuffSpec, ...] = (
     SelfBuffSpec(
         "rage",
         "Rage",
-        "Rage: +50% damage, -3 defense, no scrolls or regeneration",
+        "Rage: +50% damage, -9 defense, no scrolls or regeneration",
         "rage",
         "You fly into a rage!",
         "RG",
@@ -61,7 +61,7 @@ SELF_BUFF_SPECS: tuple[SelfBuffSpec, ...] = (
     SelfBuffSpec(
         "iron_will",
         "Iron Will",
-        "Iron Will: +4 defense and no poison for 10 turns",
+        "Iron Will: +12 defense and no poison for 10 turns",
         "iron_will",
         "Your will turns to iron.",
         "IW",

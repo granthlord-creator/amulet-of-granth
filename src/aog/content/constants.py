@@ -62,6 +62,12 @@ SLOT_NAMES: dict[str, str] = {
     "hand2": "Off hand",
     "ammo": "Ammo",
 }
+RESIST_NAMES: dict[str, str] = {
+    "fire": "Fire",
+    "frost": "Frost",
+    "storm": "Lightning",
+    "venom": "Venom",
+}
 HAND_SLOTS: tuple[str, ...] = ("hand1", "hand2")
 
 CONSUMABLE_KINDS: tuple[str, ...] = ("scroll", "potion", "tome")

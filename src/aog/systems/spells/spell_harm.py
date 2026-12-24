@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module hides the difference between a player casting at monsters and a monster casting.
     Player spells go through CombatSystem so traits, experience and kill effects all apply.
-    Resistances lower monster spells but armour does not, and either side may heal itself.
+    Resistances lower monster spells, Defense and shields stop arrows, and either side can heal.
 
 Description:
     SpellHarm is a small Facade over CombatSystem, AfflictionSystem, StatsSystem and FovSystem.
@@ -18,11 +18,13 @@ from __future__ import annotations
 from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
+from aog.events.attack_missed_event import AttackMissedEvent
 from aog.events.entity_healed_event import EntityHealedEvent
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.champions.constants import WARDED_PCT
 from aog.systems.combat_system import CombatSystem
+from aog.systems.defense_rules import DefenseRules
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.fov_system import FovSystem
 from aog.systems.noise_system import NoiseSystem
@@ -76,6 +78,8 @@ class SpellHarm:
             world.log(f"{spell} hits the {victim.name} for {dealt}.", heard=True)
         else:
             amount += ChampionRules.spell_might(caster)
+            if not loud and self._shield_stops(ctx, victim):
+                return 0
             amount, who = self._resisted(ctx, victim, amount), EchoRules.victim(victim)
             spell = f"The {caster.name}'s {ctx.template.name}"
             if amount <= 0:
@@ -90,11 +94,25 @@ class SpellHarm:
         return dealt
 
     def _resisted(self, ctx: SpellContext, victim: Entity, amount: int) -> int:
-        """Apply the player's resistance to the element of the spell's first school."""
+        """Defense stops arrows, and resistances the element of a spell's first school."""
         if not victim.is_player:
             return amount
+        if ctx.template.style == ARROW_STYLE:
+            return DefenseRules.hit(amount, self.stats.derive(victim).defense)
         element = SCHOOL_ELEMENTS.get(ctx.template.schools[0], "")
         return IncomingHitRules.resist_element(amount, element, self.stats.derive(victim))
+
+    def _shield_stops(self, ctx: SpellContext, victim: Entity) -> bool:
+        """Whether the hero's shield catches a monster's arrow."""
+        world = ctx.world
+        if not victim.is_player or not IncomingHitRules.blocks(
+            world.rng, self.stats.derive(victim)
+        ):
+            return False
+        ctx.events.append(AttackMissedEvent(ctx.caster.eid, victim.eid))
+        owner = "Your Echo's" if victim.is_echo else "Your"
+        world.log(f"{owner} shield stops the {ctx.caster.name}'s {ctx.template.name}.", heard=True)
+        return True
 
     def lingering(self, victim: Entity, kind: str, power: int) -> int:
         """Power of damage over time after the player's resistances; monsters have none."""

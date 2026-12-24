@@ -15,11 +15,12 @@ Description:
 
 from __future__ import annotations
 
-from aog.content.constants import STAT_NAMES, STATS
+from aog.content.constants import RESIST_NAMES, STAT_NAMES, STATS
 from aog.content.content_registry import ContentRegistry
 from aog.content.item_template import ItemTemplate
 from aog.core.item_key import ItemKey
 from aog.ecs.world import World
+from aog.systems.constants import ENCHANT_DEFENSE
 from aog.systems.item_naming_system import ItemNamingSystem
 from aog.systems.spells.spell_failure import SpellFailure
 from aog.ui.ranged_item_lines import RangedItemLines
@@ -114,7 +115,8 @@ class ItemDescriber:
             spec = self._content.elements[element]
             lines.append((f"{spec.name}: {spec.description}", spec.color))
         if item.kind != "weapon" and plus:
-            lines.append((f"+{item.defense + plus} Defense (+{plus} enchanted)", WHITE))
+            defense = item.defense + ENCHANT_DEFENSE * plus
+            lines.append((f"+{defense} Defense (+{plus} enchanted)", WHITE))
         elif item.defense:
             lines.append((f"+{item.defense} Defense", WHITE))
         if item.max_hp:
@@ -134,6 +136,8 @@ class ItemDescriber:
                         STAT_GAIN if value > 0 else STAT_LOSS,
                     )
                 )
+        for element, value in item.resists.items():
+            lines.append((f"{value:+d}% {RESIST_NAMES[element]} resistance", STAT_GAIN))
         if item.stealth:
             lines.append((f"{item.stealth:+d} Stealth", STAT_GAIN))
         if item.sand:

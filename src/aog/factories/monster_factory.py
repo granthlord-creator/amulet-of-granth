@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     MonsterFactory is a Factory that reads the MonsterTemplate Flyweight from the ContentRegistry.
-    Health is raised by HEALTH_PCT and grows per floor, attack every three and defence every four.
+    Health is raised by HEALTH_PCT, and blows are softened to ATTACK_PCT to fit the armour rules.
     The entity gets a MonsterComponent holding the key, so it keeps sharing the template.
 """
 
@@ -24,6 +24,8 @@ from aog.core.types import Point
 from aog.ecs.entity import Entity
 
 HEALTH_PCT = 120
+ATTACK_PCT = 80
+DEFENSE_STEP = 3
 
 
 class MonsterFactory:
@@ -40,7 +42,8 @@ class MonsterFactory:
             position=PositionComponent(*position),
             health=HealthComponent(hp, hp),
             combat=CombatStatsComponent(
-                template.attack + depth // 3, template.defense + depth // 4
+                round((template.attack + depth // 3) * ATTACK_PCT / 100),
+                template.defense + DEFENSE_STEP * (depth // 4),
             ),
             monster=MonsterComponent(key),
         )

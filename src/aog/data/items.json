@@ -24,7 +24,7 @@
     "style": "mace",
     "color": [170, 170, 180],
     "attack": 4,
-    "defense": 1,
+    "defense": 3,
     "attack_time": 110,
     "min_floor": 2
   },
@@ -121,7 +121,7 @@
     "style": "mace",
     "color": [210, 200, 150],
     "attack": 3,
-    "defense": 1
+    "defense": 3
   },
   {
     "key": "ritual_knife",
@@ -140,7 +140,7 @@
     "style": "dagger",
     "color": [170, 180, 200],
     "attack": 1,
-    "defense": 1,
+    "defense": 3,
     "attack_time": 75,
     "stats": {"dex": 2},
     "min_floor": 2
@@ -211,7 +211,7 @@
     "kind": "offhand",
     "style": "buckler",
     "color": [130, 90, 50],
-    "defense": 1,
+    "defense": 3,
     "shield": true
   },
   {
@@ -220,7 +220,7 @@
     "kind": "offhand",
     "style": "kite",
     "color": [60, 80, 150],
-    "defense": 2,
+    "defense": 6,
     "min_floor": 3,
     "shield": true
   },
@@ -240,7 +240,7 @@
     "kind": "offhand",
     "style": "tower",
     "color": [110, 110, 120],
-    "defense": 4,
+    "defense": 12,
     "stats": {"vit": 2, "spd": -1},
     "min_floor": 7,
     "heavy": true,
@@ -252,7 +252,7 @@
     "kind": "offhand",
     "style": "kite",
     "color": [120, 90, 70],
-    "defense": 2,
+    "defense": 6,
     "min_floor": 4,
     "thorns": 2,
     "shield": true
@@ -263,7 +263,7 @@
     "kind": "armor",
     "style": "cloth",
     "color": [130, 95, 60],
-    "defense": 1
+    "defense": 3
   },
   {
     "key": "worn_leathers",
@@ -271,7 +271,7 @@
     "kind": "armor",
     "style": "cloth",
     "color": [95, 70, 45],
-    "defense": 1,
+    "defense": 3,
     "stats": {"dex": 1}
   },
   {
@@ -280,7 +280,7 @@
     "kind": "armor",
     "style": "chain",
     "color": [150, 155, 165],
-    "defense": 3,
+    "defense": 9,
     "max_hp": 4,
     "min_floor": 2,
     "heavy": true
@@ -291,7 +291,8 @@
     "kind": "armor",
     "style": "robe",
     "color": [90, 40, 110],
-    "defense": 1,
+    "defense": 3,
+    "resists": {"fire": 10},
     "stats": {"int": 3},
     "min_floor": 4
   },
@@ -301,7 +302,7 @@
     "kind": "armor",
     "style": "plate",
     "color": [200, 205, 215],
-    "defense": 5,
+    "defense": 15,
     "stats": {"spd": -1},
     "min_floor": 6,
     "heavy": true
@@ -312,7 +313,7 @@
     "kind": "armor",
     "style": "cloth",
     "color": [50, 45, 60],
-    "defense": 2,
+    "defense": 6,
     "stealth": 10,
     "stats": {"dex": 3, "spd": 1},
     "min_floor": 6,
@@ -324,7 +325,7 @@
     "kind": "armor",
     "style": "chain",
     "color": [140, 60, 60],
-    "defense": 3,
+    "defense": 9,
     "min_floor": 7,
     "weight": 5,
     "lifesteal": 3,
@@ -336,7 +337,7 @@
     "kind": "armor",
     "style": "plate",
     "color": [110, 130, 90],
-    "defense": 4,
+    "defense": 12,
     "stats": {"spd": -1},
     "min_floor": 8,
     "weight": 4,
@@ -357,7 +358,7 @@
     "kind": "helmet",
     "style": "cap",
     "color": [140, 145, 155],
-    "defense": 1
+    "defense": 3
   },
   {
     "key": "great_helm",
@@ -365,7 +366,7 @@
     "kind": "helmet",
     "style": "greathelm",
     "color": [170, 175, 185],
-    "defense": 2,
+    "defense": 6,
     "stats": {"vit": 1},
     "min_floor": 5,
     "heavy": true
@@ -376,7 +377,7 @@
     "kind": "helmet",
     "style": "horned",
     "color": [140, 145, 155],
-    "defense": 2,
+    "defense": 6,
     "max_hp": 6,
     "stats": {"vit": 2},
     "min_floor": 5,
@@ -398,7 +399,7 @@
     "kind": "helmet",
     "style": "cap",
     "color": [225, 220, 200],
-    "defense": 1,
+    "defense": 3,
     "stats": {"str": 2},
     "min_floor": 6
   },
@@ -408,7 +409,7 @@
     "kind": "boots",
     "style": "boots",
     "color": [100, 70, 45],
-    "defense": 1
+    "defense": 3
   },
   {
     "key": "swift_boots",
@@ -416,6 +417,7 @@
     "kind": "boots",
     "style": "boots",
     "color": [60, 110, 70],
+    "resists": {"storm": 10},
     "stats": {"spd": 1, "dex": 1},
     "min_floor": 3
   },
@@ -425,7 +427,7 @@
     "kind": "boots",
     "style": "boots",
     "color": [150, 155, 165],
-    "defense": 2,
+    "defense": 6,
     "min_floor": 4
   },
   {
@@ -434,6 +436,7 @@
     "kind": "boots",
     "style": "boots",
     "color": [230, 200, 90],
+    "resists": {"storm": 15},
     "stats": {"spd": 3},
     "min_floor": 7,
     "weight": 3
@@ -444,7 +447,7 @@
     "kind": "boots",
     "style": "boots",
     "color": [180, 185, 195],
-    "defense": 3,
+    "defense": 9,
     "stats": {"spd": -1},
     "min_floor": 6,
     "heavy": true
@@ -463,7 +466,7 @@
     "kind": "gloves",
     "style": "gloves",
     "color": [150, 155, 165],
-    "defense": 1,
+    "defense": 3,
     "stats": {"str": 1},
     "min_floor": 3
   },
@@ -491,7 +494,7 @@
     "kind": "gloves",
     "style": "gloves",
     "color": [120, 40, 50],
-    "defense": 1,
+    "defense": 3,
     "stats": {"str": 1},
     "min_floor": 6,
     "lifesteal": 2
@@ -587,6 +590,7 @@
     "kind": "amulet",
     "style": "amulet",
     "color": [225, 220, 200],
+    "resists": {"venom": 10},
     "stats": {"vit": 1}
   },
   {
@@ -625,6 +629,7 @@
     "kind": "amulet",
     "style": "amulet",
     "color": [90, 140, 60],
+    "resists": {"venom": 15},
     "stats": {"vit": 2},
     "min_floor": 8,
     "weight": 3,
@@ -636,7 +641,7 @@
     "kind": "cape",
     "style": "cape",
     "color": [90, 80, 70],
-    "defense": 1
+    "defense": 3
   },
   {
     "key": "travelers_cape",
@@ -644,6 +649,7 @@
     "kind": "cape",
     "style": "cape",
     "color": [60, 90, 60],
+    "resists": {"frost": 10},
     "stats": {"dex": 1},
     "min_floor": 2
   },
@@ -653,7 +659,8 @@
     "kind": "cape",
     "style": "cape",
     "color": [70, 60, 60],
-    "defense": 2,
+    "defense": 6,
+    "resists": {"fire": 15},
     "stats": {"int": 2},
     "min_floor": 5
   },
@@ -663,7 +670,7 @@
     "kind": "cape",
     "style": "cape",
     "color": [80, 100, 60],
-    "defense": 1,
+    "defense": 3,
     "min_floor": 4,
     "thorns": 2
   },
@@ -692,7 +699,7 @@
     "kind": "belt",
     "style": "belt",
     "color": [90, 60, 40],
-    "defense": 1,
+    "defense": 3,
     "stats": {"str": 1},
     "min_floor": 3
   },
@@ -711,6 +718,7 @@
     "kind": "belt",
     "style": "belt",
     "color": [130, 120, 110],
+    "resists": {"frost": 15},
     "stats": {"spd": 1, "dex": 1},
     "min_floor": 5
   },
@@ -730,7 +738,7 @@
     "style": "scroll",
     "color": [220, 200, 150],
     "weight": 8,
-    "desc": "Your body armor gains +1 Defense (up to +5)."
+    "desc": "Your body armor gains +3 Defense (at most 5 times)."
   },
   {
     "key": "scroll_enchantment",
@@ -830,7 +838,7 @@
     "style": "potion",
     "color": [230, 60, 60],
     "weight": 6,
-    "desc": "+4 Defense for 20 turns."
+    "desc": "+12 Defense for 20 turns."
   },
   {
     "key": "potion_fortitude",

@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.content.content_registry import ContentRegistry
 from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
 from aog.ecs.ground_zone import GroundZone
@@ -23,13 +24,17 @@ from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.champions.constants import ECHO_ZONE
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.stats_system import StatsSystem
+from aog.systems.traits.incoming_hit_rules import IncomingHitRules
 from aog.systems.zones.base_zone_effect import BaseZoneEffect
 
 
 class EchoZoneEffect(BaseZoneEffect):
     key = ECHO_ZONE
 
-    def __init__(self, stats: StatsSystem, afflictions: AfflictionSystem) -> None:
+    def __init__(
+        self, content: ContentRegistry, stats: StatsSystem, afflictions: AfflictionSystem
+    ) -> None:
+        self._content = content
         self._stats = stats
         self._afflictions = afflictions
 
@@ -42,9 +47,11 @@ class EchoZoneEffect(BaseZoneEffect):
         striker = world.actor(zone.owner_eid)
         if striker is None or not striker.alive:
             return
+        element = self._content.monsters[striker.monster.kind].element
         for victim in world.party():
             if zone.covers(victim.position.point):
-                power = striker.combat.base_attack + 1 - self._stats.defense(victim)
-                dealt = self._afflictions.harm(world, striker, victim, max(1, power), events)
+                stats = self._stats.derive(victim)
+                power = IncomingHitRules.blow(striker.combat.base_attack + 1, element, stats)
+                dealt = self._afflictions.harm(world, striker, victim, power, events)
                 blow = f"The {striker.name}'s blow echoes and hits {EchoRules.victim(victim)}"
                 world.log(f"{blow} for {dealt}.", heard=True)

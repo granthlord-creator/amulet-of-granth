@@ -39,7 +39,7 @@ def test_enchant_scrolls_change_gear(kit):
     weapon, defense = stats.derive(player).weapon, stats.derive(player).defense
     kit.perform(world, "use", kit.put(world, "scroll_enchant_weapon"))
     kit.perform(world, "use", kit.put(world, "scroll_enchant_armor"))
-    assert stats.derive(player).weapon == weapon + 1 and stats.derive(player).defense == defense + 1
+    assert stats.derive(player).weapon == weapon + 1 and stats.derive(player).defense == defense + 3
     assert player.equipment.slots["hand1"] == "rusty_sword+1"
     kit.perform(world, "use", kit.put(world, "scroll_enchantment"))
     assert "~" in player.equipment.slots["hand1"] and stats.derive(player).procs

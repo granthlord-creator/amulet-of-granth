@@ -15,7 +15,7 @@ Description:
 
 from __future__ import annotations
 
-from aog.content.constants import SLOT_NAMES
+from aog.content.constants import RESIST_NAMES, SLOT_NAMES
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.game_rules import GameRules
@@ -69,6 +69,10 @@ class GearComparison:
             if change:
                 better = (change < 0) == lower_is_better
                 lines.append((f"  {label} {change:+d}{unit}", GAIN if better else LOSS))
+        for element, name in RESIST_NAMES.items():
+            change = then.resists[element] - now.resists[element]
+            if change:
+                lines.append((f"  {name} resistance {change:+d}%", GAIN if change > 0 else LOSS))
         double = rules.preview.wearing(player, bag_index)
         ranged = rules.ranged
         shots = [ranged.shot_power(who, ranged.loadout(who)) for who in (player, double)]

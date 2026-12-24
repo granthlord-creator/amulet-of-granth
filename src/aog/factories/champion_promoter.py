@@ -22,6 +22,8 @@ from aog.content.content_registry import ContentRegistry
 from aog.content.monster_template import MonsterTemplate
 from aog.ecs.entity import Entity
 
+ARMORED_DEFENSE = 3
+
 
 class ChampionPromoter:
     def __init__(self, content: ContentRegistry) -> None:
@@ -85,7 +87,8 @@ class ChampionPromoter:
             champion.might = book.step(book.brutal_floors, floor)
             monster.combat.base_attack += champion.might
         if champion.has("armored"):
-            monster.combat.base_defense += book.step(book.armored_floors, floor)
+            steps = book.step(book.armored_floors, floor)
+            monster.combat.base_defense += ARMORED_DEFENSE * steps
         titles = [book.trait(key).name for key in (*modifiers, power)]
         monster.name = " ".join((*titles, monster.name))
         monster.monster.champion = champion

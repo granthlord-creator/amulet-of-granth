@@ -44,7 +44,7 @@ KEYWORDS: dict[str, tuple[str, str]] = {
     "Dodge": (r"dodge", "Chance to avoid a melee attack. Arrows and spells ignore it."),
     "Block": (
         r"blocks?",
-        "Chance for a shield to stop a melee attack. Arrows and spells ignore it.",
+        "Chance for a shield to stop a melee attack or an arrow. Spells ignore it.",
     ),
     "Stealth": (r"stealth", "The higher it is, the later enemies notice you."),
     "Swing time": (r"swing time", "How long one attack takes. Under 100% is faster than normal."),
