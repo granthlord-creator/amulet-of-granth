@@ -12,3 +12,5 @@ Features we agreed the game should get, but have not started.
 - **The Nemesis.** The monster that killed you comes back promoted in a later run: it keeps your weapon, gains a power and remembers you, such as "Grik, Slayer of Kemal". Each kill promotes it again. Beat it to take your weapon back. Needs hero names and the dead hero's weapon.
 - **Named enemies with better gear.** Rare special enemies with their own names. They can appear in a run and hold an item of a higher material than the floor normally gives.
 - **Portals.** They can bring in enemies from far deeper, who drop better gear than the floor normally gives.
+- **Gods.** Kemal will add a God system after the race and class rework. Paladins will get boosted effects from their god. The rest is not designed yet.
+- **Mixed schools.** Kemal's idea: schools such as Holy, Demonic, Melee, Ranged and Subtlety that can be mixed. The Paladin's old Smite is saved for this, perhaps as Holy + Melee. The Rogue's old Shadowstep is saved too, as a high-level mixed Subtlety skill. The rest is not designed yet.

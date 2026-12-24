@@ -18,8 +18,11 @@ from __future__ import annotations
 from aog.content import modifier_keys as mk
 from aog.content.spell_template import SpellTemplate
 from aog.ecs.entity import Entity
+from aog.systems.crafts.blood_debt import BloodDebt
 from aog.systems.mana.mana_system import ManaSystem
 from aog.systems.stats_system import StatsSystem
+
+BLOOD_PER_MANA_PCT = 1
 
 
 class SpellCosts:
@@ -28,23 +31,29 @@ class SpellCosts:
         self.mana = mana
 
     def blood_cost(self, caster: Entity, template: SpellTemplate) -> int:
-        if not template.hp_cost or not caster.is_player:
+        if not caster.is_player:
             return 0
         stats = self._stats.derive(caster)
-        cost = stats.max_hp * template.hp_cost * stats.mods.pct(mk.BLOOD_COST_PCT) / 100
+        share = template.hp_cost
+        if stats.mods.has(mk.BLOOD_MAGIC):
+            share += template.mana * BLOOD_PER_MANA_PCT
+        if not share:
+            return 0
+        cost = stats.max_hp * share * stats.mods.pct(mk.BLOOD_COST_PCT) / 100
         return max(1, round(cost))
 
     def label(self, caster: Entity, template: SpellTemplate) -> str:
-        if template.hp_cost:
+        if self.blood_cost(caster, template):
             return f"{self.blood_cost(caster, template)} HP"
         return f"{template.mana} mana" if template.mana else "free"
 
     def problem(self, caster: Entity, template: SpellTemplate) -> str | None:
         if not caster.is_player:
             return None
-        if template.hp_cost and caster.health.hp <= self.blood_cost(caster, template):
+        blood = self.blood_cost(caster, template)
+        if blood and caster.health.hp <= blood:
             return "Not enough blood"
-        if template.mana and self.mana.current(caster) < template.mana:
+        if template.mana and not blood and self.mana.current(caster) < template.mana:
             return "Not enough mana"
         return None
 
@@ -54,5 +63,8 @@ class SpellCosts:
             return 0
         blood = self.blood_cost(caster, template)
         caster.health.hp -= blood
-        self.mana.spend(caster, template.mana)
+        if self._stats.modifiers.of(caster).has(mk.BLOOD_MAGIC):
+            BloodDebt.owe(caster, blood)
+        else:
+            self.mana.spend(caster, template.mana)
         return blood

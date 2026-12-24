@@ -61,7 +61,7 @@ All three are tier 6 and equally strong, so none of them replaces another. The b
 | **Found in** | The Void, Granth's Lair | The High Court, rarely in Granth's Lair | The Pact Halls, rarely in the Depths and Granth's Lair |
 
 - **Mixing is allowed.** There is no bonus for wearing a full set.
-- **Paladins** break their oath with a demonic weapon, just as they do with venom.
+- **Paladins** can't use Demonic weapons, and **Blood Warlocks** can't use Heavenly weapons (decided, see [CLASS_DESIGN.md](CLASS_DESIGN.md)).
 - **Vampires** can use heavenly gear, but lose a little health when they put it on.
 - **Each has its own side branch:** The Void, The High Court and The Pact Halls, all in [BRANCH_DESIGN.md](BRANCH_DESIGN.md).
 

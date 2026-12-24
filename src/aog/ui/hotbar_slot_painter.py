@@ -98,13 +98,14 @@ class HotbarSlotPainter:
         spell = rules.content.spells.get(slot_id)
         if spell is not None:
             can_pay = rules.spells.costs.problem(player, spell) is None
-            if spell.hp_cost:
-                return (f"-{rules.spells.costs.blood_cost(player, spell)}", LOSS), can_pay
+            blood = rules.spells.costs.blood_cost(player, spell)
+            if blood:
+                return (f"-{blood}", LOSS), can_pay
             return ((str(spell.mana), MANA_TEXT) if spell.mana else None), can_pay
         ability = rules.abilities.get(slot_id)
-        if ability is not None and ability.per_floor:
-            left = rules.abilities.uses_left(hud.world, ability)
-            return (f"x{left}", SAND), left > 0
+        charges = ability.charges(player) if ability is not None else None
+        if charges is not None:
+            return (f"x{charges}", SAND), charges > 0
         if ability is not None and ability.hp_cost_pct:
             cost = rules.abilities.blood_cost(player, ability)
             return (f"-{cost}", LOSS), player.health.hp > cost

@@ -124,7 +124,7 @@ def test_pick_mode_spawns_on_the_clicked_game_tile(arena_state):
     frame(state, screen)
     px, py = state.session.world.player.position.point
     target = (px + 4, py + 1)
-    state.debug.begin_pick("goblin", 1)
+    state.debug.begin_pick("goblin")
     pos = None
     for x in range(0, SCREEN_WIDTH, 8):
         for y in range(0, SCREEN_HEIGHT, 8):

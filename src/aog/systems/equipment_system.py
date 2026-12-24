@@ -29,9 +29,13 @@ class EquipmentSystem(BaseSystem):
         self._stats = stats
         self._stacks = AmmoStacks(content)
 
-    def equip(self, player: Entity, bag_index: int, slot: str) -> bool:
+    def equip(
+        self, player: Entity, bag_index: int, slot: str, into: dict[str, str] | None = None
+    ) -> bool:
+        """Wear a bag item, or put it into another set of slots such as the spare weapons."""
         assert player.inventory is not None and player.equipment is not None
-        cells, worn = player.inventory.cells, player.equipment.slots
+        cells = player.inventory.cells
+        worn = player.equipment.slots if into is None else into
         key = cells[bag_index]
         assert key is not None
         if self._stacks.same_kind(worn.get(slot), key):

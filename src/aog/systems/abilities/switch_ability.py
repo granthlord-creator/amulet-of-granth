@@ -1,0 +1,56 @@
+"""
+Classes or Structs:
+    SwitchAbility: Changes between the Warrior's two weapon sets in no time.
+
+Purpose:
+    This module makes the Warrior a master of weapons.
+    Switching is free, and the first hit afterwards surprises the enemy.
+    It also decides what the other two buttons do, because they follow the weapons in hand.
+
+Description:
+    SwitchAbility asks WeaponSets to swap the hands with the spare set.
+    The opening_blow buff waits for the next hit of a weapon, however long that takes.
+    The explanation of the button names the weapons that are waiting.
+"""
+
+from __future__ import annotations
+
+from aog.core.base_event import BaseEvent
+from aog.core.types import Point
+from aog.ecs.entity import Entity
+from aog.ecs.world import World
+from aog.events.status_applied_event import StatusAppliedEvent
+from aog.systems.abilities.base_ability import BaseAbility
+from aog.systems.crafts.weapon_sets import WeaponSets
+
+OPENING = "opening_blow"
+
+
+class SwitchAbility(BaseAbility):
+    key = "switch"
+    display_name = "Switch"
+    summary = "Swap weapon sets for free; next hit +50%."
+    cooldown = 4
+    description = "Switch: change to your other weapons in no time; your next hit deals 50% more"
+    glyph = "SW"
+    icon_color = (235, 200, 120)
+
+    def __init__(self, sets: WeaponSets) -> None:
+        self._sets = sets
+
+    def note(self, player: Entity) -> str:
+        names = self._sets.names(player)
+        return f"Waiting: {names}." if names else "Your second set is empty. Fill it in the bag."
+
+    def unavailable(self, world: World, player: Entity) -> str | None:
+        return None if self._sets.names(player) else "Your second set is empty"
+
+    def activate(
+        self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None
+    ) -> int:
+        names = self._sets.names(player)
+        self._sets.swap(player)
+        player.status.buffs[OPENING] = 1
+        events.append(StatusAppliedEvent(player.eid, OPENING, 1))
+        world.log(f"You switch to your {names}.")
+        return 0

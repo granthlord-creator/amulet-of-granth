@@ -21,6 +21,7 @@ from dataclasses import dataclass, field
 @dataclass(slots=True)
 class EquipmentComponent:
     slots: dict[str, str] = field(default_factory=dict)
+    spare: dict[str, str] = field(default_factory=dict)
 
     def get(self, slot: str) -> str | None:
         return self.slots.get(slot)

@@ -23,6 +23,7 @@ from aog.events.entity_moved_event import EntityMovedEvent
 from aog.systems.spells.effects.base_spell_effect import BaseSpellEffect
 from aog.systems.spells.spell_context import SpellContext
 from aog.systems.spells.spell_harm import SpellHarm
+from aog.systems.traits.guard_rules import GuardRules
 
 
 def _sign(value: int) -> int:
@@ -37,6 +38,8 @@ class DisplaceEffect(BaseSpellEffect):
 
     def apply(self, ctx: SpellContext, target: Entity, spec: SpellEffectSpec) -> None:
         if not target.alive or target is ctx.caster:
+            return
+        if target.is_player and GuardRules.steady(target):
             return
         anchor = ctx.center if spec.text("from", "caster") == "center" else ctx.origin
         start = target.position.point

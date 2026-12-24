@@ -54,7 +54,8 @@ class EchoRecorder:
             struck = before.blocker_at(*tile) is not None
             return (EchoMove.STRIKE if struck else EchoMove.STEP), tile, ""
         if tag == "ability":
-            return EchoMove.ABILITY, here, str(values[0])
+            aimed = (int(values[1]), int(values[2])) if len(values) == 3 else here
+            return EchoMove.ABILITY, aimed, str(values[0])
         if tag == "cast":
             return EchoMove.SPELL, (int(values[1]), int(values[2])), str(values[0])
         if tag == "fire":

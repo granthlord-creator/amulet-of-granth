@@ -35,7 +35,8 @@ def test_intelligence_adds_no_flat_damage(kit):
 def test_fighters_hit_harder_than_casters_on_floor_one(kit):
     derive = kit.rules.stats.derive
     power = {k: derive(kit.world(1, k).player).phys_max for k in kit.content.classes}
-    assert min(power["warrior"], power["berserker"]) > max(power["alchemist"], power["blood_warlock"])
+    casters = max(power["alchemist"], power["blood_warlock"])
+    assert min(power["warrior"], power["berserker"]) > casters
 
 
 def test_small_lifesteal_adds_up_slowly(kit):

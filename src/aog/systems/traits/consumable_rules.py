@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module holds the quirks that change what a scroll or potion does for a character.
     Raging berserkers cannot read, orcs misread, and dwarves resist being teleported.
-    A paladin who drinks poison breaks their oath and loses Smite for the floor.
+    A paladin who drinks poison breaks their oath and loses Holy Ground for the floor.
 
 Description:
     ConsumableRules is a Strategy that ItemUseSystem consults before and after an item's effect.
@@ -21,20 +21,20 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.constants import POISON_POTION_KEY
 from aog.systems.traits.modifier_system import ModifierSystem
+from aog.systems.traits.oath_rules import OathRules
 
 MISREAD_POOL: tuple[str, ...] = ("scroll_noise", "scroll_fog", "scroll_teleport")
 TELEPORT_SCROLLS = frozenset({"scroll_teleport", "scroll_blink"})
-OATH_COUNTER = "oath_broken"
-OATH_ABILITY = "smite"
 
 
 class ConsumableRules:
     def __init__(self, content: ContentRegistry, modifiers: ModifierSystem) -> None:
         self._content = content
         self._modifiers = modifiers
+        self.oath = OathRules(content, modifiers)
 
     def refusal(self, player: Entity, key: str) -> str | None:
-        if self._content.item(key).kind == "scroll" and "rage" in player.status.buffs:
+        if self._content.item(key).kind == "scroll" and "rampage" in player.status.buffs:
             return "You are far too angry to read."
         return None
 
@@ -58,8 +58,5 @@ class ConsumableRules:
         return True
 
     def after_use(self, world: World, player: Entity, key: str) -> None:
-        if key != POISON_POTION_KEY or OATH_ABILITY not in self._modifiers.ability_keys(player):
-            return
-        if not world.floor_counters.get(OATH_COUNTER):
-            world.floor_counters[OATH_COUNTER] = 1
-            world.log("You have broken your oath! Smite fails you until the next floor.")
+        if key == POISON_POTION_KEY:
+            self.oath.break_it(world, player)

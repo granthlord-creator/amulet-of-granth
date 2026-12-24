@@ -18,13 +18,11 @@ from __future__ import annotations
 from aog.content.constants import STAT_NAMES
 from aog.systems.constants import (
     BUFF_BONUSES,
-    ELVEN_GRACE_DODGE,
     GUARD_BUFFS,
     HASTE_SPEED,
-    IRON_WILL_DEFENSE,
     MIGHT_DAMAGE,
-    RAGE_DAMAGE_PCT,
-    RAGE_DEFENSE,
+    OPENING_BLOW_PCT,
+    RAMPAGE_DEFENSE,
     SLOTH_SPEED,
     STONESKIN_DEFENSE,
 )
@@ -34,19 +32,26 @@ TEXTS: dict[str, str] = {
     "sloth": f"-{SLOTH_SPEED} Speed.",
     "might": f"+{MIGHT_DAMAGE} weapon damage.",
     "stoneskin": f"+{STONESKIN_DEFENSE} Defense.",
-    "rage": (
-        f"+{RAGE_DAMAGE_PCT}% damage, but -{RAGE_DEFENSE} Defense. "
-        "You can't read scrolls or heal over time."
+    "rampage": (
+        f"Fury counts double, and a kill makes your next step or attack free, "
+        f"but -{RAMPAGE_DEFENSE} Defense. You can't read scrolls or heal over time."
     ),
-    "elven_grace": f"+{ELVEN_GRACE_DODGE}% dodge.",
-    "iron_will": f"+{IRON_WILL_DEFENSE} Defense, and you can't be poisoned.",
+    "free_move": "Your next step or attack takes no time.",
+    "opening_blow": f"Your next hit deals {OPENING_BLOW_PCT}% more.",
+    "flowing_water": "The first attack each turn turns back on your enemies.",
+    "keen_moment": "Your next hit is a crit.",
+    "stone_stance": f"You take {GUARD_BUFFS['stone_stance']}% less damage until you act.",
     "hidden": "Enemies can't notice you. It ends when you hit something.",
-    "mist": "Nothing can hit you.",
-    "statue": "Nothing can hit you, but you can't act.",
     "brace": f"You take {GUARD_BUFFS['brace']}% less damage.",
-    "holy_guard": f"You take {GUARD_BUFFS['holy_guard']}% less damage.",
+    "brace_firm": (
+        f"You take {GUARD_BUFFS['brace_firm']}% less damage, "
+        "and nothing can push, pull or stun you."
+    ),
     "ambush": "Your next hit counts as a backstab.",
-    "poisoned_blade": "Your hits poison.",
+    "poisoned_blade": (
+        "Your next melee hit poisons. "
+        "The poison hurts again with every step the enemy takes."
+    ),
 }
 
 

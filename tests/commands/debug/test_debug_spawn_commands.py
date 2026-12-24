@@ -29,7 +29,7 @@ def test_spawn_places_the_right_monster_on_the_tile(kit):
     kind = sorted(kit.content.monsters)[0]
     px, py = tl.world.player.position.point
     turn = tl.world.turn
-    assert kit.step(tl, "debug_spawn", kind, px + 4, py, 3) is not None
+    assert kit.step(tl, "debug_spawn", kind, px + 4, py) is not None
     monster = tl.world.blocker_at(px + 4, py)
     assert monster is not None and monster.monster.kind == kind
     assert tl.world.turn == turn and tl.history[-1].to_record()[0] == "debug_spawn"
@@ -39,15 +39,15 @@ def test_spawn_refuses_walls_occupied_tiles_and_unknown_kinds(kit):
     tl = arena(kit)
     px, py = tl.world.player.position.point
     before = WorldFingerprint.of(tl.world)
-    assert kit.step(tl, "debug_spawn", "rat", 0, 0, 1) is None
-    assert kit.step(tl, "debug_spawn", "rat", px, py, 1) is None
-    assert kit.step(tl, "debug_spawn", "no_such_monster", px + 2, py, 1) is None
+    assert kit.step(tl, "debug_spawn", "rat", 0, 0) is None
+    assert kit.step(tl, "debug_spawn", "rat", px, py) is None
+    assert kit.step(tl, "debug_spawn", "no_such_monster", px + 2, py) is None
     assert WorldFingerprint.of(tl.world) == before and tl.history == []
 
 
 def test_ring_and_clear(kit):
     tl = arena(kit)
-    assert kit.step(tl, "debug_ring", "goblin", 8, 3, 1) is not None
+    assert kit.step(tl, "debug_ring", "goblin", 8, 3) is not None
     monsters = tl.world.monsters()
     player = tl.world.player.position
     assert len(monsters) == 8

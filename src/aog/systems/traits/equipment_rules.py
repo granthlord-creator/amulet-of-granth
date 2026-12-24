@@ -20,12 +20,17 @@ from aog.content.content_registry import ContentRegistry
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.traits.modifier_system import ModifierSystem
+from aog.systems.traits.oath_rules import OathRules
+
+DEMONIC = "demonic_"
+HEAVENLY = "heavenly_"
 
 
 class EquipmentRules:
     def __init__(self, content: ContentRegistry, modifiers: ModifierSystem) -> None:
         self._content = content
         self._modifiers = modifiers
+        self.oath = OathRules(content, modifiers)
 
     def forbidden(self, player: Entity, key: str) -> str | None:
         mods = self._modifiers.of(player)
@@ -34,6 +39,14 @@ class EquipmentRules:
             return "Your horns will not fit under a helmet."
         if item.shield and mods.has(mk.NO_SHIELD):
             return "You scorn shields. Fight with both hands!"
+        if item.lifesteal and mods.has(mk.NO_VAMPIRIC):
+            return "Your oath forbids gear that drinks blood."
+        if item.kind != "weapon":
+            return None
+        if mods.has(mk.NO_DEMONIC) and item.key.startswith(DEMONIC):
+            return "Your oath forbids Demonic weapons."
+        if mods.has(mk.NO_HEAVENLY) and item.key.startswith(HEAVENLY):
+            return "The Heavenly metal burns your hands."
         return None
 
     def strip(self, world: World, player: Entity) -> None:

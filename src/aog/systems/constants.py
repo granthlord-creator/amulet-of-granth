@@ -20,6 +20,7 @@ from aog.systems.buff_spec import BuffSpec
 
 BASE_HP = 10
 HP_PER_VIT = 2
+FRAIL_HP_PER_TWO_VIT = 3
 BASE_CRIT = 5
 MAX_CRIT = 50
 MAX_DODGE = 40
@@ -75,17 +76,17 @@ BUFFS: dict[str, BuffSpec] = {
     "sloth": BuffSpec("Slowed", 10),
     "might": BuffSpec("Mighty", 20),
     "stoneskin": BuffSpec("Stoneskin", 20),
-    "rage": BuffSpec("Raging", 10),
-    "elven_grace": BuffSpec("Graceful", 8),
-    "iron_will": BuffSpec("Iron-willed", 10),
-    "bloodlust": BuffSpec("Bloodthirsty", 12),
     "hidden": BuffSpec("Hidden", 6),
-    "mist": BuffSpec("Mist", 3),
-    "statue": BuffSpec("Stone", 5),
     "brace": BuffSpec("Braced", 5),
-    "holy_guard": BuffSpec("Guarded by light", 3),
     "ambush": BuffSpec("Ready to ambush", 3),
-    "poisoned_blade": BuffSpec("Poison-bladed", 12),
+    "poisoned_blade": BuffSpec("Poison-bladed", 1),
+    "rampage": BuffSpec("Rampaging", 10),
+    "free_move": BuffSpec("Unstoppable", 1),
+    "brace_firm": BuffSpec("Rooted to the spot", 5),
+    "opening_blow": BuffSpec("Ready to surprise", 1),
+    "flowing_water": BuffSpec("Flowing like water", 3),
+    "keen_moment": BuffSpec("Seeing an opening", 1),
+    "stone_stance": BuffSpec("Still as stone", 1),
     "stone_ward": BuffSpec("Stone-warded", 15),
     "earthen_might": BuffSpec("Earth-strong", 15),
     "mountain_heart": BuffSpec("Mountain-hearted", 20),
@@ -98,11 +99,14 @@ BUFFS: dict[str, BuffSpec] = {
     "weakened": BuffSpec("Weakened", 6),
     "glacier_shell": BuffSpec("Glacier-shelled", 14),
 }
+# These wait for their moment instead of running out.
+WAITING_BUFFS: frozenset[str] = frozenset(
+    {"poisoned_blade", "free_move", "opening_blow", "keen_moment", "stone_stance"}
+)
 BUFF_BONUSES: dict[str, BuffBonus] = {
     "stone_ward": BuffBonus(defense=15),
     "earthen_might": BuffBonus(stats={"str": 4}),
     "mountain_heart": BuffBonus(defense=9),
-    "bloodlust": BuffBonus(damage_pct=25),
     "granite_form": BuffBonus(stats={"spd": -3}, defense=30, thorns=4),
     "blood_pact": BuffBonus(damage_pct=40),
     "bloodstone": BuffBonus(defense=24, thorns=4, lifesteal=4),
@@ -121,6 +125,8 @@ MONSTER_BUFFS: dict[str, BuffSpec] = {
     "rooted": BuffSpec("Rooted", 3),
     "drummed": BuffSpec("Driven by drums", 2),
     "scorched": BuffSpec("Scorched", 3),
+    "goaded": BuffSpec("Goaded", 4),
+    "melted": BuffSpec("Melted armour", 5),
     "spirit_ward": BuffSpec("Spirit-shielded", 4),
 }
 MONSTER_SLOW_PCT = 40
@@ -130,12 +136,10 @@ SHIELD_BLOCK_PCT = 50
 SPIRIT_WARD = "spirit_ward"
 SPIRIT_WARD_PCT = 40
 
-RAGE_DAMAGE_PCT = 50
-RAGE_DEFENSE = 9
-IRON_WILL_DEFENSE = 12
-ELVEN_GRACE_DODGE = 20
+RAMPAGE_DEFENSE = 9
+RAMPAGE_FURY = 2
+OPENING_BLOW_PCT = 50
 STONE_SKIN_BASE = 5
-MARTIAL_BASE = 3
 MARTIAL_SPEED = 2
 MARTIAL_DODGE = 10
 MARTIAL_ATTACK_TIME = 80
@@ -144,11 +148,13 @@ BACKSTAB_CRIT_MULT = 125
 HEX_DAMAGE_PCT = 30
 HEX_BLEED = 2
 MONSTER_BLEED_DAMAGE = 2
-BLOODLUST_KILL_TURNS = 3
 HEADBUTT_BASE = 4
 
 STR_DAMAGE_PCT = 3
 STR_FLAT_DIVISOR = 8
+FINESSE_PCT_PER_TWO_DEX = 3
+TECHNIQUE_PCT_PER_DEX = 3
+FINESSE_STYLES: frozenset[str] = frozenset({"dagger"})
 DEX_SHOT_PCT: dict[str, int] = {"bow": 3, "crossbow": 2}
 ABILITY_PCT_PER_INT = 5
 ABILITY_PCT_PER_LEVEL = 3
@@ -161,8 +167,12 @@ STEALTH_EFFECT_PCT = 60
 SUSPICION_GAIN_PCT = 50
 SUSPICION_LOSS = 15
 
-GUARD_BUFFS: dict[str, int] = {"brace": 40, "holy_guard": 25}
-UNTOUCHABLE_BUFFS: tuple[str, ...] = ("statue", "mist")
+GUARD_BUFFS: dict[str, int] = {"brace": 40, "brace_firm": 20, "stone_stance": 30}
+HOLY_GROUND_GUARD_PCT = 25
+MOMENTUM_STEPS = 3
+ELUSIVE_TURNS = 2
+FIRE_SKIN_POWER = 2
+FIRE_SKIN_TURNS = 3
 
 LEVEL_UP_PERKS = False
 PERK_EVERY_LEVELS = 3

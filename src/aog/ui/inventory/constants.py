@@ -41,6 +41,9 @@ SLOT_POS = {
     "boots": (194, 332),
     "ammo": (262, 332),
 }
+# The Warrior's second weapon set waits on the back, on both sides of the helmet.
+SPARE_POS = {"spare1": (126, 84), "spare2": (262, 84)}
+SPARE_HANDS = {"spare1": "hand1", "spare2": "hand2"}
 DOUBLE_CLICK_MS = 350
 DRAG_THRESHOLD = 5
 ICON_SIZE = 48

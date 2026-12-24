@@ -37,7 +37,7 @@ def test_spellbook_fits_every_spell_and_hit_tests(kit):
     view = SpellbookView(theme)
     view.draw(screen, hud, (0, 0))
     spell_rows = [row for row in view.rows if row.spell_key]
-    assert len(spell_rows) == len(kit.rules.spells.keys)
+    assert len(spell_rows) == len(set(world.player.spellbook.known))
     assert all(PANEL.contains(row.rect) for row in view.rows)
     first = spell_rows[0]
     view.draw(screen, hud, first.rect.center)

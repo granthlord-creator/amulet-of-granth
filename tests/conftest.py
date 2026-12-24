@@ -61,7 +61,7 @@ class GameKit:
                 seen = distance == 1 or bool(world.visible[x, y])
                 if seen and game_map.walkable[x, y] and world.blocker_at(x, y) is None:
                     eid = max(e.eid for e in world.entities) + 1
-                    monster = self.rules.monsters.create(kind, world.floor, (x, y), eid)
+                    monster = self.rules.monsters.create(kind, (x, y), eid)
                     world.entities.append(monster)
                     return monster
         raise AssertionError("no free tile for the monster")
@@ -101,7 +101,7 @@ class GameKit:
     def place(self, world: World, kind: str, point: tuple[int, int]) -> Entity:
         """Put a monster of the given kind on an exact tile."""
         eid = max(e.eid for e in world.entities) + 1
-        monster = self.rules.monsters.create(kind, world.floor, point, eid)
+        monster = self.rules.monsters.create(kind, point, eid)
         world.entities.append(monster)
         return monster
 

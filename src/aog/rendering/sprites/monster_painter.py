@@ -23,6 +23,7 @@ from aog.rendering.constants import OUTLINE
 from aog.rendering.sprites.body_painter import BodyPainter
 from aog.rendering.sprites.caster_painter import CASTER_DRAWERS
 from aog.rendering.sprites.cave_painter import CAVE_DRAWERS
+from aog.rendering.sprites.deep_painter import DEEP_DRAWERS
 from aog.rendering.sprites.pixel_canvas import canvas, finish, shade
 from aog.rendering.sprites.warband_painter import WARBAND_DRAWERS
 
@@ -149,6 +150,7 @@ class MonsterPainter:
         **CASTER_DRAWERS,
         **WARBAND_DRAWERS,
         **CAVE_DRAWERS,
+        **DEEP_DRAWERS,
     }
 
     def paint(self, key: str) -> pygame.Surface:

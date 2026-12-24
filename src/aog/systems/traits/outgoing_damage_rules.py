@@ -5,7 +5,7 @@ Classes or Structs:
 
 Purpose:
     This module holds the race, class and perk rules that boost the player's damage.
-    Fury, backstabs, holy bane against undead and hexed targets all multiply together here.
+    Fury, backstabs, opening blows, holy bane and hexed targets all multiply together here.
     Keeping them in one place makes their interactions easy to see and to test.
 
 Description:
@@ -16,12 +16,18 @@ Description:
 
 from __future__ import annotations
 
+import random
 from dataclasses import dataclass
 
 from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.ecs.entity import Entity
-from aog.systems.constants import BACKSTAB_CRIT_MULT, HEX_DAMAGE_PCT
+from aog.systems.constants import (
+    BACKSTAB_CRIT_MULT,
+    HEX_DAMAGE_PCT,
+    OPENING_BLOW_PCT,
+    RAMPAGE_FURY,
+)
 from aog.systems.derived_stats import DerivedStats
 
 HOLY_TAGS = frozenset({"undead", "cultist"})
@@ -49,11 +55,15 @@ class OutgoingDamageRules:
         factor = max(0.0, 1 + stats.damage_pct / 100)
         if mods.has(mk.FURY) and max_hp > 0:
             missing = max(0, max_hp - player.health.hp) * 100 // max_hp
-            factor *= 1 + missing * mods.get(mk.FURY) / 10000
+            fury = mods.get(mk.FURY) * (RAMPAGE_FURY if "rampage" in player.status.buffs else 1)
+            factor *= 1 + missing * fury / 10000
         backstab = weapon and mods.has(mk.BACKSTAB) and self.is_unaware(player, target)
         if backstab:
             factor *= 1 + mods.get(mk.BACKSTAB) / 100
             notes.append("Backstab!")
+        if weapon and "opening_blow" in player.status.buffs:
+            factor *= 1 + OPENING_BLOW_PCT / 100
+            notes.append("Opening blow!")
         if mods.has(mk.HOLY_BANE) and self.is_holy_target(target):
             factor *= mods.pct(mk.HOLY_BANE)
         if "hex" in target.status.buffs:
@@ -68,3 +78,15 @@ class OutgoingDamageRules:
     @staticmethod
     def is_unaware(player: Entity, target: Entity) -> bool:
         return not target.awareness.aware or "ambush" in player.status.buffs
+
+    @staticmethod
+    def is_crit(rng: random.Random, player: Entity, stats: DerivedStats) -> bool:
+        """Roll for a crit; an Elf who just dodged always finds the opening."""
+        lucky = rng.random() * 100 < stats.crit
+        return lucky or "keen_moment" in player.status.buffs
+
+    @staticmethod
+    def spend(player: Entity) -> None:
+        """Use up everything that only helps the next hit of a weapon."""
+        for key in ("ambush", "hidden", "keen_moment", "opening_blow"):
+            player.status.buffs.pop(key, None)

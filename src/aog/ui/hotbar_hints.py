@@ -58,7 +58,7 @@ class HotbarHints:
         lines: list[Line] = [
             (template.name, BRASS_LIGHT),
             (template.desc, BODY),
-            (f"Costs {cost}", LOSS if template.hp_cost else MANA_TEXT),
+            (f"Costs {cost}", LOSS if cost.endswith("HP") else MANA_TEXT),
         ]
         failure = hud.rules.spells.failure
         risky = failure.chance(player, template) > 0
@@ -77,11 +77,11 @@ class HotbarHints:
         ]
         if ability.hp_cost_pct:
             lines.append((f"Costs {abilities.blood_cost(player, ability)} HP", LOSS))
-        if ability.per_floor:
-            left = abilities.uses_left(hud.world, ability)
-            lines.append((f"{left} of {ability.per_floor} left on this floor", MUTED))
+        note = ability.note(player)
+        if note:
+            lines.append((note, BRASS_LIGHT))
         reason = abilities.unavailable(hud.world, player, key)
-        return lines + cls._readiness(hud, key, ability.cooldown, reason)
+        return lines + cls._readiness(hud, key, abilities.pace(player, ability), reason)
 
     @staticmethod
     def _readiness(hud: HudState, key: str, cooldown: int, reason: str | None) -> list[Line]:

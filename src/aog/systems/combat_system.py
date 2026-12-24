@@ -15,7 +15,6 @@ Description:
 
 from __future__ import annotations
 
-from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.core.base_event import BaseEvent
 from aog.ecs.base_system import BaseSystem
@@ -23,7 +22,6 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.attack_hit_event import AttackHitEvent
 from aog.events.attack_missed_event import AttackMissedEvent
-from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.element_proc_triggered_event import ElementProcTriggeredEvent
 from aog.events.entity_healed_event import EntityHealedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
@@ -33,8 +31,6 @@ from aog.systems.champions.hit_guard import HitGuard
 from aog.systems.constants import (
     BLEED_MAX_STACKS,
     BLEED_TURNS,
-    BLOODLUST_KILL_TURNS,
-    HEADBUTT_BASE,
     MONSTER_BUFFS,
     MONSTER_CRIT,
     POISON_TURNS,
@@ -43,15 +39,24 @@ from aog.systems.constants import (
     VENOM_POISON,
     VENOM_TURNS,
 )
+from aog.systems.crafts.constants import (
+    BLADE_POISON,
+    BLADE_POISON_SHARE,
+    BLADE_POISON_TURNS,
+)
+from aog.systems.crafts.curse_rules import CurseRules
+from aog.systems.crafts.flowing_water import FlowingWater
 from aog.systems.damage_scaling import DamageScaling
 from aog.systems.death_system import DeathSystem
 from aog.systems.defense_rules import DefenseRules
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.noise_system import NoiseSystem
+from aog.systems.retaliation import Retaliation
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.guard_rules import GuardRules
 from aog.systems.traits.incoming_hit_rules import IncomingHitRules
+from aog.systems.traits.modifiers import Modifiers
 from aog.systems.traits.outgoing_damage_rules import OutgoingDamageRules
 
 
@@ -66,6 +71,13 @@ class CombatSystem(BaseSystem):
         self.champion_hits = hits
         self.outgoing = OutgoingDamageRules(content)
         self._incoming = IncomingHitRules()
+        self._retaliation = Retaliation(death)
+        self.curses = CurseRules(death)
+        self.flow = FlowingWater(stats, death)
+
+    def traits(self, player: Entity) -> Modifiers:
+        """What the hero's race, class and perks add, for rules outside of a blow."""
+        return self._stats.modifiers.of(player)
 
     def player_attack(
         self,
@@ -77,7 +89,7 @@ class CombatSystem(BaseSystem):
     ) -> None:
         rng, stats = world.rng, self._stats.derive(player)
         boost = self.outgoing.boost(player, target, stats, stats.max_hp, weapon=True)
-        crit = rng.random() * 100 < stats.crit
+        crit = OutgoingDamageRules.is_crit(rng, player, stats)
         raw = (stats.phys_min + rng.randint(0, 2)) * multiplier * boost.factor
         phys = DefenseRules.hit(int(raw), self._stats.defense(target))
         elemental = stats.elemental
@@ -90,8 +102,7 @@ class CombatSystem(BaseSystem):
         total = EchoRules.dealt(player, phys + elemental)
         total = self.guard.soften(world, player, target, total, events)
         elemental = min(total, EchoRules.dealt(player, elemental))
-        player.status.buffs.pop("ambush", None)
-        player.status.buffs.pop("hidden", None)
+        OutgoingDamageRules.spend(player)
         target.health.hp -= total
         target.awareness.notice(player.position.point)
         events.append(AttackHitEvent(player.eid, target.eid, total, crit, elemental))
@@ -102,7 +113,9 @@ class CombatSystem(BaseSystem):
         if not boost.backstab:
             NoiseSystem.ring(world, target.position.point, events)
         self.leech(player, stats, total, events)
+        self.curses.share(world, target, total, events)
         if target.health.hp > 0:
+            self._poison_blade(player, target, stats, events)
             self._apply_procs(target, stats.procs, events)
         self._finish(world, player, target, events)
 
@@ -114,6 +127,7 @@ class CombatSystem(BaseSystem):
         amount: int,
         events: list[BaseEvent],
         loud: bool = True,
+        shared: bool = True,
     ) -> int:
         """Deal ability damage that ignores armour but still gets trait boosts; returns it."""
         stats = self._stats.derive(player)
@@ -124,6 +138,8 @@ class CombatSystem(BaseSystem):
         target.health.hp -= total
         target.awareness.notice(player.position.point)
         events.append(AttackHitEvent(player.eid, target.eid, total, False, total))
+        if shared:
+            self.curses.share(world, target, total, events)
         if loud:
             NoiseSystem.ring(world, target.position.point, events)
         self._finish(world, player, target, events)
@@ -136,13 +152,26 @@ class CombatSystem(BaseSystem):
             return
         self._death.kill(world, target, events)
         if not target.alive:
-            self.feed_bloodlust(player)
+            self.feed_rampage(player)
 
     @staticmethod
-    def feed_bloodlust(player: Entity) -> None:
-        """Every kill keeps an orc's bloodlust burning longer."""
-        if "bloodlust" in player.status.buffs:
-            player.status.buffs["bloodlust"] += BLOODLUST_KILL_TURNS
+    def feed_rampage(player: Entity) -> None:
+        """Every kill of a rampaging hero makes the next step or attack free."""
+        if "rampage" in player.status.buffs:
+            player.status.buffs["free_move"] = 1
+
+    @staticmethod
+    def _poison_blade(
+        player: Entity, target: Entity, stats: DerivedStats, events: list[BaseEvent]
+    ) -> None:
+        """A coated blade leaves a poison that hurts more the further its victim walks."""
+        if player.status.buffs.pop("poisoned_blade", None) is None:
+            return
+        power = DamageScaling.technique(stats.weapon, stats.dexterity, BLADE_POISON_SHARE)
+        power = EchoRules.dealt(player, power)
+        target.status.dots[BLADE_POISON] = [power, BLADE_POISON_TURNS]
+        target.status.poison_trail = target.position.point
+        events.append(StatusAppliedEvent(target.eid, BLADE_POISON, BLADE_POISON_TURNS))
 
     def heal(self, player: Entity, amount: int, events: list[BaseEvent]) -> int:
         heal = max(0, min(amount, self._stats.max_hp(player) - player.health.hp))
@@ -156,6 +185,8 @@ class CombatSystem(BaseSystem):
     ) -> None:
         assert monster.monster is not None
         rng, stats = world.rng, self._stats.derive(player)
+        if self.flow.turn_blow(world, monster, player, events):
+            return
         self.champion_hits.on_swing(world, monster, player, events)
         missed = self._incoming.avoid(rng, monster, player, stats)
         if missed is not None:
@@ -177,7 +208,7 @@ class CombatSystem(BaseSystem):
             world.log(f"{blow}{' (CRIT!)' if crit else ''}.", heard=True)
             self._afflict_player(world, player, stats, template.poison, template.bleed, events)
         self.champion_hits.on_hurt(world, monster, player, damage, events)
-        self._retaliate(world, monster, player, stats, events)
+        self._retaliation.answer(world, monster, player, stats, events)
         if player.health.hp <= 0:
             self._death.kill(world, player, events)
 
@@ -203,29 +234,6 @@ class CombatSystem(BaseSystem):
             status.bleed_turns = BLEED_TURNS
             events.append(StatusAppliedEvent(player.eid, "bleed", status.bleed))
             world.log(f"You are bleeding! ({self._stats.bleed_damage(player)} per turn)")
-
-    def _retaliate(
-        self,
-        world: World,
-        monster: Entity,
-        player: Entity,
-        stats: DerivedStats,
-        events: list[BaseEvent],
-    ) -> None:
-        if not monster.alive:
-            return
-        damage = stats.thorns
-        if stats.mods.has(mk.HEADBUTT) and world.rng.random() * 100 < stats.mods.get(mk.HEADBUTT):
-            damage += DamageScaling.melee(HEADBUTT_BASE, stats.strength)
-            world.log(f"You headbutt the {monster.name}!")
-        if not damage:
-            return
-        damage = EchoRules.dealt(player, damage)
-        monster.health.hp -= damage
-        events.append(DamageTickedEvent(monster.eid, damage, "thorns"))
-        if monster.health.hp <= 0:
-            world.log(f"The {monster.name} is torn apart.")
-            self._death.kill(world, monster, events)
 
     def leech(
         self, player: Entity, stats: DerivedStats, dealt: int, events: list[BaseEvent]

@@ -49,7 +49,7 @@ def test_champions_obey_every_limit(kit):
     for floor in (2, 3, 5, 8):
         for kind in kinds * 12:
             pack = rng.random() < 0.5
-            group = [kit.rules.monsters.create(kind, floor, (i, 0), i) for i in range(1 + pack)]
+            group = [kit.rules.monsters.create(kind, (i, 0), i) for i in range(1 + pack)]
             monster = None
             while monster is None:
                 monster = promoter.promote([group], floor, rng)

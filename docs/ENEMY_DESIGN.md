@@ -152,3 +152,92 @@ Beasts can't wear gear. They have swallowed it instead.
 7. Legends and the time powers, once legendary items and monsters with gear exist
 
 **Decided:** all of it ships as one big enemy update.
+
+## 7. Monsters don't grow with depth
+
+Approved by Kemal on 2026-12-24. **Built** on 2026-12-24. Weak monsters should fall in one hit once you are strong, and deeper floors bring deadlier enemies instead.
+
+- **Fixed numbers:** every monster keeps its floor 1 health, attack, Defense, arrows and spells forever.
+- **All parts arrive together.** Without tougher enemies, floor 14 keeps only about a third of its danger in melee.
+
+| New enemy | Health | Attack | Defense | Speed | XP | Usual floor | What it does |
+|---|---|---|---|---|---|---|---|
+| **Orc Reaver** | 36 | 10-12 | 12 | 10 | 32 | 8 | Charges up to 4 tiles in a straight line and hits harder. If you step aside, it is off balance for a turn |
+| **Bone Knight** | 32 | 9-11 | 30 | 8 | 42 | 10 | Gets up once with 16 health after 3 turns, unless you hit its bones first |
+| **Ogre** | 70 | 14-16 | 8 | 7 | 75 | 13 | Slams a 3x3 area; the tiles turn red a turn before |
+
+They arrive one floor earlier or later per run, like other ordinary kinds.
+
+**Weak groups:** goblins stay on every floor of the Dungeon (today they stop after floor 11). New special group: a goblin mob of 5 or 6. It can appear from floor 5.
+
+**Experience:** the +10% per floor goes away. Orc 11 to 16, Skeleton 10 to 14, Orc Chainman 12 to 17, Goblin Shieldbearer 7 to 9, Bog Witch 9 to 13. About level 14 after floor 14, today 15.
+
+**Tested mix** (weights, with the monster counts of today):
+
+| Floor | Every floor from 8 on | Added |
+|---|---|---|
+| 8 | Goblin 4, Archer 2, and 1 each of Shieldbearer, Bomber, Shaman, Slime, Bog Witch, Cave Bat | Skeleton 4, Orc 4, Chainman 2, Reaver 2 |
+| 11 | the same | Skeleton 4, Orc 4, Chainman 2, Reaver 3, Bone Knight 2 |
+| 14 | the same | Skeleton 3, Orc 4, Chainman 2, Reaver 3, Bone Knight 3, Ogre 1 |
+
+Full health bars lost clearing a floor in melee, today / new, with today's classes:
+
+| | Floor 8 | Floor 11 | Floor 14 |
+|---|---|---|---|
+| Warrior | 1.3 / 1.4 | 2.1 / 1.9 | 2.2 / 2.5 |
+| Rogue | 2.1 / 2.0 | 3.1 / 3.0 | 3.5 / 3.6 |
+| Berserker | 1.3 / 1.1 | 2.3 / 2.3 | 2.8 / 3.3 |
+| Paladin | 1.5 / 1.4 | 2.3 / 2.1 | 2.8 / 3.0 |
+
+One-on-one fights only: no charges, slams, abilities, groups, archers or casters.
+
+**Whole floors, measured after building** (real groups, archers, casters and Champions; a simple player that steps off marked tiles, uses no abilities and starts every fight at full health). Health bars lost per floor, before / now:
+
+| | Floor 5 | Floor 8 | Floor 11 | Floor 14 |
+|---|---|---|---|---|
+| Warrior | 3.1 / 2.6 | 3.7 / 2.6 | 5.8 / 3.0 | 6.3 / 2.8 |
+| Rogue | 3.6 / 3.3 | 4.6 / 3.4 | 6.7 / 4.1 | 7.4 / 4.0 |
+| Berserker | 3.3 / 2.9 | 3.8 / 2.9 | 6.6 / 3.7 | 7.2 / 3.5 |
+| Paladin | 3.6 / 2.8 | 4.3 / 2.7 | 6.4 / 3.6 | 7.7 / 3.4 |
+
+So floor 14 is now about half as dangerous as before, mostly because packs, archers and Bog Witches stopped growing.
+
+**Open:** whether the deep floors need more danger. A tougher archer or caster is the best candidate, because the old ones barely hurt a strong hero.
+
+## 8. The next enemy round
+
+**Decided** by Kemal on 2026-12-24, after looking at how Dungeon Crawl Stone Soup handles difficulty. Nothing here is built. The ideas and the order are decided. Every number is a *proposal* to test.
+
+### The ideas
+
+| Idea | What it means | First numbers to test |
+|---|---|---|
+| **More packs** | Deeper monsters come in groups more often, without more monsters per floor. Early floors stay as they are | A third of the monsters on floor 8, half on floor 14. Today about 17% |
+| **Health and damage pulled apart** | Some enemies hit very hard but die fast. Others last long but hit weakly | About 20 health with an Ogre's blow, and 60 or more health with weak hits |
+| **Fill the gap** | More ordinary kinds between the Orc Reaver (36 health) and the Ogre (70) | 2 or 3 kinds, from floor 9 on |
+| **Weak monsters in groups** | Deep down, weak monsters come as mobs or with a leader, not alone | After about floor 10 |
+| **Uneven floors** | Some floors are quiet, others tense | 0.7 to 1.3 times the planned number. Today 0.9 to 1.15 |
+| **Visitors from below** | Now and then a monster from a few floors deeper, usually slow enough to escape | About 1 in 20, from 2 to 4 floors deeper, never on floor 1 |
+| **A density for each branch** | Every branch feels crowded or empty in its own way | Set together with each branch |
+
+### The order
+
+1. Races and classes.
+2. The Crypts, designed with these ideas from the start.
+3. Kemal plays them.
+4. The Dungeon gets what worked, mainly on floors 8 to 14.
+5. Every later branch gets its own mix.
+
+### Room to grow
+
+**Decided:** the game never ends at the newest branch. Always plan as if more branches follow.
+
+*Proposals for keeping that rule*
+
+- The toughest ordinary monster of a branch is deadly there, but small next to what waits below.
+- The biggest hordes stay in the late game.
+- Every branch brings something new, so no branch uses up all the good ideas.
+- Before building a branch, sketch the next one or two: how strong, and how crowded.
+- Heroes and gear need the same room. See section 6 of [BRANCH_DESIGN.md](BRANCH_DESIGN.md).
+
+**Open:** goblins are decided for every floor of the Dungeon. "Weak monsters in groups" would keep them there, but never alone on the deep floors. Kemal confirms this when the Dungeon's turn comes.

@@ -55,11 +55,7 @@ class ModifierSystem:
         return [self._content.perks[key] for key in entity.progression.perks]
 
     def ability_keys(self, entity: Entity) -> tuple[str, ...]:
-        """Class abilities first, then the racial ability, in hotbar order."""
+        """The abilities of the class in hotbar order; races only have passives."""
         if entity.progression is None:
             return ()
-        keys = list(self.player_class(entity).abilities)
-        racial = self.race(entity).ability
-        if racial and racial not in keys:
-            keys.append(racial)
-        return tuple(keys)
+        return self.player_class(entity).abilities

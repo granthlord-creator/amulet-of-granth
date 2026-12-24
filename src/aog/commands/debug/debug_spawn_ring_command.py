@@ -27,18 +27,18 @@ from aog.systems.game_rules import GameRules
 
 
 class DebugSpawnRingCommand(BaseDebugCommand):
-    def __init__(self, kind: str, count: int, radius: int = 3, depth: int = 1) -> None:
+    def __init__(self, kind: str, count: int, radius: int = 3) -> None:
         super().__init__()
         self.kind, self.count = str(kind), max(1, int(count))
-        self.radius, self.depth = max(1, int(radius)), max(1, int(depth))
+        self.radius = max(1, int(radius))
 
     def to_record(self) -> Record:
-        return ["debug_ring", self.kind, self.count, self.radius, self.depth]
+        return ["debug_ring", self.kind, self.count, self.radius]
 
     def _cheat(self, world: World, rules: GameRules, events: list[BaseEvent]) -> bool:
         placed = 0
         for tile in self.ring_tiles(world.player.position.point, self.radius, self.count):
-            if DebugSpawnCommand.place(world, rules, self.kind, tile, self.depth):
+            if DebugSpawnCommand.place(world, rules, self.kind, tile):
                 placed += 1
         return placed > 0
 

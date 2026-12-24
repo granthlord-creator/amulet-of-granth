@@ -22,7 +22,6 @@ from aog.ecs.world import World
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.champions.constants import BURST_ZONE
 from aog.systems.constants import BUFFS
-from aog.systems.traits.guard_rules import GuardRules
 from aog.systems.zones.base_zone_effect import BaseZoneEffect
 
 WEAKENED = "weakened"
@@ -38,7 +37,7 @@ class BurstZoneEffect(BaseZoneEffect):
 
     def on_expire(self, world: World, zone: GroundZone, events: list[BaseEvent]) -> None:
         for victim in world.party():
-            if not zone.covers(victim.position.point) or GuardRules.untouchable(victim):
+            if not zone.covers(victim.position.point):
                 continue
             turns = BUFFS[WEAKENED].turns
             victim.status.buffs[WEAKENED] = turns

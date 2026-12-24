@@ -23,9 +23,10 @@ from aog.ecs.world import World
 from aog.rendering.constants import TILE
 from aog.systems.bombs.constants import BOMB_ZONE
 from aog.systems.bosses.constants import SLAM_ZONE
+from aog.systems.charges.constants import CHARGE_ZONE
 from aog.systems.champions.constants import BURST_ZONE, ECHO_ZONE
 
-MARKED = frozenset({BOMB_ZONE, BURST_ZONE, ECHO_ZONE, SLAM_ZONE})
+MARKED = frozenset({BOMB_ZONE, BURST_ZONE, CHARGE_ZONE, ECHO_ZONE, SLAM_ZONE})
 PULSE = 7.0
 
 

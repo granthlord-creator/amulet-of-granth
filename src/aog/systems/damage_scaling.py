@@ -19,8 +19,10 @@ from aog.systems.constants import (
     ABILITY_PCT_PER_INT,
     ABILITY_PCT_PER_LEVEL,
     DEX_SHOT_PCT,
+    FINESSE_PCT_PER_TWO_DEX,
     STR_DAMAGE_PCT,
     STR_FLAT_DIVISOR,
+    TECHNIQUE_PCT_PER_DEX,
 )
 
 DEFAULT_SHOT_PCT = 3
@@ -32,6 +34,16 @@ class DamageScaling:
         """Weapon damage raised by Strength."""
         flat = strength // STR_FLAT_DIVISOR
         return (weapon + flat) * (100 + STR_DAMAGE_PCT * strength) // 100
+
+    @staticmethod
+    def finesse(weapon: int, dexterity: int) -> int:
+        """Dagger and fist damage raised by Dexterity, at half the rate of Strength."""
+        return weapon * (200 + FINESSE_PCT_PER_TWO_DEX * dexterity) // 200
+
+    @staticmethod
+    def technique(weapon: int, dexterity: int, share: int) -> int:
+        """One part in `share` of the weapon damage, raised by Dexterity at the full rate."""
+        return max(1, weapon * (100 + TECHNIQUE_PCT_PER_DEX * dexterity) // (100 * share))
 
     @staticmethod
     def shot(power: int, dexterity: int, launcher: str) -> int:

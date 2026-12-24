@@ -5,20 +5,18 @@
     "blurb": "Adaptable and ambitious. Good at everything, great at nothing.",
     "skin": [222, 180, 140],
     "stats": {},
-    "mods": {"xp_pct": 10, "perk_choices": 1},
-    "ability": "rally",
-    "pros": ["+10% experience", "Rally: shake off poison, bleed and sloth"],
+    "mods": {"quick_abilities": 20, "xp_pct": 10, "perk_choices": 1},
+    "pros": ["+10% experience", "Quick to act: class abilities recharge 20% faster"],
     "cons": ["No resistances or special senses"]
   },
   {
     "key": "high_elf",
-    "name": "High Elf",
+    "name": "Elf",
     "blurb": "Graceful, keen-eyed and steeped in lore.",
     "skin": [240, 215, 190],
     "stats": {"dex": 2, "int": 2, "vit": -1},
-    "mods": {"crit": 5, "id_on_pickup": 25, "max_hp_pct": -15, "heavy_dodge_penalty": 5},
-    "ability": "elven_grace",
-    "pros": ["+5% crit, +Dex and +Int", "25% chance to recognise a scroll or potion on pickup", "Elven Grace: big dodge boost"],
+    "mods": {"dodge_crit": 1, "crit": 5, "id_on_pickup": 25, "max_hp_pct": -15, "heavy_dodge_penalty": 5},
+    "pros": ["+5% crit, +Dex and +Int", "25% chance to recognise a scroll or potion on pickup", "Keen eye: after a dodge, your next hit is a crit"],
     "cons": ["15% less health", "Each heavy armour piece costs 5% dodge"]
   },
   {
@@ -28,8 +26,7 @@
     "skin": [210, 150, 120],
     "stats": {"vit": 2, "str": 1, "spd": -1, "dex": -1},
     "mods": {"resist_venom": 50, "heavy_no_slow": 1, "sense_treasure": 1, "teleport_fail": 50},
-    "ability": "iron_will",
-    "pros": ["Poison and venom do half as much", "Heavy armour never slows you down", "Senses treasure: the minimap shows every item on the floor", "Iron Will: tougher skin, no poison"],
+    "pros": ["Poison and venom do half as much", "Heavy armour never slows you down", "Senses treasure: the minimap shows every item on the floor"],
     "cons": ["-1 Speed", "Teleport and Blink scrolls fail half the time"]
   },
   {
@@ -38,20 +35,18 @@
     "blurb": "Savage, hard to kill, not much of a reader.",
     "skin": [110, 150, 80],
     "stats": {"str": 3, "vit": 1, "int": -3},
-    "mods": {"relentless": 1, "crit_damage_pct": 50, "scroll_misread": 20, "stealth": -10},
-    "ability": "bloodlust",
-    "pros": ["Relentless: once per floor, a killing blow leaves you at 1 HP", "Crits deal +50% damage", "Bloodlust: more damage, longer with every kill"],
-    "cons": ["Very low Intelligence", "Misreads 20% of scrolls", "Loud: -10 Stealth"]
+    "mods": {"relentless": 1, "crit_damage_pct": 50, "scroll_misread": 20},
+    "pros": ["Relentless: once per floor, a killing blow leaves you at 1 HP", "Crits deal +50% damage"],
+    "cons": ["Very low Intelligence", "Misreads 20% of scrolls"]
   },
   {
     "key": "halfling",
     "name": "Halfling",
-    "blurb": "Small, quiet and outrageously lucky.",
+    "blurb": "Small, slippery and outrageously lucky.",
     "skin": [230, 190, 150],
     "stats": {"dex": 3, "str": -2},
-    "mods": {"luck": 12, "stealth": 5, "two_hand_penalty": 40},
-    "ability": "vanish",
-    "pros": ["Lucky: 12% of hits on you miss anyway", "Small and quiet: +5 Stealth", "Vanish: nothing can notice you for 6 turns"],
+    "mods": {"elusive": 1, "luck": 12, "two_hand_penalty": 40},
+    "pros": ["Lucky: 12% of hits on you miss anyway", "Small and quick: enemies out of sight soon lose track of you"],
     "cons": ["-2 Strength", "Two-handed weapons do 40% less damage"]
   },
   {
@@ -60,10 +55,9 @@
     "blurb": "A wall of muscle with horns to match.",
     "skin": [140, 95, 70],
     "stats": {"str": 3, "vit": 2, "int": -3, "dex": -2},
-    "mods": {"headbutt": 30, "no_helmet": 1, "stealth": -10},
-    "ability": "charge",
-    "pros": ["Headbutt: 30% chance to strike back when hit", "+Str and +Vit", "Charge: rush an enemy"],
-    "cons": ["Horns: cannot wear helmets", "Low Int and Dex", "Loud: -10 Stealth"]
+    "mods": {"momentum": 50, "headbutt": 30, "no_helmet": 1},
+    "pros": ["Headbutt: 30% chance to strike back when hit", "+Str and +Vit", "Horns first: walk 3 tiles straight at an enemy for +50% damage on that hit"],
+    "cons": ["Horns: cannot wear helmets", "Low Int and Dex"]
   },
   {
     "key": "vampire",
@@ -71,9 +65,8 @@
     "blurb": "Undying hunger. Heals by feeding, burns in fire.",
     "skin": [225, 225, 235],
     "stats": {"str": 1, "dex": 1},
-    "mods": {"lifesteal": 3, "resist_venom": 100, "bleed_resist": 100, "healing_pct": -50, "resist_fire": -50, "stealth": 5},
-    "ability": "mist_form",
-    "pros": ["Steals 3% of melee damage as health", "Immune to poison and bleeding", "Mist Form: nothing can hit you", "Creature of the night: +5 Stealth"],
+    "mods": {"lifesteal": 5, "resist_venom": 100, "bleed_resist": 100, "healing_pct": -50, "resist_fire": -50},
+    "pros": ["Steals 5% of melee damage as health", "Immune to poison and bleeding"],
     "cons": ["Healing potions work half as well", "Takes 50% more fire damage"]
   },
   {
@@ -82,10 +75,9 @@
     "blurb": "Demon-blooded. Every few levels the blood changes you.",
     "skin": [200, 90, 70],
     "stats": {"int": 2, "str": 1},
-    "mods": {"resist_fire": 50, "resist_frost": -30, "mutations": 1, "stealth": -10},
-    "ability": "hellfire",
-    "pros": ["Resists fire", "A random demonic mutation at the start and every 5 levels", "Hellfire: burn everything around you"],
-    "cons": ["Takes 30% more frost damage", "Smells of brimstone: -10 Stealth", "Some mutations have a cost"]
+    "mods": {"fire_skin": 20, "resist_fire": 50, "resist_frost": -30, "mutations": 1},
+    "pros": ["Resists fire", "A random demonic mutation at the start and every 5 levels", "Burning blood: 20% chance to set melee attackers on fire"],
+    "cons": ["Takes 30% more frost damage", "Some mutations have a cost"]
   },
   {
     "key": "gargoyle",
@@ -93,9 +85,8 @@
     "blurb": "Living stone. Slow, hard, and nearly unbreakable.",
     "skin": [140, 140, 150],
     "stats": {"vit": 1, "spd": -1},
-    "mods": {"stone_skin": 1, "resist_venom": 100, "bleed_resist": 100, "max_hp_pct": -20, "resist_frost": -30},
-    "ability": "statue_form",
-    "pros": ["Stone skin: armour that grows with your level", "Immune to poison and bleeding", "Statue Form: untouchable for a moment"],
+    "mods": {"stone_stance": 1, "stone_skin": 1, "resist_venom": 100, "bleed_resist": 100, "max_hp_pct": -20, "resist_frost": -30},
+    "pros": ["Stone skin: armour that grows with your level", "Immune to poison and bleeding", "Still as stone: wait a turn to take 30% less damage until you act"],
     "cons": ["-1 Speed and 20% less health", "Frost cracks stone: 30% more frost damage"]
   },
   {
@@ -104,9 +95,8 @@
     "blurb": "Born outside of time. Rewinds more, lives less.",
     "skin": [170, 200, 230],
     "stats": {"str": -2, "int": 2, "dex": 1},
-    "mods": {"sand": 2, "peek_bonus": 1, "free_rewind_every": 4, "sand_refill_penalty": 1, "max_hp_pct": -20},
-    "ability": "borrowed_moment",
-    "pros": ["+2 Sands of Time", "Peeks one turn further", "Every 4th rewind is free", "Borrowed Moment: haste once per floor"],
+    "mods": {"rewind_haste": 3, "sand": 2, "peek_bonus": 1, "free_rewind_every": 4, "sand_refill_penalty": 1, "max_hp_pct": -20},
+    "pros": ["+2 Sands of Time", "Peeks one turn further", "Every 4th rewind is free", "Hasted for 3 turns after every rewind"],
     "cons": ["20% less health and -2 Strength", "Unmoored: Sands refill one short on each new floor"]
   }
 ]

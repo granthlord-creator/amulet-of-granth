@@ -47,6 +47,7 @@ class DerivedStats:
     block: int = 0
     damage_pct: int = 0
     martial: bool = False
+    finesse: bool = False
     stealth: int = 0
     spell_power: int = 0
     mana: int = 0

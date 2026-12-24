@@ -26,18 +26,16 @@ from aog.systems.constants import (
     BASE_HP,
     BASE_MANA,
     BASE_SAND,
-    ELVEN_GRACE_DODGE,
     ENCHANT_DEFENSE,
     FIRE_ELEMENTAL_BONUS,
+    FRAIL_HP_PER_TWO_VIT,
     HP_PER_VIT,
-    IRON_WILL_DEFENSE,
     MANA_PER_INT,
     MANA_PER_LEVEL,
-    MARTIAL_BASE,
     MARTIAL_DODGE,
     MIGHT_DAMAGE,
     OTHER_ELEMENTAL_BONUS,
-    RAGE_DEFENSE,
+    RAMPAGE_DEFENSE,
     STONE_SKIN_BASE,
     STONESKIN_DEFENSE,
 )
@@ -82,10 +80,12 @@ class CombatStatSources:
         return StatSource(ATTRIBUTE, f"{STAT_NAMES[key]} {value}", value * up // down)
 
     def _max_hp(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:
+        frail = self._traits.has(player, mk.FRAIL)
+        vitality = (FRAIL_HP_PER_TWO_VIT, 2) if frail else (HP_PER_VIT, 1)
         levels = self._content.progression.hp_per_level * (player.progression.level - 1)
         sources = [
             StatSource(BASE, "Everyone", BASE_HP),
-            self._attribute(d, "vit", HP_PER_VIT),
+            self._attribute(d, "vit", *vitality),
             StatSource(LEVEL, "Level-ups", levels),
             *self._traits.gear(world, player, lambda item, _: item.max_hp),
         ]
@@ -95,6 +95,8 @@ class CombatStatSources:
         )
 
     def _max_mana(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:
+        if self._traits.has(player, mk.BLOOD_MAGIC):
+            return []
         return [
             StatSource(BASE, "Everyone", BASE_MANA),
             self._attribute(d, "int", MANA_PER_INT),
@@ -106,21 +108,27 @@ class CombatStatSources:
         sources = self._fists(world, player) if d.martial else self._weapons(world, player)
         sources += self._traits.buff(player, "might", MIGHT_DAMAGE)
         weapon = sum(source.amount for source in sources)
+        if d.finesse:
+            raised = DamageScaling.finesse(weapon, d.dexterity) - weapon
+            label = f"{STAT_NAMES['dex']} {d.dexterity}"
+            return [*sources, StatSource(ATTRIBUTE, label, raised)]
         raised = DamageScaling.melee(weapon, d.strength) - weapon
         sources.append(StatSource(ATTRIBUTE, f"{STAT_NAMES['str']} {d.strength}", raised))
         if not GearProfile.of(player, self._content).two_handed:
             return sources
-        plain = sum(source.amount for source in sources)
-        return sources + self._traits.steps(
-            player, mk.TWO_HAND_PENALTY, lambda pct: max(1, plain * max(0, 100 - pct) // 100)
-        )
+        for key in (mk.TWO_HAND_PENALTY, mk.TWO_HAND_CLUMSY):
+            plain = sum(source.amount for source in sources)
+            sources += self._traits.steps(
+                player, key, lambda pct, top=plain: max(1, top * max(0, 100 - pct) // 100)
+            )
+        return sources
 
     def _fists(self, world: World, player: Entity) -> list[StatSource]:
         return [
-            StatSource(BASE, "Trained fists", MARTIAL_BASE),
-            StatSource(LEVEL, "Half your level", player.progression.level // 2),
             *self._traits.mods(player, mk.MARTIAL_ARTS),
-            *self._traits.gear(world, player, lambda item, _: item.fists),
+            *self._traits.gear(
+                world, player, lambda item, key: item.fists + (key.plus if item.fists else 0)
+            ),
         ]
 
     def _weapons(self, world: World, player: Entity) -> list[StatSource]:
@@ -175,8 +183,7 @@ class CombatStatSources:
             *traits.mods(player, mk.STONE_SKIN, stone),
             *traits.gear(world, player, amount),
             *traits.buff(player, "stoneskin", STONESKIN_DEFENSE),
-            *traits.buff(player, "iron_will", IRON_WILL_DEFENSE),
-            *traits.buff(player, "rage", -RAGE_DEFENSE),
+            *traits.buff(player, "rampage", -RAMPAGE_DEFENSE),
             *traits.buffs(player, lambda bonus: bonus.defense),
         ]
 
@@ -195,7 +202,6 @@ class CombatStatSources:
             *self._traits.mods(player, mk.DODGE),
             StatSource(CLASS, MARTIAL_LABEL, MARTIAL_DODGE if d.martial else 0),
             *self._traits.mods(player, mk.HEAVY_DODGE_PENALTY, -heavy),
-            *self._traits.buff(player, "elven_grace", ELVEN_GRACE_DODGE),
         ]
 
     def _stealth(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:
@@ -204,7 +210,7 @@ class CombatStatSources:
             self._attribute(d, "dex", 1),
             *self._traits.mods(player, mk.STEALTH),
             *self._traits.gear(world, player, lambda item, _: item.stealth),
-            StatSource(GEAR, "Heavy armour", -noise),
+            StatSource(GEAR, "Heavy gear", -noise),
         ]
 
     def _attack_time(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:

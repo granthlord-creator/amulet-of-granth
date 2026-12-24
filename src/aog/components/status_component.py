@@ -28,6 +28,7 @@ class StatusComponent:
     ward_turns: int = 0
     buffs: dict[str, int] = field(default_factory=dict)
     dots: dict[str, list[int]] = field(default_factory=dict)
+    poison_trail: tuple[int, int] | None = None
 
     def clear_poison(self) -> None:
         self.poison = self.poison_turns = 0

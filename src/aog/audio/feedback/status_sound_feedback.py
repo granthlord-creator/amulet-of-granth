@@ -31,8 +31,10 @@ TICK_CUES = {
     "poison": SoundCue.POISON_TICK,
     "bleed": SoundCue.BLEED_TICK,
     "thorns": SoundCue.THORNS,
+    "blade_poison": SoundCue.POISON_TICK,
+    "blood_curse": SoundCue.BLEED_TICK,
 }
-HARMFUL = frozenset({"poison", "bleed", "fizzle", "weakened", "sand_stolen", "took_back"})
+HARMFUL = frozenset({"poison", "bleed", "fizzle", "weakened", "sand_stolen", "took_back", "risen"})
 
 
 class StatusSoundFeedback:

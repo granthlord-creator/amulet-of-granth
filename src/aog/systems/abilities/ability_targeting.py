@@ -52,6 +52,13 @@ class AbilityTargeting:
         ]
 
     @staticmethod
+    def is_heavy(world: World, target: Entity) -> bool:
+        """Bosses, Trolls and Ogres are too big to push or throw."""
+        if target.monster is None:
+            return False
+        return target.monster.boss or world.content.monsters[target.monster.kind].heavy
+
+    @staticmethod
     def is_free(world: World, point: Point) -> bool:
         x, y = point
         game_map = world.game_map

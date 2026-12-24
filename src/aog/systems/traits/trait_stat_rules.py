@@ -18,16 +18,14 @@ from __future__ import annotations
 from aog.content import modifier_keys as mk
 from aog.systems.constants import (
     BASE_CRIT_MULT,
-    ELVEN_GRACE_DODGE,
-    IRON_WILL_DEFENSE,
+    FRAIL_HP_PER_TWO_VIT,
+    HP_PER_VIT,
     MARTIAL_ATTACK_TIME,
-    MARTIAL_BASE,
     MARTIAL_DODGE,
     MARTIAL_SPEED,
     MAX_STEALTH,
     MIN_STEALTH,
-    RAGE_DAMAGE_PCT,
-    RAGE_DEFENSE,
+    RAMPAGE_DEFENSE,
     STONE_SKIN_BASE,
 )
 from aog.systems.traits.gear_profile import GearProfile
@@ -45,7 +43,7 @@ class TraitStatRules:
         self.martial = mods.has(mk.MARTIAL_ARTS) and gear.allows_martial_arts()
 
     def martial_weapon(self) -> int:
-        return MARTIAL_BASE + self._level // 2 + self._mods.get(mk.MARTIAL_ARTS)
+        return self._mods.get(mk.MARTIAL_ARTS)
 
     @staticmethod
     def martial_attack_time() -> int:
@@ -54,8 +52,15 @@ class TraitStatRules:
     def two_hand_damage(self, phys: int) -> int:
         if not self._gear.two_handed:
             return phys
-        keep = max(0, 100 - self._mods.get(mk.TWO_HAND_PENALTY))
-        return max(1, phys * keep // 100)
+        for key in (mk.TWO_HAND_PENALTY, mk.TWO_HAND_CLUMSY):
+            phys = phys * max(0, 100 - self._mods.get(key)) // 100
+        return max(1, phys)
+
+    def health_from(self, vitality: int) -> int:
+        """Health from Vitality; frail heroes get only three quarters of it."""
+        if self._mods.has(mk.FRAIL):
+            return vitality * FRAIL_HP_PER_TWO_VIT // 2
+        return vitality * HP_PER_VIT
 
     def speed(self) -> int:
         return MARTIAL_SPEED if self.martial else 0
@@ -68,17 +73,13 @@ class TraitStatRules:
         if self._mods.has(mk.STONE_SKIN):
             stone = STONE_SKIN_BASE + self._level
             bonus += stone * self._mods.get(mk.STONE_SKIN)
-        if "iron_will" in self._buffs:
-            bonus += IRON_WILL_DEFENSE
-        if "rage" in self._buffs:
-            bonus -= RAGE_DEFENSE
+        if "rampage" in self._buffs:
+            bonus -= RAMPAGE_DEFENSE
         return bonus
 
     def dodge(self, base: int) -> int:
         dodge = base + self._mods.get(mk.DODGE) + (MARTIAL_DODGE if self.martial else 0)
         dodge -= self._gear.heavy_pieces * self._mods.get(mk.HEAVY_DODGE_PENALTY)
-        if "elven_grace" in self._buffs:
-            dodge += ELVEN_GRACE_DODGE
         return max(0, dodge)
 
     def crit(self) -> int:
@@ -91,8 +92,7 @@ class TraitStatRules:
         return self._mods.get(mk.BLOCK) if self._gear.shield else 0
 
     def damage_pct(self) -> int:
-        bonus = self._mods.get(mk.DAMAGE_PCT)
-        return bonus + (RAGE_DAMAGE_PCT if "rage" in self._buffs else 0)
+        return self._mods.get(mk.DAMAGE_PCT)
 
     def elemental(self, gear: int) -> int:
         """Elemental damage of worn gear, raised by elemental talents."""
@@ -118,7 +118,6 @@ class TraitStatRules:
 
     def procs(self, gear_procs: list[str]) -> tuple[str, ...]:
         procs = list(gear_procs)
-        venomous = self._mods.has(mk.VENOM_BITE) or "poisoned_blade" in self._buffs
-        if venomous and "venom" not in procs:
+        if self._mods.has(mk.VENOM_BITE) and "venom" not in procs:
             procs.append("venom")
         return tuple(procs)

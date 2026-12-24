@@ -31,7 +31,7 @@ def spawn(kit, timeline, kind: str, dx: int, dy: int = 0):
     for extra in range(0, 4):
         for sy in (0, 1, -1, 2, -2):
             x, y = px + dx + extra, py + dy + sy
-            if kit.step(timeline, "debug_spawn", kind, x, y, 1) is not None:
+            if kit.step(timeline, "debug_spawn", kind, x, y) is not None:
                 return timeline.world.blocker_at(x, y)
     raise AssertionError("no free arena tile")
 

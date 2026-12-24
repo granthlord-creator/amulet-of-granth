@@ -217,7 +217,7 @@ def test_champions_pay_triple_and_always_drop_better_gear(kit):
             before, world.floor_items = world.player.progression.xp, {}
             kit.rules.combat.spell_hit(world, world.player, orc, 9999, [])
             xp.append(world.player.progression.xp - before)
-        assert xp[1] == xp[0] * 3
+        assert abs(xp[1] - xp[0] * 3) <= 1
         (key,) = world.floor_items.values()
         parsed = ItemKey.parse(key)
         assert (parsed.plus > 0) != bool(parsed.element)

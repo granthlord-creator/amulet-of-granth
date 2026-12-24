@@ -43,7 +43,7 @@ Auto-explore and automatic pickup ignore items you dropped yourself, until you p
 | T | Rest: spend 1 Sand for full health and mana |
 | G | Pick up |
 | Enter | Take the stairs, or walk to the stairs down once you have seen them |
-| 1 2 3 | Class and race abilities |
+| 1 2 3 | Class abilities |
 | 4 to 0 | Spells and shooting |
 | R | Rewind one turn |
 | Tab or F (hold) | Peek into the future |
@@ -123,15 +123,19 @@ Elemental damage ignores Defense and isn't raised by step 4.
 
 | Boost | Multiplier |
 |---|---|
-| Damage bonuses | 1 + sum of: Rage 50%, Bloodlust 25%, Blood Pact 40%, Heavy Hands perk 10% |
-| Fury (Berserker) | 1 + percent of health missing (at 60% missing: x1.6) |
-| Backstab (Rogue) | x3 on an unaware enemy or after Shadowstep. Each backstab perk adds 1 more |
+| Damage bonuses | 1 + sum of: Blood Pact 40%, Heavy Hands perk 10% |
+| Fury (Berserker) | 1 + percent of health missing (at 60% missing: x1.6). Rampage counts it double |
+| Backstab (Rogue) | x3 on an unaware enemy, also with Kunai and arrows. Each backstab perk adds 1 more |
 | Holy (Paladin) | x1.25 against undead and cultists (x1.5 with Zealot) |
+| Opening blow (Warrior) | x1.5 on the first hit after Switch |
+| Run-up (Minotaur) | x1.5 after 3 steps straight at the enemy |
 | Hexed target | x1.3 |
 
-**Ability multipliers:** Cleave 1.25, Charge 1.5, Smite 1.5, Flurry 3 hits at 0.6.
+**Ability multipliers:** Cleave 1.25 with a two-handed weapon, otherwise 1.
 
-**Monk fists** replace the weapon when you hold no weapon and wear no body armour: weapon = 6 + Level / 2, plus wraps and perks. They swing at 80% and give +2 Speed and +10% dodge.
+**Daggers and fists** use Dexterity instead of Strength: base = weapon x (200 + 3 x Dexterity) / 200, without the flat bonus.
+
+**Monk fists** replace the weapon when you hold no weapon and wear no body armour: weapon = 2, plus wraps and perks. They swing at 80% and give +2 Speed and +10% dodge.
 
 **Elemental damage** is the sum of gear with elemental damage, plus the element on each piece:
 
@@ -144,15 +148,15 @@ Elemental damage ignores Defense and isn't raised by step 4.
 
 **Starting damage of each class** (human, level 1):
 
-| Class | Weapon | Str | Base | Damage | Against a goblin (Defense 5) |
+| Class | Weapon | Str or Dex | Base | Damage | Against a goblin (Defense 5) |
 |---|---|---|---|---|---|
 | Warrior | 3 | 10 | (3 + 1) x 130% = 5 | 5 to 7 | 5 to 6 |
-| Rogue | 3 | 5 | (3 + 0) x 115% = 3 | 3 to 5 | 3 to 5 |
+| Rogue | 3 | 12 Dex | 3 x 118% = 3 | 3 to 5 | 3 to 5 |
 | Berserker | 3 | 12 | (3 + 1) x 136% = 5 | 5 to 7 | 5 to 6 |
 | Paladin | 4 | 8 | (4 + 1) x 124% = 6 | 6 to 8 | 5 to 7 |
-| Monk | 7 | 6 | (7 + 0) x 118% = 8 | 8 to 10 | 7 to 9 |
-| Alchemist | 2 | 4 | (2 + 0) x 112% = 2 | 2 to 4 | 2 to 4 |
-| Blood Warlock | 2 | 5 | (2 + 0) x 115% = 2 | 2 to 4 | 2 to 4 |
+| Monk | 3 | 10 Dex | 3 x 115% = 3 | 3 to 5 | 3 to 5 |
+| Alchemist | 2 | 7 Dex | 2 x 110% = 2 | 2 to 4 | 2 to 4 |
+| Blood Warlock | 2 | 5 Dex | 2 x 107% = 2 | 2 to 4 | 2 to 4 |
 
 **Worked example.** A human Rogue backstabs a floor 1 skeleton (Defense 18, which blocks 26%). Base 3, roll 3 to 5, x3 = 9 to 15, and 74% of that = **7 to 11**. A crit adds 25%: 8 to 13. The skeleton has 18 health.
 
@@ -166,7 +170,7 @@ damage  = power x spell % / 100, then x boosts
 - Spells ignore Defense, never miss once they connect, and can't crit or backstab. All the other boosts apply.
 - They don't trigger lifesteal. Drain spells heal by their own percentage.
 - The same percentage raises damage over time, shields and healing from spells.
-- Ability power: Blood Bolt 8, Bomb 8 plus perks, Hellfire 5, Smite's holy part 4 (12 against undead and cultists).
+- Ability power: Blood Bolt 8, Bomb 8 plus perks, Blood Harvest 9 plus the blood you owe.
 
 Example: Intelligence 10 at level 1 gives 150%, so Blood Bolt does 8 x 1.5 = **12**.
 
@@ -187,16 +191,16 @@ Thorns hurt a monster that hits you, ignoring its Defense. The Minotaur's Headbu
 A monster's melee attack is checked in this order:
 
 ```
-1. Statue Form or Mist Form: no damage
+1. Flowing Water (Monk): the first attack each turn is turned away
 2. Luck (Halfling 12%), then dodge %, then block % (from your shield, plus your class and perks)
 3. damage = attack + (0 to 2);  5% chance to crit: x2
 4. physical part:  x 50 / (50 + your Defense)
 5. elemental part: x (100 - resistance %)          (half of the blow, if the monster has an element)
-6. Brace: x 60%;  Smite's guard: x 75%            (at least 1, both can apply)
+6. Brace: x 60% with a shield, x 80% without;  Holy Ground: x 75%;  Gargoyle's stillness: x 70%   (at least 1)
 7. your shield points absorb what is left
 ```
 
-Enemy arrows can't be dodged by chance, but **a shield can block them and Defense softens them**. Enemy spells ignore Defense, dodge and block, so step aside. Resistances, Statue and Mist Form, Brace and shields still protect you. Fire resistance also weakens burning, and poison and bleeding resistance weaken spells that poison or bleed. Their damage is power x (100 + 8 x (Floor - 1))%.
+Enemy arrows can't be dodged by chance, but **a shield can block them and Defense softens them**. Enemy spells ignore Defense, dodge and block, so step aside. Resistances, Brace, Holy Ground and shields still protect you. Fire resistance also weakens burning, and poison and bleeding resistance weaken spells that poison or bleed. Their damage is power x (100 + 8 x (Floor - 1))%.
 
 Shots wait for one of your actions before they fly. Red tiles are hit next turn, orange ones later.
 
@@ -206,7 +210,7 @@ Shots wait for one of your actions before they fly. Red tiles are hit next turn,
 |---|---|---|---|---|---|---|
 | Physical damage blocked | 9% | 17% | 33% | 50% | 67% | 75% |
 
-Below 0, which Rage can cause, you take more damage instead.
+Below 0, which Rampage can cause, you take more damage instead.
 
 **Resistances** cover Fire, Frost, Lightning and Venom (which includes all poison). Traits and gear add up to **at most 75%**. A race or perk that makes you immune ignores that limit, but items never can. Negative numbers are weaknesses.
 
@@ -215,16 +219,14 @@ Below 0, which Rage can cause, you take more damage instead.
 ### Your stealth score
 
 ```
-stealth = Dexterity + class + race + perks + gear - 8 x heavy pieces (4 for Elven)     (-50 to 90)
+stealth = Dexterity + class + race + perks + gear - 8 x heavy pieces (4 for Elven) - 8 for a loud weapon     (-50 to 90)
 ```
 
 | Source | Stealth |
 |---|---|
 | Rogue | +10 |
 | Monk, Blood Warlock | +5 |
-| Halfling, Vampire | +5 |
-| Warrior, Paladin, Berserker | -10 |
-| Orc, Minotaur, Ashborn | -10 |
+| Warrior, Paladin, Berserker, Alchemist | -10 |
 | Shadow Kin perk (Halfling Rogue) | +10 |
 | Shadow Skin mutation | +15 |
 | Leather body armour | +6 |
@@ -232,6 +234,7 @@ stealth = Dexterity + class + race + perks + gear - 8 x heavy pieces (4 for Elve
 | Ring of Shadows | +8 |
 | Shroud of Smoke | +10 |
 | Each heavy armour piece | -8 |
+| Greatsword, greataxe, warhammer or heavy crossbow | -8 |
 
 Loud heroes start below zero, so quiet gear first has to pay off that debt.
 
@@ -248,39 +251,39 @@ distance factor = 30% + 70% x (9 - distance) / 8
 - **Suspicion** starts at 0. After each turn a monster can see you without noticing, it grows by perception x 50% x (100 - stealth)%. It drops by 15 for each turn out of sight. The closed eye turns from blue to orange as it grows.
 - **Stealth** removes at most 54% of the first chance, at the 90 cap, and slows suspicion by up to 90%.
 - **Distance factor** is 100% next to the monster, 65% at 5 tiles and 39% at 8.
-- The chance is zero while you are Hidden (Vanish) or out of sight.
+- The chance is zero while you are out of sight.
 
-**Worked example.** A Halfling Rogue has 15 Dexterity + 10 + 5 = 30 stealth. A goblin has 60 perception. At 4 tiles: 60 x 82% x 73.75% = **36%** on the first turn, and 21 more for every turn it keeps looking.
+**Worked example.** A Halfling Rogue has 15 Dexterity + 10 = 25 stealth. A goblin has 60 perception. At 4 tiles: 60 x 85% x 73.75% = **38%** on the first turn, and 22 more for every turn it keeps looking.
 
 First-turn chance at 1 / 4 / 8 tiles, and how often you reach the monster unseen from 8 tiles away (200 simulated walks each). The last hero is level 20 and wears Shadow Leathers, Ring of Shadows and Shroud of Smoke:
 
-| Monster | Perception | Halfling Rogue, level 1 (30) | reaches | Human Paladin, level 1 (-7) | reaches | Halfling Rogue, late game (77) | reaches |
+| Monster | Perception | Halfling Rogue, level 1 (25) | reaches | Human Paladin, level 1 (-7) | reaches | Halfling Rogue, late game (72) | reaches |
 |---|---|---|---|---|---|---|---|
-| Giant Rat | 20 | 16% / 12% / 6% | 18% | 21% / 15% / 8% | 0% | 11% / 8% / 4% | 68% |
-| Goblin | 60 | 49% / 36% / 19% | 0% | 63% / 46% / 24% | 0% | 32% / 24% / 13% | 16% |
-| Ash Cultist | 60 | 49% / 36% / 19% | 0% | 63% / 46% / 24% | 0% | 32% / 24% / 13% | 16% |
-| Skeleton | 50 | 41% / 30% / 16% | 0% | 52% / 38% / 20% | 0% | 27% / 20% / 10% | 24% |
-| Hunting Dog | 100 | 82% / 60% / 32% | 0% | 100% / 77% / 40% | 0% | 54% / 40% / 21% | 4% |
-| Deathadder | 75 | 62% / 45% / 24% | 0% | 78% / 58% / 30% | 0% | 40% / 30% / 16% | 10% |
-| The Hunter | 95 | 78% / 57% / 30% | 0% | 99% / 73% / 38% | 0% | 51% / 38% / 20% | 4% |
-| Rime Wolf | 90 | 74% / 54% / 29% | 0% | 94% / 69% / 36% | 0% | 48% / 36% / 19% | 5% |
-| Frost Wraith | 80 | 66% / 48% / 25% | 0% | 83% / 61% / 32% | 0% | 43% / 32% / 17% | 10% |
-| Goblin Archer | 75 | 62% / 45% / 24% | 0% | 78% / 58% / 30% | 0% | 40% / 30% / 16% | 10% |
-| Bog Witch | 65 | 53% / 39% / 21% | 0% | 68% / 50% / 26% | 0% | 35% / 26% / 14% | 15% |
-| Cult Pyromancer | 65 | 53% / 39% / 21% | 0% | 68% / 50% / 26% | 0% | 35% / 26% / 14% | 15% |
-| Frost Shaman | 70 | 57% / 42% / 22% | 0% | 73% / 54% / 28% | 0% | 38% / 28% / 15% | 12% |
-| Storm Caller | 75 | 62% / 45% / 24% | 0% | 78% / 58% / 30% | 0% | 40% / 30% / 16% | 10% |
+| Giant Rat | 20 | 17% / 13% / 7% | 19% | 21% / 15% / 8% | 0% | 11% / 8% / 4% | 43% |
+| Goblin | 60 | 51% / 38% / 20% | 0% | 63% / 46% / 24% | 0% | 34% / 25% / 13% | 6% |
+| Ash Cultist | 60 | 51% / 38% / 20% | 0% | 63% / 46% / 24% | 0% | 34% / 25% / 13% | 6% |
+| Skeleton | 50 | 42% / 31% / 16% | 0% | 52% / 38% / 20% | 0% | 28% / 21% / 11% | 10% |
+| Hunting Dog | 100 | 85% / 63% / 33% | 0% | 100% / 77% / 40% | 0% | 57% / 42% / 22% | 0% |
+| Deathadder | 75 | 64% / 47% / 25% | 0% | 78% / 58% / 30% | 0% | 43% / 31% / 17% | 3% |
+| The Hunter | 95 | 81% / 60% / 31% | 0% | 99% / 73% / 38% | 0% | 54% / 40% / 21% | 0% |
+| Rime Wolf | 90 | 76% / 56% / 30% | 0% | 94% / 69% / 36% | 0% | 51% / 38% / 20% | 0% |
+| Frost Wraith | 80 | 68% / 50% / 26% | 0% | 83% / 61% / 32% | 0% | 45% / 34% / 18% | 2% |
+| Goblin Archer | 75 | 64% / 47% / 25% | 0% | 78% / 58% / 30% | 0% | 43% / 31% / 17% | 3% |
+| Bog Witch | 65 | 55% / 41% / 21% | 0% | 68% / 50% / 26% | 0% | 37% / 27% / 14% | 4% |
+| Cult Pyromancer | 65 | 55% / 41% / 21% | 0% | 68% / 50% / 26% | 0% | 37% / 27% / 14% | 4% |
+| Frost Shaman | 70 | 60% / 44% / 23% | 0% | 73% / 54% / 28% | 0% | 40% / 29% / 15% | 3% |
+| Storm Caller | 75 | 64% / 47% / 25% | 0% | 78% / 58% / 30% | 0% | 43% / 31% / 17% | 3% |
 
 ### After you are noticed
 
-- The monster chases you to the last place it saw you. If it gets there and can't see you, it becomes unaware again.
+- The monster chases you to the last place it saw you. If it gets there and can't see you, it becomes unaware again. A Halfling is forgotten after 2 turns out of sight, except by bosses.
 - Hitting, hexing or frightening a monster makes it aware. A Scroll of Noise alerts the whole floor.
 - One monster noticing you does **not** alert the others, unless it is a Hunting Dog that gets to bark or a coward that reaches a friend. See Behaviours in section 14.
 - A closed eye marks unaware monsters. Point at one to see its exact chance.
 
 ### Backstab
 
-Only Rogues backstab, with melee weapons or arrows. The target must be unaware, or you must have Shadowstepped in the last 3 turns.
+Only Rogues backstab, with melee weapons, arrows or Kunai. The target must be unaware.
 
 A crit on a backstab adds only 25% damage, for everyone. Bonuses to crit damage don't change that.
 
@@ -303,17 +306,15 @@ A crit on a backstab adds only 25% damage, for everyone. Bonuses to crit damage 
 | Slowed | 10 | -4 Speed |
 | Mighty | 20 | +3 weapon damage |
 | Stoneskin | 20 | +12 Defense |
-| Raging | 10 | +50% damage, -9 Defense, no scrolls or regeneration |
-| Graceful | 8 | +20% dodge |
-| Iron-willed | 10 | +12 Defense, no new poison |
-| Bloodthirsty | 12 | +25% damage |
-| Hidden | 6 | Can't be noticed; ends when you hit something |
-| Mist | 3 | Nothing can hit you |
-| Stone | 5 | Nothing can hit you; you can't act |
+| Rampaging | 10 | Fury counts double, -9 Defense, kills give a free move, no scrolls or healing over time |
+| Unstoppable | waits | Your next step or attack takes no time |
 | Braced | 5 | 40% less damage |
-| Guarded by light | 3 | 25% less damage |
-| Ready to ambush | 3 | Next hit counts as a backstab |
-| Poison-bladed | 12 | Hits add 2 poison |
+| Rooted to the spot | 5 | 20% less damage; can't be pushed, pulled or stunned |
+| Ready to surprise | waits | Next hit deals 50% more |
+| Flowing like water | 3 | The first attack each turn turns back |
+| Seeing an opening | waits | Next hit is a crit |
+| Still as stone | until you act | 30% less damage |
+| Poison-bladed | waits | Next melee hit poisons |
 | Stone-warded | 15 | +15 Defense |
 | Earth-strong | 15 | +4 Str |
 | Mountain-hearted | 20 | +9 Defense |
@@ -325,7 +326,7 @@ A crit on a backstab adds only 25% damage, for everyone. Bonuses to crit damage 
 | Thunder-warded | 12 | +15 Defense, +6 thorns |
 | Glacier-shelled | 14 | +24 Defense |
 
-Bloodlust gains 3 turns per kill. Spells can set their own duration.
+Spells can set their own duration.
 
 ## 9. Spells
 
@@ -357,7 +358,7 @@ crit   = damage x 200%        (backstab: 125%)
 
 ```
 XP for next level = 9 x Level^1.6       (from level 22: also x 2.2 for each level past 21)
-XP from a kill    = monster XP x (100 + 6 x (Floor - 1))%     (Human: +10%)
+XP from a kill    = monster XP, the same on every floor              (Human: +10%)
 ```
 
 Each level gives +2 max health and one point. You choose where it goes: Strength, Vitality, Dexterity or Intelligence. Each card shows what would change. The choice is free, final and saved, and rewinding past the level-up takes it back. Speed can't be raised this way. The cap is level 30.
@@ -408,7 +409,7 @@ Each level gives +2 max health and one point. You choose where it goes: Strength
 | Storm Ward | Take 35% less lightning damage | Anyone |
 | Quick Study | +15% experience | Anyone |
 | Versatile | +1 to every attribute | Human |
-| Eagle Eye | +6% crit, recognise 25% more items | High Elf |
+| Eagle Eye | +6% crit, recognise 25% more items | Elf |
 | Mountain Heart | +20% health, poison immunity | Dwarf |
 | Blood Frenzy | Crits deal another +50% damage | Orc |
 | Lucky Charm | Another 8% of hits on you miss | Halfling |
@@ -450,25 +451,25 @@ Two-part perks are always offered first when you qualify.
 
 ## 12. Races
 
+A race is what you are: only passive powers, no buttons.
+
 ### Human
 
 Adaptable and ambitious. Good at everything, great at nothing.
 
 - +10% experience
-- Rally: shake off poison, bleed and sloth
+- Quick to act: class abilities recharge 20% faster
 - *Drawback:* No resistances or special senses
-- **Ability:** Rally
 
-### High Elf
+### Elf
 
 Graceful, keen-eyed and steeped in lore. **Attributes:** +2 Dex, +2 Int, -1 Vit.
 
 - +5% crit, +Dex and +Int
 - 25% chance to recognise a scroll or potion on pickup
-- Elven Grace: big dodge boost
+- Keen eye: after a dodge, your next hit is a crit
 - *Drawback:* 15% less health
 - *Drawback:* Each heavy armour piece costs 5% dodge
-- **Ability:** Elven Grace
 
 ### Dwarf
 
@@ -477,10 +478,8 @@ Stout, stubborn and at home in heavy steel. **Attributes:** +2 Vit, +1 Str, -1 S
 - Poison and venom do half as much
 - Heavy armour never slows you down
 - Senses treasure: the minimap shows every item on the floor
-- Iron Will: tougher skin, no poison
 - *Drawback:* -1 Speed
 - *Drawback:* Teleport and Blink scrolls fail half the time
-- **Ability:** Iron Will
 
 ### Orc
 
@@ -488,22 +487,17 @@ Savage, hard to kill, not much of a reader. **Attributes:** +3 Str, +1 Vit, -3 I
 
 - Relentless: once per floor, a killing blow leaves you at 1 HP
 - Crits deal +50% damage
-- Bloodlust: more damage, longer with every kill
 - *Drawback:* Very low Intelligence
 - *Drawback:* Misreads 20% of scrolls
-- *Drawback:* Loud: -10 Stealth
-- **Ability:** Bloodlust
 
 ### Halfling
 
-Small, quiet and outrageously lucky. **Attributes:** +3 Dex, -2 Str.
+Small, slippery and outrageously lucky. **Attributes:** +3 Dex, -2 Str.
 
 - Lucky: 12% of hits on you miss anyway
-- Small and quiet: +5 Stealth
-- Vanish: nothing can notice you for 6 turns
+- Small and quick: enemies out of sight soon lose track of you
 - *Drawback:* -2 Strength
 - *Drawback:* Two-handed weapons do 40% less damage
-- **Ability:** Vanish
 
 ### Minotaur
 
@@ -511,23 +505,18 @@ A wall of muscle with horns to match. **Attributes:** +3 Str, +2 Vit, -3 Int, -2
 
 - Headbutt: 30% chance to strike back when hit
 - +Str and +Vit
-- Charge: rush an enemy
+- Horns first: walk 3 tiles straight at an enemy for +50% damage on that hit
 - *Drawback:* Horns: cannot wear helmets
 - *Drawback:* Low Int and Dex
-- *Drawback:* Loud: -10 Stealth
-- **Ability:** Charge
 
 ### Vampire
 
 Undying hunger. Heals by feeding, burns in fire. **Attributes:** +1 Str, +1 Dex.
 
-- Steals 3% of melee damage as health
+- Steals 5% of melee damage as health
 - Immune to poison and bleeding
-- Mist Form: nothing can hit you
-- Creature of the night: +5 Stealth
 - *Drawback:* Healing potions work half as well
 - *Drawback:* Takes 50% more fire damage
-- **Ability:** Mist Form
 
 ### Ashborn
 
@@ -535,11 +524,9 @@ Demon-blooded. Every few levels the blood changes you. **Attributes:** +2 Int, +
 
 - Resists fire
 - A random demonic mutation at the start and every 5 levels
-- Hellfire: burn everything around you
+- Burning blood: 20% chance to set melee attackers on fire
 - *Drawback:* Takes 30% more frost damage
-- *Drawback:* Smells of brimstone: -10 Stealth
 - *Drawback:* Some mutations have a cost
-- **Ability:** Hellfire
 
 ### Gargoyle
 
@@ -547,10 +534,9 @@ Living stone. Slow, hard, and nearly unbreakable. **Attributes:** +1 Vit, -1 Spd
 
 - Stone skin: armour that grows with your level
 - Immune to poison and bleeding
-- Statue Form: untouchable for a moment
+- Still as stone: wait a turn to take 30% less damage until you act
 - *Drawback:* -1 Speed and 20% less health
 - *Drawback:* Frost cracks stone: 30% more frost damage
-- **Ability:** Statue Form
 
 ### Chronari
 
@@ -559,45 +545,52 @@ Born outside of time. Rewinds more, lives less. **Attributes:** -2 Str, +2 Int, 
 - +2 Sands of Time
 - Peeks one turn further
 - Every 4th rewind is free
-- Borrowed Moment: haste once per floor
+- Hasted for 3 turns after every rewind
 - *Drawback:* 20% less health and -2 Strength
 - *Drawback:* Unmoored: Sands refill one short on each new floor
-- **Ability:** Borrowed Moment
 
 ## 13. Classes and abilities
+
+A class is what you do. Every class has two abilities that no other class can get. The Warrior's Switch comes on top, because it only changes what the other two do.
 
 | Class | Str | Vit | Dex | Int | Spd | Health | Mana | Defense | Stealth |
 |---|---|---|---|---|---|---|---|---|---|
 | Warrior | 10 | 10 | 4 | 1 | 10 | 30 | 9 | 6 | 0 |
-| Rogue | 5 | 6 | 12 | 3 | 12 | 22 | 15 | 4 | 28 |
+| Rogue | 5 | 6 | 12 | 3 | 12 | 19 | 15 | 4 | 28 |
 | Berserker | 12 | 9 | 5 | 0 | 10 | 28 | 6 | 4 | 1 |
 | Paladin | 8 | 9 | 3 | 5 | 10 | 28 | 21 | 6 | -1 |
 | Monk | 6 | 7 | 10 | 3 | 11 | 24 | 17 | 4 | 15 |
-| Alchemist | 4 | 6 | 7 | 9 | 10 | 22 | 33 | 2 | 7 |
-| Blood Warlock | 5 | 6 | 5 | 10 | 10 | 22 | 36 | 2 | 10 |
+| Alchemist | 4 | 6 | 7 | 9 | 10 | 19 | 33 | 2 | -3 |
+| Blood Warlock | 5 | 6 | 5 | 10 | 10 | 19 | 0 | 2 | 10 |
 
 Values are for a human at level 1 with starting gear.
 
+**Weaknesses that several classes share:**
+
+- **Inaccurate:** 25% of bow and crossbow shots miss. A missed shot still alerts its target.
+- **Frail:** 1.5 health per Vitality instead of 2.
+- **Loud:** -10 Stealth.
+
 ### Warrior
 
-Heavy hitter. Lots of health, wins by trading blows.
+Weapon master who switches weapons mid-fight.
 
-- Shieldwall: +15% to block a hit with a shield
-- Cleave, and Brace against heavy blows
-- *Drawback:* No elemental tools
+- Carries two sets of weapons
+- +15% to block a hit with a shield
+- *Drawback:* 25% of bow and crossbow shots miss
 - *Drawback:* Loud: -10 Stealth
-- **Abilities:** Cleave, Brace
-- **Starts with:** Rusty Sword, Rusty Buckler, Worn Jerkin
+- **Abilities:** Cleave, Brace, Switch
+- **Starts with:** Rusty Sword, Rusty Buckler, Worn Jerkin, Rusty Greatsword (second set)
 
 ### Rogue
 
-Fragile but slippery. Dodges, crits and stabs in the back.
+Fragile but slippery. Strikes once, then runs.
 
-- Backstab: triple damage on enemies that have not noticed you
-- Quiet: +10 Stealth, and an instant Shadowstep
-- *Drawback:* Fragile
-- *Drawback:* Each heavy armour piece costs 5% dodge
-- **Abilities:** Shadowstep, Poisoned Blade
+- Triple damage on enemies that have not noticed you
+- Quiet: +10 Stealth
+- *Drawback:* Frail: a quarter less health from Vitality
+- *Drawback:* Two-handed weapons do 40% less damage
+- **Abilities:** Kunai, Poisoned Blade
 - **Starts with:** Rusty Dagger, Rusty Dagger, Worn Jerkin
 
 ### Berserker
@@ -605,119 +598,134 @@ Fragile but slippery. Dodges, crits and stabs in the back.
 The closer to death, the harder the blows.
 
 - Fury: +1% damage for every 1% of health missing
-- Rage and War Cry
 - *Drawback:* Cannot use shields
-- *Drawback:* No scrolls or natural regeneration while raging
+- *Drawback:* 25% of bow and crossbow shots miss
 - *Drawback:* Loud: -10 Stealth
-- **Abilities:** Rage, War Cry
+- **Abilities:** Rampage, Blood Call
 - **Starts with:** Rusty Axe, Worn Jerkin
 
 ### Paladin
 
-Holy warrior. Smites the undead behind a wall of light.
+Holy warrior who makes a stand on blessed ground.
 
 - +25% damage to undead and cultists
 - Resists Fire and Frost
-- Smite guards you, Aegis absorbs damage
-- *Drawback:* Oath: poison potions or Venom weapons break Smite for the floor
-- *Drawback:* Slow and clumsy
+- +5% to block a hit with a shield
+- *Drawback:* Poison breaks the oath: no Holy Ground on that floor
+- *Drawback:* No Demonic weapons or lifesteal gear
+- *Drawback:* 25% of bow and crossbow shots miss
 - *Drawback:* Loud: -10 Stealth
-- **Abilities:** Smite, Aegis
+- **Abilities:** Holy Ground, Aegis
 - **Starts with:** Rusty Mace, Rusty Buckler, Worn Jerkin, Stone Ward (spell)
 
 ### Monk
 
-Bare fists, quick feet. No weapons, no armour.
+Bare fists, quick feet. Uses enemies against each other.
 
-- Martial arts: strong fast fists, +2 Speed, +10% dodge
-- Flurry and Stunning Palm
+- Fast fists that grow with Dexterity, +2 Speed, +10% dodge
 - Light on their feet: +5 Stealth
 - *Drawback:* Loses every martial arts bonus while holding a weapon or wearing body armour
-- **Abilities:** Flurry, Stunning Palm
+- **Abilities:** Throw, Flowing Water
 - **Starts with:** Ragged Wraps, Ragged Sandals
 
 ### Alchemist
 
-Knows every brew. Turns bad potions into bombs and cures.
+Drinks brews, throws them or distills them.
 
 - Knows every potion from the start
 - Potions work 50% better
-- Bomb and Distill
-- *Drawback:* Low health and weak in melee
+- *Drawback:* Frail: a quarter less health from Vitality
 - *Drawback:* Misreads 10% of scrolls
+- *Drawback:* Coughs from the fumes: -10 Stealth
 - **Abilities:** Bomb, Distill
 - **Starts with:** Rusty Dagger, Ragged Robe, Potion of Healing, Potion of Poison, Potion of Might, Venom Bolt (spell)
 
 ### Blood Warlock
 
-Pays for power in blood, and drinks a little back.
+Borrows power from their own blood.
 
-- Steals 2% of melee damage as health
-- Blood Bolt and Hex hit from range
+- Cursed enemies that die pay back health you spent
+- Starts with the Blood Bolt spell
 - Lurks in the dark: +5 Stealth
-- *Drawback:* Spells cost health, not time
-- *Drawback:* Can bleed yourself dry
-- **Abilities:** Blood Bolt, Hex
-- **Starts with:** Rusty Dagger, Ragged Robe, Sanguine Siphon (spell), Hemorrhage (spell)
+- *Drawback:* No mana: every spell costs health
+- *Drawback:* Frail: a quarter less health from Vitality
+- *Drawback:* Can't use Heavenly weapons
+- **Abilities:** Blood Curse, Blood Harvest
+- **Starts with:** Rusty Dagger, Ragged Robe, Blood Bolt (spell)
 
 ### All abilities
 
-| Ability | Who | Cooldown | Effect |
+Humans recharge 20% faster, Kunai included.
+
+| Ability | Who | Recharge | Effect |
 |---|---|---|---|
-| Cleave | Warrior | 5 | hit every adjacent enemy |
-| Shadowstep | Rogue | 8 | free step behind an enemy, next hit is a backstab |
-| War Cry | Berserker | 20 | enemies within 3 tiles flee for 5 turns |
-| Smite | Paladin | 6 | a heavy holy blow, then take 25% less damage for 3 turns |
-| Aegis | Paladin | 25 | a shield absorbs damage worth 30% of your health for 8 turns |
-| Flurry | Monk | 6 | three quick blows at 60% damage |
-| Stunning Palm | Monk | 10 | strike and stun the strongest adjacent enemy for 2 turns |
-| Bomb | Alchemist | 6 | blast the nearest enemy and its neighbours, and poison them |
-| Distill | Alchemist | 5 | turn two other potions into a Potion of Healing |
-| Blood Bolt | Blood Warlock | 1 | costs 8% health, blasts the nearest enemy |
-| Hex | Blood Warlock | 12 | costs 5% health, nearest enemy bleeds and takes 30% more damage |
-| Rally | Human | once per floor | clear poison, bleeding and sloth, heal 15% (once per floor) |
-| Vanish | Halfling | 40 | enemies lose you and cannot notice you for 6 turns |
-| Charge | Minotaur | 10 | rush the nearest enemy up to 5 tiles away and gore it |
-| Hellfire | Ashborn | 12 | burn every adjacent enemy, ignoring armour |
-| Brace | Warrior | 20 | take 40% less damage for 5 turns |
-| Rage | Berserker | 30 | +50% damage, -9 defense, no scrolls or regeneration |
-| Poisoned Blade | Rogue | 25 | your hits poison for 12 turns |
-| Elven Grace | High Elf | 30 | +20% dodge for 8 turns |
-| Iron Will | Dwarf | 30 | +12 defense and no poison for 10 turns |
-| Bloodlust | Orc | 30 | +25% damage for 12 turns, each kill adds 3 more |
-| Mist Form | Vampire | 35 | nothing can hit you for 3 turns |
-| Statue Form | Gargoyle | 30 | untouchable stone for 3 turns, can't act |
-| Borrowed Moment | Chronari | once per floor | haste for 8 turns, once per floor |
+| Cleave | Warrior | 5 | Hit every enemy next to you, for 125% with a two-handed weapon |
+| Shield Bash | Warrior | 5 | Hit the strongest enemy next to you, push it back and stun it |
+| Brace | Warrior | 20 | For 5 turns take 40% less damage with a shield, or 20% less and stand too firm to be pushed or stunned |
+| Switch | Warrior | 4 | Change to your other weapons in no time; your next hit deals 50% more |
+| Kunai | Rogue | 6 per Kunai | Throw one of three knives up to 5 tiles in half a turn. An enemy that hasn't noticed you takes triple damage |
+| Poisoned Blade | Rogue | 15 | Your next melee hit poisons for 12 turns, and the poison hurts again with every step the enemy takes |
+| Rampage | Berserker | 30 | For 10 turns Fury counts double and every kill makes your next step or attack free, but you have 9 less Defense and can't read scrolls |
+| Blood Call | Berserker | 20 | Every enemy within 5 tiles must come and fight you up close for 4 turns |
+| Holy Ground | Paladin | 20 | Bless the 3x3 tiles around you for 8 turns. You take 25% less damage there, and enemies burn, the undead and cultists most of all |
+| Aegis | Paladin | 25 | A shield absorbs damage worth 30% of your health for 8 turns. When it ends, all the pain you took strikes the enemies next to you |
+| Throw | Monk | 6 | Hurl an enemy next to you up to 3 tiles away. If it lands on another enemy, both are hurt and lose a turn |
+| Flowing Water | Monk | 15 | For 3 turns, the first attack against you each turn hits another enemy or flies back |
+| Bomb | Alchemist | 10 | Hit a 3x3 group up to 7 tiles away; pour a potion in your bag to change it |
+| Distill | Alchemist | 5 | Turn two other potions into a Potion of Healing |
+| Blood Curse | Blood Warlock | 2 | An enemy bleeds for 8 turns, and up to 3 cursed enemies share half of the damage you deal to one. When one dies, it pays back health you spent. Costs 5% health |
+| Blood Harvest | Blood Warlock | 12 | End all curses; each cursed enemy takes a heavy hit plus all the health you owe |
+
+### How the class powers work
+
+- **Second weapon set (Warrior):** fill the two extra slots beside the helmet in the bag screen. Only the weapons in your hands count. With a shield, button 1 is Shield Bash; without one it is Cleave. Switching during Brace changes the kind of guard. Bosses, Trolls and Ogres can't be pushed.
+- **Kunai (Rogue):** weapon + 2 for every 3 Dexterity decides the damage. Each one comes back 6 turns after the last. From the shadows it counts as a backstab.
+- **Poisoned Blade (Rogue):** waits for your next melee hit. Dexterity makes the poison stronger, and it hurts again whenever the enemy takes a step. So hit once and run.
+- **Rampage (Berserker):** Fury counts double. A kill makes the next step or attack free. No scrolls and no healing over time while it lasts.
+- **Blood Call (Berserker):** archers and casters drop their tricks too. Champions listen for half as long, bosses not at all.
+- **Holy Ground (Paladin):** each turn it burns enemies for 7% of your maximum health, three times as much for undead and cultists. Poison potions and Venom weapons break your oath until the next new floor.
+- **Aegis (Paladin):** when it fades, everything it saw hits the enemies next to you. If it breaks, the blast reaches 2 tiles.
+- **Throw (Monk):** throws the neighbour that is closest to the tile you choose, up to 3 tiles from where it stands. If it lands on another enemy, both take a hit and lose a turn. Trolls, Ogres and bosses are too heavy: you vault over them and strike.
+- **Flowing Water (Monk):** the first attack each turn hits another enemy next to you, or the attacker itself. Arrows fly back to the archer. Bosses only miss.
+- **Pouring (Alchemist):** click a potion in the bag once and choose *Pour into bombs*. It takes a turn and changes your next 3 bombs. A new potion replaces the old one. Healing and Fortitude can only be drunk.
+
+| Potion | In a bomb |
+|---|---|
+| Poison | Poisons the group for 5 turns |
+| Sloth | Slows the group for 5 turns |
+| Might | 50% more damage |
+| Stoneskin | Turns the group to stone for 1 turn |
+| Haste | Throwing takes no time |
+| Purity | Melts armour for 5 turns |
+
+- **Blood magic (Blood Warlock):** you have no mana. A spell that costs mana for others costs you 1% health for each point. A price can never kill you.
+- **Blood owed:** health you spend is remembered for 10 turns (the dark part of your health bar). When a cursed enemy dies, it pays back up to 10% of your maximum health from that debt.
+- **Blood Curse:** a red drop marks cursed enemies. Up to 3 share half of the damage you deal to one of them.
+- **Blood Harvest:** hits every cursed enemy for power 9 plus all the blood you owe, then the curses end.
 
 ## 14. Monsters
 
-Floor 1 values. Deeper monsters grow:
-
-```
-health  = base x (100 + 6 x (Floor - 1))%      (can differ by 1 or 2: the game rounds only at the end)
-attack  = about base + 0.8 for every 5 floors
-defense = base + 3 for every 6 floors
-```
+A monster has the same numbers on every floor. Deeper floors bring deadlier kinds instead, so early monsters fall faster and faster as you grow.
 
 | Monster | Health | Attack | Defense | Speed | Perception | XP | Element | Type | Special |
 |---|---|---|---|---|---|---|---|---|---|
 | Giant Rat | 6 | 2 to 4 | 0 | 11 | 20 | 3 | – | beast | – |
 | Goblin | 11 | 3 to 5 | 5 | 10 | 60 | 5 | – | goblin | – |
 | Ash Cultist | 14 | 5 to 7 | 5 | 9 | 60 | 8 | Fire | cultist | – |
-| Skeleton | 18 | 6 to 8 | 18 | 8 | 50 | 10 | – | undead | – |
+| Skeleton | 18 | 6 to 8 | 18 | 8 | 50 | 14 | – | undead | – |
 | Hunting Dog | 7 | 3 to 5 | 0 | 16 | 100 | 3 | – | beast | – |
 | Deathadder | 17 | 2 to 4 | 5 | 13 | 75 | 14 | – | beast | poison 3 |
 | The Hunter | 46 | 10 to 12 | 18 | 7 | 95 | 45 | – | – | bleed 1; swing 150% |
 | Rime Wolf | 12 | 4 to 6 | 5 | 14 | 90 | 1 | Frost | beast | – |
 | Frost Wraith | 18 | 5 to 7 | 12 | 10 | 80 | 1 | Frost | undead | – |
 | Goblin Archer | 8 | 2 to 4 | 0 | 10 | 75 | 5 | – | goblin | casts Goblin Arrow (75% a turn within 7 tiles) |
-| Bog Witch | 13 | 2 to 4 | 5 | 9 | 65 | 9 | – | – | casts Fetid Hands, Venom Bolt (55% a turn within 6 tiles) |
+| Bog Witch | 13 | 2 to 4 | 5 | 9 | 65 | 13 | – | – | casts Fetid Hands, Venom Bolt (55% a turn within 6 tiles) |
 | Cult Pyromancer | 14 | 3 to 5 | 5 | 9 | 65 | 11 | Fire | cultist | casts Firebolt (60% a turn within 7 tiles) |
 | Frost Shaman | 17 | 3 to 5 | 12 | 9 | 70 | 12 | Frost | – | casts Frost Nova, Frost Bolt (60% a turn within 6 tiles) |
 | Storm Caller | 19 | 4 to 6 | 12 | 10 | 75 | 15 | Storm | – | casts Chain Lightning, Spark (50% a turn within 7 tiles) |
-| Goblin Shieldbearer | 16 | 2 to 4 | 12 | 9 | 60 | 7 | – | goblin | shield |
+| Goblin Shieldbearer | 16 | 2 to 4 | 12 | 9 | 60 | 9 | – | goblin | shield |
 | Goblin Pickpocket | 10 | 2 to 4 | 0 | 13 (8 with loot) | 70 | 8 | – | goblin | steals |
-| Orc | 24 | 6 to 8 | 12 | 9 | 55 | 11 | – | – | – |
+| Orc | 24 | 6 to 8 | 12 | 9 | 55 | 16 | – | – | – |
 | Orc Drummer | 16 | 2 to 4 | 5 | 9 | 60 | 12 | – | – | drums |
 | Troll | 46 | 7 to 9 | 16 | 7 | 45 | 40 | – | – | heals 3 a turn |
 | Cave Bat | 7 | 3 to 5 | 0 | 15 | 70 | 4 | – | beast | bites and flies off |
@@ -725,7 +733,10 @@ defense = base + 3 for every 6 floors
 | Small Slime | 7 | 2 to 4 | 0 | 9 | 35 | 4 | – | – | – |
 | Goblin Bomber | 10 | 3 to 5 | 0 | 10 | 70 | 8 | – | goblin | bombs |
 | Goblin Shaman | 12 | 2 to 4 | 0 | 9 | 65 | 10 | – | goblin | heals goblins |
-| Orc Chainman | 20 | 5 to 7 | 12 | 9 | 60 | 12 | – | – | casts Chain (every 7 turns within 4 tiles) |
+| Orc Chainman | 20 | 5 to 7 | 12 | 9 | 60 | 17 | – | – | casts Chain (every 7 turns within 4 tiles) |
+| Orc Reaver | 36 | 10 to 12 | 12 | 10 | 60 | 32 | – | – | charges |
+| Bone Knight | 32 | 9 to 11 | 30 | 8 | 50 | 42 | – | undead | rises once |
+| Ogre | 70 | 14 to 16 | 8 | 7 | 45 | 75 | – | – | slams |
 
 Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers, Rime Wolves and Frost Wraiths don't appear in the Dungeon. They wait for portals and later branches.
 
@@ -733,7 +744,7 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers, Rime Wolves and Fr
 
 | Behaviour | Monsters | What it does |
 |---|---|---|
-| **Rusher** | Skeleton, Ash Cultist, Deathadder, The Hunter, Orc, Orc Chainman, Troll | Comes straight at you |
+| **Rusher** | Skeleton, Bone Knight, Ash Cultist, Deathadder, The Hunter, Orc, Orc Chainman, Troll | Comes straight at you |
 | **Shooter** | Goblin Archer, Goblin Bomber, Bog Witch, Cult Pyromancer, Frost Shaman, Storm Caller | Comes no closer than 4 tiles. Within 3 tiles it steps back every second action, at most 4 times, and then stands its ground. The Frost Shaman never steps back |
 | **Coward** | Goblin, Giant Rat | At 30% health or less it runs, once, for up to 10 actions. If it reaches a friend who hasn't noticed you, up to 2 of them come for you. Rats stay brave while three are together |
 | **Caller** | Hunting Dog, Rime Wolf | Warns for one action, then wakes everything within 8 tiles. Only calls when someone nearby is still unaware |
@@ -744,8 +755,10 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers, Rime Wolves and Fr
 | **Splitter** | Slime | On its action, if it lost 40% of its full health since its last one, it becomes two Small Slimes that share what health is left |
 | **Bomber** | Goblin Bomber | Every 5 turns, within 6 tiles, throws a bomb at your tile. It marks 3 x 3 tiles and explodes two turns later for 300% of the thrower's attack. Never throws one that would reach itself |
 | **Mender** | Goblin Shaman | Every 4 turns, heals the weakest goblin at 70% health or less within 5 tiles for 35%. If none needs it, shields the goblin nearest to you: 40% less damage from direct hits for 4 turns |
+| **Charger** | Orc Reaver | With a clear straight or diagonal line to you, 2 to 4 tiles long, it marks 4 tiles and runs down them a turn later for 150% of its attack. You can't dodge or block it, only step aside. If it hits nobody it loses its next turn. Once every 6 turns |
+| **Slammer** | Ogre | Next to you, it marks the 8 tiles around itself and hits them a turn later for 150% of its attack. You can't dodge or block it, only step back. Once every 5 turns |
 
-- **Stopping a call:** kill, stun, freeze or frighten the caller during its warning. It doesn't try again. If you Vanish or take the stairs instead, it warns afresh the next time it sees you.
+- **Stopping a call:** kill, stun, freeze or frighten the caller during its warning. It doesn't try again. If you take the stairs instead, it warns afresh the next time it sees you.
 - **Shields:** the plate drawn beside the monster shows the covered side. Next to you it turns only on its third action after you step around it. The shield does nothing against burning, poison and bleeding, or while its bearer is unaware, frozen or afraid.
 - **Stopping a drum:** kill, stun, freeze or frighten the drummer. The speed fades within 2 turns. Unlike a dog, it can start again.
 - **Thieves:** killing one always returns the item. If it reaches the stairs, it waits on the next floor with your item. On floor 14 it has nowhere to run and fights.
@@ -754,6 +767,8 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers, Rime Wolves and Fr
 - **Shamans:** they only help goblins who have noticed you, and only while you can see the shaman. Alone, a shaman walks up and fights.
 - **Chains:** the chain deals 2 damage and drags you up to 3 tiles towards the orc. Walls stop it.
 - **Trolls:** burning stops the healing, and so does a weapon with fire damage, for 3 turns. Poison, bleeding and other lingering damage lower it to 1 a turn.
+- **Bone Knights:** the first time one falls, it leaves bones that glow on the ground. Any hit destroys them. Otherwise it stands up after 3 turns with half its health. It rises only once, and only its real death gives experience and loot. Leave the floor and it is standing again when you return.
+- **Stopping a charge:** kill, freeze, root or frighten the Reaver during its warning. Another monster in the way stops it too.
 
 ### Champions
 
@@ -786,17 +801,17 @@ A Champion is a normal monster with a blue glow, **one modifier and one power**.
 | **Echoing** | Each blow strikes the same tile again about a turn later, hit or miss. You can't dodge the second strike, only step away. Killing it ends the echo | 8 |
 | **Timeworn** | Its first death is taken back. It returns to where it was three turns ago, with the health it had then, but at most half. Only the second kill gives rewards | 8 |
 
-- **Limits:** Shielding and Bonded need a pack. Precise, Vampiric, Frenzied and Echoing only go to melee fighters. Trolls are never Hardy, Vampiric or Timeworn. Swift never comes with Frenzied, or Hardy with Vampiric or Timeworn.
+- **Limits:** Shielding and Bonded need a pack. Precise, Vampiric, Frenzied and Echoing only go to melee fighters. Trolls are never Hardy, Vampiric or Timeworn, and Bone Knights are never Timeworn. Swift never comes with Frenzied, or Hardy with Vampiric or Timeworn.
 - **Sands and rewinding:** rewinding past a theft undoes it, for the usual price. If the last Sand is stolen you can't rewind until you get it back.
-- **Weakened** wears off on its own, and Rally removes it at once.
+- **Weakened** wears off on its own.
 
 ### Old Grumhold, the Troll King
 
-He waits on floor 15, in one big hall with six burning braziers. His numbers don't grow with the floor.
+He waits on floor 15, in one big hall with six burning braziers.
 
 | Health | Attack | Defense | Speed | Healing | XP |
 |---|---|---|---|---|---|
-| 150 | 8 to 10, swing 150% | 20 | 7, then 9 | 7 a turn | 200 |
+| 150 | 8 to 10, swing 150% | 20 | 7, then 9 | 7 a turn | 480 |
 
 | Move | What it does |
 |---|---|
@@ -841,35 +856,36 @@ Floors favour variety over numbers. The early ones are small and mixed, and real
 | 5 | 15 | Giant Rat 11%, Goblin 21%, Goblin Archer 11%, Goblin Shieldbearer 5%, Skeleton 16%, Bog Witch 5%, Cave Bat 11%, Slime 11%, Goblin Bomber 5%, Goblin Shaman 5% |
 | 6 | 16 | Goblin 20%, Goblin Archer 10%, Goblin Shieldbearer 5%, Skeleton 15%, Orc 10%, Bog Witch 5%, Cave Bat 10%, Slime 10%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 5% |
 | 7 | 18 | Goblin 14%, Goblin Archer 10%, Goblin Shieldbearer 5%, Skeleton 14%, Orc 14%, Bog Witch 5%, Cave Bat 10%, Slime 10%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 10% |
-| 8 | 19 | Goblin 14%, Goblin Archer 9%, Goblin Shieldbearer 5%, Skeleton 18%, Orc 14%, Bog Witch 5%, Cave Bat 9%, Slime 9%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 9% |
-| 9 | 21 | Goblin 9%, Goblin Archer 9%, Goblin Shieldbearer 5%, Skeleton 18%, Orc 18%, Bog Witch 5%, Cave Bat 9%, Slime 9%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 9% |
-| 10 | 22 | Goblin 9%, Goblin Archer 9%, Goblin Shieldbearer 5%, Skeleton 18%, Orc 18%, Bog Witch 9%, Cave Bat 5%, Slime 9%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 9% |
-| 11 | 25 | Goblin 5%, Goblin Archer 10%, Goblin Shieldbearer 5%, Skeleton 19%, Orc 24%, Bog Witch 10%, Cave Bat 5%, Slime 5%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 10% |
-| 12 | 25 | Goblin Archer 10%, Goblin Shieldbearer 5%, Skeleton 24%, Orc 24%, Bog Witch 10%, Cave Bat 5%, Slime 5%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 10% |
-| 13 | 26 | Goblin Archer 10%, Goblin Shieldbearer 5%, Skeleton 24%, Orc 24%, Bog Witch 10%, Cave Bat 5%, Slime 5%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 10% |
-| 14 | 29 | Goblin Archer 10%, Goblin Shieldbearer 5%, Skeleton 24%, Orc 24%, Bog Witch 10%, Cave Bat 5%, Slime 5%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 10% |
+| 8 | 19 | Goblin 17%, Goblin Archer 8%, Goblin Shieldbearer 4%, Goblin Bomber 4%, Goblin Shaman 4%, Slime 4%, Bog Witch 4%, Cave Bat 4%, Skeleton 17%, Orc 17%, Orc Chainman 8%, Orc Reaver 8% |
+| 9 | 21 | Goblin 17%, Goblin Archer 8%, Goblin Shieldbearer 4%, Goblin Bomber 4%, Goblin Shaman 4%, Slime 4%, Bog Witch 4%, Cave Bat 4%, Skeleton 17%, Orc 17%, Orc Chainman 8%, Orc Reaver 8% |
+| 10 | 22 | Goblin 15%, Goblin Archer 8%, Goblin Shieldbearer 4%, Goblin Bomber 4%, Goblin Shaman 4%, Slime 4%, Bog Witch 4%, Cave Bat 4%, Skeleton 15%, Orc 15%, Orc Chainman 8%, Orc Reaver 12%, Bone Knight 4% |
+| 11 | 25 | Goblin 15%, Goblin Archer 7%, Goblin Shieldbearer 4%, Goblin Bomber 4%, Goblin Shaman 4%, Slime 4%, Bog Witch 4%, Cave Bat 4%, Skeleton 15%, Orc 15%, Orc Chainman 7%, Orc Reaver 11%, Bone Knight 7% |
+| 12 | 25 | Goblin 15%, Goblin Archer 7%, Goblin Shieldbearer 4%, Goblin Bomber 4%, Goblin Shaman 4%, Slime 4%, Bog Witch 4%, Cave Bat 4%, Skeleton 15%, Orc 15%, Orc Chainman 7%, Orc Reaver 11%, Bone Knight 7% |
+| 13 | 26 | Goblin 14%, Goblin Archer 7%, Goblin Shieldbearer 4%, Goblin Bomber 4%, Goblin Shaman 4%, Slime 4%, Bog Witch 4%, Cave Bat 4%, Skeleton 11%, Orc 14%, Orc Chainman 7%, Orc Reaver 11%, Bone Knight 11%, Ogre 4% |
+| 14 | 29 | Goblin 14%, Goblin Archer 7%, Goblin Shieldbearer 4%, Goblin Bomber 4%, Goblin Shaman 4%, Slime 4%, Bog Witch 4%, Cave Bat 4%, Skeleton 11%, Orc 14%, Orc Chainman 7%, Orc Reaver 11%, Bone Knight 11%, Ogre 4% |
 | 15 | Old Grumhold, alone in his hall | – |
 
 **No run repeats.** Every ordinary kind arrives on its usual floor, one floor earlier or one later, decided once per run.
 
-**Special monsters** follow no schedule. Each floor makes 4 draws, and each draw has a chance of (0.25 + 0.13 x (Floor - 1)) / 4 to bring one. Depth only shifts the odds. The same special never comes twice on one floor.
+**Special monsters** follow no schedule. Each floor makes 4 draws, and each draw has a chance of (0.25 + 0.15 x (Floor - 1)) / 4 to bring one. Depth only shifts the odds. The same special never comes twice on one floor.
 
 | Special | Floor 2 | Floor 5 | Floor 8 | Floor 12 | Floor 14 |
 |---|---|---|---|---|---|
-| Goblin Pickpocket | 12% | 13% | 17% | 19% | 21% |
-| Dog pack | 7% | 13% | 16% | 19% | 22% |
-| Goblin patrol | 7% | 13% | 17% | 19% | 22% |
-| Shaman band | 4% | 13% | 16% | 20% | 21% |
-| Deathadder | never | 13% | 16% | 19% | 22% |
+| Goblin Pickpocket | 11% | 14% | 17% | 19% | 22% |
+| Dog pack | 7% | 14% | 16% | 19% | 22% |
+| Goblin patrol | 7% | 14% | 16% | 20% | 22% |
+| Shaman band | 4% | 13% | 16% | 20% | 22% |
+| Goblin mob | never | 3% | 16% | 19% | 22% |
+| Deathadder | never | 14% | 16% | 19% | 22% |
 | Orc warband | never | 5% | 16% | 19% | 22% |
-| Hunter with 2 dogs | never | 1% | 8% | 16% | 19% |
+| Hunter with 2 dogs | never | 2% | 8% | 16% | 18% |
 | Troll | never | 1% | 3% | 25% | 29% |
 
-The last four never appear on floors 1 to 4.
+The last five never appear on floors 1 to 4.
 
 - **Monster count:** the number in the table, times 0.9 to 1.15 by floor size. Special monsters and guards of set-piece rooms count towards it.
 - **Variety:** each monster already on the floor makes its kind less likely to be drawn again.
-- **Packs:** a dog pack is 3 dogs. A goblin patrol is a Shieldbearer and 2 archers. A shaman band is a Shaman, 2 goblins and a Shieldbearer. An orc warband is a Drummer with 2 orcs, or 3 in a large one, which gets more likely below floor 7.
+- **Packs:** a dog pack is 3 dogs. A goblin patrol is a Shieldbearer and 2 archers. A shaman band is a Shaman, 2 goblins and a Shieldbearer. A goblin mob is 5 goblins, or 6 in a large one, which gets more likely below floor 8. An orc warband is a Drummer with 2 orcs, or 3 in a large one, which gets more likely below floor 7.
 - **Placement:** monsters start at least 12 steps from where you arrive.
 - **On the ground:** 2 pieces of gear and 3 consumables per floor, plus a 60% chance for each treasure spot in set-piece rooms.
 - **From monsters:** 6.5% chance of gear, otherwise 10.5% chance of a consumable.
@@ -1094,7 +1110,7 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 
 | Spell | Tier | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|
-| Boulder | 1 | 7 mana | 6 | 7 | 12 damage, push 1 | Hurl a slow, heavy boulder that knocks its target back. |
+| Boulder | 1 | 7 mana | 6 | 7 | 25 damage, push 1 | Hurl a slow, heavy boulder that knocks its target back. |
 | Earthen Might | 1 | 6 mana | 20 | self | you: Earth-strong 15t | Draw strength from the ground: +4 Strength for 15 turns. |
 | Stone Ward | 1 | 6 mana | 20 | self | you: Stone-warded 15t | Stone plates cover you: +15 defense for 15 turns. |
 | Mountain Heart | 2 | 10 mana | 30 | self | you: Mountain-hearted 20t, you: shield 8 for 20t | The mountain guards you: +9 defense and a shield that absorbs at least 8 damage. |
@@ -1189,7 +1205,7 @@ After you rewind, your next action releases an Echo: a pale blue copy of you tha
 - **Length:** one turn for each turn you rewound. Rewinds in a row add up to one Echo. A new rewind replaces the old Echo.
 - **Exact replay:** it takes the same steps and strikes the same tiles. If the enemy has moved away, it misses.
 - **What it repeats:** moves, attacks, abilities, spells and shots. Items, looting and waiting become a pause. Nothing it uses is taken from you, and its arrows can't be picked up.
-- **Abilities that pick their own target** (such as Bomb or Charge) pick again from where the Echo stands.
+- **Aimed abilities** (such as Bomb or Throw) go to the same tile as before.
 - **Damage:** half of the final hit, after Defense and crits, but at least 1. Burning and other damage over time from spells and arrows is halved too. Poison and bleeding from abilities and venom weapons, and effects such as stuns, are not.
 - **Body:** half your maximum health, defense, dodge, block and stealth. Its speed is the same as yours.
 - **Enemies:** they can notice it and attack it. They go for whichever of you is nearer, or pick at random when you are equally near. It doesn't block tiles.

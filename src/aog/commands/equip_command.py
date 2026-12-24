@@ -44,6 +44,7 @@ class EquipCommand(BaseCommand):
         cost = rules.stats.move_time(player)
         if not rules.equipment.equip(player, self.bag_index, self.slot):
             return None
+        rules.gear_rules.oath.check_gear(world, player)
         events.append(ItemEquippedEvent(player.eid, key))
         world.log(f"You equip the {rules.naming.name(world, key)}.")
         return cost

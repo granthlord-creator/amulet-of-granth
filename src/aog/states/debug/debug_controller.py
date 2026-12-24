@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    PendingSpawn: Frozen monster kind and depth waiting for a tile click.
+    PendingSpawn: Frozen monster kind waiting for a tile click.
     DebugController: Carries out the debug panel's requests in the running arena.
 
 Purpose:
@@ -29,7 +29,6 @@ from aog.systems.game_rules import GameRules
 @dataclass(frozen=True, slots=True)
 class PendingSpawn:
     kind: str
-    depth: int
 
 
 class DebugController:
@@ -60,8 +59,8 @@ class DebugController:
         self._status = f"{tag}: {'done' if accepted else 'refused'}"
         return accepted
 
-    def begin_pick(self, kind: str, depth: int) -> None:
-        self.pending = PendingSpawn(kind, depth)
+    def begin_pick(self, kind: str) -> None:
+        self.pending = PendingSpawn(kind)
         self._status = f"Picking a tile for {kind}"
 
     def cancel_pick(self) -> None:
@@ -73,7 +72,7 @@ class DebugController:
         pending, self.pending = self.pending, None
         if pending is None:
             return False
-        return self.act(DebugSpawnCommand(pending.kind, tile[0], tile[1], pending.depth))
+        return self.act(DebugSpawnCommand(pending.kind, tile[0], tile[1]))
 
     def refill_sand(self) -> None:
         timeline = self._controller.session.timeline

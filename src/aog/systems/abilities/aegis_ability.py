@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 from aog.core.base_event import BaseEvent
+from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.abilities.base_ability import BaseAbility
@@ -29,16 +30,24 @@ AEGIS_TURNS = 8
 class AegisAbility(BaseAbility):
     key = "aegis"
     display_name = "Aegis"
+    summary = "Absorb damage, then strike back with it."
     cooldown = 25
-    description = "Aegis: a shield absorbs damage worth 30% of your health for 8 turns"
+    description = (
+        "Aegis: a shield absorbs damage worth 30% of your health for 8 turns. "
+        "When it ends, all the pain you took strikes the enemies next to you"
+    )
     glyph = "AE"
     icon_color = (255, 230, 140)
 
     def __init__(self, stats: StatsSystem) -> None:
         self._stats = stats
 
-    def activate(self, world: World, player: Entity, events: list[BaseEvent]) -> int:
+    def activate(
+        self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None
+    ) -> int:
         amount = max(1, self._stats.max_hp(player) * AEGIS_PCT // 100)
         GuardRules.raise_ward(player, amount, AEGIS_TURNS, events)
+        if player.craft is not None:
+            player.craft.aegis_up, player.craft.aegis_taken = True, 0
         world.log(f"A shield of light surrounds you, ready to absorb {amount}.")
         return self._stats.move_time(player)

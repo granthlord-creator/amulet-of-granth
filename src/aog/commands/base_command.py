@@ -31,6 +31,8 @@ class BaseCommand(ABC):
     takes_time: ClassVar[bool] = True
     advances_world: ClassVar[bool] = True
     sand_cost: ClassVar[int] = 0
+    keeps_still: ClassVar[bool] = False
+    keeps_running: ClassVar[bool] = False
 
     def __init__(self) -> None:
         self._memento: UndoSnapshotProtocol | None = None
@@ -43,10 +45,20 @@ class BaseCommand(ABC):
         cost = self._apply(world, rules, events)
         if cost is None:
             return None
+        if self.takes_time:
+            self._change_pace(world)
         if self.takes_time and self.advances_world:
             rules.time.advance(world, cost, events)
             self._finish(world, rules)
         return events
+
+    def _change_pace(self, world: World) -> None:
+        """Acting ends a Gargoyle's stillness, and anything but walking a Minotaur's run."""
+        player = world.player
+        if not self.keeps_still:
+            player.status.buffs.pop("stone_stance", None)
+        if not self.keeps_running and player.craft is not None:
+            player.craft.stop_running()
 
     def _finish(self, world: World, rules: GameRules) -> None:
         """Hook that runs after the command's time has passed."""

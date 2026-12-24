@@ -31,7 +31,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 | Travel across the floor | V opens the large map | Click a spot on the minimap or the large map |
 | Name the items on the floor | Hold Alt | Point at one to see what it does |
 | Sort the bag | | Click Sort in the bag |
-| Abilities of your class and race | 1, 2, 3 | Click the hotbar |
+| Abilities of your class | 1, 2, 3 | Click the hotbar |
 | Spells and shooting | 4 to 0 (the number on the button) | Click the hotbar |
 | Aim a spell or shot | Space for the nearest target, Esc to cancel | Click the target, right-click to cancel |
 | Spellbook (choose the spells on the hotbar) | M | Click the book on the hotbar |
@@ -41,7 +41,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 | Help | F1 | |
 | Pause menu (settings, help, save and leave) | Esc | |
 
-**Races and classes.** Start a New Game and build a hero from any of 10 races (Human, High Elf, Dwarf, Orc, Halfling, Minotaur, Vampire, Ashborn, Gargoyle, Chronari) and 7 classes (Warrior, Rogue, Berserker, Paladin, Monk, Alchemist, Blood Warlock). Each has real strengths and real drawbacks. You get two abilities from your class and one from your race, on keys 1-3.
+**Races and classes.** Start a New Game and build a hero from any of 10 races (Human, Elf, Dwarf, Orc, Halfling, Minotaur, Vampire, Ashborn, Gargoyle, Chronari) and 7 classes (Warrior, Rogue, Berserker, Paladin, Monk, Alchemist, Blood Warlock). Each has real strengths and real drawbacks. Your race gives passive powers, and your class gives two abilities that nobody else has, on keys 1 and 2 (the Warrior's weapon switch is on 3). Some abilities are aimed like spells: click a target or press Space.
 
 **Growing.** Each level you choose which stat to raise. Perks are switched off for now and will come from bosses later. Ashborn grow a demonic mutation every 5 levels.
 
@@ -55,7 +55,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Scrolls and potions.** You don't know what a scroll or potion does until you try it: each run they have random labels and colours ("Scroll labelled ZELGO MER", "Murky Potion"). Once you use one, you know that kind for the rest of the run. A Scroll of Identify tells you what one item is without using it. Some potions are bad for you! Scrolls: Enchant Weapon, Enchant Armor, Enchantment (gives your weapon Fire, Frost, Venom or Storm), Noise, Fog, Identify, Teleportation and Blink. Potions: Healing, Purity, Haste, Might, Stoneskin, Fortitude, Poison and Sloth.
 
-**Spells.** Read a tome to learn its spell. Most spells cost mana (the blue bar), blood spells cost health, and the price stands under each hotbar icon. Each spell needs some Intelligence (4, 8 or 12 by tier): below that you can still try, but every missing point and every heavy piece of armour adds a chance that the spell fizzles and wastes the turn. You can know many spells and keep 8 on the hotbar.
+**Spells.** Read a tome to learn its spell. Most spells cost mana (the blue bar), blood spells cost health, a Blood Warlock pays for everything in health, and the price stands under each hotbar icon. Each spell needs some Intelligence (4, 8 or 12 by tier): below that you can still try, but every missing point and every heavy piece of armour adds a chance that the spell fizzles and wastes the turn. You can know many spells and keep 8 on the hotbar.
 
 **Bows and crossbows.** Wear one with arrows or bolts in the Ammo slot, then press Space to aim and again to shoot the nearest enemy.
 
@@ -69,11 +69,11 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). The watch in the top left steps once per turn and runs backwards when you rewind; while you peek it shows extra hands for the turns ahead. Rewinding one turn (R) costs one Sand, and Sands refill the first time you reach each floor. Some rare late-game items give you more. After a rewind, your next action releases an *Echo*: a ghost of you that repeats the turns you erased at half strength, and that enemies may attack. Peeking is free: hold Tab and ghostly outlines show where each monster will be, one turn ahead for each Sand you hold.
 
-**The Dungeon.** Fight down 15 floors, with a few more monsters and new kinds as you go. Rats and goblins come first, then skeletons and orcs. Special monsters follow no schedule, so no two runs are alike. Old Grumhold, the Troll King, waits on floor 15. Beat him to win, and use his braziers: he heals unless he burns. Most floors mix several styles, such as a cave that opens into a pillared hall or a court with a small maze inside. Floors stay exactly as you left them, so you can go back up.
+**The Dungeon.** Fight down 15 floors, with a few more monsters and new kinds as you go. Rats and goblins come first, then skeletons and orcs, and at last charging Reavers, Bone Knights and Ogres. Monsters never grow with depth, so the ones that scared you early fall quickly later. Special monsters follow no schedule, so no two runs are alike. Old Grumhold, the Troll King, waits on floor 15. Beat him to win, and use his braziers: he heals unless he burns. Most floors mix several styles, such as a cave that opens into a pillared hall or a court with a small maze inside. Floors stay exactly as you left them, so you can go back up.
 
 **Enemies think differently.** Archers and casters keep their distance, hurt goblins and rats run for help, and hunting dogs bark to wake the floor unless you stop them during their warning.
 
-**Packs are puzzles.** Shieldbearers guard goblin archers, so step around the shield. Orc Drummers speed up their warband until you silence them. Pickpockets run off with your things, and trolls heal until you burn them. Slimes split under heavy blows, bombers blow up their own friends, and shamans keep goblins alive until you reach them.
+**Packs are puzzles.** Shieldbearers guard goblin archers, so step around the shield. Orc Drummers speed up their warband until you silence them. Pickpockets run off with your things, and trolls heal until you burn them. Slimes split under heavy blows, bombers blow up their own friends, and shamans keep goblins alive until you reach them. Step aside when an Orc Reaver charges, step back when an Ogre raises its fists, and break a Bone Knight's bones before it stands up again.
 
 **Champions glow blue.** From floor 2, one monster per floor can carry a modifier and a power, such as an Armored Vampiric Orc. Some steal your Sands, and some take back their own death. They always leave better gear.
 

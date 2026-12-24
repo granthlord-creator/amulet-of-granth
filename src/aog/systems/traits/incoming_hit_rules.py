@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module holds the race, class and perk rules that protect the player.
-    Stone and mist forms, luck, dodging, shield blocks and elemental resistances are all here.
+    Luck, keen eyes, dodging, shield blocks and elemental resistances are all here.
     Defense stops physical harm and resistances stop elemental harm, never the other way round.
 
 Description:
@@ -30,14 +30,11 @@ class IncomingHitRules:
     def avoid(
         rng: random.Random, monster: Entity, player: Entity, stats: DerivedStats
     ) -> str | None:
-        buffs = player.status.buffs
-        if "statue" in buffs:
-            return f"The {monster.name}'s blow glances off your stone body."
-        if "mist" in buffs:
-            return f"The {monster.name} swipes through mist."
         if rng.random() * 100 < stats.mods.get(mk.LUCK):
             return f"Lucky! The {monster.name} stumbles and misses."
         if rng.random() * 100 < ChampionRules.dodge(monster, stats.dodge):
+            if stats.mods.has(mk.DODGE_CRIT):
+                player.status.buffs["keen_moment"] = 1
             return f"You dodge the {monster.name}."
         if IncomingHitRules.blocks(rng, stats):
             return f"You block the {monster.name} with your shield."
@@ -78,8 +75,6 @@ class IncomingHitRules:
 
     @staticmethod
     def poison_stacks(amount: int, player: Entity, stats: DerivedStats) -> int:
-        if "iron_will" in player.status.buffs:
-            return 0
         return amount * (100 - stats.resists["venom"]) // 100
 
     @staticmethod

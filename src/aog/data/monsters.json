@@ -51,7 +51,7 @@
     "pastimes": ["guarding", "patrolling"],
     "blood": [230, 225, 200],
     "speed": 8,
-    "xp": 10,
+    "xp": 14,
     "tags": ["undead"]
   },
   {
@@ -154,7 +154,7 @@
     "blood": [90, 140, 60],
     "speed": 9,
     "desc": "Spits venom bolts and calls grasping hands from the ground.",
-    "xp": 9,
+    "xp": 13,
     "spells": ["fetid_hands", "venom_bolt"],
     "cast_range": 6,
     "cast_chance": 55
@@ -226,7 +226,7 @@
     "blood": [60, 160, 40],
     "speed": 9,
     "desc": "Guards its friends. Its shield halves blows from the front, so step around it.",
-    "xp": 7
+    "xp": 9
   },
   {
     "key": "goblin_pickpocket",
@@ -255,7 +255,7 @@
     "blood": [70, 110, 40],
     "speed": 9,
     "desc": "Big, tough and a little slow.",
-    "xp": 11
+    "xp": 16
   },
   {
     "key": "orc_drummer",
@@ -271,7 +271,7 @@
     "xp": 12
   },
   {
-    "key": "troll",
+    "key": "troll", "heavy": true,
     "name": "Troll",
     "hp": 38,
     "attack": 9,
@@ -312,7 +312,7 @@
     "speed": 7,
     "attack_time": 150,
     "desc": "The Troll King. He heals every turn unless he burns.",
-    "xp": 200
+    "xp": 480
   },
   {
     "key": "cave_bat",
@@ -446,12 +446,102 @@
     ],
     "perception": 60,
     "speed": 9,
-    "xp": 12,
+    "xp": 17,
     "spells": [
       "orc_chain"
     ],
     "cast_range": 4,
     "cast_chance": 100,
     "desc": "Throws a chain and drags you to him."
+  },
+  {
+    "key": "orc_reaver",
+    "name": "Orc Reaver",
+    "hp": 30,
+    "attack": 12,
+    "defense": 12,
+    "blood": [
+      70,
+      110,
+      40
+    ],
+    "perception": 60,
+    "speed": 10,
+    "xp": 32,
+    "behaviours": [
+      "charger"
+    ],
+    "desc": "Charges in a straight line. Step aside and it loses its balance."
+  },
+  {
+    "key": "bone_knight",
+    "name": "Bone Knight",
+    "hp": 27,
+    "attack": 11,
+    "defense": 30,
+    "blood": [
+      230,
+      225,
+      200
+    ],
+    "perception": 50,
+    "speed": 8,
+    "xp": 42,
+    "behaviours": [
+      "riser"
+    ],
+    "tags": [
+      "undead"
+    ],
+    "pastimes": [
+      "guarding",
+      "patrolling"
+    ],
+    "desc": "Rises again once, unless you hit its bones first."
+  },
+  {
+    "key": "bone_pile",
+    "name": "Bones",
+    "hp": 1,
+    "attack": 0,
+    "defense": 0,
+    "blood": [
+      230,
+      225,
+      200
+    ],
+    "perception": 0,
+    "speed": 8,
+    "xp": 42,
+    "tags": [
+      "undead"
+    ],
+    "pastimes": [
+      "guarding"
+    ],
+    "desc": "Hit them before they stand up again."
+  },
+  {
+    "key": "ogre", "heavy": true,
+    "name": "Ogre",
+    "hp": 58,
+    "attack": 17,
+    "defense": 8,
+    "blood": [
+      150,
+      40,
+      40
+    ],
+    "perception": 45,
+    "speed": 7,
+    "xp": 75,
+    "behaviours": [
+      "slammer"
+    ],
+    "pastimes": [
+      "guarding",
+      "sleeping"
+    ],
+    "desc": "Slams the ground all around itself. One step back is enough."
   }
 ]

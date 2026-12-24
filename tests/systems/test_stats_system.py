@@ -29,9 +29,9 @@ def test_speed_fast_player_moves_twice_per_slow_monster_turn(kit):
     stats, monsters = kit.rules.stats, kit.rules.monsters
     world.player.progression.stats["spd"] = 20
     assert stats.move_time(world.player) == 50
-    goblin = monsters.create("goblin", 1, (0, 0), 99)
+    goblin = monsters.create("goblin", (0, 0), 99)
     assert stats.move_time(goblin) == 100
-    hunter = monsters.create("hunter", 1, (0, 0), 98)
+    hunter = monsters.create("hunter", (0, 0), 98)
     assert stats.attack_time(hunter) > stats.move_time(hunter) > stats.move_time(goblin)
 
 
@@ -39,7 +39,7 @@ def test_poison_stacks_and_bleed_scales_with_max_hp(kit):
     world = kit.world(3)
     player = world.player
     x, y = player.position.point
-    adder = kit.rules.monsters.create("deathadder", 1, (x + 1, y), len(world.entities))
+    adder = kit.rules.monsters.create("deathadder", (x + 1, y), len(world.entities))
     world.entities.append(adder)
     player.progression.stats["dex"] = 0
     for _ in range(3):

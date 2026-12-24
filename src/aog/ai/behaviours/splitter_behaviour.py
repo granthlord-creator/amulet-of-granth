@@ -47,7 +47,7 @@ class SplitterBehaviour(BaseBehaviour):
     def _split(self, world: World, monster: Entity, spot: Point, events: list[BaseEvent]) -> None:
         assert monster.monster is not None
         eid = max(e.eid for e in world.entities) + 1
-        twin = self._monsters.create(SMALL_SLIME, world.floor, spot, eid)
+        twin = self._monsters.create(SMALL_SLIME, spot, eid)
         half = monster.health.hp // 2
         twin.health.hp = twin.health.base_max_hp = half
         monster.health.hp = monster.health.base_max_hp = monster.health.hp - half

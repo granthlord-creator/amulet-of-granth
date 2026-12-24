@@ -61,6 +61,11 @@ class ZoneSystem:
         events.append(ZoneCreatedEvent(zone.zid, effect_key, color, tiles))
         return zone
 
+    @staticmethod
+    def waiting(world: World, owner: Entity, effect_key: str) -> bool:
+        """Whether a zone of this kind laid by the owner has not run out yet."""
+        return any(z.effect_key == effect_key and z.owner_eid == owner.eid for z in world.zones)
+
     def victims(self, world: World, zone: GroundZone) -> list[Entity]:
         party = [e for e in world.party() if zone.covers(e.position.point)]
         if zone.hurts_player and not zone.hurts_all:

@@ -78,7 +78,9 @@ def test_character_screen_text_fits_for_every_pairing(kit):
         rows = sum(len(text.wrap(sentence, width)) for sentence in sentences)
         assert COLUMNS_TOP + 32 + rows * TEXT_LINE <= TABLE_TOP - 14, template.key
     for key in kit.rules.abilities.keys:
-        used = POWER_X + text.fonts.width(kit.rules.abilities.get(key).description, 22)
+        ability = kit.rules.abilities.get(key)
+        shown = f"{ability.display_name}: {ability.summary}"
+        used = POWER_X + text.fonts.width(shown, 22)
         assert used <= PREVIEW.w - 16, key
 
 

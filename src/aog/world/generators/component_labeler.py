@@ -8,7 +8,7 @@ Purpose:
     Both must agree on what connected means, so the search lives in one place.
 
 Description:
-    The label method joins unbroken runs of open tiles with a union-find, eight-way.
+    The label method joins unbroken runs of open tiles with a union-find, eight- or four-way.
     Working on runs instead of single tiles keeps it quick, as floors are labelled many times.
     It is a pure function of the mask, so it is safe on worker threads.
 """
@@ -20,8 +20,12 @@ import numpy as np
 
 class ComponentLabeler:
     @staticmethod
-    def label(open_tiles: np.ndarray) -> tuple[np.ndarray, list[int]]:
-        """Labels per tile, zero for closed ones, and sizes where sizes[0] is always zero."""
+    def label(open_tiles: np.ndarray, corners: bool = True) -> tuple[np.ndarray, list[int]]:
+        """Labels per tile, zero for closed ones, and sizes where sizes[0] is always zero.
+
+        Without corners, tiles that only touch diagonally don't count as joined.
+        """
+        reach = int(corners)
         padded = np.pad(open_tiles.astype(np.int8), ((0, 0), (1, 1)))
         edges = np.diff(padded, axis=1)
         lines, starts = (axis.tolist() for axis in np.nonzero(edges == 1))
@@ -37,11 +41,11 @@ class ComponentLabeler:
         above = 0
         for run, line in enumerate(lines):
             while lines[above] < line - 1 or (
-                lines[above] == line - 1 and ends[above] < starts[run]
+                lines[above] == line - 1 and ends[above] + reach <= starts[run]
             ):
                 above += 1
             other = above
-            while lines[other] == line - 1 and starts[other] <= ends[run]:
+            while lines[other] == line - 1 and starts[other] < ends[run] + reach:
                 first, second = sorted((root(run), root(other)))
                 parent[second] = first
                 other += 1

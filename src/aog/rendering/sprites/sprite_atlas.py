@@ -35,7 +35,10 @@ BIG_MONSTERS: dict[str, float] = {
     "hunter": 1.4,
     "orc": 1.15,
     "orc_chainman": 1.15,
+    "orc_reaver": 1.2,
+    "bone_knight": 1.15,
     "troll": 1.5,
+    "ogre": 1.7,
     "grumhold": 2.0,
 }
 PLUS_GLOW: Color = (255, 240, 170)

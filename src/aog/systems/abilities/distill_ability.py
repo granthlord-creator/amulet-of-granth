@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from aog.content.content_registry import ContentRegistry
 from aog.core.base_event import BaseEvent
+from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.inventory_changed_event import InventoryChangedEvent
@@ -30,6 +31,7 @@ FIRST_CHOICE = ("potion_poison", "potion_sloth")
 class DistillAbility(BaseAbility):
     key = "distill"
     display_name = "Distill"
+    summary = "Turn two potions into one of Healing."
     cooldown = 5
     description = "Distill: turn two other potions into a Potion of Healing"
     glyph = "DI"
@@ -55,7 +57,9 @@ class DistillAbility(BaseAbility):
             return "Need two potions that aren't Healing"
         return None
 
-    def activate(self, world: World, player: Entity, events: list[BaseEvent]) -> int:
+    def activate(
+        self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None
+    ) -> int:
         assert player.inventory is not None
         first, second = sorted(self._ingredients(player))
         cells = player.inventory.cells

@@ -29,7 +29,7 @@ class SpellLearning:
         """Why the player cannot learn this spell now, or None when they can."""
         template = self._content.spells.get(key)
         book = player.spellbook
-        if template is None or book is None or template.monster_only:
+        if template is None or book is None or template.monster_only or template.class_only:
             return "The writing makes no sense to you."
         if book.knows(key):
             return f"You already know {template.name}."

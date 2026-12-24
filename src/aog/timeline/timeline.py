@@ -195,10 +195,17 @@ class Timeline:
             turn = EchoRecorder.record(command, before, self.world.time)
             self._recording = (turn, *self._recording)
             self.world = before
+            self._quicken(before)
             while self.history.pop() is not command:
                 pass
             self.journal.append([REWIND_TAG])
         self.revision += 1
+
+    def _quicken(self, world: World) -> None:
+        """A Chronari steps out of a rewind faster than the enemies do."""
+        turns, buffs = self._mods().get(mk.REWIND_HASTE), world.player.status.buffs
+        if turns:
+            buffs["haste"] = max(turns, buffs.get("haste", 0))
 
     def future_world(self) -> World:
         """A copy of the world to look ahead in, with the waiting Echo already released."""

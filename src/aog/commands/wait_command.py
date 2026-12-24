@@ -15,7 +15,10 @@ Description:
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from aog.commands.base_command import BaseCommand, Record
+from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
 from aog.events.player_waited_event import PlayerWaitedEvent
@@ -23,9 +26,13 @@ from aog.systems.game_rules import GameRules
 
 
 class WaitCommand(BaseCommand):
+    keeps_still: ClassVar[bool] = True
+
     def to_record(self) -> Record:
         return ["wait"]
 
     def _apply(self, world: World, rules: GameRules, events: list[BaseEvent]) -> int | None:
         events.append(PlayerWaitedEvent(world.player.eid))
+        if rules.modifiers.of(world.player).has(mk.STONE_STANCE):
+            world.player.status.buffs["stone_stance"] = 1
         return rules.stats.move_time(world.player)

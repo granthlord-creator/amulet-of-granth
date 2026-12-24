@@ -28,6 +28,8 @@ from aog.systems.abilities.ability_registry import AbilityRegistry
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.bag_sorter import BagSorter
 from aog.systems.bombs.bomb_zone_effect import BombZoneEffect
+from aog.systems.bones.bone_rules import BoneRules
+from aog.systems.bones.rise_zone_effect import RiseZoneEffect
 from aog.systems.bosses.brazier_system import BrazierSystem
 from aog.systems.bosses.coals_zone_effect import CoalsZoneEffect
 from aog.systems.bosses.slam_zone_effect import SlamZoneEffect
@@ -35,7 +37,13 @@ from aog.systems.champions.burst_zone_effect import BurstZoneEffect
 from aog.systems.champions.champion_endings import ChampionEndings
 from aog.systems.champions.champion_hits import ChampionHits
 from aog.systems.champions.echo_zone_effect import EchoZoneEffect
+from aog.systems.charges.charge_zone_effect import ChargeZoneEffect
 from aog.systems.combat_system import CombatSystem
+from aog.systems.crafts.brew_rules import BrewRules
+from aog.systems.crafts.holy_ground_effect import HolyGroundEffect
+from aog.systems.crafts.holy_retribution import HolyRetribution
+from aog.systems.crafts.kunai_payload import KunaiPayload
+from aog.systems.crafts.weapon_sets import WeaponSets
 from aog.systems.death_system import DeathSystem
 from aog.systems.echo.echo_performer import EchoPerformer
 from aog.systems.echo.echo_system import EchoSystem
@@ -54,6 +62,7 @@ from aog.systems.mana.mana_system import ManaSystem
 from aog.systems.pastime_system import PastimeSystem
 from aog.systems.projectiles.payload_registry import PayloadRegistry
 from aog.systems.projectiles.projectile_system import ProjectileSystem
+from aog.systems.ranged.missile_strike import MissileStrike
 from aog.systems.ranged.ranged_system import RangedSystem
 from aog.systems.rest_system import RestSystem
 from aog.systems.spells.spell_registry import SpellRegistry
@@ -107,6 +116,8 @@ class GameRules:
     echoes: EchoSystem
     braziers: BrazierSystem
     interest: LootInterest
+    sets: WeaponSets
+    brews: BrewRules
 
     @classmethod
     def build(cls, content: ContentRegistry) -> GameRules:
@@ -119,7 +130,8 @@ class GameRules:
         loot = LootSystem(content, loot_factory)
         zones = ZoneSystem(ZoneEffectRegistry())
         experience = ExperienceSystem(content, perks)
-        death = DeathSystem(content, experience, loot, modifiers, ChampionEndings(zones))
+        endings, bones = ChampionEndings(zones), BoneRules(zones)
+        death = DeathSystem(content, experience, loot, modifiers, endings, bones)
         combat = CombatSystem(content, stats, death, ChampionHits(zones))
         afflictions = AfflictionSystem(death)
         mana = ManaSystem(stats)
@@ -130,6 +142,10 @@ class GameRules:
         zones.effects.register(CoalsZoneEffect(stats, afflictions))
         zones.effects.register(BombZoneEffect(stats, afflictions))
         zones.effects.register(SlamZoneEffect(stats, afflictions))
+        zones.effects.register(ChargeZoneEffect(stats, afflictions))
+        zones.effects.register(RiseZoneEffect())
+        zones.effects.register(HolyGroundEffect(combat.outgoing, death))
+        projectiles.payloads.register(KunaiPayload(MissileStrike(combat, stats, death)))
         spells = SpellRegistry(content, combat, stats, fov, projectiles, zones, afflictions, mana)
         ranged = RangedSystem(content, combat, stats, projectiles, afflictions, death)
         levels = LevelGenerator(content)
@@ -139,7 +155,11 @@ class GameRules:
         stealth = StealthSystem(content, stats)
         ai = MonsterBrain(combat, spells, zones, monsters)
         pastimes = PastimeSystem()
-        abilities = AbilityRegistry(content, combat, stats, fov)
+        sets = WeaponSets(content, stats, equipment, gear_rules)
+        brews = BrewRules(stats, afflictions)
+        abilities = AbilityRegistry(
+            content, combat, stats, fov, zones, projectiles, sets, brews, gear_rules.oath
+        )
         echoes = EchoSystem(stats, fov, EchoPerformer(combat, abilities, spells, ranged))
         effects = ItemEffectRegistry(content, stats, fov, naming, equipment)
         return cls(
@@ -152,7 +172,18 @@ class GameRules:
             levels=levels,
             combat=combat,
             status=status,
-            time=TimeSystem(stats, status, ai, fov, projectiles, zones, stealth, echoes, pastimes),
+            time=TimeSystem(
+                stats,
+                status,
+                ai,
+                fov,
+                projectiles,
+                zones,
+                stealth,
+                echoes,
+                pastimes,
+                HolyRetribution(combat),
+            ),
             equipment=equipment,
             floors=FloorSystem(content, dungeon, fov),
             items=ItemUseSystem(content, effects, ConsumableRules(content, modifiers)),
@@ -176,4 +207,6 @@ class GameRules:
             echoes=echoes,
             braziers=BrazierSystem(zones),
             interest=LootInterest(content, naming, stats),
+            sets=sets,
+            brews=brews,
         )

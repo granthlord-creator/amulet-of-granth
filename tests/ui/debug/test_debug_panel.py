@@ -49,7 +49,7 @@ class TimelineHost:
     def act(self, command: BaseCommand) -> bool:
         return self.timeline.step(command) is not None
 
-    def begin_pick(self, kind: str, depth: int) -> None:
+    def begin_pick(self, kind: str) -> None:
         self.picking = kind
 
     def cancel_pick(self) -> None:

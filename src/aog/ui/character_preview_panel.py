@@ -96,7 +96,8 @@ class CharacterPreviewPanel:
             look = PowerLooks.of(rules, key)
             self._theme.keys.draw(screen, str(number), (x, y))
             self._theme.icons.draw(screen, look.icons[0], look.color, (x + 26, y))
-            description = rules.abilities.get(key).description
+            ability = rules.abilities.get(key)
+            description = f"{ability.display_name}: {ability.summary}"
             self._theme.text.draw(screen, description, (rect.x + POWER_X, y + 5), BODY)
             y += 26
 

@@ -24,7 +24,14 @@ from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.entity_healed_event import EntityHealedEvent
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.champions.champion_turns import ChampionTurns
-from aog.systems.constants import BUFFS, MONSTER_BLEED_DAMAGE, REGEN_LIMIT_PCT
+from aog.systems.constants import (
+    BUFFS,
+    MONSTER_BLEED_DAMAGE,
+    REGEN_LIMIT_PCT,
+    WAITING_BUFFS,
+)
+from aog.systems.crafts.constants import FADED_REACH
+from aog.systems.crafts.craft_clock import CraftClock
 from aog.systems.death_system import DeathSystem
 from aog.systems.fov_system import FovSystem
 from aog.systems.mana.mana_system import ManaSystem
@@ -55,6 +62,7 @@ class StatusSystem(BaseSystem):
             world.cooldowns[key] = max(0, world.cooldowns[key] - 1)
         self._tick_buffs(world, player)
         self._tick_ward(world, player)
+        CraftClock.tick(player, self._stats.modifiers.of(player))
         self._tick_fog(world)
         for monster in world.monsters():
             self._tick_monster_buffs(monster)
@@ -79,7 +87,11 @@ class StatusSystem(BaseSystem):
     @staticmethod
     def _tick_buffs(world: World, player: Entity) -> None:
         buffs = player.status.buffs
+        if "rampage" not in buffs:
+            buffs.pop("free_move", None)
         for key in list(buffs):
+            if key in WAITING_BUFFS:
+                continue
             buffs[key] -= 1
             if buffs[key] <= 0:
                 del buffs[key]
@@ -93,6 +105,8 @@ class StatusSystem(BaseSystem):
         status.ward_turns -= 1
         if status.ward_turns == 0:
             status.clear_ward()
+            if player.craft is not None:
+                player.craft.end_aegis(FADED_REACH)
             world.log("Your shield fades.")
 
     @staticmethod
@@ -184,6 +198,6 @@ class StatusSystem(BaseSystem):
             and not status.poison_turns
             and not status.bleed_turns
             and not status.dots
-            and "rage" not in status.buffs
+            and "rampage" not in status.buffs
         ):
             player.health.hp += 1

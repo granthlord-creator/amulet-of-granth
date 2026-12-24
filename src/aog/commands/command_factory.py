@@ -31,8 +31,10 @@ from aog.commands.memorize_spell_command import MemorizeSpellCommand
 from aog.commands.move_command import MoveCommand
 from aog.commands.move_in_bag_command import MoveInBagCommand
 from aog.commands.pick_up_command import PickUpCommand
+from aog.commands.pour_potion_command import PourPotionCommand
 from aog.commands.rest_command import RestCommand
 from aog.commands.sort_bag_command import SortBagCommand
+from aog.commands.store_weapon_command import StoreWeaponCommand
 from aog.commands.swap_worn_slots_command import SwapWornSlotsCommand
 from aog.commands.take_stairs_command import TakeStairsCommand
 from aog.commands.unequip_command import UnequipCommand
@@ -54,6 +56,8 @@ COMMANDS: dict[str, type[BaseCommand]] = {
     "unequip": UnequipCommand,
     "drop_slot": DropWornItemCommand,
     "use": UseItemCommand,
+    "pour": PourPotionCommand,
+    "store": StoreWeaponCommand,
     "inv_move": MoveInBagCommand,
     "sort_bag": SortBagCommand,
     "slot_swap": SwapWornSlotsCommand,

@@ -50,4 +50,5 @@ class MonsterTemplate:
     regeneration: int = 0
     laden_speed: int = 0
     boss: bool = False
+    heavy: bool = False
     pastimes: tuple[str, ...] = field(default=PASTIMES)

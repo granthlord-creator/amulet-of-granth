@@ -11,7 +11,7 @@ Purpose:
 Description:
     DeathSystem marks the entity dead and records an EntityDiedEvent unless Relentless or god mode
     saves them.
-    Monster kills grant experience scaled by depth and the player's bonus through ExperienceSystem.
+    Monster kills grant fixed experience, raised by the player's bonus, through ExperienceSystem.
     Drops roll first for gear and then for a consumable, using the world's random stream.
 """
 
@@ -26,8 +26,10 @@ from aog.ecs.world import World
 from aog.events.echo_faded_event import EchoFadedEvent
 from aog.events.entity_died_event import EntityDiedEvent
 from aog.events.loot_dropped_event import LootDroppedEvent
+from aog.systems.bones.bone_rules import BoneRules
 from aog.systems.champions.champion_endings import ChampionEndings
 from aog.systems.constants import MONSTER_CONSUMABLE_CHANCE, MONSTER_DROP_CHANCE
+from aog.systems.crafts.blood_debt import BloodDebt
 from aog.systems.experience_system import ExperienceSystem
 from aog.systems.loot_system import LootSystem
 from aog.systems.traits.modifier_system import ModifierSystem
@@ -44,12 +46,14 @@ class DeathSystem(BaseSystem):
         loot: LootSystem,
         modifiers: ModifierSystem,
         endings: ChampionEndings,
+        bones: BoneRules,
     ) -> None:
         super().__init__(content)
         self._experience = experience
         self._loot = loot
         self._modifiers = modifiers
         self._endings = endings
+        self._bones = bones
 
     def kill(self, world: World, victim: Entity, events: list[BaseEvent]) -> None:
         if victim.is_echo:
@@ -64,12 +68,15 @@ class DeathSystem(BaseSystem):
             return
         if self._endings.takes_back(world, victim, events):
             return
+        if self._bones.collapse(world, victim, events):
+            return
         victim.health.hp = 0
         victim.alive = False
         events.append(EntityDiedEvent(victim.eid))
         if victim.is_player:
             world.log("You have fallen...")
             return
+        BloodDebt.repay(world, victim, events)
         stand_in, world.stand_in = world.stand_in, None
         try:
             self._reward(world, victim, events)
@@ -83,8 +90,7 @@ class DeathSystem(BaseSystem):
         world.kills += 1
         world.log(f"The {victim.name} is slain!")
         template = self._content.monsters[victim.monster.kind]
-        xp = template.xp * (1 + 0.1 * (world.floor - 1))
-        xp *= self._modifiers.of(world.player).pct(mk.XP_PCT)
+        xp = template.xp * self._modifiers.of(world.player).pct(mk.XP_PCT)
         champion = victim.monster.champion is not None
         xp *= self._content.champions.xp_mult if champion else 1
         self._experience.gain(world, round(xp), events)

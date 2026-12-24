@@ -24,12 +24,14 @@ from aog.core.types import Color, Point
 from aog.ecs.world import World
 from aog.rendering.constants import TILE
 from aog.rendering.visual_tracker import VisualTracker
+from aog.systems.crafts.curse_rules import CurseRules
 
 EYE = (150, 215, 255)
 SUSPICIOUS = (255, 176, 64)
 FULL_SUSPICION = 60
 SHADOW = (10, 10, 20)
 LOOT = (240, 200, 90)
+CURSE = (225, 40, 70)
 
 
 class AwarenessMarkerRenderer:
@@ -40,14 +42,18 @@ class AwarenessMarkerRenderer:
         for monster in world.monsters():
             assert monster.monster is not None
             brain, laden = monster.monster.brain, bool(monster.monster.carried)
-            calling = brain.is_calling or brain.drumming
-            if not world.spotted(monster) or (monster.awareness.aware and not (calling or laden)):
+            calling, cursed = brain.is_calling or brain.drumming, CurseRules.is_cursed(monster)
+            busy = calling or laden or cursed
+            if not world.spotted(monster) or (monster.awareness.aware and not busy):
                 continue
             visual = visuals.get(monster.eid)
             if visual is None:
                 continue
             x = round(visual.px * TILE + offset[0] + TILE / 2)
             y = round(visual.py * TILE + offset[1] - 12)
+            if cursed:
+                AwarenessMarkerRenderer._drop(screen, x, y)
+                continue
             if calling:
                 AwarenessMarkerRenderer._waves(screen, x, y)
                 continue
@@ -69,6 +75,14 @@ class AwarenessMarkerRenderer:
                 for dx in (-4, 0, 4):
                     top = y + 3 + shift
                     pygame.draw.line(screen, color, (x + dx, top), (x + dx, top + 3))
+
+    @staticmethod
+    def _drop(screen: pygame.Surface, x: int, y: int) -> None:
+        """A drop of blood: this one carries a curse and shares its pain."""
+        for color, shift in ((SHADOW, 1), (CURSE, 0)):
+            pygame.draw.circle(screen, color, (x, y + 2 + shift), 5)
+            tip = [(x - 5, y + 1 + shift), (x, y - 8 + shift), (x + 5, y + 1 + shift)]
+            pygame.draw.polygon(screen, color, tip)
 
     @staticmethod
     def _sack(screen: pygame.Surface, x: int, y: int) -> None:

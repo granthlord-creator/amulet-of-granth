@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module runs the whole terrain pipeline for a floor.
-    It picks a layout, stamps vaults, prunes cut-off areas, scatters features and places stairs.
+    It picks a layout, stamps vaults, removes cut-off parts, scatters features and places stairs.
     Being pure and seeded, it can run on a worker thread and always gives the same map.
 
 Description:
@@ -31,6 +31,7 @@ from aog.world.constants import (
     UNBLENDED_LAYOUTS,
 )
 from aog.world.game_map import GameMap
+from aog.world.generators.corner_opener import CornerOpener
 from aog.world.generators.feature_blender import FeatureBlender
 from aog.world.generators.feature_scatterer import FeatureScatterer
 from aog.world.generators.layout_registry import LayoutRegistry
@@ -51,6 +52,7 @@ class LevelGenerator:
         self._connector = RegionConnector()
         self._vaults = VaultStamper(content)
         self._pruner = RegionPruner()
+        self._corners = CornerOpener()
         self._scatterer = FeatureScatterer()
         self._stairs = StairPlacer()
 
@@ -82,6 +84,7 @@ class LevelGenerator:
                 self._connector.connect(game_map, rng, loops=rng.randint(2, 5))
                 self._vaults.stamp(game_map, rng, biome, floor)
             self._pruner.prune(game_map)
+            self._corners.open(game_map)
             if np.count_nonzero(game_map.tiles == TileType.FLOOR) >= MIN_FLOOR_TILES:
                 break
         fixed = game_map.layout in FIXED_LAYOUTS

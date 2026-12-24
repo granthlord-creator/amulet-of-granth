@@ -38,6 +38,13 @@ STAIR_LABELS = {
     TileType.STAIRS_UP: "Stairs up (stand on them and press Enter)",
 }
 
+CRAFT_LINES = {
+    "blood_curse": "Cursed: bleeds, and shares pain with the other cursed",
+    "blade_poison": "Poisoned: every step hurts it",
+    "goaded": "Goaded: it must fight you up close",
+    "melted": "Its armour has melted",
+}
+
 PASTIME_LINES = {
     SLEEPING: "Asleep. Loud fights nearby will wake it",
     PATROLLING: "On patrol",
@@ -87,7 +94,7 @@ class HoverInspector:
         monster = world.entity(eid)
         template = rules.content.monsters[monster.monster.kind]
         champion = monster.monster.champion
-        defense = monster.combat.base_defense
+        defense = rules.stats.defense(monster)
         blocked = f" ({DefenseRules.blocked(defense):.0f}%)" if defense else ""
         lines: list[Line] = [
             (monster.name, CHAMPION_BLUE if champion else LOSS if template.desc else WHITE),
@@ -102,6 +109,11 @@ class HoverInspector:
             lines.append((f"Half of each blow is {RESIST_NAMES[template.element]}", LOSS))
         if SPIRIT_WARD in monster.status.buffs:
             lines.append((f"Shielded: takes {SPIRIT_WARD_PCT}% less from direct hits", LOSS))
+        lines += [
+            (text, GAIN)
+            for key, text in CRAFT_LINES.items()
+            if key in monster.status.buffs or key in monster.status.dots
+        ]
         if champion is not None:
             book = rules.content.champions
             traits = [book.trait(key) for key in (*champion.modifiers, champion.power)]

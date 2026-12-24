@@ -35,6 +35,7 @@ class BrainComponent:
     enraged: bool = False
     flutter: int = 0
     last_health: int = 0
+    fallen_kind: str = ""
 
     @property
     def is_calling(self) -> bool:

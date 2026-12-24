@@ -56,7 +56,7 @@ ATTRIBUTE_HINTS = {
     "spd": "10 is normal. Higher means you act more often.",
 }
 COMBAT_ROWS: tuple[tuple[str, str, str, tuple[int, int, int], str], ...] = (
-    ("max_hp", "heart", "Health", LOSS, "2 per Vitality"),
+    ("max_hp", "heart", "Health", LOSS, "Mostly Vitality"),
     ("max_mana", "gem", "Mana", MANA_TEXT, "3 per Intelligence"),
     ("damage", "sword", "Damage", BODY, "Weapon and Strength"),
     ("shot", "bow", "Shot damage", BODY, "Bow, ammo and Dexterity"),

@@ -19,6 +19,7 @@ from dataclasses import dataclass
 
 SPELL_TARGET = "spell"
 FIRE_TARGET = "fire"
+ABILITY_TARGET = "ability"
 
 
 @dataclass(frozen=True, slots=True)

@@ -22,6 +22,7 @@ from aog.events.attack_hit_event import AttackHitEvent
 from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.champions.champion_rules import ChampionRules
+from aog.systems.crafts.constants import BLADE_POISON
 from aog.systems.death_system import DeathSystem
 from aog.systems.traits.guard_rules import GuardRules
 
@@ -34,6 +35,7 @@ PLAYER_CONDITIONS: dict[str, str] = {
     "hasted": "haste",
 }
 SHAKES = frozenset({"slowed", "frozen", "rooted", "fear"})
+STUNS = frozenset({"frozen", "rooted"})
 CHILL_KEYS = frozenset({"slowed", "frozen", "sloth"})
 
 
@@ -53,8 +55,6 @@ class AfflictionSystem:
         """Start or refresh a damage-over-time effect; stacking adds power, else keeps the best."""
         if not target.alive or power <= 0 or turns <= 0:
             return
-        if target.is_player and GuardRules.untouchable(target):
-            return
         old = target.status.dots.get(kind)
         if old is None:
             target.status.dots[kind] = [power, turns]
@@ -70,7 +70,7 @@ class AfflictionSystem:
             return
         if target.is_player:
             mapped = PLAYER_CONDITIONS.get(key)
-            if mapped is None or (mapped == "sloth" and GuardRules.untouchable(target)):
+            if mapped is None or (key in STUNS and GuardRules.steady(target)):
                 return
             key = mapped
         elif key == "frozen" and target.monster is not None:
@@ -123,10 +123,22 @@ class AfflictionSystem:
             entry = dots.get(kind)
             if entry is None:
                 continue
-            target.health.hp -= entry[POWER]
-            events.append(DamageTickedEvent(target.eid, entry[POWER], kind))
+            power = entry[POWER]
+            if kind == BLADE_POISON:
+                power *= 1 + self._steps_taken(target)
+            target.health.hp -= power
+            events.append(DamageTickedEvent(target.eid, power, kind))
             entry[TURNS] -= 1
             if entry[TURNS] <= 0:
                 del dots[kind]
             if target.health.hp <= 0 and not target.is_player:
                 self._death.kill(world, target, events)
+
+    @staticmethod
+    def _steps_taken(target: Entity) -> int:
+        """Tiles walked since the last turn, which drive a blade's poison deeper."""
+        trail, here = target.status.poison_trail, target.position.point
+        target.status.poison_trail = here
+        if trail is None:
+            return 0
+        return max(abs(trail[0] - here[0]), abs(trail[1] - here[1]))

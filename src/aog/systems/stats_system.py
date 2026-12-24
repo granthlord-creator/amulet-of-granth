@@ -32,9 +32,9 @@ from aog.systems.constants import (
     BUFF_BONUSES,
     DRUM_HASTE_PCT,
     ENCHANT_DEFENSE,
+    FINESSE_STYLES,
     FIRE_ELEMENTAL_BONUS,
     HASTE_SPEED,
-    HP_PER_VIT,
     MAX_CRIT,
     MANA_PER_INT,
     MANA_PER_LEVEL,
@@ -69,7 +69,7 @@ class StatsSystem(BaseSystem):
         stats = dict(player.progression.stats)
         defense = max_hp = elemental = sand = lifesteal = thorns = regen = stealth = 0
         block = crit = spell_power = fists = mana = 0
-        weapons: list[tuple[int, int]] = []
+        weapons: list[tuple[int, int, bool]] = []
         procs: list[str] = []
         worn_resists: dict[str, int] = {}
         mods = self.modifiers.of(player)
@@ -83,7 +83,7 @@ class StatsSystem(BaseSystem):
             block += item.block
             crit += item.crit
             spell_power += item.spell_power
-            fists += item.fists
+            fists += item.fists + (parsed.plus if item.fists else 0)
             mana += item.mana
             thorns += item.thorns
             regen += item.regen
@@ -98,7 +98,8 @@ class StatsSystem(BaseSystem):
             elemental += item.elemental
             sand += item.sand
             if item.kind == "weapon":
-                weapons.append((item.attack + parsed.plus, item.attack_time))
+                light = item.style in FINESSE_STYLES
+                weapons.append((item.attack + parsed.plus, item.attack_time, light))
             else:
                 defense += ENCHANT_DEFENSE * parsed.plus
             if element:
@@ -119,8 +120,8 @@ class StatsSystem(BaseSystem):
             lifesteal, regen = lifesteal + bonus.lifesteal, regen + bonus.regen
             damage_pct += bonus.damage_pct
         weapons.sort(key=lambda w: w[0], reverse=True)
-        weapon = (weapons[0][0] + sum(a // 2 for a, _ in weapons[1:])) if weapons else 1
-        attack_time = max((t for _, t in weapons), default=100)
+        weapon = (weapons[0][0] + sum(w[0] // 2 for w in weapons[1:])) if weapons else 1
+        attack_time = max((w[1] for w in weapons), default=100)
         traits = TraitStatRules(
             mods, GearProfile.of(player, self._content), player.progression.level, buffs
         )
@@ -129,9 +130,13 @@ class StatsSystem(BaseSystem):
         if "might" in buffs:
             weapon += MIGHT_DAMAGE
         strength, vit, dex, intel = (max(0, stats.get(s, 0)) for s in ("str", "vit", "dex", "int"))
-        phys = traits.two_hand_damage(DamageScaling.melee(weapon, strength))
+        finesse = traits.martial or bool(weapons and weapons[0][2])
+        if finesse:
+            phys = DamageScaling.finesse(weapon, dex)
+        else:
+            phys = traits.two_hand_damage(DamageScaling.melee(weapon, strength))
         hp_per_level = self._content.progression.hp_per_level
-        base_hp = BASE_HP + HP_PER_VIT * vit + hp_per_level * (player.progression.level - 1)
+        base_hp = BASE_HP + traits.health_from(vit) + hp_per_level * (player.progression.level - 1)
         derived = DerivedStats(
             strength=strength,
             vitality=vit,
@@ -156,6 +161,7 @@ class StatsSystem(BaseSystem):
             block=traits.block() + block,
             damage_pct=traits.damage_pct() + damage_pct,
             martial=traits.martial,
+            finesse=finesse,
             stealth=traits.stealth(dex, stealth),
             spell_power=spell_power,
             mana=mana,
@@ -172,6 +178,8 @@ class StatsSystem(BaseSystem):
         if entity.progression is None:
             return 0
         derived = self.derive(entity)
+        if derived.mods.has(mk.BLOOD_MAGIC):
+            return 0
         level = entity.progression.level
         return (
             BASE_MANA
@@ -194,7 +202,9 @@ class StatsSystem(BaseSystem):
         )
 
     def defense(self, entity: Entity) -> int:
-        return self.derive(entity).defense if entity.is_player else entity.combat.base_defense
+        if entity.is_player:
+            return self.derive(entity).defense
+        return 0 if "melted" in entity.status.buffs else entity.combat.base_defense
 
     def speed(self, entity: Entity) -> int:
         if entity.is_player:

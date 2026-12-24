@@ -118,7 +118,7 @@ def test_every_spell_can_be_replayed_by_an_echo(kit):
     for key in kit.rules.spells.keys:
         px, py = timeline.world.player.position.point
         kit.step(timeline, "debug_clear")
-        kit.step(timeline, "debug_spawn", "skeleton", px + 3, py, 1)
+        kit.step(timeline, "debug_spawn", "skeleton", px + 3, py)
         for what in ("mana", "cooldowns", "hp"):
             kit.step(timeline, "debug_restore", what)
         if kit.step(timeline, "cast", key, px + 3, py) is None:

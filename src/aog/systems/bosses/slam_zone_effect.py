@@ -1,11 +1,11 @@
 """
 Classes or Structs:
-    SlamZoneEffect: Lands the boss's club on the marked tiles when they run out.
+    SlamZoneEffect: Lands a huge monster's blow on the marked tiles when they run out.
 
 Purpose:
-    This module resolves the heavy blow a boss announces a turn ahead.
+    This module resolves the heavy blow that a boss or an Ogre announces a turn ahead.
     No dodge or shield helps against it, only leaving the marked tiles.
-    Freezing or killing the boss in time also stops it.
+    Freezing or killing the monster in time also stops it.
 
 Description:
     SlamZoneEffect is a Strategy registered with the ZoneEffectRegistry.
@@ -20,7 +20,8 @@ from aog.ecs.entity import Entity
 from aog.ecs.ground_zone import GroundZone
 from aog.ecs.world import World
 from aog.systems.afflictions.affliction_system import AfflictionSystem
-from aog.systems.bosses.constants import SLAM_PCT, SLAM_ZONE
+from aog.systems.bosses.boss_rules import BossRules
+from aog.systems.bosses.constants import SLAM_ZONE
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.noise_system import NoiseSystem
 from aog.systems.stats_system import StatsSystem
@@ -38,17 +39,18 @@ class SlamZoneEffect(BaseZoneEffect):
     def on_tick(
         self, world: World, zone: GroundZone, victim: Entity, events: list[BaseEvent]
     ) -> None:
-        """The club is still in the air."""
+        """The blow is still in the air."""
 
     def on_expire(self, world: World, zone: GroundZone, events: list[BaseEvent]) -> None:
-        boss = world.actor(zone.owner_eid)
-        if boss is None or not boss.alive or "frozen" in boss.status.buffs:
+        giant = world.actor(zone.owner_eid)
+        if giant is None or not giant.alive or "frozen" in giant.status.buffs:
             return
-        NoiseSystem.ring(world, zone.tiles[0], events)
+        NoiseSystem.ring(world, giant.position.point, events)
+        who = f"{giant.name}'s club" if BossRules.is_boss(giant) else f"The {giant.name}"
         for victim in world.party():
             if zone.covers(victim.position.point):
-                raw = boss.combat.base_attack * SLAM_PCT // 100
+                raw = giant.combat.base_attack * zone.power // 100
                 power = IncomingHitRules.blow(raw, "", self._stats.derive(victim))
-                dealt = self._afflictions.harm(world, boss, victim, power, events)
-                hit = f"{boss.name}'s club crushes {EchoRules.victim(victim)} for {dealt}!"
+                dealt = self._afflictions.harm(world, giant, victim, power, events)
+                hit = f"{who} crushes {EchoRules.victim(victim)} for {dealt}!"
                 world.log(hit, heard=True)

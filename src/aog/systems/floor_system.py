@@ -22,6 +22,7 @@ from aog.ecs.floor_state import FloorState
 from aog.ecs.state_copier import StateCopier
 from aog.ecs.world import World
 from aog.factories.dungeon_factory import DungeonFactory
+from aog.systems.bones.bone_rules import BoneRules
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.fov_system import FovSystem
 
@@ -57,6 +58,7 @@ class FloorSystem(BaseSystem):
             monster.energy.energy = 0
             if monster.monster is not None:
                 monster.monster.brain.settle()
+                BoneRules.stand(monster)
                 if monster.monster.champion is not None:
                     monster.monster.champion.settle()
         world.entities = [player] + monsters

@@ -34,7 +34,7 @@ def strongest(kit) -> str:
 def test_god_mode_keeps_the_player_alive(kit):
     tl = arena(kit)
     px, py = tl.world.player.position.point
-    kit.step(tl, "debug_spawn", strongest(kit), px + 1, py, 10)
+    kit.step(tl, "debug_spawn", strongest(kit), px + 1, py)
     assert kit.step(tl, "debug_flag", "god", 1) is not None
     tl.world.player.health.hp = 1
     for _ in range(30):
@@ -45,7 +45,7 @@ def test_god_mode_keeps_the_player_alive(kit):
 def test_without_god_mode_the_player_can_die(kit):
     tl = arena(kit)
     px, py = tl.world.player.position.point
-    kit.step(tl, "debug_spawn", strongest(kit), px + 1, py, 10)
+    kit.step(tl, "debug_spawn", strongest(kit), px + 1, py)
     tl.world.player.health.hp = 1
     for _ in range(30):
         kit.step(tl, "wait")
@@ -55,7 +55,7 @@ def test_without_god_mode_the_player_can_die(kit):
 def test_frozen_ai_monsters_do_nothing(kit):
     tl = arena(kit)
     px, py = tl.world.player.position.point
-    kit.step(tl, "debug_spawn", strongest(kit), px + 1, py, 10)
+    kit.step(tl, "debug_spawn", strongest(kit), px + 1, py)
     assert kit.step(tl, "debug_flag", "freeze", 1) is not None
     hp = tl.world.player.health.hp
     for _ in range(10):
@@ -70,7 +70,7 @@ def test_debug_commands_are_refused_in_normal_runs(kit):
     px, py = tl.world.player.position.point
     for record in (
         ["debug_flag", "god", 1],
-        ["debug_spawn", "rat", px + 1, py, 1],
+        ["debug_spawn", "rat", px + 1, py],
         ["debug_give", "iron_greatsword"],
         ["debug_learn", "all"],
         ["debug_restore", "hp"],
@@ -82,7 +82,7 @@ def test_debug_commands_are_refused_in_normal_runs(kit):
 def test_rewind_after_debug_actions_stays_consistent(kit):
     tl = arena(kit)
     px, py = tl.world.player.position.point
-    kit.step(tl, "debug_spawn", "goblin", px + 5, py, 1)
+    kit.step(tl, "debug_spawn", "goblin", px + 5, py)
     kit.step(tl, "debug_flag", "freeze", 1)
     before_wait = WorldFingerprint.of(tl.world)
     kit.step(tl, "wait")
@@ -98,10 +98,10 @@ def test_replaying_debug_records_rebuilds_the_same_world(kit):
     tl = arena(kit)
     px, py = tl.world.player.position.point
     for record in (
-        ["debug_ring", "goblin", 5, 4, 2],
+        ["debug_ring", "goblin", 5, 4],
         ["debug_equip", "iron_greatsword", ""],
         ["move", 1, 0],
-        ["debug_spawn", "rat", px + 6, py, 1],
+        ["debug_spawn", "rat", px + 6, py],
         ["wait"],
     ):
         kit.step(tl, *record)

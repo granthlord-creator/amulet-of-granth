@@ -19,6 +19,7 @@ from collections.abc import Callable
 
 import pygame
 
+from aog.commands.pour_potion_command import PourPotionCommand
 from aog.commands.use_item_command import UseItemCommand
 from aog.input.key_bindings import KeyBindings
 from aog.rendering.constants import GREY
@@ -33,6 +34,7 @@ from aog.ui.inventory.constants import (
 from aog.ui.inventory.inventory_command_planner import InventoryCommandPlanner
 from aog.ui.inventory.inventory_host_protocol import InventoryHostProtocol
 from aog.ui.inventory.inventory_layout import InventoryLayout
+from aog.ui.inventory.pour_menu import DRINK, POUR, PourMenu
 
 
 class InventoryController:
@@ -51,6 +53,7 @@ class InventoryController:
         self.layout = layout
         self.planner = InventoryCommandPlanner(host)
         self.pick_for: int | None = None
+        self.menu_for: int | None = None
         self.press: CellRef | None = None
         self.press_pos = (0, 0)
         self.dragging = False
@@ -66,6 +69,8 @@ class InventoryController:
         """Returns False when the screen should close."""
         if self.pick_for is not None:
             self._handle_pick(event)
+            return True
+        if self._handle_menu(event):
             return True
         if event.type == pygame.KEYDOWN and (
             event.key == pygame.K_ESCAPE or self._keys.triggers("bag", event.key)
@@ -94,7 +99,29 @@ class InventoryController:
                 self.planner.drop(source, self.layout.hit(event.pos), bool(thrown))
             else:
                 self._last_click = (source, now_ms)
+                self._open_menu(source)
         return True
+
+    def _open_menu(self, ref: CellRef) -> None:
+        """One click on a potion lets an Alchemist choose between drinking and pouring."""
+        brews, player = self._host.rules.brews, self._host.world.player
+        if ref.is_bag and brews.can_pour(player, self.item_at(ref)):
+            self.menu_for = ref.bag_index
+
+    def _handle_menu(self, event: pygame.event.Event) -> bool:
+        """Any click closes the menu; True when it was meant for the menu."""
+        index = self.menu_for
+        if index is None or event.type not in (pygame.MOUSEBUTTONDOWN, pygame.KEYDOWN):
+            return False
+        self.menu_for = None
+        if event.type == pygame.KEYDOWN:
+            return event.key == pygame.K_ESCAPE
+        choice = PourMenu.hit(index, event.pos)
+        if choice == POUR:
+            self.planner.act(PourPotionCommand(index))
+        elif choice == DRINK:
+            self.use(index)
+        return choice is not None
 
     def _press(self, pos: tuple[int, int], now_ms: int) -> None:
         if SORT_BUTTON.collidepoint(pos):

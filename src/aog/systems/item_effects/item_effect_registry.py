@@ -62,7 +62,7 @@ class ItemEffectRegistry:
             "potion_might": TimedBuffEffect("might", stats.modifiers),
             "potion_stoneskin": TimedBuffEffect("stoneskin", stats.modifiers),
             "potion_sloth": TimedBuffEffect("sloth", stats.modifiers),
-            "potion_fortitude": FortitudeEffect(),
+            "potion_fortitude": FortitudeEffect(stats),
             "potion_poison": PoisonPotionEffect(),
         }
         learning = SpellLearning(content)

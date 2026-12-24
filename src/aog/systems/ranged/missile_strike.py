@@ -1,0 +1,73 @@
+"""
+Classes or Structs:
+    MissileStrike: Resolves a weapon that flies, such as an arrow, a bolt or a Kunai.
+
+Purpose:
+    This module decides how much a missile hurts when it finally arrives.
+    Arrows and thrown knives share crits, backstabs, lifesteal, curses and the way they kill.
+    Keeping it apart means that a new thrown weapon only has to bring its own power.
+
+Description:
+    MissileStrike uses the CombatSystem's trait boosts, like a swing of a sword.
+    The caller gives the power, the share of armour ignored and the words for the log.
+    It makes no noise, so a missile never wakes the other sleepers.
+"""
+
+from __future__ import annotations
+
+from aog.core.base_event import BaseEvent
+from aog.ecs.entity import Entity
+from aog.ecs.world import World
+from aog.events.attack_hit_event import AttackHitEvent
+from aog.systems.combat_system import CombatSystem
+from aog.systems.death_system import DeathSystem
+from aog.systems.defense_rules import DefenseRules
+from aog.systems.echo.echo_rules import EchoRules
+from aog.systems.stats_system import StatsSystem
+
+
+class MissileStrike:
+    def __init__(self, combat: CombatSystem, stats: StatsSystem, death: DeathSystem) -> None:
+        self._combat = combat
+        self._stats = stats
+        self._death = death
+
+    def hit(
+        self,
+        world: World,
+        player: Entity,
+        target: Entity,
+        power: int,
+        pierce: int,
+        missile: str,
+        events: list[BaseEvent],
+    ) -> int:
+        """Hurt the target and return the damage; the caller settles a death with finish."""
+        stats, outgoing = self._stats.derive(player), self._combat.outgoing
+        boost = outgoing.boost(player, target, stats, stats.max_hp, weapon=True)
+        crit = outgoing.is_crit(world.rng, player, stats)
+        armour = self._stats.defense(target) * (100 - pierce) // 100
+        damage = DefenseRules.hit(int(power * boost.factor), armour)
+        if crit:
+            damage = damage * boost.crit_mult(stats.crit_mult) // 100
+        damage = EchoRules.dealt(player, damage)
+        damage = self._combat.guard.soften(world, player, target, damage, events)
+        outgoing.spend(player)
+        target.health.hp -= damage
+        target.awareness.notice(player.position.point)
+        events.append(AttackHitEvent(player.eid, target.eid, damage, crit, 0))
+        notes = "".join(f" {note}" for note in boost.notes)
+        shot = f"{EchoRules.owner(player)} {missile} hits the {target.name} for {damage}"
+        world.log(f"{shot}{' CRIT!' if crit else ''}{notes}.")
+        self._combat.leech(player, stats, damage, events)
+        self._combat.curses.share(world, target, damage, events)
+        return damage
+
+    def finish(
+        self, world: World, player: Entity, target: Entity, events: list[BaseEvent]
+    ) -> None:
+        if target.health.hp > 0 or not target.alive:
+            return
+        self._death.kill(world, target, events)
+        if not target.alive:
+            self._combat.feed_rampage(player)

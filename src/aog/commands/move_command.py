@@ -16,15 +16,22 @@ Description:
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from aog.commands.base_command import BaseCommand, Record
+from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
+from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.entity_moved_event import EntityMovedEvent
+from aog.systems.constants import MOMENTUM_STEPS
 from aog.systems.game_rules import GameRules
 from aog.world.tile_type import TileType
 
 
 class MoveCommand(BaseCommand):
+    keeps_running: ClassVar[bool] = True
+
     def __init__(self, dx: int, dy: int) -> None:
         super().__init__()
         self.dx, self.dy = int(dx), int(dy)
@@ -42,16 +49,35 @@ class MoveCommand(BaseCommand):
             return None
         target = world.blocker_at(tx, ty)
         if target is not None:
-            rules.combat.player_attack(world, player, target, events)
-            return rules.stats.attack_time(player)
+            free = player.status.buffs.pop("free_move", None) is not None
+            speed = self._run_up(world, rules, player, target)
+            rules.combat.player_attack(world, player, target, events, multiplier=speed)
+            return 0 if free else rules.stats.attack_time(player)
         if not world.game_map.walkable[tx, ty]:
             kicked = rules.braziers.kick(world, player, (tx, ty), events)
             return rules.stats.move_time(player) if kicked else None
-        cost = rules.stats.move_time(player)
+        free = player.status.buffs.pop("free_move", None) is not None
+        cost = 0 if free else rules.stats.move_time(player)
+        if player.craft is not None:
+            player.craft.run(self.dx, self.dy)
         events.append(EntityMovedEvent(player.eid, position.x, position.y))
         position.move_to(tx, ty)
         self._describe_tile(world, rules, tx, ty)
         return cost
+
+    def _run_up(self, world: World, rules: GameRules, player: Entity, target: Entity) -> float:
+        """How much harder a Minotaur hits after running straight at the enemy."""
+        craft = player.craft
+        if craft is None:
+            return 1.0
+        straight = (self.dx, self.dy) == (craft.run_dx, craft.run_dy)
+        ready = straight and craft.run_length >= MOMENTUM_STEPS
+        craft.stop_running()
+        bonus = rules.modifiers.of(player).get(mk.MOMENTUM)
+        if not ready or not bonus:
+            return 1.0
+        world.log(f"You crash into the {target.name} horns first!")
+        return 1 + bonus / 100
 
     @staticmethod
     def _describe_tile(world: World, rules: GameRules, x: int, y: int) -> None:

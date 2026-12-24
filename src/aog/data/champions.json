@@ -27,6 +27,6 @@
     {"key": "bonded", "name": "Bonded", "min_floor": 3, "desc": "Friends near it take half of the damage you deal to it.", "needs_pack": true},
     {"key": "sandthief", "name": "Sandthief", "min_floor": 5, "desc": "Steals a Sand of Time when it hurts you. Kill it to get them back."},
     {"key": "echoing", "name": "Echoing", "min_floor": 8, "desc": "Its blows strike the same tile again. Keep moving.", "melee_only": true},
-    {"key": "timeworn", "name": "Timeworn", "min_floor": 8, "desc": "Rewinds its own death once. Be ready to kill it twice.", "barred": ["troll"]}
+    {"key": "timeworn", "name": "Timeworn", "min_floor": 8, "desc": "Rewinds its own death once. Be ready to kill it twice.", "barred": ["troll", "bone_knight"]}
   ]
 }

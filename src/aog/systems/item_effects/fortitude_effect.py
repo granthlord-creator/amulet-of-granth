@@ -19,17 +19,22 @@ from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.entity_healed_event import EntityHealedEvent
-from aog.systems.constants import HP_PER_VIT
 from aog.systems.item_effects.base_item_effect import BaseItemEffect
+from aog.systems.stats_system import StatsSystem
 
 
 class FortitudeEffect(BaseItemEffect):
+    def __init__(self, stats: StatsSystem) -> None:
+        self._stats = stats
+
     def apply(
         self, world: World, player: Entity, target: tuple[int, ...], events: list[BaseEvent]
     ) -> None:
         assert player.progression is not None
-        stats = player.progression.stats
+        before, stats = self._stats.max_hp(player), player.progression.stats
         stats["vit"] = stats.get("vit", 0) + 1
-        player.health.hp += HP_PER_VIT
-        events.append(EntityHealedEvent(player.eid, HP_PER_VIT))
+        gained = max(1, self._stats.max_hp(player) - before)
+        player.health.hp += gained
+        events.append(EntityHealedEvent(player.eid, gained))
+        self._stats.clamp_hp(player)
         world.log("You feel tougher. +1 Vitality, for good.")

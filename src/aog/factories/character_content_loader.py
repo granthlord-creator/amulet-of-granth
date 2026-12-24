@@ -40,6 +40,7 @@ class CharacterContentLoader:
                 pros=tuple(r.get("pros", ())),
                 cons=tuple(r.get("cons", ())),
                 spells=tuple(r.get("spells", ())),
+                spare=dict(r.get("spare", {})),
             )
             for r in records
         }
@@ -52,7 +53,6 @@ class CharacterContentLoader:
                 blurb=r["blurb"],
                 stats=self._stats(r["key"], r.get("stats", {})),
                 mods=self._mods(r["key"], r.get("mods", {})),
-                ability=r["ability"],
                 skin=tuple(r["skin"]),
                 pros=tuple(r.get("pros", ())),
                 cons=tuple(r.get("cons", ())),

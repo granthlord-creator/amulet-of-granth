@@ -21,11 +21,13 @@ from aog.commands.drop_worn_item_command import DropWornItemCommand
 from aog.commands.equip_command import EquipCommand
 from aog.commands.move_in_bag_command import MoveInBagCommand
 from aog.commands.sort_bag_command import SortBagCommand
+from aog.commands.store_weapon_command import StoreWeaponCommand
 from aog.commands.swap_worn_slots_command import SwapWornSlotsCommand
 from aog.commands.unequip_command import FIRST_FREE, UnequipCommand
 from aog.content.constants import SLOT_NAMES
 from aog.rendering.constants import GREY
 from aog.ui.inventory.cell_ref import CellRef
+from aog.ui.inventory.constants import SPARE_HANDS
 from aog.ui.inventory.inventory_host_protocol import InventoryHostProtocol
 from aog.ui.inventory.inventory_layout import InventoryLayout
 
@@ -54,6 +56,9 @@ class InventoryCommandPlanner:
     def wear_or_remove(self, ref: CellRef) -> None:
         """Double-click on gear: a slot takes it off, a bag cell puts it on."""
         player = self._host.world.player
+        if ref.slot in SPARE_HANDS:
+            self.act(StoreWeaponCommand(SPARE_HANDS[ref.slot]))
+            return
         if not ref.is_bag:
             self.act(UnequipCommand(ref.slot, FIRST_FREE))
             return
@@ -65,6 +70,9 @@ class InventoryCommandPlanner:
         player = self._host.world.player
         key = InventoryLayout.item_at(player, source)
         if key is None:
+            return
+        if source.slot in SPARE_HANDS or (target is not None and target.slot in SPARE_HANDS):
+            self._move_spare(source, target)
             return
         if target is None:
             if off_panel:
@@ -92,6 +100,17 @@ class InventoryCommandPlanner:
             self.act(SwapWornSlotsCommand(source.slot, target.slot))
         else:
             self._wrong_slot(target.slot)
+
+    def _move_spare(self, source: CellRef, target: CellRef | None) -> None:
+        """Drag to or from the second weapon set, which only talks to the bag."""
+        if target is None or target == source:
+            return
+        if source.slot in SPARE_HANDS and target.is_bag:
+            self.act(StoreWeaponCommand(SPARE_HANDS[source.slot]))
+        elif not source.is_bag:
+            self._host.flash("Use Switch to change sets", GREY)
+        elif self._host.rules.sets.allowed(self._host.world.player):
+            self.act(StoreWeaponCommand(SPARE_HANDS[target.slot], source.bag_index))
 
     def _unequip_into(self, slot: str, bag_index: int) -> None:
         other = self._host.world.player.inventory.cells[bag_index]

@@ -51,6 +51,9 @@ class TraitSources:
             rows.append((PERK, f"{perk.name} {note}", perk.stats, perk.mods))
         return rows
 
+    def has(self, player: Entity, key: str) -> bool:
+        return self._modifiers.of(player).has(key)
+
     def attribute(self, player: Entity, key: str) -> list[StatSource]:
         return [
             StatSource(kind, label, stats.get(key, 0))

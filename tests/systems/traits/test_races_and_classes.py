@@ -27,7 +27,6 @@ def test_content_is_complete(kit):
     assert len(content.races) >= 8 and len(content.classes) >= 7
     known = set(kit.rules.abilities.keys)
     for race in content.races.values():
-        assert race.ability in known, race.key
         assert race.pros and race.cons, race.key
     for klass in content.classes.values():
         assert set(klass.abilities) <= known, klass.key
@@ -53,7 +52,8 @@ def test_every_pairing_builds(kit):
         for klass in kit.content.classes:
             world = kit.world(2, klass, race)
             assert world.player.health.hp == kit.rules.stats.max_hp(world.player)
-            assert len(kit.rules.abilities.for_player(world.player)) == 3
+            count = 3 if klass == "warrior" else 2
+            assert len(kit.rules.abilities.for_player(world.player)) == count
 
 
 def test_races_change_numbers(kit):

@@ -66,13 +66,13 @@ class FloorPopulator:
         for special in specials:
             if far:
                 point = far[rng.randrange(len(far))]
-                groups.append(self._spawn(floor_state, floor, special, point, taken, dist))
+                groups.append(self._spawn(floor_state, special, point, taken, dist))
                 crowd.update(m.monster.kind for m in groups[-1])
         for point in game_map.monster_spots + far:
             if len(groups) >= len(game_map.monster_spots) and crowd.total() >= count:
                 break
             key = self._pick(monsters, crowd, rng)
-            groups.append(self._spawn(floor_state, floor, key, point, taken, dist))
+            groups.append(self._spawn(floor_state, key, point, taken, dist))
             crowd.update(m.monster.kind for m in groups[-1])
         self._place_loot(floor_state, floor, rng, [p for p in far[count:] if p not in taken])
         return groups
@@ -88,7 +88,6 @@ class FloorPopulator:
     def _spawn(
         self,
         floor_state: FloorState,
-        floor: int,
         key: str,
         point: Point,
         taken: set[Point],
@@ -100,7 +99,7 @@ class FloorPopulator:
             if free is not None:
                 taken.add(free)
                 eid = len(floor_state.monsters) + 1
-                group.append(self._monsters.create(member, floor, free, eid))
+                group.append(self._monsters.create(member, free, eid))
                 floor_state.monsters.append(group[-1])
         return group
 

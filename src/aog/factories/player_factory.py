@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.components.craft_component import CraftComponent
 from aog.components.equipment_component import EquipmentComponent
 from aog.components.health_component import HealthComponent
 from aog.components.inventory_component import InventoryComponent
@@ -48,10 +49,13 @@ class PlayerFactory:
             position=PositionComponent(0, 0),
             health=HealthComponent(1, 0),
             progression=ProgressionComponent(class_key, stats=stats, race_key=race_key),
-            equipment=EquipmentComponent(self._starting_gear(class_key, race_key)),
+            equipment=EquipmentComponent(
+                self._starting_gear(class_key, race_key), dict(template.spare)
+            ),
             inventory=InventoryComponent(cells),
             spellbook=self._starting_spells(class_key),
             mana=ManaComponent(),
+            craft=CraftComponent(),
         )
 
     def _starting_spells(self, class_key: str) -> SpellbookComponent:

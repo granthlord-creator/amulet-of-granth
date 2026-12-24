@@ -70,13 +70,14 @@ class EchoPerformer:
 
     def _ability(self, world: World, turn: EchoTurn, events: list[BaseEvent]) -> None:
         echo, ability = world.player, self._abilities.get(turn.key)
-        if ability is None or self._abilities.unavailable(world, echo, turn.key) is not None:
+        refused = self._abilities.unavailable(world, echo, turn.key, turn.tile)
+        if ability is None or refused is not None:
             return
         world.log(f"Your Echo uses {ability.display_name}.", heard=True)
         blood = self._abilities.spend(world, echo, ability)
         if blood:
             events.append(DamageTickedEvent(echo.eid, blood, "blood"))
-        ability.activate(world, echo, events)
+        ability.activate(world, echo, events, turn.tile)
 
     def _spell(self, world: World, turn: EchoTurn, events: list[BaseEvent]) -> None:
         self._spells.cast(world, world.player, turn.key, turn.tile, events)

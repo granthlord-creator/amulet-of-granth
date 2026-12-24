@@ -23,6 +23,7 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.game_won_event import GameWonEvent
 from aog.systems.constants import PATROL_PACE
+from aog.systems.crafts.holy_retribution import HolyRetribution
 from aog.systems.echo.echo_system import EchoSystem
 from aog.systems.echo.foe_picker import FoePicker
 from aog.systems.fov_system import FovSystem
@@ -48,6 +49,7 @@ class TimeSystem:
         stealth: StealthSystem,
         echoes: EchoSystem,
         pastimes: PastimeSystem,
+        retribution: HolyRetribution,
     ) -> None:
         self._stats = stats
         self._status = status
@@ -58,6 +60,7 @@ class TimeSystem:
         self._stealth = stealth
         self._echoes = echoes
         self._pastimes = pastimes
+        self._retribution = retribution
 
     def advance(self, world: World, cost: int, events: list[BaseEvent]) -> None:
         player = world.player
@@ -76,6 +79,8 @@ class TimeSystem:
             if world.tick_accumulator >= TICK and player.alive:
                 world.tick_accumulator -= TICK
                 self._end_turn(world, events)
+            if player.alive:
+                self._retribution.release(world, events)
         self._check_victory(world, events)
 
     def _end_turn(self, world: World, events: list[BaseEvent]) -> None:

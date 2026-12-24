@@ -197,7 +197,7 @@ def test_a_mixed_fight_rewinds_exactly(kit, seed):
     px, py = timeline.world.player.position.point
     kinds = ("cave_bat", "slime", "goblin_bomber", "goblin_shaman", "orc_chainman", "goblin")
     for i, kind in enumerate(kinds):
-        assert kit.step(timeline, "debug_spawn", kind, px + 3 + i % 2, py - 3 + i, 1) is not None
+        assert kit.step(timeline, "debug_spawn", kind, px + 3 + i % 2, py - 3 + i) is not None
     for turn in range(20):
         timeline.sand = 3
         for slime in (m for m in timeline.world.monsters() if m.monster.kind == "slime"):

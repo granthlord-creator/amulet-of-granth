@@ -29,8 +29,10 @@ from aog.events.monster_spoke_event import MonsterSpokeEvent
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.rendering.constants import CYAN, GOLD, GREEN, GREY, PURPLE, RED, WHITE
 from aog.systems.constants import BUFFS
+from aog.systems.crafts.constants import RETRIBUTION
 
 TICK_COLORS = {"poison": POISON_COLOR, "thorns": THORNS_COLOR, "blood": BLEED_COLOR}
+TICK_COLORS |= {"holy": GOLD, "blade_poison": POISON_COLOR, "venom": POISON_COLOR}
 STATUS_LABELS = {
     "poison": ("POISONED", POISON_COLOR),
     "bleed": ("BLEEDING", BLEED_COLOR),
@@ -38,21 +40,28 @@ STATUS_LABELS = {
     "sloth": ("SLOWED", GREY),
     "might": ("MIGHT!", GOLD),
     "stoneskin": ("STONESKIN!", (190, 190, 200)),
-    "rage": ("RAGE!", RED),
-    "elven_grace": ("GRACE!", GREEN),
-    "iron_will": ("IRON WILL!", (190, 190, 200)),
-    "bloodlust": ("BLOODLUST!", RED),
     "hidden": ("HIDDEN", GREY),
-    "mist": ("MIST FORM", WHITE),
-    "statue": ("STONE!", (170, 170, 180)),
     "ward": ("SHIELD!", CYAN),
     "fizzle": ("FIZZLE!", GREY),
     "ambush": ("AMBUSH!", PURPLE),
     "poisoned_blade": ("POISON BLADE", POISON_COLOR),
+    "blade_poison": ("POISONED!", POISON_COLOR),
+    "rampage": ("RAMPAGE!", RED),
+    "goaded": ("GOADED!", RED),
+    "brace_firm": ("BRACED", (190, 190, 200)),
+    "opening_blow": ("SWITCH!", GOLD),
+    "flowing_water": ("FLOWING WATER", CYAN),
+    "blood_curse": ("CURSED!", PURPLE),
+    "retribution": ("RETRIBUTION!", GOLD),
+    "petrified": ("STONE!", (170, 170, 180)),
+    "melted": ("ARMOUR MELTS!", GREEN),
     "fleeing": ("FLEES!", GOLD),
     "fear": ("AFRAID!", GOLD),
     "shielded": ("BLOCKED", GREY),
     "split": ("SPLITS!", GREEN),
+    "off_balance": ("OFF BALANCE!", GOLD),
+    "collapsed": ("FALLS APART!", GREY),
+    "risen": ("RISES AGAIN!", RED),
     "drumming": ("DRUMS!", GOLD),
     "stolen": ("STOLEN!", RED),
     "sand_stolen": ("SAND STOLEN!", GOLD),
@@ -109,6 +118,9 @@ class StatusFeedback:
         cx, cy = self._c.center(event.eid)
         label, color = status_label(event.status)
         self._c.effects.text(cx, cy - 36, label, color, 22, 1.0)
+        if event.status == RETRIBUTION:
+            self._c.effects.ring(cx, cy)
+            self._c.effects.burst(cx, cy, GOLD, 40, 220, size=3, life=0.6)
 
     def on_heal(self, event: EntityHealedEvent) -> None:
         cx, cy = self._c.center(event.eid)

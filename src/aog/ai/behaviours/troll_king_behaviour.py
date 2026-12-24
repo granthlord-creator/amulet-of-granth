@@ -29,6 +29,7 @@ from aog.systems.bosses.constants import (
     SLAM_COLOR,
     SLAM_COOLDOWN,
     SLAM_KEY,
+    SLAM_PCT,
     SLAM_TURNS,
     SLAM_ZONE,
     SMASH_COOLDOWN,
@@ -50,7 +51,7 @@ class TrollKingBehaviour(BaseBehaviour):
             brain.provoked = True
             world.log(f'{monster.name}: "Who let dinner walk in here?"', heard=True)
         monster.awareness.last_seen = world.player.position.point
-        if self._winding_up(world, monster):
+        if self._zones.waiting(world, monster, SLAM_ZONE):
             return True
         weak = monster.health.hp * 100 <= monster.health.base_max_hp * ENRAGE_HEALTH_PCT
         if weak and not brain.enraged:
@@ -86,10 +87,6 @@ class TrollKingBehaviour(BaseBehaviour):
         position.move_to(*path[0])
         return True
 
-    @staticmethod
-    def _winding_up(world: World, monster: Entity) -> bool:
-        return any(z.effect_key == SLAM_ZONE and z.owner_eid == monster.eid for z in world.zones)
-
     def _try_slam(self, world: World, monster: Entity, events: list[BaseEvent]) -> bool:
         position, target = monster.position, world.player.position
         if SLAM_KEY in monster.status.buffs or position.distance_to(target) != 1:
@@ -97,7 +94,14 @@ class TrollKingBehaviour(BaseBehaviour):
         direction = (target.x - position.x, target.y - position.y)
         tiles = fan_tiles(position.point, direction)
         self._zones.create(
-            world, monster, SLAM_ZONE, tiles, SLAM_TURNS, events, color=SLAM_COLOR
+            world,
+            monster,
+            SLAM_ZONE,
+            tiles,
+            SLAM_TURNS,
+            events,
+            power=SLAM_PCT,
+            color=SLAM_COLOR,
         )
         monster.status.buffs[SLAM_KEY] = SLAM_COOLDOWN
         world.log(f"{monster.name} raises his club!", heard=True)

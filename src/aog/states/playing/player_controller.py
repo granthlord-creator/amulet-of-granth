@@ -116,6 +116,10 @@ class PlayerController:
             reason = abilities.unavailable(self.world, self.world.player, slot_id)
             if reason is not None:
                 self.flash(reason, GREY)
+            elif abilities.get(slot_id).targeted:
+                self.inventory_open = False
+                self.release_keys()
+                self.aim.begin_ability(slot_id)
             else:
                 self.act(UseAbilityCommand(slot_id))
         elif slot_id == "rewind":

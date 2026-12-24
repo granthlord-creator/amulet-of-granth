@@ -15,6 +15,8 @@ Description:
 
 from __future__ import annotations
 
+from dataclasses import astuple
+
 from aog.components.champion_component import ChampionComponent
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
@@ -76,6 +78,10 @@ class WorldFingerprint:
             brain.flanked,
             brain.provoked,
             brain.enraged,
+            brain.flutter,
+            brain.last_health,
+            brain.fallen_kind,
+            e.monster.kind,
             e.monster.carried,
             WorldFingerprint._champion(e.monster.champion),
             pastime.kind,
@@ -117,6 +123,8 @@ class WorldFingerprint:
                 tuple(sorted(e.progression.stats.items())),
                 tuple(sorted(e.equipment.slots.items())),
                 tuple(e.inventory.cells),
+                tuple(sorted(e.equipment.spare.items())),
+                astuple(e.craft) if e.craft is not None else (),
             )
         return (
             e.position.point,
@@ -133,6 +141,8 @@ class WorldFingerprint:
             e.health.leech,
             e.awareness.last_seen,
             e.awareness.suspicion,
+            e.awareness.lost_turns,
+            status.poison_trail,
             WorldFingerprint._brain(e),
             tuple(sorted(status.buffs.items())),
             tuple(sorted((k, tuple(v)) for k, v in status.dots.items())),

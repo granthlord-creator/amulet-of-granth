@@ -20,7 +20,16 @@ import pygame
 from aog.content.constants import SLOTS
 from aog.ecs.entity import Entity
 from aog.ui.inventory.cell_ref import CellRef
-from aog.ui.inventory.constants import BAG_COLS, BAG_ORIGIN, CELL, CELL_GAP, SLOT, SLOT_POS
+from aog.ui.inventory.constants import (
+    BAG_COLS,
+    BAG_ORIGIN,
+    CELL,
+    CELL_GAP,
+    SLOT,
+    SLOT_POS,
+    SPARE_HANDS,
+    SPARE_POS,
+)
 
 
 class InventoryLayout:
@@ -39,10 +48,11 @@ class InventoryLayout:
 
     @staticmethod
     def slot_rect(slot: str) -> pygame.Rect:
-        return pygame.Rect(*SLOT_POS[slot], SLOT, SLOT)
+        place = SLOT_POS[slot] if slot in SLOT_POS else SPARE_POS[slot]
+        return pygame.Rect(*place, SLOT, SLOT)
 
     def hit(self, pos: tuple[int, int]) -> CellRef | None:
-        for slot in SLOTS:
+        for slot in (*SLOTS, *SPARE_POS):
             if self.slot_rect(slot).collidepoint(pos):
                 return CellRef.worn(slot)
         for index in range(self.bag_size):
@@ -56,4 +66,6 @@ class InventoryLayout:
             return None
         if ref.is_bag:
             return player.inventory.cells[ref.bag_index]
+        if ref.slot in SPARE_HANDS:
+            return player.equipment.spare.get(SPARE_HANDS[ref.slot])
         return player.equipment.get(ref.slot)

@@ -30,7 +30,6 @@ from aog.systems.fov_system import FovSystem
 from aog.systems.noise_system import NoiseSystem
 from aog.systems.spells.constants import (
     ARROW_STYLE,
-    MONSTER_SCALE_PER_FLOOR,
     SCALE_BASE,
     SCHOOL_ELEMENTS,
 )
@@ -52,10 +51,10 @@ class SpellHarm:
         self.stats = stats
         self.fov = fov
 
-    def scale(self, world: World, caster: Entity) -> int:
+    def scale(self, caster: Entity) -> int:
         if caster.is_player and caster.progression is not None:
             return self.stats.ability_pct(caster)
-        return SCALE_BASE + MONSTER_SCALE_PER_FLOOR * max(0, world.floor - 1)
+        return SCALE_BASE
 
     @staticmethod
     def enemies(world: World, caster: Entity) -> list[Entity]:
@@ -78,7 +77,7 @@ class SpellHarm:
             world.log(f"{spell} hits the {victim.name} for {dealt}.", heard=True)
         else:
             amount += ChampionRules.spell_might(caster)
-            if not loud and self._shield_stops(ctx, victim):
+            if not loud and self._arrow_stopped(ctx, victim, amount):
                 return 0
             amount, who = self._resisted(ctx, victim, amount), EchoRules.victim(victim)
             spell = f"The {caster.name}'s {ctx.template.name}"
@@ -101,6 +100,15 @@ class SpellHarm:
             return DefenseRules.hit(amount, self.stats.derive(victim).defense)
         element = SCHOOL_ELEMENTS.get(ctx.template.schools[0], "")
         return IncomingHitRules.resist_element(amount, element, self.stats.derive(victim))
+
+    def _arrow_stopped(self, ctx: SpellContext, victim: Entity, amount: int) -> bool:
+        """A Monk sends the arrow back, and a shield may catch it."""
+        if not victim.is_player:
+            return False
+        flow = self.combat.flow
+        if flow.turn_arrow(ctx.world, ctx.caster, victim, amount, ctx.events):
+            return True
+        return self._shield_stops(ctx, victim)
 
     def _shield_stops(self, ctx: SpellContext, victim: Entity) -> bool:
         """Whether the hero's shield catches a monster's arrow."""

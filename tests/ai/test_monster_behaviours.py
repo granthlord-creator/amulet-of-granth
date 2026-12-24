@@ -183,28 +183,13 @@ def test_a_call_can_be_stopped(kit, field, how):
     assert not sleeper.awareness.aware and (how == "death" or dog.monster.brain.called)
 
 
-def test_a_stunning_palm_stops_a_call(kit):
-    world = kit.open_field(kit.world(7, "monk"))
+def test_a_shield_bash_stops_a_call(kit):
+    world = kit.open_field(kit.world(7, "warrior"))
     dog = put(kit, world, "dog", 1)
     dog.health.hp = dog.health.base_max_hp = 200
     dog.monster.brain.calling_since = world.time
-    kit.rules.abilities.get("stunning_palm").activate(world, world.player, [])
+    kit.rules.abilities.get("shield_bash").activate(world, world.player, [])
     assert dog.monster.brain.called and not dog.monster.brain.is_calling
-
-
-def test_vanishing_makes_a_dog_warn_again(kit):
-    world = kit.open_field(kit.world(7, "rogue"))
-    dog = put(kit, world, "dog", 3)
-    put(kit, world, "skeleton", 9, aware=False)
-    kit.perform(world, "wait")
-    assert dog.monster.brain.is_calling
-    kit.rules.abilities.get("vanish").activate(world, world.player, [])
-    assert not dog.monster.brain.is_calling and not dog.monster.brain.called
-    world.player.status.buffs.clear()
-    dog.awareness.notice(world.player.position.point)
-    events = kit.perform(world, "wait")
-    assert any(isinstance(e, MonsterCallingEvent) for e in events)
-    assert not any(isinstance(e, MonsterCalledEvent) for e in events)
 
 
 def test_taking_the_stairs_drops_a_call(kit):
@@ -228,7 +213,7 @@ def test_every_turn_with_behaviours_rewinds_exactly(kit, seed):
     timeline = ArenaTimelineFactory(kit.rules).create(seed, CharacterChoice("rogue"))
     px, py = timeline.world.player.position.point
     for i, kind in enumerate(("dog", "goblin_archer", "goblin", "deathadder", "skeleton")):
-        assert kit.step(timeline, "debug_spawn", kind, px + 3, py - 2 + i, 1) is not None
+        assert kit.step(timeline, "debug_spawn", kind, px + 3, py - 2 + i) is not None
     timeline.world.monsters()[2].health.hp = 1
     for _ in range(20):
         if not timeline.world.player.alive:

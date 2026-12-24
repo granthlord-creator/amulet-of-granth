@@ -9,9 +9,9 @@
   {"kinds": [], "lines": ["Did we do this yesterday?", "We do this every day.", "Then who is winning?", "Whoever is not you."]},
   {"kinds": [], "lines": ["Someone should guard the stairs.", "Someone should.", "I meant you.", "I know what you meant."]},
   {"kinds": [], "lines": ["I heard a hero is coming.", "Another one?", "This one is supposed to be sneaky.", "Then how did you hear them?"]},
-  {"kinds": ["orc", "orc_drummer", "orc_chainman"], "lines": ["Drum quieter.", "It's a drum.", "Then drum less.", "That's called standing."]},
-  {"kinds": ["orc", "orc_drummer", "orc_chainman"], "lines": ["I carried the troll's lunch.", "Where is it?", "It ate the lunch.", "And the basket?", "And the basket."]},
-  {"kinds": ["orc", "orc_drummer", "orc_chainman"], "lines": ["You snore.", "Orcs don't snore.", "The goblins moved out.", "...Good."]},
+  {"kinds": ["orc", "orc_drummer", "orc_chainman", "orc_reaver"], "lines": ["Drum quieter.", "It's a drum.", "Then drum less.", "That's called standing."]},
+  {"kinds": ["orc", "orc_drummer", "orc_chainman", "orc_reaver"], "lines": ["I carried the troll's lunch.", "Where is it?", "It ate the lunch.", "And the basket?", "And the basket."]},
+  {"kinds": ["orc", "orc_drummer", "orc_chainman", "orc_reaver"], "lines": ["You snore.", "Orcs don't snore.", "The goblins moved out.", "...Good."]},
   {"kinds": ["goblin", "goblin_archer", "goblin_shieldbearer", "goblin_pickpocket", "goblin_bomber", "goblin_shaman"], "lines": ["Give me back my spoon.", "What spoon?", "The one in your hand.", "This is my hand's spoon now."]},
   {"kinds": ["goblin", "goblin_archer", "goblin_shieldbearer", "goblin_pickpocket", "goblin_bomber", "goblin_shaman"], "lines": ["How long is this fuse?", "Longer than the last one.", "What happened to the last one?", "Who, you mean."]},
   {"kinds": ["goblin", "goblin_archer", "goblin_shieldbearer", "goblin_pickpocket", "goblin_bomber", "goblin_shaman"], "lines": ["The spirits say it won't hurt.", "It hurts.", "The spirits are sorry."]}

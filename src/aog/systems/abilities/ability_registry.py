@@ -1,70 +1,83 @@
 """
 Classes or Structs:
-    AbilityRegistry: Lookup from ability key to its Strategy, plus the shared usage rules.
+    AbilityRegistry: Owns every ability and charges their shared prices.
 
 Purpose:
-    This module lists every class and racial ability in the game.
-    Commands, the hotbar and the controller all ask it which abilities a player has.
-    It also answers why an ability cannot be used, so the interface can say so.
+    This module is the one place that knows all class abilities.
+    It answers which abilities a hero has, whether one is ready and what it costs.
+    Commands, the hotbar and the Echo all ask it, so they can never disagree.
 
 Description:
-    AbilityRegistry builds each BaseAbility with its systems, and buff abilities from data.
-    The for_player method reads the race and class through ModifierSystem, in hotbar order.
-    Unavailable checks cooldowns, uses per floor and blood costs before the ability's own check.
+    AbilityRegistry is a Registry of BaseAbility Strategies that receive their systems here.
+    A class lists keys, and an ability may hand its button to a variant that fits the gear.
+    The recharge follows AbilityPace, and health paid for power is owed through BloodDebt.
 """
 
 from __future__ import annotations
 
 from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
+from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.abilities.aegis_ability import AegisAbility
 from aog.systems.abilities.base_ability import BaseAbility
-from aog.systems.abilities.blood_bolt_ability import BloodBoltAbility
+from aog.systems.abilities.base_targeted_ability import BaseTargetedAbility
+from aog.systems.abilities.blood_call_ability import BloodCallAbility
+from aog.systems.abilities.blood_curse_ability import BloodCurseAbility
+from aog.systems.abilities.blood_harvest_ability import BloodHarvestAbility
 from aog.systems.abilities.bomb_ability import BombAbility
-from aog.systems.abilities.charge_ability import ChargeAbility
+from aog.systems.abilities.brace_ability import BraceAbility
 from aog.systems.abilities.cleave_ability import CleaveAbility
 from aog.systems.abilities.distill_ability import DistillAbility
-from aog.systems.abilities.flurry_ability import FlurryAbility
-from aog.systems.abilities.hellfire_ability import HellfireAbility
-from aog.systems.abilities.hex_ability import HexAbility
-from aog.systems.abilities.rally_ability import RallyAbility
+from aog.systems.abilities.holy_ground_ability import HolyGroundAbility
+from aog.systems.abilities.kunai_ability import KunaiAbility
 from aog.systems.abilities.self_buff_ability import SelfBuffAbility
 from aog.systems.abilities.self_buff_specs import SELF_BUFF_SPECS
-from aog.systems.abilities.shadowstep_ability import ShadowstepAbility
-from aog.systems.abilities.smite_ability import SmiteAbility
-from aog.systems.abilities.stunning_palm_ability import StunningPalmAbility
-from aog.systems.abilities.vanish_ability import VanishAbility
-from aog.systems.abilities.war_cry_ability import WarCryAbility
+from aog.systems.abilities.shield_bash_ability import ShieldBashAbility
+from aog.systems.abilities.switch_ability import SwitchAbility
+from aog.systems.abilities.throw_ability import ThrowAbility
 from aog.systems.combat_system import CombatSystem
+from aog.systems.crafts.ability_pace import AbilityPace
+from aog.systems.crafts.blood_debt import BloodDebt
+from aog.systems.crafts.brew_rules import BrewRules
+from aog.systems.crafts.weapon_sets import WeaponSets
 from aog.systems.fov_system import FovSystem
+from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.stats_system import StatsSystem
-
-FLOOR_USE_PREFIX = "uses:"
+from aog.systems.targeting.target_preview import TargetPreview
+from aog.systems.traits.oath_rules import OathRules
+from aog.systems.zones.zone_system import ZoneSystem
 
 
 class AbilityRegistry:
     def __init__(
-        self, content: ContentRegistry, combat: CombatSystem, stats: StatsSystem, fov: FovSystem
+        self,
+        content: ContentRegistry,
+        combat: CombatSystem,
+        stats: StatsSystem,
+        fov: FovSystem,
+        zones: ZoneSystem,
+        projectiles: ProjectileSystem,
+        sets: WeaponSets,
+        brews: BrewRules,
+        oath: OathRules,
     ) -> None:
         self._stats = stats
         abilities: list[BaseAbility] = [
-            CleaveAbility(combat, stats),
-            ShadowstepAbility(fov),
-            WarCryAbility(stats),
-            SmiteAbility(combat, stats),
+            CleaveAbility(content, combat, stats),
+            ShieldBashAbility(combat, stats),
+            BraceAbility(content, stats),
+            SwitchAbility(sets),
+            HolyGroundAbility(stats, zones, oath),
             AegisAbility(stats),
-            FlurryAbility(combat, stats),
-            StunningPalmAbility(combat, stats),
-            BombAbility(combat, stats),
+            BloodCallAbility(stats),
+            KunaiAbility(stats, projectiles),
+            ThrowAbility(combat, stats, fov),
+            BombAbility(content, combat, stats, brews),
             DistillAbility(content, stats),
-            BloodBoltAbility(combat, stats),
-            HexAbility(stats),
-            RallyAbility(combat, stats),
-            VanishAbility(stats),
-            ChargeAbility(combat, fov, stats),
-            HellfireAbility(combat, stats),
+            BloodCurseAbility(stats),
+            BloodHarvestAbility(combat, stats),
         ]
         abilities += [SelfBuffAbility(spec, stats) for spec in SELF_BUFF_SPECS]
         self._by_key = {a.key: a for a in abilities}
@@ -77,7 +90,12 @@ class AbilityRegistry:
         return tuple(self._by_key)
 
     def for_player(self, player: Entity) -> tuple[str, ...]:
-        return tuple(k for k in self._stats.modifiers.ability_keys(player) if k in self._by_key)
+        keys = self._stats.modifiers.ability_keys(player)
+        return tuple(self._by_key[k].variant(player) for k in keys if k in self._by_key)
+
+    def pace(self, player: Entity, ability: BaseAbility) -> int:
+        """Turns this hero needs before the ability is ready again."""
+        return AbilityPace.turns(self._stats.modifiers.of(player), ability.cooldown)
 
     def blood_cost(self, player: Entity, ability: BaseAbility) -> int:
         if not ability.hp_cost_pct:
@@ -86,29 +104,41 @@ class AbilityRegistry:
         cost = stats.max_hp * ability.hp_cost_pct * stats.mods.pct(mk.BLOOD_COST_PCT) / 100
         return max(1, round(cost))
 
-    @staticmethod
-    def uses_left(world: World, ability: BaseAbility) -> int:
-        used = world.floor_counters.get(FLOOR_USE_PREFIX + ability.key, 0)
-        return max(0, ability.per_floor - used)
-
-    def unavailable(self, world: World, player: Entity, key: str) -> str | None:
+    def unavailable(
+        self, world: World, player: Entity, key: str, tile: Point | None = None
+    ) -> str | None:
         ability = self.get(key)
         if ability is None or key not in self.for_player(player):
             return "Unknown ability"
         if world.cooldowns.get(key, 0) > 0:
             return "Not ready"
-        if ability.per_floor and self.uses_left(world, ability) <= 0:
-            return "Used up on this floor"
         if ability.hp_cost_pct and player.health.hp <= self.blood_cost(player, ability):
             return "Not enough blood"
-        return ability.unavailable(world, player)
+        reason = ability.unavailable(world, player)
+        if reason is not None or tile is None or not isinstance(ability, BaseTargetedAbility):
+            return reason
+        preview = ability.preview(world, player, tile)
+        return None if preview.valid else preview.reason
+
+    def preview(self, world: World, player: Entity, key: str, tile: Point) -> TargetPreview:
+        """TargetingProviderProtocol: what aiming the ability at this tile would do."""
+        ability = self.get(key)
+        if not isinstance(ability, BaseTargetedAbility):
+            return TargetPreview(reason="Unknown ability")
+        reason = self.unavailable(world, player, key)
+        preview = ability.preview(world, player, tile)
+        return preview if reason is None else TargetPreview(reason=reason)
+
+    def auto_tile(self, world: World, player: Entity, key: str) -> Point | None:
+        ability = self.get(key)
+        if not isinstance(ability, BaseTargetedAbility):
+            return None
+        return ability.auto_tile(world, player)
 
     def spend(self, world: World, player: Entity, ability: BaseAbility) -> int:
         """Pay the shared costs of an ability and return the blood spent."""
-        world.cooldowns[ability.key] = ability.cooldown
-        if ability.per_floor:
-            counter = FLOOR_USE_PREFIX + ability.key
-            world.floor_counters[counter] = world.floor_counters.get(counter, 0) + 1
+        world.cooldowns[ability.key] = self.pace(player, ability)
         cost = self.blood_cost(player, ability)
         player.health.hp -= cost
+        BloodDebt.owe(player, cost)
         return cost

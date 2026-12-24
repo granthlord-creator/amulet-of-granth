@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 
 from aog.components.awareness_component import AwarenessComponent
 from aog.components.combat_stats_component import CombatStatsComponent
+from aog.components.craft_component import CraftComponent
 from aog.components.energy_component import EnergyComponent
 from aog.components.equipment_component import EquipmentComponent
 from aog.components.health_component import HealthComponent
@@ -49,6 +50,7 @@ class Entity:
     inventory: InventoryComponent | None = None
     spellbook: SpellbookComponent | None = None
     mana: ManaComponent | None = None
+    craft: CraftComponent | None = None
 
     @property
     def is_player(self) -> bool:

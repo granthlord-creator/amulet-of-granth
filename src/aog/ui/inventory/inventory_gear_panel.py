@@ -24,7 +24,7 @@ from aog.systems.constants import BASE_CRIT_MULT
 from aog.ui.character_summary_panel import CharacterSummaryPanel
 from aog.ui.hud_state import HudState
 from aog.ui.inventory.cell_ref import CellRef
-from aog.ui.inventory.constants import FIG_CENTER, FIG_SIZE
+from aog.ui.inventory.constants import FIG_CENTER, FIG_SIZE, SPARE_HANDS
 from aog.ui.inventory.inventory_cell_painter import InventoryCellPainter
 from aog.ui.inventory.inventory_controller import InventoryController
 from aog.ui.theme import UiTheme
@@ -44,6 +44,7 @@ LEFT, WIDTH = 44, 348
 LEVEL_TOP = 424
 PORTRAIT = pygame.Rect(130, 156, 184, 164)
 SHORT_NAMES = {"hand1": "Main", "hand2": "Off", "amulet": "Neck", "gloves": "Hands"}
+SHORT_NAMES |= {"spare1": "Main 2", "spare2": "Off 2"}
 
 
 class InventoryGearPanel:
@@ -82,17 +83,19 @@ class InventoryGearPanel:
     ) -> None:
         world, rules = hud.world, hud.rules
         drag_key = controller.item_at(controller.press) if controller.dragging else None
-        for slot in SLOTS:
+        spare = tuple(SPARE_HANDS) if rules.sets.allowed(world.player) else ()
+        for slot in (*SLOTS, *spare):
             rect = controller.layout.slot_rect(slot)
-            key = world.player.equipment.get(slot)
-            valid = drag_key is not None and slot in rules.content.item(drag_key).slots
+            key = controller.item_at(CellRef.worn(slot))
+            hand = SPARE_HANDS.get(slot, slot)
+            valid = drag_key is not None and hand in rules.content.item(drag_key).slots
             hidden = controller.dragging and controller.press == CellRef.worn(slot)
             hover = bool(rect.collidepoint(mouse))
             self._cells.paint(
                 screen, world, rules, rect, key, hidden, GAIN if valid else None, hover
             )
             if not key:
-                label = SHORT_NAMES.get(slot, SLOT_NAMES[slot])
+                label = SHORT_NAMES.get(slot) or SLOT_NAMES[slot]
                 self._theme.text.draw(
                     screen, label, (rect.centerx, rect.centery - 7), FAINT, center=True
                 )

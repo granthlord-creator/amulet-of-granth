@@ -89,6 +89,6 @@ def test_full_hotbar_refuses_memorizing(kit):
 
 
 def test_caster_classes_start_with_spells(kit):
-    assert book(kit.timeline(1, "blood_warlock")).known == ["sanguine_siphon", "hemorrhage"]
+    assert book(kit.timeline(1, "blood_warlock")).known == ["blood_bolt"]
     assert book(kit.timeline(1, "alchemist")).known == ["venom_bolt"]
     assert book(kit.timeline(1, "warrior")).known == []

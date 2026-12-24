@@ -27,6 +27,7 @@ from aog.ui.inventory.inventory_cell_painter import InventoryCellPainter
 from aog.ui.inventory.inventory_controller import InventoryController
 from aog.ui.inventory.inventory_gear_panel import PORTRAIT, InventoryGearPanel
 from aog.ui.inventory.inventory_stats_panel import InventoryStatsPanel
+from aog.ui.inventory.pour_menu import PourMenu
 from aog.ui.item_describer import ItemDescriber
 from aog.ui.theme import UiTheme
 from aog.ui.theme.close_button import CloseButton
@@ -89,6 +90,9 @@ class InventoryView:
             if key:
                 icon = self._icons.icon(world, key, ICON_SIZE)
                 screen.blit(icon, icon.get_rect(center=mouse))
+            return
+        if controller.menu_for is not None:
+            PourMenu.draw(screen, self._theme, controller.menu_for, mouse)
             return
         perk = self._bag.perks.perk_at(mouse)
         if perk is not None:

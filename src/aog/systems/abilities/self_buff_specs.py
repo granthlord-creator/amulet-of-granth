@@ -1,16 +1,16 @@
 """
 Classes or Structs:
-    None
+    None (constants for self-buff abilities).
 
 Purpose:
-    This module lists every buff ability in the game as data.
-    Class abilities such as Rage and racial ones such as Mist Form live side by side here.
-    Tuning a cooldown or a duration only needs a change in this table.
+    This module lists the abilities that only give the hero a temporary effect.
+    Each entry is a small record, so adding one needs no new class.
+    What the effect does is decided by the rules that read the buff.
 
 Description:
-    SELF_BUFF_SPECS is a tuple of frozen SelfBuffSpec records.
-    AbilityRegistry wraps each one in a SelfBuffAbility when the rules are built.
-    Buff effects are applied elsewhere by the systems that read player buffs.
+    SELF_BUFF_SPECS is a tuple of SelfBuffSpec records in no special order.
+    AbilityRegistry turns each record into a SelfBuffAbility.
+    Turns come from BUFFS, so the texts and the rules never disagree.
 """
 
 from __future__ import annotations
@@ -19,98 +19,39 @@ from aog.systems.abilities.self_buff_spec import SelfBuffSpec
 
 SELF_BUFF_SPECS: tuple[SelfBuffSpec, ...] = (
     SelfBuffSpec(
-        "brace",
-        "Brace",
-        "Brace: take 40% less damage for 5 turns",
-        "brace",
-        "You set your feet and brace.",
-        "BR",
-        (190, 190, 210),
-        cooldown=20,
-    ),
-    SelfBuffSpec(
-        "rage",
-        "Rage",
-        "Rage: +50% damage, -9 defense, no scrolls or regeneration",
-        "rage",
-        "You fly into a rage!",
-        "RG",
+        "rampage",
+        "Rampage",
+        "Double Fury, and kills give free moves.",
+        "Rampage: for 10 turns Fury counts double and every kill makes your next step or attack "
+        "free, but you have 9 less Defense and can't read scrolls",
+        "rampage",
+        "You go on a rampage!",
+        "RA",
         (230, 70, 50),
         cooldown=30,
     ),
     SelfBuffSpec(
         "poisoned_blade",
         "Poisoned Blade",
-        "Poisoned Blade: your hits poison for 12 turns",
+        "Next hit poisons; steps make it worse.",
+        "Poisoned Blade: your next melee hit poisons for 12 turns, "
+        "and the poison hurts again with every step the enemy takes",
         "poisoned_blade",
-        "You coat your blades in poison.",
+        "You coat your blade in poison.",
         "PB",
         (120, 220, 90),
-        cooldown=25,
+        cooldown=15,
     ),
     SelfBuffSpec(
-        "elven_grace",
-        "Elven Grace",
-        "Elven Grace: +20% dodge for 8 turns",
-        "elven_grace",
-        "You move with elven grace.",
-        "EG",
-        (180, 240, 200),
-        cooldown=30,
-    ),
-    SelfBuffSpec(
-        "iron_will",
-        "Iron Will",
-        "Iron Will: +12 defense and no poison for 10 turns",
-        "iron_will",
-        "Your will turns to iron.",
-        "IW",
-        (170, 170, 190),
-        cooldown=30,
-        cleanse=True,
-    ),
-    SelfBuffSpec(
-        "bloodlust",
-        "Bloodlust",
-        "Bloodlust: +25% damage for 12 turns, each kill adds 3 more",
-        "bloodlust",
-        "You thirst for blood!",
-        "BL",
-        (200, 40, 40),
-        cooldown=30,
-    ),
-    SelfBuffSpec(
-        "mist_form",
-        "Mist Form",
-        "Mist Form: nothing can hit you for 3 turns",
-        "mist",
-        "Your body dissolves into mist.",
-        "MF",
-        (200, 200, 230),
-        cooldown=35,
-    ),
-    SelfBuffSpec(
-        "statue_form",
-        "Statue Form",
-        "Statue Form: untouchable stone for 3 turns, can't act",
-        "statue",
-        "You turn to stone.",
-        "SF",
-        (150, 150, 160),
-        cooldown=30,
-        time_turns=3,
-        cleanse=True,
-        channelled=True,
-    ),
-    SelfBuffSpec(
-        "borrowed_moment",
-        "Borrowed Moment",
-        "Borrowed Moment: haste for 8 turns, once per floor",
-        "haste",
-        "You borrow a moment from tomorrow.",
-        "BM",
-        (120, 210, 255),
-        per_floor=1,
-        turns=8,
+        "flowing_water",
+        "Flowing Water",
+        "Turn attacks back for 3 turns.",
+        "Flowing Water: for 3 turns, the first attack against you each turn "
+        "hits another enemy or flies back",
+        "flowing_water",
+        "You move like water.",
+        "FW",
+        (110, 190, 235),
+        cooldown=15,
     ),
 )

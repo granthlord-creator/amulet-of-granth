@@ -27,7 +27,6 @@ class RaceTemplate:
     blurb: str
     stats: dict[str, int]
     mods: dict[str, int]
-    ability: str
     skin: Color
     pros: tuple[str, ...]
     cons: tuple[str, ...]

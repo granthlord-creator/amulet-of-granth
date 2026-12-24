@@ -52,7 +52,8 @@ class GearForge:
         fixed = dict(base.fixed)
         if base.kind == "weapon":
             fixed["attack_time"] = round(fixed["attack_time"] * material.swing_pct / 100)
-        noise = HEAVY_STEALTH_PENALTY * material.noise_pct // 100 if fixed.get("heavy") else 0
+        loud = fixed.pop("noisy", False) or fixed.get("heavy", False)
+        noise = HEAVY_STEALTH_PENALTY * material.noise_pct // 100 if loud else 0
         return ItemTemplate(
             key=f"{material.key}_{base.key}",
             name=f"{material.name} {base.name}",

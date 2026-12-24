@@ -25,13 +25,14 @@ class AwarenessComponent:
     aware: bool = False
     last_seen: Point | None = None
     suspicion: int = 0
+    lost_turns: int = 0
 
     def notice(self, point: Point) -> None:
         self.aware = True
         self.last_seen = point
-        self.suspicion = 0
+        self.suspicion = self.lost_turns = 0
 
     def forget(self) -> None:
         self.aware = False
         self.last_seen = None
-        self.suspicion = 0
+        self.suspicion = self.lost_turns = 0

@@ -64,7 +64,7 @@ class DungeonFactory:
             built[number] = floor_state
             if spec.boss:
                 throne = game_map.monster_spots[0]
-                floor_state.monsters.append(self._monsters.create(spec.boss, number, throne, 1))
+                floor_state.monsters.append(self._monsters.create(spec.boss, throne, 1))
                 continue
             groups = self._populator.populate(
                 floor_state,

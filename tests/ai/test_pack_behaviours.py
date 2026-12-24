@@ -208,7 +208,7 @@ def test_a_mixed_fight_rewinds_exactly(kit, seed):
     px, py = timeline.world.player.position.point
     kinds = ("goblin_shieldbearer", "goblin_archer", "orc", "orc_drummer", "troll")
     for i, kind in enumerate((*kinds, "goblin_pickpocket")):
-        assert kit.step(timeline, "debug_spawn", kind, px + 3 + i % 2, py - 3 + i, 1) is not None
+        assert kit.step(timeline, "debug_spawn", kind, px + 3 + i % 2, py - 3 + i) is not None
     for _ in range(20):
         timeline.sand = 3
         before = WorldFingerprint.of(timeline.world)

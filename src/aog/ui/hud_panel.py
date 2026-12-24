@@ -19,6 +19,7 @@ import math
 
 import pygame
 
+from aog.content import modifier_keys as mk
 from aog.ui.constants import VITALS_PLATE
 from aog.ui.hud_state import HudState
 from aog.ui.sand_gauge import SandGauge
@@ -39,6 +40,7 @@ from aog.ui.theme.constants import (
 LOW_HEALTH = 0.3
 PULSE_SPEED = 7.0
 FORESEEN_LOSS = (150, 120, 160)
+BLOOD_OWED = (128, 34, 52)
 
 
 class HudPanel:
@@ -56,7 +58,20 @@ class HudPanel:
         self._sand.draw(screen, (x + label + 12, y), hud.sand, hud.max_sand, hud.clock)
         self.chips.draw(screen, hud)
 
+    def _draw_debt(self, screen: pygame.Surface, hud: HudState) -> None:
+        """Blood magic has no mana, so its line tells what the hero owes instead."""
+        craft = hud.world.player.craft
+        owed = craft.debt if craft is not None else 0
+        place = (VITALS_PLATE.x + 10, VITALS_PLATE.y + 42)
+        self._theme.icons.draw(screen, "drop", LOSS if owed else MUTED, place)
+        label = f"Blood owed: {owed} HP, {craft.debt_turns} turns" if owed else "No blood owed"
+        spot = (VITALS_PLATE.x + 42, VITALS_PLATE.y + 46)
+        self._theme.text.draw(screen, label, spot, BODY if owed else MUTED)
+
     def _draw_mana(self, screen: pygame.Surface, hud: HudState) -> None:
+        if hud.rules.modifiers.of(hud.world.player).has(mk.BLOOD_MAGIC):
+            self._draw_debt(screen, hud)
+            return
         now = hud.rules.mana.current(hud.world.player)
         most = hud.rules.mana.max_mana(hud.world.player)
         color = MANA_TEXT if now else MUTED
@@ -77,6 +92,11 @@ class HudPanel:
         )
         tube = pygame.Rect(VITALS_PLATE.x + 42, VITALS_PLATE.y + 14, 280, 20)
         self._theme.frames.bar(screen, tube, health / most, LOSS if beat else BLOOD, BLOOD_DARK)
+        craft = hud.world.player.craft
+        if craft is not None and craft.debt:
+            left = tube.x + int(tube.w * health / most) // 2 * 2
+            right = tube.x + int(tube.w * min(most, health + craft.debt) / most) // 2 * 2
+            screen.fill(BLOOD_OWED, (left, tube.y, right - left, tube.h))
         if hud.preview is not None and hud.preview.frames:
             later = max(0, hud.preview.frames[-1].player_hp)
             if later < health:

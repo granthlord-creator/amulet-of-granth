@@ -34,3 +34,4 @@ class PlayerClassTemplate:
     pros: tuple[str, ...] = ()
     cons: tuple[str, ...] = ()
     spells: tuple[str, ...] = ()
+    spare: dict[str, str] = field(default_factory=dict)
