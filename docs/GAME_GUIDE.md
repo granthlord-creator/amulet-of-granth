@@ -44,7 +44,7 @@ Click an explored spot on the minimap or the large map to walk there. Every auto
 
 The **Sort** button in the bag groups gear, potions, scrolls and tomes, and takes no time. Point at gear on the floor to compare it with what you wear. Rest the mouse on a description to have words like Bleed or Backstab explained.
 
-The settings also hold three volumes, the animation speed, screen shake and large text. During a run they offer **auto-pickup** for potions, scrolls, tomes, ammunition and gear. Picking up still costs its normal turn, so it waits while an enemy is in view, and it skips things you dropped yourself.
+The settings also hold three volumes, the animation speed, the lighting, screen shake and large text. Lighting can be Full, Steady (no flicker or flashes) or Off (the plain picture, which is also the fastest). During a run they offer **auto-pickup** for potions, scrolls, tomes, ammunition and gear. Picking up still costs its normal turn, so it waits while an enemy is in view, and it skips things you dropped yourself.
 
 ## 3. Turns and speed
 
@@ -729,6 +729,8 @@ Chance of each monster type when a floor is filled:
 **Level styles:** more than half of all floors are mosaics of several regions: caves, chambers, pillar halls, ruins, cells, rings and small maze courts. The rest use a classic layout with 2 to 4 patches of other terrain. Every floor also gets 2 to 5 extra links, so there is usually more than one way round.
 
 **Music:** it grows darker in four stages as you near a biome's last floor. In the Ashen Halls the stages are floors 1-3, 4-6, 7-9 and 10.
+
+**Light:** torches, embers, stairs and spells light the halls, and every floor is a little darker and redder than the one above it. Light is only decoration. It does not change what you see, your Stealth or what monsters notice.
 
 ## 16. Items
 

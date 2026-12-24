@@ -20,8 +20,16 @@ import math
 from aog.core.event_bus import EventBus
 from aog.core.types import Color
 from aog.ecs.entity import Entity
-from aog.effects.constants import CLEAVE_COLOR, DEATH_SPARK, PLAYER_BLOOD, SPARK
+from aog.effects.constants import (
+    CLEAVE_COLOR,
+    CRIT_FLASH,
+    DEATH_FLASH,
+    DEATH_SPARK,
+    PLAYER_BLOOD,
+    SPARK,
+)
 from aog.effects.feedback_context import FeedbackContext
+from aog.effects.particle_styles import MAGIC, SMOKE, SPARK_STREAK
 from aog.events.attack_hit_event import AttackHitEvent
 from aog.events.attack_missed_event import AttackMissedEvent
 from aog.events.cleave_swung_event import CleaveSwungEvent
@@ -70,7 +78,7 @@ class CombatFeedback:
             dx,
             dy,
         )
-        fx.burst(cx, cy, SPARK, 4, 300, dx, dy, size=2, life=0.15)
+        fx.burst(cx, cy, SPARK, 5, 320, dx, dy, size=2, life=0.18, style=SPARK_STREAK)
         color = RED if defender.is_player else (GOLD if event.crit else WHITE)
         label = f"{event.damage}!" if event.crit else str(event.damage)
         if defender.is_echo:
@@ -78,8 +86,10 @@ class CombatFeedback:
         if not event.damage:
             label, color = "absorbed", CYAN
         fx.text(cx + fx.rng.uniform(-6, 6), cy - 14, label, color, 48 if event.crit else 34)
+        if event.crit:
+            fx.flash(cx, cy, CRIT_FLASH, 4.0, 0.22)
         if event.elemental:
-            fx.burst(cx, cy, PURPLE, 8, 140, dx, dy, size=2, life=0.4)
+            fx.burst(cx, cy, PURPLE, 8, 140, dx, dy, size=2, life=0.4, style=MAGIC)
             fx.text(cx + 18, cy - 30, f"+{event.elemental}", PURPLE, 22, 0.7)
         if defender.is_echo:
             return
@@ -102,6 +112,8 @@ class CombatFeedback:
         blood = self.blood_of(c.entity(event.eid))
         c.effects.burst(cx, cy, blood, 34, 260, size=4, life=0.8)
         c.effects.burst(cx, cy, DEATH_SPARK, 12, 140, size=2, life=0.5)
+        c.effects.burst(cx, cy, GREY, 6, 40, size=5, life=1.0, style=SMOKE)
+        c.effects.flash(cx, cy, DEATH_FLASH, 3.5, 0.3)
         c.effects.ring(cx, cy, 0.25)
         c.effects.decals[event.eid] = (cx, cy, blood)
         c.impact.add_shake(0.35)

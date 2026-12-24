@@ -92,6 +92,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 - Poison and bleeding, the Deathadder, The Hunter and hunting dogs.
 - Limited sight, stealth, a minimap and warnings for incoming shots.
 - Random loot (better deeper down, sometimes dropped by monsters) plus fixed uniques: the Warden's Horned Helm on floor 5 and the Chronomancer's Hourglass on floor 8.
+- Lighting: torches with wall shadows, glowing spells, drifting ash and soft edges of sight, with a steady mode and an off switch
 - Hit feedback: freeze-frames, screen shake, white flashes, knockback, blood and spark particles, pop-up damage numbers and crits.
 
 ## For developers

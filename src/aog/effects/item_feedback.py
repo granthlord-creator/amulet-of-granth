@@ -16,8 +16,10 @@ Description:
 from __future__ import annotations
 
 from aog.core.event_bus import EventBus
-from aog.effects.constants import PLUS_GLOW, SCROLL_DUST
+from aog.effects.color_math import dimmed
+from aog.effects.constants import FLASH_SHARE, PLUS_GLOW, SCROLL_DUST
 from aog.effects.feedback_context import FeedbackContext
+from aog.effects.particle_styles import ELEMENT_STYLES, MAGIC
 from aog.events.element_proc_triggered_event import ElementProcTriggeredEvent
 from aog.events.gear_enchanted_event import GearEnchantedEvent
 from aog.events.item_equipped_event import ItemEquippedEvent
@@ -69,7 +71,8 @@ class ItemFeedback:
         elements = self._c.source.rules.content.elements
         color = elements[event.enchantment].color if event.enchantment in elements else PLUS_GLOW
         self._c.effects.ring(cx, cy, 0.3)
-        self._c.effects.burst(cx, cy, color, 36, 200, size=3, life=0.8)
+        self._c.effects.burst(cx, cy, color, 36, 200, size=3, life=0.8, style=MAGIC)
+        self._c.effects.flash(cx, cy, dimmed(color, FLASH_SHARE), 5.0, 0.6)
 
     def on_identify(self, event: ItemIdentifiedEvent) -> None:
         cx, cy = self._c.center(event.eid)
@@ -79,7 +82,9 @@ class ItemFeedback:
     def on_proc(self, event: ElementProcTriggeredEvent) -> None:
         cx, cy = self._c.center(event.eid)
         color = self._c.source.rules.content.elements[event.element].color
-        self._c.effects.burst(cx, cy, color, 14, 180, size=2, life=0.5)
+        style = ELEMENT_STYLES.get(event.element, MAGIC)
+        self._c.effects.burst(cx, cy, color, 16, 190, size=3, life=0.6, style=style, spread=8)
+        self._c.effects.flash(cx, cy, dimmed(color, FLASH_SHARE), 3.5, 0.3)
 
     def on_loot(self, event: LootDroppedEvent) -> None:
         cx, cy = Camera.tile_center(event.x, event.y)

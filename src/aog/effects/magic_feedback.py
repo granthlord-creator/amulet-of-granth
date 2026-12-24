@@ -16,8 +16,9 @@ Description:
 from __future__ import annotations
 
 from aog.core.event_bus import EventBus
-from aog.effects.constants import FOG_COLOR
+from aog.effects.constants import FOG_COLOR, LEVEL_FLASH, TELEPORT_FLASH
 from aog.effects.feedback_context import FeedbackContext
+from aog.effects.particle_styles import MAGIC
 from aog.events.entity_teleported_event import EntityTeleportedEvent
 from aog.events.fog_released_event import FogReleasedEvent
 from aog.events.game_won_event import GameWonEvent
@@ -55,17 +56,20 @@ class MagicFeedback:
     def on_teleport(self, event: EntityTeleportedEvent) -> None:
         fx = self._c.effects
         cx, cy = Camera.tile_center(event.from_x, event.from_y)
-        fx.burst(cx, cy, PURPLE, 30, 200, size=3, life=0.6)
+        fx.burst(cx, cy, PURPLE, 30, 200, size=3, life=0.6, style=MAGIC)
+        fx.flash(cx, cy, TELEPORT_FLASH, 4.0, 0.35)
         position = self._c.entity(event.eid).position
         self._c.visuals.place(event.eid, position.x, position.y)
         cx, cy = self._c.center(event.eid)
-        fx.burst(cx, cy, PURPLE, 30, 200, size=3, life=0.6)
+        fx.burst(cx, cy, PURPLE, 30, 200, size=3, life=0.6, style=MAGIC)
         fx.ring(cx, cy, 0.3)
+        fx.flash(cx, cy, TELEPORT_FLASH, 5.0, 0.45)
 
     def on_level(self, event: LevelGainedEvent) -> None:
         cx, cy = self._c.center(event.eid)
         self._c.effects.ring(cx, cy, 0.3)
-        self._c.effects.burst(cx, cy, GOLD, 40, 220, size=3, life=0.9)
+        self._c.effects.burst(cx, cy, GOLD, 40, 220, size=3, life=0.9, style=MAGIC)
+        self._c.effects.flash(cx, cy, LEVEL_FLASH, 8.0, 0.9)
         self._c.banner.show(f"LEVEL {event.level}!", LEVEL_BANNER_TIME)
 
     def on_won(self, event: GameWonEvent) -> None:

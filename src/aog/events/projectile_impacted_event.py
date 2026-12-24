@@ -29,3 +29,4 @@ class ProjectileImpactedEvent(BaseEvent):
     y: int
     target_eid: int
     color: Color
+    spell: str = ""

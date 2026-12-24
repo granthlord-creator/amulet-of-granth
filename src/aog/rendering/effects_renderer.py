@@ -8,7 +8,7 @@ Purpose:
     Floating texts pop in large, settle and fade out.
 
 Description:
-    EffectsRenderer reads the EffectsLayer and draws with the shared FontBook.
+    EffectsRenderer reads the EffectsLayer and leaves the particles to a ParticleRenderer.
     The decals method is called before entities and the overlay method after the fog of war.
     It runs on the main thread like every renderer.
 """
@@ -17,10 +17,12 @@ from __future__ import annotations
 
 import pygame
 
+from aog.ecs.world import World
 from aog.effects.effects_layer import EffectsLayer
 from aog.effects.floating_text import FloatingText
 from aog.rendering.constants import SHADOW
 from aog.rendering.font_book import FontBook
+from aog.rendering.particle_renderer import ParticleRenderer
 from aog.rendering.reading_text import ReadingText
 
 RING_COLOR = (255, 235, 190)
@@ -30,6 +32,7 @@ class EffectsRenderer:
     def __init__(self, fonts: FontBook, reading: ReadingText) -> None:
         self._fonts = fonts
         self._reading = reading
+        self._particles = ParticleRenderer()
 
     @staticmethod
     def draw_decals(screen: pygame.Surface, effects: EffectsLayer, offset: tuple[int, int]) -> None:
@@ -40,7 +43,12 @@ class EffectsRenderer:
             )
 
     def draw_overlay(
-        self, screen: pygame.Surface, effects: EffectsLayer, offset: tuple[int, int]
+        self,
+        screen: pygame.Surface,
+        effects: EffectsLayer,
+        world: World,
+        offset: tuple[int, int],
+        glowing: bool,
     ) -> None:
         ox, oy = offset
         for ring in effects.rings:
@@ -52,11 +60,7 @@ class EffectsRenderer:
                 int(10 + t * 46),
                 max(1, int(6 * (1 - t))),
             )
-        for p in effects.particles.active:
-            a = p.life / p.max_life
-            color = tuple(int(ch * (0.5 + 0.5 * a)) for ch in p.color)
-            size = max(1, int(p.size * (0.4 + 0.6 * a)))
-            screen.fill(color, (p.x + ox - size / 2, p.y + oy - size / 2, size, size))
+        self._particles.draw(screen, effects.particles.active, world, offset, glowing)
         for text in effects.texts:
             self._draw_text(screen, text, ox, oy)
 

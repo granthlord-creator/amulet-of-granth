@@ -33,7 +33,7 @@ from aog.ui.theme.constants import (
 )
 
 WIDTH = 620
-ROW = 32
+ROW = 30
 HEADER = 34
 TOP = 74
 BUTTON_GAP = 12

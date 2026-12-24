@@ -8,9 +8,9 @@ Purpose:
     Smooth gliding between tiles makes travel time readable at a glance.
 
 Description:
-    ProjectileRenderer reads World.projectiles each frame and eases a pixel position per id.
+    ProjectileRenderer reads World.projectiles and takes the gliding positions from a tracker.
     The style field picks the look: arrow, bolt, orb or beam.
-    It runs on the main thread, only reads the world and keeps purely cosmetic state.
+    It runs on the main thread, and only reads the world.
 """
 
 from __future__ import annotations
@@ -22,31 +22,22 @@ import pygame
 from aog.ecs.projectile import Projectile
 from aog.ecs.world import World
 from aog.rendering.camera import Camera
+from aog.rendering.projectile_tracker import ProjectileTracker
 from aog.rendering.sprites.pixel_canvas import shade
 
-GLIDE_RATE = 18.0
 ARROW_LENGTH = 18
 
 
 class ProjectileRenderer:
-    def __init__(self) -> None:
-        self._drawn: dict[int, tuple[float, float]] = {}
-        self._clock = 0.0
-
     def draw(
-        self, screen: pygame.Surface, world: World, offset: tuple[int, int], clock: float
+        self,
+        screen: pygame.Surface,
+        world: World,
+        shots: ProjectileTracker,
+        offset: tuple[int, int],
     ) -> None:
-        dt, self._clock = max(0.0, clock - self._clock), clock
-        live = {p.pid for p in world.projectiles}
-        for pid in list(self._drawn):
-            if pid not in live:
-                del self._drawn[pid]
         for projectile in world.projectiles:
-            tx, ty = Camera.tile_center(*projectile.point)
-            px, py = self._drawn.get(projectile.pid, Camera.tile_center(*projectile.origin))
-            blend = min(1.0, dt * GLIDE_RATE)
-            px, py = px + (tx - px) * blend, py + (ty - py) * blend
-            self._drawn[projectile.pid] = (px, py)
+            px, py = shots.position(projectile)
             x, y = projectile.point
             if not world.game_map.in_bounds(x, y) or not world.visible[x, y]:
                 continue

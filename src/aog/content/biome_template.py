@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from aog.content.light_template import LightTemplate
 from aog.core.types import Color
 
 
@@ -44,6 +45,7 @@ class BiomeTemplate:
     vaults: tuple[str, ...] = ()
     decor: tuple[int, ...] = (1,)
     decor_density: float = 0.03
+    light: LightTemplate = LightTemplate()
 
     def layouts_for_floor(self, floor: int) -> list[LayoutChoice]:
         return [c for c in self.layouts if c.min_floor <= floor <= c.max_floor]

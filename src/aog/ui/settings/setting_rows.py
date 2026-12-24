@@ -16,12 +16,14 @@ Description:
 from __future__ import annotations
 
 from collections.abc import Callable
+from enum import Enum
 
 from aog.audio.audio_protocol import AudioProtocol
 from aog.audio.interface_sounds import InterfaceSounds
 from aog.audio.sound_cue import SoundCue
 from aog.settings.animation_speed import AnimationSpeed
 from aog.settings.game_settings import MAX_VOLUME
+from aog.settings.lighting_mode import LightingMode
 from aog.settings.pickup_group import PickupGroup
 from aog.settings.settings_store import SettingsStore
 from aog.ui.settings.base_settings_page import PageAction
@@ -42,7 +44,8 @@ class SettingRows:
             self._volume("Music", "music", lambda: None, header="Sound"),
             self._volume("Effects", "effects", lambda: self._audio.play(SoundCue.PICKUP)),
             self._volume("Buttons", "buttons", self._sounds.press),
-            self._speed(),
+            self._choice("Animation", "animation", tuple(AnimationSpeed), header="Picture"),
+            self._choice("Lighting", "lighting", tuple(LightingMode)),
             self._switch("Screen shake", "screen_shake", "On", "Off"),
             self._switch("Reading text", "large_text", "Large", "Normal"),
         ]
@@ -79,19 +82,21 @@ class SettingRows:
             header=header,
         )
 
-    def _speed(self) -> SettingRow:
-        speeds, settings = list(AnimationSpeed), self._settings
+    def _choice(
+        self, label: str, name: str, options: tuple[Enum, ...], header: str = ""
+    ) -> SettingRow:
+        settings = self._settings
 
         def change(step: int) -> None:
-            index = (speeds.index(settings.animation) + step) % len(speeds)
-            settings.animation = speeds[index]
+            index = (options.index(getattr(settings, name)) + step) % len(options)
+            setattr(settings, name, options[index])
             self._announce()
 
         return SettingRow(
-            "Animation",
-            value=lambda: settings.animation.value.title(),
+            label,
+            value=lambda: getattr(settings, name).value.title(),
             change=change,
-            header="Picture",
+            header=header,
         )
 
     def _switch(self, label: str, name: str, on: str, off: str) -> SettingRow:

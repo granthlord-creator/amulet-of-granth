@@ -20,6 +20,7 @@ from aog.core.base_event import BaseEvent
 from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
+from aog.events.spell_released_event import SpellReleasedEvent
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.spells.base_spell import BaseSpell
 from aog.systems.spells.constants import MISSILE_PAYLOAD
@@ -83,6 +84,7 @@ class DataSpell(BaseSpell):
                 data={"spell": t.key},
             )
         else:
+            events.append(SpellReleasedEvent(caster.eid, t.key, tile, area))
             for victim in self._targeting.victims(world, caster, t, tile):
                 if victim.alive and victim.eid not in ctx.hits:
                     self._executor.strike(ctx, victim)

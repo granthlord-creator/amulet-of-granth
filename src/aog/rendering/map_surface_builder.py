@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     MapSurfaceBuilder asks the SpriteAtlas painters for each tile kind and caches them per build.
-    Walls buried deep in rock are skipped so the void stays dark.
+    Buried walls are skipped, and a ContactShadowPainter darkens the floor at the foot of others.
     It runs on the main thread when the player arrives on a floor.
 """
 
@@ -21,6 +21,7 @@ import numpy as np
 import pygame
 
 from aog.rendering.constants import DEEP_WALL, TILE
+from aog.rendering.sprites.contact_shadow_painter import ContactShadowPainter
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 from aog.world.game_map import GameMap
 from aog.world.tile_type import TileType
@@ -31,6 +32,7 @@ Painter = Callable[[int, int], pygame.Surface]
 class MapSurfaceBuilder:
     def __init__(self, atlas: SpriteAtlas) -> None:
         self._atlas = atlas
+        self._shadows = ContactShadowPainter()
 
     def build(self, game_map: GameMap) -> pygame.Surface:
         tiles = self._atlas.tiles
@@ -59,6 +61,7 @@ class MapSurfaceBuilder:
                     cache[key] = painter(key[1], key[2])
                 surface.blit(cache[key], (x * TILE, y * TILE))
                 self._blit_decor(surface, cache, int(game_map.decor[x, y]), kind, variant, x, y)
+        self._shadows.paint(surface, game_map.tiles)
         return surface
 
     def _blit_decor(

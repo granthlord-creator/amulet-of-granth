@@ -33,6 +33,8 @@ from aog.events.action_refused_event import ActionRefusedEvent
 from aog.events.time_rewound_event import TimeRewoundEvent
 from aog.rendering.camera import Camera
 from aog.rendering.constants import GREY
+from aog.rendering.lighting import FixturePlacer, LightFixture, LightMood
+from aog.rendering.projectile_tracker import ProjectileTracker
 from aog.rendering.visual_tracker import VisualTracker
 from aog.systems.game_rules import GameRules
 from aog.settings.game_settings import GameSettings
@@ -60,9 +62,12 @@ class GameSession:
         self.banner = Banner()
         self.notice = ItemNotice()
         self.visuals = VisualTracker()
+        self.shots = ProjectileTracker()
         self.camera = Camera()
         self.exploration = ExplorationMemory()
         self.floor_listeners: list[Callable[[], None]] = []
+        self.mood: LightMood
+        self.fixtures: tuple[LightFixture, ...] = ()
         self._map_id: int | None = None
         self.check_floor()
 
@@ -85,6 +90,7 @@ class GameSession:
         if id(world.game_map) == self._map_id:
             return False
         self._map_id = id(world.game_map)
+        self._furnish()
         self.effects.clear()
         self.visuals.clear()
         self.sync(snap=True)
@@ -93,6 +99,13 @@ class GameSession:
         for listener in self.floor_listeners:
             listener()
         return True
+
+    def _furnish(self) -> None:
+        """Work out the light of the floor; it follows from the map, so it is never saved."""
+        world, content = self.world, self.rules.content
+        self.mood = LightMood.for_floor(content, world.floor)
+        crystals = frozenset(i for i, b in enumerate(content.biomes) if b.obstacle == "crystal")
+        self.fixtures = FixturePlacer.place(world.game_map, self.mood.torches, crystals)
 
     def sync(self, snap: bool = False) -> None:
         self.visuals.sync(self.world, snap)
@@ -146,6 +159,7 @@ class GameSession:
     def update(self, dt: float) -> None:
         rate = self.settings.animation.rate
         self.visuals.update(self.world, dt, rate)
+        self.shots.update(self.world, dt)
         self.effects.update(dt)
         player = self.visuals.get(self.world.player.eid)
         if player is not None:

@@ -18,6 +18,8 @@ from __future__ import annotations
 from aog.core.types import Color
 from aog.effects.constants import PARTICLE_POOL_SIZE
 from aog.effects.particle import Particle
+from aog.effects.particle_style import ParticleStyle
+from aog.effects.particle_styles import PLAIN
 
 
 class ParticlePool:
@@ -35,9 +37,10 @@ class ParticlePool:
         color: Color,
         size: int,
         gravity: float,
+        style: ParticleStyle = PLAIN,
     ) -> None:
         particle = self._free.pop() if self._free else Particle()
-        particle.reset(x, y, vx, vy, life, color, size, gravity)
+        particle.reset(x, y, vx, vy, life, color, size, gravity, style)
         self.active.append(particle)
 
     def update(self, dt: float) -> None:

@@ -33,13 +33,16 @@ from aog.commands.choose_stat_command import ChooseStatCommand
 from aog.concurrency.task_handle import TaskHandle
 from aog.content.constants import LEVEL_UP_STATS
 from aog.ecs.world import World
+from aog.effects.ambient_emitter import AmbientEmitter
 from aog.effects.combat_feedback import CombatFeedback
 from aog.effects.effects_layer import EffectsLayer
+from aog.effects.element_style_book import ElementStyleBook
 from aog.effects.feedback_context import FeedbackContext
 from aog.effects.impact_tracker import ImpactTracker
 from aog.effects.item_feedback import ItemFeedback
 from aog.effects.magic_feedback import MagicFeedback
 from aog.effects.projectile_feedback import ProjectileFeedback
+from aog.effects.spell_feedback import SpellFeedback
 from aog.effects.status_feedback import StatusFeedback
 from aog.effects.time_feedback import TimeFeedback
 from aog.input.constants import REWIND_REPEAT
@@ -101,7 +104,9 @@ class PlayingState(BaseGameState):
             self.session.visuals,
             self.session.banner,
             self.session.notice,
+            ElementStyleBook(timeline.rules.content),
         )
+        self._air = AmbientEmitter(self.session.effects, context.styles)
         self._feedback = [
             kind(bus, context)
             for kind in (
@@ -111,6 +116,7 @@ class PlayingState(BaseGameState):
                 MagicFeedback,
                 TimeFeedback,
                 ProjectileFeedback,
+                SpellFeedback,
             )
         ]
         sounds = SoundContext(self.session, services.audio)
@@ -305,6 +311,15 @@ class PlayingState(BaseGameState):
         else:
             controller.autopilot.update(dt)
         session.update(dt)
+        if session.settings.lighting.lit:
+            self._air.update(
+                dt,
+                session.world,
+                session.visuals,
+                session.shots,
+                session.fixtures,
+                session.mood,
+            )
 
     def draw(self, screen: pygame.Surface) -> None:
         self.view.draw(screen, self.session, self.controller, self.inventory, self.clock)

@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from aog.core.event_bus import EventBus
 from aog.core.types import Color
-from aog.effects.constants import BLEED_COLOR, POISON_COLOR, THORNS_COLOR
+from aog.effects.constants import BLEED_COLOR, HEAL_FLASH, POISON_COLOR, THORNS_COLOR
 from aog.effects.feedback_context import FeedbackContext
 from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.entity_healed_event import EntityHealedEvent
@@ -100,6 +100,7 @@ class StatusFeedback:
     def on_heal(self, event: EntityHealedEvent) -> None:
         cx, cy = self._c.center(event.eid)
         self._c.effects.rising(cx, cy, GREEN, 20)
+        self._c.effects.flash(cx, cy, HEAL_FLASH, 3.5, 0.5)
         self._c.effects.text(cx, cy - 18, f"+{event.amount}", GREEN, 34)
 
     def on_notice(self, event: MonsterNoticedEvent) -> None:

@@ -24,6 +24,7 @@ from aog.rendering.entity_renderer import EntityRenderer
 from aog.rendering.floor_item_renderer import FloorItemRenderer
 from aog.rendering.map_surface_builder import MapSurfaceBuilder
 from aog.rendering.peek_renderer import PeekRenderer
+from aog.rendering.scene import Scene
 from aog.rendering.screen_overlay_renderer import ScreenOverlayRenderer
 from aog.rendering.target_preview_renderer import TargetPreviewRenderer
 from aog.rendering.world_renderer import WorldRenderer
@@ -132,6 +133,20 @@ class PlayingView:
             clock=clock,
         )
 
+    @staticmethod
+    def scene(session: GameSession) -> Scene:
+        return Scene(
+            world=session.world,
+            explored=session.explored,
+            revision=session.timeline.revision,
+            visuals=session.visuals,
+            shots=session.shots,
+            effects=session.effects,
+            fixtures=session.fixtures,
+            mood=session.mood,
+            lighting=session.settings.lighting,
+        )
+
     def draw(
         self,
         screen: pygame.Surface,
@@ -144,9 +159,8 @@ class PlayingView:
         screen.fill(BACKGROUND)
         shake = session.impact.shake_offset() if session.settings.screen_shake else (0.0, 0.0)
         offset = session.camera.offset(*shake)
-        self._world.draw_world(
-            screen, world, session.explored, session.visuals, session.effects, offset, clock
-        )
+        scene = self.scene(session)
+        self._world.draw_world(screen, scene, offset, clock)
         if controller.blink_for is not None:
             self._draw_blink_target(screen, session, offset, mouse)
         request = controller.targeting
@@ -165,8 +179,10 @@ class PlayingView:
                 (x * TILE + offset[0] + TILE // 2, y * TILE + offset[1] + TILE // 2),
                 3,
             )
-        self._world.draw_fog(screen, world, session.explored, session.timeline.revision, offset)
-        self._world.draw_effects(screen, session.effects, offset)
+        aiming = controller.blink_for is not None or request is not None
+        overlays = aiming or preview is not None or bool(controller.autopilot.path)
+        self._world.draw_fog(screen, scene, offset, overlays)
+        self._world.draw_effects(screen, scene, offset)
         if controller.labels_held:
             self._labels.draw(screen, world, session.explored, offset)
         covered = (

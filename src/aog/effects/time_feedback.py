@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 from aog.core.event_bus import EventBus
+from aog.effects.constants import REWIND_FLASH
 from aog.effects.feedback_context import FeedbackContext
 from aog.events.echo_appeared_event import EchoAppearedEvent
 from aog.events.echo_faded_event import EchoFadedEvent
@@ -53,6 +54,7 @@ class TimeFeedback:
             c.banner.show(f"Your Echo will relive {turns}", BACK_BANNER_TIME)
         c.impact.start_rewind()
         c.impact.at_least_shake(REWIND_SHAKE)
+        c.effects.flash(*c.center(c.source.world.player.eid), REWIND_FLASH, 9.0, 0.5)
         for eid in event.revived:
             c.effects.decals.pop(eid, None)
             cx, cy = c.center(eid)

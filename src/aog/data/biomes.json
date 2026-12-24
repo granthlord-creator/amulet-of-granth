@@ -75,7 +75,17 @@
     },
     "vaults": ["ash_shrine", "crypt", "barracks", "colonnade", "altar_of_cinders", "bone_pit"],
     "decor": [1, 1, 2, 3, 4],
-    "decor_density": 0.05
+    "decor_density": 0.05,
+    "light": {
+      "ambient": [74, 68, 84],
+      "ambient_deep": [66, 48, 54],
+      "hero": [76, 72, 60],
+      "torch": [104, 68, 32],
+      "torch_deep": [112, 48, 24],
+      "torches": 0.75,
+      "torches_deep": 0.4,
+      "drift": "ash"
+    }
   },
   {
     "key": "barrows",
@@ -84,7 +94,17 @@
     "floor": [58, 66, 44],
     "wall": [74, 86, 60],
     "obstacle": "tree",
-    "obstacle_density": 0.06
+    "obstacle_density": 0.06,
+    "light": {
+      "ambient": [62, 78, 70],
+      "ambient_deep": [50, 66, 62],
+      "hero": [76, 74, 58],
+      "torch": [66, 104, 52],
+      "torch_deep": [66, 104, 52],
+      "torches": 0.4,
+      "torches_deep": 0.3,
+      "drift": "spore"
+    }
   },
   {
     "key": "frost",
@@ -93,6 +113,16 @@
     "floor": [52, 66, 84],
     "wall": [96, 120, 146],
     "obstacle": "crystal",
-    "obstacle_density": 0.06
+    "obstacle_density": 0.06,
+    "light": {
+      "ambient": [64, 74, 98],
+      "ambient_deep": [52, 60, 90],
+      "hero": [76, 70, 58],
+      "torch": [44, 84, 116],
+      "torch_deep": [44, 84, 116],
+      "torches": 0.3,
+      "torches_deep": 0.2,
+      "drift": "snow"
+    }
   }
 ]

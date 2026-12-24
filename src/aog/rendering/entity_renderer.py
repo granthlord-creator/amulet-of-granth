@@ -85,8 +85,26 @@ class EntityRenderer:
             screen.blit(
                 image, (px - (image.get_width() - TILE) // 2, py - (image.get_height() - TILE))
             )
+
+    def draw_bars(
+        self,
+        screen: pygame.Surface,
+        world: World,
+        visuals: VisualTracker,
+        offset: tuple[int, int],
+        clock: float,
+    ) -> None:
+        """Health bars come after the light, so they are easy to read in the dark."""
+        for eid, visual in visuals.by_depth():
+            entity = world.entity(eid)
+            if entity.is_player and not entity.is_echo or entity.awareness.lurking:
+                continue
+            if not world.visible[entity.position.x, entity.position.y]:
+                continue
             max_hp = self._stats.max_hp(entity)
-            if not is_hero and entity.health.hp < max_hp:
+            if entity.health.hp < max_hp:
+                px = visual.px * TILE + offset[0] + visual.ox
+                py = visual.py * TILE + offset[1] + visual.oy + math.sin(clock * 4 + eid) * 1.2
                 pygame.draw.rect(screen, HEALTH_BACK, (px + 4, py - 4, TILE - 8, 4))
                 pygame.draw.rect(
                     screen, RED, (px + 4, py - 4, (TILE - 8) * entity.health.hp / max_hp, 4)

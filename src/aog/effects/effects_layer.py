@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    EffectsLayer: Owns every particle, floating text, shock ring and blood decal on the floor.
+    EffectsLayer: Owns every particle, flash, floating text, shock ring and decal on the floor.
 
 Purpose:
     This module is the one place where visual effects are spawned and aged.
@@ -19,13 +19,16 @@ import math
 import random
 
 from aog.core.types import Color
-from aog.effects.constants import PARTICLE_GRAVITY, RING_LIFE, TEXT_RISE
+from aog.effects.constants import RING_LIFE, TEXT_RISE
+from aog.effects.flash_light import FlashLight
 from aog.effects.floating_text import FloatingText
 from aog.effects.particle_pool import ParticlePool
+from aog.effects.particle_style import ParticleStyle
+from aog.effects.particle_styles import PLAIN
 from aog.effects.shock_ring import ShockRing
 
-BURST_LIFT = 60.0
 BURST_PUSH = 0.8
+SAME_SPOT = 24.0
 
 
 class EffectsLayer:
@@ -34,12 +37,14 @@ class EffectsLayer:
         self.particles = ParticlePool()
         self.texts: list[FloatingText] = []
         self.rings: list[ShockRing] = []
+        self.flashes: list[FlashLight] = []
         self.decals: dict[int, tuple[float, float, Color]] = {}
 
     def clear(self) -> None:
         self.particles.clear()
         self.texts.clear()
         self.rings.clear()
+        self.flashes.clear()
         self.decals.clear()
 
     def burst(
@@ -53,19 +58,22 @@ class EffectsLayer:
         diry: float = 0.0,
         size: int = 3,
         life: float = 0.5,
+        style: ParticleStyle = PLAIN,
+        spread: float = 0.0,
     ) -> None:
         for _ in range(count):
             angle = self.rng.uniform(0, math.tau)
             power = self.rng.uniform(0.3, 1.0) * speed
             self.particles.spawn(
-                x,
-                y,
+                x + self.rng.uniform(-spread, spread),
+                y + self.rng.uniform(-spread, spread),
                 math.cos(angle) * power + dirx * speed * BURST_PUSH,
-                math.sin(angle) * power + diry * speed * BURST_PUSH - BURST_LIFT,
+                math.sin(angle) * power + diry * speed * BURST_PUSH - style.lift,
                 self.rng.uniform(0.6, 1.0) * life,
                 color,
                 self.rng.choice((size - 1, size, size + 1)),
-                PARTICLE_GRAVITY,
+                style.gravity,
+                style,
             )
 
     def radial(
@@ -95,6 +103,25 @@ class EffectsLayer:
                 0.0,
             )
 
+    def swirl(
+        self, x: float, y: float, color: Color, count: int, radius: float, style: ParticleStyle
+    ) -> None:
+        """Particles that chase each other around a circle, faster near its rim."""
+        for _ in range(count):
+            angle, reach = self.rng.uniform(0, math.tau), self.rng.uniform(0.25, 1.0) * radius
+            cos, sin, speed = math.cos(angle), math.sin(angle), 90 + reach * 2.2
+            self.particles.spawn(
+                x + cos * reach,
+                y + sin * reach,
+                -sin * speed - cos * speed * 0.25,
+                cos * speed - sin * speed * 0.25,
+                self.rng.uniform(0.35, 0.8),
+                color,
+                2,
+                0.0,
+                style,
+            )
+
     def rising(self, x: float, y: float, color: Color, count: int) -> None:
         for _ in range(count):
             self.particles.spawn(
@@ -113,11 +140,26 @@ class EffectsLayer:
     ) -> None:
         self.texts.append(FloatingText(x, y, text, color, size, life))
 
+    def flash(
+        self, x: float, y: float, color: Color, reach: float = 4.0, life: float = 0.3
+    ) -> None:
+        """A short light; flashes on the same spot join instead of piling up."""
+        for old in self.flashes:
+            if math.hypot(old.x - x, old.y - y) < SAME_SPOT and old.life > old.max_life * 0.8:
+                if reach * life <= old.reach * old.max_life:
+                    return
+                self.flashes.remove(old)
+                break
+        self.flashes.append(FlashLight(x, y, color, reach, life, life))
+
     def ring(self, x: float, y: float, life: float = RING_LIFE) -> None:
         self.rings.append(ShockRing(x, y, life))
 
     def update(self, dt: float) -> None:
         self.particles.update(dt)
+        for flash in self.flashes:
+            flash.life -= dt
+        self.flashes = [f for f in self.flashes if f.life > 0]
         for text in self.texts:
             text.life -= dt
             text.y -= dt * TEXT_RISE

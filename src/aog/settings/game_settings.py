@@ -20,6 +20,7 @@ from typing import Any
 
 from aog.input.key_bindings import KeyBindings
 from aog.settings.animation_speed import AnimationSpeed
+from aog.settings.lighting_mode import LightingMode
 from aog.settings.pickup_group import PickupGroup
 
 MAX_VOLUME = 10
@@ -33,6 +34,7 @@ class GameSettings:
     effects: int = MAX_VOLUME
     buttons: int = MAX_VOLUME
     animation: AnimationSpeed = AnimationSpeed.NORMAL
+    lighting: LightingMode = LightingMode.FULL
     screen_shake: bool = True
     large_text: bool = False
     pickup: set[PickupGroup] = field(default_factory=set)
@@ -41,6 +43,7 @@ class GameSettings:
     def to_record(self) -> dict[str, Any]:
         record: dict[str, Any] = {name: getattr(self, name) for name in (*VOLUMES, *SWITCHES)}
         record["animation"] = self.animation.value
+        record["lighting"] = self.lighting.value
         record["pickup"] = sorted(group.value for group in self.pickup)
         record["keys"] = self.keys.to_record()
         return record
@@ -61,6 +64,10 @@ class GameSettings:
         saved_speed = record.get("animation")
         if isinstance(saved_speed, str):
             settings.animation = speeds.get(saved_speed, AnimationSpeed.NORMAL)
+        modes = {mode.value: mode for mode in LightingMode}
+        saved_mode = record.get("lighting")
+        if isinstance(saved_mode, str):
+            settings.lighting = modes.get(saved_mode, LightingMode.FULL)
         saved_groups = record.get("pickup")
         if isinstance(saved_groups, list):
             settings.pickup = {group for group in PickupGroup if group.value in saved_groups}
@@ -70,7 +77,7 @@ class GameSettings:
     def restore_defaults(self, with_pickup: bool) -> None:
         """Back to the designed values; the keys have their own reset."""
         fresh = GameSettings()
-        for name in (*VOLUMES, *SWITCHES, "animation"):
+        for name in (*VOLUMES, *SWITCHES, "animation", "lighting"):
             setattr(self, name, getattr(fresh, name))
         if with_pickup:
             self.pickup.clear()

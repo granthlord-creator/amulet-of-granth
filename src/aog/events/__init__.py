@@ -48,6 +48,7 @@ from aog.events.monster_noticed_event import MonsterNoticedEvent
 from aog.events.noise_shrieked_event import NoiseShriekedEvent
 from aog.events.notice_raised_event import NoticeRaisedEvent
 from aog.events.player_waited_event import PlayerWaitedEvent
+from aog.events.spell_released_event import SpellReleasedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.events.time_rewound_event import TimeRewoundEvent
 
@@ -85,6 +86,7 @@ __all__ = [
     "NoiseShriekedEvent",
     "NoticeRaisedEvent",
     "PlayerWaitedEvent",
+    "SpellReleasedEvent",
     "StatusAppliedEvent",
     "TimeRewoundEvent",
 ]

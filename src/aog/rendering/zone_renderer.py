@@ -25,6 +25,8 @@ from aog.rendering.constants import TILE
 BASE_ALPHA = 70
 PULSE_ALPHA = 40
 PULSE_RATE = 3.0
+# With lighting on, light and particles mark the zone too, so the tint can be softer.
+LIT_SHARE = 0.55
 
 
 class ZoneRenderer:
@@ -32,11 +34,16 @@ class ZoneRenderer:
         self._tile = pygame.Surface((TILE, TILE), pygame.SRCALPHA)
 
     def draw(
-        self, screen: pygame.Surface, world: World, offset: tuple[int, int], clock: float
+        self,
+        screen: pygame.Surface,
+        world: World,
+        offset: tuple[int, int],
+        clock: float,
+        lit: bool = False,
     ) -> None:
         for zone in world.zones:
             alpha = BASE_ALPHA + int(PULSE_ALPHA * (0.5 + 0.5 * math.sin(clock * PULSE_RATE)))
-            self._tile.fill((*zone.color, alpha))
+            self._tile.fill((*zone.color, int(alpha * LIT_SHARE) if lit else alpha))
             for x, y in zone.tiles:
                 if world.game_map.in_bounds(x, y) and world.visible[x, y]:
                     screen.blit(self._tile, (x * TILE + offset[0], y * TILE + offset[1]))

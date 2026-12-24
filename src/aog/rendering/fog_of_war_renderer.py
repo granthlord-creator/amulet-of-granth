@@ -27,7 +27,8 @@ UNSEEN_ALPHA = 255
 
 
 class FogOfWarRenderer:
-    def __init__(self) -> None:
+    def __init__(self, remembered_alpha: int = REMEMBERED_ALPHA) -> None:
+        self._remembered = remembered_alpha
         self._key: Hashable = None
         self._surface: pygame.Surface | None = None
 
@@ -38,7 +39,7 @@ class FogOfWarRenderer:
         if key != self._key or self._surface is None:
             width, height = visible.shape
             fog = pygame.Surface((width, height), pygame.SRCALPHA)
-            alpha = np.where(visible, 0, np.where(explored, REMEMBERED_ALPHA, UNSEEN_ALPHA)).astype(
+            alpha = np.where(visible, 0, np.where(explored, self._remembered, UNSEEN_ALPHA)).astype(
                 np.uint8
             )
             fog.fill((*BACKGROUND, 0))

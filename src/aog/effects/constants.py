@@ -10,7 +10,7 @@ Purpose:
 Description:
     PARTICLE_GRAVITY pulls burst particles down, and PARTICLE_DRAG slows them sideways.
     RING_LIFE is the default lifetime of a shock ring, also used to scale its growth.
-    SHAKE_DECAY, TEXT_RISE and the hit colours are read by the effect classes.
+    SHAKE_DECAY, TEXT_RISE and the hit and flash colours are read by the effect classes.
 """
 
 from __future__ import annotations
@@ -33,3 +33,12 @@ PLUS_GLOW = (255, 240, 170)
 FOG_COLOR = (170, 170, 180)
 CLEAVE_COLOR = (255, 230, 170)
 DEATH_SPARK = (255, 200, 120)
+
+# Colours that a flash adds to the light map, where 128 is an unchanged picture.
+FLASH_SHARE = 0.55
+CRIT_FLASH = (120, 100, 60)
+DEATH_FLASH = (70, 40, 24)
+TELEPORT_FLASH = (90, 50, 130)
+LEVEL_FLASH = (150, 120, 50)
+REWIND_FLASH = (30, 90, 130)
+HEAL_FLASH = (30, 90, 44)

@@ -20,6 +20,7 @@ from dataclasses import dataclass
 from aog.ecs.entity import Entity
 from aog.effects.banner import Banner
 from aog.effects.effects_layer import EffectsLayer
+from aog.effects.element_style_book import ElementStyleBook
 from aog.effects.impact_tracker import ImpactTracker
 from aog.effects.item_notice import ItemNotice
 from aog.effects.world_source_protocol import WorldSourceProtocol
@@ -35,6 +36,7 @@ class FeedbackContext:
     visuals: VisualTracker
     banner: Banner
     notice: ItemNotice
+    styles: ElementStyleBook
 
     def entity(self, eid: int) -> Entity:
         return self.source.world.entity(eid)

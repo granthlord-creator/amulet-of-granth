@@ -26,6 +26,7 @@ from aog.content.content_registry import ContentRegistry
 from aog.content.element_template import ElementTemplate
 from aog.content.floor_spec import FloorSpec, RareSpawn, WeightedKey
 from aog.content.item_template import ItemTemplate
+from aog.content.light_template import LightTemplate
 from aog.content.monster_template import MonsterTemplate
 from aog.content.progression_rules import ProgressionRules
 from aog.content.vault_template import VaultTemplate
@@ -112,6 +113,8 @@ class ContentLoader:
         for name in ("vaults", "decor"):
             if name in r:
                 r[name] = tuple(r[name])
+        light = {k: tuple(v) if isinstance(v, list) else v for k, v in r.get("light", {}).items()}
+        r["light"] = LightTemplate(**light)
         return BiomeTemplate(**r)
 
     @staticmethod

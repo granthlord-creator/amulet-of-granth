@@ -103,7 +103,13 @@ class ProjectileSystem:
             projectile.hit_eids.append(target.eid)
             events.append(
                 ProjectileImpactedEvent(
-                    projectile.pid, projectile.payload_key, x, y, target.eid, projectile.color
+                    projectile.pid,
+                    projectile.payload_key,
+                    x,
+                    y,
+                    target.eid,
+                    projectile.color,
+                    str(projectile.data.get("spell", "")),
                 )
             )
             payload = self.payloads.get(projectile.payload_key)
@@ -136,7 +142,13 @@ class ProjectileSystem:
         if not projectile.hit_eids or projectile.pierce:
             events.append(
                 ProjectileImpactedEvent(
-                    projectile.pid, projectile.payload_key, x, y, NO_TARGET, projectile.color
+                    projectile.pid,
+                    projectile.payload_key,
+                    x,
+                    y,
+                    NO_TARGET,
+                    projectile.color,
+                    str(projectile.data.get("spell", "")),
                 )
             )
         payload = self.payloads.get(projectile.payload_key)

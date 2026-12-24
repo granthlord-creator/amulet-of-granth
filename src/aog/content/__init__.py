@@ -21,6 +21,7 @@ from aog.content.content_registry import ContentRegistry
 from aog.content.element_template import ElementTemplate
 from aog.content.floor_spec import FloorSpec, RareSpawn, WeightedKey
 from aog.content.item_template import ItemTemplate
+from aog.content.light_template import LightTemplate
 from aog.content.monster_template import MonsterTemplate
 from aog.content.player_class_template import PlayerClassTemplate
 from aog.content.progression_rules import ProgressionRules
@@ -34,6 +35,7 @@ __all__ = [
     "FloorSpec",
     "ItemTemplate",
     "LayoutChoice",
+    "LightTemplate",
     "MonsterTemplate",
     "PlayerClassTemplate",
     "PotionLook",
