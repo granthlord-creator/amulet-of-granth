@@ -75,6 +75,8 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Packs are puzzles.** Shieldbearers guard goblin archers, so step around the shield. Orc Drummers speed up their warband until you silence them. Pickpockets run off with your things, and trolls heal until you burn them.
 
+**Champions glow blue.** From floor 2, one monster per floor can carry a modifier and a power, such as an Armored Vampiric Orc. Some steal your Sands, and some take back their own death. They always leave better gear.
+
 **They have lives too.** Until they notice you, monsters sleep, patrol, work or argue. Slip past sleepers, stay behind a busy one's back and wait for patrols to pass, but remember that a loud fight wakes anyone sleeping nearby.
 
 **Watch out for:** the **Deathadder**, a fast snake whose poison stacks with every bite, and **The Hunter**, a slow giant whose serrated blade makes you bleed a share of your max health each turn. He brings fast hunting dogs.

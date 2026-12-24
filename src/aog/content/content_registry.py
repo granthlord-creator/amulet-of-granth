@@ -21,6 +21,7 @@ from typing import Any
 from aog.content.appearance_tables import AppearanceTables
 from aog.content.argument_script import ArgumentScript
 from aog.content.biome_template import BiomeTemplate
+from aog.content.champion_book import ChampionBook
 from aog.content.element_template import ElementTemplate
 from aog.content.floor_spec import FloorSpec
 from aog.content.item_template import ItemTemplate
@@ -50,6 +51,7 @@ class ContentRegistry:
     consumables_per_floor: int
     appearances: AppearanceTables
     progression: ProgressionRules
+    champions: ChampionBook
     consumable_keys: tuple[str, ...] = field(default=())
     spells: dict[str, SpellTemplate] = field(default_factory=dict)
     arguments: tuple[ArgumentScript, ...] = field(default=())

@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.components.champion_component import ChampionComponent
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 
@@ -72,6 +73,7 @@ class WorldFingerprint:
             brain.facing,
             brain.flanked,
             e.monster.carried,
+            WorldFingerprint._champion(e.monster.champion),
             pastime.kind,
             pastime.facing,
             pastime.step,
@@ -81,6 +83,20 @@ class WorldFingerprint:
             pastime.script,
             pastime.line,
             pastime.quiet,
+        )
+
+    @staticmethod
+    def _champion(champion: ChampionComponent | None) -> tuple:
+        if champion is None:
+            return ()
+        return (
+            champion.power,
+            champion.modifiers,
+            champion.pace,
+            champion.leech,
+            champion.sand,
+            champion.past,
+            champion.returned,
         )
 
     @staticmethod

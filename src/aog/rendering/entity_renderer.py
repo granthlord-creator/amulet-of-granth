@@ -24,6 +24,7 @@ from aog.content.constants import SLEEPING
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.rendering.constants import RED, TILE
+from aog.rendering.entity_visual import EntityVisual
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 from aog.rendering.visual_tracker import VisualTracker
 from aog.systems.stats_system import StatsSystem
@@ -57,6 +58,29 @@ class EntityRenderer:
         ghost.fill(ECHO_GLOW, special_flags=pygame.BLEND_RGBA_ADD)
         return ghost, sprites[1]
 
+    @staticmethod
+    def _foot(
+        entity: Entity, visual: EntityVisual, offset: tuple[int, int], clock: float
+    ) -> tuple[float, float]:
+        """Where the creature's tile is on the screen, with its little idle bounce."""
+        asleep = entity.monster is not None and entity.monster.pastime.kind == SLEEPING
+        bob = 0.0 if asleep else math.sin(clock * 4 + entity.eid) * 1.2
+        x = visual.px * TILE + offset[0] + visual.ox
+        return x, visual.py * TILE + offset[1] + visual.oy + bob
+
+    @classmethod
+    def corner(
+        cls,
+        entity: Entity,
+        visual: EntityVisual,
+        image: pygame.Surface,
+        offset: tuple[int, int],
+        clock: float,
+    ) -> tuple[float, float]:
+        """The top left corner of a sprite; tall ones stand on their tile and reach above it."""
+        x, y = cls._foot(entity, visual, offset, clock)
+        return x - (image.get_width() - TILE) // 2, y - (image.get_height() - TILE)
+
     def draw(
         self,
         screen: pygame.Surface,
@@ -65,22 +89,16 @@ class EntityRenderer:
         offset: tuple[int, int],
         clock: float,
     ) -> None:
-        ox, oy = offset
         for eid, visual in visuals.by_depth():
             entity = world.entity(eid)
             is_hero = entity.is_player and not entity.is_echo
             if not is_hero and not world.visible[entity.position.x, entity.position.y]:
                 continue
             sprite, white = self.sprites_for(world, entity)
-            asleep = entity.monster is not None and entity.monster.pastime.kind == SLEEPING
-            bob = 0.0 if asleep else math.sin(clock * 4 + eid) * 1.2
-            px = visual.px * TILE + ox + visual.ox
-            py = visual.py * TILE + oy + visual.oy + bob
+            px, py = self._foot(entity, visual, offset, clock)
             pygame.draw.ellipse(screen, (0, 0, 0), (px + 6, py + TILE - 7, TILE - 12, 6))
             image = white if visual.flash > 0 else sprite
-            screen.blit(
-                image, (px - (image.get_width() - TILE) // 2, py - (image.get_height() - TILE))
-            )
+            screen.blit(image, self.corner(entity, visual, image, offset, clock))
 
     def draw_bars(
         self,

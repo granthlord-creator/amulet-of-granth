@@ -43,7 +43,7 @@ class TimelineSerializer:
             timeline.seed,
             choice.class_key,
             actions,
-            timeline.sand,
+            timeline.owned_sand,
             choice.race_key,
             timeline.rewinds,
         )
@@ -59,6 +59,6 @@ class TimelineSerializer:
             command = CommandFactory.from_record(action)
             if command is not None:
                 timeline.step(command)
-        timeline.sand = record.sand
+        timeline.owned_sand = record.sand
         timeline.rewinds = record.rewinds
         return timeline

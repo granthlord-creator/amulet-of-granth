@@ -26,13 +26,14 @@ from aog.ecs.world import World
 from aog.events.echo_faded_event import EchoFadedEvent
 from aog.events.entity_died_event import EntityDiedEvent
 from aog.events.loot_dropped_event import LootDroppedEvent
+from aog.systems.champions.champion_endings import ChampionEndings
 from aog.systems.constants import MONSTER_CONSUMABLE_CHANCE, MONSTER_DROP_CHANCE
 from aog.systems.experience_system import ExperienceSystem
 from aog.systems.loot_system import LootSystem
 from aog.systems.traits.modifier_system import ModifierSystem
 
 RELENTLESS_COUNTER = "relentless"
-STOLEN_REACH = 30
+SURE_REACH = 30
 
 
 class DeathSystem(BaseSystem):
@@ -42,11 +43,13 @@ class DeathSystem(BaseSystem):
         experience: ExperienceSystem,
         loot: LootSystem,
         modifiers: ModifierSystem,
+        endings: ChampionEndings,
     ) -> None:
         super().__init__(content)
         self._experience = experience
         self._loot = loot
         self._modifiers = modifiers
+        self._endings = endings
 
     def kill(self, world: World, victim: Entity, events: list[BaseEvent]) -> None:
         if victim.is_echo:
@@ -59,6 +62,8 @@ class DeathSystem(BaseSystem):
             return
         if victim.is_player and self._refuses_to_die(world, victim):
             return
+        if self._endings.takes_back(world, victim, events):
+            return
         victim.health.hp = 0
         victim.alive = False
         events.append(EntityDiedEvent(victim.eid))
@@ -68,6 +73,7 @@ class DeathSystem(BaseSystem):
         stand_in, world.stand_in = world.stand_in, None
         try:
             self._reward(world, victim, events)
+            self._endings.after(world, victim, events)
         finally:
             world.stand_in = stand_in
 
@@ -79,9 +85,14 @@ class DeathSystem(BaseSystem):
         template = self._content.monsters[victim.monster.kind]
         xp = template.xp * (1 + 0.1 * (world.floor - 1))
         xp *= self._modifiers.of(world.player).pct(mk.XP_PCT)
+        champion = victim.monster.champion is not None
+        xp *= self._content.champions.xp_mult if champion else 1
         self._experience.gain(world, round(xp), events)
         self._return_stolen(world, victim, events)
-        self._roll_drop(world, victim, events)
+        if champion:
+            self._drop_prize(world, victim, events)
+        else:
+            self._roll_drop(world, victim, events)
 
     def _refuses_to_die(self, world: World, player: Entity) -> bool:
         """Relentless: survive a killing blow at 1 HP a few times per floor."""
@@ -99,8 +110,15 @@ class DeathSystem(BaseSystem):
         assert victim.monster is not None
         key, victim.monster.carried = victim.monster.carried, ""
         x, y = victim.position.point
-        if key and self._loot.drop_near(world, x, y, key, STOLEN_REACH):
+        if key and self._loot.drop_near(world, x, y, key, SURE_REACH):
             world.log(f"The {victim.name} drops what it stole.")
+            events.append(LootDroppedEvent(x, y))
+
+    def _drop_prize(self, world: World, victim: Entity, events: list[BaseEvent]) -> None:
+        """A Champion always leaves better gear, however crowded the floor is."""
+        key = self._loot.factory.champion_gear(world.floor, world.rng)
+        x, y = victim.position.point
+        if self._loot.drop_near(world, x, y, key, SURE_REACH):
             events.append(LootDroppedEvent(x, y))
 
     def _roll_drop(self, world: World, victim: Entity, events: list[BaseEvent]) -> None:

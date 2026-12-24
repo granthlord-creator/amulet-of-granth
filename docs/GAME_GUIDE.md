@@ -712,6 +712,41 @@ Rime Wolves and Frost Wraiths exist in the data but don't appear on any floor ye
 - **Thieves:** killing one always returns the item. If it reaches the stairs, it waits on the next floor with your item. On the last floor it has nowhere to run and fights.
 - **Trolls:** burning stops the healing, and so does a weapon with fire damage, for 3 turns. Poison, bleeding and other lingering damage lower it to 1 a turn.
 
+### Champions
+
+A Champion is a normal monster with a blue glow, **one modifier and one power**. Both are in its name, such as "Armored Vampiric Orc", and hovering over it explains them.
+
+- **How many:** none on floor 1, a 50% chance on floor 2, then one per floor. It replaces a normal monster. If the floor has a pack, there is a 50% chance that the Champion belongs to it.
+- **Strength:** x1.3 health before its modifier.
+- **Reward:** x3 experience, and always one piece of better gear: enchanted (+1, or +2 from floor 6), or a melee weapon with an element.
+- **Never Champions:** The Hunter and the Deathadder.
+
+| Modifier | Effect | From floor |
+|---|---|---|
+| **Brutal** | +1 damage, +2 from floor 5, +3 from floor 8. Spells and arrows count too | 2 |
+| **Hardy** | x1.7 health instead of x1.3 | 2 |
+| **Swift** | +20% speed | 2 |
+| **Watchful** | x1.5 perception, up to 100 | 2 |
+| **Armored** | +1 Defense, +2 from floor 5, +3 from floor 8 | 3 |
+| **Precise** | Your dodge chance is halved against it | 3 |
+| **Warded** | 30% less damage from spells and abilities that ignore Defense | 4 |
+| **Unshaken** | Stuns, freezes, slows, roots and fear last half as long, rounded up | 4 |
+
+| Power | Effect | From floor |
+|---|---|---|
+| **Volatile** | Two turns after death it bursts on its tile and the 8 around it. If you are inside you are Weakened: 25% less damage for 6 turns. Monsters are not affected. Half as common as other powers | 2 |
+| **Vampiric** | Heals 30% of the damage it deals to you. Bleeding stops the healing | 2 |
+| **Frenzied** | +15% speed for each turn it sees you, up to +75%. Resets when it hurts you | 3 |
+| **Shielding** | Friends within 3 tiles take half damage from direct hits. It does not protect itself | 3 |
+| **Bonded** | Takes half of each direct hit. Friends within 6 tiles share the rest | 3 |
+| **Sandthief** | Each hit that hurts you takes 1 Sand, up to 5. You get them back when it dies, or when you leave the floor without it | 5 |
+| **Echoing** | Each blow strikes the same tile again about a turn later, hit or miss. You can't dodge the second strike, only step away. Killing it ends the echo | 8 |
+| **Timeworn** | Its first death is taken back. It returns to where it was three turns ago, with the health it had then, but at most half. Only the second kill gives rewards | 8 |
+
+- **Limits:** Shielding and Bonded need a pack. Precise, Vampiric, Frenzied and Echoing only go to melee fighters. Trolls are never Hardy, Vampiric or Timeworn. Swift never comes with Frenzied, or Hardy with Vampiric or Timeworn.
+- **Sands and rewinding:** rewinding past a theft undoes it, for the usual price. If the last Sand is stolen you can't rewind until you get it back.
+- **Weakened** wears off on its own, and Rally removes it at once.
+
 ### Before they notice you
 
 Every monster is busy with something until it notices you. A pack or party shares one activity.

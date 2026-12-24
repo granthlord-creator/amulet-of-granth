@@ -21,6 +21,7 @@ from aog.ecs.world import World
 from aog.events.attack_hit_event import AttackHitEvent
 from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
+from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.death_system import DeathSystem
 from aog.systems.traits.guard_rules import GuardRules
 
@@ -32,6 +33,7 @@ PLAYER_CONDITIONS: dict[str, str] = {
     "rooted": "sloth",
     "hasted": "haste",
 }
+SHAKES = frozenset({"slowed", "frozen", "rooted", "fear"})
 CHILL_KEYS = frozenset({"slowed", "frozen", "sloth"})
 
 
@@ -73,6 +75,8 @@ class AfflictionSystem:
             key = mapped
         elif key == "frozen" and target.monster is not None:
             target.monster.brain.interrupt()
+        if key in SHAKES:
+            turns = ChampionRules.control(target, turns)
         buffs = target.status.buffs
         buffs[key] = max(buffs.get(key, 0), turns)
         events.append(StatusAppliedEvent(target.eid, key, turns))
@@ -116,7 +120,9 @@ class AfflictionSystem:
         for kind in sorted(dots):
             if not target.alive:
                 return
-            entry = dots[kind]
+            entry = dots.get(kind)
+            if entry is None:
+                continue
             target.health.hp -= entry[POWER]
             events.append(DamageTickedEvent(target.eid, entry[POWER], kind))
             entry[TURNS] -= 1

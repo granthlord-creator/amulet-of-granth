@@ -55,6 +55,8 @@ class FloorSystem(BaseSystem):
             monster.energy.energy = 0
             if monster.monster is not None:
                 monster.monster.brain.settle()
+                if monster.monster.champion is not None:
+                    monster.monster.champion.settle()
         world.entities = [player] + monsters
         world.floor_items = dict(target.items)
         world.fog.clear()

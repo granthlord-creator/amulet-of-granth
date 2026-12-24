@@ -19,6 +19,8 @@ import pygame
 
 from aog.ecs.world import World
 from aog.rendering.awareness_marker_renderer import AwarenessMarkerRenderer
+from aog.rendering.champion_glow_renderer import ChampionGlowRenderer
+from aog.rendering.danger_mark_renderer import DangerMarkRenderer
 from aog.rendering.effects_renderer import EffectsRenderer
 from aog.rendering.entity_renderer import EntityRenderer
 from aog.rendering.floor_item_renderer import FloorItemRenderer
@@ -52,6 +54,8 @@ class WorldRenderer:
         self._maps = maps
         self._items = items
         self._entities = entities
+        self._champions = ChampionGlowRenderer(entities)
+        self._marks = DangerMarkRenderer()
         self._clouds = FogCloudRenderer()
         self._fog = FogOfWarRenderer()
         self._cover = FogOfWarRenderer(remembered_alpha=0)
@@ -96,6 +100,8 @@ class WorldRenderer:
         if scene.lighting.lit:
             self._veil.update(self._map_id or 0, world.visible, scene.explored, dt)
             self._draw_light(screen, scene, offset, clock)
+        self._marks.draw(screen, world, offset, clock)
+        self._champions.draw(screen, world, visuals, offset, clock)
         self._entities.draw_bars(screen, world, visuals, offset, clock)
         ShieldRenderer.draw(screen, world, visuals, offset)
         self._awareness.draw(screen, world, visuals, offset)

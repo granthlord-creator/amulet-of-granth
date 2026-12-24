@@ -49,7 +49,20 @@ class Timeline:
         self._recording: tuple[EchoTurn, ...] = ()
         self.revision = 0
         self.rewinds = 0
-        self.sand = self.refill_sand
+        self.owned_sand = self.refill_sand
+
+    @property
+    def sand(self) -> int:
+        """Sands left to spend; those held by a living Sandthief on this floor are out of reach."""
+        return max(0, self.owned_sand - self._held_sand())
+
+    @sand.setter
+    def sand(self, value: int) -> None:
+        self.owned_sand = value + self._held_sand()
+
+    def _held_sand(self) -> int:
+        champions = (m.monster.champion for m in self.world.monsters() if m.monster is not None)
+        return sum(champion.sand for champion in champions if champion is not None)
 
     @property
     def class_key(self) -> str:
@@ -116,8 +129,8 @@ class Timeline:
         if len(self._undoable) > MAX_SNAPSHOTS:
             self._undoable.popleft().forget()
         if any(isinstance(e, FloorChangedEvent) and e.first_visit for e in events):
-            self.sand = self.refill_sand
-        self.sand = min(self.sand, self.max_sand)
+            self.owned_sand = self.refill_sand
+        self.owned_sand = min(self.owned_sand, self.max_sand)
         self.revision += 1
         return events
 
@@ -142,7 +155,7 @@ class Timeline:
             cost += 0 if free else 1
             count += 1
         self.undo_turns(count)
-        self.sand -= cost
+        self.owned_sand -= cost
         self.rewinds += count
         return True
 

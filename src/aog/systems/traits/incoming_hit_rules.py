@@ -20,6 +20,7 @@ import random
 from aog.content import modifier_keys as mk
 from aog.content.monster_template import MonsterTemplate
 from aog.ecs.entity import Entity
+from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.derived_stats import DerivedStats
 
 
@@ -35,7 +36,7 @@ class IncomingHitRules:
             return f"The {monster.name} swipes through mist."
         if rng.random() * 100 < stats.mods.get(mk.LUCK):
             return f"Lucky! The {monster.name} stumbles and misses."
-        if rng.random() * 100 < stats.dodge:
+        if rng.random() * 100 < ChampionRules.dodge(monster, stats.dodge):
             return f"You dodge the {monster.name}."
         if stats.block and rng.random() * 100 < stats.block:
             return f"You block the {monster.name} with your shield."

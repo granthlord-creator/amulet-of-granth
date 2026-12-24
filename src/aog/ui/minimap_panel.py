@@ -22,6 +22,7 @@ import pygame
 
 from aog.core.types import Point
 from aog.ecs.world import World
+from aog.rendering.constants import CHAMPION_BLUE
 from aog.ui.constants import MINIMAP_PLATE
 from aog.ui.map_layout import MapLayout
 from aog.ui.theme import UiTheme
@@ -67,7 +68,11 @@ class MinimapPanel:
         for monster in world.monsters():
             if world.spotted(monster):
                 color = LOSS if monster.awareness.aware else UNAWARE
-                self._dot(screen, corner, unit, monster.position.point, color, 1)
+                champion = monster.monster is not None and monster.monster.champion is not None
+                color = CHAMPION_BLUE if champion else color
+                self._dot(
+                    screen, corner, unit, monster.position.point, color, 2 if champion else 1
+                )
         self._dot(screen, corner, unit, world.player.position.point, GAIN, 1)
 
     def _surface(

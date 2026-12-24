@@ -19,6 +19,7 @@ import math
 from collections.abc import Iterator
 
 from aog.core.types import Color
+from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.effects.color_math import dimmed
 from aog.effects.effects_layer import EffectsLayer
@@ -28,6 +29,9 @@ from aog.rendering.constants import TILE
 from aog.rendering.lighting.constants import (
     BURNING_LIGHT,
     BURNING_REACH,
+    CHAMPION_LIGHT,
+    CHAMPION_RANGE,
+    CHAMPION_REACH,
     CRYSTAL_LIGHT,
     CRYSTAL_REACH,
     ECHO_LIGHT,
@@ -56,6 +60,7 @@ from aog.rendering.visual_tracker import VisualTracker
 
 SPELL_SHARE = 0.32
 ZONE_SHARE = 0.18
+CHAMPION_PULSE = 2.4
 FIXTURES: dict[FixtureKind, tuple[int, Color, float]] = {
     FixtureKind.EMBERS: (EMBER_REACH, EMBER_LIGHT, EMBER_FLICKER),
     FixtureKind.STAIRS_DOWN: (STAIRS_REACH, STAIRS_DOWN_LIGHT, 0.0),
@@ -137,6 +142,8 @@ class LightCollector:
         for eid, visual in visuals.visuals.items():
             entity = world.entity(eid)
             x, y = Camera.tile_center(visual.px, visual.py)
+            if entity.monster is not None and entity.monster.champion is not None:
+                yield from cls._champion(world, entity, x, y, clock, moving)
             if entity.is_player and not entity.is_echo:
                 strength = flicker(clock, 0.0, HERO_FLICKER if moving else 0.0)
                 yield LightSource(x, y, HERO_REACH, mood.hero, strength)
@@ -147,6 +154,17 @@ class LightCollector:
             if "burn" in entity.status.dots:
                 strength = flicker(clock, eid, 0.2 if moving else 0.0)
                 yield LightSource(x, y, BURNING_REACH, BURNING_LIGHT, strength, 0.5)
+
+    @classmethod
+    def _champion(
+        cls, world: World, entity: Entity, x: float, y: float, clock: float, moving: bool
+    ) -> Iterator[LightSource]:
+        """Blue light that also spills around corners before its Champion can be seen."""
+        if entity.position.distance_to(world.hero.position) > CHAMPION_RANGE:
+            return
+        strength = 0.88 + 0.12 * math.sin(clock * CHAMPION_PULSE) if moving else 1.0
+        glow = 0.6 if cls._seen(world, *entity.position.point) else 0.0
+        yield LightSource(x, y, CHAMPION_REACH, CHAMPION_LIGHT, strength, glow)
 
     @staticmethod
     def _seen(world: World, x: int, y: int) -> bool:

@@ -66,8 +66,9 @@ BUFF_ICONS = {
     "magma_shell": "flame",
     "thunder_ward": "bolt",
     "glacier_shell": "snow",
+    "weakened": "down",
 }
-HARMFUL = frozenset({"sloth"})
+HARMFUL = frozenset({"sloth", "weakened"})
 CHIP_HEIGHT = 30
 ABOUT_POISON = KEYWORDS["Poison"][1]
 ABOUT_BLEED = KEYWORDS["Bleed"][1]

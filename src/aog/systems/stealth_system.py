@@ -23,6 +23,7 @@ from aog.ecs.echo_scope import EchoScope
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.monster_noticed_event import MonsterNoticedEvent
+from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.constants import (
     DISTRACTED_PCT,
     NOTICE_FAR_PCT,
@@ -61,6 +62,7 @@ class StealthSystem(BaseSystem):
     def _perception(self, monster: Entity) -> int:
         assert monster.monster is not None
         perception = self._content.monsters[monster.monster.kind].perception
+        perception = ChampionRules.perception(monster, perception)
         if monster.monster.pastime.kind in (SLEEPING, ARGUING):
             return perception * DISTRACTED_PCT // 100
         return perception

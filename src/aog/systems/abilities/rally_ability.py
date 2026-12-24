@@ -42,6 +42,7 @@ class RallyAbility(BaseAbility):
         status.clear_poison()
         status.clear_bleed()
         status.buffs.pop("sloth", None)
+        status.buffs.pop("weakened", None)
         heal = max(1, self._stats.max_hp(player) * RALLY_HEAL_PCT // 100)
         self._combat.heal(player, heal, events)
         world.log("You rally! Your head clears.")

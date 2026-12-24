@@ -21,6 +21,7 @@ from aog.ecs.world import World
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.abilities.ability_targeting import AbilityTargeting
 from aog.systems.abilities.base_ability import BaseAbility
+from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.constants import MONSTER_BUFFS
 from aog.systems.stats_system import StatsSystem
 
@@ -46,7 +47,7 @@ class WarCryAbility(BaseAbility):
     def activate(self, world: World, player: Entity, events: list[BaseEvent]) -> int:
         turns = MONSTER_BUFFS["fear"].turns
         for monster in AbilityTargeting.visible_within(world, player, WAR_CRY_RANGE):
-            monster.status.buffs["fear"] = turns
+            monster.status.buffs["fear"] = ChampionRules.control(monster, turns)
             monster.awareness.notice(player.position.point)
             events.append(StatusAppliedEvent(monster.eid, "fear", turns))
         world.log("You roar! Your enemies scatter.")

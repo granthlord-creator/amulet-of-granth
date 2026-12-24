@@ -25,7 +25,6 @@ from aog.systems.combat_system import CombatSystem
 from aog.systems.death_system import DeathSystem
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.ranged.ammo_effects import AmmoEffects
-from aog.systems.shield_rules import ShieldRules
 from aog.systems.stats_system import StatsSystem
 
 
@@ -62,7 +61,7 @@ class RangedHitResolver:
         if crit:
             damage = damage * boost.crit_mult(stats.crit_mult) // 100
         damage = EchoRules.dealt(player, damage)
-        damage = ShieldRules.soften(world, player, target, damage, events)
+        damage = self._combat.guard.soften(world, player, target, damage, events)
         player.status.buffs.pop("ambush", None)
         player.status.buffs.pop("hidden", None)
         target.health.hp -= damage
@@ -76,5 +75,6 @@ class RangedHitResolver:
         self._effects.on_hit(world, player, target, ammo, damage, events)
         if target.health.hp <= 0 and target.alive:
             self._death.kill(world, target, events)
-            self._combat.feed_bloodlust(player)
+            if not target.alive:
+                self._combat.feed_bloodlust(player)
         return damage

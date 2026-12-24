@@ -20,6 +20,8 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.entity_healed_event import EntityHealedEvent
 from aog.systems.afflictions.affliction_system import AfflictionSystem
+from aog.systems.champions.champion_rules import ChampionRules
+from aog.systems.champions.constants import WARDED_PCT
 from aog.systems.combat_system import CombatSystem
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.fov_system import FovSystem
@@ -73,6 +75,7 @@ class SpellHarm:
             spell = f"{EchoRules.owner(caster)} {ctx.template.name}"
             world.log(f"{spell} hits the {victim.name} for {dealt}.", heard=True)
         else:
+            amount += ChampionRules.spell_might(caster)
             amount, who = self._resisted(ctx, victim, amount), EchoRules.victim(victim)
             spell = f"The {caster.name}'s {ctx.template.name}"
             if amount <= 0:
@@ -80,6 +83,7 @@ class SpellHarm:
                 return 0
             dealt = self.afflictions.harm(world, caster, victim, amount, ctx.events)
             world.log(f"{spell} hits {who} for {dealt}.", heard=True)
+            self.combat.champion_hits.on_hurt(world, caster, victim, dealt, ctx.events)
             if loud:
                 NoiseSystem.ring(world, victim.position.point, ctx.events)
         ctx.dealt += dealt
@@ -95,7 +99,8 @@ class SpellHarm:
     def lingering(self, victim: Entity, kind: str, power: int) -> int:
         """Power of damage over time after the player's resistances; monsters have none."""
         if not victim.is_player:
-            return power
+            warded = ChampionRules.has(victim, "warded")
+            return max(1, power * (100 - WARDED_PCT) // 100) if warded and power > 0 else power
         return IncomingHitRules.lingering(power, kind, victim, self.stats.derive(victim))
 
     def heal(self, world: World, entity: Entity, amount: int, events: list[BaseEvent]) -> int:

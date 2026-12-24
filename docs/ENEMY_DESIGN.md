@@ -1,6 +1,6 @@
 # Enemy design
 
-The plan for enemy variety and elites. Steps 1 to 3 are built: the behaviours, the life before the fight, and the new Dungeon monsters and packs (see section 14 of [GAME_GUIDE.md](GAME_GUIDE.md)). The rest is not in the game yet.
+The plan for enemy variety and elites. Steps 1 to 4 are built: the behaviours, the life before the fight, the new Dungeon monsters and packs, and Champions (see section 14 of [GAME_GUIDE.md](GAME_GUIDE.md)). The rest is not in the game yet.
 
 - **Decided** means Kemal chose it.
 - *Proposal* means Claude suggested it. Change or cross out anything.
@@ -105,11 +105,12 @@ The Frost Shaman and Storm Caller appear with covens, from the lower Dungeon on.
 |---|---|---|
 | **Look** | Blue glow | Gold glow and a random name |
 | **Powers** | 1 | 2 |
-| **Health** | x1.6 | x2.5 |
-| **Damage** | +15% | +25% |
+| **Modifiers** | 1 in the Dungeon, 2 from the Crypts, 3 in the late game | To be decided |
+| **Health** | x1.3, or x1.7 when Hardy | x2.5 |
+| **Damage** | Only through Brutal | +25% |
 | **Experience** | x3 | x8 |
 | **Pack** | Sometimes | Always |
-| **Drops** | A Magic or Awakened item | The Legendary item it wears |
+| **Drops** | A Magic or Awakened item. Until those exist, enchanted or elemental gear | The Legendary item it wears |
 | **How often** | About one per floor | About one every 3-4 floors, from danger 3 |
 
 Beasts can't wear gear. They have swallowed it instead.
@@ -118,14 +119,18 @@ Beasts can't wear gear. They have swallowed it instead.
 
 | Power | Effect | Your answer | From danger |
 |---|---|---|---|
-| **Volatile** | Explodes two turns after death | Step away, or use it on its friends | 1 |
-| **Vampiric** | Heals from hitting you | Dodge, block, keep away | 1 |
+| **Volatile** | Bursts two turns after death and weakens you. It deals no damage and ignores monsters | Step away | 1 |
+| **Vampiric** | Heals 30% of the damage it deals to you | Dodge, block, keep away, or make it bleed | 1 |
 | **Frenzied** | Gets faster each turn until it hits you | Let a weak hit through on purpose | 3 |
 | **Shielding** | Nearby friends take half damage | Pull it away, or kill it first | 3 |
 | **Bonded** | Shares the damage it takes with its pack | Hit many at once | 3 |
 | **Sandthief** | A hit steals a Sand, returned when it dies | Rewind before it reaches you | 5 |
 | **Echoing** | Every attack strikes the same tile again a turn later | Keep moving | 8 |
 | **Timeworn** | When killed, it rewinds three turns, once | Save your strength for the second kill | 8 |
+
+### Modifiers
+
+**Decided:** simple bonuses that come on top of the power: Brutal, Hardy, Swift, Watchful, Armored, Precise, Warded and Unshaken. The exact numbers for modifiers and powers are in section 14 of the game guide.
 
 ### Rules
 
@@ -141,7 +146,7 @@ Beasts can't wear gear. They have swallowed it instead.
 1. **Done.** Behaviours for today's monsters
 2. **Done.** Life before the fight
 3. **Done.** New Dungeon monsters (Shieldbearer, Pickpocket, Orc, Drummer, Troll) and packs
-4. Champions and their powers
+4. **Done.** Champions with modifiers and powers
 5. New monsters for the other branches, together with their branch
 6. Legends and the time powers, once legendary items and monsters with gear exist
 

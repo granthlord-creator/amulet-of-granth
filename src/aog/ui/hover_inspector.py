@@ -21,7 +21,7 @@ import pygame
 from aog.content.constants import ARGUING, PATROLLING, SLEEPING, WORKING
 from aog.ecs.world import World
 from aog.rendering.camera import Camera
-from aog.rendering.constants import TILE
+from aog.rendering.constants import CHAMPION_BLUE, TILE
 from aog.systems.game_rules import GameRules
 from aog.ui.inventory.gear_comparison import GearComparison
 from aog.ui.item_describer import ItemDescriber
@@ -84,15 +84,24 @@ class HoverInspector:
     def _monster_lines(world: World, rules: GameRules, eid: int) -> list[Line]:
         monster = world.entity(eid)
         template = rules.content.monsters[monster.monster.kind]
+        champion = monster.monster.champion
         lines: list[Line] = [
-            (monster.name, LOSS if template.desc else WHITE),
+            (monster.name, CHAMPION_BLUE if champion else LOSS if template.desc else WHITE),
             (f"Health {monster.health.hp}/{rules.stats.max_hp(monster)}", WHITE),
             (
                 f"Attack {monster.combat.base_attack}   "
-                f"Defense {monster.combat.base_defense}   Speed {template.speed}",
+                f"Defense {monster.combat.base_defense}   Speed {rules.stats.speed(monster)}",
                 WHITE,
             ),
         ]
+        if champion is not None:
+            book = rules.content.champions
+            traits = [book.trait(key) for key in (*champion.modifiers, champion.power)]
+            lines += [(f"{trait.name}: {trait.desc}", CHAMPION_BLUE) for trait in traits]
+            if champion.sand:
+                lines.append((f"Holding Sands of Time: {champion.sand}", LOSS))
+            if champion.returned:
+                lines.append(("It can't turn back time again", GAIN))
         if monster.monster.brain.is_calling:
             lines.append(("About to wake everything nearby. Stop it!", LOSS))
         elif monster.monster.brain.drumming:

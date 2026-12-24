@@ -89,6 +89,7 @@ BUFFS: dict[str, BuffSpec] = {
     "thornrot": BuffSpec("Thornrot-hided", 12),
     "magma_shell": BuffSpec("Magma-shelled", 12),
     "thunder_ward": BuffSpec("Thunder-warded", 12),
+    "weakened": BuffSpec("Weakened", 6),
     "glacier_shell": BuffSpec("Glacier-shelled", 14),
 }
 BUFF_BONUSES: dict[str, BuffBonus] = {
@@ -102,6 +103,7 @@ BUFF_BONUSES: dict[str, BuffBonus] = {
     "thornrot": BuffBonus(defense=3, thorns=6),
     "magma_shell": BuffBonus(defense=6, thorns=5),
     "thunder_ward": BuffBonus(defense=5, thorns=6),
+    "weakened": BuffBonus(damage_pct=-25),
     "glacier_shell": BuffBonus(defense=8),
 }
 MONSTER_BUFFS: dict[str, BuffSpec] = {

@@ -43,6 +43,8 @@ class EscapeSystem:
         twin.awareness.forget()
         twin.monster.brain.settle()
         twin.monster.pastime.settle()
+        if twin.monster.champion is not None:
+            twin.monster.champion.settle()
         world.floors[world.floor + 1] = FloorState(
             below.game_map, below.name, [*below.monsters, twin], below.items
         )

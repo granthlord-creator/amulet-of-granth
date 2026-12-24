@@ -31,6 +31,7 @@ from aog.content.light_template import LightTemplate
 from aog.content.monster_template import MonsterTemplate
 from aog.content.progression_rules import ProgressionRules
 from aog.content.vault_template import VaultTemplate
+from aog.factories.champion_content_loader import ChampionContentLoader
 from aog.factories.character_content_loader import CharacterContentLoader
 from aog.factories.spell_content_loader import SpellContentLoader
 
@@ -94,6 +95,7 @@ class ContentLoader:
             consumables_per_floor=floors_data["consumables_per_floor"],
             appearances=self._load_appearances(),
             progression=ProgressionRules(**self._read("progression.json")).with_xp_table(),
+            champions=ChampionContentLoader.book(self._read("champions.json")),
             consumable_keys=tuple(k for k, it in items.items() if it.consumable),
             spells=SpellContentLoader().spells(self._read("spells.json")),
             arguments=tuple(

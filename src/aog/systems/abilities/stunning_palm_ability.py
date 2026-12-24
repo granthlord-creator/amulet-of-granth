@@ -21,6 +21,7 @@ from aog.ecs.world import World
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.abilities.ability_targeting import AbilityTargeting
 from aog.systems.abilities.base_ability import BaseAbility
+from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.combat_system import CombatSystem
 from aog.systems.stats_system import StatsSystem
 
@@ -47,9 +48,10 @@ class StunningPalmAbility(BaseAbility):
         target = max(foes, key=lambda m: (m.combat.base_attack, -m.eid))
         self._combat.player_attack(world, player, target, events)
         if target.alive:
-            target.energy.energy -= self._stats.move_time(target) * STUN_TURNS
+            turns = ChampionRules.control(target, STUN_TURNS)
+            target.energy.energy -= self._stats.move_time(target) * turns
             if target.monster is not None:
                 target.monster.brain.interrupt()
-            events.append(StatusAppliedEvent(target.eid, "stunned", STUN_TURNS))
+            events.append(StatusAppliedEvent(target.eid, "stunned", turns))
             world.log(f"The {target.name} is stunned!")
         return self._stats.attack_time(player)

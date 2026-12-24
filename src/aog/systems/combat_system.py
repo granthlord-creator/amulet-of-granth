@@ -27,6 +27,9 @@ from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.element_proc_triggered_event import ElementProcTriggeredEvent
 from aog.events.entity_healed_event import EntityHealedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
+from aog.systems.champions.champion_hits import ChampionHits
+from aog.systems.champions.champion_rules import ChampionRules
+from aog.systems.champions.hit_guard import HitGuard
 from aog.systems.constants import (
     BLEED_MAX_STACKS,
     BLEED_TURNS,
@@ -45,7 +48,6 @@ from aog.systems.death_system import DeathSystem
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.noise_system import NoiseSystem
-from aog.systems.shield_rules import ShieldRules
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.guard_rules import GuardRules
 from aog.systems.traits.incoming_hit_rules import IncomingHitRules
@@ -53,10 +55,14 @@ from aog.systems.traits.outgoing_damage_rules import OutgoingDamageRules
 
 
 class CombatSystem(BaseSystem):
-    def __init__(self, content: ContentRegistry, stats: StatsSystem, death: DeathSystem) -> None:
+    def __init__(
+        self, content: ContentRegistry, stats: StatsSystem, death: DeathSystem, hits: ChampionHits
+    ) -> None:
         super().__init__(content)
         self._stats = stats
         self._death = death
+        self.guard = HitGuard(death)
+        self.champion_hits = hits
         self.outgoing = OutgoingDamageRules(content)
         self._incoming = IncomingHitRules()
 
@@ -81,7 +87,7 @@ class CombatSystem(BaseSystem):
             elemental += STORM_DAMAGE
             events.append(ElementProcTriggeredEvent(target.eid, "storm"))
         total = EchoRules.dealt(player, phys + elemental)
-        total = ShieldRules.soften(world, player, target, total, events)
+        total = self.guard.soften(world, player, target, total, events)
         elemental = min(total, EchoRules.dealt(player, elemental))
         player.status.buffs.pop("ambush", None)
         player.status.buffs.pop("hidden", None)
@@ -112,7 +118,7 @@ class CombatSystem(BaseSystem):
         stats = self._stats.derive(player)
         boost = self.outgoing.boost(player, target, stats, stats.max_hp, weapon=False)
         total = EchoRules.dealt(player, max(1, int(amount * boost.factor)))
-        total = ShieldRules.soften(world, player, target, total, events)
+        total = self.guard.soften(world, player, target, total, events, magic=True)
         player.status.buffs.pop("hidden", None)
         target.health.hp -= total
         target.awareness.notice(player.position.point)
@@ -128,7 +134,8 @@ class CombatSystem(BaseSystem):
         if target.health.hp > 0:
             return
         self._death.kill(world, target, events)
-        self.feed_bloodlust(player)
+        if not target.alive:
+            self.feed_bloodlust(player)
 
     @staticmethod
     def feed_bloodlust(player: Entity) -> None:
@@ -148,6 +155,7 @@ class CombatSystem(BaseSystem):
     ) -> None:
         assert monster.monster is not None
         rng, stats = world.rng, self._stats.derive(player)
+        self.champion_hits.on_swing(world, monster, player, events)
         missed = self._incoming.avoid(rng, monster, player, stats)
         if missed is not None:
             events.append(AttackMissedEvent(monster.eid, player.eid))
@@ -167,6 +175,7 @@ class CombatSystem(BaseSystem):
             blow = f"The {monster.name} hits {EchoRules.victim(player)} for {damage}"
             world.log(f"{blow}{' (CRIT!)' if crit else ''}.", heard=True)
             self._afflict_player(world, player, stats, template.poison, template.bleed, events)
+        self.champion_hits.on_hurt(world, monster, player, damage, events)
         self._retaliate(world, monster, player, stats, events)
         if player.health.hp <= 0:
             self._death.kill(world, player, events)
@@ -230,7 +239,9 @@ class CombatSystem(BaseSystem):
 
     def _apply_procs(self, target: Entity, procs: tuple[str, ...], events: list[BaseEvent]) -> None:
         if "frost" in procs:
-            target.energy.energy -= self._stats.move_time(target) // 2
+            target.energy.energy -= ChampionRules.control(
+                target, self._stats.move_time(target) // 2
+            )
             events.append(ElementProcTriggeredEvent(target.eid, "frost"))
         if "fire" in procs:
             target.status.buffs["scorched"] = MONSTER_BUFFS["scorched"].turns

@@ -27,6 +27,10 @@ from aog.factories.pastime_assigner import PastimeAssigner
 from aog.systems.abilities.ability_registry import AbilityRegistry
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.bag_sorter import BagSorter
+from aog.systems.champions.burst_zone_effect import BurstZoneEffect
+from aog.systems.champions.champion_endings import ChampionEndings
+from aog.systems.champions.champion_hits import ChampionHits
+from aog.systems.champions.echo_zone_effect import EchoZoneEffect
 from aog.systems.combat_system import CombatSystem
 from aog.systems.death_system import DeathSystem
 from aog.systems.echo.echo_performer import EchoPerformer
@@ -104,13 +108,16 @@ class GameRules:
         naming = ItemNamingSystem(content)
         loot_factory, monsters = LootFactory(content), MonsterFactory(content)
         loot = LootSystem(content, loot_factory)
-        death = DeathSystem(content, ExperienceSystem(content, perks), loot, modifiers)
-        combat = CombatSystem(content, stats, death)
+        zones = ZoneSystem(ZoneEffectRegistry())
+        experience = ExperienceSystem(content, perks)
+        death = DeathSystem(content, experience, loot, modifiers, ChampionEndings(zones))
+        combat = CombatSystem(content, stats, death, ChampionHits(zones))
         afflictions = AfflictionSystem(death)
         mana = ManaSystem(stats)
         status = StatusSystem(content, stats, death, fov, afflictions, mana)
         projectiles = ProjectileSystem(PayloadRegistry())
-        zones = ZoneSystem(ZoneEffectRegistry())
+        zones.effects.register(BurstZoneEffect())
+        zones.effects.register(EchoZoneEffect(stats, afflictions))
         spells = SpellRegistry(content, combat, stats, fov, projectiles, zones, afflictions, mana)
         ranged = RangedSystem(content, combat, stats, projectiles, afflictions, death)
         levels = LevelGenerator(content)

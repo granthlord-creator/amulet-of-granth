@@ -23,6 +23,7 @@ from aog.ecs.world import World
 from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.entity_healed_event import EntityHealedEvent
 from aog.systems.afflictions.affliction_system import AfflictionSystem
+from aog.systems.champions.champion_turns import ChampionTurns
 from aog.systems.constants import BUFFS, MONSTER_BLEED_DAMAGE
 from aog.systems.death_system import DeathSystem
 from aog.systems.fov_system import FovSystem
@@ -59,6 +60,7 @@ class StatusSystem(BaseSystem):
             self._tick_monster_buffs(monster)
             self._tick_monster_poison(world, monster, events)
             self._tick_monster_bleed(world, monster, events)
+            ChampionTurns.tick(world, monster)
             if monster.alive:
                 self._afflictions.tick_dots(world, monster, events)
                 self._regrow(world, monster, events)

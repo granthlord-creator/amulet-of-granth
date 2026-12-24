@@ -18,6 +18,7 @@ from __future__ import annotations
 from aog.concurrency.seeded_rng import derive_rng
 from aog.content.content_registry import ContentRegistry
 from aog.ecs.floor_state import FloorState
+from aog.factories.champion_promoter import ChampionPromoter
 from aog.factories.floor_populator import FloorPopulator
 from aog.factories.pastime_assigner import PastimeAssigner
 from aog.world.generators.level_generator import LevelGenerator
@@ -35,6 +36,7 @@ class DungeonFactory:
         self._levels = levels
         self._populator = populator
         self._pastimes = pastimes
+        self._champions = ChampionPromoter(content)
 
     def build_biome(self, seed: int, biome_key: str, existing: set[int]) -> dict[int, FloorState]:
         content = self._content
@@ -51,6 +53,7 @@ class DungeonFactory:
             style = game_map.theme or game_map.layout
             floor_state = FloorState(game_map, biome.layout_names.get(style, biome.name))
             groups = self._populator.populate(floor_state, number, spec, rng)
+            self._champions.promote(groups, number, derive_rng(seed, f"champions:{number}"))
             self._pastimes.assign(floor_state, groups, derive_rng(seed, f"pastimes:{number}"))
             built[number] = floor_state
         return built
