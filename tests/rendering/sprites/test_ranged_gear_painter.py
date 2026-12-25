@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     Tests paint icons through GearIconPainter for every launcher and ammunition template.
-    The held sprite is drawn with WeaponPainter onto a blank canvas and checked for pixels.
+    The held drawing is cut from the gear ArtSheet and checked for pixels.
     Pygame runs with the dummy video driver set by the shared conftest.
 """
 
@@ -17,9 +17,8 @@ from __future__ import annotations
 
 import pygame
 
+from aog.rendering.sprites.art_sheet import ArtSheet
 from aog.rendering.sprites.gear_icon_painter import GearIconPainter
-from aog.rendering.sprites.pixel_canvas import canvas
-from aog.rendering.sprites.weapon_painter import WeaponPainter
 
 
 def painted(surface: pygame.Surface) -> int:
@@ -33,8 +32,6 @@ def test_every_ranged_item_has_an_icon(kit):
             assert painted(painter.paint(key)) > 10, key
 
 
-def test_held_launchers_are_drawn(kit):
+def test_held_launchers_are_drawn():
     for style in ("bow", "longbow", "crossbow", "arbalest"):
-        s = canvas()
-        WeaponPainter.weapon(s, style, (150, 100, 60))
-        assert painted(s) > 5, style
+        assert painted(ArtSheet("gear").cell(style)) > 5, style

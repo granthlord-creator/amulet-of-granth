@@ -130,7 +130,9 @@ All code lives in the `aog` package under `src/`; `main.py` only reads the comma
 | `src/aog/ai/` | Monster behaviours, pathfinding, auto-explore and auto-attack. |
 | `src/aog/events/`, `src/aog/core/` | Game events and the event bus that carries them, plus shared types. |
 | `src/aog/concurrency/` | The task runner that runs loading, saving and peeking on worker threads. |
-| `src/aog/rendering/` | Placeholder pixel art and the pixel font, both generated in code, the camera and the world renderers. |
+| `src/aog/data/art/` | The hero's gear, the monsters and every spell and ability effect as PNG sheets with JSON lists. Edit the art here. |
+| `src/aog/effects/vfx/` | What effect plays when: the parts of each effect and how they attach to casters, victims, missiles and lines. |
+| `src/aog/rendering/` | The camera, the world renderers, the dungeon tiles and icons painted in code, and the pixel font. |
 | `src/aog/effects/` | Particles, damage numbers, shake and hit-stop, driven by game events. |
 | `src/aog/ui/` | HUD, hotbar, tooltips, menus, and the character sheet and bag screen. `ui/theme/` holds the hourglass look: colours, frames, clocks and icons. |
 | `src/aog/input/` | Key bindings. |

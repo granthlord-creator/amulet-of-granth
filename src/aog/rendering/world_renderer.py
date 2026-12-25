@@ -18,6 +18,8 @@ from __future__ import annotations
 import pygame
 
 from aog.ecs.world import World
+from aog.effects.vfx.constants import GROUND, OVER
+from aog.effects.vfx.effect_book import EffectBook
 from aog.rendering.awareness_marker_renderer import AwarenessMarkerRenderer
 from aog.rendering.brazier_renderer import BrazierRenderer
 from aog.rendering.champion_glow_renderer import ChampionGlowRenderer
@@ -38,7 +40,15 @@ from aog.rendering.map_surface_builder import MapSurfaceBuilder
 from aog.rendering.projectile_renderer import ProjectileRenderer
 from aog.rendering.scene import Scene
 from aog.rendering.shield_renderer import ShieldRenderer
+from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 from aog.rendering.threat_renderer import ThreatRenderer
+from aog.rendering.vfx import (
+    AuraRenderer,
+    FallenRenderer,
+    FrameBook,
+    StageRenderer,
+    ZoneArtRenderer,
+)
 from aog.rendering.zone_renderer import ZoneRenderer
 from aog.systems.stats_system import StatsSystem
 
@@ -51,6 +61,7 @@ class WorldRenderer:
         entities: EntityRenderer,
         effects: EffectsRenderer,
         stats: StatsSystem,
+        atlas: SpriteAtlas,
     ) -> None:
         self._maps = maps
         self._items = items
@@ -61,7 +72,12 @@ class WorldRenderer:
         self._fog = FogOfWarRenderer()
         self._cover = FogOfWarRenderer(remembered_alpha=0)
         self._zones = ZoneRenderer()
-        self._projectiles = ProjectileRenderer()
+        frames = FrameBook()
+        self._stage = StageRenderer(frames)
+        self._zone_art = ZoneArtRenderer(frames)
+        self._auras = AuraRenderer(frames)
+        self._fallen = FallenRenderer(atlas)
+        self._projectiles = ProjectileRenderer(frames, EffectBook.shared())
         self._threats = ThreatRenderer(stats)
         self._awareness = AwarenessMarkerRenderer()
         self._sprites = LightSpriteBook()
@@ -91,25 +107,32 @@ class WorldRenderer:
             self._fixtures.sconces(
                 screen, scene.fixtures, scene.explored, scene.mood.torch, offset
             )
-        self.effects.draw_decals(screen, scene.effects, offset)
         BrazierRenderer.draw(
             screen, world, scene.explored, offset, clock, scene.lighting.flickers
         )
         self._items.draw(screen, world, scene.explored, offset, clock)
-        self._zones.draw(screen, world, offset, clock, scene.lighting.lit)
+        stage = scene.stage
+        drawn = {z.zid for z in world.zones if self._zone_art.has_art(stage, z)}
+        self._zones.draw(screen, world, offset, clock, scene.lighting.lit, drawn)
+        self._zone_art.draw(screen, world, stage, offset, clock, GROUND)
+        self._stage.draw_ground(screen, stage, world, offset)
         self._threats.draw(screen, world, offset, clock)
+        self._auras.draw(screen, world, stage, visuals, offset, clock, GROUND)
+        self._fallen.draw(screen, stage, offset)
         self._entities.draw(screen, world, visuals, offset, clock)
         self._clouds.draw(screen, world, offset, clock)
         dt, self._clock = max(0.0, clock - self._clock), clock
         if scene.lighting.lit:
             self._veil.update(self._map_id or 0, world.visible, scene.explored, dt)
             self._draw_light(screen, scene, offset, clock)
+        self._zone_art.draw(screen, world, stage, offset, clock, OVER)
+        self._auras.draw(screen, world, stage, visuals, offset, clock, OVER)
         self._marks.draw(screen, world, offset, clock)
         self._champions.draw(screen, world, visuals, offset, clock)
         self._entities.draw_bars(screen, world, visuals, offset, clock)
         ShieldRenderer.draw(screen, world, visuals, offset)
         self._awareness.draw(screen, world, visuals, offset)
-        self._projectiles.draw(screen, world, scene.shots, offset)
+        self._projectiles.draw(screen, world, scene.shots, offset, clock)
 
     def _draw_light(
         self, screen: pygame.Surface, scene: Scene, offset: tuple[int, int], clock: float
@@ -147,6 +170,7 @@ class WorldRenderer:
     def draw_effects(
         self, screen: pygame.Surface, scene: Scene, offset: tuple[int, int]
     ) -> None:
+        self._stage.draw_over(screen, scene.stage, scene.world, offset)
         self.effects.draw_overlay(
             screen, scene.effects, scene.world, offset, scene.lighting.lit
         )

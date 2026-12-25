@@ -22,6 +22,7 @@ from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.element_proc_triggered_event import ElementProcTriggeredEvent
+from aog.events.spell_struck_event import SpellStruckEvent
 from aog.systems.spells.constants import SCHOOL_ELEMENTS
 from aog.systems.spells.effects.spell_effect_registry import SpellEffectRegistry
 from aog.systems.spells.spell_context import SpellContext
@@ -60,6 +61,7 @@ class SpellExecutor:
         """Resolve the spell's victim steps on one creature, with its school's sparks."""
         if victim.eid not in ctx.hits:
             ctx.hits.append(victim.eid)
+        ctx.events.append(SpellStruckEvent(ctx.caster.eid, ctx.template.key, victim.eid))
         schools = ctx.template.schools
         element = next((SCHOOL_ELEMENTS[s] for s in schools if s in SCHOOL_ELEMENTS), "")
         if element:

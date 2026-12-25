@@ -22,37 +22,28 @@ from aog.content.content_registry import ContentRegistry
 from aog.core.item_key import ItemKey
 from aog.core.types import Color
 from aog.rendering.constants import SKIN, TILE
+from aog.rendering.hero_pose import HeroPose
+from aog.rendering.sprites.art_sheet import ArtSheet
 from aog.rendering.sprites.consumable_icon_painter import ConsumableIconPainter
 from aog.rendering.sprites.decor_painter import DecorPainter
 from aog.rendering.sprites.gear_icon_painter import GearIconPainter
-from aog.rendering.sprites.humanoid_painter import HumanoidPainter
-from aog.rendering.sprites.monster_painter import MonsterPainter
+from aog.rendering.sprites.hero_painter import HeroPainter
 from aog.rendering.sprites.pixel_canvas import finish, white_version
 from aog.rendering.sprites.tile_painter import TilePainter
 
 UNSEEN_SLOTS = ("ammo",)
-BIG_MONSTERS: dict[str, float] = {
-    "hunter": 1.4,
-    "orc": 1.15,
-    "orc_chainman": 1.15,
-    "orc_reaver": 1.2,
-    "bone_knight": 1.15,
-    "troll": 1.5,
-    "ogre": 1.7,
-    "grumhold": 2.0,
-}
 PLUS_GLOW: Color = (255, 240, 170)
 
 
 class SpriteAtlas:
     def __init__(self, content: ContentRegistry) -> None:
         self._content = content
-        self.humanoids = HumanoidPainter(content)
+        self.heroes = HeroPainter(content)
         self.tiles = TilePainter(content)
         self.decor = DecorPainter()
         self.consumables = ConsumableIconPainter(content)
         self._gear = GearIconPainter(content)
-        self._monsters = MonsterPainter()
+        self._monsters = ArtSheet("monsters")
         self._monster_cache: dict[str, tuple[pygame.Surface, pygame.Surface]] = {}
         self._player_cache: dict[tuple, tuple[pygame.Surface, pygame.Surface]] = {}
         self._figure_cache: dict[tuple, pygame.Surface] = {}
@@ -61,19 +52,21 @@ class SpriteAtlas:
     def monster(self, key: str) -> tuple[pygame.Surface, pygame.Surface]:
         """The monster's sprite and its white hit-flash version."""
         if key not in self._monster_cache:
-            sprite = self._monsters.paint(key)
-            if key in BIG_MONSTERS:
-                sprite = pygame.transform.scale_by(sprite, BIG_MONSTERS[key])
+            sprite = pygame.transform.scale_by(self._monsters.cell(key), 2)
             self._monster_cache[key] = (sprite, white_version(sprite))
         return self._monster_cache[key]
 
     def player(
-        self, equipment: dict[str, str], tunic: Color, skin: Color = SKIN
+        self,
+        equipment: dict[str, str],
+        tunic: Color,
+        skin: Color = SKIN,
+        pose: HeroPose = HeroPose.STAND,
     ) -> tuple[pygame.Surface, pygame.Surface]:
         equipment = self._visible(equipment)
-        key = (tuple(sorted(equipment.items())), tunic, skin)
+        key = (tuple(sorted(equipment.items())), tunic, skin, pose)
         if key not in self._player_cache:
-            sprite = self.humanoids.sprite(equipment, tunic, skin)
+            sprite = self.heroes.sprite(equipment, tunic, skin, pose)
             self._player_cache[key] = (sprite, white_version(sprite))
         return self._player_cache[key]
 
@@ -83,7 +76,7 @@ class SpriteAtlas:
         equipment = self._visible(equipment)
         key = (tuple(sorted(equipment.items())), tunic, size, skin)
         if key not in self._figure_cache:
-            self._figure_cache[key] = self.humanoids.figure(equipment, tunic, size, skin)
+            self._figure_cache[key] = self.heroes.figure(equipment, tunic, size, skin)
         return self._figure_cache[key]
 
     def consumable_icon(self, kind: str, look: int, size: int = TILE) -> pygame.Surface:

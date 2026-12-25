@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 import math
+from collections.abc import Collection
 
 import pygame
 
@@ -40,8 +41,12 @@ class ZoneRenderer:
         offset: tuple[int, int],
         clock: float,
         lit: bool = False,
+        drawn: Collection[int] = (),
     ) -> None:
+        """Tint the tiles of every zone, except the ones that have a drawing of their own."""
         for zone in world.zones:
+            if zone.zid in drawn:
+                continue
             alpha = BASE_ALPHA + int(PULSE_ALPHA * (0.5 + 0.5 * math.sin(clock * PULSE_RATE)))
             self._tile.fill((*zone.color, int(alpha * LIT_SHARE) if lit else alpha))
             for x, y in zone.tiles:

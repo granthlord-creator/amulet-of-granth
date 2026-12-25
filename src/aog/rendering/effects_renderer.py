@@ -1,15 +1,15 @@
 """
 Classes or Structs:
-    EffectsRenderer: Draws decals, shock rings, particles and floating texts.
+    EffectsRenderer: Draws shock rings, particles and floating texts.
 
 Purpose:
     This module turns the effect objects into pixels.
-    Blood stains go under everything, while rings, particles and numbers go on top.
+    Rings and particles go over the world, and numbers go over everything.
     Floating texts pop in large, settle and fade out.
 
 Description:
     EffectsRenderer reads the EffectsLayer and leaves the particles to a ParticleRenderer.
-    The decals method is called before entities and the overlay method after the fog of war.
+    The overlay method is called after the fog of war.
     It runs on the main thread like every renderer.
 """
 
@@ -33,14 +33,6 @@ class EffectsRenderer:
         self._fonts = fonts
         self._reading = reading
         self._particles = ParticleRenderer()
-
-    @staticmethod
-    def draw_decals(screen: pygame.Surface, effects: EffectsLayer, offset: tuple[int, int]) -> None:
-        ox, oy = offset
-        for x, y, color in effects.decals.values():
-            pygame.draw.ellipse(
-                screen, tuple(c // 2 for c in color), (x + ox - 11, y + oy + 2, 22, 10)
-            )
 
     def draw_overlay(
         self,

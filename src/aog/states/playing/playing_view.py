@@ -84,6 +84,7 @@ class PlayingView:
             EntityRenderer(assets.atlas, assets.rules.stats),
             EffectsRenderer(services.fonts, theme.reading),
             assets.rules.stats,
+            assets.atlas,
         )
         self._peek_ghosts = PeekRenderer(assets.atlas, theme.text)
         self._overlay = ScreenOverlayRenderer(services.cosmetic_rng)
@@ -145,6 +146,7 @@ class PlayingView:
             visuals=session.visuals,
             shots=session.shots,
             effects=session.effects,
+            stage=session.stage,
             fixtures=session.fixtures,
             mood=session.mood,
             lighting=session.settings.lighting,

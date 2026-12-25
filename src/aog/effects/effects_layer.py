@@ -19,7 +19,7 @@ import math
 import random
 
 from aog.core.types import Color
-from aog.effects.constants import RING_LIFE, TEXT_RISE
+from aog.effects.constants import RING_LIFE, TEXT_LIFT, TEXT_RISE
 from aog.effects.flash_light import FlashLight
 from aog.effects.floating_text import FloatingText
 from aog.effects.particle_pool import ParticlePool
@@ -38,14 +38,12 @@ class EffectsLayer:
         self.texts: list[FloatingText] = []
         self.rings: list[ShockRing] = []
         self.flashes: list[FlashLight] = []
-        self.decals: dict[int, tuple[float, float, Color]] = {}
 
     def clear(self) -> None:
         self.particles.clear()
         self.texts.clear()
         self.rings.clear()
         self.flashes.clear()
-        self.decals.clear()
 
     def burst(
         self,
@@ -138,7 +136,8 @@ class EffectsLayer:
     def text(
         self, x: float, y: float, text: str, color: Color, size: int, life: float = 0.8
     ) -> None:
-        self.texts.append(FloatingText(x, y, text, color, size, life))
+        """Words and numbers float above the creature, clear of the effects on it."""
+        self.texts.append(FloatingText(x, y - TEXT_LIFT, text, color, size, life))
 
     def flash(
         self, x: float, y: float, color: Color, reach: float = 4.0, life: float = 0.3

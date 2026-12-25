@@ -29,6 +29,7 @@ from aog.effects.banner import Banner
 from aog.effects.effects_layer import EffectsLayer
 from aog.effects.impact_tracker import ImpactTracker
 from aog.effects.item_notice import ItemNotice
+from aog.effects.vfx import EffectBook, EffectStage
 from aog.events.action_refused_event import ActionRefusedEvent
 from aog.events.time_rewound_event import TimeRewoundEvent
 from aog.rendering.camera import Camera
@@ -64,6 +65,7 @@ class GameSession:
         self.notice = ItemNotice()
         self.visuals = VisualTracker()
         self.shots = ProjectileTracker()
+        self.stage = EffectStage(EffectBook.shared(), self.visuals)
         self.camera = Camera()
         self.exploration = ExplorationMemory()
         self.floor_listeners: list[Callable[[], None]] = []
@@ -93,6 +95,7 @@ class GameSession:
         self._map_id = id(world.game_map)
         self._furnish()
         self.effects.clear()
+        self.stage.clear()
         self.visuals.clear()
         self.sync(snap=True)
         player = world.player.position
@@ -166,6 +169,7 @@ class GameSession:
         self.visuals.update(self.world, dt, rate)
         self.shots.update(self.world, dt)
         self.effects.update(dt)
+        self.stage.update(dt)
         player = self.visuals.get(self.world.player.eid)
         if player is not None:
             self.camera.follow_tile(player.px, player.py, dt * rate)

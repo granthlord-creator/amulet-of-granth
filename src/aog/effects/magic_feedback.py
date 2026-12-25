@@ -19,6 +19,7 @@ from aog.core.event_bus import EventBus
 from aog.effects.constants import FOG_COLOR, LEVEL_FLASH, TELEPORT_FLASH
 from aog.effects.feedback_context import FeedbackContext
 from aog.effects.particle_styles import MAGIC
+from aog.effects.vfx import Anchor
 from aog.events.entity_teleported_event import EntityTeleportedEvent
 from aog.events.fog_released_event import FogReleasedEvent
 from aog.events.game_won_event import GameWonEvent
@@ -29,6 +30,8 @@ from aog.rendering.constants import GOLD, PURPLE, RED
 
 LEVEL_BANNER_TIME = 2.5
 VICTORY_BANNER_TIME = 6.0
+
+WIND_STEP = "wind_step"
 
 
 class MagicFeedback:
@@ -56,9 +59,15 @@ class MagicFeedback:
     def on_teleport(self, event: EntityTeleportedEvent) -> None:
         fx = self._c.effects
         cx, cy = Camera.tile_center(event.from_x, event.from_y)
+        stage, position = self._c.stage, self._c.entity(event.eid).position
+        if stage.notes.act in self._c.source.world.content.spells:
+            # Winds carry the caster: the storm is drawn where the step began and where it ends.
+            self._c.visuals.place(event.eid, position.x, position.y)
+            if stage.notes.act == WIND_STEP:
+                stage.play(WIND_STEP, Anchor(cx, cy), self._c.anchor(event.eid))
+            return
         fx.burst(cx, cy, PURPLE, 30, 200, size=3, life=0.6, style=MAGIC)
         fx.flash(cx, cy, TELEPORT_FLASH, 4.0, 0.35)
-        position = self._c.entity(event.eid).position
         self._c.visuals.place(event.eid, position.x, position.y)
         cx, cy = self._c.center(event.eid)
         fx.burst(cx, cy, PURPLE, 30, 200, size=3, life=0.6, style=MAGIC)

@@ -21,27 +21,62 @@ import pygame
 
 from aog.ecs.projectile import Projectile
 from aog.ecs.world import World
+from aog.effects.vfx.constants import ART_FPS, FLIGHT
+from aog.effects.vfx.effect_book import EffectBook
+from aog.effects.vfx.effect_track import EffectTrack
 from aog.rendering.camera import Camera
+from aog.rendering.projectile_art import projectile_art
 from aog.rendering.projectile_tracker import ProjectileTracker
 from aog.rendering.sprites.pixel_canvas import shade
+from aog.rendering.vfx import FrameBook, StageRenderer
+from aog.rendering.vfx.frame_look import FrameLook
 
 ARROW_LENGTH = 18
 
 
 class ProjectileRenderer:
+    def __init__(self, frames: FrameBook, book: EffectBook) -> None:
+        self._frames = frames
+        self._book = book
+
     def draw(
         self,
         screen: pygame.Surface,
         world: World,
         shots: ProjectileTracker,
         offset: tuple[int, int],
+        clock: float,
     ) -> None:
         for projectile in world.projectiles:
             px, py = shots.position(projectile)
             x, y = projectile.point
             if not world.game_map.in_bounds(x, y) or not world.visible[x, y]:
                 continue
+            spell = str(projectile.data.get("spell", ""))
+            sheet = self._book.get(projectile_art(projectile.payload_key, spell))
+            tracks = sheet.of(FLIGHT) if sheet is not None else ()
+            if tracks:
+                spot = (px + offset[0], py + offset[1])
+                self._show(screen, projectile, tracks, spot, clock)
+                continue
             self._paint(screen, projectile, px + offset[0], py + offset[1], offset)
+
+    def _show(
+        self,
+        screen: pygame.Surface,
+        projectile: Projectile,
+        tracks: tuple[EffectTrack, ...],
+        spot: tuple[float, float],
+        clock: float,
+    ) -> None:
+        """A drawn missile; one that waits in the air already points at its goal."""
+        (sx, sy), (gx, gy) = projectile.origin, projectile.path[-1]
+        mirrored, angle = StageRenderer.facing(math.atan2(gy - sy, gx - sx))
+        look = FrameLook.turned(angle, mirrored)
+        for track in tracks:
+            index = int(clock * ART_FPS) % track.frames
+            image, (ox, oy) = self._frames.frame(track, index, look)
+            screen.blit(image, (spot[0] + ox, spot[1] + oy))
 
     @staticmethod
     def _paint(

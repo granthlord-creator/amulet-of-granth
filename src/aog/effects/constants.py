@@ -19,6 +19,7 @@ PARTICLE_GRAVITY = 500.0
 PARTICLE_DRAG = 3.0
 PARTICLE_POOL_SIZE = 512
 TEXT_RISE = 40.0
+TEXT_LIFT = 16.0
 RING_LIFE = 0.3
 SHAKE_DECAY = 2.2
 REWIND_FX_TIME = 0.35
@@ -31,7 +32,6 @@ BLEED_COLOR = (230, 40, 40)
 SCROLL_DUST = (230, 210, 160)
 PLUS_GLOW = (255, 240, 170)
 FOG_COLOR = (170, 170, 180)
-CLEAVE_COLOR = (255, 230, 170)
 DEATH_SPARK = (255, 200, 120)
 
 # Colours that a flash adds to the light map, where 128 is an unchanged picture.
@@ -42,3 +42,16 @@ TELEPORT_FLASH = (90, 50, 130)
 LEVEL_FLASH = (150, 120, 50)
 REWIND_FLASH = (30, 90, 130)
 HEAL_FLASH = (30, 90, 44)
+
+# The light that an ability throws around the hero.
+ABILITY_GLOWS = {
+    "holy_ground": (255, 226, 130),
+    "aegis": (255, 214, 120),
+    "rampage": (230, 70, 50),
+    "blood_call": (220, 40, 50),
+    "blood_curse": (200, 30, 50),
+    "blood_harvest": (200, 30, 50),
+    "flowing_water": (110, 190, 235),
+    "poisoned_blade": (120, 220, 90),
+    "brace": (190, 200, 220),
+}

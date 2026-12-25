@@ -33,6 +33,7 @@ from aog.commands.choose_stat_command import ChooseStatCommand
 from aog.concurrency.task_handle import TaskHandle
 from aog.content.constants import LEVEL_UP_STATS
 from aog.ecs.world import World
+from aog.effects.ability_feedback import AbilityFeedback
 from aog.effects.ambient_emitter import AmbientEmitter
 from aog.effects.combat_feedback import CombatFeedback
 from aog.effects.effects_layer import EffectsLayer
@@ -106,6 +107,8 @@ class PlayingState(BaseGameState):
             self.session.banner,
             self.session.notice,
             ElementStyleBook(timeline.rules.content),
+            self.session.stage,
+            self.session.shots,
         )
         self._air = AmbientEmitter(self.session.effects, context.styles)
         self._feedback = [
@@ -118,6 +121,7 @@ class PlayingState(BaseGameState):
                 TimeFeedback,
                 ProjectileFeedback,
                 SpellFeedback,
+                AbilityFeedback,
             )
         ]
         sounds = SoundContext(self.session, services.audio)

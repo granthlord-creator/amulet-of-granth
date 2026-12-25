@@ -52,10 +52,11 @@ class TimeFeedback:
         elif event.echo_turns:
             turns = f"{event.echo_turns} turn{'s' * (event.echo_turns > 1)}"
             c.banner.show(f"Your Echo will relive {turns}", BACK_BANNER_TIME)
+        c.stage.stop()
+        c.stage.wash(event.revived)
         c.impact.start_rewind()
         c.impact.at_least_shake(REWIND_SHAKE)
         c.effects.flash(*c.center(c.source.world.player.eid), REWIND_FLASH, 9.0, 0.5)
         for eid in event.revived:
-            c.effects.decals.pop(eid, None)
             cx, cy = c.center(eid)
             c.effects.radial(cx, cy, CYAN, 14, 24, 90, 0.3, inward=True)

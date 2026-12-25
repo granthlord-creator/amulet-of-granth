@@ -29,6 +29,10 @@ class ProjectileTracker:
     def position(self, projectile: Projectile) -> tuple[float, float]:
         return self._drawn.get(projectile.pid, Camera.tile_center(*projectile.origin))
 
+    def last(self, pid: int) -> tuple[float, float] | None:
+        """Where a missile was drawn last, or None when the screen never showed it."""
+        return self._drawn.get(pid)
+
     def update(self, world: World, dt: float) -> None:
         blend = min(1.0, dt * GLIDE_RATE)
         drawn: dict[int, tuple[float, float]] = {}

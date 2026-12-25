@@ -16,17 +16,19 @@ Description:
 from __future__ import annotations
 
 from collections.abc import Callable
+from typing import Any
 
 import numpy as np
 import pygame
 
 from aog.rendering.constants import DEEP_WALL, TILE
 from aog.rendering.sprites.contact_shadow_painter import ContactShadowPainter
+from aog.rendering.sprites.floor_painter import FloorPainter
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 from aog.world.game_map import GameMap
 from aog.world.tile_type import TileType
 
-Painter = Callable[[int, int], pygame.Surface]
+Painter = Callable[[int, Any], pygame.Surface]
 
 
 class MapSurfaceBuilder:
@@ -35,34 +37,51 @@ class MapSurfaceBuilder:
         self._shadows = ContactShadowPainter()
 
     def build(self, game_map: GameMap) -> pygame.Surface:
-        tiles = self._atlas.tiles
         surface = pygame.Surface((game_map.width * TILE, game_map.height * TILE))
         surface.fill(DEEP_WALL)
-        cache: dict[tuple[str, int, int], pygame.Surface | None] = {}
+        cache: dict[tuple, pygame.Surface | None] = {}
         for x in range(game_map.width):
             for y in range(game_map.height):
-                kind = int(game_map.tiles[x, y])
-                biome, variant = int(game_map.biome[x, y]), int(game_map.variant[x, y])
-                painter: Painter
-                if kind == TileType.WALL:
-                    near = game_map.tiles[max(0, x - 1) : x + 2, max(0, y - 1) : y + 2]
-                    if not np.any(near != TileType.WALL):
-                        continue
-                    key, painter = ("w", biome, variant % 2), tiles.wall
-                elif kind == TileType.OBSTACLE:
-                    key, painter = ("o", biome, variant), tiles.obstacle
-                elif kind == TileType.STAIRS_DOWN:
-                    key, painter = ("s", biome, variant), tiles.stairs_down
-                elif kind == TileType.STAIRS_UP:
-                    key, painter = ("u", biome, variant), tiles.stairs_up
-                else:
-                    key, painter = ("f", biome, variant), tiles.floor
+                found = self._tile(game_map, x, y)
+                if found is None:
+                    continue
+                painter, biome, look = found
+                key = (painter.__name__, biome, look)
                 if key not in cache:
-                    cache[key] = painter(key[1], key[2])
+                    cache[key] = painter(biome, look)
                 surface.blit(cache[key], (x * TILE, y * TILE))
+                kind, variant = int(game_map.tiles[x, y]), int(game_map.variant[x, y])
                 self._blit_decor(surface, cache, int(game_map.decor[x, y]), kind, variant, x, y)
         self._shadows.paint(surface, game_map.tiles)
         return surface
+
+    def _tile(
+        self, game_map: GameMap, x: int, y: int
+    ) -> tuple[Painter, int, int | str] | None:
+        """Which painter draws this tile and with what look; None deep inside the rock."""
+        tiles, kind = self._atlas.tiles, int(game_map.tiles[x, y])
+        biome = int(game_map.biome[x, y])
+        if kind == TileType.WALL:
+            near = game_map.tiles[max(0, x - 1) : x + 2, max(0, y - 1) : y + 2]
+            if not np.any(near != TileType.WALL):
+                return None
+            if self._is_open(game_map, x, y + 1):
+                return tiles.wall_face, biome, (x + y) % 2
+            sides = (("n", 0, -1), ("e", 1, 0), ("w", -1, 0))
+            is_open = self._is_open
+            opened = "".join(s for s, dx, dy in sides if is_open(game_map, x + dx, y + dy))
+            return tiles.wall_top, biome, opened
+        if kind == TileType.OBSTACLE:
+            return tiles.obstacle, biome, FloorPainter.pick(x, y)
+        if kind == TileType.STAIRS_DOWN:
+            return tiles.stairs_down, biome, 0
+        if kind == TileType.STAIRS_UP:
+            return tiles.stairs_up, biome, 0
+        return tiles.floor, biome, FloorPainter.pick(x, y)
+
+    @staticmethod
+    def _is_open(game_map: GameMap, x: int, y: int) -> bool:
+        return game_map.in_bounds(x, y) and game_map.tiles[x, y] != TileType.WALL
 
     def _blit_decor(
         self,

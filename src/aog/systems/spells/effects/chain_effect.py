@@ -18,6 +18,7 @@ from __future__ import annotations
 from aog.content.spell_effect_spec import SpellEffectSpec
 from aog.ecs.entity import Entity
 from aog.events.element_proc_triggered_event import ElementProcTriggeredEvent
+from aog.events.spell_struck_event import SpellStruckEvent
 from aog.systems.spells.effects.base_spell_effect import BaseSpellEffect
 from aog.systems.spells.spell_context import SpellContext
 from aog.systems.spells.spell_harm import SpellHarm
@@ -41,6 +42,7 @@ class ChainEffect(BaseSpellEffect):
             if nxt is None:
                 return
             ctx.hits.append(nxt.eid)
+            ctx.events.append(SpellStruckEvent(ctx.caster.eid, ctx.template.key, nxt.eid))
             ctx.events.append(ElementProcTriggeredEvent(nxt.eid, CHAIN_ELEMENT))
             ctx.last_dealt = self._harm.damage(ctx, nxt, ctx.scaled(power))
             if spec.effects and ctx.nested is not None and nxt.alive:

@@ -1,0 +1,828 @@
+{
+ "cleave": {"hit": 0.17, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 20, "size": [54, 44], "offset": [-27, -18], "anchor": "caster", "layer": "ground", "start": 0.1},
+   {"name": "caster_over", "frames": 15, "size": [55, 45], "offset": [-24, -23], "anchor": "caster", "layer": "over"},
+   {"name": "victim_over", "frames": 5, "size": [15, 15], "offset": [-7, -9], "anchor": "victim", "layer": "over", "start": 0.15}
+  ],
+  "links": []
+ },
+ "shield_bash": {"hit": 0.1, "turns": true, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 12, "size": [25, 10], "offset": [9, 3], "anchor": "caster", "layer": "ground", "start": 0.15},
+   {"name": "caster_over", "frames": 10, "size": [33, 59], "offset": [6, -29], "anchor": "caster", "layer": "over", "start": 0.05},
+   {"name": "victim_over", "frames": 18, "size": [17, 7], "offset": [-8, -14], "anchor": "victim", "layer": "over", "start": 0.3}
+  ],
+  "links": []
+ },
+ "brace": {"hit": 0, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 40, "size": [36, 30], "offset": [-19, -14], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 39, "size": [51, 31], "offset": [-25, -13], "anchor": "caster", "layer": "over", "start": 0.05}
+  ],
+  "links": []
+ },
+ "switch": {"hit": 0, 
+  "tracks": [
+   {"name": "caster_over", "frames": 24, "size": [34, 29], "offset": [-16, -16], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "kunai": {
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [22, 4], "offset": [-17, -1], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_over", "frames": 5, "size": [15, 15], "offset": [-11, -9], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "poisoned_blade": {"hit": 0.1, 
+  "tracks": [
+   {"name": "victim_ground", "frames": 26, "size": [26, 21], "offset": [-8, 1], "anchor": "victim", "layer": "ground", "start": 0.25},
+   {"name": "victim_over", "frames": 31, "size": [26, 33], "offset": [-9, -17], "anchor": "victim", "layer": "over", "start": 0.0}
+  ],
+  "links": []
+ },
+ "backstab": {"hit": 0.1, "turns": true, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 1, "size": [19, 16], "offset": [-8, -7], "anchor": "caster", "layer": "ground"},
+   {"name": "victim_over", "frames": 10, "size": [41, 15], "offset": [-20, -9], "anchor": "victim", "layer": "over", "start": 0.05}
+  ],
+  "links": []
+ },
+ "rampage": {"hit": 0, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 52, "size": [47, 29], "offset": [-23, -9], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 47, "size": [32, 24], "offset": [-15, -11], "anchor": "caster", "layer": "over", "start": 0.25},
+   {"name": "aura_ground", "frames": 28, "size": [27, 19], "offset": [-12, -6], "anchor": "aura", "layer": "ground", "loop": true},
+   {"name": "aura_over", "frames": 28, "size": [31, 16], "offset": [-15, -7], "anchor": "aura", "layer": "over", "loop": true}
+  ],
+  "links": []
+ },
+ "blood_call": {"hit": 0, 
+  "tracks": [
+   {"name": "caster_over", "frames": 22, "size": [139, 111], "offset": [-69, -57], "anchor": "caster", "layer": "over", "start": 0.1},
+   {"name": "victim_over", "frames": 31, "size": [7, 7], "offset": [-3, -19], "anchor": "victim", "layer": "over", "start": 0.45}
+  ],
+  "links": []
+ },
+ "holy_ground": {"hit": 0.4, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 19, "size": [48, 48], "offset": [-24, -24], "anchor": "target", "layer": "ground", "start": 0.05},
+   {"name": "hold_ground", "frames": 39, "size": [48, 48], "offset": [-24, -24], "anchor": "zone", "layer": "ground", "loop": true},
+   {"name": "caster_over", "frames": 20, "size": [52, 100], "offset": [-26, -72], "anchor": "target", "layer": "over"},
+   {"name": "hold_over", "frames": 39, "size": [47, 59], "offset": [-23, -34], "anchor": "zone", "layer": "over", "loop": true},
+   {"name": "victim_over", "frames": 37, "size": [7, 10], "offset": [-3, -3], "anchor": "victim", "layer": "over", "start": 0.65}
+  ],
+  "links": []
+ },
+ "aegis": {"hit": 0, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 50, "size": [39, 13], "offset": [-19, -10], "anchor": "caster", "layer": "ground", "start": 0.3},
+   {"name": "caster_over", "frames": 56, "size": [79, 79], "offset": [-39, -41], "anchor": "caster", "layer": "over"},
+   {"name": "aura_ground", "frames": 31, "size": [39, 13], "offset": [-19, -10], "anchor": "aura", "layer": "ground", "loop": true},
+   {"name": "aura_over", "frames": 31, "size": [41, 30], "offset": [-21, -17], "anchor": "aura", "layer": "over", "loop": true}
+  ],
+  "links": []
+ },
+ "retribution": {"hit": 0.12, 
+  "tracks": [
+   {"name": "caster_over", "frames": 34, "size": [90, 73], "offset": [-45, -36], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "throw": {"hit": 0.1, 
+  "tracks": [
+   {"name": "caster_over", "frames": 2, "size": [15, 13], "offset": [25, -28], "anchor": "caster", "layer": "over"},
+   {"name": "victim_ground", "frames": 21, "size": [47, 25], "offset": [-23, -6], "anchor": "victim", "layer": "ground", "start": 0.05},
+   {"name": "victim_over", "frames": 21, "size": [52, 41], "offset": [-27, -20], "anchor": "victim", "layer": "over", "start": 0.05}
+  ],
+  "links": []
+ },
+ "flowing_water": {"hit": 0.4, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 56, "size": [37, 20], "offset": [-19, -15], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 56, "size": [53, 36], "offset": [-19, -22], "anchor": "caster", "layer": "over"},
+   {"name": "victim_ground", "frames": 7, "size": [21, 11], "offset": [-10, 1], "anchor": "victim", "layer": "ground", "start": 1.0},
+   {"name": "victim_over", "frames": 7, "size": [32, 30], "offset": [-15, -17], "anchor": "victim", "layer": "over", "start": 1.0},
+   {"name": "aura_ground", "frames": 42, "size": [37, 18], "offset": [-19, -15], "anchor": "aura", "layer": "ground", "loop": true},
+   {"name": "aura_over", "frames": 42, "size": [58, 20], "offset": [-19, -6], "anchor": "aura", "layer": "over", "loop": true}
+  ],
+  "links": [{"kind": "fluid", "start": 0.85, "width": 2.4, "bend": 12, "seed": 0, "palette": [[240, 252, 255], [150, 214, 236], [76, 150, 200], [42, 82, 140]], "from": "caster", "to": "victim", "tail": [0, 0, 0, 0, 0, 0, 0.2, 0.4, 0.6, 0.8], "head": [0, 0.25, 0.5, 0.75, 1, 1, 1, 1, 1, 1], "who": "each"}]
+ },
+ "bomb": {"hit": 0.1, 
+  "tracks": [
+   {"name": "target_ground", "frames": 32, "size": [46, 38], "offset": [-24, -18], "anchor": "target", "layer": "ground"},
+   {"name": "target_over", "frames": 20, "size": [89, 58], "offset": [-55, -29], "anchor": "target", "layer": "over"},
+   {"name": "flight_over", "frames": 8, "size": [18, 12], "offset": [-10, -4], "anchor": "flight", "layer": "over", "loop": true}
+  ],
+  "links": []
+ },
+ "distill": {"hit": 0, 
+  "tracks": [
+   {"name": "caster_over", "frames": 48, "size": [47, 47], "offset": [-23, -42], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "blood_curse": {"hit": 0.1, 
+  "tracks": [
+   {"name": "victim_ground", "frames": 44, "size": [22, 11], "offset": [-10, 2], "anchor": "victim", "layer": "ground", "start": 0.1},
+   {"name": "victim_over", "frames": 44, "size": [15, 28], "offset": [-7, -18], "anchor": "victim", "layer": "over", "start": 0.1}
+  ],
+  "links": [{"kind": "fluid", "start": 0.0, "width": 1.6, "bend": -8, "seed": 0, "palette": [[255, 148, 132], [206, 34, 48], [136, 16, 40], [76, 8, 30]], "from": "caster", "to": "victim", "tail": [0, 0, 0, 0, 0.05, 0.2, 0.35, 0.5, 0.65], "head": [0.25, 0.5, 0.75, 1, 1, 1, 1, 1, 1], "who": "each"}]
+ },
+ "blood_harvest": {"hit": 0.05, 
+  "tracks": [
+   {"name": "victim_ground", "frames": 52, "size": [48, 34], "offset": [-23, -14], "anchor": "victim", "layer": "ground", "start": 0.1},
+   {"name": "victim_over", "frames": 15, "size": [44, 39], "offset": [-21, -25], "anchor": "victim", "layer": "over", "start": 0.0}
+  ],
+  "links": [{"kind": "fluid", "start": 0.35, "width": 2.5, "bend": -11, "seed": 0, "palette": [[255, 148, 132], [206, 34, 48], [136, 16, 40], [76, 8, 30]], "from": "victim", "to": "caster", "tail": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.08, 0.17, 0.25, 0.33, 0.42, 0.5, 0.58, 0.67, 0.75, 0.83, 0.92, 1, 1, 1], "head": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "who": "each"}]
+ },
+ "blood_bolt": {"hit": 0, 
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [32, 10], "offset": [-26, -4], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_ground", "frames": 21, "size": [44, 23], "offset": [-9, -2], "anchor": "target", "layer": "ground", "start": 0.15},
+   {"name": "target_over", "frames": 12, "size": [38, 32], "offset": [-4, -17], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "blood_lance": {"hit": 0, 
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [48, 8], "offset": [-40, -3], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_ground", "frames": 27, "size": [67, 25], "offset": [-16, -5], "anchor": "target", "layer": "ground", "start": 0.15},
+   {"name": "target_over", "frames": 12, "size": [94, 30], "offset": [-47, -15], "anchor": "target", "layer": "over"}
+  ],
+  "links": [{"kind": "fluid", "start": 0.35, "width": 1.2, "bend": -9, "seed": 2, "palette": [[255, 148, 132], [206, 34, 48], [136, 16, 40], [76, 8, 30]], "from": "target", "to": "caster", "tail": [0, 0, 0, 0, 0, 0.04, 0.14, 0.24, 0.34, 0.44, 0.54, 0.64, 0.74, 0.84], "head": [0.05, 0.17, 0.29, 0.41, 0.53, 0.65, 0.77, 0.89, 1, 1, 1, 1, 1, 1], "who": "once"}]
+ },
+ "sanguine_siphon": {"hit": 0.1, 
+  "tracks": [
+   {"name": "target_ground", "frames": 39, "size": [25, 14], "offset": [-11, 2], "anchor": "target", "layer": "ground", "start": 0.2},
+   {"name": "target_over", "frames": 35, "size": [11, 9], "offset": [-5, -18], "anchor": "target", "layer": "over"}
+  ],
+  "links": [{"kind": "fluid", "start": 0.0, "width": 2.1, "bend": -13, "seed": 0, "palette": [[255, 148, 132], [206, 34, 48], [136, 16, 40], [76, 8, 30]], "from": "target", "to": "caster", "tail": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.09, 0.18, 0.27, 0.36, 0.45, 0.55, 0.64, 0.73, 0.82, 0.91, 1], "head": [0, 0.14, 0.29, 0.43, 0.57, 0.71, 0.86, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "who": "once"},
+   {"kind": "fluid", "start": 0.0, "width": 1.6, "bend": 10, "seed": 2, "palette": [[255, 148, 132], [206, 34, 48], [136, 16, 40], [76, 8, 30]], "from": "target", "to": "caster", "tail": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.09, 0.18, 0.27, 0.36, 0.45, 0.55, 0.64, 0.73, 0.82, 0.91, 1], "head": [0, 0.14, 0.29, 0.43, 0.57, 0.71, 0.86, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "who": "once"}]
+ },
+ "blood_offering": {"hit": 0.15, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 52, "size": [29, 15], "offset": [-13, 1], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 52, "size": [27, 37], "offset": [-13, -24], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "hemorrhage": {"hit": 0.1, 
+  "tracks": [
+   {"name": "target_ground", "frames": 46, "size": [61, 27], "offset": [-28, -8], "anchor": "target", "layer": "ground", "start": 0.2},
+   {"name": "target_over", "frames": 50, "size": [57, 32], "offset": [-27, -22], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "exsanguinate": {"hit": 0.3, 
+  "tracks": [
+   {"name": "caster_over", "frames": 32, "size": [60, 60], "offset": [-30, -30], "anchor": "caster", "layer": "over"},
+   {"name": "victim_ground", "frames": 39, "size": [43, 33], "offset": [-22, -15], "anchor": "victim", "layer": "ground", "start": 0.45},
+   {"name": "victim_over", "frames": 15, "size": [39, 34], "offset": [-21, -20], "anchor": "victim", "layer": "over", "start": 0.35}
+  ],
+  "links": [{"kind": "fluid", "start": 0.6, "width": 1.3, "bend": -7, "seed": 0, "palette": [[255, 148, 132], [206, 34, 48], [136, 16, 40], [76, 8, 30]], "from": "victim", "to": "caster", "tail": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1], "head": [0, 0.13, 0.25, 0.38, 0.5, 0.63, 0.75, 0.88, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "who": "each"}]
+ },
+ "crimson_pact": {"hit": 0.2, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 60, "size": [39, 39], "offset": [-19, -21], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 49, "size": [31, 37], "offset": [-15, -22], "anchor": "caster", "layer": "over", "start": 0.55}
+  ],
+  "links": []
+ },
+ "blood_feast": {"hit": 0.35, 
+  "tracks": [
+   {"name": "target_ground", "frames": 42, "size": [50, 38], "offset": [-25, -15], "anchor": "target", "layer": "ground"},
+   {"name": "target_over", "frames": 21, "size": [52, 51], "offset": [-24, -21], "anchor": "target", "layer": "over"},
+   {"name": "victim_ground", "frames": 29, "size": [59, 32], "offset": [-28, -4], "anchor": "victim", "layer": "ground", "start": 0.65},
+   {"name": "victim_over", "frames": 12, "size": [39, 39], "offset": [-20, -18], "anchor": "victim", "layer": "over", "start": 0.35}
+  ],
+  "links": [{"kind": "fluid", "start": 0.6, "width": 1.6, "bend": -9, "seed": 0, "palette": [[255, 148, 132], [206, 34, 48], [136, 16, 40], [76, 8, 30]], "from": "victim", "to": "caster", "tail": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1], "head": [0, 0.13, 0.25, 0.38, 0.5, 0.63, 0.75, 0.88, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "who": "each"}]
+ },
+ "venom_bolt": {"hit": 0, 
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [22, 9], "offset": [-17, -4], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_ground", "frames": 22, "size": [49, 23], "offset": [-16, -5], "anchor": "target", "layer": "ground", "start": 0.15},
+   {"name": "target_over", "frames": 25, "size": [41, 25], "offset": [-9, -13], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "wither": {"hit": 0.1, 
+  "tracks": [
+   {"name": "target_ground", "frames": 44, "size": [31, 38], "offset": [-14, -21], "anchor": "target", "layer": "ground"},
+   {"name": "target_over", "frames": 44, "size": [29, 30], "offset": [-14, -20], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "fetid_hands": {"hit": 0.1, 
+  "tracks": [
+   {"name": "target_ground", "frames": 3, "size": [48, 38], "offset": [-24, -15], "anchor": "target", "layer": "ground"},
+   {"name": "hold_ground", "frames": 37, "size": [48, 38], "offset": [-24, -15], "anchor": "zone", "layer": "ground", "loop": true},
+   {"name": "target_over", "frames": 3, "size": [46, 50], "offset": [-23, -26], "anchor": "target", "layer": "over"},
+   {"name": "hold_over", "frames": 37, "size": [50, 50], "offset": [-24, -26], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []
+ },
+ "contagion": {"hit": 0.1, "others_only": true, 
+  "tracks": [
+   {"name": "target_ground", "frames": 46, "size": [32, 23], "offset": [-19, -1], "anchor": "target", "layer": "ground", "start": 0.2},
+   {"name": "target_over", "frames": 50, "size": [95, 66], "offset": [-29, -45], "anchor": "target", "layer": "over"},
+   {"name": "victim_ground", "frames": 38, "size": [30, 21], "offset": [-17, -3], "anchor": "victim", "layer": "ground", "start": 0.6},
+   {"name": "victim_over", "frames": 40, "size": [22, 31], "offset": [-11, -16], "anchor": "victim", "layer": "over", "start": 0.5}
+  ],
+  "links": [{"kind": "fluid", "start": 0.2, "width": 1.3, "bend": 5, "seed": 1, "palette": [[224, 244, 140], [138, 190, 66], [78, 128, 58], [38, 72, 52]], "from": "target", "to": "victim", "tail": [0, 0, 0, 0, 0.2, 0.4, 0.6, 0.8, 1], "head": [0, 0.2, 0.4, 0.6, 0.8, 1, 1, 1, 1], "who": "each"}]
+ },
+ "miasma": {"hit": 0.12, 
+  "tracks": [
+   {"name": "target_ground", "frames": 11, "size": [79, 73], "offset": [-40, -33], "anchor": "target", "layer": "ground", "start": 0.1},
+   {"name": "hold_ground", "frames": 46, "size": [76, 75], "offset": [-40, -36], "anchor": "zone", "layer": "ground", "loop": true, "fade": true},
+   {"name": "target_over", "frames": 13, "size": [109, 97], "offset": [-54, -48], "anchor": "target", "layer": "over"},
+   {"name": "hold_over", "frames": 46, "size": [79, 79], "offset": [-41, -43], "anchor": "zone", "layer": "over", "loop": true, "fade": true}
+  ],
+  "links": []
+ },
+ "virulent_burst": {"hit": 0.25, 
+  "tracks": [
+   {"name": "target_ground", "frames": 26, "size": [104, 74], "offset": [-47, -23], "anchor": "target", "layer": "ground", "start": 0.4},
+   {"name": "target_over", "frames": 32, "size": [100, 71], "offset": [-46, -29], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "stone_ward": {"hit": 0, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 48, "size": [41, 30], "offset": [-24, -14], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 48, "size": [54, 31], "offset": [-24, -14], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "earthen_might": {"hit": 0, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 52, "size": [41, 41], "offset": [-20, -21], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 51, "size": [38, 32], "offset": [-19, -14], "anchor": "caster", "layer": "over", "start": 0.05}
+  ],
+  "links": []
+ },
+ "boulder": {"hit": 0, 
+  "tracks": [
+   {"name": "flight_ground", "frames": 8, "size": [44, 8], "offset": [-35, 6], "anchor": "flight", "layer": "ground", "loop": true},
+   {"name": "flight_over", "frames": 8, "size": [19, 21], "offset": [-9, -12], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_ground", "frames": 23, "size": [49, 25], "offset": [-30, -5], "anchor": "target", "layer": "ground"},
+   {"name": "target_over", "frames": 16, "size": [79, 63], "offset": [-45, -38], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "tremor": {"hit": 0.18, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 42, "size": [73, 65], "offset": [-40, -32], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 30, "size": [81, 70], "offset": [-41, -33], "anchor": "caster", "layer": "over", "start": 0.15},
+   {"name": "victim_over", "frames": 34, "size": [17, 8], "offset": [-8, 2], "anchor": "victim", "layer": "over", "start": 0.4}
+  ],
+  "links": []
+ },
+ "mountain_heart": {"hit": 0, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 60, "size": [80, 58], "offset": [-39, -40], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 59, "size": [82, 44], "offset": [-39, -20], "anchor": "caster", "layer": "over", "start": 0.05}
+  ],
+  "links": []
+ },
+ "granite_form": {"hit": 0, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 52, "size": [29, 20], "offset": [-13, -4], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 51, "size": [53, 43], "offset": [-26, -21], "anchor": "caster", "layer": "over", "start": 0.05}
+  ],
+  "links": []
+ },
+ "firebolt": {"hit": 0, 
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [31, 12], "offset": [-26, -6], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_over", "frames": 25, "size": [45, 35], "offset": [-23, -24], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "fire_arrow": {"hit": 0, 
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [23, 9], "offset": [-19, -4], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_over", "frames": 26, "size": [22, 17], "offset": [-12, -8], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "conflagrate": {"hit": 0.15, 
+  "tracks": [
+   {"name": "target_ground", "frames": 36, "size": [27, 41], "offset": [-14, -24], "anchor": "target", "layer": "ground"},
+   {"name": "target_over", "frames": 33, "size": [36, 52], "offset": [-18, -38], "anchor": "target", "layer": "over", "start": 0.15}
+  ],
+  "links": []
+ },
+ "pyre": {"hit": 0.1, 
+  "tracks": [
+   {"name": "target_ground", "frames": 3, "size": [48, 59], "offset": [-25, -31], "anchor": "target", "layer": "ground"},
+   {"name": "hold_ground", "frames": 33, "size": [49, 59], "offset": [-25, -31], "anchor": "zone", "layer": "ground", "loop": true},
+   {"name": "target_over", "frames": 3, "size": [46, 55], "offset": [-23, -32], "anchor": "target", "layer": "over"},
+   {"name": "hold_over", "frames": 33, "size": [46, 59], "offset": [-24, -36], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []
+ },
+ "fireball": {"hit": 0, 
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [41, 18], "offset": [-32, -8], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_ground", "frames": 22, "size": [47, 46], "offset": [-25, -22], "anchor": "target", "layer": "ground", "start": 0.3},
+   {"name": "target_over", "frames": 27, "size": [79, 68], "offset": [-39, -36], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "inferno": {"hit": 0.1, 
+  "tracks": [
+   {"name": "target_ground", "frames": 18, "size": [78, 94], "offset": [-42, -51], "anchor": "target", "layer": "ground"},
+   {"name": "hold_ground", "frames": 28, "size": [78, 95], "offset": [-42, -52], "anchor": "zone", "layer": "ground", "loop": true},
+   {"name": "target_over", "frames": 17, "size": [80, 90], "offset": [-40, -53], "anchor": "target", "layer": "over", "start": 0.05},
+   {"name": "hold_over", "frames": 28, "size": [75, 89], "offset": [-39, -52], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []
+ },
+ "spark": {"hit": 0, "stagger": 0.12, 
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [22, 6], "offset": [-16, -2], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "victim_over", "frames": 10, "size": [24, 22], "offset": [-12, -13], "anchor": "victim", "layer": "over", "start": 0.0}
+  ],
+  "links": [{"kind": "bolt", "start": 0.1, "width": 1, "bend": 5, "seed": 3, "palette": [[255, 255, 236], [255, 232, 124], [146, 164, 250], [74, 76, 168]], "from": "previous", "to": "victim", "life": 0.2, "who": "next"}]
+ },
+ "thunderclap": {"hit": 0.05, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 29, "size": [40, 31], "offset": [-21, -12], "anchor": "caster", "layer": "ground", "start": 0.05},
+   {"name": "caster_over", "frames": 11, "size": [77, 93], "offset": [-38, -60], "anchor": "caster", "layer": "over"},
+   {"name": "victim_over", "frames": 23, "size": [17, 19], "offset": [-8, -14], "anchor": "victim", "layer": "over", "start": 0.35}
+  ],
+  "links": []
+ },
+ "chain_lightning": {"hit": 0.1, "stagger": 0.12, 
+  "tracks": [
+   {"name": "victim_over", "frames": 10, "size": [24, 24], "offset": [-12, -17], "anchor": "victim", "layer": "over", "start": 0.1}
+  ],
+  "links": [{"kind": "bolt", "start": 0.1, "width": 2, "bend": 8, "seed": 0, "palette": [[255, 255, 236], [255, 232, 124], [146, 164, 250], [74, 76, 168]], "from": "caster", "to": "victim", "life": 0.3, "who": "first"},
+   {"kind": "bolt", "start": 0.25, "width": 2, "bend": 6, "seed": 7, "palette": [[255, 255, 236], [255, 232, 124], [146, 164, 250], [74, 76, 168]], "from": "previous", "to": "victim", "life": 0.25, "who": "next"},
+   {"kind": "bolt", "start": 0.4, "width": 1, "bend": 8, "seed": 0, "palette": [[255, 255, 236], [255, 232, 124], [146, 164, 250], [74, 76, 168]], "from": "caster", "to": "victim", "life": 0.15, "who": "first"},
+   {"kind": "bolt", "start": 0.5, "width": 1, "bend": 6, "seed": 7, "palette": [[255, 255, 236], [255, 232, 124], [146, 164, 250], [74, 76, 168]], "from": "previous", "to": "victim", "life": 0.15, "who": "next"}]
+ },
+ "ball_lightning": {
+  "tracks": [
+   {"name": "flight_over", "frames": 14, "size": [26, 33], "offset": [-13, -13], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "victim_over", "frames": 9, "size": [23, 22], "offset": [-11, -13], "anchor": "victim", "layer": "over"}
+  ],
+  "links": []
+ },
+ "disintegrate": {"rate": 1.8, "pace": 0.056, "reach_delay": 0.11, 
+  "tracks": [
+   {"name": "line_ground", "frames": 29, "size": [119, 3], "offset": [13, 7], "anchor": "line", "layer": "ground", "start": 0.25},
+   {"name": "line_over", "frames": 22, "size": [135, 15], "offset": [3, -10], "anchor": "line", "layer": "over"},
+   {"name": "victim_over", "frames": 29, "size": [18, 25], "offset": [0, -17], "anchor": "victim", "layer": "over", "start": 0.1}
+  ],
+  "links": []
+ },
+ "call_lightning": {"hit": 0.1, "others_only": true, 
+  "tracks": [
+   {"name": "target_ground", "frames": 33, "size": [32, 26], "offset": [-15, -5], "anchor": "target", "layer": "ground"},
+   {"name": "target_over", "frames": 21, "size": [52, 84], "offset": [-27, -62], "anchor": "target", "layer": "over"},
+   {"name": "victim_over", "frames": 10, "size": [24, 22], "offset": [-12, -13], "anchor": "victim", "layer": "over", "start": 0.3}
+  ],
+  "links": [{"kind": "bolt", "start": 0.25, "width": 1, "bend": 6, "seed": 0, "palette": [[255, 255, 236], [255, 232, 124], [146, 164, 250], [74, 76, 168]], "from": "target", "to": "victim", "life": 0.3, "who": "each"}]
+ },
+ "frost_bolt": {"hit": 0, 
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [32, 8], "offset": [-27, -3], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_over", "frames": 28, "size": [52, 48], "offset": [-27, -30], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "rime_field": {"hit": 0.1, 
+  "tracks": [
+   {"name": "target_ground", "frames": 9, "size": [48, 47], "offset": [-24, -21], "anchor": "target", "layer": "ground"},
+   {"name": "hold_ground", "frames": 28, "size": [48, 47], "offset": [-24, -21], "anchor": "zone", "layer": "ground", "loop": true},
+   {"name": "target_over", "frames": 9, "size": [54, 55], "offset": [-27, -25], "anchor": "target", "layer": "over"},
+   {"name": "hold_over", "frames": 28, "size": [54, 55], "offset": [-27, -25], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []
+ },
+ "frost_nova": {"hit": 0.05, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 40, "size": [84, 82], "offset": [-39, -40], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 40, "size": [90, 81], "offset": [-45, -43], "anchor": "caster", "layer": "over"},
+   {"name": "victim_over", "frames": 36, "size": [17, 11], "offset": [-7, 1], "anchor": "victim", "layer": "over", "start": 0.2}
+  ],
+  "links": []
+ },
+ "glacial_spike": {"hit": 0.1, 
+  "tracks": [
+   {"name": "target_ground", "frames": 36, "size": [33, 29], "offset": [-18, -14], "anchor": "target", "layer": "ground"},
+   {"name": "target_over", "frames": 34, "size": [56, 50], "offset": [-29, -24], "anchor": "target", "layer": "over", "start": 0.1}
+  ],
+  "links": []
+ },
+ "shatter": {"hit": 0.35, 
+  "tracks": [
+   {"name": "target_over", "frames": 28, "size": [86, 80], "offset": [-42, -47], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "blizzard": {"hit": 0.1, 
+  "tracks": [
+   {"name": "target_ground", "frames": 8, "size": [79, 79], "offset": [-39, -37], "anchor": "target", "layer": "ground"},
+   {"name": "hold_ground", "frames": 32, "size": [79, 79], "offset": [-39, -37], "anchor": "zone", "layer": "ground", "loop": true},
+   {"name": "target_over", "frames": 8, "size": [92, 99], "offset": [-47, -56], "anchor": "target", "layer": "over"},
+   {"name": "hold_over", "frames": 32, "size": [93, 106], "offset": [-47, -62], "anchor": "zone", "layer": "over", "loop": true},
+   {"name": "victim_over", "frames": 50, "size": [17, 11], "offset": [-7, 1], "anchor": "victim", "layer": "over", "start": 0.2}
+  ],
+  "links": []
+ },
+ "gust": {"hit": 0, 
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [45, 24], "offset": [-40, -11], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_ground", "frames": 17, "size": [34, 6], "offset": [-3, 5], "anchor": "target", "layer": "ground"},
+   {"name": "target_over", "frames": 19, "size": [131, 24], "offset": [-68, -13], "anchor": "target", "layer": "over", "start": 0.05}
+  ],
+  "links": []
+ },
+ "tailwind": {"hit": 0, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 48, "size": [65, 37], "offset": [-34, -21], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 48, "size": [26, 29], "offset": [-12, -17], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "wind_step": {"hit": 0, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 8, "size": [23, 32], "offset": [-13, -22], "anchor": "caster", "layer": "ground", "start": 0.05},
+   {"name": "target_ground", "frames": 11, "size": [33, 44], "offset": [-16, -27], "anchor": "target", "layer": "ground", "start": 0.05},
+   {"name": "caster_over", "frames": 8, "size": [43, 30], "offset": [-13, -19], "anchor": "caster", "layer": "over", "start": 0.05},
+   {"name": "target_over", "frames": 11, "size": [46, 34], "offset": [-30, -23], "anchor": "target", "layer": "over", "start": 0.05}
+  ],
+  "links": []
+ },
+ "shifting_winds": {"hit": 0.1, 
+  "tracks": [
+   {"name": "target_ground", "frames": 11, "size": [26, 35], "offset": [-11, -25], "anchor": "target", "layer": "ground"},
+   {"name": "target_over", "frames": 11, "size": [26, 32], "offset": [-11, -21], "anchor": "target", "layer": "over"}
+  ],
+  "links": [{"kind": "fluid", "start": 0.0, "width": 1.5, "bend": 16, "seed": 96, "palette": [[242, 252, 248], [180, 218, 210], [114, 160, 164], [66, 96, 114]], "from": "target", "to": "caster", "tail": [0.2, 0.4, 0.6, 0.8], "head": [0.8, 1, 1, 1], "who": "once"},
+   {"kind": "fluid", "start": 0.0, "width": 1.5, "bend": 16, "seed": 1, "palette": [[242, 252, 248], [180, 218, 210], [114, 160, 164], [66, 96, 114]], "from": "caster", "to": "target", "tail": [0.2, 0.4, 0.6, 0.8], "head": [0.8, 1, 1, 1], "who": "once"}]
+ },
+ "vortex": {"hit": 0.1, 
+  "tracks": [
+   {"name": "target_ground", "frames": 34, "size": [85, 69], "offset": [-42, -31], "anchor": "target", "layer": "ground"},
+   {"name": "target_over", "frames": 34, "size": [83, 67], "offset": [-41, -33], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "cyclone": {"hit": 0.35, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 31, "size": [73, 73], "offset": [-36, -39], "anchor": "caster", "layer": "ground", "start": 0.05},
+   {"name": "caster_over", "frames": 38, "size": [66, 59], "offset": [-32, -32], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "hurricane": {"hit": 0.1, 
+  "tracks": [
+   {"name": "target_ground", "frames": 44, "size": [87, 47], "offset": [-43, -31], "anchor": "target", "layer": "ground"},
+   {"name": "target_over", "frames": 44, "size": [83, 75], "offset": [-41, -37], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "goblin_arrow": {"hit": 0, 
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [28, 4], "offset": [-24, -1], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_ground", "frames": 13, "size": [29, 18], "offset": [-7, 1], "anchor": "target", "layer": "ground", "start": 0.15},
+   {"name": "target_over", "frames": 16, "size": [31, 23], "offset": [-11, -10], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "orc_chain": {"hit": 0.1, 
+  "tracks": [
+   {"name": "target_ground", "frames": 14, "size": [27, 20], "offset": [-19, -2], "anchor": "target", "layer": "ground", "start": 0.25},
+   {"name": "target_over", "frames": 19, "size": [59, 25], "offset": [-52, -11], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "hellblood": {"hit": 0.15, 
+  "tracks": [
+   {"name": "target_ground", "frames": 33, "size": [68, 58], "offset": [-38, -18], "anchor": "target", "layer": "ground", "start": 0.3},
+   {"name": "target_over", "frames": 39, "size": [60, 56], "offset": [-34, -21], "anchor": "target", "layer": "over"}
+  ],
+  "links": [{"kind": "fluid", "start": 0.0, "width": 1.0, "bend": -9.3, "seed": 1, "palette": [[255, 148, 132], [206, 34, 48], [136, 16, 40], [76, 8, 30]], "from": "caster", "to": "target", "tail": [0.4, 0.6, 0.8], "head": [1, 1, 1], "who": "once"},
+   {"kind": "fluid", "start": 0.0, "width": 1.0, "bend": 9.3, "seed": 5, "palette": [[255, 148, 132], [206, 34, 48], [136, 16, 40], [76, 8, 30]], "from": "caster", "to": "target", "tail": [0.4, 0.6, 0.8], "head": [1, 1, 1], "who": "once"}]
+ },
+ "plague_blood": {"hit": 0, 
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [23, 11], "offset": [-18, -5], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_ground", "frames": 27, "size": [56, 26], "offset": [-16, -9], "anchor": "target", "layer": "ground", "start": 0.15},
+   {"name": "target_over", "frames": 30, "size": [49, 32], "offset": [-10, -20], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "frozen_heart": {"hit": 0.2, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 37, "size": [85, 80], "offset": [-45, -38], "anchor": "caster", "layer": "ground", "start": 0.15},
+   {"name": "caster_over", "frames": 40, "size": [88, 81], "offset": [-42, -44], "anchor": "caster", "layer": "over"},
+   {"name": "victim_over", "frames": 34, "size": [17, 11], "offset": [-7, 1], "anchor": "victim", "layer": "over", "start": 0.3}
+  ],
+  "links": [{"kind": "fluid", "start": 0.75, "width": 1.0, "bend": 6, "seed": 0, "palette": [[255, 148, 132], [206, 34, 48], [136, 16, 40], [76, 8, 30]], "from": "victim", "to": "caster", "tail": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0.11, 0.22, 0.33, 0.44, 0.56, 0.67, 0.78, 0.89, 1], "head": [0, 0.13, 0.25, 0.38, 0.5, 0.63, 0.75, 0.88, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "who": "each"}]
+ },
+ "crimson_storm": {"hit": 0.1, "stagger": 0.12, 
+  "tracks": [
+   {"name": "victim_ground", "frames": 33, "size": [45, 31], "offset": [-22, -8], "anchor": "victim", "layer": "ground", "start": 0.25},
+   {"name": "victim_over", "frames": 12, "size": [40, 32], "offset": [-19, -20], "anchor": "victim", "layer": "over", "start": 0.1}
+  ],
+  "links": [{"kind": "bolt", "start": 0.1, "width": 2, "bend": 8, "seed": 0, "palette": [[255, 240, 236], [255, 120, 110], [214, 34, 56], [100, 10, 40]], "from": "caster", "to": "victim", "life": 0.3, "who": "first"},
+   {"kind": "bolt", "start": 0.25, "width": 2, "bend": 6, "seed": 7, "palette": [[255, 240, 236], [255, 120, 110], [214, 34, 56], [100, 10, 40]], "from": "previous", "to": "victim", "life": 0.3, "who": "next"},
+   {"kind": "bolt", "start": 0.4, "width": 1, "bend": 8, "seed": 0, "palette": [[255, 240, 236], [255, 120, 110], [214, 34, 56], [100, 10, 40]], "from": "caster", "to": "victim", "life": 0.2, "who": "first"},
+   {"kind": "bolt", "start": 0.55, "width": 1, "bend": 6, "seed": 7, "palette": [[255, 240, 236], [255, 120, 110], [214, 34, 56], [100, 10, 40]], "from": "previous", "to": "victim", "life": 0.2, "who": "next"},
+   {"kind": "fluid", "start": 0.8, "width": 1.1, "bend": -8, "seed": 0, "palette": [[255, 148, 132], [206, 34, 48], [136, 16, 40], [76, 8, 30]], "from": "victim", "to": "caster", "tail": [0, 0, 0, 0, 0, 0, 0, 0, 0.13, 0.25, 0.38, 0.5, 0.63, 0.75, 0.88, 1], "head": [0, 0.14, 0.29, 0.43, 0.57, 0.71, 0.86, 1, 1, 1, 1, 1, 1, 1, 1, 1], "who": "first"},
+   {"kind": "fluid", "start": 0.8, "width": 1.1, "bend": 8, "seed": 1, "palette": [[255, 148, 132], [206, 34, 48], [136, 16, 40], [76, 8, 30]], "from": "victim", "to": "caster", "tail": [0, 0, 0, 0, 0, 0, 0, 0, 0.13, 0.25, 0.38, 0.5, 0.63, 0.75, 0.88, 1], "head": [0, 0.14, 0.29, 0.43, 0.57, 0.71, 0.86, 1, 1, 1, 1, 1, 1, 1, 1, 1], "who": "each"}]
+ },
+ "sanguine_gale": {"rate": 1.8, "pace": 0.042, "reach_delay": 0.11, 
+  "tracks": [
+   {"name": "line_ground", "frames": 31, "size": [125, 25], "offset": [8, -11], "anchor": "line", "layer": "ground", "start": 0.2},
+   {"name": "line_over", "frames": 32, "size": [129, 33], "offset": [7, -19], "anchor": "line", "layer": "over", "start": 0.05},
+   {"name": "victim_ground", "frames": 31, "size": [59, 24], "offset": [-15, -3], "anchor": "victim", "layer": "ground", "start": 0.15},
+   {"name": "victim_over", "frames": 16, "size": [47, 32], "offset": [-5, -15], "anchor": "victim", "layer": "over", "start": 0.05}
+  ],
+  "links": []
+ },
+ "bloodstone_skin": {"hit": 0.15, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 52, "size": [56, 31], "offset": [-29, -15], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 52, "size": [39, 35], "offset": [-16, -18], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "toxic_pyre": {"hit": 0.1, 
+  "tracks": [
+   {"name": "target_ground", "frames": 3, "size": [48, 54], "offset": [-24, -31], "anchor": "target", "layer": "ground"},
+   {"name": "hold_ground", "frames": 37, "size": [48, 54], "offset": [-24, -31], "anchor": "zone", "layer": "ground", "loop": true},
+   {"name": "target_over", "frames": 3, "size": [46, 56], "offset": [-23, -33], "anchor": "target", "layer": "over"},
+   {"name": "hold_over", "frames": 37, "size": [47, 55], "offset": [-24, -32], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []
+ },
+ "rime_rot": {"hit": 0.1, 
+  "tracks": [
+   {"name": "target_ground", "frames": 43, "size": [49, 51], "offset": [-24, -25], "anchor": "target", "layer": "ground"},
+   {"name": "target_over", "frames": 43, "size": [52, 40], "offset": [-27, -10], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "venom_arc": {"hit": 0.1, "stagger": 0.12, 
+  "tracks": [
+   {"name": "victim_ground", "frames": 30, "size": [37, 27], "offset": [-15, -2], "anchor": "victim", "layer": "ground", "start": 0.3},
+   {"name": "victim_over", "frames": 34, "size": [32, 36], "offset": [-12, -18], "anchor": "victim", "layer": "over", "start": 0.1}
+  ],
+  "links": [{"kind": "bolt", "start": 0.1, "width": 2, "bend": 8, "seed": 0, "palette": [[250, 255, 220], [190, 240, 90], [80, 170, 70], [36, 76, 56]], "from": "caster", "to": "victim", "life": 0.3, "who": "first"},
+   {"kind": "bolt", "start": 0.25, "width": 2, "bend": 6, "seed": 7, "palette": [[250, 255, 220], [190, 240, 90], [80, 170, 70], [36, 76, 56]], "from": "previous", "to": "victim", "life": 0.3, "who": "next"},
+   {"kind": "bolt", "start": 0.4, "width": 1, "bend": 8, "seed": 0, "palette": [[250, 255, 220], [190, 240, 90], [80, 170, 70], [36, 76, 56]], "from": "caster", "to": "victim", "life": 0.2, "who": "first"},
+   {"kind": "bolt", "start": 0.55, "width": 1, "bend": 6, "seed": 7, "palette": [[250, 255, 220], [190, 240, 90], [80, 170, 70], [36, 76, 56]], "from": "previous", "to": "victim", "life": 0.2, "who": "next"}]
+ },
+ "thornrot_hide": {"hit": 0.4, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 52, "size": [33, 35], "offset": [-16, -19], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 51, "size": [35, 32], "offset": [-16, -14], "anchor": "caster", "layer": "over", "start": 0.05},
+   {"name": "victim_ground", "frames": 35, "size": [40, 28], "offset": [-20, -6], "anchor": "victim", "layer": "ground", "start": 0.85},
+   {"name": "victim_over", "frames": 40, "size": [36, 33], "offset": [-17, -19], "anchor": "victim", "layer": "over", "start": 0.6}
+  ],
+  "links": []
+ },
+ "noxious_gust": {"rate": 1.8, "pace": 0.042, "reach_delay": 0.11, 
+  "tracks": [
+   {"name": "line_ground", "frames": 31, "size": [125, 25], "offset": [8, -11], "anchor": "line", "layer": "ground", "start": 0.2},
+   {"name": "line_over", "frames": 33, "size": [137, 34], "offset": [-1, -19], "anchor": "line", "layer": "over"},
+   {"name": "victim_over", "frames": 30, "size": [17, 19], "offset": [-9, -14], "anchor": "victim", "layer": "over", "start": 0.2}
+  ],
+  "links": []
+ },
+ "plasma_storm": {"hit": 0.1, 
+  "tracks": [
+   {"name": "target_ground", "frames": 39, "size": [52, 51], "offset": [-26, -26], "anchor": "target", "layer": "ground", "start": 0.3},
+   {"name": "target_over", "frames": 46, "size": [43, 41], "offset": [-21, -23], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "thermal_shock": {"hit": 0.25, 
+  "tracks": [
+   {"name": "target_over", "frames": 34, "size": [81, 56], "offset": [-39, -32], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "magma_shell": {"hit": 0.4, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 51, "size": [55, 32], "offset": [-29, -14], "anchor": "caster", "layer": "ground", "start": 0.05},
+   {"name": "caster_over", "frames": 52, "size": [40, 46], "offset": [-16, -29], "anchor": "caster", "layer": "over"},
+   {"name": "victim_over", "frames": 38, "size": [18, 11], "offset": [-9, -1], "anchor": "victim", "layer": "over", "start": 0.7}
+  ],
+  "links": []
+ },
+ "wildfire": {"rate": 1.8, "pace": 0.083, "reach_delay": 0.11, 
+  "tracks": [
+   {"name": "line_ground", "frames": 43, "size": [122, 38], "offset": [10, -28], "anchor": "line", "layer": "ground"},
+   {"name": "line_over", "frames": 43, "size": [127, 30], "offset": [5, -18], "anchor": "line", "layer": "over"}
+  ],
+  "links": []
+ },
+ "static_frost": {"hit": 0.1, "stagger": 0.12, 
+  "tracks": [
+   {"name": "victim_over", "frames": 36, "size": [24, 29], "offset": [-12, -17], "anchor": "victim", "layer": "over", "start": 0.1}
+  ],
+  "links": [{"kind": "bolt", "start": 0.1, "width": 2, "bend": 8, "seed": 0, "palette": [[255, 255, 255], [190, 240, 255], [100, 160, 250], [60, 70, 170]], "from": "caster", "to": "victim", "life": 0.35, "who": "first"},
+   {"kind": "bolt", "start": 0.25, "width": 2, "bend": 6, "seed": 7, "palette": [[255, 255, 255], [190, 240, 255], [100, 160, 250], [60, 70, 170]], "from": "previous", "to": "victim", "life": 0.35, "who": "next"},
+   {"kind": "bolt", "start": 0.45, "width": 1, "bend": 8, "seed": 0, "palette": [[255, 255, 255], [190, 240, 255], [100, 160, 250], [60, 70, 170]], "from": "caster", "to": "victim", "life": 0.2, "who": "first"},
+   {"kind": "bolt", "start": 0.6, "width": 1, "bend": 6, "seed": 7, "palette": [[255, 255, 255], [190, 240, 255], [100, 160, 250], [60, 70, 170]], "from": "previous", "to": "victim", "life": 0.2, "who": "next"}]
+ },
+ "thunder_ward": {"hit": 0.4, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 52, "size": [47, 30], "offset": [-29, -14], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 52, "size": [47, 32], "offset": [-17, -14], "anchor": "caster", "layer": "over"},
+   {"name": "victim_over", "frames": 26, "size": [24, 22], "offset": [-12, -13], "anchor": "victim", "layer": "over", "start": 0.55}
+  ],
+  "links": [{"kind": "bolt", "start": 0.55, "width": 1, "bend": 6, "seed": 0, "palette": [[255, 255, 236], [255, 232, 124], [146, 164, 250], [74, 76, 168]], "from": "caster", "to": "victim", "life": 1.1, "who": "each"}]
+ },
+ "tempest": {"hit": 0.4, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 48, "size": [117, 62], "offset": [-58, -44], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 48, "size": [111, 93], "offset": [-55, -42], "anchor": "caster", "layer": "over"}
+  ],
+  "links": [{"kind": "bolt", "start": 0.5, "width": 2, "bend": 8, "seed": 0, "palette": [[255, 255, 236], [255, 232, 124], [146, 164, 250], [74, 76, 168]], "from": "caster", "to": "victim", "life": 1.1, "who": "each"}]
+ },
+ "glacier_shell": {"hit": 0.4, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 52, "size": [34, 43], "offset": [-17, -24], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 49, "size": [59, 46], "offset": [-29, -23], "anchor": "caster", "layer": "over", "start": 0.15},
+   {"name": "victim_over", "frames": 40, "size": [17, 11], "offset": [-7, 1], "anchor": "victim", "layer": "over", "start": 0.6}
+  ],
+  "links": []
+ },
+ "polar_gale": {"rate": 1.8, "pace": 0.042, "reach_delay": 0.11, 
+  "tracks": [
+   {"name": "line_ground", "frames": 35, "size": [125, 26], "offset": [8, -12], "anchor": "line", "layer": "ground", "start": 0.1},
+   {"name": "line_over", "frames": 37, "size": [129, 33], "offset": [7, -19], "anchor": "line", "layer": "over"},
+   {"name": "victim_over", "frames": 32, "size": [23, 21], "offset": [-12, -8], "anchor": "victim", "layer": "over", "start": 0.1}
+  ],
+  "links": []
+ },
+ "sandstorm": {"hit": 0.4, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 52, "size": [87, 76], "offset": [-43, -39], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 52, "size": [85, 46], "offset": [-42, -11], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "ammo": {
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [28, 4], "offset": [-24, -1], "anchor": "flight", "layer": "over", "loop": true}
+  ],
+  "links": []
+ },
+ "cast_blood": {
+  "tracks": [
+   {"name": "caster_over", "frames": 6, "size": [27, 29], "offset": [-12, -23], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "cast_poison": {
+  "tracks": [
+   {"name": "caster_over", "frames": 6, "size": [27, 29], "offset": [-12, -23], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "cast_earth": {
+  "tracks": [
+   {"name": "caster_over", "frames": 6, "size": [27, 29], "offset": [-12, -23], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "cast_fire": {
+  "tracks": [
+   {"name": "caster_over", "frames": 6, "size": [27, 29], "offset": [-12, -23], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "cast_lightning": {
+  "tracks": [
+   {"name": "caster_over", "frames": 6, "size": [27, 29], "offset": [-12, -23], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "cast_frost": {
+  "tracks": [
+   {"name": "caster_over", "frames": 6, "size": [27, 29], "offset": [-12, -23], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "cast_wind": {
+  "tracks": [
+   {"name": "caster_over", "frames": 6, "size": [27, 29], "offset": [-12, -23], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "gore_light_side_0": {
+  "tracks": [
+   {"name": "victim_over", "frames": 11, "size": [25, 26], "offset": [-3, -15], "anchor": "victim", "layer": "over", "tinted": true},
+   {"name": "victim_ground", "frames": 8, "size": [17, 12], "offset": [5, 2], "anchor": "victim", "layer": "ground", "tinted": true, "stain": true, "start": 0.3}
+  ],
+  "links": []
+ },
+ "gore_light_side_1": {
+  "tracks": [
+   {"name": "victim_over", "frames": 10, "size": [23, 31], "offset": [-3, -14], "anchor": "victim", "layer": "over", "tinted": true},
+   {"name": "victim_ground", "frames": 9, "size": [18, 16], "offset": [4, 3], "anchor": "victim", "layer": "ground", "tinted": true, "stain": true, "start": 0.25}
+  ],
+  "links": []
+ },
+ "gore_crit_side_0": {
+  "tracks": [
+   {"name": "victim_over", "frames": 11, "size": [45, 41], "offset": [-4, -21], "anchor": "victim", "layer": "over", "tinted": true},
+   {"name": "victim_ground", "frames": 13, "size": [50, 36], "offset": [-7, -12], "anchor": "victim", "layer": "ground", "tinted": true, "stain": true, "start": 0.05}
+  ],
+  "links": []
+ },
+ "gore_crit_side_1": {
+  "tracks": [
+   {"name": "victim_over", "frames": 11, "size": [47, 31], "offset": [-4, -16], "anchor": "victim", "layer": "over", "tinted": true},
+   {"name": "victim_ground", "frames": 13, "size": [55, 25], "offset": [-8, -2], "anchor": "victim", "layer": "ground", "tinted": true, "stain": true, "start": 0.05}
+  ],
+  "links": []
+ },
+ "gore_light_up_0": {
+  "tracks": [
+   {"name": "victim_over", "frames": 11, "size": [13, 25], "offset": [-7, -21], "anchor": "victim", "layer": "over", "tinted": true},
+   {"name": "victim_ground", "frames": 8, "size": [18, 12], "offset": [-11, -7], "anchor": "victim", "layer": "ground", "tinted": true, "stain": true, "start": 0.3}
+  ],
+  "links": []
+ },
+ "gore_light_up_1": {
+  "tracks": [
+   {"name": "victim_over", "frames": 10, "size": [21, 24], "offset": [-7, -19], "anchor": "victim", "layer": "over", "tinted": true},
+   {"name": "victim_ground", "frames": 9, "size": [22, 14], "offset": [-8, -8], "anchor": "victim", "layer": "ground", "tinted": true, "stain": true, "start": 0.25}
+  ],
+  "links": []
+ },
+ "gore_crit_up_0": {
+  "tracks": [
+   {"name": "victim_over", "frames": 11, "size": [44, 31], "offset": [-25, -28], "anchor": "victim", "layer": "over", "tinted": true},
+   {"name": "victim_ground", "frames": 13, "size": [49, 36], "offset": [-29, -23], "anchor": "victim", "layer": "ground", "tinted": true, "stain": true, "start": 0.05}
+  ],
+  "links": []
+ },
+ "gore_crit_up_1": {
+  "tracks": [
+   {"name": "victim_over", "frames": 11, "size": [31, 35], "offset": [-15, -30], "anchor": "victim", "layer": "over", "tinted": true},
+   {"name": "victim_ground", "frames": 13, "size": [34, 39], "offset": [-16, -25], "anchor": "victim", "layer": "ground", "tinted": true, "stain": true, "start": 0.05}
+  ],
+  "links": []
+ },
+ "gore_light_down_0": {
+  "tracks": [
+   {"name": "victim_over", "frames": 11, "size": [13, 33], "offset": [-5, -11], "anchor": "victim", "layer": "over", "tinted": true},
+   {"name": "victim_ground", "frames": 8, "size": [18, 13], "offset": [-6, 12], "anchor": "victim", "layer": "ground", "tinted": true, "stain": true, "start": 0.3}
+  ],
+  "links": []
+ },
+ "gore_light_down_1": {
+  "tracks": [
+   {"name": "victim_over", "frames": 10, "size": [21, 33], "offset": [-13, -13], "anchor": "victim", "layer": "over", "tinted": true},
+   {"name": "victim_ground", "frames": 9, "size": [22, 14], "offset": [-13, 11], "anchor": "victim", "layer": "ground", "tinted": true, "stain": true, "start": 0.25}
+  ],
+  "links": []
+ },
+ "gore_crit_down_0": {
+  "tracks": [
+   {"name": "victim_over", "frames": 11, "size": [44, 47], "offset": [-18, -11], "anchor": "victim", "layer": "over", "tinted": true},
+   {"name": "victim_ground", "frames": 13, "size": [50, 36], "offset": [-19, 4], "anchor": "victim", "layer": "ground", "tinted": true, "stain": true, "start": 0.05}
+  ],
+  "links": []
+ },
+ "gore_crit_down_1": {
+  "tracks": [
+   {"name": "victim_over", "frames": 11, "size": [31, 46], "offset": [-15, -12], "anchor": "victim", "layer": "over", "tinted": true},
+   {"name": "victim_ground", "frames": 13, "size": [34, 38], "offset": [-17, 5], "anchor": "victim", "layer": "ground", "tinted": true, "stain": true, "start": 0.05}
+  ],
+  "links": []
+ },
+ "gore_death_0": {
+  "tracks": [
+   {"name": "victim_over", "frames": 11, "size": [72, 47], "offset": [-39, -20], "anchor": "victim", "layer": "over", "tinted": true},
+   {"name": "victim_ground", "frames": 13, "size": [79, 47], "offset": [-41, -12], "anchor": "victim", "layer": "ground", "tinted": true, "stain": true, "start": 0.05}
+  ],
+  "links": []
+ },
+ "gore_death_1": {
+  "tracks": [
+   {"name": "victim_over", "frames": 11, "size": [56, 47], "offset": [-30, -20], "anchor": "victim", "layer": "over", "tinted": true},
+   {"name": "victim_ground", "frames": 13, "size": [63, 48], "offset": [-33, -15], "anchor": "victim", "layer": "ground", "tinted": true, "stain": true, "start": 0.05}
+  ],
+  "links": []
+ },
+ "gore_death_2": {
+  "tracks": [
+   {"name": "victim_over", "frames": 11, "size": [75, 55], "offset": [-35, -27], "anchor": "victim", "layer": "over", "tinted": true},
+   {"name": "victim_ground", "frames": 13, "size": [81, 55], "offset": [-39, -19], "anchor": "victim", "layer": "ground", "tinted": true, "stain": true, "start": 0.05}
+  ],
+  "links": []
+ }
+}

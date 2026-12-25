@@ -19,6 +19,7 @@ from aog.commands.base_command import BaseCommand, Record
 from aog.core.base_event import BaseEvent
 from aog.core.types import Point
 from aog.ecs.world import World
+from aog.events.ability_used_event import AbilityUsedEvent
 from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.systems.game_rules import GameRules
 
@@ -39,6 +40,7 @@ class UseAbilityCommand(BaseCommand):
             return None
         if registry.unavailable(world, player, self.ability_key, self.tile) is not None:
             return None
+        events.append(AbilityUsedEvent(player.eid, ability.key, self.tile))
         blood = registry.spend(world, player, ability)
         if blood:
             events.append(DamageTickedEvent(player.eid, blood, "blood"))

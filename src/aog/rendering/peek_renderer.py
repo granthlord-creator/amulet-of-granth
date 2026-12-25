@@ -57,7 +57,8 @@ class PeekRenderer:
                     ghost = self._atlas.monster(entity.monster.kind)[1].copy()
                     ghost.fill(GHOST_TINT, special_flags=pygame.BLEND_RGBA_MIN)
                     ghost.set_alpha(150 - i * 40)
-                    screen.blit(ghost, (current[0] - half, current[1] - half))
+                    corner = (current[0] - ghost.get_width() // 2, current[1] + half)
+                    screen.blit(ghost, (corner[0], corner[1] - ghost.get_height()))
                     self._text.draw(
                         screen, f"+{i + 1}", (current[0] + 8, current[1] - 18), CYAN, 18
                     )

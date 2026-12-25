@@ -27,3 +27,4 @@ class ProjectileLaunchedEvent(BaseEvent):
     owner_eid: int
     x: int
     y: int
+    spell: str = ""

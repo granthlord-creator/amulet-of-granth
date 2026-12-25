@@ -40,5 +40,5 @@ class ZoneEffect(BaseSpellEffect):
             ctx.events,
             power=ctx.scale,
             color=ctx.template.color,
-            data={"spell": ctx.template.key},
+            data={"spell": ctx.template.key, "x": ctx.center[0], "y": ctx.center[1]},
         )

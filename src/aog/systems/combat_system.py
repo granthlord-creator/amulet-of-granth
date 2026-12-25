@@ -105,7 +105,9 @@ class CombatSystem(BaseSystem):
         OutgoingDamageRules.spend(player)
         target.health.hp -= total
         target.awareness.notice(player.position.point)
-        events.append(AttackHitEvent(player.eid, target.eid, total, crit, elemental))
+        events.append(
+            AttackHitEvent(player.eid, target.eid, total, crit, elemental, boost.backstab)
+        )
         extra = f" (+{elemental} elemental)" if elemental else ""
         notes = "".join(f" {note}" for note in boost.notes)
         blow = f"{EchoRules.subject(player)} the {target.name} for {total}{extra}"

@@ -62,7 +62,7 @@ class VisualTracker:
             visual.py += (position.y - visual.py) * k
             visual.ox *= damping
             visual.oy *= damping
-            visual.flash = max(0.0, visual.flash - dt)
+            visual.rest(dt)
 
     def by_depth(self) -> list[tuple[int, EntityVisual]]:
         return sorted(self.visuals.items(), key=lambda item: item[1].py)

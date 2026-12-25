@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from aog.core.event_bus import EventBus
 from aog.core.types import Color
+from aog.ecs.entity import Entity
 from aog.effects.constants import BLEED_COLOR, HEAL_FLASH, POISON_COLOR, THORNS_COLOR
 from aog.effects.feedback_context import FeedbackContext
 from aog.events.damage_ticked_event import DamageTickedEvent
@@ -29,8 +30,8 @@ from aog.events.monster_spoke_event import MonsterSpokeEvent
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.rendering.constants import CYAN, GOLD, GREEN, GREY, PURPLE, RED, WHITE
 from aog.systems.constants import BUFFS
-from aog.systems.crafts.constants import RETRIBUTION
 
+AFTER_BLOW = 0.3
 TICK_COLORS = {"poison": POISON_COLOR, "thorns": THORNS_COLOR, "blood": BLEED_COLOR}
 TICK_COLORS |= {"holy": GOLD, "blade_poison": POISON_COLOR, "venom": POISON_COLOR}
 STATUS_LABELS = {
@@ -105,22 +106,30 @@ class StatusFeedback:
         ]
 
     def on_tick(self, event: DamageTickedEvent) -> None:
-        cx, cy = self._c.center(event.eid)
+        """A wound that aches in the same action as the blow shows just after it."""
+        blow = self._c.stage.notes.arrivals.get(event.eid)
+        spot, victim = self._c.center(event.eid), self._c.entity(event.eid)
+        wait = blow + AFTER_BLOW if blow is not None else 0.0
+        self._c.stage.later(wait, lambda: self._show_tick(event, spot, victim))
+
+    def _show_tick(
+        self, event: DamageTickedEvent, spot: tuple[float, float], victim: Entity
+    ) -> None:
+        cx, cy = spot
         color = TICK_COLORS.get(event.source, BLEED_COLOR)
         fx = self._c.effects
         fx.burst(cx, cy, color, 8, 90, size=2, life=0.5)
         fx.text(cx + fx.rng.uniform(-8, 8), cy - 10, str(event.amount), color, 26, 0.8)
-        victim = self._c.entity(event.eid)
         if victim.is_player and not victim.is_echo:
             self._c.impact.hurt = max(self._c.impact.hurt, 0.2)
 
     def on_status(self, event: StatusAppliedEvent) -> None:
         cx, cy = self._c.center(event.eid)
         label, color = status_label(event.status)
-        self._c.effects.text(cx, cy - 36, label, color, 22, 1.0)
-        if event.status == RETRIBUTION:
-            self._c.effects.ring(cx, cy)
-            self._c.effects.burst(cx, cy, GOLD, 40, 220, size=3, life=0.6)
+        wait = self._c.stage.notes.wait(event.eid)
+        self._c.stage.later(
+            wait, lambda: self._c.effects.text(cx, cy - 36, label, color, 22, 1.0)
+        )
 
     def on_heal(self, event: EntityHealedEvent) -> None:
         cx, cy = self._c.center(event.eid)

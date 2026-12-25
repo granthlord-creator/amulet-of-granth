@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -27,6 +28,9 @@ from aog.rendering.projectile_tracker import ProjectileTracker
 from aog.rendering.visual_tracker import VisualTracker
 from aog.settings.lighting_mode import LightingMode
 
+if TYPE_CHECKING:
+    from aog.effects.vfx.effect_stage import EffectStage
+
 
 @dataclass(frozen=True, slots=True)
 class Scene:
@@ -36,6 +40,7 @@ class Scene:
     visuals: VisualTracker
     shots: ProjectileTracker
     effects: EffectsLayer
+    stage: EffectStage
     fixtures: tuple[LightFixture, ...]
     mood: LightMood
     lighting: LightingMode

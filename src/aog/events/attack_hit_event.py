@@ -28,3 +28,4 @@ class AttackHitEvent(BaseEvent):
     damage: int
     crit: bool
     elemental: int
+    backstab: bool = False

@@ -1,100 +1,138 @@
 """
 Classes or Structs:
-    ProjectileFeedback: Visual Observer for projectile impacts and new ground zones.
+    ProjectileFeedback: Observer for missiles, bombs and zones.
 
 Purpose:
-    This module adds sparks where arrows and spells land and a flash when a zone appears.
-    Exploding spells light up the room and fill every tile they really hit.
-    Each school of magic gets its own particles, so a glance tells fire from frost.
+    This observer shows missiles flying and what happens where they land.
+    The rules move a missile many tiles at once, so its journey is replayed here first.
+    It also tells the other observers how long the flight takes, so numbers wait for it.
 
 Description:
-    ProjectileFeedback is an Observer subscribed to ProjectileImpactedEvent and ZoneCreatedEvent.
-    The event names its spell, and the spell's template tells how far the blast reaches.
-    It runs on the main thread when the GameSession publishes a command's events.
+    ProjectileFeedback listens to launches, impacts, explosions and new zones.
+    A missile starts where it was drawn last, or at its origin when it was never drawn.
+    Zones without a drawing of their own still get a few sparks.
 """
 
 from __future__ import annotations
 
+import math
+
 from aog.core.event_bus import EventBus
-from aog.core.types import Color
+from aog.core.types import Color, Point
 from aog.effects.color_math import dimmed
 from aog.effects.constants import FLASH_SHARE, SPARK
 from aog.effects.feedback_context import FeedbackContext
-from aog.effects.particle_styles import EMBER, MAGIC, SMOKE, SPARK_STREAK
+from aog.effects.particle_styles import MAGIC, SPARK_STREAK
+from aog.effects.vfx import Anchor
+from aog.effects.vfx.anchor import NOBODY
+from aog.effects.vfx.constants import FLIGHT_LIMIT, FLIGHT_PACE, LINE
+from aog.effects.vfx.flight import Spot
 from aog.events.bomb_exploded_event import BombExplodedEvent
 from aog.events.projectile_impacted_event import ProjectileImpactedEvent
+from aog.events.projectile_launched_event import ProjectileLaunchedEvent
 from aog.events.zone_created_event import ZoneCreatedEvent
 from aog.rendering.camera import Camera
+from aog.rendering.constants import TILE
+from aog.rendering.hero_pose import HeroPose
+from aog.rendering.projectile_art import projectile_art
+from aog.systems.crafts.constants import HOLY_ZONE, KUNAI_PAYLOAD
+from aog.systems.spells.constants import ZONE_EFFECT
 
-IMPACT_PARTICLES = 18
-WALL_PARTICLES = 8
-BLAST_PARTICLES = 14
 ZONE_PARTICLES = 4
 BLAST_SHAKE = 0.4
-IMPACT_SPREAD = 8
+BOMB = "bomb"
+SPARE_LAUNCHES = 32
+DRAWN_ZONES = frozenset({HOLY_ZONE, ZONE_EFFECT})
 
 
 class ProjectileFeedback:
     def __init__(self, bus: EventBus, context: FeedbackContext) -> None:
         self._c = context
+        self._launches: dict[int, tuple[Spot, int]] = {}
         self.subscriptions = [
+            bus.subscribe(ProjectileLaunchedEvent, self.on_launch),
             bus.subscribe(ProjectileImpactedEvent, self.on_impact),
             bus.subscribe(ZoneCreatedEvent, self.on_zone),
             bus.subscribe(BombExplodedEvent, self.on_bomb),
         ]
 
+    def on_launch(self, event: ProjectileLaunchedEvent) -> None:
+        c = self._c
+        if len(self._launches) > len(c.source.world.projectiles) + SPARE_LAUNCHES:
+            self._launches.clear()
+        origin = Camera.tile_center(event.x, event.y)
+        self._launches[event.pid] = (origin, event.owner_eid)
+        visual = c.visuals.get(event.owner_eid)
+        spell = c.source.world.content.spells.get(event.spell)
+        if visual is not None and (spell is not None or event.payload_key == KUNAI_PAYLOAD):
+            visual.strike_pose(HeroPose.THROW if spell is None else HeroPose.CAST)
+        if spell is not None and c.seen((event.x, event.y)):
+            c.stage.play(f"cast_{spell.schools[0]}", c.anchor(event.owner_eid))
+
     def on_impact(self, event: ProjectileImpactedEvent) -> None:
-        cx, cy = Camera.tile_center(event.x, event.y)
-        fx, spell = self._c.effects, self._c.source.world.content.spells.get(event.spell)
-        count = IMPACT_PARTICLES if event.target_eid >= 0 else WALL_PARTICLES
-        if spell is None:
-            fx.burst(cx, cy, event.color, count, 160, size=3, life=0.45)
-            fx.burst(cx, cy, SPARK, 5, 240, size=2, life=0.2, style=SPARK_STREAK)
+        c, stage = self._c, self._c.stage
+        end = Camera.tile_center(event.x, event.y)
+        origin, owner = self._launches.get(event.pid, (end, NOBODY))
+        start = c.shots.last(event.pid) or origin
+        key = projectile_art(event.payload_key, event.spell)
+        sheet = stage.book.get(key)
+        tiles = math.hypot(end[0] - start[0], end[1] - start[1]) / TILE
+        if sheet is not None and sheet.of(LINE):
+            self._line(event, start, end, tiles)
             return
-        styles = self._c.styles.of(spell.color) or (MAGIC,)
-        for style in styles:
-            fx.burst(
-                cx,
-                cy,
-                event.color,
-                count // len(styles) + 4,
-                190,
-                size=3,
-                life=0.7,
-                style=style,
-                spread=IMPACT_SPREAD,
-            )
-        light = dimmed(event.color, FLASH_SHARE)
-        if spell.burst:
-            self._blast(event.x, event.y, spell.burst, event.color)
-        else:
-            fx.flash(cx, cy, light, 4.0, 0.3)
+        travel = min(FLIGHT_LIMIT, tiles * FLIGHT_PACE)
+        if event.target_eid >= 0:
+            stage.notes.arrivals[event.target_eid] = travel
+        elif event.spell:
+            stage.notes.travels[event.spell] = travel
+        if not c.seen((event.x, event.y)):
+            return
+        stage.fly(event.pid, key, start, end, travel)
+        stage.later(travel, lambda: self._land(event, key, end, owner))
+
+    def _land(
+        self, event: ProjectileImpactedEvent, key: str, end: Spot, owner: int
+    ) -> None:
+        c = self._c
+        shooter = c.anchor(owner) if c.visuals.get(owner) is not None else None
+        spell = c.source.world.content.spells.get(event.spell)
+        if spell is None:
+            c.effects.burst(*end, SPARK, 5, 240, size=2, life=0.2, style=SPARK_STREAK)
+        burst = spell.burst if spell is not None else 0
+        c.effects.flash(*end, dimmed(event.color, FLASH_SHARE), 4.0 + burst, 0.4)
+        if burst:
+            c.impact.at_least_shake(BLAST_SHAKE)
+        c.stage.play(key, shooter, Anchor(*end))
+
+    def _line(
+        self, event: ProjectileImpactedEvent, start: Spot, end: Spot, tiles: float
+    ) -> None:
+        """A beam hits its victims one after another and is drawn once, when it stops."""
+        c, stage = self._c, self._c.stage
+        sheet = stage.book.get(event.spell)
+        assert sheet is not None
+        if event.target_eid >= 0:
+            stage.notes.arrivals[event.target_eid] = sheet.reach_delay + tiles * sheet.pace
+            return
+        stage.beam(event.spell, Anchor(*start), end)
+        middle = ((start[0] + end[0]) / 2, (start[1] + end[1]) / 2)
+        c.effects.flash(*middle, dimmed(event.color, FLASH_SHARE), 4.0 + tiles / 2, 0.6)
 
     def on_bomb(self, event: BombExplodedEvent) -> None:
-        self._blast(event.x, event.y, event.radius, event.color)
+        wait = self._c.stage.notes.travels.get(BOMB, 0.0)
+        point: Point = (event.x, event.y)
+        if self._c.seen(point):
+            self._c.stage.later(wait, lambda: self._blast(point, event.radius, event.color))
 
-    def _blast(self, tile_x: int, tile_y: int, burst: int, color: Color) -> None:
-        """Flames on every tile of the explosion, a ring, smoke and a bright flash."""
-        fx, world = self._c.effects, self._c.source.world
-        styles = self._c.styles.of(color) or (EMBER,)
-        for x in range(tile_x - burst, tile_x + burst + 1):
-            for y in range(tile_y - burst, tile_y + burst + 1):
-                if not world.game_map.in_bounds(x, y) or not world.visible[x, y]:
-                    continue
-                cx, cy = Camera.tile_center(x, y)
-                for style in styles:
-                    count = BLAST_PARTICLES // len(styles)
-                    fx.burst(
-                        cx, cy, color, count, 120, size=4, life=0.8, style=style, spread=15
-                    )
-                if EMBER in styles:
-                    fx.burst(cx, cy, color, 2, 60, size=5, life=1.3, style=SMOKE, spread=15)
-        cx, cy = Camera.tile_center(tile_x, tile_y)
-        fx.ring(cx, cy, 0.3)
-        fx.flash(cx, cy, dimmed(color, FLASH_SHARE), burst + 5.0, 0.55)
-        self._c.impact.at_least_shake(BLAST_SHAKE)
+    def _blast(self, point: Point, radius: int, color: Color) -> None:
+        c, end = self._c, Camera.tile_center(*point)
+        c.stage.play(BOMB, target=Anchor(*end))
+        c.effects.flash(*end, dimmed(color, FLASH_SHARE), radius + 5.0, 0.55)
+        c.impact.at_least_shake(BLAST_SHAKE)
 
     def on_zone(self, event: ZoneCreatedEvent) -> None:
+        if event.effect_key in DRAWN_ZONES:
+            return
         styles = self._c.styles.of(event.color) or (MAGIC,)
         for x, y in event.tiles:
             cx, cy = Camera.tile_center(x, y)

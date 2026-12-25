@@ -71,7 +71,10 @@ class ProjectileSystem:
         )
         world.projectiles.append(projectile)
         ox, oy = projectile.origin
-        events.append(ProjectileLaunchedEvent(projectile.pid, payload_key, owner.eid, ox, oy))
+        spell = str(projectile.data.get("spell", ""))
+        events.append(
+            ProjectileLaunchedEvent(projectile.pid, payload_key, owner.eid, ox, oy, spell)
+        )
         return projectile
 
     @staticmethod

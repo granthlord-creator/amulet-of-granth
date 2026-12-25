@@ -20,6 +20,7 @@ from collections.abc import Callable
 from aog.core.base_event import BaseEvent
 from aog.ecs.echo_turn import EchoMove, EchoTurn
 from aog.ecs.world import World
+from aog.events.ability_used_event import AbilityUsedEvent
 from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.entity_moved_event import EntityMovedEvent
 from aog.systems.abilities.ability_registry import AbilityRegistry
@@ -74,6 +75,7 @@ class EchoPerformer:
         if ability is None or refused is not None:
             return
         world.log(f"Your Echo uses {ability.display_name}.", heard=True)
+        events.append(AbilityUsedEvent(echo.eid, ability.key, turn.tile))
         blood = self._abilities.spend(world, echo, ability)
         if blood:
             events.append(DamageTickedEvent(echo.eid, blood, "blood"))

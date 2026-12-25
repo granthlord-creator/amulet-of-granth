@@ -24,7 +24,8 @@ from aog.content.constants import SLEEPING
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.rendering.constants import RED, TILE
-from aog.rendering.entity_visual import EntityVisual
+from aog.rendering.entity_visual import FLASH_TIME, EntityVisual
+from aog.rendering.hero_pose import HeroPose
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 from aog.rendering.visual_tracker import VisualTracker
 from aog.systems.bosses.boss_rules import BossRules
@@ -33,6 +34,7 @@ from aog.systems.stats_system import StatsSystem
 HEALTH_BACK = (40, 0, 0)
 ECHO_TINT = (90, 170, 230, 190)
 ECHO_GLOW = (30, 85, 130, 0)
+FLINCH_ALPHA = 215
 
 
 class EntityRenderer:
@@ -40,12 +42,14 @@ class EntityRenderer:
         self._atlas = atlas
         self._stats = stats
 
-    def sprites_for(self, world: World, entity: Entity) -> tuple[pygame.Surface, pygame.Surface]:
+    def sprites_for(
+        self, world: World, entity: Entity, pose: HeroPose = HeroPose.STAND
+    ) -> tuple[pygame.Surface, pygame.Surface]:
         if entity.is_player:
             progression = entity.progression
             tunic = world.content.classes[progression.class_key].tunic
             skin = world.content.races[progression.race_key].skin
-            sprites = self._atlas.player(dict(entity.equipment.slots), tunic, skin)
+            sprites = self._atlas.player(dict(entity.equipment.slots), tunic, skin, pose)
             return self._ghostly(sprites) if entity.is_echo else sprites
         return self._atlas.monster(entity.monster.kind)
 
@@ -95,11 +99,21 @@ class EntityRenderer:
             is_hero = entity.is_player and not entity.is_echo
             if not is_hero and not world.visible[entity.position.x, entity.position.y]:
                 continue
-            sprite, white = self.sprites_for(world, entity)
+            sprite, white = self.sprites_for(world, entity, visual.pose)
             px, py = self._foot(entity, visual, offset, clock)
             pygame.draw.ellipse(screen, (0, 0, 0), (px + 6, py + TILE - 7, TILE - 12, 6))
-            image = white if visual.flash > 0 else sprite
-            screen.blit(image, self.corner(entity, visual, image, offset, clock))
+            corner = self.corner(entity, visual, sprite, offset, clock)
+            screen.blit(sprite, corner)
+            if visual.flash > 0:
+                screen.blit(self._flinch(white, visual), corner)
+
+    @staticmethod
+    def _flinch(white: pygame.Surface, visual: EntityVisual) -> pygame.Surface:
+        """The creature's shape in the colour of the blow, fading as the pain passes."""
+        shape = white.copy()
+        strength = round(FLINCH_ALPHA * min(1.0, visual.flash / FLASH_TIME))
+        shape.fill((*visual.hue, strength), special_flags=pygame.BLEND_RGBA_MULT)
+        return shape
 
     def draw_bars(
         self,
