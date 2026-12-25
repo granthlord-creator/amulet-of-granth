@@ -34,6 +34,7 @@ class PlayingTrack:
     reach: float = 0.0
     tint: Color | None = None
     owner: int = -1
+    turn: int = 0
 
     @property
     def frame(self) -> int | None:

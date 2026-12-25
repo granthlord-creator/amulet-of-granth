@@ -128,6 +128,7 @@ class GameSession:
             )
             self.impact.rewind_fx = 0.0
         self.sync()
+        self.stage.turn = len(self.timeline.history)
         self.bus.publish_all(events)
         here = (self.world.floor, self.world.player.position.point)
         if isinstance(command, MoveCommand) and here != before:
@@ -150,6 +151,7 @@ class GameSession:
         floor_changed = self.check_floor()
         revived = tuple(e.eid for e in self.world.entities if e.alive and e.eid not in before)
         self.sync()
+        self.stage.turn = len(self.timeline.history)
         turns = self.timeline.echo_turns
         self.bus.publish(TimeRewoundEvent(floor_changed, self.world.floor, revived, turns))
         return True

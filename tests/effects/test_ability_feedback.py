@@ -84,12 +84,33 @@ def test_blows_leave_blood_in_the_colour_of_the_victim(kit):
 def test_a_rewound_death_takes_its_blood_back(kit):
     rig = FeedbackRig(kit)
     foe = rig.foe(1, 0, "goblin", hp=1)
-    for _ in range(12):
+    blows = 0
+    while foe.alive:
         rig.act("move", 1, 0)
-        if not foe.alive:
-            break
+        blows += 1
+        assert blows < 12
     assert [figure.kind for figure in rig.stage.fallen] == ["goblin"]
     rig.run(1.5)
     assert any(stain.owner == foe.eid for stain in rig.stage.stains)
-    rig.stage.wash((foe.eid,))
+    rig.session.timeline.owned_sand = 1
+    assert rig.session.rewind()
     assert not any(stain.owner == foe.eid for stain in rig.stage.stains)
+
+
+def test_a_rewind_takes_back_only_the_blood_of_its_turn(kit):
+    rig = FeedbackRig(kit)
+    foe = rig.foe(1, 0)
+    spilled: list[int] = []
+    for _ in range(30):
+        rig.world.player.health.hp = 500
+        x, y = foe.position.point
+        px, py = rig.world.player.position.point
+        rig.act("move", x - px, y - py)
+        rig.run(1.5)
+        spilled.append(len(rig.stage.stains))
+        if len(spilled) > 1 and 0 < spilled[-2] < spilled[-1]:
+            break
+    assert 0 < spilled[-2] < spilled[-1]
+    rig.session.timeline.owned_sand = 1
+    assert rig.session.rewind()
+    assert len(rig.stage.stains) == spilled[-2]

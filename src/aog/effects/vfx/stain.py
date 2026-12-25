@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     A fight should leave its marks on the dungeon.
     A stain is the last frame of a splash, kept in the colour of whoever bled.
-    It remembers its creature, so rewinding a death can take the blood back.
+    It remembers its turn, so rewinding that turn can take the blood back.
 
 Description:
     Stain is a frozen slotted dataclass kept in a short list by the EffectStage.
@@ -29,3 +29,4 @@ class Stain:
     tint: Color | None
     mirrored: bool
     owner: int
+    turn: int = 0

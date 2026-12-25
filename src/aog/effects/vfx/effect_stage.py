@@ -44,13 +44,14 @@ class EffectStage:
     def __init__(self, book: EffectBook, visuals: VisualTracker) -> None:
         self.book = book
         self.notes = HitNotes()
+        self.turn = 0
         self.tracks: list[PlayingTrack] = []
         self.links: list[PlayingLink] = []
         self.flights: dict[int, Flight] = {}
         self.stains: list[Stain] = []
         self.fallen: list[FallenFigure] = []
         self._visuals = visuals
-        self._waiting: list[tuple[float, Callable[[], None]]] = []
+        self._waiting: list[tuple[float, int, Callable[[], None]]] = []
 
     def stop(self) -> None:
         """End the show but leave the blood on the floor."""
@@ -69,7 +70,7 @@ class EffectStage:
         if delay <= 0:
             action()
         else:
-            self._waiting.append((delay, action))
+            self._waiting.append((delay, self.turn, action))
 
     def play(
         self,
@@ -137,13 +138,19 @@ class EffectStage:
             for track in sheet.tracks:
                 self.tracks.append(
                     PlayingTrack(
-                        track, spot, -track.start, tint=tint, owner=owner, mirrored=mirrored
+                        track,
+                        spot,
+                        -track.start,
+                        tint=tint,
+                        owner=owner,
+                        mirrored=mirrored,
+                        turn=self.turn,
                     )
                 )
 
-    def wash(self, eids: tuple[int, ...]) -> None:
-        """Take back the blood of creatures that time has brought back."""
-        self.stains = [stain for stain in self.stains if stain.owner not in eids]
+    def wash(self) -> None:
+        """Take back all blood that was spilled after the turn time has returned to."""
+        self.stains = [stain for stain in self.stains if stain.turn <= self.turn]
 
     def showing(self, key: str, near: Spot, reach: float) -> bool:
         """Whether an effect still plays its opening around this point."""
@@ -156,10 +163,7 @@ class EffectStage:
 
     def update(self, dt: float) -> None:
         self.notes = HitNotes()
-        due = [action for delay, action in self._waiting if delay <= dt]
-        self._waiting = [(delay - dt, action) for delay, action in self._waiting if delay > dt]
-        for action in due:
-            action()
+        self._run_due(dt)
         for playing in self.tracks:
             playing.clock += dt * playing.rate
             playing.anchor.follow(self._visuals)
@@ -177,6 +181,15 @@ class EffectStage:
         for figure in self.fallen:
             figure.age += dt
         self.fallen = [figure for figure in self.fallen if not figure.done]
+
+    def _run_due(self, dt: float) -> None:
+        """Run what has waited long enough, as part of the turn that asked for it."""
+        due = [(turn, action) for delay, turn, action in self._waiting if delay <= dt]
+        self._waiting = [(d - dt, turn, act) for d, turn, act in self._waiting if d > dt]
+        now = self.turn
+        for self.turn, action in due:
+            action()
+        self.turn = now
 
     def _start(
         self, sheet: EffectSheet, name: str, anchor: Anchor, delay: float, angle: float
@@ -206,7 +219,13 @@ class EffectStage:
         spot = playing.anchor
         self.stains.append(
             Stain(
-                playing.track, spot.x, spot.y, playing.tint, playing.mirrored, playing.owner
+                playing.track,
+                spot.x,
+                spot.y,
+                playing.tint,
+                playing.mirrored,
+                playing.owner,
+                playing.turn,
             )
         )
         del self.stains[:-STAIN_LIMIT]

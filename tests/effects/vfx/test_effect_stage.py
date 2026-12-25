@@ -77,6 +77,20 @@ def test_the_floor_forgets_old_blood(stage):
     assert stage.stains[-1].owner == STAIN_LIMIT + 19
 
 
+def test_late_blood_belongs_to_the_turn_of_the_blow(stage):
+    stage.turn = 4
+    stage.later(0.1, lambda: stage.bleed("gore_death_0", Anchor(0, 0), RED, 1, False))
+    stage.turn = 5
+    for _ in range(20):
+        stage.update(0.1)
+    assert stage.turn == 5 and {stain.turn for stain in stage.stains} == {4}
+    stage.wash()
+    assert stage.stains
+    stage.turn = 3
+    stage.wash()
+    assert not stage.stains
+
+
 def test_unknown_effects_are_ignored(stage):
     assert not stage.play("nothing", Anchor(0, 0))
     stage.strike("nothing", Anchor(0, 0), {})
