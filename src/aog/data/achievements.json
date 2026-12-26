@@ -1,0 +1,23 @@
+[
+  {
+    "key": "slay_grumhold",
+    "name": "The Troll King Falls",
+    "desc": "Defeat Old Grumhold.",
+    "timing": "instant",
+    "rule": {"type": "kill", "monster": "grumhold"}
+  },
+  {
+    "key": "slay_ossaria",
+    "name": "Buried at Last",
+    "desc": "Defeat Queen Ossaria.",
+    "timing": "instant",
+    "rule": {"type": "kill", "monster": "queen_ossaria"}
+  },
+  {
+    "key": "sandless_win",
+    "name": "Not a Grain Spent",
+    "desc": "Win a run without spending a Sand of Time.",
+    "timing": "settled",
+    "rule": {"type": "sandless_win"}
+  }
+]

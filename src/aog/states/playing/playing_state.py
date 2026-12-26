@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import pygame
 
+from aog.achievements import AchievementProtocol, AchievementTracker
 from aog.ai.auto_attack_strategy import AutoAttackStrategy
 from aog.ai.auto_explore_strategy import AutoExploreStrategy
 from aog.app.app_services import AppServices
@@ -134,6 +135,7 @@ class PlayingState(BaseGameState):
         sounds = SoundContext(self.session, services.audio)
         voices = [kind(bus, sounds) for kind in SOUND_FEEDBACK]
         self._feedback += voices
+        self._achievements = AchievementTracker(bus, timeline, self._achievement_service())
         item_voice = next(v for v in voices if isinstance(v, ItemSoundFeedback))
         pickup = AutoPickup(self.session, settings)
         self.session.arrival_listeners.append(pickup.on_arrival)
@@ -215,9 +217,13 @@ class PlayingState(BaseGameState):
         )
         self.clock = 0.0
 
+    def _achievement_service(self) -> AchievementProtocol:
+        return self._services.achievements
+
     def leave(self) -> None:
         self._music.stop()
-        for feedback in self._feedback:
+        self._achievements.finish()
+        for feedback in (*self._feedback, self._achievements):
             for subscription in feedback.subscriptions:
                 subscription.close()
 
@@ -324,6 +330,7 @@ class PlayingState(BaseGameState):
 
     def update(self, dt: float) -> None:
         self.clock += dt
+        self._achievements.update()
         if self._leaving is not None:
             # The title looks for a save, so wait until the file is really up to date.
             if self._leaving.is_done():

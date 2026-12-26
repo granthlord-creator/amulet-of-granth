@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module runs the arena exactly like a real run while a second window shows the tools.
     Input from the tool window goes to the immediate-mode panel and never reaches the game.
-    Debug runs are never saved, and a visit starts with the tool window closed.
+    Debug runs are never saved and never unlock real achievements.
 
 Description:
     DebugPlayingState subclasses PlayingState and overrides save and finish so no save job runs.
@@ -20,6 +20,7 @@ from collections.abc import Callable
 
 import pygame
 
+from aog.achievements import AchievementProtocol, ConsoleAchievementService
 from aog.app.app_services import AppServices
 from aog.rendering.constants import SCREEN_WIDTH
 from aog.states.debug.debug_controller import DebugController
@@ -39,6 +40,7 @@ logger = logging.getLogger(__name__)
 TOGGLE_KEY = pygame.K_F12
 PANEL_FONT_SIZE = 22
 PICK_TOP = 130
+TEST_LABEL = "Test run"
 WindowFactory = Callable[[], DebugWindowProtocol]
 
 
@@ -59,6 +61,10 @@ class DebugPlayingState(PlayingState):
         self._window_factory: WindowFactory = window_factory or DebugWindow.open
         self.window: DebugWindowProtocol | None = None
         self._tools = tools
+
+    def _achievement_service(self) -> AchievementProtocol:
+        """Test runs only print, so they can never unlock anything in a store."""
+        return ConsoleAchievementService(label=TEST_LABEL)
 
     def enter(self) -> None:
         if self._tools:

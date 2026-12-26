@@ -21,6 +21,7 @@ import pytest
 from aog.app.app_config import LaunchOptions
 from aog.app.app_services import AppServices
 from aog.app.game_assets import GameAssets
+from aog.commands.command_factory import CommandFactory
 from aog.concurrency.task_runner import TaskRunner
 from aog.content.character_choice import CharacterChoice
 from aog.core.event_bus import EventBus
@@ -154,3 +155,21 @@ def test_quit_event_quits_without_saving(arena_state):
     state.handle_event(pygame.event.Event(pygame.QUIT))
     state._services.runner.shutdown(wait=True)
     assert not machine.running and save_path.read_bytes() == SAVE_BYTES
+
+
+def test_a_boss_killed_in_the_arena_prints_a_test_achievement_only(arena_state, kit, capsys):
+    state, machine, *_ = arena_state
+    world = state.session.world
+    boss = kit.spawn(world, "grumhold")
+    boss.health.hp = 1
+    dx, dy = (b - a for a, b in zip(world.player.position.point, boss.position.point))
+    for _ in range(40):
+        world.player.health.hp = 30
+        state.controller.act(CommandFactory.from_record(["move", dx, dy]))
+        if not boss.alive:
+            break
+    assert not boss.alive
+    assert "[Test run] Unlocked: The Troll King Falls" in capsys.readouterr().out
+    assert not state._services.achievements.is_unlocked("slay_grumhold")
+    machine.close()
+    assert machine.current is None

@@ -152,6 +152,27 @@ class Timeline:
         """How many past turns still have a snapshot to return to."""
         return len(self._undoable)
 
+    def contains(self, command: BaseCommand) -> bool:
+        """Whether this very command still stands, so it was not rewound."""
+        return any(past is command for past in reversed(self.history))
+
+    def can_undo(self, command: BaseCommand) -> bool:
+        """Whether a rewind could still take this command back, even a free action."""
+        if not self._undoable:
+            return False
+        oldest = self._undoable[0]
+        for past in reversed(self.history):
+            if past is command:
+                return True
+            if past is oldest:
+                return False
+        return False
+
+    @property
+    def sand_spent(self) -> bool:
+        """Whether the run ever paid a Sand; a rewound rest counts through its rewind."""
+        return self.rewinds > 0 or any(command.sand_cost for command in self.history)
+
     def can_rewind(self) -> bool:
         if not self._undoable:
             return False

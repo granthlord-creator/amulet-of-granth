@@ -19,6 +19,7 @@ import logging
 
 import pygame
 
+from aog.achievements import ConsoleAchievementService
 from aog.app.app_config import LaunchOptions
 from aog.app.app_services import AppServices
 from aog.app.smoke_test_driver import SmokeTestDriver
@@ -68,11 +69,13 @@ class GameApp:
             options=self._options,
             audio=AudioServiceFactory.create(runner, enabled=not self._options.testing),
             settings=store,
+            achievements=ConsoleAchievementService(),
         )
         try:
             self._loop(screen, services)
         finally:
             services.settings.save()
+            services.achievements.shutdown()
             services.audio.shutdown()
             services.runner.shutdown(wait=True)
             pygame.quit()
@@ -88,6 +91,7 @@ class GameApp:
             dt = min(clock.tick(FPS) / 1000, MAX_FRAME_TIME)
             services.bus.drain_pending()
             services.audio.update(dt)
+            services.achievements.update()
             if smoke is not None:
                 smoke.before_frame(state)
             for event in pygame.event.get():
@@ -97,4 +101,5 @@ class GameApp:
             pygame.display.flip()
             if smoke is not None and smoke.after_frame(state, screen):
                 break
+        machine.close()
         logger.info("main loop finished")

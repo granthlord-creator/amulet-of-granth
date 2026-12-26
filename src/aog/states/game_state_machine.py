@@ -35,6 +35,12 @@ class GameStateMachine:
     def quit(self) -> None:
         self.running = False
 
+    def close(self) -> None:
+        """Let the last screen clean up when the game ends."""
+        if self.current is not None:
+            self.current.leave()
+            self.current = None
+
     def apply_pending(self) -> None:
         if self._pending is None:
             return

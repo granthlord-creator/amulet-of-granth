@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module replaces global singletons with one explicit bundle of services.
-    Screens need the task runner, event bus, fonts, saves, audio and launch options.
+    Screens need the task runner, event bus, fonts, saves, audio, achievements and launch options.
     Game assets join the bundle once the boot screen has loaded the content.
 
 Description:
@@ -18,6 +18,7 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass, field
 
+from aog.achievements import AchievementProtocol, ConsoleAchievementService
 from aog.app.app_config import LaunchOptions
 from aog.app.game_assets import GameAssets
 from aog.audio.audio_protocol import AudioProtocol
@@ -43,6 +44,7 @@ class AppServices:
     options: LaunchOptions
     audio: AudioProtocol = field(default_factory=NullAudioService)
     settings: SettingsStore = field(default_factory=SettingsStore)
+    achievements: AchievementProtocol = field(default_factory=ConsoleAchievementService)
     cosmetic_rng: random.Random = field(default_factory=random.Random)
     sounds: InterfaceSounds = field(init=False)
     _assets: GameAssets | None = None

@@ -133,6 +133,7 @@ All code lives in the `aog` package under `src/`; `main.py` only reads the comma
 | `src/aog/persistence/` | Save records, the save file and background save/load jobs. |
 | `src/aog/ai/` | Monster behaviours, pathfinding, auto-explore and auto-attack. |
 | `src/aog/events/`, `src/aog/core/` | Game events and the event bus that carries them, plus shared types. |
+| `src/aog/achievements/` | Achievement rules, the tracker that watches a run, and the services that unlock them. For now unlocks are printed to the terminal. The list lives in `src/aog/data/achievements.json`. |
 | `src/aog/concurrency/` | The task runner that runs loading, saving and peeking on worker threads. |
 | `src/aog/data/art/` | The hero's gear, the monsters and every spell and ability effect as PNG sheets with JSON lists. Edit the art here. |
 | `src/aog/data/sounds/` | Recorded sound effects, three takes each, with their sources in `CREDITS.md`. |
