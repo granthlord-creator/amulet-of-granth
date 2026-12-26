@@ -24,6 +24,7 @@ from aog.core.types import Point
 class BrainComponent:
     backed_off: bool = False
     retreats: int = 0
+    pressed: int = 0
     fled: bool = False
     flee_turns: int = 0
     called: bool = False
@@ -53,4 +54,5 @@ class BrainComponent:
         """Drop what was under way when the player disappears, so it starts afresh next time."""
         self.calling_since = None
         self.flee_turns = 0
+        self.pressed = 0
         self.drumming = self.ringing = False

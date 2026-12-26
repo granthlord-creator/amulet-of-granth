@@ -27,7 +27,7 @@ Every behaviour except Ambusher is in the game. **Decided:** the Deathadder no l
 *Proposals for fairness*
 
 - **Ambushers always leave a hint**, such as bubbles, a crooked coffin lid or a tail behind a rock.
-- **Shooters get cornered.** They back away, but slower than you walk.
+- **Shooters get cornered.** They back away, but slower than you walk, and they are clumsy once you stand next to them.
 - **Cowards run once.** After that they fight to the end.
 - **Thieves** only take things from your bag, never worn gear. Killing one returns the item. If it escapes, you meet it on the next floor, still carrying it.
 - **Summoned monsters** give no experience and no loot.

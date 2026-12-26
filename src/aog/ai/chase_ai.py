@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 from aog.ai.base_monster_ai import BaseMonsterAi
+from aog.ai.close_quarters import CloseQuarters
 from aog.ai.flee_ai import FleeAi
 from aog.ai.monster_caster_protocol import MonsterCasterProtocol, NullMonsterCaster
 from aog.ai.path_finder import PathFinder
@@ -41,7 +42,9 @@ class ChaseAi(BaseMonsterAi):
         if "fear" in monster.status.buffs and self._flee.try_flee(world, monster, events):
             return
         if position.distance_to(player.position) <= 1:
-            self._combat.monster_attack(world, monster, player, events)
+            strength = CloseQuarters.blow_pct(world, monster)
+            if strength:
+                self._combat.monster_attack(world, monster, player, events, strength)
             return
         if world.is_visible(position.x, position.y):
             awareness.last_seen, awareness.lost_turns = player.position.point, 0

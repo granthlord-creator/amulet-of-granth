@@ -208,7 +208,12 @@ class CombatSystem(BaseSystem):
         return heal
 
     def monster_attack(
-        self, world: World, monster: Entity, player: Entity, events: list[BaseEvent]
+        self,
+        world: World,
+        monster: Entity,
+        player: Entity,
+        events: list[BaseEvent],
+        strength: int = 100,
     ) -> None:
         assert monster.monster is not None
         rng, stats = world.rng, self._stats.derive(player)
@@ -228,6 +233,7 @@ class CombatSystem(BaseSystem):
         template = self._content.monsters[monster.monster.kind]
         crit = rng.random() * 100 < MONSTER_CRIT
         damage = (monster.combat.base_attack + rng.randint(0, 2)) * (2 if crit else 1)
+        damage = max(1, damage * strength // 100)
         damage = self._incoming.blow(damage, template.element, stats)
         damage = ArmourTraits.wary(world, player, monster, damage, stats.mods)
         damage = GuardTraits.soften(world, player, damage, stats, melee=True)

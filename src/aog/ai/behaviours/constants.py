@@ -16,7 +16,7 @@ Description:
 from __future__ import annotations
 
 SHOOTER_HOLD_RANGE = 4
-MAX_RETREATS = 4
+MAX_RETREATS = 2
 
 FLEE_HEALTH_PCT = 30
 FLEE_TURNS = 10

@@ -762,7 +762,7 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don
 | Behaviour | Monsters | What it does |
 |---|---|---|
 | **Rusher** | Skeleton, Bone Knight, Ash Cultist, Deathadder, The Hunter, Orc, Orc Chainman, Troll | Comes straight at you |
-| **Shooter** | Goblin Archer, Skeleton Archer, Goblin Bomber, Bog Witch, Cult Pyromancer, Frost Shaman, Storm Caller | Comes no closer than 4 tiles. Within 3 tiles it steps back every second action, at most 4 times, and then stands its ground. The Frost Shaman never steps back |
+| **Shooter** | Goblin Archer, Skeleton Archer, Goblin Bomber, Bog Witch, Cult Pyromancer, Frost Shaman, Storm Caller | Comes no closer than 4 tiles. Within 3 tiles it steps back every second action, at most 2 times, and then stands its ground. The Frost Shaman never steps back |
 | **Coward** | Goblin, Giant Rat | At 30% health or less it runs, once, for up to 10 actions. If it reaches a friend who hasn't noticed you, up to 2 of them come for you. Rats stay brave while three are together |
 | **Caller** | Hunting Dog, Rime Wolf, Undead Wolf | Warns for one action, then wakes everything within 8 tiles. Only calls when someone nearby is still unaware |
 | **Protector** | Goblin Shieldbearer, Crypt Guardian | Stands in front of the nearest shooter, drummer, shaman or Bone Priest. The Shieldbearer's shield halves direct hits from its three front tiles |
@@ -779,6 +779,7 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don
 | **Feeder** | Ghoul | At 60% health or less it goes to a body within 5 tiles and eats it, which heals 40% of its full health and destroys the body |
 | **Phaser** | Frost Wraith | Walks through walls and furniture when the way around is longer. It never strikes from inside a wall |
 
+- **Up close:** every Shooter, Bomber, Mender and Toller loses its next action when you step next to it. If it stays, it strikes only every second action, for half its damage. If it steps away and you catch it, it loses an action again.
 - **Stopping a call:** kill, stun, freeze or frighten the caller during its warning. It doesn't try again. If you take the stairs instead, it warns afresh the next time it sees you.
 - **Shields:** the plate drawn beside the monster shows the covered side. Next to you it turns only on its third action after you step around it. The shield does nothing against burning, poison and bleeding, or while its bearer is unaware, frozen or afraid.
 - **Stopping a drum:** kill, stun, freeze or frighten the drummer. The speed fades within 2 turns. Unlike a dog, it can start again.

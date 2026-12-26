@@ -73,6 +73,7 @@ class WorldFingerprint:
         return (
             brain.backed_off,
             brain.retreats,
+            brain.pressed,
             brain.fled,
             brain.flee_turns,
             brain.called,
