@@ -44,6 +44,10 @@ class BaseAbility(ABC):
         """A small count for the button, or None when the ability has nothing to count."""
         return None
 
+    def element(self, player: Entity) -> str:
+        """The element the ability would use now, or an empty text when it has none."""
+        return ""
+
     def note(self, player: Entity) -> str:
         """An extra line for the explanation, about the hero's situation right now."""
         return ""

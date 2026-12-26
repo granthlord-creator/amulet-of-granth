@@ -15,15 +15,19 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
+from aog.systems.elements.constants import FORBIDDEN_SCHOOLS
 from aog.systems.spells.constants import SCHOOL_NAMES
+from aog.systems.traits.modifier_system import ModifierSystem
 
 
 class SpellLearning:
-    def __init__(self, content: ContentRegistry) -> None:
+    def __init__(self, content: ContentRegistry, modifiers: ModifierSystem) -> None:
         self._content = content
+        self._modifiers = modifiers
 
     def problem(self, player: Entity, key: str) -> str | None:
         """Why the player cannot learn this spell now, or None when they can."""
@@ -33,6 +37,9 @@ class SpellLearning:
             return "The writing makes no sense to you."
         if book.knows(key):
             return f"You already know {template.name}."
+        dark = FORBIDDEN_SCHOOLS & set(template.schools)
+        if dark and self._modifiers.of(player).has(mk.NO_DARK_SPELLS):
+            return "Blood and poison would spoil your elements."
         missing = [s for s in template.schools if not self._knows_school(player, s)]
         if template.is_duo and missing:
             names = " and ".join(SCHOOL_NAMES[s] for s in template.schools)

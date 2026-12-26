@@ -37,6 +37,7 @@ TEXTS: dict[str, str] = {
         f"Fury counts double, and a kill makes your next step or attack free, "
         f"but -{RAMPAGE_DEFENSE} Defense. You can't read scrolls or heal over time."
     ),
+    "absorb": "The next enemy spell or arrow does nothing and gives you mana.",
     "free_move": "Your next step or attack takes no time.",
     "opening_blow": (
         f"Your next hit deals {OPENING_BLOW_PCT}% more, or your next two with Follow-Up."

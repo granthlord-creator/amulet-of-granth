@@ -31,7 +31,9 @@ from aog.rendering.constants import TILE
 from aog.rendering.hero_pose import HeroPose
 from aog.systems.abilities.blood_call_ability import GOADED
 from aog.systems.crafts.constants import BLADE_POISON, BLOOD_CURSE, DISARMED, RETRIBUTION
+from aog.systems.elements.constants import ABSORB, ABSORBED, BOLT, BURST, CONDUIT, WALL
 
+PRIME = "prime"
 BOMB, KUNAI, BACKSTAB = "bomb", "kunai", "backstab"
 WEAPON_THROW = "weapon_throw"
 POSES = {
@@ -44,6 +46,7 @@ POSES = {
     "blood_curse": HeroPose.CAST,
     "blood_harvest": HeroPose.CAST,
     "distill": HeroPose.CAST,
+    **dict.fromkeys((BOLT, BURST, WALL, ABSORB, PRIME, CONDUIT), HeroPose.CAST),
     "smoke_bomb": HeroPose.THROW,
     "caltrops": HeroPose.THROW,
 }
@@ -84,7 +87,8 @@ class AbilityFeedback:
             return
         stage.notes.travels[key] = sheet.hit
         if not sheet.turns:
-            stage.play(key, hero, hero)
+            aimed = key == PRIME and event.tile is not None
+            stage.play(key, hero, Anchor.on_tile(*event.tile) if aimed else hero)
             stage.play(GLOWING_HANDS.get(key, ""), hero)
         if key in ABILITY_GLOWS:
             c.effects.flash(hero.x, hero.y, dimmed(ABILITY_GLOWS[key], FLASH_SHARE), 5.0, 0.9)
@@ -114,6 +118,8 @@ class AbilityFeedback:
     def on_status(self, event: StatusAppliedEvent) -> None:
         if event.status == RETRIBUTION:
             self._c.stage.play(RETRIBUTION, self._c.anchor(event.eid))
+        elif event.status == ABSORBED:
+            self._c.stage.play(ABSORBED, self._c.anchor(event.eid))
         elif event.status in STATUS_ART:
             self._strike(STATUS_ART[event.status], event.eid, self._c.stage.notes.actor)
 

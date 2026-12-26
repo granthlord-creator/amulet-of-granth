@@ -25,6 +25,7 @@ from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 
+Toucher = Callable[["SpellContext", Entity], None]
 NestedRunner = Callable[["SpellContext", Entity, tuple[SpellEffectSpec, ...]], None]
 
 
@@ -42,6 +43,7 @@ class SpellContext:
     dealt: int = 0
     last_dealt: int = 0
     nested: NestedRunner | None = None
+    touch: Toucher | None = None
 
     def scaled(self, power: int) -> int:
         """A base power multiplied by the caster's spell scale, at least 1 when positive."""

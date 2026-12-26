@@ -49,7 +49,8 @@ class TargetPreviewRenderer:
             pygame.draw.rect(screen, color, (x * TILE + ox, y * TILE + oy, TILE, TILE), 1)
         tx, ty = tile
         pygame.draw.rect(screen, color, (tx * TILE + ox, ty * TILE + oy, TILE, TILE), 3)
-        caption = label if preview.valid else f"{label}: {preview.reason}"
+        about = preview.note if preview.valid else preview.reason
+        caption = f"{label}: {about}" if about else label
         self._text.draw(
             screen,
             caption,

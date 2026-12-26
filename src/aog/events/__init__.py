@@ -23,7 +23,9 @@ from aog.events.cleave_swung_event import CleaveSwungEvent
 from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.echo_appeared_event import EchoAppearedEvent
 from aog.events.echo_faded_event import EchoFadedEvent
+from aog.events.element_burst_event import ElementBurstEvent
 from aog.events.element_proc_triggered_event import ElementProcTriggeredEvent
+from aog.events.element_reacted_event import ElementReactedEvent
 from aog.events.entity_died_event import EntityDiedEvent
 from aog.events.entity_healed_event import EntityHealedEvent
 from aog.events.entity_moved_event import EntityMovedEvent
@@ -64,7 +66,9 @@ __all__ = [
     "DamageTickedEvent",
     "EchoAppearedEvent",
     "EchoFadedEvent",
+    "ElementBurstEvent",
     "ElementProcTriggeredEvent",
+    "ElementReactedEvent",
     "EntityDiedEvent",
     "EntityHealedEvent",
     "EntityMovedEvent",

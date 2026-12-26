@@ -55,4 +55,5 @@ class SpellZoneEffect(BaseZoneEffect):
         effects = step.effects
         if self._stats.modifiers.of(victim).has(mk.SURE_FOOTED):
             effects = tuple(e for e in effects if e.type not in CLINGING)
+        self._executor.touch(ctx, victim)
         self._executor.run_steps(ctx, victim, effects)

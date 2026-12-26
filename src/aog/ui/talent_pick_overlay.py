@@ -35,6 +35,8 @@ class TalentPickOverlay(BaseCardOverlay):
         step = hud.world.open_step
         if step is None:
             return ""
+        if step.title:
+            return step.title
         what = "a new ability" if step.teaches_ability else "an upgrade"
         return f"Level {step.level}: choose {what}"
 
@@ -65,6 +67,8 @@ class TalentPickOverlay(BaseCardOverlay):
         ability = abilities.get(talent.key)
         if ability is not None:
             return f"Recharge: {abilities.pace(hud.world.player, ability)} turns"
+        if not talent.mods:
+            return "As the second element:"
         if not talent.upgrades:
             return "Always active"
         names = [abilities.get(key).display_name for key in talent.upgrades]

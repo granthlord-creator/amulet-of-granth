@@ -60,6 +60,7 @@ BUFF_ICONS = {
     "hidden": "cloak",
     "ambush": "cloak",
     "poisoned_blade": "sword",
+    "absorb": "star",
     "stone_ward": "mountain",
     "earthen_might": "mountain",
     "mountain_heart": "mountain",

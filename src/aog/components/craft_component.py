@@ -41,6 +41,7 @@ class CraftComponent:
     flow_tick: int = -1
     counter_tick: int = -1
     countered: list[int] = field(default_factory=list)
+    element_turn: int = 0
     thrown: list[ThrownWeapon] = field(default_factory=list)
 
     def stop_running(self) -> None:

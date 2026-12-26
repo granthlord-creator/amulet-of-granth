@@ -50,7 +50,7 @@ class SmokeBombAbility(BaseGroundAbility):
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None
     ) -> int:
         assert tile is not None
-        cloud = self.patch(world, tile)
+        cloud = self.patch(world, player, tile)
         for point in cloud:
             world.fog.add(point, max(SMOKE_TURNS, world.fog.tiles.get(point, 0)))
         self._fov.update(world)

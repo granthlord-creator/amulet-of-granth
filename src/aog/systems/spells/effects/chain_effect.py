@@ -44,6 +44,8 @@ class ChainEffect(BaseSpellEffect):
             ctx.hits.append(nxt.eid)
             ctx.events.append(SpellStruckEvent(ctx.caster.eid, ctx.template.key, nxt.eid))
             ctx.events.append(ElementProcTriggeredEvent(nxt.eid, CHAIN_ELEMENT))
+            if ctx.touch is not None:
+                ctx.touch(ctx, nxt)
             ctx.last_dealt = self._harm.damage(ctx, nxt, ctx.scaled(power))
             if spec.effects and ctx.nested is not None and nxt.alive:
                 ctx.nested(ctx, nxt, spec.effects)

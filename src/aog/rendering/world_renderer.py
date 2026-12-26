@@ -21,6 +21,7 @@ from aog.ecs.world import World
 from aog.effects.vfx.constants import GROUND, OVER
 from aog.effects.vfx.effect_book import EffectBook
 from aog.rendering.awareness_marker_renderer import AwarenessMarkerRenderer
+from aog.rendering.element_mark_renderer import ElementMarkRenderer
 from aog.rendering.brazier_renderer import BrazierRenderer
 from aog.rendering.champion_glow_renderer import ChampionGlowRenderer
 from aog.rendering.coffin_renderer import CoffinRenderer
@@ -85,6 +86,7 @@ class WorldRenderer:
         self._projectiles = ProjectileRenderer(frames, EffectBook.shared())
         self._threats = ThreatRenderer(stats)
         self._awareness = AwarenessMarkerRenderer()
+        self._elements = ElementMarkRenderer()
         self._sprites = LightSpriteBook()
         self._atlas = atlas
         self._light = LightMapRenderer(self._sprites)
@@ -147,6 +149,7 @@ class WorldRenderer:
         self._entities.draw_bars(screen, world, visuals, offset, clock)
         ShieldRenderer.draw(screen, world, visuals, offset)
         self._awareness.draw(screen, world, visuals, offset)
+        self._elements.draw(screen, world, visuals, offset, clock)
         self._projectiles.draw(screen, world, scene.shots, offset, clock)
 
     def _draw_light(

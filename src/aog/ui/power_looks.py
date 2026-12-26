@@ -27,6 +27,7 @@ CLASS_TINTS: dict[str, Color] = {
     "monk": (176, 112, 42),
     "alchemist": (60, 111, 106),
     "blood_warlock": (110, 16, 48),
+    "elementalist": (74, 78, 160),
 }
 SCHOOL_TINTS: dict[str, Color] = {
     "blood": (138, 16, 48),
@@ -41,12 +42,16 @@ SCHOOL_TINTS: dict[str, Color] = {
 
 class PowerLooks:
     @classmethod
-    def tints(cls, rules: GameRules, key: str, class_key: str = "") -> tuple[Color, ...]:
-        """One colour, or two for a spell of two schools."""
+    def tints(
+        cls, rules: GameRules, key: str, class_key: str = "", element: str = ""
+    ) -> tuple[Color, ...]:
+        """One colour, or two for a spell of two schools; an ability may borrow its element's."""
         spell = rules.content.spells.get(key)
         if spell is not None:
             return tuple(SCHOOL_TINTS.get(s, spell.color) for s in spell.schools) or (spell.color,)
+        ability = rules.abilities.get(key)
+        if element:
+            return (SCHOOL_TINTS[element],)
         if class_key in CLASS_TINTS:
             return (CLASS_TINTS[class_key],)
-        ability = rules.abilities.get(key)
         return (ability.icon_color if ability is not None else GLASS_EDGE,)

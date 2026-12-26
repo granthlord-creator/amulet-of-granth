@@ -16,6 +16,8 @@ Description:
 from __future__ import annotations
 
 from aog.systems.crafts.constants import KUNAI_PAYLOAD
+from aog.systems.elements.constants import BOLT_PAYLOAD as ELEMENT_BOLT
+from aog.systems.elements.constants import ELEMENTS
 from aog.systems.ranged.ammo_payload import ARROW_PAYLOAD, BOLT_PAYLOAD
 
 PLAIN_ARROW = "ammo"
@@ -24,6 +26,7 @@ PAYLOAD_ART = {
     ARROW_PAYLOAD: PLAIN_ARROW,
     BOLT_PAYLOAD: PLAIN_ARROW,
 }
+PAYLOAD_ART |= {ELEMENT_BOLT + element: ELEMENT_BOLT + element for element in ELEMENTS}
 
 
 def projectile_art(payload_key: str, spell: str) -> str:

@@ -92,6 +92,7 @@ BUFFS: dict[str, BuffSpec] = {
     "rampage": BuffSpec("Rampaging", 10),
     "free_move": BuffSpec("Unstoppable", 1),
     "brace_firm": BuffSpec("Rooted to the spot", 5),
+    "absorb": BuffSpec("Ready to absorb", 5),
     "opening_blow": BuffSpec("Ready to surprise", 1),
     "flowing_water": BuffSpec("Flowing like water", 3),
     "keen_moment": BuffSpec("Seeing an opening", 1),

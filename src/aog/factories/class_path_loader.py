@@ -25,17 +25,24 @@ from aog.content.talent_template import TalentTemplate
 class ClassPathLoader:
     @classmethod
     def paths(cls, records: dict[str, list[dict[str, Any]]]) -> dict[str, ClassPath]:
-        return {
-            class_key: ClassPath(
-                tuple(sorted((cls._step(step) for step in steps), key=lambda s: s.level))
-            )
-            for class_key, steps in records.items()
-        }
+        return {key: cls._path(steps) for key, steps in records.items()}
 
     @classmethod
-    def _step(cls, record: dict[str, Any]) -> PathStep:
-        options = tuple(cls._talent(option) for option in record["options"])
-        return PathStep(int(record["level"]), options)
+    def _path(cls, records: list[dict[str, Any]]) -> ClassPath:
+        steps = [cls._step(record, records[0]) for record in records]
+        return ClassPath(tuple(sorted(steps, key=lambda step: step.level)))
+
+    @classmethod
+    def _step(cls, record: dict[str, Any], first: dict[str, Any]) -> PathStep:
+        """One step; a step without options of its own offers those of the first step again."""
+        source = record if "options" in record else first
+        return PathStep(
+            level=int(record["level"]),
+            options=tuple(cls._talent(option) for option in source["options"]),
+            title=record.get("title", ""),
+            picks=int(record.get("picks", 1)),
+            needs=record.get("needs", ""),
+        )
 
     @staticmethod
     def _talent(record: dict[str, Any]) -> TalentTemplate:

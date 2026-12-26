@@ -4,6 +4,7 @@
 
 - **The Warrior grows.** At levels 5, 10, 15 and 20 you choose one of two: Weapon Throw or Lunge, Rhythm or Sunder, Execute or Disarm, Zwerchhau or Follow-Up. Other classes will follow.
 - **The Rogue grows too:** Smoke Bomb or Caltrops, Coated Kunai or Cruel Venom, Shadowstep or Decoy, Unseen or Spreading Venom.
+- **A new class: the Elementalist.** Pick two of five elements at the start. Your elemental hits leave a mark, and a different element makes it react: explode, freeze, jump, root or spread. It learns Elemental Wall or Absorb, Forked Bolt or Quick Change, Prime or Conduit, Third Element or Devotion.
 - **Enemies get wary.** The first backstab on an enemy still deals triple damage, but later ones on the same enemy deal double.
 - While you or an enemy stand in fog, that enemy can't notice you.
 - Closed places on the hotbar show the level that opens them. Hover one to see what you can choose.

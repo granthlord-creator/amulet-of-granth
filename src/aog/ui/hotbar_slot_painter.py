@@ -18,6 +18,7 @@ from __future__ import annotations
 import pygame
 
 from aog.core.types import Color
+from aog.rendering.element_glyphs import ElementGlyphs
 from aog.ui.closed_place import ClosedPlace
 from aog.ui.constants import TOOL_LOOKS
 from aog.ui.hotbar_layout import HotbarSlot
@@ -95,7 +96,10 @@ class HotbarSlotPainter:
     ) -> None:
         inner, back = slot.rect.inflate(-UNIT * 2, -UNIT * 2), GLASS_LIFT if hover else GLASS
         progress = hud.world.player.progression
-        tints = PowerLooks.tints(hud.rules, slot.slot_id, progress.class_key if progress else "")
+        ability = hud.rules.abilities.get(slot.slot_id)
+        element = ability.element(hud.world.player) if ability is not None else ""
+        class_key = progress.class_key if progress else ""
+        tints = PowerLooks.tints(hud.rules, slot.slot_id, class_key, element)
         first, last = (self._mix(tint, back) if usable else back for tint in (tints[0], tints[-1]))
         screen.fill(first, inner)
         if first != last:
@@ -105,6 +109,10 @@ class HotbarSlotPainter:
         image = self._theme.powers.icon(slot.slot_id, POWER_SCALE, usable)
         screen.blit(image, image.get_rect(center=slot.rect.center))
         player = hud.world.player
+        if element:
+            sign = ElementGlyphs.of(element)
+            low = slot.rect.bottom - sign.get_height() - UNIT
+            screen.blit(sign, (slot.rect.right - sign.get_width() - UNIT, low))
         if hud.rules.talents.upgrades_of(player, slot.slot_id):
             self._draw_mark(screen, slot.rect)
 

@@ -10,14 +10,14 @@ Purpose:
 
 Description:
     Both are frozen slotted dataclasses built by the ClassPathLoader.
-    A step is done as soon as the hero owns one of its options.
-    Classes without a path yet simply have no steps.
+    A step is done as soon as the hero owns enough of its options, which is one unless it says so.
+    A step that needs another talent never opens for a hero without it.
 """
 
 from __future__ import annotations
 
 from collections.abc import Collection
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from aog.content.talent_template import TalentTemplate
 
@@ -26,6 +26,9 @@ from aog.content.talent_template import TalentTemplate
 class PathStep:
     level: int
     options: tuple[TalentTemplate, ...]
+    title: str = ""
+    picks: int = 1
+    needs: str = ""
 
     @property
     def teaches_ability(self) -> bool:
@@ -36,7 +39,14 @@ class PathStep:
         return next((option for option in self.options if option.key == key), None)
 
     def done(self, owned: Collection[str]) -> bool:
-        return any(option.key in owned for option in self.options)
+        """Whether the hero has picked enough here, or never has to."""
+        if self.needs and self.needs not in owned:
+            return True
+        return sum(option.key in owned for option in self.options) >= self.picks
+
+    def without(self, owned: Collection[str]) -> PathStep:
+        """The step with only those options that the hero does not have yet."""
+        return replace(self, options=tuple(o for o in self.options if o.key not in owned))
 
 
 @dataclass(frozen=True, slots=True)
@@ -45,11 +55,13 @@ class ClassPath:
 
     def pending(self, level: int, owned: Collection[str]) -> PathStep | None:
         """The lowest step the hero has reached without picking anything."""
-        return next((s for s in self.steps if s.level <= level and not s.done(owned)), None)
+        steps = (s for s in self.steps if s.level <= level and not s.done(owned))
+        return next((step.without(owned) for step in steps), None)
 
     def learned(self, owned: Collection[str]) -> tuple[TalentTemplate, ...]:
         """The talents the hero has, in the order of the path."""
-        return tuple(o for step in self.steps for o in step.options if o.key in owned)
+        found = {o.key: o for step in self.steps for o in step.options if o.key in owned}
+        return tuple(found.values())
 
     def closed_places(self, owned: Collection[str]) -> tuple[PathStep, ...]:
         """Steps that will bring a new ability but have not been picked yet."""

@@ -61,7 +61,7 @@ class BaseCardOverlay(ABC):
             return
         if self._shown_at is None:
             self._shown_at = pygame.time.get_ticks()
-        width = self.card_width
+        width = min(self.card_width, (SCREEN_WIDTH - CARD_GAP) // count - CARD_GAP)
         middle, top = SCREEN_WIDTH // 2, (SCREEN_HEIGHT - self.card_height) // 2
         self._theme.frames.dim(screen, (6, 5, 12, 190))
         self._theme.headings.draw(screen, self.title(hud), middle, top - 96, 48)

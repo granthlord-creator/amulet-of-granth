@@ -23,6 +23,9 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.element_proc_triggered_event import ElementProcTriggeredEvent
 from aog.events.spell_struck_event import SpellStruckEvent
+from aog.systems.elements.absorb_rules import AbsorbRules
+from aog.systems.elements.constants import ELEMENTS
+from aog.systems.elements.element_reactions import ElementReactions
 from aog.systems.spells.constants import SCHOOL_ELEMENTS
 from aog.systems.spells.effects.spell_effect_registry import SpellEffectRegistry
 from aog.systems.spells.spell_context import SpellContext
@@ -31,8 +34,12 @@ AFTER_DEATH_STEPS = frozenset({"drain", "heal_caster"})
 
 
 class SpellExecutor:
-    def __init__(self, effects: SpellEffectRegistry) -> None:
+    def __init__(
+        self, effects: SpellEffectRegistry, reactions: ElementReactions, absorb: AbsorbRules
+    ) -> None:
         self.effects = effects
+        self._reactions = reactions
+        self._absorb = absorb
 
     def context(
         self,
@@ -55,18 +62,28 @@ class SpellExecutor:
             center=center,
             area=area,
             nested=self.run_steps,
+            touch=self.touch,
         )
 
     def strike(self, ctx: SpellContext, victim: Entity) -> None:
         """Resolve the spell's victim steps on one creature, with its school's sparks."""
         if victim.eid not in ctx.hits:
             ctx.hits.append(victim.eid)
+        if self._absorb.swallow(ctx.world, ctx.caster, victim, ctx.template.name, ctx.events):
+            return
         ctx.events.append(SpellStruckEvent(ctx.caster.eid, ctx.template.key, victim.eid))
         schools = ctx.template.schools
         element = next((SCHOOL_ELEMENTS[s] for s in schools if s in SCHOOL_ELEMENTS), "")
         if element:
             ctx.events.append(ElementProcTriggeredEvent(victim.eid, element))
+        self.touch(ctx, victim)
         self.run_steps(ctx, victim, ctx.template.effects)
+
+    def touch(self, ctx: SpellContext, victim: Entity) -> None:
+        """Let the elements of an Elementalist's spell mark the victim or react."""
+        for school in ctx.template.schools:
+            if school in ELEMENTS:
+                self._reactions.touch(ctx.world, ctx.caster, victim, school, ctx.events)
 
     def run_steps(
         self, ctx: SpellContext, target: Entity, steps: tuple[SpellEffectSpec, ...]

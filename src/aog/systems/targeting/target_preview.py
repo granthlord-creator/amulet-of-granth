@@ -29,3 +29,4 @@ class TargetPreview:
     valid: bool = False
     reason: str = ""
     color: Color = AIM_COLOR
+    note: str = ""

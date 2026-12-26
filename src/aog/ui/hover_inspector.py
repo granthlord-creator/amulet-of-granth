@@ -27,6 +27,8 @@ from aog.rendering.constants import CHAMPION_BLUE, TILE
 from aog.systems.constants import SPIRIT_WARD, SPIRIT_WARD_PCT
 from aog.systems.crafts.decoy import Decoy
 from aog.systems.defense_rules import DefenseRules
+from aog.systems.elements.constants import SETTLED
+from aog.systems.elements.element_marks import ElementMarks
 from aog.systems.game_rules import GameRules
 from aog.ui.inventory.gear_comparison import GearComparison
 from aog.ui.item_describer import ItemDescriber
@@ -138,6 +140,11 @@ class HoverInspector:
             for key, text in CRAFT_LINES.items()
             if key in monster.status.buffs or key in monster.status.dots
         ]
+        mark = ElementMarks.of(monster)
+        if mark:
+            lines.append((f"{mark.capitalize()} mark: another element makes it react", GAIN))
+        if SETTLED in monster.status.buffs:
+            lines.append(("Can't be frozen or rooted again for now", LOSS))
         if Decoy.lure(world, monster) is not None:
             lines.append(("Fooled: it attacks your decoy", GAIN))
         if monster.awareness.wary and rules.combat.traits(world.player).has(mk.BACKSTAB):

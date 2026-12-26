@@ -4,7 +4,7 @@ Being designed with Kemal since 2026-12-24. **Built** on branch `fixed-monsters`
 
 Every class should have something that no other class can get.
 
-**After level 1:** how each class grows, and the new Elementalist and Ranger, are in [CLASS_PROGRESSION.md](CLASS_PROGRESSION.md) (approved 2026-12-26; the Warrior and the Rogue are built up to level 20).
+**After level 1:** how each class grows, and the new Elementalist and Ranger, are in [CLASS_PROGRESSION.md](CLASS_PROGRESSION.md) (approved 2026-12-26; the Warrior, the Rogue and the Elementalist are built up to level 20).
 
 **Few buttons at the start:** two abilities per class at level 1, because some classes also cast spells and more is too much to think about. The Warrior's Switch is allowed on top: it isn't a third skill, it changes what the other two do.
 
@@ -21,6 +21,7 @@ Decided by Kemal on 2026-12-24.
 | Monk | Unchanged: loses the fist bonuses when holding a weapon or wearing body armour |
 | Alchemist | Frail, Loud (coughs from the potion fumes) |
 | Blood Warlock | Frail, can't use Heavenly weapons |
+| Elementalist | Frail, can't learn blood or poison spells |
 
 - **Inaccurate:** 25% of bow and crossbow shots miss.
 - **Loud:** -10 Stealth, as today.
@@ -47,7 +48,7 @@ Approved 2026-12-24. Every ability grows from your gear or your class's main att
 | Berserker | Strength | Rampage raises weapon damage, so it grows by itself |
 | Rogue | Dexterity | Kunai and poison use weapon damage and Dexterity |
 | Paladin | Vitality | Aegis is 30% of max health. Holy Ground burns for 7% of max health a turn, three times that for undead and cultists |
-| Alchemist, Blood Warlock | Intelligence | Like spells, as today |
+| Alchemist, Blood Warlock, Elementalist | Intelligence | Like spells, as today |
 | Monk | Dexterity | Fists grow from wraps and Dexterity, and Throw is a full fist hit |
 
 **Daggers use Dexterity** instead of Strength, for everyone. Daggers and fists get +1.5% damage per Dexterity, half the Strength rate, without Strength's flat bonus. At the full rate a floor 14 Rogue would deal more than double today's damage. At half it is about 20-30% more on the deeper floors. Kunai and poison keep +3%.
@@ -63,6 +64,7 @@ Approved 2026-12-24. Every ability grows from your gear or your class's main att
 | Monk | Use enemies against each other | Approved 2026-12-24 |
 | Alchemist | Drink, throw or distill every potion | Approved 2026-12-24 |
 | Blood Warlock | Power every spell with borrowed health | Approved 2026-12-24, two prices are proposals |
+| Elementalist | Make elements react with each other | Approved 2026-12-26 |
 
 ### Warrior: the Weapon Master
 

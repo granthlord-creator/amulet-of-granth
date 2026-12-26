@@ -77,7 +77,7 @@ class ItemEffectRegistry:
             "potion_fortitude": FortitudeEffect(stats),
             "potion_poison": PoisonPotionEffect(),
         }
-        learning = SpellLearning(content)
+        learning = SpellLearning(content, stats.modifiers)
         for key, item in content.items.items():
             if item.kind == "tome" and item.teaches:
                 self._effects[key] = TomeEffect(learning, item.teaches)

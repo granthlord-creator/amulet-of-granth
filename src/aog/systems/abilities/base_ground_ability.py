@@ -30,8 +30,8 @@ class BaseGroundAbility(BaseTargetedAbility):
     def unavailable(self, world: World, player: Entity) -> str | None:
         return None
 
-    @staticmethod
-    def patch(world: World, tile: Point) -> tuple[Point, ...]:
+    def patch(self, world: World, player: Entity, tile: Point) -> tuple[Point, ...]:
+        """The tiles that are covered when the hero aims at this one."""
         return BlastArea.square(world.game_map, tile, PATCH_RADIUS)
 
     def preview(self, world: World, player: Entity, tile: Point) -> TargetPreview:
@@ -41,7 +41,7 @@ class BaseGroundAbility(BaseTargetedAbility):
         if not world.game_map.walkable[tile]:
             return TargetPreview(reason="There is no floor")
         if max(abs(tile[0] - start[0]), abs(tile[1] - start[1])) > self.max_range:
-            return TargetPreview(reason="Too far to throw")
+            return TargetPreview(reason="Too far away")
         path = LineOfFire.trace(world.game_map, start, tile, self.max_range)
-        area = self.patch(world, tile)
+        area = self.patch(world, player, tile)
         return TargetPreview(LineOfFire.until(path, tile), area, True, color=self.icon_color)

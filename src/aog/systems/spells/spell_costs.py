@@ -21,6 +21,7 @@ from aog.content import modifier_keys as mk
 from aog.content.spell_template import SpellTemplate
 from aog.ecs.entity import Entity
 from aog.systems.crafts.blood_debt import BloodDebt
+from aog.systems.elements.element_choice import ElementChoice
 from aog.systems.mana.mana_system import ManaSystem
 from aog.systems.stats_system import StatsSystem
 
@@ -49,10 +50,13 @@ class SpellCosts:
 
     def mana_cost(self, caster: Entity, template: SpellTemplate) -> int:
         """Mana for the next cast; an Overflowing amulet halves it while the pool is full."""
-        spare = self._stats.modifiers.of(caster).get(mk.OVERFLOWING)
-        if not spare or self.mana.current(caster) < self.mana.max_mana(caster):
-            return template.mana
-        return math.ceil(template.mana * (100 - spare) / 100)
+        mods, share = self._stats.modifiers.of(caster), 100
+        if mods.has(mk.DEVOTION) and set(template.schools) & set(ElementChoice.known(caster)):
+            share -= mods.get(mk.DEVOTION)
+        spare = mods.get(mk.OVERFLOWING)
+        if spare and self.mana.current(caster) >= self.mana.max_mana(caster):
+            share = share * (100 - spare) / 100
+        return math.ceil(template.mana * share / 100)
 
     def label(self, caster: Entity, template: SpellTemplate) -> str:
         if self.blood_cost(caster, template):

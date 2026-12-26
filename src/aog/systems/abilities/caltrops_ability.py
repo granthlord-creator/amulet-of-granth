@@ -65,7 +65,7 @@ class CaltropsAbility(BaseGroundAbility):
             world,
             player,
             CALTROPS,
-            self.patch(world, tile),
+            self.patch(world, player, tile),
             CALTROPS_TURNS,
             events,
             power=self.power(player),

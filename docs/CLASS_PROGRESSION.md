@@ -1,6 +1,6 @@
 # Class progression
 
-How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar, the icons and the Warrior and the Rogue up to level 20 are built. The other classes, and everything from level 25 on, are not.**
+How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar, the icons and the Warrior, the Rogue and the Elementalist up to level 20 are built. The other classes, and everything from level 25 on, are not.**
 
 What each class can do at level 1 is in [CLASS_DESIGN.md](CLASS_DESIGN.md). This file adds what comes after, plus two new classes: the Elementalist and the Ranger.
 
@@ -142,7 +142,7 @@ The numbers of all nine classes are **approved**. They are first guesses and sti
 - **Shadowstep** needs a free tile next to the enemy, and works while you are rooted.
 - **Spreading Venom** jumps once, keeps only its remaining turns, and never readies Poisoned Blade.
 
-## Elementalist: the Combiner (new)
+## Elementalist: the Combiner
 
 **Protect this:** anyone can cast Fireball. Only the Elementalist makes elements *react*. It is the class built around mana and tomes.
 
@@ -192,7 +192,9 @@ Damage is in power, like spells (Spark has 5, Firebolt 10). No class ability cos
 - **Test first:** the Bolt's power. It is free, ranged and ignores Defense, so the reactions should do the work.
 - **Weaknesses:** Frail, no blood or poison spells, and weak against enemies that resist its elements.
 - A reaction can't cause another reaction, and each enemy reacts at most once per turn.
-- After a freeze or root, an enemy is immune to both for 4 turns. Bosses are only slowed.
+- After a freeze or root, an enemy is immune to both for 4 turns. Bosses are only slowed. An immune enemy is slowed for 2 turns instead.
+- **Decided while building:** marks last 10 turns. Burst, Wall and Prime switch the element under the same rule as the Bolt. Prime replaces old marks and never causes a reaction. Burst: 2 power burn for 3 turns, slow for 3 turns, half a turn lost, root for 2 turns, or a push of 2 tiles. The Wall reaches 5 tiles and never stands at a slant, because enemies could slip through.
+- **Start:** 4 Strength, 6 Vitality, 6 Dexterity, 10 Intelligence, 10 Speed. Rusty Dagger, Ragged Robe, normal Stealth.
 - The Bolt makes reactions by itself, so the class works without finding a single tome.
 - The Bolt's button shows its next element, and aiming shows the reaction before you fire.
 
@@ -473,6 +475,6 @@ The style is approved: 11x11 dots, a few flat colours and a dark outline, each d
 1. **Picking:** a window with both options opens right at the level-up, like choosing a stat. Nobody fights on with an open pick.
 2. **Old saves:** a hero gets every missed pick at once, one after the other.
 3. **The experience curve** and the cap of 40, as described at the top.
-4. **The Elementalist and the Ranger** use Intelligence and Dexterity. Their starting gear, Stealth and look are designed when they are built.
+4. **The Ranger** uses Dexterity. Its starting gear, Stealth and look are designed when it is built.
 
 The Warrior comes first. The other classes follow once its numbers feel right in play.

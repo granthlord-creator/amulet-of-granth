@@ -178,5 +178,134 @@
         }
       ]
     }
+  ],
+  "elementalist": [
+    {
+      "level": 1,
+      "title": "Choose your first element",
+      "options": [
+        {
+          "key": "element_fire",
+          "name": "Fire",
+          "desc": "The enemy explodes and hurts everyone next to it. Elemental Burst burns."
+        },
+        {
+          "key": "element_frost",
+          "name": "Frost",
+          "desc": "The enemy freezes for a turn. Elemental Burst slows."
+        },
+        {
+          "key": "element_lightning",
+          "name": "Lightning",
+          "desc": "Lightning jumps to another enemy. Elemental Burst costs enemies half a turn."
+        },
+        {
+          "key": "element_earth",
+          "name": "Earth",
+          "desc": "The enemy is rooted for 2 turns. Elemental Burst roots."
+        },
+        {
+          "key": "element_wind",
+          "name": "Wind",
+          "desc": "The mark spreads to everyone next to the enemy. Elemental Burst pushes away."
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "title": "Choose your second element",
+      "picks": 2
+    },
+    {
+      "level": 5,
+      "options": [
+        {
+          "key": "elemental_wall",
+          "name": "Elemental Wall",
+          "ability": true,
+          "desc": "A wall of your next element, 3 tiles wide, for 5 turns. Each enemy step into it hurts and leaves a mark."
+        },
+        {
+          "key": "absorb",
+          "name": "Absorb",
+          "ability": true,
+          "desc": "For 5 turns, swallow the next enemy spell or arrow and gain a quarter of your maximum mana."
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "options": [
+        {
+          "key": "forked_bolt",
+          "name": "Forked Bolt",
+          "upgrades": [
+            "elemental_bolt"
+          ],
+          "mods": {
+            "forked_bolt": 1
+          },
+          "desc": "Elemental Bolt also hits a second enemy up to 3 tiles from the first for half damage."
+        },
+        {
+          "key": "quick_change",
+          "name": "Quick Change",
+          "upgrades": [
+            "elemental_burst"
+          ],
+          "mods": {
+            "quick_change": 1
+          },
+          "desc": "Every reaction makes Elemental Burst ready again."
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "options": [
+        {
+          "key": "prime",
+          "name": "Prime",
+          "ability": true,
+          "desc": "Mark every enemy in a 3x3 area up to 7 tiles away with your next element. It deals no damage."
+        },
+        {
+          "key": "conduit",
+          "name": "Conduit",
+          "ability": true,
+          "desc": "Place a crystal up to 5 tiles away for 8 turns. Your Bolt, your Burst and your spells come from it."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "options": [
+        {
+          "key": "third_element",
+          "name": "Third Element",
+          "upgrades": [
+            "elemental_bolt"
+          ],
+          "mods": {
+            "third_element": 1
+          },
+          "desc": "Choose one more element. Your Bolt takes turns between all three."
+        },
+        {
+          "key": "devotion",
+          "name": "Devotion",
+          "mods": {
+            "devotion": 25
+          },
+          "desc": "Spells of your two elements cost a quarter less mana."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "title": "Choose your third element",
+      "picks": 3,
+      "needs": "third_element"
+    }
   ]
 }

@@ -19,6 +19,7 @@ from aog.content.spell_template import SpellTemplate
 from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
+from aog.systems.elements.conduit import Conduit
 from aog.systems.spells.spell_harm import SpellHarm
 from aog.systems.targeting.target_preview import TargetPreview
 from aog.world.blast_area import BlastArea
@@ -39,9 +40,24 @@ class SpellTargeting:
         tiles = BlastArea.square(game_map, center, radius, origin)
         return tuple(tile for tile in tiles if game_map.walkable[tile])
 
-    @staticmethod
-    def path(world: World, caster: Entity, t: SpellTemplate, tile: Point) -> tuple[Point, ...]:
-        traced = LineOfFire.trace(world.game_map, caster.position.point, tile, t.range)
+    @classmethod
+    def origin(cls, world: World, caster: Entity, t: SpellTemplate, tile: Point) -> Point:
+        """Where the spell starts: at the caster, or at the crystal of a Conduit."""
+        here = caster.position.point
+        if t.shape in ("self", "tile"):
+            return here
+        if t.is_projectile:
+            return Conduit.muzzle(world, caster, tile, t.range)
+        crystal = Conduit.tile(world, caster)
+        near = crystal is not None and (t.is_self_cast or cls.reach(crystal, tile) <= t.range)
+        return crystal if crystal is not None and near else here
+
+    @classmethod
+    def path(
+        cls, world: World, caster: Entity, t: SpellTemplate, tile: Point
+    ) -> tuple[Point, ...]:
+        start = cls.origin(world, caster, t, tile)
+        traced = LineOfFire.trace(world.game_map, start, tile, t.range)
         return traced if t.pierce else LineOfFire.until(traced, tile)
 
     def area(
@@ -51,10 +67,10 @@ class SpellTargeting:
             path = self.path(world, caster, t, tile)
             return self.square(world, path[-1], t.burst) if path and t.burst else ()
         if t.shape in ("self", "self_area"):
-            return self.square(world, caster.position.point, t.radius)
+            return self.square(world, self.origin(world, caster, t, tile), t.radius)
         if t.shape == "single" or t.shape == "tile":
             return (tile,)
-        return self.square(world, tile, t.radius, caster.position.point)
+        return self.square(world, tile, t.radius, self.origin(world, caster, t, tile))
 
     @staticmethod
     def problem(world: World, caster: Entity, t: SpellTemplate, tile: Point) -> str | None:
@@ -67,7 +83,7 @@ class SpellTargeting:
             return "Pick a target"
         if t.is_projectile:
             return None if SpellTargeting.path(world, caster, t, tile) else "No line of fire"
-        if SpellTargeting.reach(caster.position.point, tile) > t.range:
+        if SpellTargeting.reach(SpellTargeting.origin(world, caster, t, tile), tile) > t.range:
             return "Out of range"
         if caster.is_player and not world.is_visible(x, y):
             return "Can't see there"

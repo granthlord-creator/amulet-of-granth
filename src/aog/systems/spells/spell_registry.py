@@ -15,6 +15,8 @@ Description:
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.content.spell_template import SpellTemplate
@@ -24,6 +26,10 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.combat_system import CombatSystem
+from aog.systems.elements.absorb_rules import AbsorbRules
+from aog.systems.elements.constants import ELEMENTS
+from aog.systems.elements.element_forecast import ElementForecast
+from aog.systems.elements.element_reactions import ElementReactions
 from aog.systems.fov_system import FovSystem
 from aog.systems.mana.mana_system import ManaSystem
 from aog.systems.projectiles.projectile_system import ProjectileSystem
@@ -56,18 +62,22 @@ class SpellRegistry:
         projectiles: ProjectileSystem,
         zones: ZoneSystem,
         afflictions: AfflictionSystem,
+        reactions: ElementReactions,
         mana: ManaSystem | None = None,
     ) -> None:
         self._content = content
         self._stats = stats
+        self._reactions = reactions
         self.mana = mana or ManaSystem(stats)
         harm = SpellHarm(combat, afflictions, stats, fov)
-        executor = SpellExecutor(SpellEffectRegistry(harm, self.mana, zones))
+        executor = SpellExecutor(
+            SpellEffectRegistry(harm, self.mana, zones), reactions, AbsorbRules(self.mana)
+        )
         targeting = SpellTargeting()
         self.costs = SpellCosts(stats, self.mana)
         self.requirements = SpellRequirements(content)
         self.failure = SpellFailure(content, stats)
-        self.learning = SpellLearning(content)
+        self.learning = SpellLearning(content, stats.modifiers)
         self._by_key = {
             key: DataSpell(t, targeting, executor, harm, projectiles)
             for key, t in content.spells.items()
@@ -121,7 +131,10 @@ class SpellRegistry:
         preview = spell.preview(world, player, tile)
         if reason is not None:
             return TargetPreview(preview.path, preview.area, False, reason, preview.color)
-        return preview
+        element = next((s for s in spell.schools if s in ELEMENTS), "")
+        if not element or not self._reactions.gifted(player):
+            return preview
+        return replace(preview, note=ElementForecast.of(world.blocker_at(*tile), element))
 
     def cast(
         self, world: World, player: Entity, key: str, tile: Point, events: list[BaseEvent]

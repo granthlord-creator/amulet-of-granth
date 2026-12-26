@@ -69,7 +69,8 @@ class ProjectileFeedback:
         self._launches[event.pid] = (origin, event.owner_eid)
         visual = c.visuals.get(event.owner_eid)
         spell = c.source.world.content.spells.get(event.spell)
-        if visual is not None and (spell is not None or event.payload_key == KUNAI_PAYLOAD):
+        thrown = event.payload_key == KUNAI_PAYLOAD
+        if visual is not None and (spell is not None or thrown):
             visual.strike_pose(HeroPose.THROW if spell is None else HeroPose.CAST)
         if spell is not None and c.seen((event.x, event.y)):
             c.stage.play(f"cast_{spell.schools[0]}", c.anchor(event.owner_eid))

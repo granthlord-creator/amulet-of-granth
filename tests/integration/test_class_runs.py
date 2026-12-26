@@ -30,7 +30,10 @@ from aog.timeline.world_fingerprint import WorldFingerprint
 
 SMOKE = ("smoke_bomb", "coated_kunai", "shadowstep", "unseen")
 SPIKES = ("caltrops", "cruel_venom", "decoy", "spreading_venom")
-UNAIMED = ("brace", "switch", "cleave", "poisoned_blade")
+WALLS = ("element_fire", "element_frost", "elemental_wall", "forked_bolt", "prime", "third_element")
+WALLS += ("element_wind",)
+CRYSTAL = ("element_lightning", "element_earth", "absorb", "quick_change", "conduit", "devotion")
+UNAIMED = ("brace", "switch", "cleave", "poisoned_blade", "elemental_burst", "absorb")
 FIRST = ("weapon_throw", "rhythm", "execute", "zwerchhau")
 SECOND = ("lunge", "sunder", "disarm", "follow_up")
 SWORD, SPARE = "rusty_sword", "rusty_greatsword"
@@ -98,7 +101,14 @@ class ClassBot:
 
 @pytest.mark.parametrize(
     "class_key, picks",
-    [("warrior", FIRST), ("warrior", SECOND), ("rogue", SMOKE), ("rogue", SPIKES)],
+    [
+        ("warrior", FIRST),
+        ("warrior", SECOND),
+        ("rogue", SMOKE),
+        ("rogue", SPIKES),
+        ("elementalist", WALLS),
+        ("elementalist", CRYSTAL),
+    ],
 )
 def test_a_grown_hero_saves_and_rewinds_exactly(quick_rules, class_key, picks):
     used: set[str] = set()
@@ -114,4 +124,5 @@ def test_a_grown_hero_saves_and_rewinds_exactly(quick_rules, class_key, picks):
         text = bot.serializer.to_record(bot.timeline).to_json()
         loaded = bot.serializer.restore(SaveRecord.from_json(text))
         assert WorldFingerprint.of(loaded.world) == WorldFingerprint.of(bot.world)
-    assert picks[0] in used  # early enemies die too fast for the later abilities
+    first = next(key for key in picks if quick_rules.abilities.get(key) is not None)
+    assert first in used  # early enemies die too fast for the later abilities

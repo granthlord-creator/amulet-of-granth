@@ -27,3 +27,4 @@ class SpellReleasedEvent(BaseEvent):
     spell: str
     center: Point
     tiles: tuple[Point, ...]
+    origin: Point | None = None

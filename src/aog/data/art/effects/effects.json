@@ -63,6 +63,146 @@
    {"name": "target_over", "frames": 14, "size": [35, 45], "offset": [-17, -22], "anchor": "target", "layer": "over"}
   ],
   "links": []},
+ "element_bolt_fire": {"hit": 0.0,
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [23, 13], "offset": [-11, -6], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_over", "frames": 8, "size": [25, 25], "offset": [-12, -12], "anchor": "target", "layer": "over"}
+  ],
+  "links": []},
+ "burst_fire": {"hit": 0.0,
+  "tracks": [
+   {"name": "target_over", "frames": 14, "size": [52, 56], "offset": [-26, -28], "anchor": "target", "layer": "over"}
+  ],
+  "links": []},
+ "react_fire": {"hit": 0.0,
+  "tracks": [
+   {"name": "victim_over", "frames": 16, "size": [49, 45], "offset": [-24, -22], "anchor": "victim", "layer": "over"}
+  ],
+  "links": []},
+ "elemental_wall_fire": {"hit": 0.0,
+  "tracks": [
+   {"name": "hold_over", "frames": 8, "size": [25, 29], "offset": [-12, -16], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []},
+ "element_bolt_frost": {"hit": 0.0,
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [23, 13], "offset": [-11, -6], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_over", "frames": 8, "size": [25, 25], "offset": [-12, -12], "anchor": "target", "layer": "over"}
+  ],
+  "links": []},
+ "burst_frost": {"hit": 0.0,
+  "tracks": [
+   {"name": "target_over", "frames": 14, "size": [52, 56], "offset": [-26, -28], "anchor": "target", "layer": "over"}
+  ],
+  "links": []},
+ "react_frost": {"hit": 0.0,
+  "tracks": [
+   {"name": "victim_over", "frames": 16, "size": [49, 45], "offset": [-24, -22], "anchor": "victim", "layer": "over"}
+  ],
+  "links": []},
+ "elemental_wall_frost": {"hit": 0.0,
+  "tracks": [
+   {"name": "hold_over", "frames": 8, "size": [25, 29], "offset": [-12, -16], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []},
+ "element_bolt_lightning": {"hit": 0.0,
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [23, 13], "offset": [-11, -6], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_over", "frames": 8, "size": [25, 25], "offset": [-12, -12], "anchor": "target", "layer": "over"}
+  ],
+  "links": []},
+ "burst_lightning": {"hit": 0.0,
+  "tracks": [
+   {"name": "target_over", "frames": 14, "size": [52, 56], "offset": [-26, -28], "anchor": "target", "layer": "over"}
+  ],
+  "links": []},
+ "react_lightning": {"hit": 0.0,
+  "tracks": [
+   {"name": "victim_over", "frames": 10, "size": [49, 45], "offset": [-24, -22], "anchor": "victim", "layer": "over"}
+  ],
+  "links": []},
+ "elemental_wall_lightning": {"hit": 0.0,
+  "tracks": [
+   {"name": "hold_over", "frames": 8, "size": [25, 29], "offset": [-12, -16], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []},
+ "element_bolt_earth": {"hit": 0.0,
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [23, 13], "offset": [-11, -6], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_over", "frames": 8, "size": [25, 25], "offset": [-12, -12], "anchor": "target", "layer": "over"}
+  ],
+  "links": []},
+ "burst_earth": {"hit": 0.0,
+  "tracks": [
+   {"name": "target_over", "frames": 14, "size": [52, 56], "offset": [-26, -28], "anchor": "target", "layer": "over"}
+  ],
+  "links": []},
+ "react_earth": {"hit": 0.0,
+  "tracks": [
+   {"name": "victim_over", "frames": 16, "size": [49, 45], "offset": [-24, -22], "anchor": "victim", "layer": "over"}
+  ],
+  "links": []},
+ "elemental_wall_earth": {"hit": 0.0,
+  "tracks": [
+   {"name": "hold_over", "frames": 8, "size": [25, 29], "offset": [-12, -16], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []},
+ "element_bolt_wind": {"hit": 0.0,
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [23, 13], "offset": [-11, -6], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_over", "frames": 8, "size": [25, 25], "offset": [-12, -12], "anchor": "target", "layer": "over"}
+  ],
+  "links": []},
+ "burst_wind": {"hit": 0.0,
+  "tracks": [
+   {"name": "target_over", "frames": 14, "size": [52, 56], "offset": [-26, -28], "anchor": "target", "layer": "over"}
+  ],
+  "links": []},
+ "react_wind": {"hit": 0.0,
+  "tracks": [
+   {"name": "victim_over", "frames": 16, "size": [49, 45], "offset": [-24, -22], "anchor": "victim", "layer": "over"}
+  ],
+  "links": []},
+ "elemental_wall_wind": {"hit": 0.0,
+  "tracks": [
+   {"name": "hold_over", "frames": 8, "size": [25, 29], "offset": [-12, -16], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []},
+ "conduit": {"hit": 0.0,
+  "tracks": [
+   {"name": "hold_over", "frames": 12, "size": [25, 35], "offset": [-12, -22], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []},
+ "elemental_bolt": {"hit": 0.0,
+  "tracks": [
+   {"name": "caster_over", "frames": 6, "size": [23, 23], "offset": [-11, -11], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []},
+ "elemental_burst": {"hit": 0.0,
+  "tracks": [
+   {"name": "caster_over", "frames": 6, "size": [23, 23], "offset": [-11, -11], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []},
+ "elemental_wall": {"hit": 0.0,
+  "tracks": [
+   {"name": "caster_over", "frames": 6, "size": [23, 23], "offset": [-11, -11], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []},
+ "absorb": {"hit": 0.0,
+  "tracks": [
+   {"name": "caster_over", "frames": 16, "size": [51, 51], "offset": [-25, -25], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []},
+ "absorbed": {"hit": 0.0,
+  "tracks": [
+   {"name": "caster_over", "frames": 12, "size": [51, 51], "offset": [-25, -25], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []},
+ "prime": {"hit": 0.0,
+  "tracks": [
+   {"name": "target_over", "frames": 14, "size": [55, 55], "offset": [-27, -27], "anchor": "target", "layer": "over"}
+  ],
+  "links": []},
  "weapon_throw": {
   "tracks": [
    {"name": "flight_over", "frames": 8, "size": [17, 17], "offset": [-8, -8], "anchor": "flight", "layer": "over", "loop": true}

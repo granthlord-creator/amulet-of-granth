@@ -54,4 +54,6 @@ ABILITY_GLOWS = {
     "flowing_water": (110, 190, 235),
     "poisoned_blade": (120, 220, 90),
     "brace": (190, 200, 220),
+    "absorb": (197, 138, 255),
+    "conduit": (197, 138, 255),
 }

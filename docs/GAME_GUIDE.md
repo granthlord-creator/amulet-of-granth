@@ -157,6 +157,7 @@ Elemental damage ignores Defense and isn't raised by step 4.
 | Monk | 3 | 10 Dex | 3 x 115% = 3 | 3 to 5 | 3 to 5 |
 | Alchemist | 2 | 7 Dex | 2 x 110% = 2 | 2 to 4 | 2 to 4 |
 | Blood Warlock | 2 | 5 Dex | 2 x 107% = 2 | 2 to 4 | 2 to 4 |
+| Elementalist | 2 | 6 Dex | 2 x 109% = 2 | 2 to 4 | 2 to 4 |
 
 **Worked example.** A human Rogue backstabs a floor 1 skeleton (Defense 18, which blocks 26%). Base 3, roll 3 to 5, x3 = 9 to 15, and 74% of that = **7 to 11**. A crit adds 25%: 8 to 13. The skeleton has 18 health.
 
@@ -404,7 +405,7 @@ Each level gives +2 max health and one point. You choose where it goes: Strength
 | 35 | 34,476 |
 | 40 | 49,018 |
 
-At levels 5, 10, 15 and 20 a Warrior or Rogue also picks one of two talents, listed under [Classes and abilities](#13-classes-and-abilities). The game waits until you choose. Other classes have no talents yet.
+At levels 5, 10, 15 and 20 a Warrior, Rogue or Elementalist also picks one of two talents, listed under [Classes and abilities](#13-classes-and-abilities). The game waits until you choose. Other classes have no talents yet.
 
 ### Perks
 
@@ -587,6 +588,7 @@ A class is what you do. Every class has two abilities that no other class can ge
 | Monk | 6 | 7 | 10 | 3 | 11 | 24 | 17 | 4 | 15 |
 | Alchemist | 4 | 6 | 7 | 9 | 10 | 19 | 33 | 2 | -3 |
 | Blood Warlock | 5 | 6 | 5 | 10 | 10 | 19 | 0 | 2 | 10 |
+| Elementalist | 4 | 6 | 6 | 10 | 10 | 19 | 36 | 2 | 6 |
 
 Values are for a human at level 1 with starting gear.
 
@@ -693,6 +695,40 @@ Borrows power from their own blood.
 - **Abilities:** Blood Curse, Blood Harvest
 - **Starts with:** Rusty Dagger, Ragged Robe
 
+### Elementalist
+
+Picks two elements and makes them react.
+
+- Elemental hits leave a mark. A different element makes it react
+- A free attack at range from the start
+- *Drawback:* Frail: a quarter less health from Vitality
+- *Drawback:* Can't learn blood or poison spells
+- **Abilities:** Elemental Bolt, Elemental Burst
+- **Starts with:** Rusty Dagger, Ragged Robe
+
+**Two elements.** The run begins with a choice of two of the five elements. The abilities use them in turns: the next one is shown on their buttons. They move on to the next element after leaving a mark, but not after a reaction.
+
+**Marks and reactions.** Every elemental hit of yours, also from spells of elements you did not pick, leaves a mark for 10 turns. A hit with a different element uses up the mark, and the second element decides what happens:
+
+| Second element | Reaction | Elemental Burst also |
+|---|---|---|
+| Fire | Explodes: 4 power to the enemy and everyone next to it | burns (2 power, 3 turns) |
+| Frost | Freezes for 1 turn | slows for 3 turns |
+| Lightning | Jumps to the nearest other enemy within 3 tiles for 5 power | costs half a turn |
+| Earth | Roots for 2 turns | roots for 2 turns |
+| Wind | Gives the first mark to everyone next to the enemy | pushes 2 tiles away |
+
+- An enemy reacts at most once per turn, and a reaction never causes another one.
+- After a freeze or root an enemy can't be frozen or rooted by your elements for 4 turns. It is slowed for 2 turns instead, and so are bosses.
+- Aiming a bolt or a spell says what it would do.
+
+| Level | Choose one |
+|---|---|
+| 5 | **Elemental Wall** or **Absorb** |
+| 10 | **Forked Bolt:** the Bolt also hits a second enemy up to 3 tiles from the first for half. **Quick Change:** every reaction makes Elemental Burst ready |
+| 15 | **Prime** or **Conduit** |
+| 20 | **Third Element:** pick one more element. **Devotion:** spells of your two elements cost a quarter less mana |
+
 ### All abilities
 
 Humans recharge 20% faster, Kunai included.
@@ -723,6 +759,12 @@ Humans recharge 20% faster, Kunai included.
 | Distill | Alchemist | 5 | Turn two other potions into a Potion of Healing |
 | Blood Curse | Blood Warlock | 3 | An enemy bleeds for 8 turns, and up to 3 cursed enemies share half of the damage you deal to one. When one dies, it pays back health you spent. Costs 5% health |
 | Blood Harvest | Blood Warlock | 8 | End all curses; each cursed enemy takes a hit plus all the health you owe. The more enemies are cursed, the harder it hits |
+| Elemental Bolt | Elementalist | none | 3 power up to 7 tiles away, ignores Defense. Switches to your other element each time it leaves a mark |
+| Elemental Burst | Elementalist | 6 | 5 power to every enemy next to you, plus an effect of the element |
+| Elemental Wall | Elementalist, level 5 | 15 | A wall 3 tiles wide, up to 5 tiles away, for 5 turns. Every enemy step into it deals 4 power and leaves a mark |
+| Absorb | Elementalist, level 5 | 15 | For 5 turns, the next enemy spell or arrow does nothing and gives a quarter of your maximum mana |
+| Prime | Elementalist, level 15 | 10 | Mark every enemy in a 3x3 area up to 7 tiles away, without damage |
+| Conduit | Elementalist, level 15 | 20 | A crystal up to 5 tiles away for 8 turns. Your Bolt and spells come from it when they can reach their target, and Elemental Burst also hits everyone next to it |
 
 ### How the class powers work
 

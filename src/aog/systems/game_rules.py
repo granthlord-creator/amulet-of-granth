@@ -47,6 +47,7 @@ from aog.systems.court.sweep_effect import SweepEffect
 from aog.systems.court.veil_effect import VeilEffect
 from aog.systems.crafts.brew_rules import BrewRules
 from aog.systems.crafts.caltrops import Caltrops
+from aog.systems.crafts.floor_traps import FloorTraps
 from aog.systems.crafts.holy_ground_effect import HolyGroundEffect
 from aog.systems.crafts.holy_retribution import HolyRetribution
 from aog.systems.crafts.kunai_payload import KunaiPayload
@@ -55,6 +56,15 @@ from aog.systems.crafts.weapon_sets import WeaponSets
 from aog.systems.death_system import DeathSystem
 from aog.systems.echo.echo_performer import EchoPerformer
 from aog.systems.echo.echo_system import EchoSystem
+from aog.systems.elements.absorb_rules import AbsorbRules
+from aog.systems.elements.burst_effects import BurstEffects
+from aog.systems.elements.conduit_zone_effect import ConduitZoneEffect
+from aog.systems.elements.constants import ELEMENTS
+from aog.systems.elements.element_bolt_payload import ElementBoltPayload
+from aog.systems.elements.element_control import ElementControl
+from aog.systems.elements.element_reactions import ElementReactions
+from aog.systems.elements.element_strike import ElementStrike
+from aog.systems.elements.element_wall import ElementWall
 from aog.systems.equip_preview import EquipPreview
 from aog.systems.equipment_system import EquipmentSystem
 from aog.systems.experience_system import ExperienceSystem
@@ -162,7 +172,15 @@ class GameRules:
             zones.effects.register(landing(stats, afflictions))
         zones.effects.register(HolyGroundEffect(combat.outgoing, death))
         projectiles.payloads.register(KunaiPayload(MissileStrike(combat, stats, death), stats))
-        spells = SpellRegistry(content, combat, stats, fov, projectiles, zones, afflictions, mana)
+        control = ElementControl(afflictions)
+        reactions = ElementReactions(combat, stats, control)
+        strike = ElementStrike(combat, stats, reactions)
+        zones.effects.register(ConduitZoneEffect())
+        for element in ELEMENTS:
+            projectiles.payloads.register(ElementBoltPayload(element, strike))
+        spells = SpellRegistry(
+            content, combat, stats, fov, projectiles, zones, afflictions, reactions, mana
+        )
         ranged = RangedSystem(content, combat, stats, projectiles, afflictions, death)
         levels = LevelGenerator(content)
         populator = FloorPopulator(content, monsters, loot_factory)
@@ -176,7 +194,19 @@ class GameRules:
         thrown = ThrownWeapons(content, sets, loot)
         brews = BrewRules(stats, afflictions)
         abilities = AbilityRegistry(
-            content, combat, stats, fov, zones, projectiles, sets, brews, gear_rules.oath, thrown
+            content,
+            combat,
+            stats,
+            fov,
+            zones,
+            projectiles,
+            sets,
+            brews,
+            gear_rules.oath,
+            thrown,
+            strike,
+            BurstEffects(stats, afflictions, control),
+            AbsorbRules(mana),
         )
         echoes = EchoSystem(stats, fov, EchoPerformer(combat, abilities, spells, ranged))
         gifts = GiftRoller(content, loot_factory)
@@ -205,7 +235,7 @@ class GameRules:
                 pastimes,
                 HolyRetribution(combat),
                 court,
-                Caltrops(stats, death),
+                FloorTraps(Caltrops(stats, death), ElementWall(strike)),
             ),
             equipment=equipment,
             floors=FloorSystem(content, dungeon, fov),

@@ -36,6 +36,7 @@ from aog.concurrency.task_handle import TaskHandle
 from aog.content.constants import LEVEL_UP_STATS
 from aog.ecs.world import World
 from aog.effects.ability_feedback import AbilityFeedback
+from aog.effects.element_feedback import ElementFeedback
 from aog.effects.ambient_emitter import AmbientEmitter
 from aog.effects.combat_feedback import CombatFeedback
 from aog.effects.crypt_feedback import CryptFeedback
@@ -131,6 +132,7 @@ class PlayingState(BaseGameState):
                 ProjectileFeedback,
                 SpellFeedback,
                 AbilityFeedback,
+                ElementFeedback,
             )
         ]
         sounds = SoundContext(self.session, services.audio)

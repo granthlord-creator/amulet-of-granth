@@ -46,7 +46,10 @@ class SpellFeedback:
         spell = c.source.world.content.spells.get(event.spell)
         if spell is None:
             return
-        caster, target = c.anchor(event.eid), Anchor.on_tile(*event.center)
+        source = c.anchor(event.eid)
+        if event.origin is not None and event.origin != source.tile:
+            source = Anchor.on_tile(*event.origin)
+        caster, target = source, Anchor.on_tile(*event.center)
         notes.begin(spell.key, event.eid, caster)
         self._center = target
         visual = c.visuals.get(event.eid)

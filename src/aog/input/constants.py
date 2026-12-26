@@ -19,6 +19,6 @@ import pygame
 
 CONFIRM_KEYS = frozenset({pygame.K_RETURN, pygame.K_KP_ENTER})
 MENU_CONFIRM_KEYS = frozenset({pygame.K_RETURN, pygame.K_SPACE, pygame.K_KP_ENTER})
-PERK_KEYS = {pygame.K_1: 0, pygame.K_2: 1, pygame.K_3: 2, pygame.K_4: 3}
+PERK_KEYS = {pygame.K_1: 0, pygame.K_2: 1, pygame.K_3: 2, pygame.K_4: 3, pygame.K_5: 4}
 REWIND_HOLD_DELAY = 0.35
 REWIND_REPEAT = 0.09

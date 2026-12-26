@@ -21,6 +21,7 @@ from aog.core.base_event import BaseEvent
 from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
+from aog.systems.abilities.absorb_ability import AbsorbAbility
 from aog.systems.abilities.aegis_ability import AegisAbility
 from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.abilities.base_targeted_ability import BaseTargetedAbility
@@ -32,13 +33,18 @@ from aog.systems.abilities.bomb_ability import BombAbility
 from aog.systems.abilities.brace_ability import BraceAbility
 from aog.systems.abilities.caltrops_ability import CaltropsAbility
 from aog.systems.abilities.cleave_ability import CleaveAbility
+from aog.systems.abilities.conduit_ability import ConduitAbility
 from aog.systems.abilities.decoy_ability import DecoyAbility
 from aog.systems.abilities.disarm_ability import DisarmAbility
 from aog.systems.abilities.distill_ability import DistillAbility
+from aog.systems.abilities.elemental_bolt_ability import ElementalBoltAbility
+from aog.systems.abilities.elemental_burst_ability import ElementalBurstAbility
+from aog.systems.abilities.elemental_wall_ability import ElementalWallAbility
 from aog.systems.abilities.execute_ability import ExecuteAbility
 from aog.systems.abilities.holy_ground_ability import HolyGroundAbility
 from aog.systems.abilities.kunai_ability import KunaiAbility
 from aog.systems.abilities.lunge_ability import LungeAbility
+from aog.systems.abilities.prime_ability import PrimeAbility
 from aog.systems.abilities.self_buff_ability import SelfBuffAbility
 from aog.systems.abilities.self_buff_specs import SELF_BUFF_SPECS
 from aog.systems.abilities.shadowstep_ability import ShadowstepAbility
@@ -54,6 +60,9 @@ from aog.systems.crafts.brew_rules import BrewRules
 from aog.systems.crafts.thrown_weapons import ThrownWeapons
 from aog.systems.crafts.weapon_drills import WeaponDrills
 from aog.systems.crafts.weapon_sets import WeaponSets
+from aog.systems.elements.absorb_rules import AbsorbRules
+from aog.systems.elements.burst_effects import BurstEffects
+from aog.systems.elements.element_strike import ElementStrike
 from aog.systems.fov_system import FovSystem
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.stats_system import StatsSystem
@@ -75,6 +84,9 @@ class AbilityRegistry:
         brews: BrewRules,
         oath: OathRules,
         thrown: ThrownWeapons,
+        strike: ElementStrike,
+        bursts: BurstEffects,
+        absorb: AbsorbRules,
     ) -> None:
         self._stats = stats
         drills = WeaponDrills(stats)
@@ -100,6 +112,12 @@ class AbilityRegistry:
             DistillAbility(content, stats),
             BloodCurseAbility(stats),
             BloodHarvestAbility(combat, stats),
+            ElementalBoltAbility(stats, projectiles),
+            ElementalBurstAbility(strike, bursts),
+            ElementalWallAbility(stats, zones),
+            AbsorbAbility(stats, absorb),
+            PrimeAbility(stats),
+            ConduitAbility(stats, zones),
         ]
         abilities += [SelfBuffAbility(spec, stats) for spec in SELF_BUFF_SPECS]
         self._by_key = {a.key: a for a in abilities}

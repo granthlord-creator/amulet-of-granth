@@ -84,5 +84,17 @@
     "mods": {"blood_magic": 1, "frail": 1, "no_heavenly": 1, "stealth": 5},
     "pros": ["Cursed enemies that die pay back health you spent", "Lurks in the dark: +5 Stealth"],
     "cons": ["No mana: every spell costs health", "Frail: a quarter less health from Vitality", "Can't use Heavenly weapons"]
+  },
+  {
+    "key": "elementalist",
+    "name": "Elementalist",
+    "blurb": "Picks two elements and makes them react.",
+    "stats": {"str": 4, "vit": 6, "dex": 6, "int": 10, "spd": 10},
+    "gear": {"hand1": "rusty_dagger", "armor": "ragged_robe"},
+    "tunic": [70, 74, 168],
+    "abilities": ["elemental_bolt", "elemental_burst"],
+    "mods": {"element_marks": 1, "frail": 1, "no_dark_spells": 1},
+    "pros": ["Elemental hits leave a mark. A different element makes it react", "A free attack at range from the start"],
+    "cons": ["Frail: a quarter less health from Vitality", "Can't learn blood or poison spells"]
   }
 ]

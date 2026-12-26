@@ -71,10 +71,10 @@ def test_every_talent_in_the_data_file_is_real(kit):
     for class_key, path in kit.content.paths.items():
         assert class_key in kit.content.classes
         for step in path.steps:
-            assert len(step.options) == 2
+            assert len(step.options) == (5 if step.title else 2)
             assert len({option.ability for option in step.options}) == 1
             for option in step.options:
                 assert option.key in icons
                 assert (option.key in abilities) is option.ability
-                assert option.ability or option.mods
+                assert option.ability or option.mods or step.title
                 assert set(option.upgrades) <= abilities

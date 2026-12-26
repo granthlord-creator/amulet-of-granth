@@ -52,15 +52,16 @@ class ProjectileSystem:
         color: Color = (255, 255, 255),
         style: str = "bolt",
         data: dict[str, int | str] | None = None,
+        origin: Point | None = None,
     ) -> Projectile | None:
-        """Put a projectile in flight from the owner along a pre-traced path."""
+        """Put a projectile in flight from the owner, or the origin, along a pre-traced path."""
         if not path:
             return None
         projectile = Projectile(
             pid=world.new_effect_id(),
             owner_eid=owner.eid,
             payload_key=payload_key,
-            origin=owner.position.point,
+            origin=origin if origin is not None else owner.position.point,
             path=path,
             speed=max(1, speed),
             power=power,

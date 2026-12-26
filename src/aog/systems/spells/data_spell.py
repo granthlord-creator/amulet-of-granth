@@ -63,11 +63,12 @@ class DataSpell(BaseSpell):
 
     def cast(self, world: World, caster: Entity, tile: Point, events: list[BaseEvent]) -> int:
         t = self.template
+        origin = self._targeting.origin(world, caster, t, tile)
         if t.is_self_cast:
-            tile = caster.position.point
+            tile = origin
         scale = self._harm.scale(caster)
         area = self._targeting.area(world, caster, t, tile)
-        ctx = self._executor.context(world, caster, t, scale, tile, events, area)
+        ctx = self._executor.context(world, caster, t, scale, tile, events, area, origin)
         self._announce(world, caster)
         if t.is_projectile:
             self._projectiles.launch(
@@ -82,9 +83,10 @@ class DataSpell(BaseSpell):
                 color=t.color,
                 style=t.style,
                 data={"spell": t.key},
+                origin=origin,
             )
         else:
-            events.append(SpellReleasedEvent(caster.eid, t.key, tile, area))
+            events.append(SpellReleasedEvent(caster.eid, t.key, tile, area, origin))
             for victim in self._targeting.victims(world, caster, t, tile):
                 if victim.alive and victim.eid not in ctx.hits:
                     self._executor.strike(ctx, victim)

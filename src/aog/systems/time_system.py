@@ -24,8 +24,8 @@ from aog.ecs.world import World
 from aog.events.game_won_event import GameWonEvent
 from aog.systems.constants import PATROL_PACE
 from aog.systems.court.court_system import CourtSystem
-from aog.systems.crafts.caltrops import Caltrops
 from aog.systems.crafts.decoy import Decoy
+from aog.systems.crafts.floor_traps import FloorTraps
 from aog.systems.crafts.holy_retribution import HolyRetribution
 from aog.systems.echo.echo_system import EchoSystem
 from aog.systems.echo.foe_picker import FoePicker
@@ -54,7 +54,7 @@ class TimeSystem:
         pastimes: PastimeSystem,
         retribution: HolyRetribution,
         court: CourtSystem,
-        caltrops: Caltrops,
+        traps: FloorTraps,
     ) -> None:
         self._stats = stats
         self._status = status
@@ -67,7 +67,7 @@ class TimeSystem:
         self._pastimes = pastimes
         self._retribution = retribution
         self._court = court
-        self._caltrops = caltrops
+        self._traps = traps
 
     def advance(self, world: World, cost: int, events: list[BaseEvent]) -> None:
         player = world.player
@@ -116,7 +116,7 @@ class TimeSystem:
                 monster.energy.energy = min(monster.energy.energy, spare)
                 start = monster.position.point
                 if monster.energy.energy >= spare and self._pastimes.walk(world, monster, events):
-                    self._caltrops.crossed(world, monster, start, events)
+                    self._traps.crossed(world, monster, start, events)
                     monster.energy.energy -= spare * PATROL_PACE
                 continue
             if monster.monster is not None:
@@ -142,7 +142,7 @@ class TimeSystem:
                     self._ai.act(world, monster, events)
             else:
                 self._ai.act(world, monster, events)
-            self._caltrops.crossed(world, monster, start, events)
+            self._traps.crossed(world, monster, start, events)
 
     @staticmethod
     def _check_victory(world: World, events: list[BaseEvent]) -> None:

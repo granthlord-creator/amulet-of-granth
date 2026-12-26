@@ -121,6 +121,12 @@ FOLLOW_UP = "follow_up"
 COATED_KUNAI = "coated_kunai"
 CRUEL_VENOM = "cruel_venom"
 SPREADING_VENOM = "spreading_venom"
+ELEMENT_MARKS = "element_marks"
+FORKED_BOLT = "forked_bolt"
+QUICK_CHANGE = "quick_change"
+THIRD_ELEMENT = "third_element"
+DEVOTION = "devotion"
+NO_DARK_SPELLS = "no_dark_spells"
 
 MOD_KEYS: frozenset[str] = frozenset(
     value for name, value in dict(globals()).items() if name.isupper() and isinstance(value, str)
