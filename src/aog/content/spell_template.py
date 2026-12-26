@@ -48,7 +48,6 @@ class SpellTemplate:
     tier: int = 1
     requires: str = ""
     monster_only: bool = False
-    class_only: str = ""
     effects: tuple[SpellEffectSpec, ...] = ()
     ground: tuple[SpellEffectSpec, ...] = ()
     self_effects: tuple[SpellEffectSpec, ...] = ()

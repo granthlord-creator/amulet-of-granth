@@ -137,14 +137,6 @@
   ],
   "links": [{"kind": "fluid", "start": 0.35, "width": 2.5, "bend": -11, "seed": 0, "palette": [[255, 148, 132], [206, 34, 48], [136, 16, 40], [76, 8, 30]], "from": "victim", "to": "caster", "tail": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.08, 0.17, 0.25, 0.33, 0.42, 0.5, 0.58, 0.67, 0.75, 0.83, 0.92, 1, 1, 1], "head": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "who": "each"}]
  },
- "blood_bolt": {"hit": 0, 
-  "tracks": [
-   {"name": "flight_over", "frames": 8, "size": [32, 10], "offset": [-26, -4], "anchor": "flight", "layer": "over", "loop": true},
-   {"name": "target_ground", "frames": 21, "size": [44, 23], "offset": [-9, -2], "anchor": "target", "layer": "ground", "start": 0.15},
-   {"name": "target_over", "frames": 12, "size": [38, 32], "offset": [-4, -17], "anchor": "target", "layer": "over"}
-  ],
-  "links": []
- },
  "blood_lance": {"hit": 0, 
   "tracks": [
    {"name": "flight_over", "frames": 8, "size": [48, 8], "offset": [-40, -3], "anchor": "flight", "layer": "over", "loop": true},
@@ -271,6 +263,7 @@
   ],
   "links": []
  },
+ "grumhold_boulder": {"same_as": "boulder"},
  "tremor": {"hit": 0.18, 
   "tracks": [
    {"name": "caster_ground", "frames": 42, "size": [73, 65], "offset": [-40, -32], "anchor": "caster", "layer": "ground"},

@@ -170,9 +170,9 @@ damage  = power x spell % / 100, then x boosts
 - Spells ignore Defense, never miss once they connect, and can't crit or backstab. All the other boosts apply.
 - They don't trigger lifesteal. Drain spells heal by their own percentage.
 - The same percentage raises damage over time, shields and healing from spells.
-- Ability power: Blood Bolt 8, Bomb 8 plus perks, Blood Curse 1 each turn, Blood Harvest 5, 7 or 9 with 1, 2 or 3 cursed, plus the blood you owe.
+- Ability power: Bomb 8 plus perks, Blood Curse 1 each turn, Blood Harvest 5, 7 or 9 with 1, 2 or 3 cursed, plus the blood you owe.
 
-Example: Intelligence 10 at level 1 gives 150%, so Blood Bolt does 8 x 1.5 = **12**.
+Example: Intelligence 10 at level 1 gives 150%, so Firebolt does 10 x 1.5 = **15**.
 
 ### Lifesteal
 
@@ -855,7 +855,7 @@ He waits on floor 15, in one big hall with six burning braziers.
 | Move | What it does |
 |---|---|
 | **Club slam** | He marks four tiles in front of him and strikes them on the second turn after, for 250% of his attack minus your Defense. Dodge and shields don't help, only stepping out. Freezing him in time stops it. Ready again after 7 turns |
-| **Boulder** | The spell, thrown from up to 7 tiles away. It knocks you back |
+| **Boulder** | 25 damage, thrown from up to 7 tiles away. It knocks you back |
 | **Rage** | At half health he gets 30% faster. Every 8 turns he also smashes a brazier near him, which puts it out |
 
 - **Braziers:** walk into one to kick it over. The coals spill in a half circle on the far side and stay for 4 turns. Each brazier works once.
@@ -1217,7 +1217,7 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 | Blood Offering | 1 | 10 | 12% health | 12 | self | you: 15 mana | Bleed into the void and receive 15 mana in return. |
 | Sanguine Siphon | 1 | 9 | 5% health | 6 | 6 | 8 damage, heals 25% of damage | Tear the life out of an enemy and drink a quarter of it. |
 | Crimson Pact | 2 | 18 | 20% health | 25 | self | you: Blood-pacted 10t | Sacrifice a large share of your life for +40% damage for 10 turns. |
-| Exsanguinate | 2 | 16 | 14% health | 12 | self | 7 damage, heals 1 per target | Blood bursts from every enemy within 2 tiles, and you heal a little for each one hit. |
+| Exsanguinate | 2 | 16 | 14% health | 12 | self | 10 damage, heals 2 per target | Blood bursts from every enemy within 2 tiles, and you heal a little for each one hit. |
 | Hemorrhage | 2 | 15 | 7% health | 5 | 7 | blood 3 x6t, hex 6t | Open an enemy's veins: it bleeds every turn and takes 30% more damage. |
 | Blood Feast | 3 | 25 | 13% health | 16 | 7 | 12 damage, heals 12% of damage | A 3x3 area of enemies is wrung dry, healing you for a little of the damage. |
 
@@ -1226,7 +1226,7 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 | Spell | Tier | Int | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|---|
 | Fetid Hands | 1 | 11 | 12 mana | 10 | 7 | ground 4t, each turn: 3 damage, each turn: slowed 2t | A 3x3 area has hands crawl, slowing and damaging enemies for 4 turns. |
-| Venom Bolt | 1 | 8 | 6 mana | 1 | 8 | 3 damage, venom 3 x5t stacking | A dart of venom that poisons, stacking with every hit. |
+| Venom Bolt | 1 | 8 | 9 mana | 1 | 8 | 3 damage, venom 3 x5t stacking | A dart of venom that poisons, stacking with every hit. |
 | Wither | 1 | 9 | 8 mana | 4 | 7 | rot 2 x10t, slowed 3t | An enemy rots for 10 turns and is slowed. |
 | Contagion | 2 | 15 | 18 mana | 9 | 7 | venom 4 x6t | Infect an enemy and everything next to it with a lingering plague. |
 | Miasma | 2 | 18 | 24 mana | 16 | 7 | ground 5t, each turn: venom 2 x3t stacking | A 5x5 toxic cloud lingers for 5 turns, poisoning all inside more each turn. |
@@ -1236,7 +1236,7 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 
 | Spell | Tier | Int | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|---|
-| Boulder | 1 | 10 | 11 mana | 6 | 7 | 25 damage, push 1 | Hurl a slow, heavy boulder that knocks its target back. |
+| Boulder | 1 | 10 | 11 mana | 6 | 7 | 18 damage, push 1 | Hurl a slow, heavy boulder that knocks its target back. |
 | Earthen Might | 1 | 9 | 9 mana | 20 | self | you: Earth-strong 15t | Draw strength from the ground: +4 Strength for 15 turns. |
 | Stone Ward | 1 | 9 | 9 mana | 20 | self | you: Stone-warded 15t | Stone plates cover you: +15 defense for 15 turns. |
 | Mountain Heart | 2 | 16 | 20 mana | 30 | self | you: Mountain-hearted 20t, you: shield 8 for 20t | The mountain guards you: +9 defense and a shield that absorbs at least 8 damage. |
@@ -1262,7 +1262,7 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 | Thunderclap | 1 | 12 | 12 mana | 10 | self | 7 damage, frozen 1t (30%), jumps 1x, 5 damage, 80% each | Shock every adjacent enemy, sometimes stunning it, and arc onward. |
 | Ball Lightning | 2 | 19 | 24 mana | 14 | 8 | 7 damage, jumps 1x, 5 damage, 80% each | A slow orb drifts through every enemy in its path, arcing from each. |
 | Chain Lightning | 2 | 17 | 20 mana | 8 | 7 | 11 damage, jumps 3x, 9 damage, 80% each | Lightning strikes an enemy and chains to 3 more nearby. |
-| Disintegrate | 2 | 20 | 28 mana | 16 | 10 | 15 damage | Fires a beam that hits every enemy in a line. |
+| Disintegrate | 2 | 20 | 28 mana | 16 | 10 | 20 damage | Fires a beam that hits every enemy in a line. |
 | Call Lightning | 3 | 26 | 38 mana | 18 | 8 | 20 damage, jumps 2x, 12 damage, 80% each | A thunderbolt falls from above and forks to 2 more enemies. |
 
 ### Frost
@@ -1274,7 +1274,7 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 | Frost Nova | 2 | 16 | 20 mana | 14 | self | 5 damage, slow 3t, 40% freeze | Frost explodes from you, slowing everything within 2 tiles and often freezing it. |
 | Glacial Spike | 2 | 17 | 20 mana | 10 | 7 | 14 damage, slow 4t, 50% freeze | A spike of ice erupts under an enemy, freezing it half the time. |
 | Blizzard | 3 | 27 | 40 mana | 24 | 7 | ground 4t, each turn: 4 damage, each turn: slow 2t, 10% freeze | A 5x5 blizzard rages for 4 turns, chilling and sometimes freezing. |
-| Shatter | 3 | 24 | 20 mana | 8 | 7 | 8 damage (+150% if chilled) | Crack an enemy apart: +150% damage against slowed or frozen foes. |
+| Shatter | 3 | 24 | 20 mana | 8 | 7 | 11 damage (+150% if chilled) | Crack an enemy apart: +150% damage against slowed or frozen foes. |
 
 ### Wind
 
@@ -1294,7 +1294,7 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 |---|---|---|---|---|---|---|---|---|
 | Bloodstone Skin | Blood + Earth | 3 | 28 | 22% health | 30 | self | you: Bloodstone-skinned 12t | Pay in blood for +24 defense, thorns and 4% lifesteal for 12 turns. |
 | Crimson Storm | Blood + Lightning | 3 | 26 | 14% health | 12 | 7 | 12 damage, heals 1 per target, jumps 4x, 10 damage, 85% each, then heals 1 per target | Blood lightning chains through 4 enemies and heals you a little from each. |
-| Frozen Heart | Blood + Frost | 3 | 27 | 16% health | 18 | self | 6 damage, slow 3t, 60% freeze, heals 1 per target | Your blood turns to ice: enemies within 2 tiles freeze often, and each heals you a little. |
+| Frozen Heart | Blood + Frost | 3 | 27 | 16% health | 18 | self | 10 damage, slow 3t, 60% freeze, heals 2 per target | Your blood turns to ice: enemies within 2 tiles freeze often, and each heals you a little. |
 | Glacier Shell | Frost + Earth | 3 | 26 | 30 mana | 26 | self | slow 4t, 50% freeze, you: Glacier-shelled 14t | Encase yourself in glacier ice: +24 defense, and adjacent enemies freeze often. |
 | Hellblood | Blood + Fire | 3 | 27 | 16% health | 20 | 7 | 20 damage, burn 5 x4t, heals 8% of damage | Your blood ignites inside an enemy: huge fire damage that heals you slightly. |
 | Magma Shell | Fire + Earth | 3 | 27 | 35 mana | 28 | self | burn 4 x4t, you: Magma-shelled 12t | Molten rock armours you (+18 defense, thorns) and burns adjacent enemies. |
@@ -1304,7 +1304,7 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 | Polar Gale | Frost + Wind | 3 | 26 | 30 mana | 12 | 8 | 6 damage, push 2, slow 3t, 30% freeze | A freezing gale blows through a line of enemies, pushing and chilling them. |
 | Rime Rot | Poison + Frost | 3 | 26 | 30 mana | 14 | 7 | venom 3 x8t, slow 4t, 20% freeze | Freezing rot covers a 3x3 area: long poison and a chance to freeze. |
 | Sandstorm | Earth + Wind | 3 | 27 | 35 mana | 26 | self | 4 damage, push 2, slowed 3t, you: Hasted 10t, you: Stone-warded 10t | Whirling sand blinds and scatters enemies within 2 while it hastes and shields you. |
-| Sanguine Gale | Blood + Wind | 3 | 26 | 11% health | 10 | 8 | 6 damage, push 2, heals 12% of damage | A red wind tears through a line of enemies, throwing them back and draining them a little. |
+| Sanguine Gale | Blood + Wind | 3 | 26 | 11% health | 10 | 8 | 12 damage, push 2, heals 20% of damage | A red wind tears through a line of enemies, throwing them back and draining them a little. |
 | Static Frost | Lightning + Frost | 3 | 27 | 33 mana | 12 | 7 | 10 damage, slow 2t, 25% freeze, jumps 3x, 8 damage, 80% each, then slow 2t, 25% freeze | Frozen lightning chains through 3 more enemies, chilling each. |
 | Tempest | Lightning + Wind | 3 | 28 | 40 mana | 22 | self | 6 damage, push 2, jumps 1x, 5 damage, 80% each, you: Hasted 8t | A storm bursts from you: enemies within 3 are shocked and blown away, and you are hasted. |
 | Thermal Shock | Fire + Frost | 3 | 27 | 35 mana | 16 | 7 | 12 damage (+100% if chilled), burn 3 x3t, slow 3t, 30% freeze | Fire and ice at once: double damage against chilled enemies, then chills. |

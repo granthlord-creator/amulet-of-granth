@@ -38,7 +38,8 @@ class EffectBook:
     @cache
     def shared(cls) -> EffectBook:
         raw = json.loads((EFFECTS_DIR / "effects.json").read_text(encoding="utf-8"))
-        return cls({key: cls._sheet(key, record) for key, record in raw.items()})
+        sources = {key: record.get("same_as", key) for key, record in raw.items()}
+        return cls({key: cls._sheet(source, raw[source]) for key, source in sources.items()})
 
     def get(self, key: str) -> EffectSheet | None:
         return self._sheets.get(key)

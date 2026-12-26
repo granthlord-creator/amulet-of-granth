@@ -308,7 +308,7 @@
     ],
     "regeneration": 7,
     "spells": [
-      "boulder"
+      "grumhold_boulder"
     ],
     "cast_range": 7,
     "cast_chance": 70,

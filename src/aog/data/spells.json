@@ -1,34 +1,5 @@
 [
  {
-  "key": "blood_bolt",
-  "name": "Blood Bolt",
-  "schools": [
-   "blood"
-  ],
-  "delivery": "projectile",
-  "shape": "single",
-  "desc": "A plain shot of your own blood.",
-  "glyph": "BB",
-  "tier": 1,
-  "color": [
-   220,
-   30,
-   50
-  ],
-  "intelligence": 6, "hp_cost": 8,
-  "cooldown": 1,
-  "range": 7,
-  "speed": 6,
-  "style": "bolt",
-  "class_only": "blood_warlock",
-  "effects": [
-   {
-    "type": "damage",
-    "power": 8
-   }
-  ]
- },
- {
   "key": "blood_lance",
   "name": "Blood Lance",
   "schools": [
@@ -171,11 +142,11 @@
   "effects": [
    {
     "type": "damage",
-    "power": 7
+    "power": 10
    },
    {
     "type": "heal_caster",
-    "amount": 1
+    "amount": 2
    }
   ]
  },
@@ -252,7 +223,7 @@
    200,
    60
   ],
-  "intelligence": 8, "mana": 6,
+  "intelligence": 8, "mana": 9,
   "cooldown": 1,
   "range": 8,
   "speed": 4,
@@ -511,7 +482,7 @@
   "effects": [
    {
     "type": "damage",
-    "power": 25
+    "power": 18
    },
    {
     "type": "push",
@@ -985,7 +956,7 @@
   "effects": [
    {
     "type": "damage",
-    "power": 15
+    "power": 20
    }
   ]
  },
@@ -1181,7 +1152,7 @@
   "effects": [
    {
     "type": "damage",
-    "power": 8,
+    "power": 11,
     "chilled_bonus": 150
    }
   ]
@@ -1535,7 +1506,7 @@
   "effects": [
    {
     "type": "damage",
-    "power": 6
+    "power": 10
    },
    {
     "type": "chill",
@@ -1545,7 +1516,7 @@
    },
    {
     "type": "heal_caster",
-    "amount": 1
+    "amount": 2
    }
   ]
  },
@@ -1619,7 +1590,7 @@
   "effects": [
    {
     "type": "damage",
-    "power": 6
+    "power": 12
    },
    {
     "type": "push",
@@ -1628,7 +1599,7 @@
    },
    {
     "type": "drain",
-    "pct": 12
+    "pct": 20
    }
   ]
  },
@@ -2281,6 +2252,39 @@
     "type": "buff",
     "key": "stone_ward",
     "turns": 10
+   }
+  ]
+ },
+ {
+  "key": "grumhold_boulder",
+  "name": "Boulder",
+  "schools": [
+   "earth"
+  ],
+  "delivery": "projectile",
+  "shape": "single",
+  "desc": "Hurl a slow, heavy boulder that knocks its target back.",
+  "glyph": "BD",
+  "tier": 1,
+  "color": [
+   170,
+   130,
+   80
+  ],
+  "cooldown": 6,
+  "range": 7,
+  "speed": 2,
+  "style": "orb",
+  "monster_only": true,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 25
+   },
+   {
+    "type": "push",
+    "distance": 1,
+    "from": "caster"
    }
   ]
  },

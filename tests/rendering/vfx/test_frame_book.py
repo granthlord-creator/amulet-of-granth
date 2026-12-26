@@ -35,7 +35,7 @@ def test_every_sheet_holds_all_of_its_frames():
     book = EffectBook.shared()
     for key in book.keys:
         for track in book.get(key).tracks:
-            sheet = pygame.image.load(EFFECTS_DIR / key / f"{track.name}.png")
+            sheet = pygame.image.load(EFFECTS_DIR / track.key / f"{track.name}.png")
             width, height = track.size
             columns, rest = divmod(sheet.get_width(), width)
             assert not rest and sheet.get_height() % height == 0, track

@@ -88,7 +88,7 @@ class SpellRegistry:
     def keys(self) -> tuple[str, ...]:
         """Every spell a player can learn, in spells json order."""
         shared = ((k, s.template) for k, s in self._by_key.items())
-        return tuple(k for k, t in shared if not t.monster_only and not t.class_only)
+        return tuple(k for k, t in shared if not t.monster_only)
 
     def hotbar_keys(self, player: Entity) -> tuple[str, ...]:
         book = player.spellbook
