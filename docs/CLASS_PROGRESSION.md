@@ -62,7 +62,7 @@ These came up while designing, and new ideas should follow them too.
 | Decides a fight | 20-30 | Brace 20, Aegis 25, Rampage 30 |
 | Ultimate | 60 | About once per big fight |
 
-The numbers of the Warrior, the Rogue, the Elementalist, the Berserker and the Paladin are **approved**. The other classes follow one at a time.
+The numbers of the Warrior, the Rogue, the Elementalist, the Berserker, the Paladin and the Ranger are **approved**. The other classes follow one at a time.
 
 ## Warrior: the Weapon Master
 
@@ -286,17 +286,35 @@ Damage is in power, like spells (Spark has 5, Firebolt 10). No class ability cos
 
 | Level | A | B |
 |---|---|---|
-| 1 | **Falcon:** blinds an enemy in sight for 2 turns, so it can't shoot, cast or find you. **Disengage:** shoot an enemy next to you at half strength, then leap back up to 3 tiles | |
+| 1 | **Falcon:** blinds an enemy in sight for 3 turns, so it can't shoot, cast or find you. **Disengage:** shoot an enemy next to you at half strength, then leap back up to 3 tiles | |
 | 5 | **Volley:** arrows hit a 3x3 group | **Pinning Shot:** nails an enemy in place for 3 turns |
 | 10 | **Keen Falcon:** your next shot at the falcon's target is a sure crit | **Light Feet:** Disengage also makes you faster for 3 turns |
 | 15 | **Ricochet:** a shot that bounces to 2 more enemies for half damage | **Driving Shot:** throws the enemy back 3 tiles. If it hits a wall or another enemy, it loses its next turn |
 | 20 | **Eagle Eye:** see and shoot 3 tiles farther | **Skirmisher:** after moving, your next shot takes half the time |
 | 25 | **Heartseeker:** one perfect shot for triple damage. It flies through every enemy in a line and always gets the full distance bonus | |
-| 28 | **Arrow Storm:** arrows rain on a 5x5 area for 3 turns | **Barrage:** five fast shots at one enemy, each for half damage |
+| 28 | **Arrow Storm:** arrows rain on a 5x5 area for 3 turns | **Barrage:** five fast shots at one enemy, each for 40% damage |
 | 31 | **Limit Break:** no more "too close". Shots next to you get the full distance bonus | |
 | 34 | **Second Heart:** if Heartseeker kills, you can fire it once more | **Nailed Down:** enemies that survive it are stunned for 2 turns |
 
-- **The falcon is not a pet.** It has no health, can't be attacked and deals no damage. Bosses are blinded for 1 turn.
+100% is one normal shot. The distance bonus comes on top.
+
+| Ability | Recharge | Numbers |
+|---|---|---|
+| Falcon | 15 | Blinds for 3 turns, 2 for bosses |
+| Disengage | 8 | 50% damage, then leap back up to 3 tiles |
+| Volley | 10 | 75% damage to a 3x3 group |
+| Pinning Shot | 12 | 100% damage, pinned for 3 turns, 1 for bosses |
+| Light Feet | - | +5 Speed for 3 turns |
+| Ricochet | 8 | 100% damage, then 50% to 2 more enemies within 3 tiles |
+| Driving Shot | 10 | 100% damage |
+| Heartseeker | 60 | 300% damage, 450% with the full distance bonus |
+| Arrow Storm | 25 | 5x5, 50% damage a turn for 3 turns |
+| Barrage | 25 | 5 shots at 40% damage each |
+
+- **Every ability uses one arrow,** however many shots it fires. Otherwise one Barrage would empty the quiver.
+- **Barrage** was five shots at half damage, which came too close to Heartseeker while recharging much faster.
+- A Shortbow reaches 6 tiles, so it stops at a 30% distance bonus. It shoots almost twice as fast as a Longbow, so that is a fair choice.
+- **The falcon is not a pet.** It has no health, can't be attacked and deals no damage. Bosses are blinded for 2 turns.
 - **Disengage** doesn't also take the "too close" penalty, so it is exactly half.
 - **Driving Shot:** Trolls, Ogres and bosses are too heavy, so they are slowed for 2 turns instead.
 - **Skirmisher** works at most once every 3 turns.
@@ -396,7 +414,7 @@ The style is approved: 11x11 dots, a few flat colours and a dark outline, each d
 
 ## Still to decide
 
-1. **Recharge times** of every new ability, except those of the Warrior, the Rogue, the Elementalist, the Berserker and the Paladin.
+1. **Recharge times** of every new ability, except those of the Warrior, the Rogue, the Elementalist, the Berserker, the Paladin and the Ranger.
 2. **Damage** of every new ability that has no number above.
 3. **The Elementalist and the Ranger:** main attribute, starting gear, Stealth and look. *Proposal:* Intelligence and Dexterity.
 4. **How the player picks:** right at level-up, or later from the character screen.

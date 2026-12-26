@@ -3,6 +3,7 @@
 Features we agreed the game should get, but have not started.
 
 - **Class progression.** New abilities, ultimates and Limit Breaks up to level 40, plus the Elementalist and the Ranger. See [CLASS_PROGRESSION.md](CLASS_PROGRESSION.md).
+- **Quivers and Bolts.** Kemal's idea, for later: add "Quivers" and "Bolts" for bows and crossbows. Not designed yet. Plain and special bolts already exist as crossbow ammunition, so first decide what the new ones are.
 - **Name your hero.** Heroes have no name today. Ask for one when a new run starts.
 - **Your dead hero's weapon comes back.** A monster in a later run can carry the weapon of a hero who died, such as "Steel Axe of Kemal". Needs hero names first, and a record of dead heroes that outlives the save.
 - **Granth's lost belongings.** Four uniques hidden across the main branches. Granth notices when you wear them in the final fight: "Is that my stick?"
