@@ -62,7 +62,7 @@ These came up while designing, and new ideas should follow them too.
 | Decides a fight | 20-30 | Brace 20, Aegis 25, Rampage 30 |
 | Ultimate | 60 | About once per big fight |
 
-The numbers of the Warrior, the Rogue, the Elementalist and the Berserker are **approved**. The other classes follow one at a time.
+The numbers of the Warrior, the Rogue, the Elementalist, the Berserker and the Paladin are **approved**. The other classes follow one at a time.
 
 ## Warrior: the Weapon Master
 
@@ -251,10 +251,24 @@ Damage is in power, like spells (Spark has 5, Firebolt 10). No class ability cos
 | 3 | 40% less | 75% stronger |
 | 4 | 45% less | doubled |
 
+| Ability | Recharge | Numbers |
+|---|---|---|
+| Judgement | 10 | Pulls up to 6 tiles for 50% damage. Trolls, Ogres and bosses move only 2 tiles |
+| Lay on Hands | once per floor | 20% of max health, 40% on Holy Ground |
+| Faithful Shield | - | Renews Holy Ground to its full 8 turns |
+| Chains of Light | 15 | 3 turns, 1 for bosses |
+| Shield of Faith | 20 | 4 turns |
+| Cathedral | 60 | 6 tiles, 8 turns |
+| Vigil | 10 | See the table above |
+| Hammer of Dawn | 15 | 150% damage to everything in a 6-tile line, leaves Holy Ground for 3 turns |
+| Judgement Day | - | Deals the damage you took during Cathedral, up to your max health |
+
+- **Undead and cultists burn twice as hard on every Holy Ground, not three times.** At three times, Chains of Light would kill nearly everything in the Crypts without a single swing. *This changes an ability that is already in the game, and isn't built yet.*
+- **Test first:** Wide Blessing against Faithful Shield. 25 tiles instead of 9 may simply be better.
 - **Lay on Hands** comes back only on a *new* floor, so walking up and down the stairs doesn't refill it.
 - **Crusade:** the moving ground burns for half.
 - **Sanctuary:** the burning stops after 8 turns, and only the protection stays. The recharge starts when you leave. This also counts for Vigil.
-- **Cathedral** burns undead and cultists twice as hard instead of three times, and bosses normally.
+- **Cathedral** burns bosses normally, undead or not.
 - **Unbroken Aegis** only ends by breaking, so Holy Retribution always reaches 2 tiles. The recharge starts when it breaks.
 - **Holy Retribution** can never deal more than your maximum health, Judgement Day included.
 - **The oath** still applies: poison breaks every kind of Holy Ground for that floor, Cathedral too.
@@ -382,7 +396,7 @@ The style is approved: 11x11 dots, a few flat colours and a dark outline, each d
 
 ## Still to decide
 
-1. **Recharge times** of every new ability, except those of the Warrior, the Rogue, the Elementalist and the Berserker.
+1. **Recharge times** of every new ability, except those of the Warrior, the Rogue, the Elementalist, the Berserker and the Paladin.
 2. **Damage** of every new ability that has no number above.
 3. **The Elementalist and the Ranger:** main attribute, starting gear, Stealth and look. *Proposal:* Intelligence and Dexterity.
 4. **How the player picks:** right at level-up, or later from the character screen.
