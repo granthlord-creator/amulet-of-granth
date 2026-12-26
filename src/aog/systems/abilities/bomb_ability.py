@@ -8,7 +8,7 @@ Purpose:
     It helps a fighter and a caster alike, because its effects outlast the blast.
 
 Description:
-    BombAbility aims at a tile and hits every enemy on the 3x3 tiles around it.
+    BombAbility aims at a tile and hits every enemy on the 3x3 tiles around it, up to the walls.
     BrewRules knows which potion is loaded and what it adds to the damage and afterwards.
     A BombExplodedEvent draws the blast and plays its sound.
 """
@@ -27,6 +27,7 @@ from aog.systems.crafts.brew_rules import BrewRules
 from aog.systems.crafts.constants import BOMB_POWER, BOMB_RANGE, BREWS
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
+from aog.world.blast_area import BlastArea
 from aog.world.line_of_fire import LineOfFire
 
 BLAST_RADIUS = 1
@@ -65,10 +66,8 @@ class BombAbility(BaseTargetedAbility):
         return f"{self._content.item(brew).name} inside: {BREWS[brew]}."
 
     @staticmethod
-    def _blast(tile: Point) -> tuple[Point, ...]:
-        x, y = tile
-        reach = range(-BLAST_RADIUS, BLAST_RADIUS + 1)
-        return tuple((x + dx, y + dy) for dy in reach for dx in reach)
+    def _blast(world: World, tile: Point) -> tuple[Point, ...]:
+        return BlastArea.square(world.game_map, tile, BLAST_RADIUS)
 
     def preview(self, world: World, player: Entity, tile: Point) -> TargetPreview:
         start = player.position.point
@@ -79,7 +78,7 @@ class BombAbility(BaseTargetedAbility):
         if max(abs(tile[0] - start[0]), abs(tile[1] - start[1])) > self.max_range:
             return TargetPreview(reason="Too far to throw")
         path = LineOfFire.trace(world.game_map, start, tile, self.max_range)
-        area = self._blast(tile)
+        area = self._blast(world, tile)
         return TargetPreview(LineOfFire.until(path, tile), area, True, color=self.icon_color)
 
     def activate(
@@ -93,7 +92,7 @@ class BombAbility(BaseTargetedAbility):
         color = self._content.item(brew).color if brew else self.icon_color
         events.append(BombExplodedEvent(*tile, BLAST_RADIUS, color))
         world.log("You hurl a bubbling flask!")
-        area = self._blast(tile)
+        area = self._blast(world, tile)
         caught = [m for m in world.monsters() if m.position.point in area]
         for monster in sorted(caught, key=lambda m: m.eid):
             if monster.alive:

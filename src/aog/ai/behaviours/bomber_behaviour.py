@@ -21,6 +21,7 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.bombs.constants import BOMB_COLOR, BOMB_RADIUS, BOMB_TURNS, BOMB_ZONE
 from aog.systems.zones.zone_system import ZoneSystem
+from aog.world.blast_area import BlastArea
 
 
 class BomberBehaviour(BaseBehaviour):
@@ -34,8 +35,7 @@ class BomberBehaviour(BaseBehaviour):
         if not world.spotted(monster):
             return False
         x, y = world.player.position.point
-        reach = range(-BOMB_RADIUS, BOMB_RADIUS + 1)
-        tiles = tuple((x + dx, y + dy) for dx in reach for dy in reach)
+        tiles = BlastArea.square(world.game_map, (x, y), BOMB_RADIUS)
         power = monster.combat.base_attack
         self._zones.create(
             world,

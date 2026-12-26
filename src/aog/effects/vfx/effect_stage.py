@@ -79,6 +79,7 @@ class EffectStage:
         target: Anchor | None = None,
         delay: float = 0.0,
         angle: float = 0.0,
+        bloodless: bool = False,
     ) -> bool:
         """Show the parts of an effect on its caster and its target."""
         sheet = self.book.get(key)
@@ -86,7 +87,7 @@ class EffectStage:
             return False
         for name, anchor in ((CASTER, caster), (TARGET, target)):
             if anchor is not None:
-                self._start(sheet, name, anchor, delay, angle)
+                self._start(sheet, name, anchor, delay, angle, bloodless)
         if caster is not None and target is not None:
             self._join(sheet, "once", {CASTER: caster, TARGET: target}, delay)
         return True
@@ -192,10 +193,18 @@ class EffectStage:
         self.turn = now
 
     def _start(
-        self, sheet: EffectSheet, name: str, anchor: Anchor, delay: float, angle: float
+        self,
+        sheet: EffectSheet,
+        name: str,
+        anchor: Anchor,
+        delay: float,
+        angle: float,
+        bloodless: bool = False,
     ) -> None:
         for track in sheet.of(name):
-            self.tracks.append(self._playing(track, anchor, delay, angle, 1.0))
+            playing = self._playing(track, anchor, delay, angle, 1.0)
+            playing.bloodless = bloodless
+            self.tracks.append(playing)
 
     @staticmethod
     def _playing(

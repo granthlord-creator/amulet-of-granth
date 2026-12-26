@@ -24,6 +24,9 @@ from aog.systems.crafts.constants import HOLY_BURN_PCT, HOLY_COLOR, HOLY_TURNS, 
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.oath_rules import OathRules
 from aog.systems.zones.zone_system import ZoneSystem
+from aog.world.blast_area import BlastArea
+
+HOLY_RADIUS = 1
 
 
 class HolyGroundAbility(BaseAbility):
@@ -56,7 +59,7 @@ class HolyGroundAbility(BaseAbility):
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None
     ) -> int:
         x, y = player.position.point
-        tiles = tuple((x + dx, y + dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1))
+        tiles = BlastArea.square(world.game_map, (x, y), HOLY_RADIUS)
         self._zones.create(
             world,
             player,
@@ -66,6 +69,7 @@ class HolyGroundAbility(BaseAbility):
             events,
             power=self._burn(player),
             color=HOLY_COLOR,
+            data={"x": x, "y": y},
         )
         world.log("The ground beneath you fills with light.")
         return self._stats.move_time(player)

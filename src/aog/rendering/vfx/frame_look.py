@@ -10,7 +10,7 @@ Purpose:
 Description:
     FrameLook is a frozen slotted dataclass that is hashable.
     The turned factory rounds an angle to the nearest of twenty-four directions.
-    Reach is a length in art pixels, and zero means that nothing is cut off.
+    Reach cuts the picture at a length in art pixels, and bloodless leaves out painted wounds.
 """
 
 from __future__ import annotations
@@ -29,6 +29,7 @@ class FrameLook:
     mirrored: bool = False
     tint: Color | None = None
     reach: int = 0
+    bloodless: bool = False
 
     @classmethod
     def turned(cls, angle: float, mirrored: bool = False, reach: int = 0) -> FrameLook:

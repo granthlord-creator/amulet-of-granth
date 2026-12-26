@@ -47,6 +47,7 @@ from aog.rendering.vfx import (
     FallenRenderer,
     FrameBook,
     StageRenderer,
+    WallClipper,
     ZoneArtRenderer,
 )
 from aog.rendering.zone_renderer import ZoneRenderer
@@ -72,10 +73,10 @@ class WorldRenderer:
         self._fog = FogOfWarRenderer()
         self._cover = FogOfWarRenderer(remembered_alpha=0)
         self._zones = ZoneRenderer()
-        frames = FrameBook()
-        self._stage = StageRenderer(frames)
-        self._zone_art = ZoneArtRenderer(frames)
-        self._auras = AuraRenderer(frames)
+        frames, walls = FrameBook(), WallClipper(atlas.tiles)
+        self._stage = StageRenderer(frames, walls)
+        self._zone_art = ZoneArtRenderer(frames, walls)
+        self._auras = AuraRenderer(frames, walls)
         self._fallen = FallenRenderer(atlas)
         self._projectiles = ProjectileRenderer(frames, EffectBook.shared())
         self._threats = ThreatRenderer(stats)
@@ -107,15 +108,15 @@ class WorldRenderer:
             self._fixtures.sconces(
                 screen, scene.fixtures, scene.explored, scene.mood.torch, offset
             )
-        BrazierRenderer.draw(
-            screen, world, scene.explored, offset, clock, scene.lighting.flickers
-        )
         self._items.draw(screen, world, scene.explored, offset, clock)
         stage = scene.stage
         drawn = {z.zid for z in world.zones if self._zone_art.has_art(stage, z)}
         self._zones.draw(screen, world, offset, clock, scene.lighting.lit, drawn)
         self._zone_art.draw(screen, world, stage, offset, clock, GROUND)
         self._stage.draw_ground(screen, stage, world, offset)
+        BrazierRenderer.draw(
+            screen, world, scene.explored, offset, clock, scene.lighting.flickers
+        )
         self._threats.draw(screen, world, offset, clock)
         self._auras.draw(screen, world, stage, visuals, offset, clock, GROUND)
         self._fallen.draw(screen, stage, offset)

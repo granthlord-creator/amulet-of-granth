@@ -35,6 +35,7 @@ class PlayingTrack:
     tint: Color | None = None
     owner: int = -1
     turn: int = 0
+    bloodless: bool = False
 
     @property
     def frame(self) -> int | None:

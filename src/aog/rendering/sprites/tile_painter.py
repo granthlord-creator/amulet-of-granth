@@ -42,8 +42,12 @@ class TilePainter:
 
     def obstacle(self, biome_index: int, variant: int) -> pygame.Surface:
         s = self.floor(biome_index, variant)
-        s.blit(FixturePainter.obstacle(self._biome(biome_index)), (0, 0))
+        s.blit(self.fixture(biome_index), (0, 0))
         return s
+
+    def fixture(self, biome_index: int) -> pygame.Surface:
+        """The pillar, tree or crystal of a biome without the floor under it."""
+        return FixturePainter.obstacle(self._biome(biome_index))
 
     def stairs_down(self, biome_index: int, variant: int) -> pygame.Surface:
         return FixturePainter.stairs(self._biome(biome_index), down=True)

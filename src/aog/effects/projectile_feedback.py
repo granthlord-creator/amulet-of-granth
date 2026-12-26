@@ -27,6 +27,7 @@ from aog.effects.vfx import Anchor
 from aog.effects.vfx.anchor import NOBODY
 from aog.effects.vfx.constants import FLIGHT_LIMIT, FLIGHT_PACE, LINE
 from aog.effects.vfx.flight import Spot
+from aog.effects.vfx.hit_notes import HitNotes
 from aog.events.bomb_exploded_event import BombExplodedEvent
 from aog.events.projectile_impacted_event import ProjectileImpactedEvent
 from aog.events.projectile_launched_event import ProjectileLaunchedEvent
@@ -42,6 +43,10 @@ ZONE_PARTICLES = 4
 BLAST_SHAKE = 0.4
 BOMB = "bomb"
 SPARE_LAUNCHES = 32
+# These sheets show a wound where they land, which is only right when somebody was hurt.
+WOUNDING_ART = frozenset({"goblin_arrow", "orc_chain"})
+# Whether a missile wounds is known only after all events of the action were heard.
+NEXT_FRAME = 0.001
 DRAWN_ZONES = frozenset({HOLY_ZONE, ZONE_EFFECT})
 
 
@@ -88,10 +93,18 @@ class ProjectileFeedback:
         if not c.seen((event.x, event.y)):
             return
         stage.fly(event.pid, key, start, end, travel)
-        stage.later(travel, lambda: self._land(event, key, end, owner))
+        notes = stage.notes
+        stage.later(
+            max(travel, NEXT_FRAME), lambda: self._land(event, key, end, owner, notes)
+        )
 
     def _land(
-        self, event: ProjectileImpactedEvent, key: str, end: Spot, owner: int
+        self,
+        event: ProjectileImpactedEvent,
+        key: str,
+        end: Spot,
+        owner: int,
+        notes: HitNotes,
     ) -> None:
         c = self._c
         shooter = c.anchor(owner) if c.visuals.get(owner) is not None else None
@@ -102,7 +115,8 @@ class ProjectileFeedback:
         c.effects.flash(*end, dimmed(event.color, FLASH_SHARE), 4.0 + burst, 0.4)
         if burst:
             c.impact.at_least_shake(BLAST_SHAKE)
-        c.stage.play(key, shooter, Anchor(*end))
+        clean = key in WOUNDING_ART and not notes.wounded(event.target_eid, owner)
+        c.stage.play(key, shooter, Anchor(*end), bloodless=clean)
 
     def _line(
         self, event: ProjectileImpactedEvent, start: Spot, end: Spot, tiles: float

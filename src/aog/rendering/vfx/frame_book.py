@@ -32,6 +32,8 @@ PLAIN = FrameLook()
 # How bright the four greys of neutral blood are: shine, body, shade and rim.
 GREY_BODY = 160
 SHINE = (255, 250, 240)
+# The four reds that wounds are painted with in the sheets of arrows and chains.
+PAINTED_BLOOD = ((76, 8, 30), (136, 16, 40), (206, 34, 48), (255, 148, 132))
 
 
 class FrameBook:
@@ -55,6 +57,8 @@ class FrameBook:
         if look.reach:
             width, height = image.get_size()
             image = image.subsurface((0, 0, max(1, min(width, look.reach - ox)), height))
+        if look.bloodless:
+            image = self._cleaned(image)
         if look.tint is not None:
             image = self._tinted(image, look.tint)
         if look.mirrored:
@@ -86,6 +90,16 @@ class FrameBook:
         square.blit(image, (half + ox, half + oy))
         turned = pygame.transform.rotate(square, degrees)
         return turned, -turned.get_width() // 2, -turned.get_height() // 2
+
+    @staticmethod
+    def _cleaned(image: pygame.Surface) -> pygame.Surface:
+        """A missile that wounds nobody lands without the blood in its picture."""
+        out = image.copy()
+        for x in range(out.get_width()):
+            for y in range(out.get_height()):
+                if tuple(out.get_at((x, y)))[:3] in PAINTED_BLOOD:
+                    out.set_at((x, y), (0, 0, 0, 0))
+        return out
 
     @staticmethod
     def _tinted(image: pygame.Surface, tint: Color) -> pygame.Surface:

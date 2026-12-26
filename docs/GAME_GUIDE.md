@@ -170,6 +170,7 @@ damage  = power x spell % / 100, then x boosts
 - Spells ignore Defense, never miss once they connect, and can't crit or backstab. All the other boosts apply.
 - They don't trigger lifesteal. Drain spells heal by their own percentage.
 - The same percentage raises damage over time, shields and healing from spells.
+- Walls stop every area: spells, bombs, clouds, Holy Ground and exploding ammo. A blast fills the room it goes off in and flows around pillars, but never reaches through a wall. The aiming marks show exactly which tiles it hits.
 - Ability power: Blood Bolt 8, Bomb 8 plus perks, Blood Harvest 9 plus the blood you owe.
 
 Example: Intelligence 10 at level 1 gives 150%, so Blood Bolt does 8 x 1.5 = **12**.

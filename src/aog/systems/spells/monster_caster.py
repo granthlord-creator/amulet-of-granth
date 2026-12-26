@@ -61,5 +61,5 @@ class MonsterCaster:
         if template.is_projectile:
             return tile in self._targeting.path(world, monster, template, tile)
         if template.shape == "self_area":
-            return monster.position.distance_to(world.player.position) <= template.radius
+            return tile in self._targeting.area(world, monster, template, tile)
         return self._targeting.problem(world, monster, template, tile) is None
