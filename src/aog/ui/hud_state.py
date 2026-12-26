@@ -20,6 +20,7 @@ from dataclasses import dataclass
 from aog.ecs.world import World
 from aog.systems.game_rules import GameRules
 from aog.timeline.future_preview import FuturePreview
+from aog.ui.hotbar_powers import HotbarPowers
 
 
 @dataclass(frozen=True, slots=True)
@@ -34,7 +35,7 @@ class HudState:
     peek_active: bool = False
     banner_text: str = ""
     banner_visible: bool = False
-    hotbar_keys: tuple[str, ...] = ()
+    powers: HotbarPowers = HotbarPowers()
     aiming: str = ""
     aiming_label: str = ""
     aiming_hint: str = ""

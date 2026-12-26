@@ -15,26 +15,28 @@ Description:
 
 from __future__ import annotations
 
-from itertools import combinations
+from itertools import combinations, product
 
 import pygame
 
 from aog.components.spellbook_component import MAX_MEMORIZED
 from aog.effects.status_feedback import status_label
+from aog.input.key_binding import HOTBAR_KEYS
 from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from aog.rendering.font_book import FontBook
 from aog.rendering.pixel_font.glyphs import GLYPHS
 from aog.states.character_select_state import PREVIEW
 from aog.systems.constants import BUFFS
 from aog.ui.character_preview_panel import COLUMNS_TOP, PADDING, POWER_X, TABLE_TOP, TEXT_LINE
-from aog.ui.constants import HOTBAR_TOOLS, HUD_PLATES
+from aog.ui.constants import BOOK_TOOLS, HUD_PLATES, TIME_TOOLS, TOOL_LOOKS
 from aog.ui.hotbar_hints import HotbarHints
 from aog.ui.hotbar_layout import HotbarLayout
+from aog.ui.hotbar_powers import HotbarPowers
 from aog.ui.hud_state import HudState
 from aog.ui.inventory.gear_comparison import GearComparison
 from aog.ui.inventory.inventory_stats_panel import COLUMNS, RIGHT, X
 from aog.ui.item_describer import ItemDescriber
-from aog.ui.power_looks import ABILITY_ICONS, SCHOOL_ICONS, PowerLooks
+from aog.ui.power_looks import CLASS_TINTS, SCHOOL_TINTS, PowerLooks
 from aog.ui.status_chips import BUFF_ICONS, DOTS, StatusChips
 from aog.ui.theme import UiTheme
 from aog.ui.theme.icon_shapes import ICON_SHAPES
@@ -43,11 +45,17 @@ from aog.ui.trait_lines import TraitLines
 
 
 def test_plates_and_hotbar_never_overlap():
-    window, most = pygame.Rect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT), 3 + MAX_MEMORIZED + 1
-    for count in range(most + 1):
-        slots = HotbarLayout.slots(tuple(f"power{i}" for i in range(count)))
-        assert len(slots) == count + len(HOTBAR_TOOLS)
-        labels = [slot.key for slot in slots if slot.key]
+    window, tools = pygame.Rect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT), len(TIME_TOOLS + BOOK_TOOLS)
+    sizes = product(range(HOTBAR_KEYS + 1), range(MAX_MEMORIZED + 1), (False, True))
+    for abilities, spells, spells_first in sizes:
+        powers = HotbarPowers(
+            tuple(f"ability{i}" for i in range(abilities)),
+            tuple(f"spell{i}" for i in range(spells)),
+            spells_first,
+        )
+        slots = HotbarLayout.slots(powers)
+        assert len(slots) == abilities + spells + tools
+        labels = [(slot.key, slot.shifted) for slot in slots]
         assert len(labels) == len(set(labels))
         areas = [*HUD_PLATES, *(slot.rect for slot in slots)]
         assert all(window.contains(area) for area in areas)
@@ -55,12 +63,11 @@ def test_plates_and_hotbar_never_overlap():
 
 
 def test_every_power_has_its_own_look_and_hint(kit):
-    known = set(ICON_SHAPES)
-    for key in kit.rules.abilities.keys:
-        assert key in ABILITY_ICONS and ABILITY_ICONS[key] in known, key
+    assert {icon for icon, _ in TOOL_LOOKS.values()} <= set(ICON_SHAPES)
+    assert set(kit.content.classes) == set(CLASS_TINTS)
     for key, spell in kit.content.spells.items():
-        assert set(PowerLooks.of(kit.rules, key).icons) <= known, key
-        assert set(spell.schools) <= set(SCHOOL_ICONS), key
+        assert set(spell.schools) <= set(SCHOOL_TINTS), key
+        assert len(PowerLooks.tints(kit.rules, key)) == len(spell.schools), key
     for race in kit.content.races:
         world = kit.world(1, "paladin", race)
         hud = HudState(world, kit.rules, 3, 3, False)

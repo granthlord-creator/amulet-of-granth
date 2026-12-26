@@ -35,14 +35,14 @@ class TargetingMode(BasePlayMode):
         aim: AimController,
         camera: Camera,
         hotbar_click: Callable[[tuple[int, int]], bool],
-        use_slot_index: Callable[[int], None],
+        use_number: Callable[[int, bool], None],
         keys: KeyBindings,
     ) -> None:
         self._keys = keys
         self._aim = aim
         self._camera = camera
         self._hotbar_click = hotbar_click
-        self._use_slot_index = use_slot_index
+        self._use_number = use_number
 
     def handle_event(self, event: pygame.event.Event) -> PlayOutcome | None:
         if event.type == pygame.KEYDOWN:
@@ -53,7 +53,7 @@ class TargetingMode(BasePlayMode):
                 self._aim.cancel()
             elif binding is not None and binding.action is InputAction.ABILITY:
                 self._aim.cancel()
-                self._use_slot_index(binding.slot)
+                self._use_number(binding.slot, bool(event.mod & pygame.KMOD_SHIFT))
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:
             self._aim.cancel()
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:

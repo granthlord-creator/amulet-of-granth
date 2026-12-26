@@ -40,6 +40,16 @@ def test_enter_depends_on_the_run_being_over():
     assert keys.map(pygame.K_3, 0, False).slot == 2
 
 
+def test_shift_reaches_the_second_row_of_the_hotbar():
+    keys = KeyMapper()
+    plain, shifted = keys.map(pygame.K_2, 0, False), keys.map(pygame.K_2, pygame.KMOD_LSHIFT, False)
+    assert (plain.slot, plain.shifted) == (1, False)
+    assert (shifted.action, shifted.slot, shifted.shifted) == (InputAction.ABILITY, 1, True)
+    assert keys.map(pygame.K_2, pygame.KMOD_NUM | pygame.KMOD_CAPS, False).shifted is False
+    keys.bindings.rebind("slot_2", pygame.K_x)
+    assert keys.map(pygame.K_x, pygame.KMOD_RSHIFT, False).shifted
+
+
 def test_moved_keys_change_their_meaning_but_fixed_keys_stay():
     keys = KeyMapper()
     keys.bindings.rebind("bag", pygame.K_x)

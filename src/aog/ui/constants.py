@@ -8,7 +8,7 @@ Purpose:
     The hotbar order, its keys and its explanations are defined once too.
 
 Description:
-    HOTBAR_TOOLS and TOOL_LOOKS describe the buttons every hero has, whatever they learn.
+    TIME_TOOLS, BOOK_TOOLS and TOOL_LOOKS describe the buttons every hero has.
     The rectangles are screen positions of the plates around the edge of the map.
     HUD_PLATES is also used to stop clicks on a panel from moving the character.
 """
@@ -20,13 +20,12 @@ import pygame
 from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from aog.ui.theme.constants import SAND, SOURCE_COLORS, TIME
 
-HOTBAR_TOOLS: tuple[tuple[str, str], ...] = (
+TIME_TOOLS: tuple[tuple[str, str], ...] = (
     ("rewind", "rewind"),
     ("peek", "peek"),
     ("rest", "rest"),
-    ("bag", "bag"),
-    ("spells", "spellbook"),
 )
+BOOK_TOOLS: tuple[tuple[str, str], ...] = (("bag", "bag"), ("spells", "spellbook"))
 TOOL_LOOKS: dict[str, tuple[str, tuple[int, int, int]]] = {
     "rewind": ("rewind", TIME),
     "peek": ("eye", TIME),
@@ -41,11 +40,13 @@ HOTBAR_HINTS: dict[str, tuple[str, str]] = {
     "bag": ("Character and bag", "Your gear and where your stats come from."),
     "spells": ("Spellbook", "Choose which spells sit on this bar."),
 }
-HOTBAR_SIZE = 52
-HOTBAR_GAP = 5
+HOTBAR_SIZE = 56
+HOTBAR_GAP = 8
 HOTBAR_MARGIN = 14
-HOTBAR_PER_ROW = 9
-HOTBAR_ROW_STEP = HOTBAR_SIZE + 12
+HOTBAR_ROW_STEP = HOTBAR_SIZE + 14
+TOOL_SIZE = 44
+TOOL_GAP = 12
+TOOL_DROP = 16
 PROMPT_RISE = 46
 
 EDGE = 10

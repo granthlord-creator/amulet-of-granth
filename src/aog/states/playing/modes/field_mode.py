@@ -107,7 +107,7 @@ class FieldMode(BasePlayMode):
     def _on_play_key(self, key: MappedKey) -> None:
         c, action = self._c, key.action
         if action is InputAction.ABILITY:
-            c.use_ability_slot(key.slot)
+            c.use_number(key.slot, key.shifted)
         elif action is InputAction.PICK_UP:
             c.pick_up()
         elif action is InputAction.EXPLORE:

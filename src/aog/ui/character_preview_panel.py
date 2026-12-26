@@ -24,7 +24,6 @@ from aog.core.types import Color
 from aog.ecs.entity import Entity
 from aog.factories.player_factory import PlayerFactory
 from aog.systems.constants import LEVEL_UP_PERKS
-from aog.ui.power_looks import PowerLooks
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import (
     BODY,
@@ -43,7 +42,7 @@ from aog.ui.trait_lines import TraitLines
 
 FIGURE = 96
 TEXT_X = 26 + FIGURE + 14
-POWER_X = TEXT_X + 54
+POWER_X = 62
 PADDING = 26
 LINE = 22
 TEXT_LINE = 20
@@ -93,9 +92,8 @@ class CharacterPreviewPanel:
         self._theme.text.draw(screen, choice.title(content), (x, y), BRASS_LIGHT, 34)
         y += 34
         for number, key in enumerate(rules.abilities.for_player(hero), start=1):
-            look = PowerLooks.of(rules, key)
             self._theme.keys.draw(screen, str(number), (x, y))
-            self._theme.icons.draw(screen, look.icons[0], look.color, (x + 26, y))
+            screen.blit(self._theme.powers.icon(key), (x + 26, y - 1))
             ability = rules.abilities.get(key)
             description = f"{ability.display_name}: {ability.summary}"
             self._theme.text.draw(screen, description, (rect.x + POWER_X, y + 5), BODY)

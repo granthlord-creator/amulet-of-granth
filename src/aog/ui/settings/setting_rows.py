@@ -44,10 +44,11 @@ class SettingRows:
             self._volume("Music", "music", lambda: None, header="Sound"),
             self._volume("Effects", "effects", lambda: self._audio.play(SoundCue.PICKUP)),
             self._volume("Buttons", "buttons", self._sounds.press),
-            self._choice("Animation", "animation", tuple(AnimationSpeed), header="Picture"),
+            self._choice("Animation", "animation", tuple(AnimationSpeed), header="Screen"),
             self._choice("Lighting", "lighting", tuple(LightingMode)),
             self._switch("Screen shake", "screen_shake", "On", "Off"),
             self._switch("Reading text", "large_text", "Large", "Normal"),
+            self._switch("Plain number keys", "spells_first", "Spells", "Abilities"),
         ]
         if in_run:
             rows += [

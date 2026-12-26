@@ -10,7 +10,7 @@ Purpose:
 Description:
     BINDINGS holds one frozen KeyBinding per action, in the order the settings show them.
     The first default key is the main one, and the others are extras such as the numpad.
-    RESERVED_KEYS always keep their meaning, so the player can never lock themselves out.
+    RESERVED_KEYS keep their meaning, and Shift with a hotbar key reaches the second row.
 """
 
 from __future__ import annotations
@@ -20,6 +20,8 @@ from dataclasses import dataclass
 import pygame
 
 from aog.input.input_action import InputAction
+
+HOTBAR_KEYS = 8
 
 
 @dataclass(frozen=True, slots=True)
@@ -65,10 +67,10 @@ BINDINGS: tuple[KeyBinding, ...] = (
             f"slot_{number}",
             f"Hotbar {number}",
             InputAction.ABILITY,
-            (pygame.K_0 + number % 10,),
+            (pygame.K_0 + number,),
             slot=number - 1,
         )
-        for number in range(1, 11)
+        for number in range(1, HOTBAR_KEYS + 1)
     ),
 )
 RESERVED_KEYS = frozenset(

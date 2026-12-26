@@ -10,7 +10,7 @@ Purpose:
 
 Description:
     KeyMapper checks the fixed keys first and then asks the player's KeyBindings.
-    Movement keys carry a direction and ability keys carry a slot number.
+    Movement keys carry a direction, and ability keys a slot number and whether Shift is held.
     It is stateless and runs on the main thread inside event handling.
 """
 
@@ -30,6 +30,7 @@ class MappedKey:
     action: InputAction
     direction: tuple[int, int] = (0, 0)
     slot: int = -1
+    shifted: bool = False
 
 
 class KeyMapper:
@@ -54,4 +55,5 @@ class KeyMapper:
         binding = self.bindings.lookup(key)
         if binding is None:
             return MappedKey(InputAction.NONE)
-        return MappedKey(binding.action, binding.direction, binding.slot)
+        shifted = bool(mod & pygame.KMOD_SHIFT)
+        return MappedKey(binding.action, binding.direction, binding.slot, shifted)

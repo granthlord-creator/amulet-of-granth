@@ -131,7 +131,7 @@ class PlayingView:
             peek_active=controller.peek_active,
             banner_text=session.banner.text,
             banner_visible=session.banner.visible,
-            hotbar_keys=controller.hotbar_keys(),
+            powers=controller.hotbar_powers(),
             aiming=aim.key if aim is not None else "",
             aiming_label=aim.label if aim is not None else "",
             aiming_hint=aim.hint if aim is not None else "",

@@ -356,7 +356,7 @@ needed Intelligence: tier 1 = 8 to 12, tier 2 = 15 to 20, tier 3 = 24 to 30 (eac
 - Cloth has no burden. Example: Plate with Helm, Gauntlets and Greaves is 70. With 15 Strength, 40% is left. Extra Intelligence does not help.
 - A failed cast costs the turn and the mana or blood, but the spell has no cooldown.
 - Blood spells cost a percentage of max health and can't be cast if they would kill you.
-- Read a tome to learn a spell. Eight fit on the hotbar.
+- Read a tome to learn a spell. Eight fit on the hotbar, on Shift and 1 to 8.
 - Two-school spells need a known spell from each school. They are never learned for free: you have to find the tome.
 - Monsters never fail.
 

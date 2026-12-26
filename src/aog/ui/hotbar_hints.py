@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module explains what a button does, what it costs and whether it is ready.
     A greyed button without a reason leaves the player guessing.
-    Abilities, spells, shooting and the time tools all answer in the same form.
+    Abilities, spells and the tools all answer in the same form.
 
 Description:
     HotbarHints reads costs and refusals from the rules and returns tooltip lines.
@@ -17,7 +17,6 @@ from __future__ import annotations
 
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.constants import REGEN_LIMIT_PCT
-from aog.systems.ranged.ranged_system import FIRE_SLOT
 from aog.ui.constants import HOTBAR_HINTS
 from aog.ui.hud_state import HudState
 from aog.ui.theme.constants import BODY, BRASS_LIGHT, LOSS, MANA_TEXT, MUTED
@@ -31,9 +30,6 @@ class HotbarHints:
             return cls._spell(hud, slot_id)
         if hud.rules.abilities.get(slot_id) is not None:
             return cls._ability(hud, slot_id)
-        if slot_id == FIRE_SLOT:
-            label = hud.rules.ranged.fire_label(hud.world.player) or "Shoot"
-            return [(label, BRASS_LIGHT), ("Aim with the mouse, or press Space.", BODY)]
         title, description = HOTBAR_HINTS[slot_id]
         lines: list[Line] = [(title, BRASS_LIGHT), (description, BODY)]
         if slot_id == "rewind" and not hud.can_rewind:

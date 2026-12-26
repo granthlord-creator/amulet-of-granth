@@ -1,17 +1,17 @@
 """
 Classes or Structs:
-    HotbarSlot: Frozen dataclass with the id, key label and rectangle of one button.
-    HotbarLayout: Places the powers and tools of the hotbar on one or two rows.
+    HotbarSlot: Frozen dataclass with the id, key and rectangle of one button.
+    HotbarLayout: Places the powers in the middle and the tools beside the upper panels.
 
 Purpose:
     This module finds room for every hotbar button between the two lower panels.
-    A new hero has a handful of powers, but a spell caster can have twelve.
-    A second row opens only when one row is full, so the map stays visible.
+    Abilities and spells have a row each, so a new power never moves an old one.
+    The time tools stand under the clock and the books under the small map.
 
 Description:
-    HotbarLayout is pure geometry: it turns power keys into HotbarSlot values.
-    Powers fill the upper row first, and the time tools always end the lower row.
-    The first ten powers get number keys, and later ones are reached with the mouse.
+    HotbarLayout is pure geometry: it turns HotbarPowers into HotbarSlot values.
+    The row on the plain number keys is the lower one, close to the player's panels.
+    The upper row uses Shift and opens only when there is something to put in it.
 """
 
 from __future__ import annotations
@@ -22,16 +22,20 @@ import pygame
 
 from aog.rendering.constants import SCREEN_HEIGHT
 from aog.ui.constants import (
+    BOOK_TOOLS,
+    CLOCK_PLATE,
     HOTBAR_CENTER,
     HOTBAR_GAP,
     HOTBAR_MARGIN,
-    HOTBAR_PER_ROW,
     HOTBAR_ROW_STEP,
     HOTBAR_SIZE,
-    HOTBAR_TOOLS,
+    MINIMAP_PLATE,
+    TIME_TOOLS,
+    TOOL_DROP,
+    TOOL_GAP,
+    TOOL_SIZE,
 )
-
-NUMBER_KEYS = 10
+from aog.ui.hotbar_powers import HotbarPowers
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,28 +43,44 @@ class HotbarSlot:
     slot_id: str
     key: str
     rect: pygame.Rect
+    shifted: bool = False
+    tool: bool = False
 
 
 class HotbarLayout:
     @classmethod
-    def slots(cls, powers: tuple[str, ...]) -> tuple[HotbarSlot, ...]:
-        entries = [
-            (key, f"slot_{i + 1}" if i < NUMBER_KEYS else "")
-            for i, key in enumerate(powers)
-        ]
+    def slots(cls, powers: HotbarPowers) -> tuple[HotbarSlot, ...]:
+        """The powers row by row from the top, then the tools."""
         bottom = SCREEN_HEIGHT - HOTBAR_MARGIN - HOTBAR_SIZE
-        if len(entries) + len(HOTBAR_TOOLS) <= HOTBAR_PER_ROW:
-            return cls._row(entries + list(HOTBAR_TOOLS), bottom)
-        upper, lower = entries[:HOTBAR_PER_ROW], entries[HOTBAR_PER_ROW:]
-        return cls._row(upper, bottom - HOTBAR_ROW_STEP) + cls._row(
-            lower + list(HOTBAR_TOOLS), bottom
+        return (
+            *cls._row(powers.back, bottom - HOTBAR_ROW_STEP, shifted=True),
+            *cls._row(powers.front, bottom, shifted=False),
+            *cls._tools(TIME_TOOLS, CLOCK_PLATE),
+            *cls._tools(BOOK_TOOLS, MINIMAP_PLATE),
         )
 
     @staticmethod
-    def _row(entries: list[tuple[str, str]], top: int) -> tuple[HotbarSlot, ...]:
+    def _row(keys: tuple[str, ...], top: int, shifted: bool) -> tuple[HotbarSlot, ...]:
         step = HOTBAR_SIZE + HOTBAR_GAP
-        left = HOTBAR_CENTER - (len(entries) * step - HOTBAR_GAP) // 2
+        left = HOTBAR_CENTER - (len(keys) * step - HOTBAR_GAP) // 2
         return tuple(
-            HotbarSlot(slot_id, key, pygame.Rect(left + i * step, top, HOTBAR_SIZE, HOTBAR_SIZE))
-            for i, (slot_id, key) in enumerate(entries)
+            HotbarSlot(
+                key,
+                f"slot_{i + 1}",
+                pygame.Rect(left + i * step, top, HOTBAR_SIZE, HOTBAR_SIZE),
+                shifted,
+            )
+            for i, key in enumerate(keys)
+        )
+
+    @staticmethod
+    def _tools(tools: tuple[tuple[str, str], ...], plate: pygame.Rect) -> tuple[HotbarSlot, ...]:
+        """A row of small buttons under one of the upper panels."""
+        step, top = TOOL_SIZE + TOOL_GAP, plate.bottom + TOOL_DROP
+        return tuple(
+            HotbarSlot(
+                slot_id, key, pygame.Rect(plate.x + 4 + i * step, top, TOOL_SIZE, TOOL_SIZE),
+                tool=True,
+            )
+            for i, (slot_id, key) in enumerate(tools)
         )

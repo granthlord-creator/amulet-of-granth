@@ -22,14 +22,14 @@ from aog.content.spell_template import SpellTemplate
 from aog.systems.spells.constants import SCHOOL_NAMES
 from aog.ui.hud_state import HudState
 from aog.ui.keywords import ExplainedTooltip
-from aog.ui.power_looks import PowerLooks
 from aog.ui.spellbook.spellbook_layout import PANEL, SpellbookLayout, SpellbookRow
 from aog.ui.theme import UiTheme
 from aog.ui.theme.close_button import CloseButton
-from aog.ui.theme.constants import BODY, BRASS_LIGHT, FAINT, GLASS_LIFT, LOSS, MANA_TEXT, MUTED
+from aog.ui.theme.constants import BODY, BRASS_LIGHT, GLASS_LIFT, LOSS, MANA_TEXT, MUTED
 
 DETAIL_Y = PANEL.bottom - 96
 WRAP = PANEL.w - 60
+NAME_X = 34
 HINT = "Click a spell to put it on the hotbar or take it off."
 EMPTY = "You know no spells yet. Read spell tomes to learn them."
 
@@ -81,21 +81,19 @@ class SpellbookView:
     ) -> None:
         x, y, text = row.rect.x, row.rect.y, self._theme.text
         if row.header:
-            text.draw(screen, row.header, (x + 2, y + 5), BRASS_LIGHT)
+            text.draw(screen, row.header, (x + 2, y + 7), BRASS_LIGHT)
             return
         template = hud.rules.content.spells[row.spell_key]
         if hover:
             screen.fill(GLASS_LIFT, row.rect)
-        look = PowerLooks.of(hud.rules, row.spell_key)
-        icon_color = look.color if ready else FAINT
-        self._theme.icons.draw(screen, look.icons[0], icon_color, (x, y))
-        text.draw(screen, template.name, (x + 26, y + 5), BRASS_LIGHT if ready else BODY)
+        screen.blit(self._theme.powers.icon(row.spell_key, usable=ready), (x, y))
+        text.draw(screen, template.name, (x + NAME_X, y + 7), BRASS_LIGHT if ready else BODY)
         costs, player = hud.rules.spells.costs, hud.world.player
         if template.hp_cost:
             price, color = f"-{costs.blood_cost(player, template)}", LOSS
         else:
             price, color = str(costs.mana_cost(player, template) or ""), MANA_TEXT
-        text.draw(screen, price, (row.rect.right - 4, y + 5), color, right=True)
+        text.draw(screen, price, (row.rect.right - 4, y + 7), color, right=True)
 
     def _details(self, screen: pygame.Surface, hud: HudState, template: SpellTemplate) -> None:
         text, x = self._theme.text, PANEL.x + 30

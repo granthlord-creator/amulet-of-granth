@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **A new hotbar.** Abilities are on 1 to 8 and spells on Shift and 1 to 8, in a row of their own. Learning something no longer moves the other keys.
+- **Every ability and spell has its own picture,** on the hotbar, in the spellbook and on the character screen.
+- Rewind, Peek and Rest are now under the clock, and the bag and spellbook under the minimap.
+- The Shoot button is gone. Space aims your bow, or click a distant enemy.
+- A new setting puts spells on the plain number keys.
+
 ## Version 0.25 (26 December 2026)
 
 ### New

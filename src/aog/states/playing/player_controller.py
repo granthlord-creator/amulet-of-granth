@@ -34,8 +34,8 @@ from aog.states.playing.target_request import TargetRequest
 from aog.states.playing.travel_planner import TravelPlanner
 from aog.systems.crafts.brew_rules import BOMB_KEY
 from aog.systems.game_rules import GameRules
-from aog.systems.ranged.ranged_system import FIRE_SLOT
 from aog.ui.brew_picker_panel import BrewOption, BrewPickerPanel
+from aog.ui.hotbar_powers import HotbarPowers
 
 
 class PlayerController:
@@ -94,24 +94,24 @@ class PlayerController:
         elif self.act(RestCommand()):
             self.autopilot.path.clear()
 
-    def hotbar_keys(self) -> tuple[str, ...]:
-        """Numbered hotbar slots: abilities, then memorized spells, then the fire slot."""
+    def hotbar_powers(self) -> HotbarPowers:
+        """The abilities and memorized spells, in the rows the player's settings ask for."""
         rules, player = self.rules, self.world.player
-        fire = (FIRE_SLOT,) if rules.ranged.fire_label(player) is not None else ()
-        return rules.abilities.for_player(player) + rules.spells.hotbar_keys(player) + fire
+        return HotbarPowers(
+            rules.abilities.for_player(player),
+            rules.spells.hotbar_keys(player),
+            self.session.settings.spells_first,
+        )
 
-    def use_ability_slot(self, index: int) -> None:
-        keys = self.hotbar_keys()
-        if 0 <= index < len(keys):
-            self.use_slot(keys[index])
+    def use_number(self, number: int, shifted: bool) -> None:
+        """Use the power on a number key, counted from zero."""
+        power = self.hotbar_powers().at(number, shifted)
+        if power is not None:
+            self.use_slot(power)
 
     def use_slot(self, slot_id: str) -> None:
         abilities = self.rules.abilities
-        if slot_id == FIRE_SLOT:
-            self.inventory_open = False
-            self.release_keys()
-            self.aim.begin_fire()
-        elif self.rules.spells.get(slot_id) is not None:
+        if self.rules.spells.get(slot_id) is not None:
             self.inventory_open = False
             self.release_keys()
             self.aim.begin_spell(slot_id)

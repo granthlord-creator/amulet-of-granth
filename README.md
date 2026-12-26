@@ -25,18 +25,19 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 | **Auto-explore** (stops when it spots an enemy or reaches an item; skips items you dropped and known bad potions and scrolls) | O | |
 | Wait a turn | . or numpad 5 | Click yourself |
 | Pick up the item you're standing on | G | Click yourself |
-| Character sheet and bag | I | Click the bag on the hotbar |
+| Character sheet and bag | I | Click the bag under the minimap |
 | Read a scroll or drink a potion | Open the bag (I) | Double-click or right-click it |
 | Take the stairs (up or down) | Enter (walks to the stairs down first, once you've seen them) | Click the stairs while standing on them |
 | Travel across the floor | V opens the large map | Click a spot on the minimap or the large map |
 | Name the items on the floor | Hold Alt | Point at one to see what it does |
 | Sort the bag | | Click Sort in the bag |
 | Abilities of your class | 1, 2, 3 | Click the hotbar |
-| Spells and shooting | 4 to 0 (the number on the button) | Click the hotbar |
+| Spells | Shift and 1 to 8 (Settings can swap them with the abilities) | Click the hotbar |
+| Shoot a bow or crossbow | Space | Click a distant enemy |
 | Aim a spell or shot | Space for the nearest target, Esc to cancel | Click the target, right-click to cancel |
-| Spellbook (choose the spells on the hotbar) | M | Click the book on the hotbar |
-| **Rewind time** one turn (hold to keep going) | R | Click the hotbar |
-| **Peek** into the future | Hold Tab | Click the hotbar to toggle |
+| Spellbook (choose the spells on the hotbar) | M | Click the book under the minimap |
+| **Rewind time** one turn (hold to keep going) | R | Click the button under the clock |
+| **Peek** into the future | Hold Tab | Click the button under the clock to toggle |
 | Save | Ctrl+S | |
 | Help | F1 | |
 | Pause menu (settings, help, save and leave) | Esc | |
@@ -55,7 +56,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Scrolls and potions.** You don't know what a scroll or potion does until you try it: each run they have random labels and colours ("Scroll labelled ZELGO MER", "Murky Potion"). Once you use one, you know that kind for the rest of the run. A Scroll of Identify tells you what one item is without using it. Some potions are bad for you! Scrolls: Enchant Weapon, Enchant Armor, Enchantment (gives your weapon Fire, Frost, Venom or Storm), Noise, Fog, Fear, Poison, Acquirement, Identify, Teleportation and Blink. Potions: Healing, Purity, Haste, Might, Stoneskin, Fortitude, Poison and Sloth.
 
-**Spells.** Read a tome to learn its spell. Most spells cost mana (the blue bar), blood spells cost health, a Blood Warlock pays for everything in health, and the price stands under each hotbar icon. Each spell needs some Intelligence (8 to 12 for tier 1, 15 to 20 for tier 2, 24 to 30 for tier 3): below that you can still try, but every missing point adds a chance that the spell fizzles and wastes the turn. Heavy armour and shields add to it as well, leather a little, and Strength makes up for the weight. You can know many spells and keep 8 on the hotbar.
+**Spells.** Read a tome to learn its spell. Most spells cost mana (the blue bar), blood spells cost health, a Blood Warlock pays for everything in health, and the price stands on each hotbar icon. Each spell needs some Intelligence (8 to 12 for tier 1, 15 to 20 for tier 2, 24 to 30 for tier 3): below that you can still try, but every missing point adds a chance that the spell fizzles and wastes the turn. Heavy armour and shields add to it as well, leather a little, and Strength makes up for the weight. You can know many spells and keep 8 on the hotbar.
 
 **Bows and crossbows.** Wear one with arrows or bolts in the Ammo slot, then press Space to aim and again to shoot the nearest enemy.
 

@@ -25,7 +25,7 @@ from aog.settings.pickup_group import PickupGroup
 
 MAX_VOLUME = 10
 VOLUMES = ("music", "effects", "buttons")
-SWITCHES = ("screen_shake", "large_text")
+SWITCHES = ("screen_shake", "large_text", "spells_first")
 
 
 @dataclass(slots=True)
@@ -37,6 +37,7 @@ class GameSettings:
     lighting: LightingMode = LightingMode.FULL
     screen_shake: bool = True
     large_text: bool = False
+    spells_first: bool = False
     pickup: set[PickupGroup] = field(default_factory=set)
     keys: KeyBindings = field(default_factory=KeyBindings)
 

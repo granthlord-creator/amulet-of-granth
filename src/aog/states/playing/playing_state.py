@@ -197,7 +197,7 @@ class PlayingState(BaseGameState):
             self.controller.aim,
             self.session.camera,
             self.click_hotbar,
-            self.controller.use_ability_slot,
+            self.controller.use_number,
             settings.keys,
         )
         self._screens = ScreenSounds(

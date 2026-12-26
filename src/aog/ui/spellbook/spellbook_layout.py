@@ -23,10 +23,10 @@ import pygame
 from aog.content.spell_template import SpellTemplate
 from aog.systems.spells.constants import SCHOOL_NAMES, SCHOOL_ORDER
 
-PANEL = pygame.Rect(90, 40, 1100, 600)
+PANEL = pygame.Rect(90, 14, 1100, 692)
 COLUMNS = 4
-ROW_H = 22
-TOP = 92
+ROW_H = 26
+TOP = 66
 ROWS_PER_COLUMN = 20
 DUO_GROUP = "Duo"
 

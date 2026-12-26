@@ -23,6 +23,7 @@ from aog.ui.theme.constants import BRASS_DARK, INK, OUTLINE, PARCHMENT, PARCHMEN
 from aog.ui.theme.key_labels import KeyLabels
 
 CAP_HEIGHT = 24
+SHIFT_MARK = "\u21e7"
 PADDING = 6
 
 
@@ -35,11 +36,18 @@ class KeyCapPainter:
         """The key of a named action; any other text is printed as it is."""
         return KeyLabels.of(self.bindings.main(name)) if self.bindings.has(name) else name
 
-    def width(self, label: str) -> int:
-        return max(CAP_HEIGHT - UNIT, self._text.fonts.width(self.label(label), 22) + PADDING * 2)
+    def width(self, label: str, shifted: bool = False) -> int:
+        text = self._printed(label, shifted)
+        return max(CAP_HEIGHT - UNIT, self._text.fonts.width(text, 22) + PADDING * 2)
 
-    def draw(self, screen: pygame.Surface, label: str, pos: tuple[int, int]) -> int:
-        width = self.width(label)
+    def _printed(self, label: str, shifted: bool) -> str:
+        """The text on the cap; an arrow in front means that Shift is held as well."""
+        return (SHIFT_MARK if shifted else "") + self.label(label)
+
+    def draw(
+        self, screen: pygame.Surface, label: str, pos: tuple[int, int], shifted: bool = False
+    ) -> int:
+        width = self.width(label, shifted)
         cap = pygame.Rect(*pos, width, CAP_HEIGHT)
         pygame.draw.rect(screen, OUTLINE, cap.inflate(0, -UNIT * 2))
         pygame.draw.rect(screen, OUTLINE, cap.inflate(-UNIT * 2, 0))
@@ -49,7 +57,6 @@ class KeyCapPainter:
         pygame.draw.rect(
             screen, PARCHMENT, (inner.x + UNIT, inner.y, inner.w - UNIT * 2, inner.h - UNIT * 2)
         )
-        self._text.draw(
-            screen, self.label(label), (cap.centerx, cap.y + 4), INK, 22, center=True, shadow=False
-        )
+        printed, place = self._printed(label, shifted), (cap.centerx, cap.y + 4)
+        self._text.draw(screen, printed, place, INK, 22, center=True, shadow=False)
         return width

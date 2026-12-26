@@ -1,6 +1,6 @@
 # Class progression
 
-How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **Nothing here is built yet.**
+How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar and the icons are built. The new abilities are not.**
 
 What each class can do at level 1 is in [CLASS_DESIGN.md](CLASS_DESIGN.md). This file adds what comes after, plus two new classes: the Elementalist and the Ranger.
 
@@ -284,21 +284,23 @@ These came up while designing, and new ideas should follow them too.
 
 ## The hotbar
 
-***Proposal*, shown to Kemal as a working mock-up. Not approved yet.** Today's bar numbers its buttons in order, so learning an ability would move every spell to another key. It also has only 10 keys, while a Warrior can reach 8 abilities next to 8 spells.
+**Approved and built.** The old bar numbered its buttons in order, so learning an ability would move every spell to another key. It also had only 10 keys, while a Warrior can reach 8 abilities next to 8 spells.
 
 | Row | Holds | Keys |
 |---|---|---|
 | Bottom | Class abilities | 1 to 8 |
 | Above it | Spells, only once you know one | Shift+1 to 8 |
 
-- Every ability has a fixed place. Slots that are still locked show their level.
-- The ultimate has a gold frame. An upgraded ability gets a small gold mark instead of a new slot.
+- A new spell never moves an ability, and a new ability never moves a spell.
+- *Comes with the new abilities:* every ability has a fixed place, and slots that are still locked show their level.
+- *Comes with the new abilities:* the ultimate has a gold frame. An upgraded ability gets a small gold mark instead of a new slot.
 - Rewind, Peek and Rest move next to the clock, Bag and Spellbook under the minimap. Shooting leaves the bar, because Space already does it.
-- A setting swaps the rows, so an Elementalist can have spells on the plain numbers.
+- A setting (Plain number keys) swaps the rows, so an Elementalist can have spells on the plain numbers.
+- The key caps show Shift as an arrow.
 
 ## The icons
 
-The style is approved: 11x11 dots, a few flat colours and a dark outline, each dot 4 pixels wide. Every ability and spell gets its own picture, and no two may look alike by shape. They are drawn from scratch, so they need no licence or credit.
+The style is approved: 11x11 dots, a few flat colours and a dark outline, each dot 4 pixels wide. Every ability and spell gets its own picture, and no two may look alike by shape. They are drawn from scratch, so they need no licence or credit. All of them, also those of abilities that don't exist yet, are in `src/aog/data/power_icons.json`.
 
 ## Still to decide
 

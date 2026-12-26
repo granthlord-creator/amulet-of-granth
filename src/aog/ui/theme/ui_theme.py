@@ -26,6 +26,7 @@ from aog.ui.theme.heading_painter import HeadingPainter
 from aog.ui.theme.hourglass_painter import HourglassPainter
 from aog.ui.theme.icon_painter import IconPainter
 from aog.ui.theme.key_cap_painter import KeyCapPainter
+from aog.ui.theme.power_icon_painter import PowerIconPainter
 from aog.ui.theme.sand_backdrop import SandBackdrop
 
 
@@ -36,6 +37,7 @@ class UiTheme:
     hourglass: HourglassPainter
     clock: ClockPainter
     icons: IconPainter
+    powers: PowerIconPainter
     headings: HeadingPainter
     keys: KeyCapPainter
     backdrop: SandBackdrop
@@ -50,6 +52,7 @@ class UiTheme:
             hourglass=HourglassPainter(),
             clock=ClockPainter(),
             icons=IconPainter(),
+            powers=PowerIconPainter(),
             headings=HeadingPainter(fonts),
             keys=KeyCapPainter(text),
             backdrop=SandBackdrop(),
