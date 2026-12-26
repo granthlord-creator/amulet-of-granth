@@ -62,7 +62,7 @@ These came up while designing, and new ideas should follow them too.
 | Decides a fight | 20-30 | Brace 20, Aegis 25, Rampage 30 |
 | Ultimate | 60 | About once per big fight |
 
-The numbers of the Warrior, the Rogue, the Elementalist, the Berserker, the Paladin, the Ranger and the Monk are **approved**. The other classes follow one at a time.
+The numbers of the Warrior, the Rogue, the Elementalist, the Berserker, the Paladin, the Ranger, the Monk and the Alchemist are **approved**. The Blood Warlock is next.
 
 ## Warrior: the Weapon Master
 
@@ -377,6 +377,23 @@ Damage is in power, like spells (Spark has 5, Firebolt 10). No class ability cos
 | 31 | **Limit Break:** mix *two* potions into one bomb | |
 | 34 | **Fallout:** the area of Magnum Opus keeps burning for 4 turns | **Breathe It In:** if Magnum Opus carries Might, Haste or Stoneskin, you get that effect as well |
 
+Bombs and flasks are in power, like spells. A normal Bomb has 8 and recharges in 10 turns.
+
+| Ability | Recharge | Numbers |
+|---|---|---|
+| Tar Flask | 12 | 3x3, up to 7 tiles away, 5 turns. On fire: 3 power a turn for 3 turns |
+| Mutagen | 25 | 8 turns. +5% melee damage per Intelligence, and extra health worth 20% of your max |
+| Acid Flask | 15 | 3x3, up to 7 tiles away, 4 turns. 3 power a turn and half Defense |
+| Field Brew | once per floor | Pick 1 of 3 |
+| Toxic Clouds | - | 3 turns |
+| Magnum Opus | 60 | 7x7, 24 power |
+| Carpet of Flasks | 25 | Three 3x3 blasts side by side, 8 power. Each enemy is hit once |
+| Midas Touch | 20 | An enemy next to you below 25% health |
+| Fallout | - | 4 power a turn for 4 turns |
+
+- **No brewed Fortitude:** Distill and Field Brew can never make a Potion of Fortitude, because its +1 Vitality is permanent.
+- **Toxic Clouds** only renews a potion's effect on enemies inside. It never adds a second dose, because poison on enemies adds up without a limit.
+- **Carpet of Flasks** counts as one bomb for a poured potion.
 - **Field Brew** comes back only on a new floor. **Midas Touch** leaves a potion once per floor, and doesn't work on bosses or Champions.
 - **Long Brew:** Haste lasts twice as long instead of three times.
 - After being turned to stone, an enemy is immune to it for 4 turns. Bosses are only slowed.
@@ -430,7 +447,7 @@ The style is approved: 11x11 dots, a few flat colours and a dark outline, each d
 
 ## Still to decide
 
-1. **Recharge times** of every new ability, except those of the Warrior, the Rogue, the Elementalist, the Berserker, the Paladin, the Ranger and the Monk.
+1. **Recharge times** of every new ability, except those of the Warrior, the Rogue, the Elementalist, the Berserker, the Paladin, the Ranger, the Monk and the Alchemist.
 2. **Damage** of every new ability that has no number above.
 3. **The Elementalist and the Ranger:** main attribute, starting gear, Stealth and look. *Proposal:* Intelligence and Dexterity.
 4. **How the player picks:** right at level-up, or later from the character screen.
