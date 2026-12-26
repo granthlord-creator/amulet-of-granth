@@ -26,8 +26,10 @@ from aog.rendering.sprites.contact_shadow_painter import ContactShadowPainter
 from aog.rendering.sprites.floor_painter import FloorPainter
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 from aog.world.game_map import GameMap
+from aog.world.prop_type import PropType
 from aog.world.tile_type import TileType
 
+STANDING = (TileType.OBSTACLE, TileType.FURNITURE)
 Painter = Callable[[int, Any], pygame.Surface]
 
 
@@ -53,6 +55,7 @@ class MapSurfaceBuilder:
                 kind, variant = int(game_map.tiles[x, y]), int(game_map.variant[x, y])
                 self._blit_decor(surface, cache, int(game_map.decor[x, y]), kind, variant, x, y)
         self._shadows.paint(surface, game_map.tiles)
+        self._paint_props(surface, game_map)
         return surface
 
     def _tile(
@@ -71,13 +74,24 @@ class MapSurfaceBuilder:
             is_open = self._is_open
             opened = "".join(s for s, dx, dy in sides if is_open(game_map, x + dx, y + dy))
             return tiles.wall_top, biome, opened
-        if kind == TileType.OBSTACLE:
+        if kind == TileType.OBSTACLE and not game_map.prop[x, y]:
             return tiles.obstacle, biome, FloorPainter.pick(x, y)
         if kind == TileType.STAIRS_DOWN:
             return tiles.stairs_down, biome, 0
         if kind == TileType.STAIRS_UP:
             return tiles.stairs_up, biome, 0
         return tiles.floor, biome, FloorPainter.pick(x, y)
+
+    def _paint_props(self, surface: pygame.Surface, game_map: GameMap) -> None:
+        """Furniture stands on the finished floor; coffins that open are drawn every frame."""
+        props, stairs = self._atlas.props, game_map.stairs_down
+        for y, x in np.argwhere(game_map.prop.T > 0).tolist():
+            kind = int(game_map.prop[x, y])
+            if game_map.tiles[x, y] not in STANDING or kind == PropType.COFFIN:
+                continue
+            turned = kind == PropType.PEW_MOURNER and stairs is not None and stairs[0] < x
+            art = props.prop(kind, turned)
+            surface.blit(art, props.corner(art, x * TILE, y * TILE))
 
     @staticmethod
     def _is_open(game_map: GameMap, x: int, y: int) -> bool:

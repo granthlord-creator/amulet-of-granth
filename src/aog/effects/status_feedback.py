@@ -32,6 +32,7 @@ from aog.rendering.constants import CYAN, GOLD, GREEN, GREY, PURPLE, RED, WHITE
 from aog.systems.constants import BUFFS
 
 AFTER_BLOW = 0.3
+CALLS = {"bark": ("GRRR...", "WOOF!"), "howl": ("GRRR...", "AWOOO!")}
 TICK_COLORS = {"poison": POISON_COLOR, "thorns": THORNS_COLOR, "blood": BLEED_COLOR}
 TICK_COLORS |= {"holy": GOLD, "blade_poison": POISON_COLOR, "venom": POISON_COLOR}
 STATUS_LABELS = {
@@ -64,6 +65,7 @@ STATUS_LABELS = {
     "collapsed": ("FALLS APART!", GREY),
     "risen": ("RISES AGAIN!", RED),
     "drumming": ("DRUMS!", GOLD),
+    "bell_raised": ("RAISES ITS BELL!", GOLD),
     "stolen": ("STOLEN!", RED),
     "sand_stolen": ("SAND STOLEN!", GOLD),
     "sheltered": ("SHELTERED", CYAN),
@@ -143,11 +145,16 @@ class StatusFeedback:
 
     def on_calling(self, event: MonsterCallingEvent) -> None:
         cx, cy = self._c.center(event.eid)
-        self._c.effects.text(cx, cy - 36, "GRRR...", GOLD, 24, 1.0)
+        self._c.effects.text(cx, cy - 36, CALLS[self._voice(event.eid)][0], GOLD, 24, 1.0)
 
     def on_called(self, event: MonsterCalledEvent) -> None:
         cx, cy = self._c.center(event.eid)
-        self._c.effects.text(cx, cy - 36, "WOOF!", RED, 34, 1.0)
+        self._c.effects.text(cx, cy - 36, CALLS[self._voice(event.eid)][1], RED, 34, 1.0)
+
+    def _voice(self, eid: int) -> str:
+        monster = self._c.entity(eid).monster
+        assert monster is not None
+        return self._c.source.world.content.monsters[monster.kind].call
 
     def on_spoke(self, event: MonsterSpokeEvent) -> None:
         cx, cy = self._c.center(event.eid)

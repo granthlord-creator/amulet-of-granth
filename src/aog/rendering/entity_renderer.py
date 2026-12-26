@@ -97,7 +97,7 @@ class EntityRenderer:
         for eid, visual in visuals.by_depth():
             entity = world.entity(eid)
             is_hero = entity.is_player and not entity.is_echo
-            if not is_hero and not world.visible[entity.position.x, entity.position.y]:
+            if not is_hero and not world.spotted(entity):
                 continue
             sprite, white = self.sprites_for(world, entity, visual.pose)
             px, py = self._foot(entity, visual, offset, clock)
@@ -128,7 +128,7 @@ class EntityRenderer:
             entity = world.entity(eid)
             if entity.is_player and not entity.is_echo:
                 continue
-            if not world.visible[entity.position.x, entity.position.y]:
+            if not world.spotted(entity):
                 continue
             max_hp = self._stats.max_hp(entity)
             if entity.health.hp < max_hp and not BossRules.is_boss(entity):

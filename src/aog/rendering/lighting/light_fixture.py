@@ -28,6 +28,11 @@ class FixtureKind(Enum):
     STAIRS_DOWN = "stairs_down"
     STAIRS_UP = "stairs_up"
     CRYSTAL = "crystal"
+    WINDOW = "window"
+    CANDLES = "candles"
+
+
+ON_WALLS = frozenset({FixtureKind.TORCH, FixtureKind.WINDOW})
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,7 +44,7 @@ class LightFixture:
     @property
     def lit_from(self) -> Point:
         """The tile whose surroundings the light can reach."""
-        return (self.x, self.y + 1) if self.kind is FixtureKind.TORCH else (self.x, self.y)
+        return (self.x, self.y + 1) if self.kind in ON_WALLS else (self.x, self.y)
 
     @property
     def phase(self) -> float:

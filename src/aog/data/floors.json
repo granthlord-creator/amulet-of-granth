@@ -1,4 +1,5 @@
 {
+  "branches": {"dungeon": "Dungeon", "ashen": "Ashen Halls", "crypts": "Crypts"},
   "floors": [
     {"biome": "dungeon", "size": 8, "gear": [100], "monsters": [{"key": "rat", "weight": 4}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}, {"key": "cave_bat", "weight": 2}]},
     {"biome": "dungeon", "size": 9, "gear": [100], "monsters": [{"key": "rat", "weight": 4}, {"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}, {"key": "cave_bat", "weight": 2}, {"key": "slime", "weight": 2}]},
@@ -14,7 +15,17 @@
     {"biome": "dungeon", "size": 25, "gear": [0, 92, 8], "monsters": [{"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "goblin_bomber", "weight": 1}, {"key": "goblin_shaman", "weight": 1}, {"key": "slime", "weight": 1}, {"key": "bog_witch", "weight": 1}, {"key": "cave_bat", "weight": 1}, {"key": "skeleton", "weight": 4}, {"key": "orc", "weight": 4}, {"key": "orc_chainman", "weight": 2}, {"key": "orc_reaver", "weight": 3}, {"key": "bone_knight", "weight": 2}]},
     {"biome": "dungeon", "size": 26, "gear": [0, 86, 14], "monsters": [{"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "goblin_bomber", "weight": 1}, {"key": "goblin_shaman", "weight": 1}, {"key": "slime", "weight": 1}, {"key": "bog_witch", "weight": 1}, {"key": "cave_bat", "weight": 1}, {"key": "skeleton", "weight": 3}, {"key": "orc", "weight": 4}, {"key": "orc_chainman", "weight": 2}, {"key": "orc_reaver", "weight": 3}, {"key": "bone_knight", "weight": 3}, {"key": "ogre", "weight": 1}]},
     {"biome": "dungeon", "size": 29, "gear": [0, 80, 20], "monsters": [{"key": "goblin", "weight": 4}, {"key": "goblin_archer", "weight": 2}, {"key": "goblin_shieldbearer", "weight": 1}, {"key": "goblin_bomber", "weight": 1}, {"key": "goblin_shaman", "weight": 1}, {"key": "slime", "weight": 1}, {"key": "bog_witch", "weight": 1}, {"key": "cave_bat", "weight": 1}, {"key": "skeleton", "weight": 3}, {"key": "orc", "weight": 4}, {"key": "orc_chainman", "weight": 2}, {"key": "orc_reaver", "weight": 3}, {"key": "bone_knight", "weight": 3}, {"key": "ogre", "weight": 1}]},
-    {"biome": "dungeon", "size": 1, "layout": "throne_hall", "boss": "grumhold", "gear": [0, 80, 20], "monsters": []}
+    {"biome": "dungeon", "size": 1, "layout": "throne_hall", "boss": "grumhold", "gear": [0, 80, 20], "monsters": []},
+    {"biome": "crypt_tombs", "size": 20, "gear": [0, 60, 40], "monsters": [{"key": "skeleton", "weight": 12}, {"key": "bone_knight", "weight": 4}, {"key": "skeleton_archer", "weight": 8}, {"key": "bone_priest", "weight": 2}, {"key": "ghoul", "weight": 6}]},
+    {"biome": "crypt_tombs", "size": 21, "gear": [0, 52, 48], "monsters": [{"key": "skeleton", "weight": 12}, {"key": "bone_knight", "weight": 4}, {"key": "skeleton_archer", "weight": 8}, {"key": "bone_priest", "weight": 2}, {"key": "ghoul", "weight": 6}]},
+    {"biome": "crypt_tombs", "size": 22, "gear": [0, 45, 55], "monsters": [{"key": "skeleton", "weight": 12}, {"key": "bone_knight", "weight": 4}, {"key": "skeleton_archer", "weight": 8}, {"key": "bone_priest", "weight": 2}, {"key": "ghoul", "weight": 6}]},
+    {"biome": "crypt_chapels", "size": 23, "gear": [0, 38, 62], "monsters": [{"key": "skeleton", "weight": 10}, {"key": "bone_knight", "weight": 6}, {"key": "skeleton_archer", "weight": 8}, {"key": "bone_priest", "weight": 2}, {"key": "ghoul", "weight": 6}, {"key": "frost_wraith", "weight": 4}]},
+    {"biome": "crypt_chapels", "size": 24, "gear": [0, 30, 70], "monsters": [{"key": "skeleton", "weight": 10}, {"key": "bone_knight", "weight": 6}, {"key": "skeleton_archer", "weight": 8}, {"key": "bone_priest", "weight": 2}, {"key": "ghoul", "weight": 6}, {"key": "frost_wraith", "weight": 4}]},
+    {"biome": "crypt_chapels", "size": 25, "gear": [0, 22, 78], "monsters": [{"key": "skeleton", "weight": 10}, {"key": "bone_knight", "weight": 6}, {"key": "skeleton_archer", "weight": 8}, {"key": "bone_priest", "weight": 2}, {"key": "ghoul", "weight": 6}, {"key": "frost_wraith", "weight": 4}]},
+    {"biome": "crypt_royal", "size": 26, "gear": [0, 15, 85], "monsters": [{"key": "skeleton", "weight": 8}, {"key": "bone_knight", "weight": 6}, {"key": "skeleton_archer", "weight": 8}, {"key": "bone_priest", "weight": 2}, {"key": "ghoul", "weight": 6}, {"key": "frost_wraith", "weight": 6}, {"key": "crypt_guardian", "weight": 4}]},
+    {"biome": "crypt_royal", "size": 27, "gear": [0, 8, 92], "monsters": [{"key": "skeleton", "weight": 8}, {"key": "bone_knight", "weight": 6}, {"key": "skeleton_archer", "weight": 8}, {"key": "bone_priest", "weight": 2}, {"key": "ghoul", "weight": 6}, {"key": "frost_wraith", "weight": 6}, {"key": "crypt_guardian", "weight": 4}]},
+    {"biome": "crypt_royal", "size": 28, "gear": [0, 0, 100], "monsters": [{"key": "skeleton", "weight": 8}, {"key": "bone_knight", "weight": 6}, {"key": "skeleton_archer", "weight": 8}, {"key": "bone_priest", "weight": 2}, {"key": "ghoul", "weight": 6}, {"key": "frost_wraith", "weight": 6}, {"key": "crypt_guardian", "weight": 4}]},
+    {"biome": "crypt_hall", "size": 8, "layout": "queens_hall", "guards": ["bone_priest", "bone_knight", "skeleton_archer", "skeleton_archer", "crypt_guardian", "crypt_guardian", "skeleton", "skeleton"], "gear": [0, 0, 100], "monsters": []}
   ],
   "specials": {
     "draws": 4,
@@ -31,7 +42,15 @@
       {"key": "goblin_mob", "weight": 1, "common_floor": 8, "first_floor": 5, "deep_key": "goblin_mob_large"},
       {"key": "orc_warband", "weight": 1, "common_floor": 7, "first_floor": 5, "deep_key": "orc_warband_large"},
       {"key": "hunter_pack", "weight": 0.8, "common_floor": 9, "first_floor": 5},
-      {"key": "troll", "weight": 1.3, "common_floor": 12, "first_floor": 5}
+      {"key": "troll", "weight": 1.3, "common_floor": 12, "first_floor": 5},
+      {"key": "funeral", "weight": 3, "common_floor": 16, "first_floor": 16, "branch": "crypts"},
+      {"key": "skeleton_band", "weight": 2.5, "common_floor": 16, "first_floor": 16, "branch": "crypts"},
+      {"key": "grave_robber", "weight": 1.2, "common_floor": 16, "first_floor": 16, "branch": "crypts"},
+      {"key": "bone_guard", "weight": 1.5, "common_floor": 17, "first_floor": 16, "branch": "crypts"},
+      {"key": "undead_wolf_pack", "weight": 2.5, "common_floor": 19, "first_floor": 18, "branch": "crypts"},
+      {"key": "guard_post", "weight": 2.5, "common_floor": 22, "first_floor": 21, "branch": "crypts"},
+      {"key": "orc_warband", "weight": 0.5, "common_floor": 16, "first_floor": 16, "branch": "crypts"},
+      {"key": "troll", "weight": 0.5, "common_floor": 16, "first_floor": 16, "branch": "crypts"}
     ]
   },
   "groups": {
@@ -43,7 +62,12 @@
     "orc_warband": ["orc_drummer", "orc", "orc"],
     "goblin_mob": ["goblin", "goblin", "goblin", "goblin", "goblin"],
     "goblin_mob_large": ["goblin", "goblin", "goblin", "goblin", "goblin", "goblin"],
-    "orc_warband_large": ["orc_drummer", "orc", "orc", "orc"]
+    "orc_warband_large": ["orc_drummer", "orc", "orc", "orc"],
+    "funeral": ["bone_priest", "skeleton", "skeleton", "skeleton"],
+    "skeleton_band": ["skeleton", "skeleton", "skeleton"],
+    "bone_guard": ["bone_knight", "skeleton_archer", "skeleton_archer"],
+    "undead_wolf_pack": ["undead_wolf", "undead_wolf", "undead_wolf"],
+    "guard_post": ["crypt_guardian", "bone_priest", "skeleton_archer"]
   },
   "fixed_loot": {"chrono_hourglass": 8},
   "consumables_per_floor": 3

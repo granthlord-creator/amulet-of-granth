@@ -27,7 +27,7 @@ from aog.timeline.world_fingerprint import WorldFingerprint
 @pytest.fixture
 def hall(kit):
     timeline = kit.timeline(3)
-    kit.rules.floors.enter(timeline.world, kit.content.last_floor)
+    kit.rules.floors.enter(timeline.world, kit.content.branch_floors(1)[-1])
     timeline.world.player.health.hp = 500
     return timeline
 
@@ -56,7 +56,7 @@ def test_the_hall_holds_only_the_king(kit, hall):
     assert len(world.monsters()) == 1 and BossRules.is_boss(boss)
     assert boss.health.hp == kit.content.monsters["grumhold"].hp
     assert len(world.braziers) == 6 and not BossRules.fighting(world)
-    assert world.game_map.stairs_up is not None and world.game_map.stairs_down is None
+    assert world.game_map.stairs_up is not None and world.game_map.stairs_down is not None
 
 
 def test_coals_burn_everyone_and_stop_the_healing(kit, hall):
@@ -150,12 +150,22 @@ def test_leaving_heals_him_and_seals_the_past(kit, hall):
     assert len(hall.world.braziers) == 6 and not BossRules.fighting(hall.world)
 
 
-def test_killing_him_wins(kit, hall):
+def test_killing_him_opens_the_way_down(kit, hall):
     _, boss = meet(kit, hall)
     boss.health.hp = 1
     boss.combat.base_defense = 0
     assert kit.step(hall, "move", 0, -1) is not None
-    assert hall.world.won and not BossRules.fighting(hall.world)
+    world = hall.world
+    assert not world.won and not BossRules.fighting(world)
+    world.player.position.move_to(*world.game_map.stairs_down)
+    assert kit.step(hall, "stairs") is not None
+    assert hall.world.content.place_name(hall.world.floor) == "Crypts 1"
+
+
+def test_the_way_down_is_sealed_while_he_lives(kit, hall):
+    world = hall.world
+    world.player.position.move_to(*world.game_map.stairs_down)
+    assert kit.step(hall, "stairs") is None
 
 
 def test_the_fight_replays_exactly(kit):

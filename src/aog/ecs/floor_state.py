@@ -28,3 +28,4 @@ class FloorState:
     name: str
     monsters: list[Entity] = field(default_factory=list)
     items: dict[Point, str] = field(default_factory=dict)
+    coffins: dict[Point, str] = field(default_factory=dict)

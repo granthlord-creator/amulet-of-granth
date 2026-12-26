@@ -42,7 +42,7 @@
     "tags": ["cultist"]
   },
   {
-    "key": "skeleton",
+    "key": "skeleton", "remains": "skeleton",
     "name": "Skeleton",
     "hp": 15,
     "attack": 7,
@@ -116,14 +116,18 @@
   {
     "key": "frost_wraith",
     "name": "Frost Wraith",
-    "hp": 15,
-    "attack": 6,
-    "defense": 12,
+    "hp": 20,
+    "attack": 19,
+    "defense": 0,
     "perception": 80,
+    "speed": 10,
+    "xp": 20,
+    "element": "frost",
+    "tags": ["undead"],
+    "behaviours": ["phaser"],
     "pastimes": ["guarding", "patrolling"],
     "blood": [140, 220, 255],
-    "element": "frost",
-    "tags": ["undead"]
+    "desc": "Walks through walls and hits very hard, but it is frail."
   },
   {
     "key": "goblin_archer",
@@ -246,7 +250,7 @@
     "xp": 8
   },
   {
-    "key": "orc",
+    "key": "orc", "remains": "raised_orc",
     "name": "Orc",
     "hp": 20,
     "attack": 7,
@@ -258,7 +262,7 @@
     "xp": 16
   },
   {
-    "key": "orc_drummer",
+    "key": "orc_drummer", "remains": "raised_orc",
     "name": "Orc Drummer",
     "hp": 13,
     "attack": 3,
@@ -271,7 +275,7 @@
     "xp": 12
   },
   {
-    "key": "troll", "heavy": true,
+    "key": "troll", "remains": "raised_troll", "heavy": true,
     "name": "Troll",
     "hp": 38,
     "attack": 9,
@@ -434,7 +438,7 @@
     "desc": "Heals and shields other goblins. Weak on its own."
   },
   {
-    "key": "orc_chainman",
+    "key": "orc_chainman", "remains": "raised_orc",
     "name": "Orc Chainman",
     "hp": 17,
     "attack": 6,
@@ -455,7 +459,7 @@
     "desc": "Throws a chain and drags you to him."
   },
   {
-    "key": "orc_reaver",
+    "key": "orc_reaver", "remains": "raised_orc",
     "name": "Orc Reaver",
     "hp": 30,
     "attack": 12,
@@ -474,7 +478,7 @@
     "desc": "Charges in a straight line. Step aside and it loses its balance."
   },
   {
-    "key": "bone_knight",
+    "key": "bone_knight", "remains": "bone_knight",
     "name": "Bone Knight",
     "hp": 27,
     "attack": 11,
@@ -543,5 +547,133 @@
       "sleeping"
     ],
     "desc": "Slams the ground all around itself. One step back is enough."
+  },
+  {
+    "key": "skeleton_archer",
+    "name": "Skeleton Archer",
+    "hp": 18,
+    "attack": 11,
+    "defense": 6,
+    "perception": 65,
+    "speed": 9,
+    "xp": 15,
+    "tags": ["undead"],
+    "behaviours": ["shooter"],
+    "spells": ["bone_arrow"],
+    "cast_range": 7,
+    "cast_chance": 75,
+    "pastimes": ["guarding", "patrolling"],
+    "blood": [230, 225, 200],
+    "remains": "skeleton_archer",
+    "desc": "Shoots from behind the others. You can step aside from its arrows."
+  },
+  {
+    "key": "bone_priest",
+    "name": "Bone Priest",
+    "hp": 22,
+    "attack": 5,
+    "defense": 6,
+    "perception": 60,
+    "speed": 9,
+    "xp": 18,
+    "tags": ["undead"],
+    "behaviours": ["toller"],
+    "pastimes": ["guarding", "patrolling"],
+    "blood": [230, 225, 200],
+    "desc": "Its bell wakes every body it can see. Stop it before it rings."
+  },
+  {
+    "key": "ghoul",
+    "name": "Ghoul",
+    "hp": 38,
+    "attack": 12,
+    "defense": 6,
+    "perception": 60,
+    "speed": 10,
+    "xp": 24,
+    "tags": ["undead"],
+    "behaviours": ["feeder"],
+    "lair": true,
+    "pastimes": ["sleeping"],
+    "blood": [120, 140, 90],
+    "desc": "Sleeps in coffins and eats bodies to heal."
+  },
+  {
+    "key": "undead_wolf",
+    "name": "Undead Wolf",
+    "hp": 17,
+    "attack": 9,
+    "defense": 0,
+    "perception": 85,
+    "speed": 13,
+    "xp": 9,
+    "tags": ["undead", "beast"],
+    "behaviours": ["caller"],
+    "call": "howl",
+    "pastimes": ["guarding", "sleeping", "patrolling"],
+    "blood": [90, 110, 130],
+    "remains": "undead_wolf",
+    "desc": "Hunts in packs. Its howl brings the others."
+  },
+  {
+    "key": "crypt_guardian",
+    "name": "Crypt Guardian",
+    "hp": 67,
+    "attack": 9,
+    "defense": 36,
+    "perception": 45,
+    "speed": 6,
+    "xp": 40,
+    "heavy": true,
+    "tags": ["undead"],
+    "behaviours": ["protector"],
+    "pastimes": ["guarding"],
+    "blood": [150, 155, 165],
+    "desc": "Slow and hard to break. It stands between you and the others."
+  },
+  {
+    "key": "grave_robber",
+    "name": "Grave Robber",
+    "hp": 25,
+    "attack": 10,
+    "defense": 6,
+    "perception": 70,
+    "speed": 12,
+    "laden_speed": 9,
+    "xp": 15,
+    "behaviours": ["thief"],
+    "hoard": true,
+    "pastimes": ["working"],
+    "blood": [170, 30, 30],
+    "desc": "A living thief with a full sack. Steals from your bag and runs for the stairs."
+  },
+  {
+    "key": "raised_orc",
+    "name": "Orc",
+    "hp": 18,
+    "attack": 8,
+    "defense": 6,
+    "perception": 50,
+    "speed": 8,
+    "xp": 0,
+    "tags": ["undead"],
+    "pastimes": ["guarding"],
+    "blood": [70, 90, 80],
+    "desc": "Nothing is left of it but the will to strike."
+  },
+  {
+    "key": "raised_troll",
+    "name": "Troll",
+    "hp": 38,
+    "attack": 14,
+    "defense": 10,
+    "perception": 50,
+    "speed": 6,
+    "xp": 0,
+    "heavy": true,
+    "tags": ["undead"],
+    "pastimes": ["guarding"],
+    "blood": [70, 90, 80],
+    "desc": "Its wounds no longer heal, but it hits harder than it did alive."
   }
 ]

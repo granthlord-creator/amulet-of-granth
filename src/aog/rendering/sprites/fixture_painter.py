@@ -41,6 +41,8 @@ class FixturePainter:
             cls._tree(s)
         elif biome.obstacle == "crystal":
             cls._crystal(s)
+        elif biome.obstacle == "column":
+            cls._column(s, biome.wall)
         else:
             cls._pillar(s, biome.wall)
         return finish(s)
@@ -64,6 +66,25 @@ class FixturePainter:
                 (cool(stone, 0.7), (3, 14, 10, 1)),
                 (OUTLINE, (9, 6, 1, 1)),
                 (OUTLINE, (8, 7, 1, 1)),
+            ),
+        )
+
+    @classmethod
+    def _column(cls, s: pygame.Surface, stone: Color) -> None:
+        """A bundle of slim shafts, as in a cathedral."""
+        shafts = ((3, 1.0), (5, 1.3), (7, 1.12), (9, 0.86), (11, 0.62))
+        for x, tone in shafts:
+            light = shade(stone, tone) if tone > 1 else cool(stone, tone)
+            s.fill(light, (x, 3, 2, 10))
+            s.fill(cool(stone, max(0.5, tone - 0.42)), (x + 1, 3, 1, 10))
+        cls._boxes(
+            s,
+            (
+                (shade(stone, 1.25), (2, 1, 12, 2)),
+                (shade(stone, 1.55), (2, 1, 12, 1)),
+                (cool(stone, 0.7), (3, 3, 10, 1)),
+                (shade(stone, 1.1), (2, 12, 12, 2)),
+                (cool(stone, 0.7), (2, 14, 12, 1)),
             ),
         )
 

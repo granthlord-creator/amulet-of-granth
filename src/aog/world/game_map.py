@@ -21,6 +21,7 @@ import numpy as np
 import tcod
 
 from aog.core.types import Point
+from aog.world.prop_type import TALL_PROPS, PropType
 from aog.world.tile_registry import TileRegistry
 from aog.world.tile_type import TileType
 
@@ -35,6 +36,7 @@ class GameMap:
         self.biome = np.zeros((width, height), dtype=np.int8)
         self.variant = np.zeros((width, height), dtype=np.int8)
         self.decor = np.zeros((width, height), dtype=np.int8)
+        self.prop = np.zeros((width, height), dtype=np.int8)
         self.layout = ""
         self.theme = ""
         self.stairs_down: Point | None = None
@@ -42,6 +44,8 @@ class GameMap:
         self.start: Point = (0, 0)
         self.loot_spots: list[Point] = []
         self.monster_spots: list[Point] = []
+        self.guest_spots: list[tuple[Point, str]] = []
+        self.lair_spots: list[Point] = []
         self.walkable = np.zeros((width, height), dtype=bool)
         self.transparent = np.zeros((width, height), dtype=bool)
 
@@ -58,6 +62,17 @@ class GameMap:
     @property
     def braziers(self) -> list[Point]:
         return [(int(x), int(y)) for x, y in np.argwhere(self.tiles == TileType.BRAZIER)]
+
+    @property
+    def coffins(self) -> list[Point]:
+        """Every coffin that can be opened, closed or not."""
+        found = (self.tiles == TileType.FURNITURE) & (self.prop == PropType.COFFIN)
+        return [(int(x), int(y)) for x, y in np.argwhere(found)]
+
+    def put_prop(self, point: Point, prop: PropType) -> None:
+        """Stand an object on a tile; tall ones also block the view."""
+        self.tiles[point] = TileType.OBSTACLE if prop in TALL_PROPS else TileType.FURNITURE
+        self.prop[point] = prop
 
     def tile_at(self, x: int, y: int) -> TileType:
         return TileType(int(self.tiles[x, y]))

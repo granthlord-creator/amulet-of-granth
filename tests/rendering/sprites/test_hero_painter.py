@@ -21,6 +21,7 @@ from aog.rendering.hero_pose import HeroPose
 from aog.rendering.sprites.art_sheet import ArtSheet
 from aog.rendering.sprites.gear_layers import gear_layer
 from aog.rendering.sprites.hero_painter import HeroPainter
+from aog.world.prop_type import PropType
 
 TUNIC = (120, 60, 60)
 UNSEEN = ("ring", "ammo")
@@ -44,6 +45,15 @@ def test_every_monster_has_a_picture(kit):
     sheet = ArtSheet("monsters")
     for kind in kit.content.monsters:
         assert pygame.mask.from_surface(sheet.cell(kind)).count() > 25, kind
+
+
+def test_every_body_and_prop_has_a_picture(kit):
+    bodies, props = ArtSheet("monsters"), ArtSheet("props")
+    for kind in {m.remains for m in kit.content.monsters.values() if m.remains}:
+        assert pygame.mask.from_surface(bodies.cell(f"body_{kind}")).count() > 25, kind
+    for prop in PropType:
+        if prop is not PropType.NONE:
+            assert pygame.mask.from_surface(props.cell(prop.name.lower())).count() > 25, prop
 
 
 def test_poses_free_the_hands(kit):

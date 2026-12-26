@@ -20,6 +20,7 @@ import random
 
 import numpy as np
 
+from aog.content.constants import SLEEPING
 from aog.content.content_registry import ContentRegistry
 from aog.core.constants import TICK
 from aog.core.types import Point
@@ -64,6 +65,7 @@ class World:
         self.zones: list[GroundZone] = []
         self.next_effect_id = 1
         self.braziers: set[Point] = set()
+        self.coffins: dict[Point, str] = {}
         self.floors: dict[int, FloorState] = {}
         self.game_map = GameMap(1, 1)
         self.visible = np.zeros((1, 1), dtype=bool)
@@ -126,8 +128,26 @@ class World:
         return bool(self.visible[x, y])
 
     def spotted(self, monster: Entity) -> bool:
-        """The monster stands where the player can see it."""
-        return self.is_visible(*monster.position.point)
+        """The monster stands where the player can see it, and not inside a coffin."""
+        return self.is_visible(*monster.position.point) and not self.lurking(monster)
+
+    def lurking(self, monster: Entity) -> bool:
+        """The monster still sleeps in its coffin, so only the crooked lid gives it away."""
+        if monster.monster is None or monster.awareness.aware:
+            return False
+        lair = self.content.monsters[monster.monster.kind].lair
+        return lair and monster.monster.pastime.kind == SLEEPING
+
+    def remains(self) -> list[Entity]:
+        """The bodies on this floor that could still get up."""
+        return [e for e in self.entities[1:] if self._is_body(e)]
+
+    def remains_at(self, point: Point) -> Entity | None:
+        return next((e for e in self.remains() if e.position.point == point), None)
+
+    @staticmethod
+    def _is_body(entity: Entity) -> bool:
+        return not entity.alive and entity.monster is not None and bool(entity.monster.remains)
 
     def new_effect_id(self) -> int:
         """A fresh id for a projectile or ground zone, stable across replays."""

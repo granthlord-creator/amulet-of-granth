@@ -10,7 +10,7 @@ Purpose:
 Description:
     The values are plain module constants read by the audio service, recipes and feedback classes.
     SAMPLE_RATE is the rate every sound and track is synthesized at before conversion.
-    BIOME_MUSIC lists each biome's tracks from calm to boss, and other biomes use DEFAULT_MUSIC.
+    BRANCH_MUSIC lists each branch's tracks from calm to boss, and other branches use DEFAULT_MUSIC.
 """
 
 from __future__ import annotations
@@ -53,7 +53,8 @@ DEFAULT_MUSIC: tuple[MusicTrack, ...] = (
     MusicTrack.ASHEN_DREAD,
     MusicTrack.ASHEN_BOSS,
 )
-BIOME_MUSIC: dict[str, tuple[MusicTrack, ...]] = {
+BRANCH_MUSIC: dict[str, tuple[MusicTrack, ...]] = {
     "dungeon": DEFAULT_MUSIC,
     "ashen": DEFAULT_MUSIC,
+    "crypts": (MusicTrack.CRYPT_PROCESSION, MusicTrack.CRYPT_VIGIL, MusicTrack.CRYPT_HALL),
 }

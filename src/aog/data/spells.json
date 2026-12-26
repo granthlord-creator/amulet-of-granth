@@ -2344,5 +2344,33 @@
     "from": "caster"
    }
   ]
+ },
+ {
+  "key": "bone_arrow",
+  "name": "Bone Arrow",
+  "schools": [
+   "wind"
+  ],
+  "delivery": "projectile",
+  "shape": "single",
+  "desc": "A heavy arrow with a tip of sharpened bone.",
+  "glyph": "BA",
+  "tier": 1,
+  "color": [
+   225,
+   220,
+   200
+  ],
+  "cooldown": 1,
+  "range": 8,
+  "speed": 6,
+  "style": "arrow",
+  "monster_only": true,
+  "effects": [
+   {
+    "type": "damage",
+    "power": 10
+   }
+  ]
  }
 ]

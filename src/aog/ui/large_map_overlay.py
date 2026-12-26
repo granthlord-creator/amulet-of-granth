@@ -48,7 +48,7 @@ class LargeMapOverlay:
     ) -> None:
         plate, text = LARGE_MAP_PLATE, self._theme.text
         self._theme.frames.dim(screen, (6, 5, 12, 240))
-        title = f"Floor {world.floor}: {world.floor_state.name}"
+        title = f"{world.content.place_name(world.floor)}: {world.floor_state.name}"
         self._theme.headings.draw(screen, title, plate.centerx, plate.y - 44, 34)
         self._panel.draw(screen, world, explored, revision, senses_items)
         CloseButton.draw(screen, plate)

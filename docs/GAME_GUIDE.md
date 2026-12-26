@@ -10,7 +10,7 @@ Every rule, formula and number in the game, taken from the current code and data
 
 ## 1. Basics
 
-- Fight down 15 floors of the Dungeon. You win by killing Old Grumhold on floor 15.
+- Fight down 15 floors of the Dungeon, beat Old Grumhold on the last one, and go on through the 10 floors of the Crypts. For now you win by clearing the Queen's hall on Crypts 10.
 - Death is permanent, unless you start the run as Merciful (see Difficulty).
 - Every window has an X in its top right corner. Clicking it does the same as Esc.
 
@@ -267,7 +267,15 @@ First-turn chance at 1 / 4 / 8 tiles, and how often you reach the monster unseen
 | Deathadder | 75 | 64% / 47% / 25% | 0% | 78% / 58% / 30% | 0% | 43% / 31% / 17% | 3% |
 | The Hunter | 95 | 81% / 60% / 31% | 0% | 99% / 73% / 38% | 0% | 54% / 40% / 21% | 0% |
 | Rime Wolf | 90 | 76% / 56% / 30% | 0% | 94% / 69% / 36% | 0% | 51% / 38% / 20% | 0% |
-| Frost Wraith | 80 | 68% / 50% / 26% | 0% | 83% / 61% / 32% | 0% | 45% / 34% / 18% | 2% |
+| Skeleton Archer | 22 | 9 to 11 | 6 | 9 | 65 | 15 | – | undead | casts Bone Arrow (75% a turn within 7 tiles) |
+| Bone Priest | 26 | 4 to 6 | 6 | 9 | 60 | 18 | – | undead | rings a handbell |
+| Ghoul | 46 | 10 to 12 | 6 | 10 | 60 | 24 | – | undead | sleeps in coffins, eats bodies |
+| Undead Wolf | 20 | 7 to 9 | 0 | 13 | 85 | 9 | – | undead, beast | howls |
+| Frost Wraith | 24 | 15 to 17 | 0 | 10 | 80 | 20 | Frost | undead | walks through walls |
+| Crypt Guardian | 80 | 7 to 9 | 36 | 6 | 45 | 40 | – | undead | guards others |
+| Grave Robber | 30 | 8 to 10 | 6 | 12 (9 with loot) | 70 | 15 | – | – | steals, always leaves gear |
+| Risen Orc | 22 | 6 to 8 | 6 | 8 | 50 | – | – | undead | starts at half health |
+| Risen Troll | 46 | 11 to 13 | 10 | 6 | 50 | – | – | undead | starts at half health |
 | Goblin Archer | 75 | 64% / 47% / 25% | 0% | 78% / 58% / 30% | 0% | 43% / 31% / 17% | 3% |
 | Bog Witch | 65 | 55% / 41% / 21% | 0% | 68% / 50% / 26% | 0% | 37% / 27% / 14% | 4% |
 | Cult Pyromancer | 65 | 55% / 41% / 21% | 0% | 68% / 50% / 26% | 0% | 37% / 27% / 14% | 4% |
@@ -738,25 +746,29 @@ A monster has the same numbers on every floor. Deeper floors bring deadlier kind
 | Bone Knight | 32 | 9 to 11 | 30 | 8 | 50 | 42 | – | undead | rises once |
 | Ogre | 70 | 14 to 16 | 8 | 7 | 45 | 75 | – | – | slams |
 
-Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers, Rime Wolves and Frost Wraiths don't appear in the Dungeon. They wait for portals and later branches.
+Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don't appear yet. They wait for portals and later branches. The undead from the Skeleton Archer down to the Risen Troll, and the Grave Robber, live in the Crypts, together with Skeletons and Bone Knights.
 
 ### Behaviours
 
 | Behaviour | Monsters | What it does |
 |---|---|---|
 | **Rusher** | Skeleton, Bone Knight, Ash Cultist, Deathadder, The Hunter, Orc, Orc Chainman, Troll | Comes straight at you |
-| **Shooter** | Goblin Archer, Goblin Bomber, Bog Witch, Cult Pyromancer, Frost Shaman, Storm Caller | Comes no closer than 4 tiles. Within 3 tiles it steps back every second action, at most 4 times, and then stands its ground. The Frost Shaman never steps back |
+| **Shooter** | Goblin Archer, Skeleton Archer, Goblin Bomber, Bog Witch, Cult Pyromancer, Frost Shaman, Storm Caller | Comes no closer than 4 tiles. Within 3 tiles it steps back every second action, at most 4 times, and then stands its ground. The Frost Shaman never steps back |
 | **Coward** | Goblin, Giant Rat | At 30% health or less it runs, once, for up to 10 actions. If it reaches a friend who hasn't noticed you, up to 2 of them come for you. Rats stay brave while three are together |
-| **Caller** | Hunting Dog, Rime Wolf | Warns for one action, then wakes everything within 8 tiles. Only calls when someone nearby is still unaware |
-| **Protector** | Goblin Shieldbearer | Stands in front of the nearest shooter, drummer or shaman. Its shield halves direct hits from its three front tiles |
+| **Caller** | Hunting Dog, Rime Wolf, Undead Wolf | Warns for one action, then wakes everything within 8 tiles. Only calls when someone nearby is still unaware |
+| **Protector** | Goblin Shieldbearer, Crypt Guardian | Stands in front of the nearest shooter, drummer, shaman or Bone Priest. The Shieldbearer's shield halves direct hits from its three front tiles |
 | **Helper** | Orc Drummer | Raises its sticks for one action, then drums. Aware friends within 6 tiles move and strike 30% faster. Every beat also wakes sleepers within 5 tiles |
-| **Thief** | Goblin Pickpocket | A hit that hurts you also takes one random item from your bag, never worn gear. Then it runs for the stairs down |
+| **Thief** | Goblin Pickpocket, Grave Robber | A hit that hurts you also takes one random item from your bag, never worn gear. Then it runs for the stairs down |
 | **Flutterer** | Cave Bat | Bites, flies two steps away and comes back. With no room to fly, it stays and bites |
 | **Splitter** | Slime | On its action, if it lost 40% of its full health since its last one, it becomes two Small Slimes that share what health is left |
 | **Bomber** | Goblin Bomber | Every 5 turns, within 6 tiles, throws a bomb at your tile. It marks 3 x 3 tiles and explodes two turns later for 300% of the thrower's attack. Never throws one that would reach itself |
 | **Mender** | Goblin Shaman | Every 4 turns, heals the weakest goblin at 70% health or less within 5 tiles for 35%. If none needs it, shields the goblin nearest to you: 40% less damage from direct hits for 4 turns |
 | **Charger** | Orc Reaver | With a clear straight or diagonal line to you, 2 to 4 tiles long, it marks 4 tiles and runs down them a turn later for 150% of its attack. You can't dodge or block it, only step aside. If it hits nobody it loses its next turn. Once every 6 turns |
 | **Slammer** | Ogre | Next to you, it marks the 8 tiles around itself and hits them a turn later for 150% of its attack. You can't dodge or block it, only step back. Once every 5 turns |
+
+| **Toller** | Bone Priest | If it sees a body within 8 tiles, it raises its bell for one action and then rings. Every body it can see stands up. It can ring again after 5 turns |
+| **Feeder** | Ghoul | At 60% health or less it goes to a body within 5 tiles and eats it, which heals 40% of its full health and destroys the body |
+| **Phaser** | Frost Wraith | Walks through walls and furniture when the way around is longer. It never strikes from inside a wall |
 
 - **Stopping a call:** kill, stun, freeze or frighten the caller during its warning. It doesn't try again. If you take the stairs instead, it warns afresh the next time it sees you.
 - **Shields:** the plate drawn beside the monster shows the covered side. Next to you it turns only on its third action after you step around it. The shield does nothing against burning, poison and bleeding, or while its bearer is unaware, frozen or afraid.
@@ -769,6 +781,17 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers, Rime Wolves and Fr
 - **Trolls:** burning stops the healing, and so does a weapon with fire damage, for 3 turns. Poison, bleeding and other lingering damage lower it to 1 a turn.
 - **Bone Knights:** the first time one falls, it leaves bones that glow on the ground. Any hit destroys them. Otherwise it stands up after 3 turns with half its health. It rises only once, and only its real death gives experience and loot. Leave the floor and it is standing again when you return.
 - **Stopping a charge:** kill, freeze, root or frighten the Reaver during its warning. Another monster in the way stops it too.
+
+### Bodies that rise again
+
+This happens only in the Crypts.
+
+- **Who leaves a body:** Skeletons, Skeleton Archers, Bone Knights, Undead Wolves, orcs of every kind and trolls. Ghouls, Bone Priests, Crypt Guardians and Frost Wraiths leave none.
+- **A body does nothing by itself.** Walk into it to break it for good. That costs a turn, and you stay where you are.
+- **When the bell rings,** the body stands up with half its health and attacks you. It rises only once, and killing it again gives no experience and no loot.
+- **Stopping the bell:** kill, stun, freeze or frighten the priest while its bell is raised, stay out of its sight, or break the bodies first.
+- **Risen orcs** forget everything they knew. They have no drum, chain or charge, and only come at you. **Risen trolls** no longer heal, but hit harder than living ones.
+- **Rewinding** brings a body back as it was.
 
 ### Champions
 
@@ -823,7 +846,8 @@ He waits on floor 15, in one big hall with six burning braziers.
 - **Coals** burn everyone in them for 3 more turns: Grumhold for 4 a turn, you for 3, less with fire resistance. They also stop his healing for 12 turns.
 - **Boss rules:** no rewinding, no peeking and no resting once he has noticed you, and you can't rewind to before the fight afterwards. If you leave the floor he heals fully and the braziers burn again.
 - Stuns, freezes, slows and fear last half as long on him.
-- His perk comes when the Crypts exist.
+- The stairs behind him stay sealed until he is dead. They lead to the Crypts.
+- His perk is not in the game yet.
 
 ### Before they notice you
 
@@ -865,6 +889,8 @@ Floors favour variety over numbers. The early ones are small and mixed, and real
 | 14 | 29 | Goblin 14%, Goblin Archer 7%, Goblin Shieldbearer 4%, Goblin Bomber 4%, Goblin Shaman 4%, Slime 4%, Bog Witch 4%, Cave Bat 4%, Skeleton 11%, Orc 14%, Orc Chainman 7%, Orc Reaver 11%, Bone Knight 11%, Ogre 4% |
 | 15 | Old Grumhold, alone in his hall | – |
 
+The Crypts below have their own table at the end of this section.
+
 **No run repeats.** Every ordinary kind arrives on its usual floor, one floor earlier or one later, decided once per run.
 
 **Special monsters** follow no schedule. Each floor makes 4 draws, and each draw has a chance of (0.25 + 0.15 x (Floor - 1)) / 4 to bring one. Depth only shifts the odds. The same special never comes twice on one floor.
@@ -894,9 +920,29 @@ The last five never appear on floors 1 to 4.
 
 **Level styles:** more than half of all floors are mosaics of several regions: caves, chambers, pillar halls, ruins, cells, rings and small maze courts. The rest use a classic layout with 2 to 4 patches of other terrain. Every floor also gets 2 to 5 extra links, so there is usually more than one way round.
 
-**Music:** it grows darker in four stages as you near a biome's last floor. In the Dungeon the stages are floors 1-5, 6-10, 11-14 and 15.
+**Music:** it grows darker in four stages as you near a biome's last floor. In the Dungeon the stages are floors 1-5, 6-10, 11-14 and 15. The Crypts have three slow organ pieces: floors 1-3, 4-9 and 10.
 
 **Light:** torches, stairs and spells light the halls, and every floor is a little darker than the one above it. Light is only decoration. It does not change what you see, your Stealth or what monsters notice.
+
+### The Crypts
+
+Ten floors below Old Grumhold. The screen counts them as Crypts 1 to 10.
+
+| Floors | Place | Monsters | First-draw chances of ordinary monsters |
+|---|---|---|---|
+| 1-3 | Guests' tombs | 20 to 22 | Skeleton 38%, Bone Knight 12%, Skeleton Archer 25%, Bone Priest 6%, Ghoul 19% |
+| 4-6 | Chapels | 23 to 25 | Skeleton 28%, Bone Knight 17%, Skeleton Archer 22%, Bone Priest 6%, Ghoul 17%, Frost Wraith 11% |
+| 7-9 | Royal tombs | 26 to 28 | Skeleton 20%, Bone Knight 15%, Skeleton Archer 20%, Bone Priest 5%, Ghoul 15%, Frost Wraith 15%, Crypt Guardian 10% |
+| 10 | The Queen's hall | 8 guards | Always the same: 2 Crypt Guardians, 2 Skeleton Archers, 2 Skeletons, a Bone Knight and a Bone Priest |
+
+Frost Wraiths and Crypt Guardians can arrive a floor early or late, like any ordinary kind.
+
+- **Special monsters** of the Crypts are their own list. Common ones are a funeral (a Bone Priest and 3 Skeletons), a skeleton band (3 Skeletons), a bone guard (a Bone Knight and 2 Skeleton Archers), undead wolf packs of 3 from floor 3, guard posts (a Crypt Guardian, a Bone Priest and a Skeleton Archer) from floor 6, and lone Grave Robbers. An orc warband or a troll sometimes wanders in from above.
+- **Coffins:** walk into a closed one to push the lid off. It costs a turn and wakes nobody. Part of the floor's normal loot lies in coffins, so they add no extra treasure. Many are empty.
+- **A crooked lid** means a Ghoul sleeps inside. You can attack it there.
+- **Furniture** such as pews, tombs and statues blocks your way, but not your sight or your shots.
+- **Set-piece rooms:** the set table, the dug-up grave, the wolf tombs and the unfinished statue come at most once per floor. Look around in them.
+- **Queen Ossaria is not in the game yet.** Clear her hall to win the run.
 
 ## 16. Items
 

@@ -20,6 +20,7 @@ import random
 import pygame
 
 from aog.rendering.constants import TILE
+from aog.rendering.sprites.crypt_decor_painter import CryptDecorPainter
 from aog.world.decor_type import DecorType
 
 
@@ -57,5 +58,5 @@ class DecorPainter:
                 pygame.draw.ellipse(s, (66, 98, 52, 190), (x, y, size, size - 2))
                 s.fill((104, 142, 74, 170), (x + 2, y + 1, 2, 2))
         else:
-            return None
+            return CryptDecorPainter.paint(kind, variant)
         return s

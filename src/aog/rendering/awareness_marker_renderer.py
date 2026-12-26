@@ -42,7 +42,8 @@ class AwarenessMarkerRenderer:
         for monster in world.monsters():
             assert monster.monster is not None
             brain, laden = monster.monster.brain, bool(monster.monster.carried)
-            calling, cursed = brain.is_calling or brain.drumming, CurseRules.is_cursed(monster)
+            calling = brain.is_calling or brain.drumming or brain.ringing
+            cursed = CurseRules.is_cursed(monster)
             busy = calling or laden or cursed
             if not world.spotted(monster) or (monster.awareness.aware and not busy):
                 continue

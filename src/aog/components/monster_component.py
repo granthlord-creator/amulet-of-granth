@@ -8,7 +8,7 @@ Purpose:
     Storing only the key keeps monsters cheap to copy for rewind.
 
 Description:
-    MonsterComponent is a mutable slotted dataclass with kind, brain, pastime, loot and Champion.
+    MonsterComponent is a mutable slotted dataclass, and remains names what a body can rise as.
     Systems look up the MonsterTemplate in the ContentRegistry by this key.
     An entity without this component is the player.
 """
@@ -30,3 +30,5 @@ class MonsterComponent:
     carried: str = ""
     champion: ChampionComponent | None = None
     boss: bool = False
+    remains: str = ""
+    raised: bool = False

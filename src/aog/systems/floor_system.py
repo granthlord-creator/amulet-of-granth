@@ -39,7 +39,7 @@ class FloorSystem(BaseSystem):
             BossRules.reset(world)
             left = world.floor_state
             world.floors[world.floor] = FloorState(
-                left.game_map, left.name, world.entities[1:], world.floor_items
+                left.game_map, left.name, world.entities[1:], world.floor_items, world.coffins
             )
         if number not in world.floors:
             spec = self._content.floors[number - 1]
@@ -64,6 +64,7 @@ class FloorSystem(BaseSystem):
         world.entities = [player] + monsters
         world.floor_items = dict(target.items)
         world.braziers = set(target.game_map.braziers)
+        world.coffins = dict(target.coffins)
         world.fog.clear()
         world.projectiles.clear()
         world.zones.clear()
@@ -72,6 +73,7 @@ class FloorSystem(BaseSystem):
         world.visited.add(number)
         if first:
             world.floor_counters.clear()
-        world.log(f"Floor {number}: {target.name}." if first else f"You return to floor {number}.")
+        place = self._content.place_name(number)
+        world.log(f"{place}: {target.name}." if first else f"You return to {place}.")
         self._fov.update(world)
         return first

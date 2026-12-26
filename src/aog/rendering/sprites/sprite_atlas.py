@@ -29,6 +29,7 @@ from aog.rendering.sprites.decor_painter import DecorPainter
 from aog.rendering.sprites.gear_icon_painter import GearIconPainter
 from aog.rendering.sprites.hero_painter import HeroPainter
 from aog.rendering.sprites.pixel_canvas import finish, white_version
+from aog.rendering.sprites.prop_painter import PropPainter
 from aog.rendering.sprites.tile_painter import TilePainter
 
 UNSEEN_SLOTS = ("ammo",)
@@ -41,6 +42,7 @@ class SpriteAtlas:
         self.heroes = HeroPainter(content)
         self.tiles = TilePainter(content)
         self.decor = DecorPainter()
+        self.props = PropPainter()
         self.consumables = ConsumableIconPainter(content)
         self._gear = GearIconPainter(content)
         self._monsters = ArtSheet("monsters")

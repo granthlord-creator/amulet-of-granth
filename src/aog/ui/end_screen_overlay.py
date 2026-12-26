@@ -63,7 +63,7 @@ class EndScreenOverlay:
         self._window(screen, "Victory", BRASS_LIGHT, hud)
         text, y = self._theme.text, WINDOW.y + 300
         floors = hud.rules.content.last_floor
-        line = f"You conquered all {floors} floors of the Dungeon."
+        line = f"You conquered all {floors} floors."
         text.draw(screen, line, (CENTER_X, y), BODY, center=True)
         facts = f"{world.kills} kills in {world.turn} turns"
         text.draw(screen, facts, (CENTER_X, y + 28), SAND, center=True)

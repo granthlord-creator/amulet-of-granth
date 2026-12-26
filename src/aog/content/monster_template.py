@@ -52,3 +52,7 @@ class MonsterTemplate:
     boss: bool = False
     heavy: bool = False
     pastimes: tuple[str, ...] = field(default=PASTIMES)
+    remains: str = ""
+    lair: bool = False
+    hoard: bool = False
+    call: str = "bark"

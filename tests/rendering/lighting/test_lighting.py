@@ -83,7 +83,7 @@ def test_torches_hang_on_walls_with_dark_between_them(kit, seed):
 
 def test_floors_grow_darker_and_lose_torches(kit):
     first = LightMood.for_floor(kit.content, 1)
-    last = LightMood.for_floor(kit.content, kit.content.last_floor)
+    last = LightMood.for_floor(kit.content, kit.content.branch_floors(1)[-1])
     assert (first.depth, last.depth) == (0.0, 1.0)
     assert sum(last.ambient) < sum(first.ambient) and last.torches < first.torches
 
@@ -170,5 +170,5 @@ def test_only_magical_missiles_shine(kit):
 
 
 def test_biome_light_comes_from_the_data_file(kit):
-    assert [b.light.drift for b in kit.content.biomes] == ["ash", "spore", "snow", "dust"]
+    assert [b.light.drift for b in kit.content.biomes] == ["ash", "spore", "snow"] + ["dust"] * 5
     assert all(isinstance(b.light.torch, tuple) for b in kit.content.biomes)

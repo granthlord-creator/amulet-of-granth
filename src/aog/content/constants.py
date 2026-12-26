@@ -29,6 +29,7 @@ PROTECTOR, HELPER, THIEF = "protector", "helper", "thief"
 TROLL_KING = "troll_king"
 FLUTTER, SPLITTER, BOMBER, MENDER = "flutter", "splitter", "bomber", "mender"
 CHARGER, SLAMMER, RISER = "charger", "slammer", "riser"
+TOLLER, FEEDER, PHASER = "toller", "feeder", "phaser"
 BEHAVIOURS: frozenset[str] = frozenset(
     {
         SHOOTER,
@@ -45,6 +46,9 @@ BEHAVIOURS: frozenset[str] = frozenset(
         CHARGER,
         SLAMMER,
         RISER,
+        TOLLER,
+        FEEDER,
+        PHASER,
     }
 )
 

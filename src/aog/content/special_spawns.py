@@ -26,6 +26,7 @@ class SpecialSpawn:
     common_floor: int
     first_floor: int = 1
     deep_key: str = ""
+    branch: str = "dungeon"
 
     def weight_on(self, floor: int, fade: float) -> float:
         """Full weight from the common floor on, and less for every floor above it."""

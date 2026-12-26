@@ -53,7 +53,8 @@ def test_music_director_plays_on_every_floor(kit) -> None:
     assert heard[0] is MusicTrack.ASHEN_HALLS
     assert heard == sorted(heard, key=order.index)
     assert set(heard) == set(order)
-    assert heard.count(MusicTrack.ASHEN_BOSS) == 1 and heard[-1] is MusicTrack.ASHEN_BOSS
+    assert heard.count(MusicTrack.ASHEN_BOSS) == 1 and heard[-1] is MusicTrack.CRYPT_HALL
+    assert heard[14:16] == [MusicTrack.ASHEN_BOSS, MusicTrack.CRYPT_PROCESSION]
     director.update(1)
     director.stop()
     assert audio.music is None

@@ -82,4 +82,6 @@ class MagicFeedback:
         self._c.banner.show(f"LEVEL {event.level}!", LEVEL_BANNER_TIME)
 
     def on_won(self, event: GameWonEvent) -> None:
-        self._c.banner.show("THE ASHEN HALLS ARE CONQUERED", VICTORY_BANNER_TIME)
+        world = self._c.source.world
+        place = world.content.branch_name(world.floor).upper()
+        self._c.banner.show(f"THE {place} ARE CONQUERED", VICTORY_BANNER_TIME)

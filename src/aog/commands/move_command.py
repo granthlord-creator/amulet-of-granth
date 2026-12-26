@@ -26,6 +26,7 @@ from aog.ecs.world import World
 from aog.events.entity_moved_event import EntityMovedEvent
 from aog.systems.constants import MOMENTUM_STEPS
 from aog.systems.game_rules import GameRules
+from aog.systems.remains.remains_rules import RemainsRules
 from aog.world.tile_type import TileType
 
 
@@ -54,8 +55,11 @@ class MoveCommand(BaseCommand):
             rules.combat.player_attack(world, player, target, events, multiplier=speed)
             return 0 if free else rules.stats.attack_time(player)
         if not world.game_map.walkable[tx, ty]:
-            kicked = rules.braziers.kick(world, player, (tx, ty), events)
-            return rules.stats.move_time(player) if kicked else None
+            used = rules.braziers.kick(world, player, (tx, ty), events)
+            used = used or rules.coffins.open(world, (tx, ty), events)
+            return rules.stats.move_time(player) if used else None
+        if RemainsRules.smash(world, (tx, ty), events):
+            return rules.stats.attack_time(player)
         free = player.status.buffs.pop("free_move", None) is not None
         cost = 0 if free else rules.stats.move_time(player)
         if player.craft is not None:

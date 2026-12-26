@@ -43,7 +43,7 @@ class CallerBehaviour(BaseBehaviour):
         brain.calling_since = world.time
         monster.awareness.last_seen = world.player.position.point
         events.append(MonsterCallingEvent(monster.eid))
-        world.log(f"The {monster.name} is about to bark!")
+        world.log(f"The {monster.name} is about to {self._voice(world, monster)}!")
         return True
 
     def _call(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:
@@ -57,7 +57,13 @@ class CallerBehaviour(BaseBehaviour):
                 other.awareness.notice(seen)
                 events.append(MonsterNoticedEvent(other.eid))
         events.append(MonsterCalledEvent(monster.eid))
-        world.log(f"The {monster.name} barks! Something nearby heard it.")
+        voice = self._voice(world, monster)
+        world.log(f"The {monster.name} {voice}s! Something nearby heard it.")
+
+    @staticmethod
+    def _voice(world: World, monster: Entity) -> str:
+        assert monster.monster is not None
+        return world.content.monsters[monster.monster.kind].call
 
     @staticmethod
     def _in_earshot(world: World, monster: Entity) -> list[Entity]:

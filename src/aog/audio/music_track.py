@@ -23,3 +23,6 @@ class MusicTrack(Enum):
     ASHEN_UNEASE = "ashen_unease"
     ASHEN_DREAD = "ashen_dread"
     ASHEN_BOSS = "ashen_boss"
+    CRYPT_PROCESSION = "crypt_procession"
+    CRYPT_VIGIL = "crypt_vigil"
+    CRYPT_HALL = "crypt_hall"

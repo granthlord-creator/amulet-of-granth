@@ -17,6 +17,7 @@ Description:
 from __future__ import annotations
 
 from aog.audio.feedback.combat_sound_feedback import CombatSoundFeedback
+from aog.audio.feedback.crypt_sound_feedback import CryptSoundFeedback
 from aog.audio.feedback.floor_music_selector import FloorMusicSelector
 from aog.audio.feedback.interface_sound_feedback import InterfaceSoundFeedback
 from aog.audio.feedback.item_sound_feedback import ItemSoundFeedback
@@ -33,10 +34,12 @@ SOUND_FEEDBACK = (
     MagicSoundFeedback,
     ProjectileSoundFeedback,
     InterfaceSoundFeedback,
+    CryptSoundFeedback,
 )
 
 __all__ = [
     "CombatSoundFeedback",
+    "CryptSoundFeedback",
     "FloorMusicSelector",
     "InterfaceSoundFeedback",
     "ItemSoundFeedback",

@@ -23,6 +23,9 @@ class VaultTemplate:
     key: str
     rows: tuple[str, ...]
     min_floor: int = 1
+    guests: tuple[str, ...] = ()
+    upright: bool = False
+    unique: bool = False
 
     @property
     def width(self) -> int:

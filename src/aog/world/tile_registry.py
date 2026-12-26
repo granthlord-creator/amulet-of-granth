@@ -36,6 +36,7 @@ TILE_PROPERTIES: dict[TileType, TileProperties] = {
     TileType.STAIRS_DOWN: TileProperties(True, True),
     TileType.STAIRS_UP: TileProperties(True, True),
     TileType.BRAZIER: TileProperties(False, True),
+    TileType.FURNITURE: TileProperties(False, True),
 }
 
 

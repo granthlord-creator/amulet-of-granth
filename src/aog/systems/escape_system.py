@@ -49,7 +49,7 @@ class EscapeSystem:
         if twin.monster.champion is not None:
             twin.monster.champion.settle()
         world.floors[world.floor + 1] = FloorState(
-            below.game_map, below.name, [*below.monsters, twin], below.items
+            below.game_map, below.name, [*below.monsters, twin], below.items, below.coffins
         )
         thief.alive = False
         world.log(f"The {thief.name} escapes down the stairs with your item!", heard=True)

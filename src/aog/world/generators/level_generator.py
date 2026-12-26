@@ -31,6 +31,7 @@ from aog.world.constants import (
     UNBLENDED_LAYOUTS,
 )
 from aog.world.game_map import GameMap
+from aog.world.generators.coffin_placer import CoffinPlacer
 from aog.world.generators.corner_opener import CornerOpener
 from aog.world.generators.feature_blender import FeatureBlender
 from aog.world.generators.feature_scatterer import FeatureScatterer
@@ -53,6 +54,7 @@ class LevelGenerator:
         self._vaults = VaultStamper(content)
         self._pruner = RegionPruner()
         self._corners = CornerOpener()
+        self._coffins = CoffinPlacer()
         self._scatterer = FeatureScatterer()
         self._stairs = StairPlacer()
 
@@ -79,7 +81,7 @@ class LevelGenerator:
             game_map.layout = layout or self._pick_layout(rng, biome_index, floor)
             self._layouts.get(game_map.layout).carve(game_map, rng)
             if game_map.layout not in UNBLENDED_LAYOUTS:
-                self._blender.blend(game_map, rng)
+                self._blender.blend(game_map, rng, biome.regions)
             if game_map.layout not in FIXED_LAYOUTS:
                 self._connector.connect(game_map, rng, loops=rng.randint(2, 5))
                 self._vaults.stamp(game_map, rng, biome, floor)
@@ -88,6 +90,8 @@ class LevelGenerator:
             if np.count_nonzero(game_map.tiles == TileType.FLOOR) >= MIN_FLOOR_TILES:
                 break
         fixed = game_map.layout in FIXED_LAYOUTS
+        if not fixed:
+            self._coffins.place(game_map, rng, biome.coffins)
         density = self._obstacle_density(game_map.layout, 0.0 if fixed else biome.obstacle_density)
         self._scatterer.scatter(game_map, rng, biome, density)
         self._stairs.place(game_map, rng, up, down)

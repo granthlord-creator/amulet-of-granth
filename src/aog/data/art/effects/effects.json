@@ -495,6 +495,14 @@
   ],
   "links": []
  },
+ "bone_arrow": {"hit": 0, 
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [28, 4], "offset": [-24, -1], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_ground", "frames": 13, "size": [29, 18], "offset": [-7, 1], "anchor": "target", "layer": "ground", "start": 0.15},
+   {"name": "target_over", "frames": 16, "size": [31, 23], "offset": [-11, -10], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
  "orc_chain": {"hit": 0.1, 
   "tracks": [
    {"name": "target_ground", "frames": 14, "size": [27, 20], "offset": [-19, -2], "anchor": "target", "layer": "ground", "start": 0.25},

@@ -48,7 +48,8 @@ class TimeFeedback:
     def on_rewind(self, event: TimeRewoundEvent) -> None:
         c = self._c
         if event.floor_changed:
-            c.banner.show(f"Back to floor {event.floor}", BACK_BANNER_TIME)
+            place = c.source.world.content.place_name(event.floor)
+            c.banner.show(f"Back to {place}", BACK_BANNER_TIME)
         elif event.echo_turns:
             turns = f"{event.echo_turns} turn{'s' * (event.echo_turns > 1)}"
             c.banner.show(f"Your Echo will relive {turns}", BACK_BANNER_TIME)

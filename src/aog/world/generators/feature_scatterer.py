@@ -31,6 +31,7 @@ class FeatureScatterer:
     ) -> None:
         tiles = game_map.tiles
         reserved = set(game_map.loot_spots) | set(game_map.monster_spots)
+        reserved |= {point for point, _ in game_map.guest_spots}
         inner = tiles[2 : game_map.width - 2, 2 : game_map.height - 2]
         for x, y in (np.argwhere(inner == TileType.FLOOR) + 2).tolist():
             if (

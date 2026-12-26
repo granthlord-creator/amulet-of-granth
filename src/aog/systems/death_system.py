@@ -32,6 +32,7 @@ from aog.systems.constants import MONSTER_CONSUMABLE_CHANCE, MONSTER_DROP_CHANCE
 from aog.systems.crafts.blood_debt import BloodDebt
 from aog.systems.experience_system import ExperienceSystem
 from aog.systems.loot_system import LootSystem
+from aog.systems.remains.remains_rules import RemainsRules
 from aog.systems.traits.modifier_system import ModifierSystem
 
 RELENTLESS_COUNTER = "relentless"
@@ -76,6 +77,7 @@ class DeathSystem(BaseSystem):
         if victim.is_player:
             world.log("You have fallen...")
             return
+        RemainsRules.leave(world, victim)
         BloodDebt.repay(world, victim, events)
         stand_in, world.stand_in = world.stand_in, None
         try:
@@ -87,15 +89,17 @@ class DeathSystem(BaseSystem):
     def _reward(self, world: World, victim: Entity, events: list[BaseEvent]) -> None:
         """Pay out a kill to the real player, even when their Echo landed the blow."""
         assert victim.monster is not None
-        world.kills += 1
         world.log(f"The {victim.name} is slain!")
+        if victim.monster.raised:
+            return
+        world.kills += 1
         template = self._content.monsters[victim.monster.kind]
         xp = template.xp * self._modifiers.of(world.player).pct(mk.XP_PCT)
         champion = victim.monster.champion is not None
         xp *= self._content.champions.xp_mult if champion else 1
         self._experience.gain(world, round(xp), events)
         self._return_stolen(world, victim, events)
-        if champion:
+        if champion or template.hoard:
             self._drop_prize(world, victim, events)
         else:
             self._roll_drop(world, victim, events)
@@ -121,8 +125,12 @@ class DeathSystem(BaseSystem):
             events.append(LootDroppedEvent(x, y))
 
     def _drop_prize(self, world: World, victim: Entity, events: list[BaseEvent]) -> None:
-        """A Champion always leaves better gear, however crowded the floor is."""
-        key = self._loot.factory.champion_gear(world.floor, world.rng)
+        """A Champion always leaves better gear, and a grave robber what it dug up."""
+        assert victim.monster is not None
+        factory = self._loot.factory
+        better = victim.monster.champion is not None
+        pick = factory.champion_gear if better else factory.random_gear
+        key = pick(world.floor, world.rng)
         x, y = victim.position.point
         if self._loot.drop_near(world, x, y, key, SURE_REACH):
             events.append(LootDroppedEvent(x, y))

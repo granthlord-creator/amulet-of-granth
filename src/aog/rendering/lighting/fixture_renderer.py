@@ -29,6 +29,7 @@ from aog.rendering.lighting.flicker import flicker
 from aog.rendering.lighting.light_fixture import FixtureKind, LightFixture
 from aog.rendering.lighting.light_source import LightSource
 from aog.rendering.lighting.light_sprite_book import LightSpriteBook
+from aog.rendering.lighting.window_painter import WindowPainter
 
 FRAMES = 6
 FRAME_RATE = 9.0
@@ -37,6 +38,8 @@ TORCH_HALO = 44
 EMBER_HALO = 18
 SOURCE_HALO = 34
 EMBER_COLOR = (90, 34, 10)
+CANDLE_COLOR = (120, 76, 30)
+WINDOW_LEFT, WINDOW_TOP = 3, 5
 FLAME_LEFT, FLAME_TOP = 8, -4
 # Width of the flame in pixels from the tip down, for its rim, its body and its heart.
 RIM = (1, 1, 2, 3, 4, 5, 5, 4, 3)
@@ -58,7 +61,9 @@ class FixtureRenderer:
         offset: tuple[int, int],
     ) -> None:
         for fixture in fixtures:
-            if fixture.kind is FixtureKind.TORCH and explored[fixture.x, fixture.y]:
+            if fixture.kind is FixtureKind.WINDOW and explored[fixture.x, fixture.y]:
+                self._window(screen, fixture, offset)
+            elif fixture.kind is FixtureKind.TORCH and explored[fixture.x, fixture.y]:
                 x, y = fixture.x * TILE + offset[0], fixture.y * TILE + offset[1]
                 pygame.draw.rect(screen, SCONCE_DARK, (x + 12, y + 14, 8, 10))
                 pygame.draw.rect(screen, SCONCE_LIGHT, (x + 10, y + 12, 12, 4))
@@ -84,6 +89,12 @@ class FixtureRenderer:
                 strength = flicker(clock, fixture.phase, TORCH_FLICKER if moving else 0.0)
                 self._halo(screen, x + 16, y + 6, TORCH_HALO, torch, strength * 0.6)
                 screen.blit(self._flame(torch, frame), (x + FLAME_LEFT, y + FLAME_TOP))
+            elif fixture.kind is FixtureKind.WINDOW:
+                self._window(screen, fixture, offset)
+                self._halo(screen, x + 16, y + 16, TORCH_HALO, torch, 0.2)
+            elif fixture.kind is FixtureKind.CANDLES:
+                strength = flicker(clock, fixture.phase, TORCH_FLICKER if moving else 0.0)
+                self._halo(screen, x + 16, y + 15, EMBER_HALO, CANDLE_COLOR, strength * 0.5)
             elif fixture.kind is FixtureKind.EMBERS:
                 amount = EMBER_FLICKER if moving else 0.0
                 strength = flicker(clock * 0.5, fixture.phase, amount)
@@ -96,6 +107,13 @@ class FixtureRenderer:
             if light.glow > 0:
                 x, y = round(light.x) + offset[0], round(light.y) + offset[1]
                 self._halo(screen, x, y, SOURCE_HALO, light.color, light.glow * light.strength)
+
+    @staticmethod
+    def _window(
+        screen: pygame.Surface, fixture: LightFixture, offset: tuple[int, int]
+    ) -> None:
+        x, y = fixture.x * TILE + offset[0], fixture.y * TILE + offset[1]
+        screen.blit(WindowPainter.picture(), (x + WINDOW_LEFT, y + WINDOW_TOP))
 
     def _halo(
         self, screen: pygame.Surface, x: int, y: int, radius: int, color: Color, strength: float

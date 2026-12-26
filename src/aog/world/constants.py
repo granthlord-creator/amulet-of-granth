@@ -21,7 +21,16 @@ MIN_FLOOR_TILES = 350
 GENERATION_ATTEMPTS = 20
 VAULT_PLACEMENT_ATTEMPTS = 60
 OPEN_LAYOUTS: frozenset[str] = frozenset({"caves", "hall", "city", "cross"})
-UNBLENDED_LAYOUTS: frozenset[str] = frozenset({"arena", "mosaic", "throne_hall"})
-FIXED_LAYOUTS: frozenset[str] = frozenset({"arena", "throne_hall"})
+UNBLENDED_LAYOUTS: frozenset[str] = frozenset(
+    {
+        "arena",
+        "mosaic",
+        "throne_hall",
+        "catacombs",
+        "cathedral",
+        "queens_hall",
+    }
+)
+FIXED_LAYOUTS: frozenset[str] = frozenset({"arena", "throne_hall", "queens_hall"})
 STAIRS_DOWN_PERCENTILE = 65
 TILE_VARIANTS = 4

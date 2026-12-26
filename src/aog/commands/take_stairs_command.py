@@ -19,6 +19,7 @@ from aog.commands.base_command import BaseCommand, Record
 from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
 from aog.events.floor_changed_event import FloorChangedEvent
+from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.game_rules import GameRules
 from aog.world.tile_type import TileType
 
@@ -33,6 +34,9 @@ class TakeStairsCommand(BaseCommand):
         player = world.player
         tile = world.game_map.tile_at(*player.position.point)
         if tile == TileType.STAIRS_DOWN:
+            if any(BossRules.is_boss(monster) for monster in world.monsters()):
+                world.log("The way down is sealed while its ruler lives.")
+                return None
             target, from_below = world.floor + 1, False
         elif tile == TileType.STAIRS_UP:
             target, from_below = world.floor - 1, True

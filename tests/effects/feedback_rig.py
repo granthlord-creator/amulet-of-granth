@@ -30,6 +30,7 @@ from aog.effects.impact_tracker import ImpactTracker
 from aog.effects.magic_feedback import MagicFeedback
 from aog.effects.projectile_feedback import ProjectileFeedback
 from aog.effects.spell_feedback import SpellFeedback
+from aog.effects.crypt_feedback import CryptFeedback
 from aog.effects.status_feedback import StatusFeedback
 from aog.effects.time_feedback import TimeFeedback
 from aog.effects.vfx import EffectStage
@@ -39,6 +40,7 @@ FRAME = 1 / 30
 OBSERVERS = (
     CombatFeedback,
     StatusFeedback,
+    CryptFeedback,
     MagicFeedback,
     TimeFeedback,
     ProjectileFeedback,

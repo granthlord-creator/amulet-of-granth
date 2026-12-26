@@ -25,3 +25,6 @@ class DecorType(IntEnum):
     CRACK = 3
     SCORCH = 4
     MOSS = 5
+    CANDLES = 6
+    ROSES = 7
+    CLOTH = 8

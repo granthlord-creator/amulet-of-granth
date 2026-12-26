@@ -63,6 +63,8 @@ class FloorPopulator:
         count = round(size * scale)
         crowd: Counter[str] = Counter()
         groups: list[list[Entity]] = []
+        guests = self._seat_guests(floor_state, taken, dist)
+        crowd.update(m.monster.kind for group in guests for m in group)
         for special in specials:
             if far:
                 point = far[rng.randrange(len(far))]
@@ -74,8 +76,31 @@ class FloorPopulator:
             key = self._pick(monsters, crowd, rng)
             groups.append(self._spawn(floor_state, key, point, taken, dist))
             crowd.update(m.monster.kind for m in groups[-1])
-        self._place_loot(floor_state, floor, rng, [p for p in far[count:] if p not in taken])
-        return groups
+        self._place_loot(floor_state, floor, rng, self._loot_spots(floor_state, far[count:], taken))
+        return groups + guests
+
+    def _seat_guests(
+        self, floor_state: FloorState, taken: set[Point], dist: np.ndarray
+    ) -> list[list[Entity]]:
+        """Set-piece rooms name some of their monsters, and a crooked lid always hides a ghoul."""
+        game_map = floor_state.game_map
+        lair_kind = next(k for k, m in self._content.monsters.items() if m.lair)
+        seated = [(point, lair_kind) for point in game_map.lair_spots] + game_map.guest_spots
+        return [self._spawn(floor_state, key, point, taken, dist) for point, key in seated]
+
+    @staticmethod
+    def _loot_spots(
+        floor_state: FloorState, open_ground: list[Point], taken: set[Point]
+    ) -> list[Point]:
+        """Where loot may lie, last place first: in coffins if there are any, or on the ground."""
+        asleep = {m.position.point for m in floor_state.monsters}
+        closed = [p for p in floor_state.coffins if p not in asleep]
+        return [p for p in open_ground if p not in taken] + closed
+
+    @staticmethod
+    def _put(floor_state: FloorState, point: Point, key: str) -> None:
+        home = floor_state.coffins if point in floor_state.coffins else floor_state.items
+        home[point] = key
 
     @staticmethod
     def _pick(
@@ -95,13 +120,29 @@ class FloorPopulator:
     ) -> list[Entity]:
         group: list[Entity] = []
         for member in self._content.group_members(key):
-            free = self._free_near(floor_state, point, taken, dist)
+            if self._content.monsters[member].lair:
+                free = self._free_coffin(floor_state, point, taken, dist)
+            else:
+                free = self._free_near(floor_state, point, taken, dist)
             if free is not None:
                 taken.add(free)
                 eid = len(floor_state.monsters) + 1
                 group.append(self._monsters.create(member, free, eid))
                 floor_state.monsters.append(group[-1])
         return group
+
+    @staticmethod
+    def _free_coffin(
+        floor_state: FloorState, point: Point, taken: set[Point], dist: np.ndarray
+    ) -> Point | None:
+        """The nearest coffin without a sleeper that is not right beside the stairs."""
+        spots = [
+            (x, y)
+            for x, y in floor_state.coffins
+            if (x, y) not in taken and dist[x - 1 : x + 2, y - 1 : y + 2].min() >= NEAR_DISTANCE
+        ]
+        x, y = point
+        return min(spots, key=lambda p: ((p[0] - x) ** 2 + (p[1] - y) ** 2, p), default=None)
 
     @staticmethod
     def _free_near(
@@ -135,7 +176,7 @@ class FloorPopulator:
                 floor_state.items[point] = self._loot.random_gear(floor, rng)
         for _ in range(LOOT_PER_FLOOR):
             if spots:
-                floor_state.items[spots.pop()] = self._loot.random_gear(floor, rng)
+                self._put(floor_state, spots.pop(), self._loot.random_gear(floor, rng))
         for _ in range(self._content.consumables_per_floor):
             if spots:
-                floor_state.items[spots.pop()] = self._loot.random_consumable(floor, rng)
+                self._put(floor_state, spots.pop(), self._loot.random_consumable(floor, rng))

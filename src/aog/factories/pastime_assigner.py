@@ -20,7 +20,7 @@ import random
 import numpy as np
 
 from aog.ai.path_finder import PathFinder
-from aog.content.constants import ARGUING, GUARDING, PATROLLING, WORKING
+from aog.content.constants import ARGUING, GUARDING, PATROLLING, SLEEPING, WORKING
 from aog.content.content_registry import ContentRegistry
 from aog.core.types import Point
 from aog.ecs.entity import Entity
@@ -71,6 +71,8 @@ class PastimeAssigner:
         return ground
 
     def _allowed(self, floor_state: FloorState, group: list[Entity]) -> set[str]:
+        if any(self._content.monsters[m.monster.kind].lair for m in group):
+            return {SLEEPING}
         allowed = {GUARDING, *PASTIME_WEIGHTS}
         for monster in group:
             allowed &= {GUARDING, *self._content.monsters[monster.monster.kind].pastimes}

@@ -19,6 +19,7 @@ import numpy as np
 import pygame
 
 from aog.content.constants import ARGUING, PATROLLING, RESIST_NAMES, SLEEPING, WORKING
+from aog.core.types import Point
 from aog.ecs.world import World
 from aog.rendering.camera import Camera
 from aog.rendering.constants import CHAMPION_BLUE, TILE
@@ -31,12 +32,15 @@ from aog.ui.theme.constants import BODY as WHITE
 from aog.ui.theme.constants import BRASS_LIGHT, GAIN, LOSS
 from aog.ui.theme.constants import MUTED as GREY
 from aog.ui.tooltip import Line, Tooltip
+from aog.world.prop_type import PropType
 from aog.world.tile_type import TileType
 
 STAIR_LABELS = {
     TileType.STAIRS_DOWN: "Stairs down (stand on them and press Enter)",
     TileType.STAIRS_UP: "Stairs up (stand on them and press Enter)",
 }
+
+BODY_HINT = ("A bell could wake it. Walk into it to break it", GREY)
 
 CRAFT_LINES = {
     "blood_curse": "Cursed: bleeds, and shares pain with the other cursed",
@@ -77,17 +81,31 @@ class HoverInspector:
         )
         anchor = (mouse[0] + 16, mouse[1] + 12)
         monster = world.blocker_at(tx, ty)
-        if monster is not None and not monster.is_player and world.visible[tx, ty]:
+        body = world.remains_at((tx, ty)) if world.visible[tx, ty] else None
+        if monster is not None and not monster.is_player and world.spotted(monster):
             self._tooltip.draw(screen, self._monster_lines(world, rules, monster.eid), anchor)
         elif (tx, ty) in world.floor_items:
             key = world.floor_items[(tx, ty)]
             lines = self._describer.lines(world, key)
             lines += GearComparison.floor_lines(world, rules, key)
             self._tooltip.draw(screen, lines, anchor)
+        elif body is not None:
+            self._tooltip.draw(screen, [(f"Body of a {body.name}", WHITE), BODY_HINT], anchor)
         else:
+            lurker = monster is not None and world.lurking(monster)
             label = STAIR_LABELS.get(world.game_map.tile_at(tx, ty))
+            label = label or self._prop_label(world, (tx, ty), lurker)
             if label:
                 self._tooltip.draw(screen, [(label, WHITE)], anchor)
+
+    @staticmethod
+    def _prop_label(world: World, tile: Point, ajar: bool) -> str | None:
+        game_map = world.game_map
+        if game_map.walkable[tile] or game_map.prop[tile] != PropType.COFFIN:
+            return None
+        if ajar:
+            return "A coffin. Its lid is crooked"
+        return "A closed coffin" if tile in world.coffins else "An open coffin"
 
     @staticmethod
     def _monster_lines(world: World, rules: GameRules, eid: int) -> list[Line]:
@@ -126,6 +144,8 @@ class HoverInspector:
             lines.append(("About to wake everything nearby. Stop it!", LOSS))
         elif monster.monster.brain.drumming:
             lines.append(("Its drum drives its friends on. Silence it!", LOSS))
+        elif monster.monster.brain.ringing:
+            lines.append(("Its bell rings next. Stop it!", LOSS))
         elif monster.monster.carried:
             lines.append(("Carrying your stolen item. Kill it to get it back", LOSS))
         elif monster.monster.brain.flee_turns > 0:

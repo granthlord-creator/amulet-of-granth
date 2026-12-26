@@ -92,7 +92,14 @@ class ContentLoader:
             },
             biomes=tuple(self._load_biome(r) for r in self._read("biomes.json")),
             vaults={
-                r["key"]: VaultTemplate(r["key"], tuple(r["rows"]), r.get("min_floor", 1))
+                r["key"]: VaultTemplate(
+                    r["key"],
+                    tuple(r["rows"]),
+                    r.get("min_floor", 1),
+                    tuple(r.get("guests", ())),
+                    r.get("upright", False),
+                    r.get("unique", False),
+                )
                 for r in self._read("vaults.json")
             },
             floors=tuple(self._load_floor(r) for r in floors_data["floors"]),
@@ -109,6 +116,7 @@ class ContentLoader:
                 ArgumentScript(tuple(r["lines"]), tuple(r["kinds"]))
                 for r in self._read("arguments.json")
             ),
+            branches=dict(floors_data["branches"]),
         )
         return registry
 
@@ -124,7 +132,7 @@ class ContentLoader:
         r = _with_colors(record)
         if "layouts" in r:
             r["layouts"] = tuple(LayoutChoice(**c) for c in r["layouts"])
-        for name in ("vaults", "decor"):
+        for name in ("vaults", "decor", "vault_count", "regions", "coffins"):
             if name in r:
                 r[name] = tuple(r[name])
         light = {k: tuple(v) if isinstance(v, list) else v for k, v in r.get("light", {}).items()}
@@ -140,6 +148,7 @@ class ContentLoader:
             tuple(record["gear"]),
             record.get("layout", ""),
             record.get("boss", ""),
+            tuple(record.get("guards", ())),
         )
 
     @staticmethod

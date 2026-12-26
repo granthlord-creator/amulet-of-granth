@@ -23,6 +23,7 @@ from aog.effects.vfx.effect_book import EffectBook
 from aog.rendering.awareness_marker_renderer import AwarenessMarkerRenderer
 from aog.rendering.brazier_renderer import BrazierRenderer
 from aog.rendering.champion_glow_renderer import ChampionGlowRenderer
+from aog.rendering.coffin_renderer import CoffinRenderer
 from aog.rendering.danger_mark_renderer import DangerMarkRenderer
 from aog.rendering.effects_renderer import EffectsRenderer
 from aog.rendering.entity_renderer import EntityRenderer
@@ -38,6 +39,7 @@ from aog.rendering.lighting import (
 from aog.rendering.lighting.light_sprite_book import LightSpriteBook
 from aog.rendering.map_surface_builder import MapSurfaceBuilder
 from aog.rendering.projectile_renderer import ProjectileRenderer
+from aog.rendering.remains_renderer import RemainsRenderer
 from aog.rendering.scene import Scene
 from aog.rendering.shield_renderer import ShieldRenderer
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
@@ -81,6 +83,7 @@ class WorldRenderer:
         self._threats = ThreatRenderer(stats)
         self._awareness = AwarenessMarkerRenderer()
         self._sprites = LightSpriteBook()
+        self._atlas = atlas
         self._light = LightMapRenderer(self._sprites)
         self._fixtures = FixtureRenderer(self._sprites)
         self._veil = SightVeil()
@@ -110,6 +113,8 @@ class WorldRenderer:
         BrazierRenderer.draw(
             screen, world, scene.explored, offset, clock, scene.lighting.flickers
         )
+        CoffinRenderer.draw(screen, world, scene.explored, self._atlas.props, offset)
+        RemainsRenderer.draw(screen, world, self._atlas, offset)
         self._items.draw(screen, world, scene.explored, offset, clock)
         stage = scene.stage
         drawn = {z.zid for z in world.zones if self._zone_art.has_art(stage, z)}

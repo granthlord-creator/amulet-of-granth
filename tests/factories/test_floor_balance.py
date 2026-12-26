@@ -24,7 +24,7 @@ SEEDS = 12
 
 @pytest.fixture(scope="module")
 def floors(kit):
-    out = {number: [] for number in range(1, kit.content.last_floor)}
+    out = {number: [] for number in kit.content.branch_floors(1)[:-1]}
     for seed in range(SEEDS):
         for number, state in kit.world(seed).floors.items():
             if number in out:

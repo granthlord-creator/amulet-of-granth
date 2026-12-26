@@ -30,6 +30,7 @@ class WorldFingerprint:
                 number,
                 tuple((m.position.point, m.health.hp, m.alive) for m in state.monsters),
                 tuple(sorted(state.items.items())),
+                tuple(sorted(state.coffins.items())),
             )
             for number, state in sorted(world.floors.items())
             if number != world.floor
@@ -50,6 +51,7 @@ class WorldFingerprint:
             ),
             tuple((z.zid, z.effect_key, z.tiles, z.turns_left) for z in world.zones),
             tuple(sorted(world.braziers)),
+            tuple(sorted(world.coffins.items())),
             tuple(sorted(world.left_behind)),
             WorldFingerprint._echo(world),
         )
@@ -74,6 +76,7 @@ class WorldFingerprint:
             brain.called,
             brain.calling_since,
             brain.drumming,
+            brain.ringing,
             brain.facing,
             brain.flanked,
             brain.provoked,
@@ -83,6 +86,8 @@ class WorldFingerprint:
             brain.fallen_kind,
             e.monster.kind,
             e.monster.carried,
+            e.monster.remains,
+            e.monster.raised,
             WorldFingerprint._champion(e.monster.champion),
             pastime.kind,
             pastime.facing,

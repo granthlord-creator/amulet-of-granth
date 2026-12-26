@@ -32,11 +32,9 @@ class EncounterPlanner:
     def ordinary(self, seed: int, floor: int) -> tuple[WeightedKey, ...]:
         """The floor's monsters, with each kind read from its shifted neighbour floor."""
         floors = self._content.floors
-        biome = floors[floor - 1].biome
-        if floors[floor - 1].boss:
+        if not self._is_plain(floor):
             return ()
-        plain = (n for n, spec in enumerate(floors, start=1) if not spec.boss)
-        numbers = [n for n in plain if floors[n - 1].biome == biome]
+        numbers = [n for n in self._content.branch_floors(floor) if self._is_plain(n)]
         found: list[WeightedKey] = []
         for key in dict.fromkeys(m.key for n in numbers for m in floors[n - 1].monsters):
             shift = derive_rng(seed, f"arrival:{key}").choice(ARRIVAL_SHIFTS)
@@ -44,15 +42,22 @@ class EncounterPlanner:
             found += [m for m in floors[source - 1].monsters if m.key == key]
         return tuple(found)
 
+    def _is_plain(self, floor: int) -> bool:
+        """Boss floors and guarded halls choose their own monsters."""
+        spec = self._content.floors[floor - 1]
+        return not spec.boss and not spec.guards
+
     def specials(self, floor: int, rng: random.Random) -> list[str]:
         """Draw the floor's special monsters and packs."""
         table = self._content.specials
-        weights = [spawn.weight_on(floor, table.fade) for spawn in table.spawns]
+        branch = self._content.biome_of(floor).branch
+        spawns = [spawn for spawn in table.spawns if spawn.branch == branch]
+        weights = [spawn.weight_on(floor, table.fade) for spawn in spawns]
         chosen: dict[str, str] = {}
         for _ in range(table.draws):
             if rng.random() >= table.chance_per_draw(floor):
                 continue
-            spawn = rng.choices(table.spawns, weights)[0]
+            spawn = rng.choices(spawns, weights)[0]
             if floor >= spawn.first_floor and spawn.key not in chosen:
                 chosen[spawn.key] = self._size(spawn, floor, rng)
         return list(chosen.values())

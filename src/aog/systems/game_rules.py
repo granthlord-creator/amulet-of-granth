@@ -38,6 +38,7 @@ from aog.systems.champions.champion_endings import ChampionEndings
 from aog.systems.champions.champion_hits import ChampionHits
 from aog.systems.champions.echo_zone_effect import EchoZoneEffect
 from aog.systems.charges.charge_zone_effect import ChargeZoneEffect
+from aog.systems.coffins.coffin_system import CoffinSystem
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.brew_rules import BrewRules
 from aog.systems.crafts.holy_ground_effect import HolyGroundEffect
@@ -115,6 +116,7 @@ class GameRules:
     sorter: BagSorter
     echoes: EchoSystem
     braziers: BrazierSystem
+    coffins: CoffinSystem
     interest: LootInterest
     sets: WeaponSets
     brews: BrewRules
@@ -206,6 +208,7 @@ class GameRules:
             sorter=BagSorter(content, naming),
             echoes=echoes,
             braziers=BrazierSystem(zones),
+            coffins=CoffinSystem(loot),
             interest=LootInterest(content, naming, stats),
             sets=sets,
             brews=brews,

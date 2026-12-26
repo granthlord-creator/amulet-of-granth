@@ -38,6 +38,7 @@ from aog.effects.ambient_emitter import AmbientEmitter
 from aog.effects.combat_feedback import CombatFeedback
 from aog.effects.effects_layer import EffectsLayer
 from aog.effects.element_style_book import ElementStyleBook
+from aog.effects.crypt_feedback import CryptFeedback
 from aog.effects.feedback_context import FeedbackContext
 from aog.effects.impact_tracker import ImpactTracker
 from aog.effects.item_feedback import ItemFeedback
@@ -116,6 +117,7 @@ class PlayingState(BaseGameState):
             for kind in (
                 CombatFeedback,
                 StatusFeedback,
+                CryptFeedback,
                 ItemFeedback,
                 MagicFeedback,
                 TimeFeedback,

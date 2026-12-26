@@ -31,6 +31,20 @@
   "hunter",
   "troll",
   "ogre",
-  "grumhold"
+  "grumhold",
+  "skeleton_archer",
+  "bone_priest",
+  "ghoul",
+  "undead_wolf",
+  "crypt_guardian",
+  "grave_robber",
+  "body_skeleton",
+  "body_skeleton_archer",
+  "body_undead_wolf",
+  "body_raised_orc",
+  "body_raised_troll",
+  "raised_orc",
+  "raised_troll",
+  "body_bone_knight"
  ]
 }

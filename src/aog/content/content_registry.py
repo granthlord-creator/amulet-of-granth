@@ -10,7 +10,7 @@ Purpose:
 Description:
     ContentRegistry is a frozen slotted dataclass built once by ContentLoader.
     Its deepcopy hook returns itself, so world snapshots share it instead of copying it.
-    Helper methods look up items by full key and list consumables, biome indexes and spells.
+    Helper methods look up items by full key, and tell which branch a floor belongs to.
 """
 
 from __future__ import annotations
@@ -59,6 +59,7 @@ class ContentRegistry:
     consumable_keys: tuple[str, ...] = field(default=())
     spells: dict[str, SpellTemplate] = field(default_factory=dict)
     arguments: tuple[ArgumentScript, ...] = field(default=())
+    branches: dict[str, str] = field(default_factory=dict)
 
     def __deepcopy__(self, memo: dict[int, Any]) -> ContentRegistry:
         return self
@@ -80,6 +81,24 @@ class ContentRegistry:
     def boss_on(self, floor: int) -> str:
         """The boss that rules a floor, or an empty string."""
         return self.floors[floor - 1].boss if 0 < floor <= len(self.floors) else ""
+
+    def branch_floors(self, floor: int) -> range:
+        """All floors of the branch that this floor belongs to."""
+        branch = self.biome_of(floor).branch
+        first = last = floor
+        while first > 1 and self.biome_of(first - 1).branch == branch:
+            first -= 1
+        while last < self.last_floor and self.biome_of(last + 1).branch == branch:
+            last += 1
+        return range(first, last + 1)
+
+    def branch_name(self, floor: int) -> str:
+        branch = self.biome_of(floor).branch
+        return self.branches.get(branch, branch.title())
+
+    def place_name(self, floor: int) -> str:
+        """What players call a floor, such as Crypts 4."""
+        return f"{self.branch_name(floor)} {floor - self.branch_floors(floor).start + 1}"
 
     @property
     def last_floor(self) -> int:

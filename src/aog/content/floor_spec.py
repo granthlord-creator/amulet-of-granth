@@ -33,3 +33,4 @@ class FloorSpec:
     gear_tiers: tuple[int, ...] = (100,)
     layout: str = ""
     boss: str = ""
+    guards: tuple[str, ...] = ()

@@ -1,6 +1,6 @@
 # Enemy design
 
-The plan for enemy variety and elites. Steps 1 to 4 and 6 are built: the behaviours, the life before the fight, the new Dungeon monsters and packs, and Champions (see section 14 of [GAME_GUIDE.md](GAME_GUIDE.md)). The rest is not in the game yet.
+The plan for enemy variety and elites. Steps 1 to 4 and 6 are built: the behaviours, the life before the fight, the new Dungeon monsters and packs, and Champions (see section 14 of [GAME_GUIDE.md](GAME_GUIDE.md)). The monsters of the Crypts are built too. The rest is not in the game yet.
 
 - **Decided** means Kemal chose it.
 - *Proposal* means Claude suggested it. Change or cross out anything.
@@ -77,12 +77,13 @@ Every behaviour except Ambusher is in the game. **Decided:** the Deathadder no l
 | | Orc | Rusher | |
 | | Orc Drummer | Helper | |
 | | Troll | Rusher | Regenerates, fire stops it |
-| **Crypts** | Skeleton Archer (new) | Shooter | |
-| | Ghoul (new) | Ambusher | Hides in coffins |
-| | Frost Wraith | Ambusher | Comes through walls |
-| | Bone Priest (new) | Helper | Raises each corpse once |
-| | Rime Wolf | Rusher, Caller | Howls |
-| | Grave Robber (new) | Thief | Carries what it already stole |
+| **Crypts** | Skeleton Archer | Shooter | |
+| | Ghoul | Feeder | Sleeps in coffins with a crooked lid, eats bodies |
+| | Frost Wraith | Phaser | Comes through walls, hits hard, dies fast |
+| | Bone Priest | Toller | Its bell raises each body once |
+| | Undead Wolf | Rusher, Caller | Howls. Decided: replaces the Rime Wolf |
+| | Crypt Guardian | Protector | Slow and very tough |
+| | Grave Robber | Thief | Carries what it already stole |
 | **Sewer** | Rat swarm | Rusher | |
 | | Giant Slug (new) | Protector | Leaves slowing slime |
 | | Crocodile (new) | Ambusher | Bubbles in the water |
@@ -206,7 +207,7 @@ So floor 14 is now about half as dangerous as before, mostly because packs, arch
 
 ## 8. The next enemy round
 
-**Decided** by Kemal on 2026-12-24, after looking at how Dungeon Crawl Stone Soup handles difficulty. Nothing here is built. The ideas and the order are decided. Every number is a *proposal* to test.
+**Decided** by Kemal on 2026-12-24, after looking at how Dungeon Crawl Stone Soup handles difficulty. Only the Crypts use them so far. The ideas and the order are decided. Every number is a *proposal* to test.
 
 ### The ideas
 
@@ -223,7 +224,7 @@ So floor 14 is now about half as dangerous as before, mostly because packs, arch
 ### The order
 
 1. Races and classes.
-2. The Crypts, designed with these ideas from the start.
+2. The Crypts, designed with these ideas from the start. **Built,** except Queen Ossaria.
 3. Kemal plays them.
 4. The Dungeon gets what worked, mainly on floors 8 to 14.
 5. Every later branch gets its own mix.

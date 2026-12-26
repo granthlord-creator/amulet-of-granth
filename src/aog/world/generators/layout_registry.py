@@ -17,11 +17,14 @@ from __future__ import annotations
 
 from aog.world.generators.arena_layout_generator import ArenaLayoutGenerator
 from aog.world.generators.base_layout_generator import BaseLayoutGenerator
+from aog.world.generators.catacombs_layout_generator import CatacombsLayoutGenerator
+from aog.world.generators.cathedral_layout_generator import CathedralLayoutGenerator
 from aog.world.generators.caves_layout_generator import CavesLayoutGenerator
 from aog.world.generators.city_layout_generator import CityLayoutGenerator
 from aog.world.generators.cross_layout_generator import CrossLayoutGenerator
 from aog.world.generators.hall_layout_generator import HallLayoutGenerator
 from aog.world.generators.mosaic_layout_generator import MosaicLayoutGenerator
+from aog.world.generators.queens_hall_layout_generator import QueensHallLayoutGenerator
 from aog.world.generators.roguey_layout_generator import RogueyLayoutGenerator
 from aog.world.generators.rooms_layout_generator import RoomsLayoutGenerator
 from aog.world.generators.throne_hall_layout_generator import ThroneHallLayoutGenerator
@@ -41,6 +44,9 @@ class LayoutRegistry:
             CityLayoutGenerator(),
             ArenaLayoutGenerator(),
             ThroneHallLayoutGenerator(),
+            CatacombsLayoutGenerator(),
+            CathedralLayoutGenerator(),
+            QueensHallLayoutGenerator(),
         ]
         self._by_name = {g.name: g for g in generators}
 

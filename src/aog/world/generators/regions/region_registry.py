@@ -41,9 +41,14 @@ class RegionRegistry:
             RingRegion(),
         )
 
-    def deal(self, rng: random.Random, count: int) -> list[BaseRegion]:
-        """Pick count regions, making repeats of the same kind unlikely."""
-        weights = [float(region.weight) for region in self.regions]
+    def deal(
+        self, rng: random.Random, count: int, allowed: tuple[str, ...] = ()
+    ) -> list[BaseRegion]:
+        """Pick count regions, making repeats unlikely; allowed names limit the choice."""
+        weights = [
+            float(region.weight) if not allowed or region.name in allowed else 0.0
+            for region in self.regions
+        ]
         dealt: list[BaseRegion] = []
         for _ in range(count):
             index = rng.choices(range(len(self.regions)), weights)[0]

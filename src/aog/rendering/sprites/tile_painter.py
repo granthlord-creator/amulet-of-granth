@@ -21,7 +21,10 @@ from aog.content.biome_template import BiomeTemplate
 from aog.content.content_registry import ContentRegistry
 from aog.rendering.sprites.fixture_painter import FixturePainter
 from aog.rendering.sprites.floor_painter import FloorPainter
+from aog.rendering.sprites.gothic_wall_painter import GothicWallPainter
 from aog.rendering.sprites.wall_painter import WallPainter
+
+BRICK = "brick"
 
 
 class TilePainter:
@@ -35,7 +38,9 @@ class TilePainter:
         return FloorPainter.paint(self._biome(biome_index), variant)
 
     def wall_face(self, biome_index: int, variant: int) -> pygame.Surface:
-        return WallPainter.face(self._biome(biome_index), variant)
+        biome = self._biome(biome_index)
+        gothic = biome.wall_style != BRICK
+        return (GothicWallPainter if gothic else WallPainter).face(biome, variant)
 
     def wall_top(self, biome_index: int, open_sides: str) -> pygame.Surface:
         return WallPainter.top(self._biome(biome_index), open_sides)

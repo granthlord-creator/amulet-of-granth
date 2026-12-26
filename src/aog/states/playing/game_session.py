@@ -109,7 +109,10 @@ class GameSession:
         world, content = self.world, self.rules.content
         self.mood = LightMood.for_floor(content, world.floor)
         crystals = frozenset(i for i, b in enumerate(content.biomes) if b.obstacle == "crystal")
-        self.fixtures = FixturePlacer.place(world.game_map, self.mood.torches, crystals)
+        windows = frozenset(i for i, b in enumerate(content.biomes) if b.wall_style == "chapel")
+        self.fixtures = FixturePlacer.place(
+            world.game_map, self.mood.torches, crystals, windows
+        )
 
     def sync(self, snap: bool = False) -> None:
         self.visuals.sync(self.world, snap)
@@ -124,7 +127,8 @@ class GameSession:
             return False
         if self.check_floor():
             self.banner.show(
-                f"Floor {self.world.floor}: {self.world.floor_state.name}", FLOOR_BANNER_TIME
+                f"{self.world.content.place_name(self.world.floor)}: {self.world.floor_state.name}",
+                FLOOR_BANNER_TIME,
             )
             self.impact.rewind_fx = 0.0
         self.sync()

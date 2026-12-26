@@ -29,6 +29,9 @@ from aog.rendering.constants import TILE
 from aog.rendering.lighting.constants import (
     BURNING_LIGHT,
     BURNING_REACH,
+    CANDLE_FLICKER,
+    CANDLE_LIGHT,
+    CANDLE_REACH,
     CHAMPION_LIGHT,
     CHAMPION_RANGE,
     CHAMPION_REACH,
@@ -67,6 +70,7 @@ FIXTURES: dict[FixtureKind, tuple[int, Color, float]] = {
     FixtureKind.STAIRS_DOWN: (STAIRS_REACH, STAIRS_DOWN_LIGHT, 0.0),
     FixtureKind.STAIRS_UP: (STAIRS_REACH, STAIRS_UP_LIGHT, 0.0),
     FixtureKind.CRYSTAL: (CRYSTAL_REACH, CRYSTAL_LIGHT, 0.0),
+    FixtureKind.CANDLES: (CANDLE_REACH, CANDLE_LIGHT, CANDLE_FLICKER),
 }
 
 
@@ -83,6 +87,8 @@ class LightCollector:
         for fixture in fixtures:
             if fixture.kind is FixtureKind.TORCH:
                 reach, color, amount = TORCH_REACH, mood.torch, TORCH_FLICKER
+            elif fixture.kind is FixtureKind.WINDOW:
+                reach, color, amount = TORCH_REACH, mood.torch, 0.0
             else:
                 reach, color, amount = FIXTURES[fixture.kind]
             if LightMapRenderer.in_view(fixture.lit_from, reach, offset):

@@ -136,7 +136,8 @@ class AutoPilot:
         if session.world.blocker_at(nx, ny) is not None and len(self.path) > 1:
             self.path.clear()
             return
-        self.path.pop(0)
+        if session.world.remains_at((nx, ny)) is None:
+            self.path.pop(0)
         hp = player.health.hp
         if not session.act(MoveCommand(nx - player.position.x, ny - player.position.y)):
             self.path.clear()

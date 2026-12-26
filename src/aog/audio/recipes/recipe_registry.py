@@ -104,6 +104,7 @@ class RecipeRegistry:
             SoundCue.DROP_CLOTH: GoodsHandlingRecipe("cloth", True, 0.4),
             SoundCue.TAKE_TRINKET: GoodsHandlingRecipe("trinket", False, 0.35),
             SoundCue.DROP_TRINKET: GoodsHandlingRecipe("trinket", True, 0.4),
+            SoundCue.HANDBELL: BellRecipe(740.0, 0.7, 0.75, wet=0.4),
             SoundCue.UI_MOVE: InterfaceRecipe(InterfaceTouch.MOVE, 0.16),
             SoundCue.UI_PRESS: InterfaceRecipe(InterfaceTouch.PRESS, 0.3),
             SoundCue.UI_BACK: InterfaceRecipe(InterfaceTouch.BACK, 0.26),

@@ -24,6 +24,8 @@ STRINGS = "strings"
 SHIVER = "shiver"
 CHOIR = "choir"
 GLASS = "glass"
+ORGAN = "organ"
+BELL = "bell"
 
 TAIL_SECONDS = 10.0
 HALL_SECONDS = 4.5

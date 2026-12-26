@@ -26,8 +26,10 @@ class FeatureBlender:
     def __init__(self, regions: RegionRegistry | None = None) -> None:
         self._regions = regions or RegionRegistry()
 
-    def blend(self, game_map: GameMap, rng: random.Random) -> None:
-        for region in self._regions.deal(rng, rng.randint(2, 4)):
+    def blend(
+        self, game_map: GameMap, rng: random.Random, allowed: tuple[str, ...] = ()
+    ) -> None:
+        for region in self._regions.deal(rng, rng.randint(2, 4), allowed):
             w, h = rng.randint(11, 22), rng.randint(9, 15)
             x = rng.randint(1, game_map.width - w - 1)
             y = rng.randint(1, game_map.height - h - 1)

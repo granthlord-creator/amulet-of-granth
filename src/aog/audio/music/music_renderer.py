@@ -25,12 +25,14 @@ from aog.audio.constants import SAMPLE_RATE
 from aog.audio.dsp.mixing import normalize, pan_mono, place, soft_clip
 from aog.audio.dsp.reverb import convolve
 from aog.audio.music.constants import (
+    BELL,
     CHOIR,
     DRONE,
     DRUM,
     GLASS,
     LUTE,
     MASTER_PEAK,
+    ORGAN,
     RECORDER,
     SHIVER,
     STRINGS,
@@ -42,7 +44,9 @@ from aog.audio.music.instruments.bowed_glass import BowedGlass
 from aog.audio.music.instruments.bowed_strings import BowedStrings
 from aog.audio.music.instruments.drone_voice import DroneVoice
 from aog.audio.music.instruments.frame_drum import FrameDrum
+from aog.audio.music.instruments.funeral_bell import FuneralBell
 from aog.audio.music.instruments.ghost_choir import GhostChoir
+from aog.audio.music.instruments.pipe_organ import PipeOrgan
 from aog.audio.music.instruments.plucked_lute import PluckedLute
 from aog.audio.music.instruments.recorder_voice import RecorderVoice
 from aog.audio.music.instruments.wind_bed import WindBed
@@ -70,6 +74,8 @@ class MusicRenderer:
             SHIVER: BowedStrings(gain=0.2, reverb_send=0.8, tremolo_hz=10.0),
             CHOIR: GhostChoir(),
             GLASS: BowedGlass(),
+            ORGAN: PipeOrgan(),
+            BELL: FuneralBell(),
         }
         return cls(band, hall_ir)
 

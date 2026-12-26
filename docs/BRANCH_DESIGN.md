@@ -94,12 +94,45 @@ Today each floor has one staircase each way, and nothing ever follows you.
 
 ### Crypts (10 floors)
 
-*Proposals*
+**Built,** except Queen Ossaria. The rules and numbers are in sections 14 and 15 of [GAME_GUIDE.md](GAME_GUIDE.md).
 
-- **Look:** pale stone, coffins, candles, narrow burial halls.
-- **Enemies:** stronger skeletons, skeleton archers, ghouls, Frost Wraiths (already made, not used yet), bone priests who raise the dead once.
-- **Twist:** some coffins hold treasure and some hold a ghoul.
-- **Boss: Queen Ossaria, the Unburied.** Four coffins stand around her throne. She climbs into one to heal, so you break them to take her escapes away.
+**Decided:** as gothic as possible, and a funeral that never ended. Queen Ossaria refused to be buried. Nobody may be buried before the Queen, so the dead keep standing up.
+
+- **No lines.** The game never tells this story: no speeches, notes or entry texts. The player finds it out by looking.
+- **Look:** pale stone, black iron, pointed arches, candles, stained glass, weeping statues, dead roses and torn velvet. Bone white, black and cold blue. Deep red belongs to the Queen alone.
+- **Sound:** a slow organ, a distant choir and one funeral bell.
+- **Three stages and a hall:**
+
+| Floors | Place | What it shows |
+|---|---|---|
+| 1-3 | Guests' tombs | The guests were buried around the feast they came for |
+| 4-6 | Chapels | The same Queen in every window, with her face scratched out |
+| 7-9 | Royal tombs | Her family, in coffins chained from the outside |
+| 10 | The Queen's hall | Her throne, four coffins and an open grave that is still empty |
+
+- **Rooms that tell something:** a set table with one chair pulled out, the tombs of the royal hounds, a dug-up grave with a shovel and a lantern, and an unfinished statue of the Queen.
+- **Twist:** bodies stay on the floor and a Bone Priest's bell wakes them once. Some coffins hold loot and some hold a Ghoul.
+- **From the Dungeon:** Skeletons and Bone Knights. A troll or an orc warband wanders in now and then, and can be raised too.
+
+#### Boss: Queen Ossaria, the Unburied
+
+**Decided, not built.** Until she exists, guards hold her hall. Every number here is a first draft.
+
+- **Look:** tall and thin, in a black burial dress with a torn train and a veil. Her crown has grown into her skull, and she carries red roses.
+- **Her army:** the four coffins slowly let out undead, up to a limit. A magical barrier protects the coffins.
+- **The waves:** at 80%, 60%, 40% and 20% of her health the barrier leaves the coffins and closes around her, and a bigger wave comes. Beat the wave and break one coffin. Then the barrier goes back to the coffins that are left, and she can be hurt again.
+
+| Her health | Wave |
+|---|---|
+| 80% | Skeletons |
+| 60% | Skeleton Archers and Undead Wolves |
+| 40% | Ghouls and Bone Knights |
+| 20% | A Crypt Guardian leading a mix of them all |
+
+- **The last bell:** after the fourth coffin the great bell tolls once, and every body still whole in the hall stands up.
+- **The Queen herself** walks slowly towards you, hits very hard and never stops, not even behind the barrier. So every turn spent breaking a body brings her closer. How many you leave behind is your choice.
+- **She never heals.**
+- **Her end:** she falls into the empty grave. The bell stops and the candles go out one by one. No words.
 
 ### Sewer (10 floors)
 
@@ -228,7 +261,7 @@ Humans see 4 choices again. Rogue crits on backstabs stay at +25%, also with Ass
 2. **The Dungeon:** new look, orcs and trolls, 15 floors. The Ashen Halls move to the Depths.
 3. **Boss basics and Grumhold:** boss room, health bar, warnings before big attacks, no rewinding, perk choice.
 4. **Strandhold:** the first side branch, with the 1 of 3 item reward.
-5. **Crypts**, then **Khaki Fields** and **Lunar Temple**.
+5. **Crypts** (built, without Queen Ossaria), then **Khaki Fields** and **Lunar Temple**.
 6. **Sewer**, then **Arocha's Prison**.
 7. **Depths**, then **The Pact Halls** and **The Void**.
 8. **Granth's Lair** and the ending.

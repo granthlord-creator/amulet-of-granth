@@ -22,6 +22,9 @@ from aog.audio.music.scores.ashen_boss_score import AshenBossScore
 from aog.audio.music.scores.ashen_dread_score import AshenDreadScore
 from aog.audio.music.scores.ashen_halls_score import AshenHallsScore
 from aog.audio.music.scores.ashen_unease_score import AshenUneaseScore
+from aog.audio.music.scores.crypt_hall_score import CryptHallScore
+from aog.audio.music.scores.crypt_procession_score import CryptProcessionScore
+from aog.audio.music.scores.crypt_vigil_score import CryptVigilScore
 from aog.audio.music_track import MusicTrack
 
 
@@ -32,6 +35,9 @@ class TrackRegistry:
             MusicTrack.ASHEN_UNEASE: lambda: AshenUneaseScore().build(),
             MusicTrack.ASHEN_DREAD: lambda: AshenDreadScore().build(),
             MusicTrack.ASHEN_BOSS: lambda: AshenBossScore().build(),
+            MusicTrack.CRYPT_PROCESSION: lambda: CryptProcessionScore().build(),
+            MusicTrack.CRYPT_VIGIL: lambda: CryptVigilScore().build(),
+            MusicTrack.CRYPT_HALL: lambda: CryptHallScore().build(),
         }
         missing = set(MusicTrack) - set(self._builders)
         if missing:

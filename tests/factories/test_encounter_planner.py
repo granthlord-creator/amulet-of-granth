@@ -43,10 +43,19 @@ def test_deadly_specials_stay_off_the_first_four_floors(planner):
 
 
 def test_every_special_can_appear_on_every_later_floor(planner, kit):
-    keys = {spawn.key for spawn in kit.content.specials.spawns}
-    for floor in range(5, kit.content.last_floor + 1):
+    spawns = kit.content.specials.spawns
+    keys = {spawn.key for spawn in spawns if spawn.branch == "dungeon"}
+    for floor in list(kit.content.branch_floors(1))[4:]:
         found = {key.removesuffix("_large") for key in shares(planner, floor)}
         assert found == keys, floor
+
+
+def test_each_branch_draws_only_its_own_specials(planner, kit):
+    crypts = {spawn.key for spawn in kit.content.specials.spawns if spawn.branch == "crypts"}
+    assert "undead_wolf_pack" not in shares(planner, 16)
+    assert set(shares(planner, 24)) == crypts
+    rare = shares(planner, 24)
+    assert max(rare["troll"], rare["orc_warband"]) < min(rare["funeral"], rare["guard_post"]) / 2
 
 
 def test_depth_only_shifts_the_odds(planner):
@@ -74,4 +83,5 @@ def test_ordinary_monsters_arrive_on_different_floors(planner, kit):
     assert planner.ordinary(7, 6) == planner.ordinary(7, 6)
     for seed in range(30):
         assert all(planner.ordinary(seed, n) for n in range(1, 15))
-    assert planner.ordinary(7, 15) == ()
+    assert planner.ordinary(7, 15) == planner.ordinary(7, 25) == ()
+    assert {first(seed, "frost_wraith") for seed in range(30)} == {18, 19, 20}

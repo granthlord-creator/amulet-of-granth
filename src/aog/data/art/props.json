@@ -1,0 +1,25 @@
+{
+ "cell": 32,
+ "columns": 10,
+ "names": [
+  "coffin",
+  "chained_coffin",
+  "royal_coffin",
+  "open_coffin",
+  "ajar_coffin",
+  "pew",
+  "pew_mourner",
+  "feast_table",
+  "chair",
+  "gravestone",
+  "open_grave",
+  "royal_grave",
+  "statue",
+  "unfinished_statue",
+  "hound_tomb",
+  "altar",
+  "candelabrum",
+  "lantern",
+  "throne"
+ ]
+}

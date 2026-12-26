@@ -29,6 +29,7 @@ class BrainComponent:
     called: bool = False
     calling_since: int | None = None
     drumming: bool = False
+    ringing: bool = False
     facing: Point = (0, 0)
     flanked: int = 0
     provoked: bool = False
@@ -43,7 +44,7 @@ class BrainComponent:
 
     def interrupt(self) -> None:
         """Break a call that has started; the monster does not get to try again."""
-        self.drumming = False
+        self.drumming = self.ringing = False
         if self.is_calling:
             self.calling_since = None
             self.called = True
@@ -52,4 +53,4 @@ class BrainComponent:
         """Drop what was under way when the player disappears, so it starts afresh next time."""
         self.calling_since = None
         self.flee_turns = 0
-        self.drumming = False
+        self.drumming = self.ringing = False

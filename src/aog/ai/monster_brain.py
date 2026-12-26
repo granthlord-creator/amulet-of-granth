@@ -21,14 +21,17 @@ from aog.ai.behaviours.bomber_behaviour import BomberBehaviour
 from aog.ai.behaviours.caller_behaviour import CallerBehaviour
 from aog.ai.behaviours.charger_behaviour import ChargerBehaviour
 from aog.ai.behaviours.coward_behaviour import CowardBehaviour
+from aog.ai.behaviours.feeder_behaviour import FeederBehaviour
 from aog.ai.behaviours.flutter_behaviour import FlutterBehaviour
 from aog.ai.behaviours.helper_behaviour import HelperBehaviour
 from aog.ai.behaviours.mender_behaviour import MenderBehaviour
+from aog.ai.behaviours.phaser_behaviour import PhaserBehaviour
 from aog.ai.behaviours.protector_behaviour import ProtectorBehaviour
 from aog.ai.behaviours.shooter_behaviour import ShooterBehaviour
 from aog.ai.behaviours.slammer_behaviour import SlammerBehaviour
 from aog.ai.behaviours.splitter_behaviour import SplitterBehaviour
 from aog.ai.behaviours.thief_behaviour import ThiefBehaviour
+from aog.ai.behaviours.toller_behaviour import TollerBehaviour
 from aog.ai.behaviours.troll_king_behaviour import TrollKingBehaviour
 from aog.ai.chase_ai import ChaseAi
 from aog.ai.monster_caster_protocol import MonsterCasterProtocol
@@ -37,14 +40,17 @@ from aog.content.constants import (
     CALLER,
     CHARGER,
     COWARD,
+    FEEDER,
     FLUTTER,
     HELPER,
     MENDER,
+    PHASER,
     PROTECTOR,
     SHOOTER,
     SLAMMER,
     SPLITTER,
     THIEF,
+    TOLLER,
     TROLL_KING,
 )
 from aog.core.base_event import BaseEvent
@@ -53,6 +59,7 @@ from aog.ecs.world import World
 from aog.factories.monster_factory import MonsterFactory
 from aog.systems.bones.bone_rules import BoneRules
 from aog.systems.combat_system import CombatSystem
+from aog.systems.remains.remains_rules import RemainsRules
 from aog.systems.zones.zone_system import ZoneSystem
 
 
@@ -79,6 +86,9 @@ class MonsterBrain(BaseMonsterAi):
             MENDER: MenderBehaviour(),
             CHARGER: ChargerBehaviour(zones),
             SLAMMER: SlammerBehaviour(zones),
+            TOLLER: TollerBehaviour(RemainsRules(monsters)),
+            FEEDER: FeederBehaviour(),
+            PHASER: PhaserBehaviour(),
         }
 
     def act(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:

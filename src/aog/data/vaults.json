@@ -35,5 +35,78 @@
     "key": "overgrown_altar",
     "rows": ["..m.m..", ".m###m.", "m.#$#.m", ".m...m.", "..mMm.."],
     "min_floor": 4
+  },
+  {
+    "key": "funeral_feast",
+    "rows": ["ccc.c..", "TTTTT.c", "ccccc..", ".....G."],
+    "unique": true,
+    "upright": true
+  },
+  {
+    "key": "robbed_grave",
+    "rows": ["g.g..g", "...L..", ".g.O.g", "...N.."],
+    "unique": true,
+    "upright": true,
+    "guests": ["grave_robber"]
+  },
+  {
+    "key": "mourners",
+    "rows": ["HHhHH", ".....", "HHHhH"],
+    "upright": true
+  },
+  {
+    "key": "plain_coffins",
+    "rows": ["C.C.C", ".....", "o.b.o"],
+    "upright": true
+  },
+  {
+    "key": "sleeper",
+    "rows": ["o...o", ".C.G.", "..b..", "..$.."],
+    "upright": true
+  },
+  {
+    "key": "little_graveyard",
+    "rows": ["g.g.g", "r...o", "g.g.g"]
+  },
+  {
+    "key": "hound_tombs",
+    "rows": ["k.k.k", "N...N", "k.k.k", "..N.."],
+    "unique": true,
+    "guests": ["undead_wolf", "undead_wolf", "undead_wolf"]
+  },
+  {
+    "key": "unfinished_statue",
+    "rows": [".i.i.", "..U..", ".b.b."],
+    "unique": true,
+    "upright": true
+  },
+  {
+    "key": "side_altar",
+    "rows": ["i.A.i", "..v..", "H.h.H"],
+    "upright": true
+  },
+  {
+    "key": "weeping_statues",
+    "rows": ["S.S", "r.o", "..."],
+    "upright": true
+  },
+  {
+    "key": "candle_shrine",
+    "rows": ["o.o", ".S.", "oro"]
+  },
+  {
+    "key": "royal_family",
+    "rows": ["X.X.X", "r.v.r", "X.X.X", ".i.i."],
+    "upright": true
+  },
+  {
+    "key": "royal_couple",
+    "rows": ["i...i", ".X.X.", "rvvvr"],
+    "upright": true
+  },
+  {
+    "key": "last_guard",
+    "rows": ["..M..", "S...S", ".v$v."],
+    "upright": true
   }
 ]

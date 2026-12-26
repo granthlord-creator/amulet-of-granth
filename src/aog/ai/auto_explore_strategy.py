@@ -28,7 +28,7 @@ from aog.ecs.world import World
 class AutoExploreStrategy:
     @staticmethod
     def visible_monsters(world: World) -> list[Entity]:
-        return [m for m in world.monsters() if world.visible[m.position.x, m.position.y]]
+        return [m for m in world.monsters() if world.spotted(m)]
 
     def decide(self, world: World, explored: np.ndarray, ignore_items: set[Point]) -> AutoDecision:
         here = world.player.position.point
