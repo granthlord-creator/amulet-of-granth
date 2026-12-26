@@ -50,6 +50,20 @@ These came up while designing, and new ideas should follow them too.
 5. **No pets.** A companion is a whole second character to balance.
 6. **Classes don't share tricks.** Striking back belongs to the Warrior, turning attacks away to the Monk, healing from blood to the Vampire.
 
+## Numbers for every class
+
+1. **Damage is a percentage of your normal hit,** so it grows with your weapon. Spells, bombs and other Intelligence powers keep their own formula.
+2. **Recharge depends on what the ability is for:**
+
+| Kind | Recharge | Examples |
+|---|---|---|
+| Used all the time | 4-6 turns | Switch 4, Cleave 5, Throw 6 |
+| A strong move | 8-12 | Bomb 10 |
+| Decides a fight | 20-30 | Brace 20, Aegis 25, Rampage 30 |
+| Ultimate | 60 | About once per big fight |
+
+The Warrior's numbers are **approved**. The other classes follow one at a time.
+
 ## Warrior: the Weapon Master
 
 **Protect this:** everyone else picks one way to fight. The Warrior brings two and changes between them. Only the weapons in your hands ever count.
@@ -64,8 +78,23 @@ These came up while designing, and new ideas should follow them too.
 | 25 | **Meisterhau:** for 6 turns, every normal attack hits everyone next to you and deals 50% more | |
 | 28 | **Blade Storm:** move 4 tiles and hit everything you pass | **Duel:** you and one enemy can only hurt each other for a few turns |
 | 31 | **Limit Break:** Shield Bash moves anything, and Cleave reaches 2 tiles | |
-| 34 | **Unending:** each kill adds a turn to Meisterhau, up to 10 in total | **Final Cut:** the last attack of Meisterhau deals double damage |
+| 34 | **Unending:** each kill adds a turn to Meisterhau, up to 10 in total | **Final Cut:** the last attack of Meisterhau deals 300% damage |
 
+| Ability | Recharge | Numbers |
+|---|---|---|
+| Weapon Throw | 8 | 150% damage, 5 tiles. Picking the weapon up is free |
+| Lunge | 8 | 125% damage, up to 3 tiles |
+| Sunder | - | Halves Defense for 4 turns |
+| Execute | 10 | 250% damage below a third of health |
+| Disarm | 12 | Half damage and no shooting for 5 turns, 2 on bosses |
+| Zwerchhau | with Brace | 100% damage back, once per enemy per turn |
+| Meisterhau | 60 | 6 turns, 150% to everyone next to you |
+| Blade Storm | 20 | 150% to everything you pass, 4 tiles |
+| Duel | 30 | 5 turns |
+| Final Cut | - | The last attack of Meisterhau deals 300% instead of 150% |
+
+- **Weapon Throw** doesn't give the 50% bonus of Switch, or it would do Switch's job and deal damage on top.
+- **Sunder** is for armoured enemies: about 27% more damage to a Crypt Guardian, almost nothing to a goblin. Rhythm is the choice for everything else.
 - **Execute** doesn't ready itself, so it can't chain through a weak crowd.
 - **Zwerchhau:** blocked hits count too. Each enemy is hit back once per turn, with a normal hit. Arrows and spells don't trigger it. A Minotaur doesn't also headbutt for the same hit.
 - **Meisterhau** doesn't stack with the bonus from switching, so you never have to switch during it.
@@ -304,7 +333,7 @@ The style is approved: 11x11 dots, a few flat colours and a dark outline, each d
 
 ## Still to decide
 
-1. **Recharge times** of every new ability.
+1. **Recharge times** of every new ability, except the Warrior's.
 2. **Damage** of every new ability that has no number above.
 3. **The Elementalist and the Ranger:** main attribute, starting gear, Stealth and look. *Proposal:* Intelligence and Dexterity.
 4. **The numbers of reactions:** how much the fire explosion and the lightning jump deal.
