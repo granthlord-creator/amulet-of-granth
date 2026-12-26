@@ -15,7 +15,7 @@
    30,
    50
   ],
-  "hp_cost": 8,
+  "intelligence": 6, "hp_cost": 8,
   "cooldown": 1,
   "range": 7,
   "speed": 6,
@@ -44,7 +44,7 @@
    30,
    50
   ],
-  "hp_cost": 5,
+  "intelligence": 8, "hp_cost": 8,
   "cooldown": 2,
   "range": 8,
   "speed": 5,
@@ -76,7 +76,7 @@
    30,
    50
   ],
-  "hp_cost": 3,
+  "intelligence": 9, "hp_cost": 5,
   "cooldown": 6,
   "range": 6,
   "effects": [
@@ -106,7 +106,7 @@
    30,
    50
   ],
-  "hp_cost": 12,
+  "intelligence": 10, "hp_cost": 12,
   "cooldown": 12,
   "self_effects": [
    {
@@ -131,7 +131,7 @@
    30,
    50
   ],
-  "hp_cost": 4,
+  "intelligence": 15, "hp_cost": 7,
   "cooldown": 5,
   "range": 7,
   "effects": [
@@ -165,7 +165,7 @@
    30,
    50
   ],
-  "hp_cost": 10,
+  "intelligence": 16, "hp_cost": 14,
   "cooldown": 12,
   "radius": 2,
   "effects": [
@@ -195,7 +195,7 @@
    30,
    50
   ],
-  "hp_cost": 15,
+  "intelligence": 18, "hp_cost": 20,
   "cooldown": 25,
   "self_effects": [
    {
@@ -221,7 +221,7 @@
    30,
    50
   ],
-  "hp_cost": 8,
+  "intelligence": 25, "hp_cost": 13,
   "cooldown": 16,
   "range": 7,
   "radius": 1,
@@ -252,7 +252,7 @@
    200,
    60
   ],
-  "mana": 4,
+  "intelligence": 8, "mana": 6,
   "cooldown": 1,
   "range": 8,
   "speed": 4,
@@ -287,7 +287,7 @@
    200,
    60
   ],
-  "mana": 5,
+  "intelligence": 9, "mana": 8,
   "cooldown": 4,
   "range": 7,
   "effects": [
@@ -321,7 +321,7 @@
    200,
    60
   ],
-  "mana": 8,
+  "intelligence": 11, "mana": 12,
   "cooldown": 10,
   "range": 7,
   "radius": 1,
@@ -360,7 +360,7 @@
    200,
    60
   ],
-  "mana": 9,
+  "intelligence": 15, "mana": 18,
   "cooldown": 9,
   "range": 7,
   "radius": 1,
@@ -389,7 +389,7 @@
    200,
    60
   ],
-  "mana": 12,
+  "intelligence": 18, "mana": 24,
   "cooldown": 16,
   "range": 7,
   "radius": 2,
@@ -425,7 +425,7 @@
    200,
    60
   ],
-  "mana": 10,
+  "intelligence": 24, "mana": 25,
   "cooldown": 12,
   "range": 7,
   "effects": [
@@ -451,7 +451,7 @@
    130,
    80
   ],
-  "mana": 6,
+  "intelligence": 9, "mana": 9,
   "cooldown": 20,
   "self_effects": [
    {
@@ -477,7 +477,7 @@
    130,
    80
   ],
-  "mana": 6,
+  "intelligence": 9, "mana": 9,
   "cooldown": 20,
   "self_effects": [
    {
@@ -503,7 +503,7 @@
    130,
    80
   ],
-  "mana": 7,
+  "intelligence": 10, "mana": 11,
   "cooldown": 6,
   "range": 7,
   "speed": 2,
@@ -536,7 +536,7 @@
    130,
    80
   ],
-  "mana": 9,
+  "intelligence": 16, "mana": 18,
   "cooldown": 12,
   "radius": 2,
   "effects": [
@@ -568,7 +568,7 @@
    130,
    80
   ],
-  "mana": 10,
+  "intelligence": 16, "mana": 20,
   "cooldown": 30,
   "self_effects": [
    {
@@ -599,7 +599,7 @@
    130,
    80
   ],
-  "mana": 12,
+  "intelligence": 25, "mana": 30,
   "cooldown": 35,
   "self_effects": [
    {
@@ -625,7 +625,7 @@
    120,
    40
   ],
-  "mana": 5,
+  "intelligence": 9, "mana": 8,
   "cooldown": 4,
   "range": 8,
   "speed": 4,
@@ -659,7 +659,7 @@
    120,
    40
   ],
-  "mana": 6,
+  "intelligence": 8, "mana": 9,
   "cooldown": 6,
   "range": 10,
   "speed": 6,
@@ -694,7 +694,7 @@
    120,
    40
   ],
-  "mana": 10,
+  "intelligence": 17, "mana": 20,
   "cooldown": 14,
   "range": 7,
   "effects": [
@@ -726,7 +726,7 @@
    120,
    40
   ],
-  "mana": 10,
+  "intelligence": 17, "mana": 20,
   "cooldown": 16,
   "range": 7,
   "radius": 1,
@@ -765,7 +765,7 @@
    120,
    40
   ],
-  "mana": 12,
+  "intelligence": 18, "mana": 24,
   "cooldown": 18,
   "range": 8,
   "speed": 3,
@@ -800,7 +800,7 @@
    120,
    40
   ],
-  "mana": 20,
+  "intelligence": 30, "mana": 50,
   "cooldown": 40,
   "range": 7,
   "radius": 2,
@@ -833,7 +833,7 @@
    230,
    120
   ],
-  "mana": 3,
+  "intelligence": 8, "mana": 5,
   "cooldown": 1,
   "range": 8,
   "speed": 8,
@@ -868,7 +868,7 @@
    230,
    120
   ],
-  "mana": 8,
+  "intelligence": 12, "mana": 12,
   "cooldown": 10,
   "radius": 1,
   "effects": [
@@ -907,7 +907,7 @@
    230,
    120
   ],
-  "mana": 10,
+  "intelligence": 17, "mana": 20,
   "cooldown": 8,
   "range": 7,
   "effects": [
@@ -940,7 +940,7 @@
    230,
    120
   ],
-  "mana": 12,
+  "intelligence": 19, "mana": 24,
   "cooldown": 14,
   "range": 8,
   "speed": 2,
@@ -976,7 +976,7 @@
    230,
    120
   ],
-  "mana": 14,
+  "intelligence": 20, "mana": 28,
   "cooldown": 16,
   "range": 10,
   "speed": 12,
@@ -1005,7 +1005,7 @@
    230,
    120
   ],
-  "mana": 15,
+  "intelligence": 26, "mana": 38,
   "cooldown": 18,
   "range": 8,
   "effects": [
@@ -1038,7 +1038,7 @@
    210,
    255
   ],
-  "mana": 4,
+  "intelligence": 8, "mana": 6,
   "cooldown": 2,
   "range": 8,
   "speed": 4,
@@ -1072,7 +1072,7 @@
    210,
    255
   ],
-  "mana": 8,
+  "intelligence": 11, "mana": 12,
   "cooldown": 12,
   "range": 7,
   "radius": 1,
@@ -1111,7 +1111,7 @@
    210,
    255
   ],
-  "mana": 10,
+  "intelligence": 16, "mana": 20,
   "cooldown": 14,
   "radius": 2,
   "effects": [
@@ -1143,7 +1143,7 @@
    210,
    255
   ],
-  "mana": 10,
+  "intelligence": 17, "mana": 20,
   "cooldown": 10,
   "range": 7,
   "effects": [
@@ -1175,7 +1175,7 @@
    210,
    255
   ],
-  "mana": 8,
+  "intelligence": 24, "mana": 20,
   "cooldown": 8,
   "range": 7,
   "effects": [
@@ -1202,7 +1202,7 @@
    210,
    255
   ],
-  "mana": 16,
+  "intelligence": 27, "mana": 40,
   "cooldown": 24,
   "range": 7,
   "radius": 2,
@@ -1241,7 +1241,7 @@
    235,
    215
   ],
-  "mana": 4,
+  "intelligence": 8, "mana": 6,
   "cooldown": 3,
   "range": 8,
   "speed": 7,
@@ -1274,7 +1274,7 @@
    235,
    215
   ],
-  "mana": 6,
+  "intelligence": 9, "mana": 9,
   "cooldown": 20,
   "self_effects": [
    {
@@ -1300,7 +1300,7 @@
    235,
    215
   ],
-  "mana": 6,
+  "intelligence": 10, "mana": 9,
   "cooldown": 12,
   "range": 6,
   "self_effects": [
@@ -1325,7 +1325,7 @@
    235,
    215
   ],
-  "mana": 5,
+  "intelligence": 15, "mana": 10,
   "cooldown": 8,
   "range": 7,
   "effects": [
@@ -1356,7 +1356,7 @@
    235,
    215
   ],
-  "mana": 9,
+  "intelligence": 16, "mana": 18,
   "cooldown": 12,
   "range": 7,
   "radius": 2,
@@ -1388,7 +1388,7 @@
    235,
    215
   ],
-  "mana": 8,
+  "intelligence": 15, "mana": 16,
   "cooldown": 10,
   "radius": 1,
   "effects": [
@@ -1419,7 +1419,7 @@
    235,
    215
   ],
-  "mana": 16,
+  "intelligence": 27, "mana": 40,
   "cooldown": 22,
   "range": 7,
   "radius": 2,
@@ -1452,7 +1452,7 @@
    75,
    45
   ],
-  "hp_cost": 10,
+  "intelligence": 27, "hp_cost": 16,
   "cooldown": 20,
   "range": 7,
   "effects": [
@@ -1489,7 +1489,7 @@
    115,
    55
   ],
-  "hp_cost": 6,
+  "intelligence": 26, "hp_cost": 11,
   "cooldown": 8,
   "range": 8,
   "speed": 4,
@@ -1529,7 +1529,7 @@
    120,
    152
   ],
-  "hp_cost": 10,
+  "intelligence": 27, "hp_cost": 16,
   "cooldown": 18,
   "radius": 2,
   "effects": [
@@ -1566,7 +1566,7 @@
    130,
    85
   ],
-  "hp_cost": 8,
+  "intelligence": 26, "hp_cost": 14,
   "cooldown": 12,
   "range": 7,
   "effects": [
@@ -1610,7 +1610,7 @@
    132,
    132
   ],
-  "hp_cost": 6,
+  "intelligence": 26, "hp_cost": 11,
   "cooldown": 10,
   "range": 8,
   "speed": 8,
@@ -1649,7 +1649,7 @@
    80,
    65
   ],
-  "hp_cost": 15,
+  "intelligence": 28, "hp_cost": 22,
   "cooldown": 30,
   "self_effects": [
    {
@@ -1676,7 +1676,7 @@
    160,
    50
   ],
-  "mana": 14,
+  "intelligence": 27, "mana": 35,
   "cooldown": 18,
   "range": 7,
   "radius": 1,
@@ -1719,7 +1719,7 @@
    205,
    157
   ],
-  "mana": 12,
+  "intelligence": 26, "mana": 30,
   "cooldown": 14,
   "range": 7,
   "radius": 1,
@@ -1755,7 +1755,7 @@
    215,
    90
   ],
-  "mana": 12,
+  "intelligence": 26, "mana": 30,
   "cooldown": 10,
   "range": 7,
   "effects": [
@@ -1803,7 +1803,7 @@
    165,
    70
   ],
-  "mana": 12,
+  "intelligence": 26, "mana": 30,
   "cooldown": 26,
   "radius": 1,
   "effects": [
@@ -1839,7 +1839,7 @@
    217,
    137
   ],
-  "mana": 10,
+  "intelligence": 26, "mana": 25,
   "cooldown": 10,
   "range": 8,
   "speed": 6,
@@ -1881,7 +1881,7 @@
    175,
    80
   ],
-  "mana": 18,
+  "intelligence": 30, "mana": 45,
   "cooldown": 24,
   "range": 7,
   "radius": 1,
@@ -1922,7 +1922,7 @@
    165,
    147
   ],
-  "mana": 14,
+  "intelligence": 27, "mana": 35,
   "cooldown": 16,
   "range": 7,
   "effects": [
@@ -1962,7 +1962,7 @@
    125,
    60
   ],
-  "mana": 14,
+  "intelligence": 27, "mana": 35,
   "cooldown": 28,
   "radius": 1,
   "effects": [
@@ -1998,7 +1998,7 @@
    177,
    127
   ],
-  "mana": 14,
+  "intelligence": 27, "mana": 35,
   "cooldown": 16,
   "range": 8,
   "speed": 5,
@@ -2039,7 +2039,7 @@
    220,
    187
   ],
-  "mana": 13,
+  "intelligence": 27, "mana": 33,
   "cooldown": 12,
   "range": 7,
   "effects": [
@@ -2087,7 +2087,7 @@
    180,
    100
   ],
-  "mana": 14,
+  "intelligence": 27, "mana": 35,
   "cooldown": 28,
   "radius": 2,
   "effects": [
@@ -2128,7 +2128,7 @@
    232,
    167
   ],
-  "mana": 16,
+  "intelligence": 28, "mana": 40,
   "cooldown": 22,
   "radius": 3,
   "effects": [
@@ -2174,7 +2174,7 @@
    170,
    167
   ],
-  "mana": 12,
+  "intelligence": 26, "mana": 30,
   "cooldown": 26,
   "radius": 1,
   "effects": [
@@ -2210,7 +2210,7 @@
    222,
    235
   ],
-  "mana": 12,
+  "intelligence": 26, "mana": 30,
   "cooldown": 12,
   "range": 8,
   "speed": 7,
@@ -2251,7 +2251,7 @@
    182,
    147
   ],
-  "mana": 14,
+  "intelligence": 27, "mana": 35,
   "cooldown": 26,
   "radius": 2,
   "effects": [

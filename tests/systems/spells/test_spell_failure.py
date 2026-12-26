@@ -34,6 +34,22 @@ def test_starting_casters_are_reliable_with_first_tier(kit):
         assert kit.rules.spells.failure.chance(player, kit.content.spells["frost_bolt"]) == 0
 
 
+def test_a_warrior_must_work_for_even_a_simple_spell(kit):
+    player = kit.world(1, "warrior").player
+    player.equipment.slots.clear()
+    learnable = [kit.content.spells[key] for key in kit.rules.spells.keys]
+    assert min(kit.rules.spells.failure.chance(player, spell) for spell in learnable) >= 50
+
+
+def test_wits_do_not_carry_armour(kit):
+    player, bolt = kit.world(1, "blood_warlock").player, kit.content.spells["frost_bolt"]
+    player.equipment.slots.clear()
+    player.equipment.slots["armor"] = "iron_plate"
+    before = kit.rules.spells.failure.chance(player, bolt)
+    player.progression.stats["int"] += 30
+    assert kit.rules.spells.failure.chance(player, bolt) == before > 0
+
+
 def test_a_fizzle_costs_the_turn_and_the_mana(kit):
     fizzled = 0
     for seed in range(12):
@@ -41,7 +57,7 @@ def test_a_fizzle_costs_the_turn_and_the_mana(kit):
         px, py = world.player.position.point
         goblin = kit.place(world, "goblin", (px + 3, py))
         world.player.spellbook.learn("frost_bolt")
-        world.player.progression.stats["int"] = -20
+        world.player.progression.stats["int"] = 3
         world.player.mana.current, time = 50, world.time
         if kit.perform(world, "cast", "frost_bolt", px + 3, py) is None:
             continue

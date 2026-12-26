@@ -18,6 +18,7 @@ from __future__ import annotations
 
 def setup(kit, key: str, seed: int = 3):
     world = kit.open_field(kit.world(seed, "blood_warlock"))
+    world.player.progression.stats["int"] = 30
     world.player.spellbook.learn(key)
     return world, world.player.position.point
 

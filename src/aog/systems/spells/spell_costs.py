@@ -22,7 +22,7 @@ from aog.systems.crafts.blood_debt import BloodDebt
 from aog.systems.mana.mana_system import ManaSystem
 from aog.systems.stats_system import StatsSystem
 
-BLOOD_PER_MANA_PCT = 1
+BLOOD_PER_MANA_PCT = 0.7
 
 
 class SpellCosts:

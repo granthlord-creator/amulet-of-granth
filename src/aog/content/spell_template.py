@@ -37,6 +37,7 @@ class SpellTemplate:
     glyph: str
     range: int = 7
     radius: int = 0
+    intelligence: int = 0
     mana: int = 0
     hp_cost: int = 0
     cooldown: int = 0

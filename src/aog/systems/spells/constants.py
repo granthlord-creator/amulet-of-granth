@@ -16,8 +16,7 @@ Description:
 from __future__ import annotations
 
 SCALE_BASE = 100
-TIER_INTELLIGENCE: dict[int, int] = {1: 4, 2: 8, 3: 12}
-FAIL_PCT_PER_POINT = 8
+FAIL_PCT_PER_POINT = 10
 BURDEN_PER_STRENGTH = 2
 MAX_FAIL_PCT = 95
 FIZZLE = "fizzle"

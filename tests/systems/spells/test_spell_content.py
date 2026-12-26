@@ -48,6 +48,13 @@ def test_every_learnable_spell_has_a_tome(kit):
         assert tome.consumable, key
 
 
+def test_higher_tiers_ask_for_more_intelligence(kit):
+    spells = [kit.content.spells[key] for key in kit.rules.spells.keys]
+    needs = {tier: [s.intelligence for s in spells if s.tier == tier] for tier in (1, 2, 3)}
+    assert min(needs[1]) >= 8
+    assert max(needs[1]) < min(needs[2]) <= max(needs[2]) < min(needs[3])
+
+
 def test_owner_examples_exist(kit):
     spells = kit.content.spells
     assert spells["conflagrate"].delivery == "instant"

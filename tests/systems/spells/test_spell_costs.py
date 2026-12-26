@@ -20,7 +20,7 @@ from aog.content.item_template import ItemTemplate
 
 def setup(kit, key: str, class_key: str = "alchemist"):
     world = kit.open_field(kit.world(4, class_key))
-    world.player.progression.stats["int"] += 10
+    world.player.progression.stats["int"] += 30
     world.player.mana.current = world.player.mana.maximum = kit.rules.mana.max_mana(world.player)
     world.player.spellbook.learn(key)
     goblin = kit.place(world, "hunter", (world.player.position.x + 3, world.player.position.y))

@@ -4,8 +4,8 @@ Classes or Structs:
 
 Purpose:
     This module makes powerful magic belong to heroes with the mind for it.
-    Every spell needs Intelligence by its tier, and each missing point risks a failure.
-    Armour and shields get in the way too, unless the hero is strong enough to carry them.
+    Every spell needs its own Intelligence, and each missing point risks a failure.
+    Armour and shields get in the way too, and only Strength makes up for their weight.
 
 Description:
     SpellFailure is a rule Strategy used by SpellRegistry before a paid spell takes effect.
@@ -26,7 +26,6 @@ from aog.systems.spells.constants import (
     FAIL_PCT_PER_POINT,
     FIZZLE,
     MAX_FAIL_PCT,
-    TIER_INTELLIGENCE,
 )
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.gear_profile import GearProfile
@@ -40,7 +39,7 @@ class SpellFailure:
     @staticmethod
     def needed(template: SpellTemplate) -> int:
         """Intelligence at which the spell no longer fails for lack of wits."""
-        return TIER_INTELLIGENCE.get(template.tier, max(TIER_INTELLIGENCE.values()))
+        return template.intelligence
 
     def chance(self, caster: Entity, template: SpellTemplate) -> int:
         """Percent chance to fail; monsters never do."""
@@ -51,10 +50,10 @@ class SpellFailure:
     def _causes(self, caster: Entity, template: SpellTemplate) -> tuple[int, int]:
         """Percent lost to missing Intelligence, and percent lost to the weight of the gear."""
         stats = self._stats.derive(caster)
-        spare = stats.intelligence - self.needed(template)
-        ease = stats.strength * BURDEN_PER_STRENGTH + max(0, spare)
+        missing = self.needed(template) - stats.intelligence
+        carried = stats.strength * BURDEN_PER_STRENGTH
         burden = GearProfile.of(caster, self._content).burden
-        return max(0, -spare) * FAIL_PCT_PER_POINT, max(0, burden - ease)
+        return max(0, missing) * FAIL_PCT_PER_POINT, max(0, burden - carried)
 
     def label(self, caster: Entity, template: SpellTemplate) -> str:
         text = f"Needs {self.needed(template)} Intelligence"
