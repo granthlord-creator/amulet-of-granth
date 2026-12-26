@@ -42,7 +42,7 @@ from aog.ui.trait_lines import TraitLines
 
 FIGURE = 96
 TEXT_X = 26 + FIGURE + 14
-POWER_X = 62
+POWER_X = TEXT_X + 60
 PADDING = 26
 LINE = 22
 TEXT_LINE = 20
