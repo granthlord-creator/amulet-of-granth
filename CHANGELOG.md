@@ -1,0 +1,49 @@
+# Changelog
+
+## Version 0.25 (26 December 2026)
+
+### New
+
+- **The Crypts.** Ten gothic floors below Old Grumhold, with tombs, chapels and royal graves.
+- **The dead leave their bodies behind.** A Bone Priest's bell can wake them, so break the bodies or stop the priest.
+- **New enemies:** Skeleton Archers, Bone Priests, Ghouls, Undead Wolves, Crypt Guardians, Grave Robbers, and raised orcs and trolls. Frost Wraiths walk through walls.
+- **Queen Ossaria,** the boss of the Crypts. Beating her wins the run.
+- **Ranks for gear.** Rings, amulets, capes and belts are Magic, Awakened or Legendary. Weapons, shields and armour can have ranks and traits too.
+- **Three new scrolls:** Fear, Poison and Acquirement.
+- **Explore the Crypts** in the title menu starts you right after Grumhold with one of three ready-made heroes.
+
+### Look and sound
+
+- New art for heroes, gear, monsters, dungeon tiles, and every ability and spell.
+- 59 sounds are now real recordings.
+- Blood takes the colour of whoever bleeds, stays on the floor, and disappears when you rewind.
+
+### Combat
+
+- Archers and casters are clumsy up close. They lose their next action when you reach them, then strike half as often for half damage.
+- Walls stop every area attack, both yours and theirs.
+- You choose the target of every ability, except the Monk's deflect.
+- The Alchemist chooses a potion before throwing a bomb.
+- Poison on you is halved, and only two doses add up. Some monsters resist poison, the undead most of all.
+- Blood Curse is weaker. Blood Harvest starts lower and grows with every cursed enemy.
+
+### Spells
+
+- No class starts with a spell.
+- Spells cost more mana, and each has its own Intelligence requirement. Every missing point adds 10% chance to fail.
+- Heavy gear spoils casting unless you have the Strength for it.
+- Strong tomes are very rare early on, but never impossible.
+- Seven spells were rebalanced, and Blood Bolt is gone.
+
+### Items
+
+- Scrolls and potions stack, and they are rarer.
+- Belts and capes give 3 Defense at most. Rings and amulets give none.
+- Every floor has a tiny chance to drop gear made of far better materials.
+
+### Fixed
+
+- Dodged and blocked arrows no longer draw blood.
+- Blood no longer shows on walls.
+
+Saves from earlier versions do not load.

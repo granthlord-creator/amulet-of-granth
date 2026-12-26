@@ -11,7 +11,7 @@ A high-fantasy, turn-based roguelike where you can rewind time and peek into the
 
 **The first time you open it**, Windows may show a blue "Windows protected your PC" box because the game isn't from an app store. Click **More info**, then **Run anyway**. You only have to do this once.
 
-The game is Windows-only for now. Each time the game is updated, download the newest zip from the same page.
+The game is Windows-only for now. Each time the game is updated, download the newest zip from the same page. What changed is in the [changelog](CHANGELOG.md).
 
 > Want to try a version that's still being worked on? Open the **Actions** tab, click the newest run, scroll down to **Artifacts**, and download **AmuletOfGranth-Windows**.
 
@@ -53,7 +53,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 - **Intelligence** adds elemental damage to every attack and gives you mana for spells.
 - **Speed** lets you act more often. At speed 12 you get 6 moves for every 5 of a normal monster's. Daggers swing quickly, and two-handed weapons hit hard but swing slowly.
 
-**Scrolls and potions.** You don't know what a scroll or potion does until you try it: each run they have random labels and colours ("Scroll labelled ZELGO MER", "Murky Potion"). Once you use one, you know that kind for the rest of the run. A Scroll of Identify tells you what one item is without using it. Some potions are bad for you! Scrolls: Enchant Weapon, Enchant Armor, Enchantment (gives your weapon Fire, Frost, Venom or Storm), Noise, Fog, Identify, Teleportation and Blink. Potions: Healing, Purity, Haste, Might, Stoneskin, Fortitude, Poison and Sloth.
+**Scrolls and potions.** You don't know what a scroll or potion does until you try it: each run they have random labels and colours ("Scroll labelled ZELGO MER", "Murky Potion"). Once you use one, you know that kind for the rest of the run. A Scroll of Identify tells you what one item is without using it. Some potions are bad for you! Scrolls: Enchant Weapon, Enchant Armor, Enchantment (gives your weapon Fire, Frost, Venom or Storm), Noise, Fog, Fear, Poison, Acquirement, Identify, Teleportation and Blink. Potions: Healing, Purity, Haste, Might, Stoneskin, Fortitude, Poison and Sloth.
 
 **Spells.** Read a tome to learn its spell. Most spells cost mana (the blue bar), blood spells cost health, a Blood Warlock pays for everything in health, and the price stands under each hotbar icon. Each spell needs some Intelligence (8 to 12 for tier 1, 15 to 20 for tier 2, 24 to 30 for tier 3): below that you can still try, but every missing point adds a chance that the spell fizzles and wastes the turn. Heavy armour and shields add to it as well, leather a little, and Strength makes up for the weight. You can know many spells and keep 8 on the hotbar.
 
@@ -92,7 +92,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 - 10 races and 7 classes with Strength, Vitality, Dexterity and Intelligence, raised by your own choice on every level.
 - 65 spells from tomes in seven schools, and bows and crossbows with many kinds of ammunition.
 - 12 gear slots (helmet, amulet, cape, armour, gloves, belt, boots, two rings, two hands, ammo) and 29 kinds of weapons, shields and armour in rising materials, from rusty to steel in the Dungeon. Jewellery, belts and capes add lifesteal, thorns, regeneration and more. Gear shows on your character, and enchanted gear glows.
-- 8 scrolls and 8 potions, unidentified until you use or identify them.
+- 11 scrolls and 8 potions, unidentified until you use or identify them.
 - Experience levels (cap 30), auto-explore and auto-attack.
 - Inventory and character sheet with drag and drop and double-click.
 - The Dungeon: 15 procedurally generated floors built from 8 layout styles and 7 kinds of region that mix on one floor, themed set-pieces, and up and down stairs. Floors persist.
@@ -135,6 +135,7 @@ All code lives in the `aog` package under `src/`; `main.py` only reads the comma
 | `src/aog/events/`, `src/aog/core/` | Game events and the event bus that carries them, plus shared types. |
 | `src/aog/concurrency/` | The task runner that runs loading, saving and peeking on worker threads. |
 | `src/aog/data/art/` | The hero's gear, the monsters and every spell and ability effect as PNG sheets with JSON lists. Edit the art here. |
+| `src/aog/data/sounds/` | Recorded sound effects, three takes each, with their sources in `CREDITS.md`. |
 | `src/aog/effects/vfx/` | What effect plays when: the parts of each effect and how they attach to casters, victims, missiles and lines. |
 | `src/aog/rendering/` | The camera, the world renderers, the dungeon tiles and icons painted in code, and the pixel font. |
 | `src/aog/effects/` | Particles, damage numbers, shake and hit-stop, driven by game events. |
