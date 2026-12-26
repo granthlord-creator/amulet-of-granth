@@ -16,7 +16,6 @@ Description:
 from __future__ import annotations
 
 from aog.core.base_event import BaseEvent
-from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.status_applied_event import StatusAppliedEvent
@@ -29,6 +28,7 @@ from aog.systems.champions.constants import (
     REWIND_HEALTH_PCT,
 )
 from aog.systems.zones.zone_system import ZoneSystem
+from aog.world.blast_area import BlastArea
 
 
 class ChampionEndings:
@@ -61,12 +61,7 @@ class ChampionEndings:
         if not ChampionRules.has(victim, "volatile"):
             return
         world.log(f"The remains of the {victim.name} swell up. Get away!", heard=True)
-        tiles = self._around(victim.position.point)
+        tiles = BlastArea.square(world.game_map, victim.position.point, BURST_RADIUS)
         self._zones.create(
             world, victim, BURST_ZONE, tiles, BURST_TURNS, events, color=BURST_COLOR
         )
-
-    @staticmethod
-    def _around(point: Point) -> tuple[Point, ...]:
-        reach = range(-BURST_RADIUS, BURST_RADIUS + 1)
-        return tuple((point[0] + dx, point[1] + dy) for dx in reach for dy in reach)

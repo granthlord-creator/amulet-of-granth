@@ -28,9 +28,11 @@ from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.combat_system import CombatSystem
 from aog.systems.constants import BLEED_MAX_STACKS, BLEED_TURNS
 from aog.systems.echo.echo_rules import EchoRules
+from aog.world.blast_area import BlastArea
 
 DEFAULT_TURNS = 3
 FREEZE_TURNS = 2
+BLAST_RADIUS = 1
 
 HitHandler = Callable[[World, Entity, Entity, ItemTemplate, int, list[BaseEvent]], None]
 
@@ -71,14 +73,9 @@ class AmmoEffects:
         """Effects that happen where the missile stops, such as an exploding arrowhead."""
         if ammo.ammo_effect != "blast" or not world.hero.alive:
             return
-        px, py = point
+        area = BlastArea.square(world.game_map, point, BLAST_RADIUS)
         caught = sorted(
-            (
-                m
-                for m in world.monsters()
-                if max(abs(m.position.x - px), abs(m.position.y - py)) <= 1
-            ),
-            key=lambda m: m.eid,
+            (m for m in world.monsters() if m.position.point in area), key=lambda m: m.eid
         )
         world.log(f"The {ammo.name.lower()} explode!")
         for monster in caught:

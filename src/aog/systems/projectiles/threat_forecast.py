@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     The of method is a pure query over a Projectile, its speed and the player's move time.
-    Exploding spells add their blast square to the turn in which the missile lands.
+    Exploding spells add the tiles of their blast to the turn in which the missile lands.
     The threat renderer and the auto-walk both read it, and nothing here changes the world.
 """
 
@@ -22,6 +22,7 @@ from aog.core.types import Point
 from aog.ecs.echo_state import ECHO_EID
 from aog.ecs.projectile import Projectile
 from aog.ecs.world import World
+from aog.world.blast_area import BlastArea
 
 
 @dataclass(frozen=True, slots=True)
@@ -48,6 +49,4 @@ class ThreatForecast:
         spell = world.content.spells.get(str(projectile.data.get("spell", "")))
         if spell is None or not spell.burst or not projectile.path:
             return ()
-        x, y = projectile.path[-1]
-        reach = range(-spell.burst, spell.burst + 1)
-        return tuple((x + dx, y + dy) for dx in reach for dy in reach)
+        return BlastArea.square(world.game_map, projectile.path[-1], spell.burst)

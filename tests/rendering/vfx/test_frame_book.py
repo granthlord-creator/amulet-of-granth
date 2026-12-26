@@ -61,3 +61,12 @@ def test_a_beam_is_cut_at_the_wall(frames):
     full, _ = frames.frame(track, 6)
     short, _ = frames.frame(track, 6, FrameLook.turned(0.0, reach=40))
     assert short.get_width() < full.get_width()
+
+
+def test_a_clean_landing_keeps_the_arrow_but_not_the_blood(frames):
+    book, clean = EffectBook.shared(), FrameLook(bloodless=True)
+    for name, index, left in (("target_over", 10, True), ("target_ground", 10, False)):
+        track = next(t for t in book.get("goblin_arrow").tracks if t.name == name)
+        image, _ = frames.frame(track, index, clean)
+        assert bool(pygame.mask.from_surface(image).count()) is left
+        assert pygame.mask.from_surface(frames.frame(track, index)[0]).count()

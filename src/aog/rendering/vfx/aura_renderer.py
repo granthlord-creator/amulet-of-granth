@@ -24,6 +24,7 @@ from aog.ecs.world import World
 from aog.effects.vfx.constants import ART_FPS, AURA
 from aog.rendering.constants import TILE
 from aog.rendering.vfx.frame_book import FrameBook
+from aog.rendering.vfx.wall_clipper import WallClipper
 from aog.rendering.visual_tracker import VisualTracker
 
 if TYPE_CHECKING:
@@ -34,8 +35,9 @@ AURA_BUFFS = ("rampage", "flowing_water")
 
 
 class AuraRenderer:
-    def __init__(self, frames: FrameBook) -> None:
+    def __init__(self, frames: FrameBook, walls: WallClipper) -> None:
         self._frames = frames
+        self._walls = walls
 
     @staticmethod
     def worn(hero: Entity) -> tuple[str, ...]:
@@ -68,4 +70,7 @@ class AuraRenderer:
                 if track.layer == layer:
                     index = int(clock * ART_FPS) % track.frames
                     image, (ox, oy) = self._frames.frame(track, index)
-                    screen.blit(image, (x + ox + offset[0], y + oy + offset[1]))
+                    corner, tile = (x + ox, y + oy), (int(x // TILE), int(y // TILE))
+                    self._walls.blit(
+                        screen, world.game_map, image, corner, (tile,), layer, offset
+                    )

@@ -5,11 +5,11 @@ Classes or Structs:
 Purpose:
     This module answers where a spell would go before it is cast and whom it would strike.
     The targeting overlay draws its answers, and casting uses the very same answers.
-    Instant spells ignore walls in between but still need the aimed tile in sight and range.
+    Instant spells need the aimed tile in sight and range, and walls stop every area.
 
 Description:
     SpellTargeting is a stateless helper with one method per question.
-    Projectile paths come from LineOfFire, and areas are squares of the spell's radius.
+    Projectile paths come from LineOfFire, and areas are squares that BlastArea cuts at walls.
     Victims are the caster's enemies inside the area, listed in entity id order.
 """
 
@@ -21,6 +21,7 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.spells.spell_harm import SpellHarm
 from aog.systems.targeting.target_preview import TargetPreview
+from aog.world.blast_area import BlastArea
 from aog.world.line_of_fire import LineOfFire
 
 
@@ -30,15 +31,13 @@ class SpellTargeting:
         return max(abs(a[0] - b[0]), abs(a[1] - b[1]))
 
     @staticmethod
-    def square(world: World, center: Point, radius: int) -> tuple[Point, ...]:
-        cx, cy = center
+    def square(
+        world: World, center: Point, radius: int, origin: Point | None = None
+    ) -> tuple[Point, ...]:
+        """The tiles an area reaches; walls stop it, and origin tells its side of a wall."""
         game_map = world.game_map
-        return tuple(
-            (x, y)
-            for y in range(cy - radius, cy + radius + 1)
-            for x in range(cx - radius, cx + radius + 1)
-            if game_map.in_bounds(x, y) and bool(game_map.walkable[x, y])
-        )
+        tiles = BlastArea.square(game_map, center, radius, origin)
+        return tuple(tile for tile in tiles if game_map.walkable[tile])
 
     @staticmethod
     def path(world: World, caster: Entity, t: SpellTemplate, tile: Point) -> tuple[Point, ...]:
@@ -55,7 +54,7 @@ class SpellTargeting:
             return self.square(world, caster.position.point, t.radius)
         if t.shape == "single" or t.shape == "tile":
             return (tile,)
-        return self.square(world, tile, t.radius)
+        return self.square(world, tile, t.radius, caster.position.point)
 
     @staticmethod
     def problem(world: World, caster: Entity, t: SpellTemplate, tile: Point) -> str | None:

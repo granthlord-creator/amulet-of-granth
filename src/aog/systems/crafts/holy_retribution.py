@@ -20,6 +20,7 @@ from aog.ecs.world import World
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.constants import RETRIBUTION
+from aog.world.blast_area import BlastArea
 
 
 class HolyRetribution:
@@ -36,10 +37,9 @@ class HolyRetribution:
             craft.aegis_blast = craft.aegis_taken = 0
             events.append(StatusAppliedEvent(body.eid, RETRIBUTION, reach))
             world.log(f"Holy Retribution! Your Aegis strikes back for {power}.")
+            area = BlastArea.square(world.game_map, body.position.point, reach)
             struck = [
-                m
-                for m in world.monsters()
-                if world.spotted(m) and m.position.distance_to(body.position) <= reach
+                m for m in world.monsters() if world.spotted(m) and m.position.point in area
             ]
             for monster in sorted(struck, key=lambda m: m.eid):
                 if monster.alive:

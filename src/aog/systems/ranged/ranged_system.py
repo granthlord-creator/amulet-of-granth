@@ -30,7 +30,7 @@ from aog.systems.death_system import DeathSystem
 from aog.systems.gear_traits.pace_traits import PaceTraits
 from aog.systems.item_stacks import ItemStacks
 from aog.systems.projectiles.projectile_system import ProjectileSystem
-from aog.systems.ranged.ammo_effects import AmmoEffects
+from aog.systems.ranged.ammo_effects import BLAST_RADIUS, AmmoEffects
 from aog.systems.ranged.ammo_payload import ARROW_PAYLOAD, BOLT_PAYLOAD, AmmoPayload
 from aog.systems.ranged.ammo_recovery import AmmoRecovery
 from aog.systems.ranged.ranged_aim import RangedAim
@@ -38,6 +38,7 @@ from aog.systems.ranged.ranged_hit_resolver import RangedHitResolver
 from aog.systems.ranged.ranged_loadout import AMMO_SLOT, RangedLoadout
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
+from aog.world.blast_area import BlastArea
 from aog.world.line_of_fire import LineOfFire
 
 FIRE_SLOT = "fire"
@@ -87,8 +88,9 @@ class RangedSystem:
             return TargetPreview(reason=reason)
         area: tuple[Point, ...] = ()
         if loadout.ammo is not None and loadout.ammo.ammo_effect == "blast":
-            x, y = tile
-            area = tuple((x + dx, y + dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1))
+            area = BlastArea.square(
+                world.game_map, tile, BLAST_RADIUS, player.position.point
+            )
         return TargetPreview(path=LineOfFire.until(path, tile), area=area, valid=True)
 
     def fire(

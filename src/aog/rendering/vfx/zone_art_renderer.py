@@ -26,6 +26,7 @@ from aog.effects.vfx.effect_track import EffectTrack
 from aog.rendering.camera import Camera
 from aog.rendering.constants import TILE
 from aog.rendering.vfx.frame_book import FrameBook
+from aog.rendering.vfx.wall_clipper import WallClipper
 
 if TYPE_CHECKING:
     from aog.effects.vfx.effect_stage import EffectStage
@@ -34,8 +35,9 @@ NEAR = TILE
 
 
 class ZoneArtRenderer:
-    def __init__(self, frames: FrameBook) -> None:
+    def __init__(self, frames: FrameBook, walls: WallClipper) -> None:
         self._frames = frames
+        self._walls = walls
         self._spans: dict[int, int] = {}
 
     @staticmethod
@@ -88,8 +90,8 @@ class ZoneArtRenderer:
         step = tick // 2 % (2 * width - 2)
         return first + (step if step < width else 2 * width - 2 - step)
 
-    @staticmethod
     def _blit(
+        self,
         screen: pygame.Surface,
         world: World,
         zone: GroundZone,
@@ -98,14 +100,9 @@ class ZoneArtRenderer:
         offset: tuple[int, int],
         layer: str,
     ) -> None:
-        seen = {t for t in zone.tiles if world.game_map.in_bounds(*t) and world.visible[t]}
-        side = max(x for x, _ in zone.tiles) - min(x for x, _ in zone.tiles) + 1
-        if len(seen) == side * side:
-            screen.blit(image, (at[0] + offset[0], at[1] + offset[1]))
-            return
-        if layer == OVER:
-            # Flames and hands rise above their own tile.
-            seen |= {(x, y - 1) for x, y in seen}
-        for x, y in seen:
-            area = pygame.Rect(x * TILE - at[0], y * TILE - at[1], TILE, TILE)
-            screen.blit(image, (x * TILE + offset[0], y * TILE + offset[1]), area)
+        tiles = frozenset(t for t in zone.tiles if world.game_map.in_bounds(*t))
+        seen = frozenset(t for t in tiles if world.visible[t])
+        if seen:
+            self._walls.blit(
+                screen, world.game_map, image, at, seen, layer, offset, hidden=tiles - seen
+            )

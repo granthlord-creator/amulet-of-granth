@@ -10,22 +10,26 @@ Purpose:
 Description:
     StageRenderer reads the EffectStage and asks the FrameBook for pictures.
     Draw_ground and draw_over are called by the WorldRenderer at the right moments.
-    Streams and bolts are painted live by the LinkPainter.
+    The WallClipper cuts every picture at walls, and the LinkPainter paints streams and bolts.
 """
 
 from __future__ import annotations
 
 import math
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pygame
 
+from aog.core.types import Point
 from aog.ecs.world import World
 from aog.effects.vfx.constants import ART_FPS, ART_SCALE, GROUND, OVER
 from aog.rendering.constants import TILE
 from aog.rendering.vfx.frame_book import FrameBook
 from aog.rendering.vfx.frame_look import FrameLook
 from aog.rendering.vfx.link_painter import LinkPainter
+from aog.rendering.vfx.wall_clipper import WallClipper
+from aog.world.blast_area import BlastArea
 
 if TYPE_CHECKING:
     from aog.effects.vfx.anchor import Anchor
@@ -33,11 +37,14 @@ if TYPE_CHECKING:
     from aog.effects.vfx.playing_track import PlayingTrack
 
 STAIN_ALPHA = 215
+# Light and lightning come from above, so a wall behind them does not cut them.
+FROM_THE_SKY = frozenset({"holy_ground", "call_lightning"})
 
 
 class StageRenderer:
-    def __init__(self, frames: FrameBook) -> None:
+    def __init__(self, frames: FrameBook, walls: WallClipper) -> None:
         self._frames = frames
+        self._walls = walls
 
     def draw_ground(
         self, screen: pygame.Surface, stage: EffectStage, world: World, offset: tuple[int, int]
@@ -45,9 +52,18 @@ class StageRenderer:
         for stain in stage.stains:
             look = FrameLook(mirrored=stain.mirrored, tint=stain.tint)
             image, (ox, oy) = self._frames.frame(stain.track, stain.track.frames - 1, look)
-            image.set_alpha(STAIN_ALPHA)
-            screen.blit(image, (stain.x + ox + offset[0], stain.y + oy + offset[1]))
-            image.set_alpha(255)
+            corner = (stain.x + ox, stain.y + oy)
+            spot = (int(stain.x // TILE), int(stain.y // TILE))
+            self._walls.blit(
+                screen,
+                world.game_map,
+                image,
+                corner,
+                (spot,),
+                GROUND,
+                offset,
+                alpha=STAIN_ALPHA,
+            )
         self._tracks(screen, stage, world, offset, GROUND)
 
     def draw_over(
@@ -74,7 +90,16 @@ class StageRenderer:
             if self._seen(world, playing.anchor):
                 image, (ox, oy) = self._frames.frame(playing.track, index, self._look(playing))
                 spot = playing.anchor
-                screen.blit(image, (spot.x + ox + offset[0], spot.y + oy + offset[1]))
+                self._walls.blit(
+                    screen,
+                    world.game_map,
+                    image,
+                    (spot.x + ox, spot.y + oy),
+                    self._sources(world, spot.tile),
+                    layer,
+                    offset,
+                    falling=layer == OVER and playing.track.key in FROM_THE_SKY,
+                )
 
     def _flights(
         self, screen: pygame.Surface, stage: EffectStage, offset: tuple[int, int]
@@ -101,7 +126,16 @@ class StageRenderer:
         if playing.tint is not None:
             return FrameLook(mirrored=playing.mirrored, tint=playing.tint)
         reach = round(playing.reach / ART_SCALE) + TILE // 4 if playing.reach else 0
-        return FrameLook.turned(playing.angle, playing.mirrored, reach)
+        look = FrameLook.turned(playing.angle, playing.mirrored, reach)
+        return replace(look, bloodless=playing.bloodless)
+
+    @staticmethod
+    def _sources(world: World, tile: Point) -> tuple[Point, ...]:
+        """Where an effect spreads from; one aimed at a wall stays on the side in view."""
+        if BlastArea.is_open(world.game_map, tile):
+            return (tile,)
+        near = [t for t in BlastArea.around(tile) if world.game_map.in_bounds(*t)]
+        return tuple(t for t in near if world.visible[t]) or (tile,)
 
     @staticmethod
     def _seen(world: World, spot: Anchor) -> bool:

@@ -18,7 +18,7 @@ from __future__ import annotations
 import math
 
 from aog.core.event_bus import EventBus
-from aog.core.types import Color
+from aog.core.types import Color, Point
 from aog.ecs.entity import Entity
 from aog.effects.constants import (
     CRIT_FLASH,
@@ -71,6 +71,8 @@ class CombatFeedback:
         length = math.hypot(dx, dy) or 1
         wait = notes.wait(event.defender, event.attacker)
         notes.arrivals[event.defender] = wait
+        if event.damage:
+            notes.wounds.add((event.attacker, event.defender))
         magic = event.defender in notes.hues
         lunge = c.visuals.get(event.attacker)
         if lunge is not None and length < MELEE_REACH and not magic:
@@ -120,13 +122,21 @@ class CombatFeedback:
 
     def _gore(self, kind: str, victim: Entity, heading: tuple[float, float]) -> None:
         """Throw blood away from the blow, in the colour of whoever bleeds."""
-        dx, dy = heading
+        dx, dy = self._splash(victim.position.point, heading)
         way = "side" if abs(dx) >= abs(dy) else ("down" if dy > 0 else "up")
         look = self._c.effects.rng.randrange(GORE_LOOKS)
         spot = Anchor.on_tile(*victim.position.point)
         self._c.stage.bleed(
             f"{kind}_{way}_{look}", spot, self.blood_of(victim), victim.eid, dx < 0
         )
+
+    def _splash(self, spot: Point, heading: tuple[float, float]) -> tuple[float, float]:
+        """Blood that would fly into a wall splashes back from it."""
+        (x, y), (dx, dy) = spot, heading
+        ahead = (x + round(dx), y) if abs(dx) >= abs(dy) else (x, y + round(dy))
+        game_map = self._c.source.world.game_map
+        blocked = not game_map.in_bounds(*ahead) or not game_map.walkable[ahead]
+        return (-dx, -dy) if blocked else heading
 
     def on_miss(self, event: AttackMissedEvent) -> None:
         defender = self._c.entity(event.defender)
