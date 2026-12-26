@@ -62,7 +62,7 @@ These came up while designing, and new ideas should follow them too.
 | Decides a fight | 20-30 | Brace 20, Aegis 25, Rampage 30 |
 | Ultimate | 60 | About once per big fight |
 
-The numbers of the Warrior, the Rogue, the Elementalist, the Berserker, the Paladin and the Ranger are **approved**. The other classes follow one at a time.
+The numbers of the Warrior, the Rogue, the Elementalist, the Berserker, the Paladin, the Ranger and the Monk are **approved**. The other classes follow one at a time.
 
 ## Warrior: the Weapon Master
 
@@ -339,7 +339,23 @@ Damage is in power, like spells (Spark has 5, Firebolt 10). No class ability cos
 | 31 | **Limit Break:** nothing is too heavy. Throw Trolls, Ogres, even Granth | |
 | 34 | **Ripples:** attacks you turn back also hurt enemies next to the one they hit | **Inner Calm:** each attack you turn back heals you a little, up to a fifth of your health in total |
 
-- **Perfect Flow against bosses:** the first attack each turn misses, the others deal half damage. They don't turn back.
+| Ability | Recharge | Numbers |
+|---|---|---|
+| Empty Step | 10 | Up to 3 tiles |
+| Hundred Palms | 12 | 4 hits at 60% damage: 240% in total |
+| Rolling Stone | - | Everyone in the path takes 50% damage and loses 1 turn |
+| Pressure Point | 15 | 3 turns |
+| Stone Breaker | 12 | 100% damage. Half Defense and 25% less damage for 5 turns |
+| Tiger Style | - | Resets when you hit someone else, or go 2 turns without a hit |
+| Perfect Flow | 60 | 5 turns |
+| Whirlpool | 20 | 3 tiles, 75% damage to each one that slams into another |
+| One Inch Punch | 15 | 200% damage, and the same to whatever it hits. Trolls, Ogres and bosses take the damage but don't fly |
+| Ripples | - | 50% of the turned attack's damage |
+| Inner Calm | - | 4% of max health per attack, up to 20% |
+
+- **Hundred Palms** is strong for level 5 on purpose, because one big enemy is the Monk's problem.
+- **One Inch Punch** also sends heavy enemies flying after the Limit Break.
+- **Perfect Flow against bosses:** the first attack each turn misses, the others deal half damage. The missed one hits the boss back for half of its damage. Flowing Water still only makes a boss miss. Without this, the ultimate would be 2 more turns of Flowing Water.
 - A thrown boss can't be thrown again for 5 turns.
 - **Pressure Point:** an enemy with no ally nearby hits you for half damage instead. Bosses do too.
 - **Hundred Palms:** extra effects such as fire or venom count once, not four times.
@@ -414,7 +430,7 @@ The style is approved: 11x11 dots, a few flat colours and a dark outline, each d
 
 ## Still to decide
 
-1. **Recharge times** of every new ability, except those of the Warrior, the Rogue, the Elementalist, the Berserker, the Paladin and the Ranger.
+1. **Recharge times** of every new ability, except those of the Warrior, the Rogue, the Elementalist, the Berserker, the Paladin, the Ranger and the Monk.
 2. **Damage** of every new ability that has no number above.
 3. **The Elementalist and the Ranger:** main attribute, starting gear, Stealth and look. *Proposal:* Intelligence and Dexterity.
 4. **How the player picks:** right at level-up, or later from the character screen.
