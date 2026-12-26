@@ -18,7 +18,7 @@ from __future__ import annotations
 from aog.content.content_registry import ContentRegistry
 from aog.core.types import Point
 from aog.ecs.world import World
-from aog.systems.ranged.ammo_stacks import AmmoStacks
+from aog.systems.item_stacks import ItemStacks
 
 NEIGHBOURS: tuple[Point, ...] = tuple(
     (dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (dx, dy) != (0, 0)
@@ -26,7 +26,7 @@ NEIGHBOURS: tuple[Point, ...] = tuple(
 
 
 class AmmoRecovery:
-    def __init__(self, content: ContentRegistry, stacks: AmmoStacks) -> None:
+    def __init__(self, content: ContentRegistry, stacks: ItemStacks) -> None:
         self._content = content
         self._stacks = stacks
 

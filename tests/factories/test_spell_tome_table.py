@@ -65,8 +65,9 @@ def test_shares_follow_the_odds(kit):
     loot, rng, table = kit.rules.loot.factory, random.Random(3), SpellTomeTable(kit.content)
     rolls, seen = 20000, Counter()
     for _ in range(rolls):
-        item = kit.content.item(loot.random_consumable(24, rng))
-        seen[table.group(item.teaches) if item.teaches else None] += 1
+        key = loot.random_consumable(24, rng)
+        teaches = kit.content.item(key).teaches if key else ""
+        seen[table.group(teaches) if teaches else None] += 1
     odds = kit.content.floors[23].spell_odds
     assert abs(seen[0] / rolls * 100 - odds[0]) < 1.5
     assert abs(seen[1] / rolls * 100 - odds[1]) < 1

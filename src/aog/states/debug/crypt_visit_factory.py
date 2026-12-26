@@ -61,16 +61,16 @@ class CryptVisitFactory:
         world.stat_points = 0
         world.perk_offers.clear()
 
-    @staticmethod
-    def _dress(world: World, hero: ReadyHero) -> None:
+    def _dress(self, world: World, hero: ReadyHero) -> None:
         player = world.player
         assert player.equipment is not None and player.inventory is not None
         assert player.spellbook is not None
         player.equipment.slots = dict(hero.gear)
         player.equipment.spare = dict(hero.spare)
-        cells = player.inventory.cells
-        cells[:] = [*hero.bag, *[None] * (len(cells) - len(hero.bag))]
+        cells, stacks = player.inventory.cells, self._rules.ranged.stacks
+        cells[:] = [None] * len(cells)
         for key in hero.bag:
+            stacks.stow(cells, key)
             world.identification.learn(key)
         for key in hero.spells:
             player.spellbook.learn(key)

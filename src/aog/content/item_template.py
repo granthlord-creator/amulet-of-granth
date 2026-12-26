@@ -74,6 +74,7 @@ class ItemTemplate:
     fists: int = 0
     mana: int = 0
     harmful: bool = False
+    familiar: bool = False
     rank: str = ""
     trait: str = ""
     mods: dict[str, int] = field(default_factory=dict)

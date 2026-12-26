@@ -147,6 +147,8 @@ class DeathSystem(BaseSystem):
             key = factory.random_consumable(world.floor, world.rng)
         else:
             return
+        if key is None:
+            return
         x, y = victim.position.point
         if self._loot.drop_near(world, x, y, key):
             events.append(LootDroppedEvent(x, y))

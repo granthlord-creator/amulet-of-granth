@@ -57,6 +57,7 @@ class ContentRegistry:
     specials: SpecialTable
     groups: dict[str, tuple[str, ...]]
     fixed_loot: dict[str, int]
+    branch_loot: tuple[str, ...]
     consumables_per_floor: int
     appearances: AppearanceTables
     progression: ProgressionRules

@@ -21,6 +21,7 @@ import pygame
 
 from aog.commands.pour_potion_command import PourPotionCommand
 from aog.commands.use_item_command import UseItemCommand
+from aog.core.item_key import ItemKey
 from aog.input.key_bindings import KeyBindings
 from aog.rendering.constants import GREY
 from aog.ui.inventory.cell_ref import CellRef
@@ -174,7 +175,8 @@ class InventoryController:
         """Read or drink a bag item; Identify and Blink ask for a target first."""
         cells = self._host.world.player.inventory.cells
         key = cells[index]
-        if key == "scroll_identify":
+        base = ItemKey.base_of(key)
+        if base == "scroll_identify":
             unknown = [j for j, k in enumerate(cells) if k and j != index and not self.is_known(k)]
             if unknown:
                 self.pick_for = index
@@ -182,7 +184,7 @@ class InventoryController:
                 self._host.flash("Nothing to identify", GREY)
             else:
                 self.planner.act(UseItemCommand(index))
-        elif key == "scroll_blink":
+        elif base == "scroll_blink":
             self._host.start_blink(index)
         else:
             self.planner.act(UseItemCommand(index))

@@ -16,18 +16,23 @@ Description:
 from __future__ import annotations
 
 from aog.content.content_registry import ContentRegistry
+from aog.factories.gift_roller import GiftRoller
+from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.equipment_system import EquipmentSystem
 from aog.systems.fov_system import FovSystem
+from aog.systems.item_effects.acquirement_effect import AcquirementEffect
 from aog.systems.item_effects.base_item_effect import BaseItemEffect
 from aog.systems.item_effects.blink_effect import BlinkEffect
 from aog.systems.item_effects.elemental_enchant_effect import ElementalEnchantEffect
 from aog.systems.item_effects.enchant_armor_effect import EnchantArmorEffect
 from aog.systems.item_effects.enchant_weapon_effect import EnchantWeaponEffect
+from aog.systems.item_effects.fear_effect import FearEffect
 from aog.systems.item_effects.fog_effect import FogEffect
 from aog.systems.item_effects.fortitude_effect import FortitudeEffect
 from aog.systems.item_effects.healing_effect import HealingEffect
 from aog.systems.item_effects.identify_effect import IdentifyEffect
 from aog.systems.item_effects.noise_effect import NoiseEffect
+from aog.systems.item_effects.poison_cloud_effect import PoisonCloudEffect
 from aog.systems.item_effects.poison_potion_effect import PoisonPotionEffect
 from aog.systems.item_effects.purity_effect import PurityEffect
 from aog.systems.item_effects.teleport_effect import TeleportEffect
@@ -36,6 +41,7 @@ from aog.systems.item_effects.tome_effect import TomeEffect
 from aog.systems.item_naming_system import ItemNamingSystem
 from aog.systems.spells.spell_learning import SpellLearning
 from aog.systems.stats_system import StatsSystem
+from aog.systems.traits.equipment_rules import EquipmentRules
 
 
 class ItemEffectRegistry:
@@ -46,11 +52,17 @@ class ItemEffectRegistry:
         fov: FovSystem,
         naming: ItemNamingSystem,
         equipment: EquipmentSystem,
+        afflictions: AfflictionSystem,
+        gifts: GiftRoller,
+        gear_rules: EquipmentRules,
     ) -> None:
         self._effects: dict[str, BaseItemEffect] = {
             "scroll_enchant_weapon": EnchantWeaponEffect(content, equipment, naming),
             "scroll_enchantment": ElementalEnchantEffect(content, naming),
             "scroll_enchant_armor": EnchantArmorEffect(content, naming),
+            "scroll_fear": FearEffect(afflictions),
+            "scroll_poison": PoisonCloudEffect(afflictions),
+            "scroll_acquirement": AcquirementEffect(gifts, gear_rules),
             "scroll_noise": NoiseEffect(),
             "scroll_fog": FogEffect(fov),
             "scroll_identify": IdentifyEffect(content, naming),

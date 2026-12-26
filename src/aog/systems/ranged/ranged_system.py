@@ -28,11 +28,11 @@ from aog.systems.combat_system import CombatSystem
 from aog.systems.damage_scaling import DamageScaling
 from aog.systems.death_system import DeathSystem
 from aog.systems.gear_traits.pace_traits import PaceTraits
+from aog.systems.item_stacks import ItemStacks
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.ranged.ammo_effects import AmmoEffects
 from aog.systems.ranged.ammo_payload import ARROW_PAYLOAD, BOLT_PAYLOAD, AmmoPayload
 from aog.systems.ranged.ammo_recovery import AmmoRecovery
-from aog.systems.ranged.ammo_stacks import AmmoStacks
 from aog.systems.ranged.ranged_aim import RangedAim
 from aog.systems.ranged.ranged_hit_resolver import RangedHitResolver
 from aog.systems.ranged.ranged_loadout import AMMO_SLOT, RangedLoadout
@@ -58,7 +58,7 @@ class RangedSystem:
         self._content = content
         self._stats = stats
         self._projectiles = projectiles
-        self.stacks = AmmoStacks(content)
+        self.stacks = ItemStacks(content)
         self.recovery = AmmoRecovery(content, self.stacks)
         effects = AmmoEffects(combat, afflictions)
         resolver = RangedHitResolver(content, combat, stats, death, effects)

@@ -29,8 +29,9 @@ class AppearanceShuffler:
         scrolls = [k for k in content.consumable_keys if content.items[k].kind == "scroll"]
         potions = [k for k in content.consumable_keys if content.items[k].kind == "potion"]
         potion_looks = rng.sample(range(len(content.appearances.potion_looks)), len(potions))
-        seals = rng.sample(range(len(content.appearances.seal_colors)), len(scrolls))
-        scroll_looks = [seal + 10 * rng.randrange(1000) for seal in seals]
+        colors = len(content.appearances.seal_colors)
+        seals = rng.sample(range(colors), len(scrolls))
+        scroll_looks = [seal + colors * rng.randrange(1000) for seal in seals]
         appearance = dict(zip(potions, potion_looks))
         appearance.update(zip(scrolls, scroll_looks))
         return appearance

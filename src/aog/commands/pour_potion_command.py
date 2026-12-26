@@ -39,7 +39,7 @@ class PourPotionCommand(BaseCommand):
         key = player.inventory.cells[self.bag_index]
         if key is None or not rules.brews.can_pour(player, key):
             return None
-        player.inventory.cells[self.bag_index] = None
+        key, player.inventory.cells[self.bag_index] = rules.ranged.stacks.split(key)
         rules.brews.pour(player, key)
         events.append(ItemUsedEvent(player.eid, key))
         name = rules.content.item(key).name

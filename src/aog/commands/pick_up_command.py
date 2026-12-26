@@ -8,7 +8,7 @@ Purpose:
     Recovered arrows and bolts join the quiver in the ammo slot or a matching bag stack first.
 
 Description:
-    PickUpCommand implements BaseCommand and uses the RangedSystem's AmmoStacks for merging.
+    PickUpCommand implements BaseCommand and uses the RangedSystem's ItemStacks for merging.
     Whatever does not fit a stack goes to the first free bag cell or stays on the floor.
     An ItemPickedUpEvent reports it, and keen races may recognise a scroll or potion at once.
 """
@@ -22,7 +22,7 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.item_picked_up_event import ItemPickedUpEvent
 from aog.systems.game_rules import GameRules
-from aog.systems.ranged.ammo_stacks import AmmoStacks
+from aog.systems.item_stacks import ItemStacks
 from aog.systems.ranged.ranged_loadout import AMMO_SLOT
 
 
@@ -38,12 +38,8 @@ class PickUpCommand(BaseCommand):
         if key is None:
             return None
         stacks = rules.ranged.stacks
-        left = self._top_up(player, key, stacks)
-        index = player.inventory.first_free()
-        if left is not None and index >= 0:
-            player.inventory.cells[index] = left
-            left = None
-        elif left == key:
+        left = self._store(player, key, stacks)
+        if left == key:
             return None
         if left is None:
             del world.floor_items[point]
@@ -61,21 +57,14 @@ class PickUpCommand(BaseCommand):
         return rules.stats.move_time(player)
 
     @staticmethod
-    def _top_up(player: Entity, key: str, stacks: AmmoStacks) -> str | None:
-        """Pour ammunition into matching worn and bagged stacks; returns what is left over."""
-        if not stacks.is_ammo(key):
-            return key
+    def _store(player: Entity, key: str, stacks: ItemStacks) -> str | None:
+        """Fill the worn quiver, then the bag; returns what is left over."""
         assert player.inventory is not None and player.equipment is not None
-        worn, cells = player.equipment.slots, player.inventory.cells
+        worn = player.equipment.slots
         left: str | None = key
-        if left is not None and stacks.same_kind(worn.get(AMMO_SLOT), left):
-            worn[AMMO_SLOT], left = stacks.merge(worn[AMMO_SLOT], left)
-        for index, cell in enumerate(cells):
-            if left is None:
-                break
-            if cell is not None and stacks.same_kind(cell, left):
-                cells[index], left = stacks.merge(cell, left)
-        return left
+        if stacks.same_kind(worn.get(AMMO_SLOT), key):
+            worn[AMMO_SLOT], left = stacks.merge(worn[AMMO_SLOT], key)
+        return None if left is None else stacks.stow(player.inventory.cells, left)
 
     @staticmethod
     def _recognise(world: World, rules: GameRules, key: str) -> None:

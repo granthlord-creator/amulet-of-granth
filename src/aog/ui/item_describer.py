@@ -72,7 +72,9 @@ class ItemDescriber:
 
     def _consumable(self, world: World, key: str, item: ItemTemplate) -> list[Line]:
         verb = "drink" if item.kind == "potion" else "read"
-        lines: list[Line] = [(self._naming.name(world, key), WHITE)]
+        lines: list[Line] = [
+            (self._naming.name(world, key) + self._ranged.title_suffix(key, item), WHITE)
+        ]
         if self._naming.is_known(world, key):
             lines.append((item.desc, GREY))
             if item.teaches:

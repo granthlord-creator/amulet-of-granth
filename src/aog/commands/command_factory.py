@@ -20,6 +20,7 @@ from collections.abc import Sequence
 
 from aog.commands.base_command import BaseCommand
 from aog.commands.cast_spell_command import CastSpellCommand
+from aog.commands.choose_item_command import ChooseItemCommand
 from aog.commands.choose_perk_command import ChoosePerkCommand
 from aog.commands.choose_stat_command import ChooseStatCommand
 from aog.commands.debug.debug_command_table import DEBUG_COMMANDS
@@ -66,6 +67,7 @@ COMMANDS: dict[str, type[BaseCommand]] = {
     "drop_inv": DropFromBagCommand,
     "perk": ChoosePerkCommand,
     "stat": ChooseStatCommand,
+    "take": ChooseItemCommand,
     "cast": CastSpellCommand,
     "fire": FireRangedCommand,
     "memorize": MemorizeSpellCommand,

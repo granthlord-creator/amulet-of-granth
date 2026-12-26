@@ -10,7 +10,7 @@ Purpose:
 Description:
     EquipmentSystem swaps a bag cell with a slot and moves displaced items into free bag cells.
     It refuses the swap when the bag cannot hold everything that must come off.
-    Equipping ammunition onto a matching stack merges them through AmmoStacks instead of swapping.
+    Equipping ammunition onto a matching stack merges them through ItemStacks instead of swapping.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from aog.content.constants import HAND_SLOTS
 from aog.content.content_registry import ContentRegistry
 from aog.ecs.base_system import BaseSystem
 from aog.ecs.entity import Entity
-from aog.systems.ranged.ammo_stacks import AmmoStacks
+from aog.systems.item_stacks import ItemStacks
 from aog.systems.stats_system import StatsSystem
 
 
@@ -27,7 +27,7 @@ class EquipmentSystem(BaseSystem):
     def __init__(self, content: ContentRegistry, stats: StatsSystem) -> None:
         super().__init__(content)
         self._stats = stats
-        self._stacks = AmmoStacks(content)
+        self._stacks = ItemStacks(content)
 
     def equip(
         self, player: Entity, bag_index: int, slot: str, into: dict[str, str] | None = None

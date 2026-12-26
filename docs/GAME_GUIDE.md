@@ -1183,14 +1183,17 @@ For drain, the number is the percent of damage healed. For frost, it is the chan
 
 | Item | From floor | Rarity weight | Effect |
 |---|---|---|---|
-| Scroll of Enchant Weapon | 1 | 8 | Your main weapon gains +1 damage (up to +5, or +7 for T4). |
-| Scroll of Enchant Armor | 1 | 8 | Your body armor gains +3 Defense (at most 5 times). |
-| Scroll of Enchantment | 2 | 4 | Awakens a plain melee weapon with a random element: Fire, Frost, Venom or Storm. It isn't used up without one. |
+| Scroll of Enchant Weapon | 1 | 4 | Your main weapon gains +1 damage (up to +5, or +7 for T4). |
+| Scroll of Enchant Armor | 1 | 4 | Your body armor gains +3 Defense (at most 5 times). |
+| Scroll of Enchantment | 2 | 1 | Awakens a plain melee weapon with a random element: Fire, Frost, Venom or Storm. It isn't used up without one. |
+| Scroll of Fear | 1 | 4 | Every enemy you can see runs from you for 6 turns. Bosses and Unshaken Champions recover in half the time. |
+| Scroll of Poison | 1 | 5 | Poisons every enemy within 2 tiles for 6 turns: 2 damage a turn, +1 for every 4 floors. The undead resist it. |
+| Scroll of Acquirement | – | – | One in the Dungeon and one in the Crypts, on a random floor. Offers an Awakened weapon, an Awakened piece of armour or shield, and an Awakened trinket, and you keep one. Always recognised, never misread. |
 | Scroll of Noise | 1 | 7 | A deafening shriek. Every monster on the floor comes looking for you. |
 | Scroll of Fog | 1 | 7 | Thick fog fills the 3x3 area around you for 12 turns. Nothing sees in or out. |
 | Scroll of Identify | 1 | 12 | Choose an unknown scroll or potion in your bag and learn what it is. |
 | Scroll of Teleportation | 1 | 7 | Teleports you to a random spot on this floor. |
-| Scroll of Blink | 1 | 6 | Teleport to any spot you can see. Click where to go. |
+| Scroll of Blink | 1 | 3 | Teleport to any spot you can see. Click where to go. |
 | Potion of Healing | 1 | 12 | Heals half your max HP and cures poison. |
 | Potion of Purity | 1 | 7 | Cures poison and bleeding and heals a little. |
 | Potion of Haste | 1 | 6 | +5 Speed for 15 turns. |
@@ -1200,7 +1203,7 @@ For drain, the number is the percent of damage healed. For frost, it is the chan
 | Potion of Poison | 1 | 5 | Bad! Poisons you (2 damage per turn for 5 turns). |
 | Potion of Sloth | 1 | 4 | Bad! -4 Speed for 10 turns. |
 
-Higher weight means more common. Healing restores 50% of max health, raised by potion perks and halved for Vampires. Purity restores 20%.
+Higher weight means more common. One in five scrolls and potions that would drop doesn't appear, but spell tomes always do. The same scrolls or potions share one bag slot, up to 99, and spell tomes don't. Healing restores 50% of max health, raised by potion perks and halved for Vampires. Purity restores 20%.
 
 ## 17. Spell list
 

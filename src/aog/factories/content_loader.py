@@ -112,6 +112,7 @@ class ContentLoader:
             specials=self._load_specials(floors_data["specials"]),
             groups={k: tuple(v) for k, v in floors_data["groups"].items()},
             fixed_loot=dict(floors_data["fixed_loot"]),
+            branch_loot=tuple(floors_data["branch_loot"]),
             consumables_per_floor=floors_data["consumables_per_floor"],
             appearances=self._load_appearances(),
             progression=ProgressionRules(**self._read("progression.json")).with_xp_table(),

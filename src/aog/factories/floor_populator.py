@@ -50,6 +50,7 @@ class FloorPopulator:
         monsters: tuple[WeightedKey, ...],
         specials: list[str],
         rng: random.Random,
+        treasures: tuple[str, ...] = (),
     ) -> list[list[Entity]]:
         """Fill the floor; returns its monsters in the groups they arrived in."""
         game_map = floor_state.game_map
@@ -76,7 +77,10 @@ class FloorPopulator:
             key = self._pick(monsters, crowd, rng)
             groups.append(self._spawn(floor_state, key, point, taken, dist))
             crowd.update(m.monster.kind for m in groups[-1])
-        self._place_loot(floor_state, floor, rng, self._loot_spots(floor_state, far[count:], taken))
+        spots = self._loot_spots(floor_state, far[count:], taken)
+        for treasure in treasures:
+            self._put(floor_state, spots.pop(), treasure)
+        self._place_loot(floor_state, floor, rng, spots)
         return groups + guests
 
     def _seat_guests(
@@ -178,5 +182,6 @@ class FloorPopulator:
             if spots:
                 self._put(floor_state, spots.pop(), self._loot.random_gear(floor, rng))
         for _ in range(self._content.consumables_per_floor):
-            if spots:
-                self._put(floor_state, spots.pop(), self._loot.random_consumable(floor, rng))
+            found = self._loot.random_consumable(floor, rng)
+            if found is not None and spots:
+                self._put(floor_state, spots.pop(), found)

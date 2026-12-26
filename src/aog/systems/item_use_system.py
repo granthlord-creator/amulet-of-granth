@@ -22,6 +22,7 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.item_used_event import ItemUsedEvent
 from aog.systems.item_effects.item_effect_registry import ItemEffectRegistry
+from aog.systems.item_stacks import ItemStacks
 from aog.systems.traits.consumable_rules import ConsumableRules
 from aog.systems.trinkets.potion_traits import PotionTraits
 
@@ -38,6 +39,7 @@ class ItemUseSystem(BaseSystem):
         self._effects = effects
         self._rules = rules
         self._potions = potions
+        self._stacks = ItemStacks(content)
 
     def use(
         self,
@@ -55,6 +57,7 @@ class ItemUseSystem(BaseSystem):
         key = inventory.cells[bag_index]
         if key is None or not self._content.item(key).consumable:
             return False
+        key, rest = self._stacks.split(key)
         effect = self._effects.get(key)
         if not effect.is_valid_target(world, player, bag_index, target):
             return False
@@ -68,7 +71,7 @@ class ItemUseSystem(BaseSystem):
             return False
         drinking = item.kind == "potion"
         if not (drinking and self._potions.is_saved(world, player)):
-            inventory.cells[bag_index] = None
+            inventory.cells[bag_index] = rest
         if drinking:
             self._potions.before(player)
         world.identification.learn(key)

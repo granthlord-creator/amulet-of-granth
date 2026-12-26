@@ -39,10 +39,13 @@ class DropFromBagCommand(BaseCommand):
         assert inventory is not None
         if not inventory.is_valid(self.bag_index):
             return None
-        key = inventory.cells[self.bag_index]
-        if key is None or not rules.loot.leave(world, player.position.point, key):
+        held = inventory.cells[self.bag_index]
+        if held is None:
+            return None
+        key, rest = rules.ranged.stacks.split(held)
+        if not rules.loot.leave(world, player.position.point, key):
             return None
         world.log(f"You drop the {rules.naming.name(world, key)}.")
-        inventory.cells[self.bag_index] = None
+        inventory.cells[self.bag_index] = rest
         events += [InventoryChangedEvent(), ItemDroppedEvent(player.eid, key)]
         return 0

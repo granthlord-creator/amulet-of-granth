@@ -42,7 +42,7 @@ class ThrowBrewCommand(UseAbilityCommand):
             return None
         if rules.abilities.unavailable(world, player, self.ability_key, self.tile) is not None:
             return None
-        player.inventory.cells[self.bag_index] = None
+        key, player.inventory.cells[self.bag_index] = rules.ranged.stacks.split(key)
         rules.brews.pour(player, key)
         events.append(ItemUsedEvent(player.eid, key))
         return super()._apply(world, rules, events)

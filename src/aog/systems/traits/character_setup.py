@@ -32,9 +32,9 @@ class CharacterSetup:
 
     def prepare(self, world: World) -> None:
         mods = self._modifiers.of(world.player)
-        if mods.has(mk.KNOW_POTIONS):
-            for key in self._content.consumable_keys:
-                if self._content.items[key].kind == "potion":
-                    world.identification.learn(key)
+        for key in self._content.consumable_keys:
+            item = self._content.items[key]
+            if item.familiar or (item.kind == "potion" and mods.has(mk.KNOW_POTIONS)):
+                world.identification.learn(key)
         if mods.has(mk.MUTATIONS):
             self._perks.mutate(world)

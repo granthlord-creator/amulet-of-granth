@@ -153,13 +153,10 @@ class PlayerController:
         self.aim.begin_ability(BOMB_KEY, option.bag_index, label)
 
     def pick_up(self) -> None:
-        player = self.world.player
-        if player.position.point not in self.world.floor_items:
+        if self.world.player.position.point not in self.world.floor_items:
             self.flash("Nothing here", GREY)
-        elif player.inventory.first_free() < 0:
+        elif not self.act(PickUpCommand()):
             self.flash("Bag is full!", RED)
-        else:
-            self.act(PickUpCommand())
 
     def take_stairs(self) -> None:
         position = self.world.player.position

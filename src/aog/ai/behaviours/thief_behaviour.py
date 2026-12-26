@@ -28,6 +28,7 @@ from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.combat_system import CombatSystem
 from aog.systems.escape_system import EscapeSystem
 from aog.systems.item_naming_system import ItemNamingSystem
+from aog.systems.item_stacks import ItemStacks
 
 
 class ThiefBehaviour(BaseBehaviour):
@@ -61,7 +62,8 @@ class ThiefBehaviour(BaseBehaviour):
         index = world.rng.choice(full)
         key = cells[index]
         assert key is not None
-        monster.monster.carried, cells[index] = key, None
+        key, cells[index] = ItemStacks(world.content).split(key)
+        monster.monster.carried = key
         name = ItemNamingSystem(world.content).name(world, key)
         world.log(f"The {monster.name} steals your {name}!")
         events += [InventoryChangedEvent(), StatusAppliedEvent(monster.eid, "stolen", 0)]

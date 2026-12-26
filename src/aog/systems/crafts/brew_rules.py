@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
+from aog.core.item_key import ItemKey
 from aog.ecs.entity import Entity
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.afflictions.affliction_system import AfflictionSystem
@@ -41,7 +42,8 @@ class BrewRules:
         self._afflictions = afflictions
 
     def can_pour(self, player: Entity, key: str | None) -> bool:
-        return key in BREWS and BOMB_KEY in self._stats.modifiers.ability_keys(player)
+        known = key is not None and ItemKey.base_of(key) in BREWS
+        return known and BOMB_KEY in self._stats.modifiers.ability_keys(player)
 
     def pour(self, player: Entity, key: str) -> None:
         """Load the next bombs with a potion; an older mix is lost."""

@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     RangedItemLines is a small helper used by ItemDescriber, kept apart to keep both files short.
-    It reads ItemTemplate ranged fields and counts stacks with AmmoStacks from the ranged package.
+    It reads ItemTemplate ranged fields and counts stacks with ItemStacks from the ranged package.
     It returns text and colour tuples and never draws anything itself.
 """
 
@@ -19,7 +19,7 @@ from aog.content.constants import AMMO_NAMES, LAUNCHER_NAMES
 from aog.content.content_registry import ContentRegistry
 from aog.content.item_template import ItemTemplate
 from aog.core.item_key import ItemKey
-from aog.systems.ranged.ammo_stacks import AmmoStacks
+from aog.systems.item_stacks import ItemStacks
 from aog.ui.theme.constants import BODY as WHITE
 from aog.ui.theme.constants import MUTED as GREY
 from aog.ui.theme.constants import SAND as GOLD
@@ -42,10 +42,11 @@ EFFECT_TEXT = {
 
 class RangedItemLines:
     def __init__(self, content: ContentRegistry) -> None:
-        self.stacks = AmmoStacks(content)
+        self.stacks = ItemStacks(content)
 
     def title_suffix(self, key: str, item: ItemTemplate) -> str:
-        return f" ({self.stacks.count(key)})" if item.is_ammo else ""
+        label = self.stacks.label(key)
+        return f" ({label})" if label and self.stacks.is_stackable(key) else ""
 
     def kind_label(self, item: ItemTemplate) -> str:
         if item.is_ammo:

@@ -21,6 +21,7 @@ from aog.ai.monster_brain import MonsterBrain
 from aog.content.content_registry import ContentRegistry
 from aog.factories.dungeon_factory import DungeonFactory
 from aog.factories.floor_populator import FloorPopulator
+from aog.factories.gift_roller import GiftRoller
 from aog.factories.loot_factory import LootFactory
 from aog.factories.monster_factory import MonsterFactory
 from aog.factories.pastime_assigner import PastimeAssigner
@@ -164,7 +165,10 @@ class GameRules:
             content, combat, stats, fov, zones, projectiles, sets, brews, gear_rules.oath
         )
         echoes = EchoSystem(stats, fov, EchoPerformer(combat, abilities, spells, ranged))
-        effects = ItemEffectRegistry(content, stats, fov, naming, equipment)
+        gifts = GiftRoller(content, loot_factory)
+        effects = ItemEffectRegistry(
+            content, stats, fov, naming, equipment, afflictions, gifts, gear_rules
+        )
         return cls(
             content=content,
             stats=stats,

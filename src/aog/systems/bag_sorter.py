@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     BagSorter is a stateless system that returns a new list of cells and changes nothing itself.
-    It asks ItemNamingSystem for the visible names and AmmoStacks for merging.
+    It asks ItemNamingSystem for the visible names and ItemStacks for merging.
     The order depends only on the bag's contents, so replays and rewinds stay exact.
 """
 
@@ -19,7 +19,7 @@ from aog.content.content_registry import ContentRegistry
 from aog.ecs.base_system import BaseSystem
 from aog.ecs.world import World
 from aog.systems.item_naming_system import ItemNamingSystem
-from aog.systems.ranged.ammo_stacks import AmmoStacks
+from aog.systems.item_stacks import ItemStacks
 
 KIND_ORDER = (
     "weapon",
@@ -43,7 +43,7 @@ class BagSorter(BaseSystem):
     def __init__(self, content: ContentRegistry, naming: ItemNamingSystem) -> None:
         super().__init__(content)
         self._naming = naming
-        self._stacks = AmmoStacks(content)
+        self._stacks = ItemStacks(content)
 
     def sorted_cells(self, world: World) -> list[str | None]:
         """The same items in a tidy order, followed by the empty cells."""

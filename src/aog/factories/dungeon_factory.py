@@ -23,6 +23,7 @@ from aog.factories.encounter_planner import EncounterPlanner
 from aog.factories.floor_populator import FloorPopulator
 from aog.factories.monster_factory import MonsterFactory
 from aog.factories.pastime_assigner import PastimeAssigner
+from aog.factories.treasure_planner import TreasurePlanner
 from aog.world.generators.level_generator import LevelGenerator
 
 
@@ -41,6 +42,7 @@ class DungeonFactory:
         self._monsters = MonsterFactory(content)
         self._encounters = EncounterPlanner(content)
         self._champions = ChampionPromoter(content)
+        self._treasures = TreasurePlanner(content)
 
     def build_biome(self, seed: int, biome_key: str, existing: set[int]) -> dict[int, FloorState]:
         content = self._content
@@ -85,6 +87,7 @@ class DungeonFactory:
                 self._encounters.ordinary(seed, number),
                 self._encounters.specials(number, derive_rng(seed, f"specials:{number}")),
                 rng,
+                self._treasures.on_floor(seed, number),
             )
             self._champions.promote(groups, number, derive_rng(seed, f"champions:{number}"))
             self._pastimes.assign(floor_state, groups, derive_rng(seed, f"pastimes:{number}"))

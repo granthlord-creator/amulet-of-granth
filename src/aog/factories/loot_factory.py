@@ -25,6 +25,7 @@ from aog.factories.trinket_roller import TrinketRoller
 
 CHAMPION_PLUS_TWO = 6
 FORGED_CHANCE = 0.65
+CONSUMABLE_CHANCE = 0.8
 TRINKET_SHARE = 0.7
 CHAMPION_TRINKET_SHARE = 0.95
 NEVER_ENCHANTED = ("ring", "amulet")
@@ -55,9 +56,9 @@ class LootFactory:
     def forged(self, floor: int, rng: random.Random) -> str:
         catalog = self._content.gear
         base = rng.choices(catalog.bases, [b.weight for b in catalog.bases])[0]
-        return rng.choice(catalog.keys[base.key, self._tier(floor, rng)])
+        return rng.choice(catalog.keys[base.key, self.tier(floor, rng)])
 
-    def _tier(self, floor: int, rng: random.Random) -> int:
+    def tier(self, floor: int, rng: random.Random) -> int:
         """Usually what suits the floor, and almost never something far better."""
         odds = self._content.floors[floor - 1].gear_tiers
         return rng.choices(range(1, len(odds) + 1), odds)[0]
@@ -68,7 +69,7 @@ class LootFactory:
         listed = rng.random() >= share
         if listed and (loose := self._loose(floor, rng, ammo)):
             return loose
-        return self._trinkets.roll(self._branch(floor), self._tier(floor, rng), rng)
+        return self._trinkets.roll(self._branch(floor), self.tier(floor, rng), rng)
 
     def _loose(self, floor: int, rng: random.Random, ammo: bool) -> str:
         """A listed item without a material, or an empty text when the floor has none."""
@@ -86,14 +87,13 @@ class LootFactory:
     def _branch(self, floor: int) -> str:
         return self._content.biome_of(floor).branch
 
-    def random_consumable(self, floor: int, rng: random.Random) -> str:
-        """A spell tome with the floor's own odds, else a potion or a scroll by weight."""
+    def random_consumable(self, floor: int, rng: random.Random) -> str | None:
+        """A spell tome with the floor's own odds, else often a potion or a scroll by weight."""
         tome = self._tomes.roll(floor, rng)
         if tome is not None:
             return tome
-        pool = [
-            self._content.items[k]
-            for k in self._content.consumable_keys
-            if self._content.items[k].min_floor <= floor and not self._content.items[k].teaches
-        ]
+        if rng.random() >= CONSUMABLE_CHANCE:
+            return None
+        items = [self._content.items[k] for k in self._content.consumable_keys]
+        pool = [it for it in items if it.weight and it.min_floor <= floor and not it.teaches]
         return rng.choices(pool, [it.weight for it in pool])[0].key

@@ -8,14 +8,14 @@ Purpose:
     Merging must respect the stack cap and keep enchanted ammunition apart.
 
 Description:
-    Tests call AmmoStacks from the shared GameRules directly on item key strings.
+    Tests call ItemStacks from the shared GameRules directly on item key strings.
     No world is needed, because stacks live entirely inside item keys.
     The cap is read from the ranged package constant.
 """
 
 from __future__ import annotations
 
-from aog.systems.ranged import MAX_STACK
+from aog.systems.item_stacks import MAX_STACK
 
 
 def test_bare_key_is_a_full_stack(kit):

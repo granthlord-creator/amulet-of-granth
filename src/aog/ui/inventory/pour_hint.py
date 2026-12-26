@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.core.item_key import ItemKey
 from aog.ecs.entity import Entity
 from aog.systems.crafts.constants import BREW_BOMBS, BREWS
 from aog.systems.game_rules import GameRules
@@ -29,6 +30,6 @@ class PourHint:
             return lines
         return [
             *lines[:-1],
-            (f"In your next {BREW_BOMBS} bombs: {BREWS[key]}.", SAND),
+            (f"In your next {BREW_BOMBS} bombs: {BREWS[ItemKey.base_of(key)]}.", SAND),
             ("Click to drink it or pour it into bombs.", TIME),
         ]

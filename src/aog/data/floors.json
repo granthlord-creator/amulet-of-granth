@@ -70,5 +70,6 @@
     "guard_post": ["crypt_guardian", "bone_priest", "skeleton_archer"]
   },
   "fixed_loot": {"chrono_hourglass": 8},
+  "branch_loot": ["scroll_acquirement"],
   "consumables_per_floor": 3
 }

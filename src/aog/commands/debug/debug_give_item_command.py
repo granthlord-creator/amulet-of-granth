@@ -35,10 +35,8 @@ class DebugGiveItemCommand(BaseDebugCommand):
         inventory = world.player.inventory
         if not rules.content.has_item(self.key) or inventory is None:
             return False
-        index = inventory.first_free()
-        if index < 0:
+        if rules.ranged.stacks.stow(inventory.cells, self.key) is not None:
             return False
-        inventory.cells[index] = self.key
         events.append(InventoryChangedEvent())
         world.log(f"[debug] Received {rules.naming.name(world, self.key)}.")
         return True

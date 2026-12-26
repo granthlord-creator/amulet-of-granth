@@ -48,9 +48,8 @@ class InventoryCellPainter:
         self._theme.frames.slot(screen, rect, edge, hover, SAND_DEEP if unique else GLASS)
         if shown is not None:
             screen.blit(self._icons.icon(world, shown, ICON_SIZE), (rect.x + 4, rect.y + 4))
-            stacks = rules.ranged.stacks
-            if stacks.is_ammo(shown):
-                count = str(stacks.count(shown))
+            count = rules.ranged.stacks.label(shown)
+            if count:
                 self._theme.text.draw(
                     screen, count, (rect.right - 6, rect.bottom - 20), BODY, right=True
                 )

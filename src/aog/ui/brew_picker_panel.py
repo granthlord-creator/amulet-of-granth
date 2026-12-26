@@ -20,6 +20,7 @@ from dataclasses import dataclass
 
 import pygame
 
+from aog.core.item_key import ItemKey
 from aog.ecs.world import World
 from aog.rendering.constants import SCREEN_WIDTH
 from aog.rendering.item_icon_resolver import ItemIconResolver
@@ -57,8 +58,13 @@ class BrewPickerPanel:
         player = world.player
         assert player.inventory is not None and player.craft is not None
         cells = player.inventory.cells
-        keys = [key for key in cells if key and rules.brews.can_pour(player, key)]
-        if not keys:
+        stacks = rules.ranged.stacks
+        found: dict[str, tuple[int, int]] = {}
+        for index, cell in enumerate(cells):
+            if cell and rules.brews.can_pour(player, cell):
+                first_at, count = found.get(ItemKey.base_of(cell), (index, 0))
+                found[ItemKey.base_of(cell)] = first_at, count + stacks.count(cell)
+        if not found:
             return ()
         content, loaded = rules.content, rules.brews.loaded(player)
         first = BrewOption("Plain bomb", "Damage only")
@@ -67,8 +73,8 @@ class BrewPickerPanel:
             name = content.item(loaded).name.removeprefix("Potion of ")
             first = BrewOption(f"{name} bomb, {left} left", BREWS[loaded], loaded)
         return first, *(
-            BrewOption(content.item(key).name, BREWS[key], key, keys.count(key), cells.index(key))
-            for key in dict.fromkeys(keys)
+            BrewOption(content.item(key).name, BREWS[key], key, count, index)
+            for key, (index, count) in found.items()
         )
 
     def _rows(self, count: int) -> tuple[pygame.Rect, tuple[pygame.Rect, ...]]:

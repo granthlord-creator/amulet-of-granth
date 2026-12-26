@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from typing import ClassVar
 
 import pygame
 
@@ -25,13 +26,15 @@ from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import MUTED
 
 CARD_W, CARD_H, CARD_GAP = 270, 220, 20
-CARD_TOP = SCREEN_HEIGHT // 2 - CARD_H // 2
 PADDING = 20
 GUARD_MS = 400
 HINT = "Click a card or press its number. Arrows and Enter work too."
 
 
 class BaseCardOverlay(ABC):
+    card_height: ClassVar[int] = CARD_H
+    card_width: ClassVar[int] = CARD_W
+
     def __init__(self, theme: UiTheme) -> None:
         self._theme = theme
         self.cards: list[pygame.Rect] = []
@@ -57,18 +60,19 @@ class BaseCardOverlay(ABC):
             return
         if self._shown_at is None:
             self._shown_at = pygame.time.get_ticks()
-        middle = SCREEN_WIDTH // 2
+        width = self.card_width
+        middle, top = SCREEN_WIDTH // 2, (SCREEN_HEIGHT - self.card_height) // 2
         self._theme.frames.dim(screen, (6, 5, 12, 190))
-        self._theme.headings.draw(screen, self.title(hud), middle, CARD_TOP - 96, 48)
-        self._theme.text.draw(screen, HINT, (middle, CARD_TOP - 38), MUTED, center=True)
-        left = middle - (count * CARD_W + (count - 1) * CARD_GAP) // 2
+        self._theme.headings.draw(screen, self.title(hud), middle, top - 96, 48)
+        self._theme.text.draw(screen, HINT, (middle, top - 38), MUTED, center=True)
+        left = middle - (count * width + (count - 1) * CARD_GAP) // 2
         for i in range(count):
-            rect = pygame.Rect(left + i * (CARD_W + CARD_GAP), CARD_TOP, CARD_W, CARD_H)
+            rect = pygame.Rect(left + i * (width + CARD_GAP), top, width, self.card_height)
             self.cards.append(rect)
             chosen = i == self.selected
             (self._theme.frames.window if chosen else self._theme.frames.quiet)(screen, rect)
             self._theme.keys.draw(screen, str(i + 1), (rect.x + PADDING, rect.y + PADDING))
-            self._theme.frames.divider(screen, rect.x + PADDING, rect.y + 120, CARD_W - PADDING * 2)
+            self._theme.frames.divider(screen, rect.x + PADDING, rect.y + 120, width - PADDING * 2)
             self.card(screen, rect, hud, i, chosen)
 
     @abstractmethod

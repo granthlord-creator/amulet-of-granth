@@ -24,6 +24,7 @@ from aog.systems.traits.modifier_system import ModifierSystem
 from aog.systems.traits.oath_rules import OathRules
 
 MISREAD_POOL: tuple[str, ...] = ("scroll_noise", "scroll_fog", "scroll_teleport")
+NEVER_MISREAD = frozenset({"scroll_acquirement"})
 TELEPORT_SCROLLS = frozenset({"scroll_teleport", "scroll_blink"})
 
 
@@ -40,7 +41,7 @@ class ConsumableRules:
 
     def effect_key(self, world: World, player: Entity, key: str) -> str:
         """The scroll that actually takes effect, which a misreading character may get wrong."""
-        if self._content.item(key).kind != "scroll":
+        if self._content.item(key).kind != "scroll" or key in NEVER_MISREAD:
             return key
         chance = self._modifiers.of(player).get(mk.SCROLL_MISREAD)
         if chance <= 0 or world.rng.random() * 100 >= chance:

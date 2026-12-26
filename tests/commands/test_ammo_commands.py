@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     Tests drive real commands through timelines and the GameKit give and put helpers.
-    Stacks are checked through their item keys and the shared AmmoStacks counter.
+    Stacks are checked through their item keys and the shared ItemStacks counter.
     Free bag moves must stay free even when they merge two stacks.
 """
 

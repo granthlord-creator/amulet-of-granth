@@ -28,6 +28,7 @@ from aog.audio.feedback import (
     SoundContext,
 )
 from aog.commands.base_command import BaseCommand
+from aog.commands.choose_item_command import ChooseItemCommand
 from aog.commands.choose_perk_command import ChoosePerkCommand
 from aog.commands.choose_stat_command import ChooseStatCommand
 from aog.concurrency.task_handle import TaskHandle
@@ -80,6 +81,7 @@ from aog.ui.constants import HUD_PLATES, MINIMAP_PLATE
 from aog.ui.hotbar import Hotbar
 from aog.ui.inventory.inventory_controller import InventoryController
 from aog.ui.inventory.inventory_layout import InventoryLayout
+from aog.ui.item_pick_overlay import ItemPickOverlay
 from aog.ui.pause_menu import PauseMenu
 from aog.ui.perk_pick_overlay import PerkPickOverlay
 from aog.ui.settings.settings_screen import SettingsScreen
@@ -150,6 +152,8 @@ class PlayingState(BaseGameState):
         pause = PauseMenu(services.theme, services.sounds)
         self.perk_overlay = PerkPickOverlay(services.theme)
         self.stat_overlay = StatPickOverlay(services.theme)
+        assets = services.assets
+        self.item_overlay = ItemPickOverlay(services.theme, assets.icons, assets.describer)
         self.spellbook = SpellbookView(services.theme)
         self.settings = SettingsScreen(
             services.theme, services.sounds, services.audio, services.settings, in_run=True
@@ -159,7 +163,7 @@ class PlayingState(BaseGameState):
             self.hotbar,
             pause,
             peek,
-            (self.stat_overlay, self.perk_overlay),
+            (self.stat_overlay, self.perk_overlay, self.item_overlay),
             self.spellbook,
             self.settings,
         )
@@ -176,6 +180,12 @@ class PlayingState(BaseGameState):
         )
         self._stats = CardPickMode(
             self.controller, self.stat_overlay, self._stat_command, services.sounds
+        )
+        self._gifts = CardPickMode(
+            self.controller,
+            self.item_overlay,
+            lambda world, index: ChooseItemCommand(index),
+            services.sounds,
         )
         self._book = SpellbookMode(
             self.controller, self.spellbook, services.sounds, settings.keys
@@ -218,7 +228,7 @@ class PlayingState(BaseGameState):
         if self.controller.paused:
             return self._pause
         if self.choosing:
-            return self._stats if self.session.world.stat_points else self._perks
+            return self._choice_mode(self.session.world)
         if self.controller.inventory_open:
             return self._bag
         if self.controller.spellbook_open:
@@ -233,9 +243,15 @@ class PlayingState(BaseGameState):
             return self._aim
         return self._field
 
+    def _choice_mode(self, world: World) -> BasePlayMode:
+        """Stats come first, then perks, then offered items, as in the view."""
+        if world.stat_points:
+            return self._stats
+        return self._perks if world.perk_offers else self._gifts
+
     @property
     def choosing(self) -> bool:
-        """A level-up point or a perk waits for the player's choice."""
+        """A level-up point, a perk or an offered item waits for the player's choice."""
         return self.session.world.choice_waiting
 
     @staticmethod
