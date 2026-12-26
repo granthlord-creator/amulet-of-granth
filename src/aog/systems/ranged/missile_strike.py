@@ -23,6 +23,7 @@ from aog.systems.combat_system import CombatSystem
 from aog.systems.death_system import DeathSystem
 from aog.systems.defense_rules import DefenseRules
 from aog.systems.echo.echo_rules import EchoRules
+from aog.systems.gear_traits.blow_traits import BlowTraits
 from aog.systems.stats_system import StatsSystem
 
 
@@ -53,6 +54,7 @@ class MissileStrike:
         damage = EchoRules.dealt(player, damage)
         damage = self._combat.guard.soften(world, player, target, damage, events)
         outgoing.spend(player)
+        unseen = not target.awareness.aware
         target.health.hp -= damage
         target.awareness.notice(player.position.point)
         events.append(AttackHitEvent(player.eid, target.eid, damage, crit, 0))
@@ -62,6 +64,8 @@ class MissileStrike:
         self._combat.leech(player, stats, damage, events)
         self._combat.thirst(player, stats, crit, events)
         self._combat.curses.share(world, target, damage, events)
+        BlowTraits.crush(self._stats, target, stats, crit, events)
+        BlowTraits.vanish(player, target, stats, unseen)
         return damage
 
     def finish(

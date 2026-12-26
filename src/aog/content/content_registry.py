@@ -31,11 +31,13 @@ from aog.content.perk_template import PerkTemplate
 from aog.content.player_class_template import PlayerClassTemplate
 from aog.content.progression_rules import ProgressionRules
 from aog.content.race_template import RaceTemplate
+from aog.content.ranked_gear_forge import RankedGearForge
 from aog.content.special_spawns import SpecialTable
 from aog.content.spell_template import SpellTemplate
 from aog.content.trinket_forge import TrinketForge
 from aog.content.vault_template import VaultTemplate
 from aog.core.item_key import ItemKey
+from aog.core.trinket_key import MARK
 
 
 @dataclass(frozen=True, slots=True)
@@ -47,6 +49,7 @@ class ContentRegistry:
     items: dict[str, ItemTemplate]
     gear: GearCatalog
     trinkets: TrinketForge
+    ranks: RankedGearForge
     elements: dict[str, ElementTemplate]
     biomes: tuple[BiomeTemplate, ...]
     vaults: dict[str, VaultTemplate]
@@ -70,7 +73,10 @@ class ContentRegistry:
         """The template for an item key, ignoring any enchantment suffix."""
         base = ItemKey.base_of(key)
         found = self.items.get(base)
-        return found if found is not None else self.trinkets.template(base)
+        if found is not None:
+            return found
+        ranked = base.partition(MARK)[0] in self.items
+        return (self.ranks if ranked else self.trinkets).template(base)
 
     def has_item(self, key: str) -> bool:
         """Whether the key names a real item, listed or rolled."""

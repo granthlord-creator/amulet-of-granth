@@ -20,6 +20,7 @@ from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
 from aog.events.item_equipped_event import ItemEquippedEvent
 from aog.systems.game_rules import GameRules
+from aog.systems.gear_traits.pace_traits import PaceTraits
 
 
 class EquipCommand(BaseCommand):
@@ -41,7 +42,8 @@ class EquipCommand(BaseCommand):
             return None
         if rules.gear_rules.forbidden(player, key) is not None:
             return None
-        cost = rules.stats.move_time(player)
+        usual, mods = rules.stats.move_time(player), rules.modifiers.of(player)
+        cost = PaceTraits.swap_time(mods, self.slot, usual)
         if not rules.equipment.equip(player, self.bag_index, self.slot):
             return None
         rules.gear_rules.oath.check_gear(world, player)

@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.core.base_event import BaseEvent
 from aog.core.constants import TICK
@@ -26,6 +27,7 @@ from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.combat_system import CombatSystem
 from aog.systems.damage_scaling import DamageScaling
 from aog.systems.death_system import DeathSystem
+from aog.systems.gear_traits.pace_traits import PaceTraits
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.ranged.ammo_effects import AmmoEffects
 from aog.systems.ranged.ammo_payload import ARROW_PAYLOAD, BOLT_PAYLOAD, AmmoPayload
@@ -40,6 +42,7 @@ from aog.world.line_of_fire import LineOfFire
 
 FIRE_SLOT = "fire"
 STAGGER = TICK // 2
+BLAST = "blast"
 
 
 class RangedSystem:
@@ -103,6 +106,10 @@ class RangedSystem:
             "ammo": ItemKey.parse(ammo_key).kind_text,
             "ap": min(100, launcher.armor_pierce + ammo.armor_pierce),
         }
+        through = launcher.pierce or ammo.pierce
+        mods = self._stats.modifiers.of(player)
+        second = 0 if through or ammo.ammo_effect == BLAST else mods.get(mk.PIERCING)
+        data["returning"] = mods.get(mk.RETURNING)
         power = self.shot_power(player, loadout)
         for volley in range(shots):
             projectile = self._projectiles.launch(
@@ -113,7 +120,8 @@ class RangedSystem:
                 launcher.velocity or ammo.velocity or 6,
                 events,
                 power=power,
-                pierce=launcher.pierce or ammo.pierce,
+                pierce=through or second > 0,
+                max_hits=second,
                 color=ammo.color,
                 style=ammo.style,
                 data=data,
@@ -130,10 +138,11 @@ class RangedSystem:
         launcher, ammo = loadout.launcher, loadout.ammo
         if launcher is None or ammo is None or loadout.launcher_key is None:
             return 0
-        dexterity = self._stats.derive(player).dexterity
+        stats = self._stats.derive(player)
         plus = ItemKey.parse(loadout.launcher_key).plus
         power = launcher.ranged_attack + plus + ammo.ranged_attack
-        return max(1, DamageScaling.shot(power, dexterity, launcher.launcher))
+        shot = DamageScaling.shot(power, stats.dexterity, launcher.launcher)
+        return max(1, int(shot * PaceTraits.shot_factor(player, stats.mods)))
 
     def _spend(self, world: World, player: Entity, ammo_key: str, shots: int) -> None:
         assert player.equipment is not None

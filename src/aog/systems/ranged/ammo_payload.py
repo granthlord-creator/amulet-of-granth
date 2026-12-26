@@ -60,4 +60,5 @@ class AmmoPayload(BaseProjectilePayload):
         shooter = world.actor(projectile.owner_eid) or world.player
         self._effects.on_land(world, shooter, self._content.item(ammo_key), point, events)
         if not shooter.is_echo:  # an Echo's arrows are not real, so they can't be picked up
-            self._recovery.roll(world, ammo_key, point)
+            sure = bool(projectile.data.get("returning"))
+            self._recovery.roll(world, ammo_key, point, sure)

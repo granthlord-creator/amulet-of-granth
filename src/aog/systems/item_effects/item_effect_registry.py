@@ -49,7 +49,7 @@ class ItemEffectRegistry:
     ) -> None:
         self._effects: dict[str, BaseItemEffect] = {
             "scroll_enchant_weapon": EnchantWeaponEffect(content, equipment, naming),
-            "scroll_enchantment": ElementalEnchantEffect(content, equipment, naming),
+            "scroll_enchantment": ElementalEnchantEffect(content, naming),
             "scroll_enchant_armor": EnchantArmorEffect(content, naming),
             "scroll_noise": NoiseEffect(),
             "scroll_fog": FogEffect(fov),

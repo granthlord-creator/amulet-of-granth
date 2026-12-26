@@ -59,7 +59,7 @@ class FlowingWater:
         ]
         victim = min(others, key=lambda m: (m.health.hp, m.eid), default=attacker)
         power = attacker.combat.base_attack + world.rng.randint(0, 2)
-        dealt = self._hurt(world, player, victim, power, events)
+        dealt = self.hurt(world, player, victim, power, events)
         whom = "itself" if victim is attacker else f"the {victim.name}"
         world.log(f"You guide the {attacker.name}'s blow into {whom} for {dealt}.", heard=True)
         return True
@@ -71,11 +71,11 @@ class FlowingWater:
             return False
         events.append(AttackMissedEvent(archer.eid, player.eid))
         if archer.alive:
-            dealt = self._hurt(world, player, archer, power, events)
+            dealt = self.hurt(world, player, archer, power, events)
             world.log(f"The arrow flies back at the {archer.name} for {dealt}!", heard=True)
         return True
 
-    def _hurt(
+    def hurt(
         self, world: World, player: Entity, victim: Entity, power: int, events: list[BaseEvent]
     ) -> int:
         dealt = DefenseRules.hit(power, self._stats.defense(victim))

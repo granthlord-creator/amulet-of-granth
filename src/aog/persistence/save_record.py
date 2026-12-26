@@ -20,7 +20,7 @@ from dataclasses import dataclass
 
 from aog.content.character_choice import DEFAULT_RACE
 
-SAVE_VERSION = 29
+SAVE_VERSION = 30
 
 
 @dataclass(frozen=True, slots=True)

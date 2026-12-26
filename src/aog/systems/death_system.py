@@ -31,8 +31,10 @@ from aog.systems.champions.champion_endings import ChampionEndings
 from aog.systems.constants import MONSTER_CONSUMABLE_CHANCE, MONSTER_DROP_CHANCE
 from aog.systems.crafts.blood_debt import BloodDebt
 from aog.systems.experience_system import ExperienceSystem
+from aog.systems.gear_traits.kill_traits import KillTraits
 from aog.systems.loot_system import LootSystem
 from aog.systems.remains.remains_rules import RemainsRules
+from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.modifier_system import ModifierSystem
 
 RELENTLESS_COUNTER = "relentless"
@@ -55,6 +57,7 @@ class DeathSystem(BaseSystem):
         self._modifiers = modifiers
         self._endings = endings
         self._bones = bones
+        self._kills = KillTraits(StatsSystem(content, modifiers))
 
     def kill(self, world: World, victim: Entity, events: list[BaseEvent]) -> None:
         if victim.is_echo:
@@ -93,6 +96,7 @@ class DeathSystem(BaseSystem):
         if victim.monster.raised:
             return
         world.kills += 1
+        self._kills.reward(world.player, events)
         template = self._content.monsters[victim.monster.kind]
         xp = template.xp * self._modifiers.of(world.player).pct(mk.XP_PCT)
         champion = victim.monster.champion is not None

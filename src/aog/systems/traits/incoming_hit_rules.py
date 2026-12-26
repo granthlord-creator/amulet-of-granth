@@ -40,8 +40,6 @@ class IncomingHitRules:
             if stats.mods.has(mk.SLIPPERY):
                 player.status.buffs[SLIPPERY] = 1
             return f"You dodge the {monster.name}."
-        if IncomingHitRules.blocks(rng, stats):
-            return f"You block the {monster.name} with your shield."
         return None
 
     @staticmethod

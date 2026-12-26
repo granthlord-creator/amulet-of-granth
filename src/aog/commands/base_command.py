@@ -23,6 +23,7 @@ from aog.core.base_event import BaseEvent
 from aog.commands.undo_snapshot_protocol import UndoSnapshotProtocol
 from aog.ecs.world import World
 from aog.systems.game_rules import GameRules
+from aog.systems.gear_traits.pace_traits import PaceTraits
 
 Record = list[str | int]
 
@@ -42,11 +43,14 @@ class BaseCommand(ABC):
         if not world.player.alive or world.won:
             return None
         events: list[BaseEvent] = []
+        start = world.player.position.point
         cost = self._apply(world, rules, events)
         if cost is None:
             return None
         if self.takes_time:
             self._change_pace(world)
+            moved = world.player.position.point != start
+            PaceTraits.settle(world.player, rules.modifiers.of(world.player), moved)
         if self.takes_time and self.advances_world:
             rules.time.advance(world, cost, events)
             self._finish(world, rules)

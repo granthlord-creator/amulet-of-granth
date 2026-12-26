@@ -18,6 +18,7 @@ from __future__ import annotations
 from aog.commands.debug.debug_equip_item_command import DebugEquipItemCommand
 from aog.commands.debug.debug_give_item_command import DebugGiveItemCommand
 from aog.content.item_template import ItemTemplate
+from aog.factories.ranked_samples import RankedSamples
 from aog.factories.trinket_samples import TrinketSamples
 from aog.ui.debug.debug_host_protocol import DebugHostProtocol
 from aog.ui.debug.imgui import ImguiContext, button, collapsing_header, label, selectable_list
@@ -34,7 +35,7 @@ class ArmorySection:
             return
         content = host.rules.content
         if self._samples is None:
-            self._samples = TrinketSamples.of(content.trinkets)
+            self._samples = TrinketSamples.of(content.trinkets) | RankedSamples.of(content)
         items = content.items | self._samples
         kinds = sorted({t.kind for t in items.values()})
         kind_entries = [(ALL_KINDS, "all kinds")] + [(k, k) for k in kinds]
@@ -62,8 +63,8 @@ class ArmorySection:
         if template.attack_time != 100:
             details += f"  time {template.attack_time}%"
         label(ctx, details + ("  2H" if template.two_handed else ""))
-        if template.desc:
-            label(ctx, template.desc[:70], ctx.style.text_dim)
+        if template.trait or template.desc:
+            label(ctx, (template.trait or template.desc)[:70], ctx.style.text_dim)
         if button(ctx, f"Give to bag ({free} free)", enabled=free > 0):
             host.act(DebugGiveItemCommand(template.key))
         slots = template.slots

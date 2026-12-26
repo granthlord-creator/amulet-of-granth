@@ -1,0 +1,45 @@
+{
+  "rank_odds": {
+    "weapon": {
+      "dungeon": {"plain": 88, "awakened": 11.7, "legendary": 0.3},
+      "crypts": {"plain": 82, "awakened": 17.4, "legendary": 0.6}
+    },
+    "armour": {
+      "dungeon": {"plain": 70, "magic": 20, "awakened": 9.7, "legendary": 0.3},
+      "crypts": {"plain": 62, "magic": 24, "awakened": 13.4, "legendary": 0.6}
+    }
+  },
+  "champion_magic": 65,
+  "legendary_stats": {
+    "weapon": ["str", "dex", "int", "vit", "health", "mana", "crit", "stealth"],
+    "armour": ["str", "dex", "int", "vit", "health", "mana", "crit", "stealth", "defense"]
+  },
+  "traits": [
+    {"key": "fiery", "name": "Fiery", "on": ["melee"], "element": "fire"},
+    {"key": "frozen", "name": "Frozen", "on": ["melee"], "element": "frost"},
+    {"key": "venomous", "name": "Venomous", "on": ["melee"], "element": "venom"},
+    {"key": "stormy", "name": "Stormy", "on": ["melee"], "element": "storm"},
+    {"key": "eager", "name": "Eager", "on": ["melee"], "mods": {"eager": 40}, "text": "+40% damage to enemies at full health"},
+    {"key": "merciless", "name": "Merciless", "on": ["melee"], "mods": {"merciless": 40}, "text": "+40% damage to enemies below a third of their health"},
+    {"key": "hungry", "name": "Hungry", "on": ["melee"], "mods": {"hungry": 5}, "text": "Each kill heals 5% of your maximum health"},
+    {"key": "silent", "name": "Silent", "on": ["dagger", "bow"], "mods": {"silent": 3}, "text": "Killing an enemy that hasn't noticed you hides you for 3 turns"},
+    {"key": "piercing", "name": "Piercing", "on": ["launcher"], "mods": {"piercing": 2}, "text": "Shots also hit the enemy behind the first"},
+    {"key": "returning", "name": "Returning", "on": ["launcher"], "mods": {"returning": 1}, "text": "Every shot that isn't burned up can be picked up again"},
+    {"key": "steady", "name": "Steady", "on": ["launcher"], "mods": {"steady": 30}, "text": "+30% damage if you didn't move last turn"},
+    {"key": "answering", "name": "Answering", "on": ["shield"], "mods": {"answering": 1}, "text": "A melee attacker you block loses its next turn"},
+    {"key": "mirrored", "name": "Mirrored", "on": ["shield"], "mods": {"mirrored": 1}, "text": "Blocked arrows fly back"},
+    {"key": "rallying", "name": "Rallying", "on": ["shield"], "mods": {"rallying": 3}, "text": "Each block heals 3% of your maximum health"},
+    {"key": "thorned", "name": "Thorned", "on": ["armor"], "mods": {"thorns": 4}, "text": "Melee attackers take 4 damage"},
+    {"key": "stubborn", "name": "Stubborn", "on": ["armor"], "mods": {"stubborn": 50}, "text": "50% more Defense while you are below a third of your health"},
+    {"key": "feathered", "name": "Feathered", "on": ["heavy_armor"], "light": true, "text": "Half as loud and half as much in the way of spells, and it never slows you"},
+    {"key": "watchful", "name": "Watchful", "on": ["helmet"], "mods": {"watchful": 50}, "text": "The first hit from an enemy you hadn't seen is halved"},
+    {"key": "clear_headed", "name": "Clear-headed", "on": ["helmet"], "mods": {"clear_headed": 50}, "text": "Stuns, slows and freezes last half as long"},
+    {"key": "thoughtful", "name": "Thoughtful", "on": ["helmet"], "mods": {"thoughtful": 1}, "text": "A spell that fails costs nothing"},
+    {"key": "quick_handed", "name": "Quick-handed", "on": ["gloves"], "mods": {"quick_handed": 1}, "text": "Changing weapons takes no time"},
+    {"key": "crushing", "name": "Crushing", "on": ["gloves"], "mods": {"crushing": 1}, "text": "Your crits stun for a turn, but never twice in a row"},
+    {"key": "flurrying", "name": "Flurrying", "on": ["gloves"], "mods": {"flurrying": 4}, "text": "Every fourth melee hit lands twice"},
+    {"key": "springing", "name": "Springing", "on": ["boots"], "mods": {"springing": 1}, "text": "Your first step after a kill is free"},
+    {"key": "sure_footed", "name": "Sure-footed", "on": ["boots"], "mods": {"sure_footed": 1}, "text": "You can't be pushed, rooted or slowed by the ground"},
+    {"key": "soft", "name": "Soft", "on": ["boots"], "mods": {"soft": 50}, "text": "Monsters that can see you grow suspicious half as fast"}
+  ]
+}

@@ -49,6 +49,7 @@ from aog.systems.constants import (
 from aog.systems.damage_scaling import DamageScaling
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.echo.echo_rules import EchoRules
+from aog.systems.gear_traits.armour_traits import ArmourTraits
 from aog.systems.traits.gear_defense import GearDefense
 from aog.systems.traits.gear_profile import GearProfile
 from aog.systems.traits.modifier_system import ModifierSystem
@@ -133,19 +134,22 @@ class StatsSystem(BaseSystem):
             phys = traits.two_hand_damage(DamageScaling.melee(weapon, strength))
         hp_per_level = self._content.progression.hp_per_level
         base_hp = BASE_HP + traits.health_from(vit) + hp_per_level * (player.progression.level - 1)
+        max_health = max(1, traits.max_hp(base_hp + max_hp))
+        defense += traits.defense()
+        defense += ArmourTraits.stubborn(mods, player.health.hp, max_health, defense)
         derived = DerivedStats(
             strength=strength,
             vitality=vit,
             dexterity=dex,
             intelligence=intel,
             speed=max(MIN_SPEED, stats.get("spd", normal_speed) + traits.speed()),
-            max_hp=max(1, traits.max_hp(base_hp + max_hp)),
+            max_hp=max_health,
             weapon=weapon,
             attack_time=attack_time,
             phys_min=phys,
             phys_max=phys + 2,
             elemental=traits.elemental(elemental),
-            defense=defense + traits.defense(),
+            defense=defense,
             crit=min(MAX_CRIT, BASE_CRIT + dex + crit + traits.crit()),
             dodge=traits.dodge(min(MAX_DODGE, dex * 3 // 2)),
             max_sand=BASE_SAND + sand + traits.sand(),

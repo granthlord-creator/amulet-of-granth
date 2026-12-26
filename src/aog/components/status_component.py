@@ -30,6 +30,8 @@ class StatusComponent:
     dots: dict[str, list[int]] = field(default_factory=dict)
     poison_trail: tuple[int, int] | None = None
     spent: set[str] = field(default_factory=set)
+    met: set[str] = field(default_factory=set)
+    flurry: int = 0
 
     def clear_poison(self) -> None:
         self.poison = self.poison_turns = 0

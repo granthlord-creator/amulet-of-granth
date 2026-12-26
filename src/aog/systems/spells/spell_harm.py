@@ -109,7 +109,7 @@ class SpellHarm:
         flow = self.combat.flow
         if flow.turn_arrow(ctx.world, ctx.caster, victim, amount, ctx.events):
             return True
-        return self._shield_stops(ctx, victim) or self._wind_takes(ctx, victim)
+        return self._shield_stops(ctx, victim, amount) or self._wind_takes(ctx, victim)
 
     def _wind_takes(self, ctx: SpellContext, victim: Entity) -> bool:
         if not GuardTraits.wind_takes(ctx.world, self.stats.derive(victim)):
@@ -118,7 +118,7 @@ class SpellHarm:
         ctx.world.log(f"Your cape stirs, and the {ctx.caster.name}'s shot flies wide.")
         return True
 
-    def _shield_stops(self, ctx: SpellContext, victim: Entity) -> bool:
+    def _shield_stops(self, ctx: SpellContext, victim: Entity, amount: int) -> bool:
         """Whether the hero's shield catches a monster's arrow."""
         world = ctx.world
         if not victim.is_player or not IncomingHitRules.blocks(
@@ -128,6 +128,7 @@ class SpellHarm:
         ctx.events.append(AttackMissedEvent(ctx.caster.eid, victim.eid))
         owner = "Your Echo's" if victim.is_echo else "Your"
         world.log(f"{owner} shield stops the {ctx.caster.name}'s {ctx.template.name}.", heard=True)
+        self.combat.shield.block_arrow(world, ctx.caster, victim, amount, ctx.events)
         return True
 
     def lingering(self, victim: Entity, kind: str, power: int) -> int:

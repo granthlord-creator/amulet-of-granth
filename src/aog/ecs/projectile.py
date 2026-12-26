@@ -30,6 +30,7 @@ class Projectile:
     speed: int
     power: int = 0
     pierce: bool = False
+    max_hits: int = 0
     color: Color = (255, 255, 255)
     style: str = "bolt"
     index: int = -1
@@ -37,6 +38,11 @@ class Projectile:
     held: bool = False
     hit_eids: list[int] = field(default_factory=list)
     data: dict[str, int | str] = field(default_factory=dict)
+
+    @property
+    def stopped(self) -> bool:
+        """Whether the last hit ended the flight; piercing shots may have a limit."""
+        return not self.pierce or 0 < self.max_hits <= len(self.hit_eids)
 
     @property
     def point(self) -> Point:

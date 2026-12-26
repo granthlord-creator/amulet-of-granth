@@ -41,7 +41,7 @@ class TrinketRoller:
     def of_rank(self, kind: TrinketKind, rank: str, tier: int, rng: random.Random) -> TrinketKey:
         if rank == LEGENDARY:
             name = LegendNamer.name(rng)
-            return TrinketKey(kind.kind, rank, tier, self._legend_rolls(kind, tier, rng), name)
+            return TrinketKey(kind.kind, rank, tier, self.legend_rolls(kind.stats, tier, rng), name)
         stat = self.stat(kind, tier, rng)
         if rank == AWAKENED:
             trait = rng.choice(self._catalog.traits_of(kind.kind))
@@ -53,10 +53,12 @@ class TrinketRoller:
         """The one stat of a Magic or Awakened piece."""
         return self._stat(rng.choice(kind.stats), tier, self._catalog.attribute, rng)
 
-    def _legend_rolls(self, kind: TrinketKind, tier: int, rng: random.Random) -> tuple[Roll, ...]:
+    def legend_rolls(
+        self, pool: tuple[str, ...], tier: int, rng: random.Random
+    ) -> tuple[Roll, ...]:
         """Several different stats, of which a good part are resistances."""
         table = self._catalog.legendary
-        stats, resists = list(kind.stats), list(RESIST_NAMES)
+        stats, resists = list(pool), list(RESIST_NAMES)
         rolls: list[Roll] = []
         for _ in range(table.rolls[tier - 1]):
             resisting = rng.random() < table.resistance_share

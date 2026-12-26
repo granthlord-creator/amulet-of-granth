@@ -57,24 +57,30 @@ def test_floors_offer_their_materials(kit):
     assert 0.05 < twelve[3] / 1500 < 0.11 and 0.16 < fourteen[3] / 1500 < 0.24
 
 
-def test_one_melee_weapon_in_ten_has_an_element(kit):
+def test_ranks_and_elements_follow_their_odds(kit):
     loot, rng = kit.rules.loot.factory, random.Random(5)
-    keys = [loot.random_gear(8, rng) for _ in range(6000)]
-    melee = [k for k in keys if kit.content.item(k).attack and not kit.content.item(k).launcher]
-    share = sum(1 for k in melee if ItemKey.parse(k).element) / len(melee)
-    assert 0.07 < share < 0.13
-    assert not any(ItemKey.parse(k).element for k in keys if k not in melee)
+    keys = [loot.random_gear(8, rng) for _ in range(20000)]
+    forged = [key for key in keys if kit.content.item(key).tier and kit.content.item(key).base]
+    armour = [key for key in forged if kit.content.item(key).kind != "weapon"]
+    ranks = Counter(kit.content.item(key).rank for key in armour)
+    assert abs(ranks["magic"] / len(armour) - 0.20) < 0.02
+    assert abs(ranks["awakened"] / len(armour) - 0.097) < 0.015
+    assert ranks["legendary"] / len(armour) < 0.008
+    weapons = [key for key in forged if key not in armour]
+    assert not any(kit.content.item(key).rank == "magic" for key in weapons)
+    melee = [key for key in weapons if not kit.content.item(key).launcher]
+    assert 0.04 < sum(bool(ItemKey.parse(key).element) for key in melee) / len(melee) < 0.09
+    assert not any(ItemKey.parse(key).element for key in armour)
 
 
-def test_champions_drop_enchanted_or_elemental_gear(kit):
+def test_champions_never_drop_anything_plain(kit):
     loot, rng = kit.rules.loot.factory, random.Random(6)
     for floor in (2, 9, 14):
         for _ in range(300):
             key = loot.champion_gear(floor, rng)
-            parsed = ItemKey.parse(key)
-            item = kit.content.item(key)
-            jewel = item.kind in ("ring", "amulet")
-            assert bool(parsed.plus or parsed.element) != jewel and not item.is_ammo
+            parsed, item = ItemKey.parse(key), kit.content.item(key)
+            assert item.rank or parsed.element or parsed.plus
+            assert not item.is_ammo
 
 
 def test_cloth_and_leather_extras_reach_the_hero(kit):

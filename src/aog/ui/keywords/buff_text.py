@@ -44,6 +44,8 @@ TEXTS: dict[str, str] = {
     "vengeful": "Your next blow or shot hits harder.",
     "slippery": "Your next step takes no time.",
     "dug_in": "The next melee hit hurts less.",
+    "springing": "Your next step takes no time.",
+    "steady_aim": "Your next shot hits harder.",
     "hidden": "Enemies can't notice you. It ends when you hit something.",
     "brace": f"You take {GUARD_BUFFS['brace']}% less damage.",
     "brace_firm": (

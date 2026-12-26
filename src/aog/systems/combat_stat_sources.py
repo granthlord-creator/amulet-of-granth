@@ -40,6 +40,7 @@ from aog.systems.constants import (
 )
 from aog.systems.damage_scaling import DamageScaling
 from aog.systems.derived_stats import DerivedStats
+from aog.systems.gear_traits.armour_traits import ArmourTraits
 from aog.systems.ranged.ranged_system import RangedSystem
 from aog.systems.stat_source import ATTRIBUTE, BASE, CLASS, GEAR, LEVEL, StatSource
 from aog.systems.trait_sources import TraitSources
@@ -178,7 +179,7 @@ class CombatStatSources:
 
         stone = STONE_SKIN_BASE + player.progression.level
         traits = self._traits
-        return [
+        sources = [
             *traits.mods(player, mk.DEFENSE),
             *traits.mods(player, mk.STONE_SKIN, stone),
             *traits.gear(world, player, amount),
@@ -186,6 +187,9 @@ class CombatStatSources:
             *traits.buff(player, "rampage", -RAMPAGE_DEFENSE),
             *traits.buffs(player, lambda bonus: bonus.defense),
         ]
+        plain = sum(source.amount for source in sources)
+        extra = ArmourTraits.stubborn(d.mods, player.health.hp, d.max_hp, plain)
+        return [*sources, StatSource(GEAR, "Stubborn", extra)] if extra else sources
 
     def _crit(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:
         return [

@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
@@ -22,14 +23,20 @@ from aog.ecs.ground_zone import GroundZone
 from aog.ecs.world import World
 from aog.systems.spells.constants import ZONE_EFFECT
 from aog.systems.spells.spell_executor import SpellExecutor
+from aog.systems.stats_system import StatsSystem
 from aog.systems.zones.base_zone_effect import BaseZoneEffect
+
+CLINGING = frozenset({"condition", "chill"})
 
 
 class SpellZoneEffect(BaseZoneEffect):
     key = ZONE_EFFECT
 
-    def __init__(self, content: ContentRegistry, executor: SpellExecutor) -> None:
+    def __init__(
+        self, content: ContentRegistry, executor: SpellExecutor, stats: StatsSystem
+    ) -> None:
         self._content = content
+        self._stats = stats
         self._executor = executor
 
     def on_tick(
@@ -45,4 +52,7 @@ class SpellZoneEffect(BaseZoneEffect):
         ctx = self._executor.context(
             world, caster, template, zone.power, victim.position.point, events, zone.tiles
         )
-        self._executor.run_steps(ctx, victim, step.effects)
+        effects = step.effects
+        if self._stats.modifiers.of(victim).has(mk.SURE_FOOTED):
+            effects = tuple(e for e in effects if e.type not in CLINGING)
+        self._executor.run_steps(ctx, victim, effects)

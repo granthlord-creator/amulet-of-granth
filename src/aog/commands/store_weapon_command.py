@@ -21,6 +21,7 @@ from aog.ecs.world import World
 from aog.events.item_equipped_event import ItemEquippedEvent
 from aog.events.item_unequipped_event import ItemUnequippedEvent
 from aog.systems.game_rules import GameRules
+from aog.systems.gear_traits.pace_traits import PaceTraits
 
 TAKE_BACK = -1
 
@@ -36,16 +37,18 @@ class StoreWeaponCommand(BaseCommand):
     def _apply(self, world: World, rules: GameRules, events: list[BaseEvent]) -> int | None:
         player = world.player
         assert player.inventory is not None
+        usual, mods = rules.stats.move_time(player), rules.modifiers.of(player)
+        cost = PaceTraits.swap_time(mods, self.hand, usual)
         if self.bag_index < 0:
             key = rules.sets.take_back(player, self.hand)
             if key is None:
                 return None
             events.append(ItemUnequippedEvent(player.eid, key))
-            return rules.stats.move_time(player)
+            return cost
         cells = player.inventory.cells
         key = cells[self.bag_index] if player.inventory.is_valid(self.bag_index) else None
         if key is None or not rules.sets.store(player, self.bag_index, self.hand):
             return None
         events.append(ItemEquippedEvent(player.eid, key))
         world.log(f"You keep the {rules.naming.name(world, key)} ready in your second set.")
-        return rules.stats.move_time(player)
+        return cost

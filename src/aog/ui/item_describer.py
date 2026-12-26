@@ -89,13 +89,14 @@ class ItemDescriber:
     def _gear(self, world: World, key: str, item: ItemTemplate) -> list[Line]:
         parsed = ItemKey.parse(key)
         plus, element = parsed.plus, parsed.element or item.element
+        rank = item.rank or (AWAKENED if parsed.element else "")
         fine = CYAN if plus or element else WHITE
-        title_color = UNIQUE_COLOR if item.unique else RANK_COLORS.get(item.rank, fine)
+        title_color = UNIQUE_COLOR if item.unique else RANK_COLORS.get(rank, fine)
         ranged = item.is_launcher or item.is_ammo
-        kind = f"{item.rank.title()} {KIND_LABELS.get(item.kind, item.kind.title())}".strip()
+        kind = f"{rank.title()} {KIND_LABELS.get(item.kind, item.kind.title())}".strip()
         lines: list[Line] = [
             (self._naming.name(world, key) + self._ranged.title_suffix(key, item), title_color),
-            (self._ranged.kind_label(item) if ranged else kind, GREY),
+            (f"{rank.title()} {self._ranged.kind_label(item)}".strip() if ranged else kind, GREY),
         ]
         if ranged:
             lines += self._ranged.lines(key, item)
@@ -169,8 +170,8 @@ class ItemDescriber:
         if item.regen:
             pace = "much faster" if item.regen > 1 else "faster"
             lines.append((f"Regeneration: heal {pace}, up to half health", STAT_GAIN))
-        if item.mods:
-            lines.append((f"{item.desc}.", PURPLE))
+        if item.trait:
+            lines.append((f"{item.trait}.", PURPLE))
         if item.desc and (item.is_launcher or item.is_ammo):
             lines.append((item.desc, GREY))
         if item.unique:

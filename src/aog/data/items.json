@@ -281,7 +281,7 @@
     "color": [220, 200, 150],
     "min_floor": 2,
     "weight": 4,
-    "desc": "Imbues your main weapon with a random element: Fire, Frost, Venom or Storm."
+    "desc": "Awakens a plain melee weapon with a random element: Fire, Frost, Venom or Storm."
   },
   {
     "key": "scroll_noise",

@@ -35,6 +35,7 @@ from aog.systems.crafts.constants import FADED_REACH
 from aog.systems.crafts.craft_clock import CraftClock
 from aog.systems.death_system import DeathSystem
 from aog.systems.fov_system import FovSystem
+from aog.systems.gear_traits.armour_traits import ArmourTraits
 from aog.systems.item_effects.fog_effect import FogEffect
 from aog.systems.mana.mana_system import ManaSystem
 from aog.systems.stats_system import StatsSystem
@@ -85,7 +86,9 @@ class StatusSystem(BaseSystem):
                 world.log("You succumb to your wounds.")
                 return
         self._regenerate(world, player)
-        if GuardTraits.smoke_rises(world, player, self._stats.derive(player)):
+        stats = self._stats.derive(player)
+        ArmourTraits.look_around(world, player, stats.mods)
+        if GuardTraits.smoke_rises(world, player, stats):
             self._smoke.apply(world, player, (), events)
         if self._mana is not None:
             self._mana.tick(world)

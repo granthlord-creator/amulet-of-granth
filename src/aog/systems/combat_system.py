@@ -52,6 +52,9 @@ from aog.systems.death_system import DeathSystem
 from aog.systems.defense_rules import DefenseRules
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.echo.echo_rules import EchoRules
+from aog.systems.gear_traits.armour_traits import ArmourTraits
+from aog.systems.gear_traits.blow_traits import BlowTraits
+from aog.systems.gear_traits.shield_traits import ShieldTraits
 from aog.systems.noise_system import NoiseSystem
 from aog.systems.retaliation import Retaliation
 from aog.systems.stats_system import StatsSystem
@@ -77,6 +80,7 @@ class CombatSystem(BaseSystem):
         self._retaliation = Retaliation(death)
         self.curses = CurseRules(death)
         self.flow = FlowingWater(stats, death)
+        self.shield = ShieldTraits(self, stats)
 
     def traits(self, player: Entity) -> Modifiers:
         """What the hero's race, class and perks add, for rules outside of a blow."""
@@ -89,6 +93,20 @@ class CombatSystem(BaseSystem):
         target: Entity,
         events: list[BaseEvent],
         multiplier: float = 1.0,
+    ) -> None:
+        """A melee hit, which Flurrying gloves sometimes land twice."""
+        self._strike(world, player, target, events, multiplier)
+        if BlowTraits.flurries(player, target, self._stats.derive(player)):
+            world.log("Your hands are faster than the eye!")
+            self._strike(world, player, target, events, multiplier)
+
+    def _strike(
+        self,
+        world: World,
+        player: Entity,
+        target: Entity,
+        events: list[BaseEvent],
+        multiplier: float,
     ) -> None:
         rng, stats = world.rng, self._stats.derive(player)
         boost = self.outgoing.boost(world, player, target, stats, weapon=True)
@@ -106,6 +124,7 @@ class CombatSystem(BaseSystem):
         total = self.guard.soften(world, player, target, total, events)
         elemental = min(total, EchoRules.dealt(player, elemental))
         OutgoingDamageRules.spend(player)
+        unseen = not target.awareness.aware
         target.health.hp -= total
         target.awareness.notice(player.position.point)
         events.append(
@@ -123,6 +142,8 @@ class CombatSystem(BaseSystem):
         if target.health.hp > 0:
             self._poison_blade(player, target, stats, events)
             self._apply_procs(target, stats.procs, events)
+        BlowTraits.crush(self._stats, target, stats, crit, events)
+        BlowTraits.vanish(player, target, stats, unseen)
         self._finish(world, player, target, events)
 
     def spell_hit(
@@ -195,6 +216,9 @@ class CombatSystem(BaseSystem):
             return
         self.champion_hits.on_swing(world, monster, player, events)
         missed = self._incoming.avoid(rng, monster, player, stats)
+        if missed is None and self._incoming.blocks(rng, stats):
+            missed = f"You block the {monster.name} with your shield."
+            self.shield.block_blow(monster, player, stats, events)
         if missed is not None:
             events.append(AttackMissedEvent(monster.eid, player.eid))
             world.log(missed)
@@ -205,6 +229,7 @@ class CombatSystem(BaseSystem):
         crit = rng.random() * 100 < MONSTER_CRIT
         damage = (monster.combat.base_attack + rng.randint(0, 2)) * (2 if crit else 1)
         damage = self._incoming.blow(damage, template.element, stats)
+        damage = ArmourTraits.wary(world, player, monster, damage, stats.mods)
         damage = GuardTraits.soften(world, player, damage, stats, melee=True)
         damage = GuardRules.soften(world, player, damage)
         player.health.hp -= damage

@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
@@ -25,6 +26,7 @@ from aog.systems.afflictions.poison_rules import PoisonRules
 from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.crafts.constants import BLADE_POISON
 from aog.systems.death_system import DeathSystem
+from aog.systems.gear_traits.armour_traits import ArmourTraits
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.guard_rules import GuardRules
 from aog.systems.trinkets.guard_traits import GuardTraits
@@ -70,15 +72,21 @@ class AfflictionSystem:
             old[TURNS] = max(old[TURNS], turns)
         events.append(StatusAppliedEvent(target.eid, kind, target.status.dots[kind][POWER]))
 
-    @staticmethod
-    def apply_condition(target: Entity, key: str, turns: int, events: list[BaseEvent]) -> None:
+    def apply_condition(
+        self, target: Entity, key: str, turns: int, events: list[BaseEvent]
+    ) -> None:
         """Put a timed condition such as slowed, frozen, rooted or hasted on a creature."""
         if not target.alive or turns <= 0:
             return
         if target.is_player:
             mapped = PLAYER_CONDITIONS.get(key)
+            mods = self._stats.modifiers.of(target)
             if mapped is None or (key in STUNS and GuardRules.steady(target)):
                 return
+            if key == "rooted" and mods.has(mk.SURE_FOOTED):
+                return
+            if key in SHAKES:
+                turns = ArmourTraits.lasting(mods, turns)
             key = mapped
         elif key == "frozen" and target.monster is not None:
             target.monster.brain.interrupt()
@@ -116,6 +124,7 @@ class AfflictionSystem:
             return 0
         if target.is_player:
             worn = self._stats.derive(target)
+            amount = ArmourTraits.wary(world, target, attacker, amount, worn.mods)
             amount = GuardTraits.soften(world, target, amount, worn, melee=False)
             amount = GuardRules.soften(world, target, amount)
         target.health.hp -= amount

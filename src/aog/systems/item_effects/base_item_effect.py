@@ -29,6 +29,10 @@ class BaseItemEffect(ABC):
         """Checked before the item is consumed; a False refuses the whole action."""
         return True
 
+    def waste(self, player: Entity) -> str | None:
+        """Why a known item would do nothing now, so it isn't used up for nothing."""
+        return None
+
     @abstractmethod
     def apply(
         self, world: World, player: Entity, target: tuple[int, ...], events: list[BaseEvent]

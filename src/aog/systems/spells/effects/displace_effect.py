@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.content.spell_effect_spec import SpellEffectSpec
 from aog.core.types import Point
 from aog.ecs.entity import Entity
@@ -39,7 +40,7 @@ class DisplaceEffect(BaseSpellEffect):
     def apply(self, ctx: SpellContext, target: Entity, spec: SpellEffectSpec) -> None:
         if not target.alive or target is ctx.caster:
             return
-        if target.is_player and GuardRules.steady(target):
+        if target.is_player and self._stands_firm(target):
             return
         anchor = ctx.center if spec.text("from", "caster") == "center" else ctx.origin
         start = target.position.point
@@ -57,6 +58,10 @@ class DisplaceEffect(BaseSpellEffect):
         if target.position.point != start:
             ctx.events.append(EntityMovedEvent(target.eid, *start))
             self._harm.moved(ctx.world, target)
+
+    def _stands_firm(self, target: Entity) -> bool:
+        mods = self._harm.stats.modifiers.of(target)
+        return GuardRules.steady(target) or mods.has(mk.SURE_FOOTED)
 
     @staticmethod
     def _is_free(world: World, point: Point) -> bool:

@@ -815,7 +815,7 @@ A Champion is a normal monster with a blue glow, **one modifier and one power**.
 
 - **How many:** none on floor 1, a 50% chance on floor 2, then one per floor. It replaces a normal monster. If the floor has a pack, there is a 50% chance that the Champion belongs to it.
 - **Strength:** x1.3 health before its modifier.
-- **Reward:** x3 experience, and always one piece of better gear: enchanted (+1, or +2 from floor 6), a melee weapon with an element, or a ring or amulet, which are never enchanted.
+- **Reward:** x3 experience, and always one piece of better gear. Weapons are Awakened, armour and shields are Magic (65%) or Awakened (35%), and any of them is Legendary as rarely as usual. It can also be a ring, amulet, cape or belt.
 - **Never Champions:** The Hunter and the Deathadder.
 
 | Modifier | Effect | From floor |
@@ -1004,7 +1004,7 @@ The Dungeon and the Crypts are made for T1 to T3. Anything better than a floor's
 | 14 | – | 80% | 20% |
 
 - 65% of the gear you find has a material. The rest is rings, amulets, belts, capes, tomes for the off hand and ammunition.
-- 1 in 10 melee weapons has an element, such as Fiery Iron Sword.
+- Most of it is plain. The rest has a rank, see Ranked weapons and armour below.
 - Every class starts with T1 gear.
 
 ### Melee weapons (metal, damage)
@@ -1052,6 +1052,45 @@ Robes, cowls, wraps and sandals are cloth. Jerkins, hoods, gloves and boots are 
 ### Ashen Tome
 
 An off-hand item from floor 4: +2 elemental damage and +3 Intelligence. It stays until Orbs exist.
+
+### Ranked weapons and armour
+
+A ranked piece keeps everything its plain version has. Starting gear is always plain.
+
+| Rank | Colour | What it adds | Weapons, Dungeon | Weapons, Crypts | Armour and shields, Dungeon | Armour and shields, Crypts |
+|---|---|---|---|---|---|---|
+| Plain | White | – | 88% | 82% | 70% | 62% |
+| Magic | Blue | 1 resistance | – | – | 20% | 24% |
+| Awakened | Purple | 1 trait | 11.7% | 17.4% | 9.7% | 13.4% |
+| Legendary | Gold | 4 random stats (5 from T5) and a random name | 0.3% | 0.6% | 0.3% | 0.6% |
+
+The sizes are those of rings and belts, in the table further down. A Legendary weapon never gives Defense.
+
+| Trait | Found on | Effect |
+|---|---|---|
+| Fiery, Frozen, Venomous, Stormy | Melee weapon | The four elements, see section 5 |
+| Eager | Melee weapon | +40% damage to enemies at full health |
+| Merciless | Melee weapon | +40% damage to enemies below a third of their health |
+| Hungry | Melee weapon | Each kill heals 5% of your maximum health |
+| Silent | Dagger, bow | Killing an enemy that hasn't noticed you hides you for 3 turns |
+| Piercing | Bow, crossbow | Shots also hit the enemy behind the first |
+| Returning | Bow, crossbow | Every shot that isn't burned up can be picked up again |
+| Steady | Bow, crossbow | +30% damage if you didn't move last turn |
+| Answering | Shield | A melee attacker you block loses its next turn |
+| Mirrored | Shield | Blocked arrows fly back |
+| Rallying | Shield | Each block heals 3% of your maximum health |
+| Thorned | Body armour | Melee attackers take 4 damage |
+| Stubborn | Body armour | 50% more Defense while you are below a third of your health |
+| Feathered | Chainmail, plate | Half as loud and half as much in the way of spells, and it never slows you |
+| Watchful | Helmet | The first hit from an enemy you hadn't seen is halved |
+| Clear-headed | Helmet | Stuns, slows and freezes last half as long |
+| Thoughtful | Helmet | A spell that fails costs nothing |
+| Quick-handed | Gloves | Changing weapons takes no time |
+| Crushing | Gloves | Your crits stun for a turn, but never twice in a row |
+| Flurrying | Gloves | Every fourth melee hit lands twice |
+| Springing | Boots | Your first step after a kill is free |
+| Sure-footed | Boots | You can't be pushed, rooted or slowed by the ground |
+| Soft | Boots | Monsters that can see you grow suspicious half as fast |
 
 ### Rings, amulets, capes and belts
 
@@ -1146,7 +1185,7 @@ For drain, the number is the percent of damage healed. For frost, it is the chan
 |---|---|---|---|
 | Scroll of Enchant Weapon | 1 | 8 | Your main weapon gains +1 damage (up to +5, or +7 for T4). |
 | Scroll of Enchant Armor | 1 | 8 | Your body armor gains +3 Defense (at most 5 times). |
-| Scroll of Enchantment | 2 | 4 | Imbues your main weapon with a random element: Fire, Frost, Venom or Storm. |
+| Scroll of Enchantment | 2 | 4 | Awakens a plain melee weapon with a random element: Fire, Frost, Venom or Storm. It isn't used up without one. |
 | Scroll of Noise | 1 | 7 | A deafening shriek. Every monster on the floor comes looking for you. |
 | Scroll of Fog | 1 | 7 | Thick fog fills the 3x3 area around you for 12 turns. Nothing sees in or out. |
 | Scroll of Identify | 1 | 12 | Choose an unknown scroll or potion in your bag and learn what it is. |

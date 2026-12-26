@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.content.spell_template import SpellTemplate
 from aog.core.base_event import BaseEvent
@@ -75,7 +76,7 @@ class SpellRegistry:
         if MISSILE_PAYLOAD not in projectiles.payloads.keys:
             projectiles.payloads.register(SpellPayload(content, executor, targeting))
         if ZONE_EFFECT not in zones.effects.keys:
-            zones.effects.register(SpellZoneEffect(content, executor))
+            zones.effects.register(SpellZoneEffect(content, executor, stats))
 
     def get(self, key: str) -> BaseSpell | None:
         return self._by_key.get(key)
@@ -129,13 +130,20 @@ class SpellRegistry:
         if spell is None or self.unavailable(world, player, key, tile) is not None:
             return None
         world.cooldowns[key] = spell.cooldown
-        blood = self.costs.pay(player, spell.template)
-        if blood:
-            world.log(f"You pay {blood} blood.")
+        careful = self._stats.modifiers.of(player).has(mk.THOUGHTFUL)
+        if not careful:
+            self._pay(world, player, spell.template)
         if self.failure.fizzles(world, player, spell.template, events):
             world.cooldowns[key] = 0
             return self._stats.move_time(player)
+        if careful:
+            self._pay(world, player, spell.template)
         return spell.cast(world, player, tile, events)
+
+    def _pay(self, world: World, player: Entity, template: SpellTemplate) -> None:
+        blood = self.costs.pay(player, template)
+        if blood:
+            world.log(f"You pay {blood} blood.")
 
     def try_cast(self, world: World, monster: Entity, events: list[BaseEvent]) -> bool:
         """MonsterCasterProtocol: monsters with spells cast them here."""

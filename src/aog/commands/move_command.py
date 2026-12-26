@@ -26,8 +26,8 @@ from aog.ecs.world import World
 from aog.events.entity_moved_event import EntityMovedEvent
 from aog.systems.constants import MOMENTUM_STEPS
 from aog.systems.game_rules import GameRules
+from aog.systems.gear_traits.pace_traits import PaceTraits
 from aog.systems.remains.remains_rules import RemainsRules
-from aog.systems.trinkets.constants import SLIPPERY
 from aog.world.tile_type import TileType
 
 
@@ -61,9 +61,7 @@ class MoveCommand(BaseCommand):
             return rules.stats.move_time(player) if used else None
         if RemainsRules.smash(world, (tx, ty), events):
             return rules.stats.attack_time(player)
-        buffs = player.status.buffs
-        free = bool(buffs.pop("free_move", 0) or buffs.pop(SLIPPERY, 0))
-        cost = 0 if free else rules.stats.move_time(player)
+        cost = 0 if PaceTraits.free_step(player) else rules.stats.move_time(player)
         if player.craft is not None:
             player.craft.run(self.dx, self.dy)
         events.append(EntityMovedEvent(player.eid, position.x, position.y))

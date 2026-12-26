@@ -58,12 +58,14 @@ class ItemUseSystem(BaseSystem):
         effect = self._effects.get(key)
         if not effect.is_valid_target(world, player, bag_index, target):
             return False
+        item = self._content.item(key)
+        was_known = world.identification.knows(key) or item.kind == "tome"
         refusal = self._rules.refusal(player, key)
+        if refusal is None and was_known:
+            refusal = effect.waste(player)
         if refusal is not None:
             world.log(refusal)
             return False
-        item = self._content.item(key)
-        was_known = world.identification.knows(key) or item.kind == "tome"
         drinking = item.kind == "potion"
         if not (drinking and self._potions.is_saved(world, player)):
             inventory.cells[bag_index] = None

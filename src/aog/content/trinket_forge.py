@@ -59,7 +59,7 @@ class TrinketForge:
                 fields[FIELDS.get(name, name)] = value
         if roll.rank == AWAKENED:
             trait = self.catalog.traits[roll.word]
-            fields |= {"mods": dict(trait.mods), "desc": trait.text}
+            fields |= {"mods": dict(trait.mods), "trait": trait.text}
         return ItemTemplate(
             key=key,
             name=self._name(roll, kind.name, resists),

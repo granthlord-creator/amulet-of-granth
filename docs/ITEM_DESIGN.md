@@ -11,10 +11,10 @@ The plan for items. Step 1 and step 2 of the building order are in the game, the
 
 | Rank | What it is | Example | Share of gear | Colour |
 |---|---|---|---|---|
-| **Plain** | A base in a material | Steel Gauntlets | about 50%, later 42% | White |
-| **Magic** | A plain item with one resistance | Steel Gauntlets of Frost Resistance | about 23% | Blue |
-| **Awakened** | A plain item with one trait | Crushing Steel Gauntlets | about 23% | Purple |
-| **Legendary** | A random name with random stats, for resistances and stats and not for new mechanics | Steel Gauntlets of Crotux | 4% early, 12% late | Gold |
+| **Plain** | A base in a material | Steel Gauntlets | Weapons 88%, later 82%. Armour 70%, later 62% | White |
+| **Magic** | A plain item with one resistance | Steel Gauntlets of Frost Resistance | Armour 20%, later 24% | Blue |
+| **Awakened** | A plain item with one trait | Crushing Steel Gauntlets | Weapons 12%, later 17%. Armour 10%, later 13% | Purple |
+| **Legendary** | A random name with random stats, for resistances and stats and not for new mechanics | Steel Gauntlets of Crotux | 0.3%, later 0.6% | Gold |
 | **Unique** | Handmade and always the same | The Quill, Vexil's dagger | Side bosses, and 0.1% of random drops | Orange |
 
 Why "Awakened": the traits sound like personalities. Hungry, Stubborn, Watchful and Regretful items feel like they woke up.
@@ -319,6 +319,8 @@ A trait is one special effect on an Awakened item. It changes **what you do**, w
 
 **Decided and built:** rings, amulets, capes and belts are never plain and have no fixed names. A Magic or Awakened one also rolls one stat. The old named pieces come back later as uniques. The numbers and the new traits Vengeful, Overflowing, Thirsty, Slippery, Windswept, Fortifying and Braced are in [GAME_GUIDE.md](GAME_GUIDE.md), section 16.
 
+**Decided and built:** weapons, shields and armour have ranks too. Magic is for armour and shields only, and Magic or Awakened gear rolls no extra stat. The odds are flat for each branch and are in [GAME_GUIDE.md](GAME_GUIDE.md), section 16. New traits came with it: Steady, Rallying, Feathered, Thoughtful, Flurrying and Soft. Monsters don't use traits yet.
+
 ### General traits
 
 | Trait | Found on | Effect |
@@ -332,16 +334,22 @@ A trait is one special effect on an Awakened item. It changes **what you do**, w
 | **Returning** | Bows, crossbows | Every shot that isn't burned up can be picked up again |
 | **Resonant** | Staves, wands, orbs | Every third spell costs half its mana. On a staff, a quarter |
 | **Restless** | Staves, wands, orbs | Killing with a spell shortens your other waiting times by 2 turns |
-| **Answering** | Shields | A blocked melee attacker is staggered |
+| **Steady** | Bows, crossbows | +30% damage if you didn't move last turn |
+| **Answering** | Shields | A melee attacker you block loses its next turn |
 | **Mirrored** | Shields | Blocked arrows fly back |
-| **Thorned** | Body armour | Attackers next to you get hurt |
+| **Rallying** | Shields | Each block heals 3% of your maximum health |
+| **Thorned** | Body armour | Melee attackers take 4 damage |
+| **Feathered** | Chainmail, plate | Half the Stealth loss and half the weight for spells, and no Speed loss |
 | **Stubborn** | Body armour | Half again as much Defense while below a third of your health |
 | **Watchful** | Helmets | The first hit from an enemy you hadn't seen is halved |
 | **Clear-headed** | Helmets | Stuns, slows and freezes last half as long |
+| **Thoughtful** | Helmets | A spell that fails costs nothing |
 | **Quick-handed** | Gloves | Changing weapons takes no time |
-| **Crushing** | Gloves | Your crits stagger |
+| **Crushing** | Gloves | Your crits stun for a turn, but never twice in a row |
+| **Flurrying** | Gloves | Every fourth melee hit lands twice |
 | **Springing** | Boots | Your first step after a kill is free |
 | **Sure-footed** | Boots | You can't be pushed, rooted or slowed by the ground |
+| **Soft** | Boots | Monsters that can see you grow suspicious half as fast |
 | **Smoky** | Capes | Once per floor, fog covers you when you drop below a third of your health |
 | **Fading** | Capes | Suspicion fades twice as fast |
 | **Thrifty** | Belts | 1 in 5 potions isn't used up |
@@ -375,7 +383,7 @@ A trait is one special effect on an Awakened item. It changes **what you do**, w
 ### Spare gear
 
 - **Scroll of Transfer:** destroys an item and moves its trait onto a plain item, which becomes Awakened. The item must be allowed to have that trait.
-- **Scroll of Enchantment** gives an element to a plain weapon only, which becomes Awakened.
+- **Scroll of Enchantment** gives an element to a plain melee weapon only, which becomes Awakened. (built)
 
 ## 10. Uniques
 
@@ -434,7 +442,7 @@ A trait is one special effect on an Awakened item. It changes **what you do**, w
 2. Item system, bases and materials (built: 29 bases. Spear, Staff, Wand and Orb come with step 3, and the effects of Void, Heavenly and Demonic with their branches)
 3. Weapon habits, staves and wands
 4. Monsters wearing gear
-5. Magic items and legendaries, then Awakened items with general traits
+5. Magic items and legendaries, then Awakened items with general traits (built, except for staves, wands and orbs)
 6. Time traits, after the time mechanic is rebuilt
 7. Uniques, added with their bosses
 

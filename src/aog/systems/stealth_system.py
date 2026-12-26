@@ -57,7 +57,8 @@ class StealthSystem(BaseSystem):
 
     def suspicion_gain(self, world: World, monster: Entity) -> int:
         """Percent added to the chance after each turn in sight; Stealth slows it down."""
-        slowed = 100 - self._stats.derive(world.player).stealth
+        stats = self._stats.derive(world.player)
+        slowed = (100 - stats.stealth) * (100 - stats.mods.get(mk.SOFT)) / 100
         return max(1, round(self._perception(monster) * SUSPICION_GAIN_PCT * slowed / 10_000))
 
     def _perception(self, monster: Entity) -> int:

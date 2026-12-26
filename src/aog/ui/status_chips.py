@@ -54,6 +54,8 @@ BUFF_ICONS = {
     "vengeful": "sword",
     "slippery": "boot",
     "dug_in": "shield",
+    "springing": "boot",
+    "steady_aim": "bow",
     "hidden": "cloak",
     "ambush": "cloak",
     "poisoned_blade": "sword",

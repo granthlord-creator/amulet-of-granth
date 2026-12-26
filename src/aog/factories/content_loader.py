@@ -30,12 +30,14 @@ from aog.content.item_template import ItemTemplate
 from aog.content.light_template import LightTemplate
 from aog.content.monster_template import MonsterTemplate
 from aog.content.progression_rules import ProgressionRules
+from aog.content.ranked_gear_forge import RankedGearForge
 from aog.content.special_spawns import SpecialSpawn, SpecialTable
 from aog.content.trinket_forge import TrinketForge
 from aog.content.vault_template import VaultTemplate
 from aog.factories.champion_content_loader import ChampionContentLoader
 from aog.factories.character_content_loader import CharacterContentLoader
 from aog.factories.gear_forge import GearForge
+from aog.factories.gear_rank_loader import GearRankLoader
 from aog.factories.spell_content_loader import SpellContentLoader
 from aog.factories.trinket_loader import TrinketLoader
 
@@ -88,6 +90,7 @@ class ContentLoader:
             },
             items=items,
             gear=gear,
+            ranks=RankedGearForge(GearRankLoader.catalog(self._read("gear_ranks.json")), items),
             trinkets=TrinketForge(TrinketLoader.catalog(self._read("trinkets.json"))),
             elements={
                 r["key"]: ElementTemplate(**_with_colors(r))

@@ -21,6 +21,7 @@ from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
 from aog.events.item_unequipped_event import ItemUnequippedEvent
 from aog.systems.game_rules import GameRules
+from aog.systems.gear_traits.pace_traits import PaceTraits
 
 FIRST_FREE = -1
 
@@ -42,7 +43,8 @@ class UnequipCommand(BaseCommand):
         index = inventory.first_free() if self.bag_index < 0 else self.bag_index
         if not inventory.is_valid(index) or inventory.cells[index] is not None:
             return None
-        cost = rules.stats.move_time(player)
+        usual, mods = rules.stats.move_time(player), rules.modifiers.of(player)
+        cost = PaceTraits.swap_time(mods, self.slot, usual)
         key = player.equipment.slots.pop(self.slot)
         inventory.cells[index] = key
         rules.stats.clamp_hp(player)

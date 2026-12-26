@@ -99,7 +99,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 - A Speed stat and weapon swing speeds, with an energy-based turn system.
 - Poison and bleeding, the Deathadder, The Hunter and hunting dogs.
 - Limited sight, stealth, a minimap and warnings for incoming shots.
-- Random loot (better deeper down, sometimes dropped by monsters) plus a fixed unique, the Chronomancer's Hourglass on floor 8. Rings, amulets, capes and belts are always Magic, Awakened or Legendary, and their tables live in `src/aog/data/trinkets.json`.
+- Random loot (better deeper down, sometimes dropped by monsters) plus a fixed unique, the Chronomancer's Hourglass on floor 8. Rings, amulets, capes and belts are always Magic, Awakened or Legendary, and their tables live in `src/aog/data/trinkets.json`. Weapons, shields and armour are mostly plain, and the odds and traits of the rest live in `src/aog/data/gear_ranks.json`.
 - Lighting: torches with wall shadows, glowing spells, drifting dust and soft edges of sight, with a steady mode and an off switch
 - Hit feedback: freeze-frames, screen shake, white flashes, knockback, blood and spark particles, pop-up damage numbers and crits.
 

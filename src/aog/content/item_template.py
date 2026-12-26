@@ -75,6 +75,7 @@ class ItemTemplate:
     mana: int = 0
     harmful: bool = False
     rank: str = ""
+    trait: str = ""
     mods: dict[str, int] = field(default_factory=dict)
 
     @property

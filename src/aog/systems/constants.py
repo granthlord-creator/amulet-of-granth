@@ -93,6 +93,8 @@ BUFFS: dict[str, BuffSpec] = {
     "vengeful": BuffSpec("Out for revenge", 1),
     "slippery": BuffSpec("Slipping away", 1),
     "dug_in": BuffSpec("Dug in", 1),
+    "springing": BuffSpec("Light on your feet", 1),
+    "steady_aim": BuffSpec("Taking aim", 1),
     "stone_ward": BuffSpec("Stone-warded", 15),
     "earthen_might": BuffSpec("Earth-strong", 15),
     "mountain_heart": BuffSpec("Mountain-hearted", 20),
@@ -116,6 +118,8 @@ WAITING_BUFFS: frozenset[str] = frozenset(
         "vengeful",
         "slippery",
         "dug_in",
+        "springing",
+        "steady_aim",
     }
 )
 BUFF_BONUSES: dict[str, BuffBonus] = {

@@ -48,6 +48,7 @@ class ProjectileSystem:
         *,
         power: int = 0,
         pierce: bool = False,
+        max_hits: int = 0,
         color: Color = (255, 255, 255),
         style: str = "bolt",
         data: dict[str, int | str] | None = None,
@@ -64,6 +65,7 @@ class ProjectileSystem:
             speed=max(1, speed),
             power=power,
             pierce=pierce,
+            max_hits=max_hits,
             color=color,
             style=style,
             data=dict(data or {}),
@@ -120,7 +122,7 @@ class ProjectileSystem:
                 payload.on_hit(world, projectile, target, events)
             else:
                 logger.warning("no payload %r", projectile.payload_key)
-            if not projectile.pierce:
+            if projectile.stopped:
                 self._end(world, projectile, events)
                 return
         if projectile.finished:
