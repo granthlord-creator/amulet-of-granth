@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This package gives The Amulet of Granth its sound effects and music.
-    Every sound is synthesized in code at start-up, so the game ships with no audio files.
+    Most sounds are recordings, and the rest and all music are synthesized in code at start-up.
     Game code only names what happened, such as a blade hit, and this package does the rest.
 
 Description:

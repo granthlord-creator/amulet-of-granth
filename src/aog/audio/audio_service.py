@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module is the single doorway between the game and the speakers.
-    It starts the background renders, installs their results and plays cues with pan and volume.
+    It loads the recordings, starts the background renders and plays cues with pan and volume.
     It cross-fades music between two reserved channels so tracks never cut off abruptly.
 
 Description:
@@ -37,6 +37,7 @@ from aog.audio.jobs.render_music_job import RenderedTrack, RenderMusicJob
 from aog.audio.jobs.render_sound_bank_job import RenderedSounds, RenderSoundBankJob
 from aog.audio.music_track import MusicTrack
 from aog.audio.pcm_converter import PcmConverter
+from aog.audio.recorded_sounds import RecordedSounds
 from aog.audio.render_queue import AudioRenderQueue
 from aog.audio.sound_bank import SoundBank
 from aog.audio.sound_cue import SoundCue
@@ -51,7 +52,10 @@ class AudioService:
         self._converter = converter
         self._bank: SoundBank[pygame.mixer.Sound] = SoundBank(rng)
         self._music: dict[MusicTrack, pygame.mixer.Sound] = {}
-        self._renders = AudioRenderQueue(runner, self._sound_jobs(), self._music_jobs())
+        self._recordings = RecordedSounds()
+        self._renders = AudioRenderQueue(
+            runner, self._sound_jobs(self._recordings.cues), self._music_jobs()
+        )
         self._channels = [pygame.mixer.Channel(i) for i in range(MUSIC_CHANNELS)]
         self._active = 0
         self._wanted: MusicTrack | None = None
@@ -61,9 +65,9 @@ class AudioService:
         self._last_played: dict[SoundCue, float] = {}
 
     @staticmethod
-    def _sound_jobs() -> list[BaseJob[Any]]:
+    def _sound_jobs(recorded: frozenset[SoundCue]) -> list[BaseJob[Any]]:
         """Menu clicks come first, because the title screen needs them at once."""
-        others = [cue for cue in SoundCue if cue not in INTERFACE_CUES]
+        others = [cue for cue in SoundCue if cue not in recorded.union(INTERFACE_CUES)]
         return [
             RenderSoundBankJob(AUDIO_SEED, INTERFACE_CUES),
             RenderSoundBankJob(AUDIO_SEED, others),
@@ -106,6 +110,9 @@ class AudioService:
 
     def update(self, dt: float) -> None:
         self._clock += dt
+        recorded = self._recordings.load_next()
+        if recorded is not None:
+            self._bank.install(*recorded)
         self._collect(self._renders.poll())
 
     def shutdown(self) -> None:

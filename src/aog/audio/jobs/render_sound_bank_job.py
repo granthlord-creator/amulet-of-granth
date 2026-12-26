@@ -4,8 +4,8 @@ Classes or Structs:
     RenderSoundBankJob: Background job that synthesizes a group of sound effects.
 
 Purpose:
-    This module creates the library of sound effects when the game starts, menus first.
-    Synthesizing them in code means the game ships with no audio files at all.
+    This module creates the sound effects that have no recording when the game starts, menus first.
+    Synthesizing them in code keeps magic and menus free to change with one line.
     Several variants per cue stop repeated hits from sounding like a machine gun.
 
 Description:
