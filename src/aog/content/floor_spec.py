@@ -10,7 +10,7 @@ Purpose:
 
 Description:
     FloorSpec is a frozen slotted dataclass loaded from floors json.
-    WeightedKey entries are drawn with weighted random choice.
+    WeightedKey entries are drawn by weight, and spell_odds are percentages for each rarity.
     Keys may name a single monster or a group defined in the registry.
 """
 
@@ -34,3 +34,4 @@ class FloorSpec:
     layout: str = ""
     boss: str = ""
     guards: tuple[str, ...] = ()
+    spell_odds: tuple[float, ...] = ()

@@ -47,23 +47,12 @@ def test_duo_tome_needs_both_schools_and_is_not_consumed(kit):
     assert events is not None and book(tl).knows("thermal_shock")
 
 
-def test_mastering_two_schools_unlocks_their_duo(kit):
+def test_no_duo_is_ever_learned_for_free(kit):
     tl = kit.timeline(6)
-    for key in ("tome_firebolt", "tome_conflagrate", "tome_frost_bolt"):
+    tomes = ("tome_firebolt", "tome_conflagrate", "tome_frost_bolt", "tome_glacial_spike")
+    for key in tomes:
         read(kit, tl, key)
-    assert not book(tl).knows("thermal_shock")
-    read(kit, tl, "tome_glacial_spike")
-    assert book(tl).knows("thermal_shock")
-    assert any("comprehend Thermal Shock" in m for m in tl.world.messages.recent(10))
-
-
-def test_learning_everything_at_once_is_harmless(kit):
-    world = kit.world(6)
-    spellbook = world.player.spellbook
-    for key in kit.rules.spells.keys:
-        spellbook.learn(key)
-    assert kit.rules.spells.learning.unlock_duos(world, world.player) == []
-    assert len(spellbook.memorized) == MAX_MEMORIZED
+    assert len(book(tl).known) == len(tomes)
 
 
 def test_memorize_command_toggles_the_hotbar(kit):

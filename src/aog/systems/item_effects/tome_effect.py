@@ -5,12 +5,12 @@ Classes or Structs:
 Purpose:
     This module is how spells are learned from loot.
     A tome that cannot be learned yet, such as a duo tome without both schools, is not used up.
-    Learning may also let the reader comprehend a duo spell of two mastered schools.
+    Finding tomes is the only way to learn, so a rare one is worth keeping.
 
 Description:
     TomeEffect implements the BaseItemEffect Strategy, one instance per tome bound to its spell.
     Its target check asks SpellLearning for a problem and logs it, which refuses the whole action.
-    Applying it hands the spell key to SpellLearning.learn, which also unlocks duo spells.
+    Applying it hands the spell key to SpellLearning.learn, which puts it in the spellbook.
 """
 
 from __future__ import annotations

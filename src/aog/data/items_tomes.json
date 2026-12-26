@@ -10,8 +10,6 @@
    50
   ],
   "teaches": "blood_lance",
-  "min_floor": 1,
-  "weight": 1.5,
   "desc": "Teaches Blood Lance: Hurl a lance of your own blood. It heals you for a little of the damage it deals."
  },
  {
@@ -25,8 +23,6 @@
    50
   ],
   "teaches": "sanguine_siphon",
-  "min_floor": 1,
-  "weight": 1.5,
   "desc": "Teaches Sanguine Siphon: Tear the life out of an enemy and drink a quarter of it."
  },
  {
@@ -40,8 +36,6 @@
    50
   ],
   "teaches": "blood_offering",
-  "min_floor": 1,
-  "weight": 1.5,
   "desc": "Teaches Blood Offering: Bleed into the void and receive 15 mana in return."
  },
  {
@@ -55,8 +49,6 @@
    50
   ],
   "teaches": "hemorrhage",
-  "min_floor": 3,
-  "weight": 1.0,
   "desc": "Teaches Hemorrhage: Open an enemy's veins: it bleeds every turn and takes 30% more damage."
  },
  {
@@ -70,8 +62,6 @@
    50
   ],
   "teaches": "exsanguinate",
-  "min_floor": 3,
-  "weight": 1.0,
   "desc": "Teaches Exsanguinate: Blood bursts from every enemy within 2 tiles, and you heal a little for each one hit."
  },
  {
@@ -85,8 +75,6 @@
    50
   ],
   "teaches": "crimson_pact",
-  "min_floor": 3,
-  "weight": 1.0,
   "desc": "Teaches Crimson Pact: Sacrifice a large share of your life for +40% damage for 10 turns."
  },
  {
@@ -100,8 +88,6 @@
    50
   ],
   "teaches": "blood_feast",
-  "min_floor": 6,
-  "weight": 0.6,
   "desc": "Teaches Blood Feast: A 3x3 area of enemies is wrung dry, healing you for a little of the damage."
  },
  {
@@ -115,8 +101,6 @@
    60
   ],
   "teaches": "venom_bolt",
-  "min_floor": 1,
-  "weight": 1.5,
   "desc": "Teaches Venom Bolt: A dart of venom that poisons, stacking with every hit."
  },
  {
@@ -130,8 +114,6 @@
    60
   ],
   "teaches": "wither",
-  "min_floor": 1,
-  "weight": 1.5,
   "desc": "Teaches Wither: An enemy rots for 10 turns and is slowed."
  },
  {
@@ -145,8 +127,6 @@
    60
   ],
   "teaches": "fetid_hands",
-  "min_floor": 1,
-  "weight": 1.5,
   "desc": "Teaches Fetid Hands: A 3x3 area has hands crawl, slowing and damaging enemies for 4 turns."
  },
  {
@@ -160,8 +140,6 @@
    60
   ],
   "teaches": "contagion",
-  "min_floor": 3,
-  "weight": 1.0,
   "desc": "Teaches Contagion: Infect an enemy and everything next to it with a lingering plague."
  },
  {
@@ -175,8 +153,6 @@
    60
   ],
   "teaches": "miasma",
-  "min_floor": 3,
-  "weight": 1.0,
   "desc": "Teaches Miasma: A 5x5 toxic cloud lingers for 5 turns, poisoning all inside more each turn."
  },
  {
@@ -190,8 +166,6 @@
    60
   ],
   "teaches": "virulent_burst",
-  "min_floor": 6,
-  "weight": 0.6,
   "desc": "Teaches Virulent Burst: Every lingering harm on an enemy erupts at once for 150% of what it would still deal."
  },
  {
@@ -205,8 +179,6 @@
    80
   ],
   "teaches": "stone_ward",
-  "min_floor": 1,
-  "weight": 1.5,
   "desc": "Teaches Stone Ward: Stone plates cover you: +5 defense for 15 turns."
  },
  {
@@ -220,8 +192,6 @@
    80
   ],
   "teaches": "earthen_might",
-  "min_floor": 1,
-  "weight": 1.5,
   "desc": "Teaches Earthen Might: Draw strength from the ground: +4 Strength for 15 turns."
  },
  {
@@ -235,8 +205,6 @@
    80
   ],
   "teaches": "boulder",
-  "min_floor": 1,
-  "weight": 1.5,
   "desc": "Teaches Boulder: Hurl a slow, heavy boulder that knocks its target back."
  },
  {
@@ -250,8 +218,6 @@
    80
   ],
   "teaches": "tremor",
-  "min_floor": 3,
-  "weight": 1.0,
   "desc": "Teaches Tremor: The ground heaves: enemies within 2 tiles are hurt and rooted for 3 turns."
  },
  {
@@ -265,8 +231,6 @@
    80
   ],
   "teaches": "mountain_heart",
-  "min_floor": 3,
-  "weight": 1.0,
   "desc": "Teaches Mountain Heart: The mountain guards you: +3 defense and a shield that absorbs at least 8 damage."
  },
  {
@@ -280,8 +244,6 @@
    80
   ],
   "teaches": "granite_form",
-  "min_floor": 6,
-  "weight": 0.6,
   "desc": "Teaches Granite Form: Become living granite: +10 defense and thorns, but -3 speed, for 10 turns."
  },
  {
@@ -295,8 +257,6 @@
    40
   ],
   "teaches": "firebolt",
-  "min_floor": 1,
-  "weight": 1.5,
   "desc": "Teaches Firebolt: A bolt of flame that sets its target burning."
  },
  {
@@ -310,8 +270,6 @@
    40
   ],
   "teaches": "fire_arrow",
-  "min_floor": 1,
-  "weight": 1.5,
   "desc": "Teaches Fire Arrow: Fires a single fiery arrow to the target. It hits the first enemy it collides with. Needs a bow to fire."
  },
  {
@@ -325,8 +283,6 @@
    40
   ],
   "teaches": "conflagrate",
-  "min_floor": 3,
-  "weight": 1.0,
   "desc": "Teaches Conflagrate: An enemy bursts into flames from beneath the ground."
  },
  {
@@ -340,8 +296,6 @@
    40
   ],
   "teaches": "pyre",
-  "min_floor": 3,
-  "weight": 1.0,
   "desc": "Teaches Pyre: A 3x3 patch of ground burns for 5 turns."
  },
  {
@@ -355,8 +309,6 @@
    40
   ],
   "teaches": "fireball",
-  "min_floor": 3,
-  "weight": 1.0,
   "desc": "Teaches Fireball: A slow ball of fire that explodes in a 3x3 blast where it lands."
  },
  {
@@ -370,8 +322,6 @@
    40
   ],
   "teaches": "inferno",
-  "min_floor": 6,
-  "weight": 0.6,
   "desc": "Teaches Inferno: A 5x5 area erupts in an inferno that keeps burning."
  },
  {
@@ -385,8 +335,6 @@
    120
   ],
   "teaches": "spark",
-  "min_floor": 1,
-  "weight": 1.5,
   "desc": "Teaches Spark: A fast spark that jumps to one more enemy."
  },
  {
@@ -400,8 +348,6 @@
    120
   ],
   "teaches": "thunderclap",
-  "min_floor": 1,
-  "weight": 1.5,
   "desc": "Teaches Thunderclap: Shock every adjacent enemy, sometimes stunning it, and arc onward."
  },
  {
@@ -415,8 +361,6 @@
    120
   ],
   "teaches": "chain_lightning",
-  "min_floor": 3,
-  "weight": 1.0,
   "desc": "Teaches Chain Lightning: Lightning strikes an enemy and chains to 3 more nearby."
  },
  {
@@ -430,8 +374,6 @@
    120
   ],
   "teaches": "ball_lightning",
-  "min_floor": 3,
-  "weight": 1.0,
   "desc": "Teaches Ball Lightning: A slow orb drifts through every enemy in its path, arcing from each."
  },
  {
@@ -445,8 +387,6 @@
    120
   ],
   "teaches": "disintegrate",
-  "min_floor": 3,
-  "weight": 1.0,
   "desc": "Teaches Disintegrate: Fires a beam that hits every enemy in a line."
  },
  {
@@ -460,8 +400,6 @@
    120
   ],
   "teaches": "call_lightning",
-  "min_floor": 6,
-  "weight": 0.6,
   "desc": "Teaches Call Lightning: A thunderbolt falls from above and forks to 2 more enemies."
  },
  {
@@ -475,8 +413,6 @@
    255
   ],
   "teaches": "frost_bolt",
-  "min_floor": 1,
-  "weight": 1.5,
   "desc": "Teaches Frost Bolt: A shard of ice that slows and sometimes freezes."
  },
  {
@@ -490,8 +426,6 @@
    255
   ],
   "teaches": "rime_field",
-  "min_floor": 1,
-  "weight": 1.5,
   "desc": "Teaches Rime Field: A 3x3 field of rime chills and sometimes freezes those inside for 5 turns."
  },
  {
@@ -505,8 +439,6 @@
    255
   ],
   "teaches": "frost_nova",
-  "min_floor": 3,
-  "weight": 1.0,
   "desc": "Teaches Frost Nova: Frost explodes from you, slowing everything within 2 tiles and often freezing it."
  },
  {
@@ -520,8 +452,6 @@
    255
   ],
   "teaches": "glacial_spike",
-  "min_floor": 3,
-  "weight": 1.0,
   "desc": "Teaches Glacial Spike: A spike of ice erupts under an enemy, freezing it half the time."
  },
  {
@@ -535,8 +465,6 @@
    255
   ],
   "teaches": "shatter",
-  "min_floor": 6,
-  "weight": 0.6,
   "desc": "Teaches Shatter: Crack an enemy apart: +150% damage against slowed or frozen foes."
  },
  {
@@ -550,8 +478,6 @@
    255
   ],
   "teaches": "blizzard",
-  "min_floor": 6,
-  "weight": 0.6,
   "desc": "Teaches Blizzard: A 5x5 blizzard rages for 4 turns, chilling and sometimes freezing."
  },
  {
@@ -565,8 +491,6 @@
    215
   ],
   "teaches": "gust",
-  "min_floor": 1,
-  "weight": 1.5,
   "desc": "Teaches Gust: A fast blast of wind that throws an enemy back 3 tiles."
  },
  {
@@ -580,8 +504,6 @@
    215
   ],
   "teaches": "tailwind",
-  "min_floor": 1,
-  "weight": 1.5,
   "desc": "Teaches Tailwind: The wind at your back hastes you for 12 turns."
  },
  {
@@ -595,8 +517,6 @@
    215
   ],
   "teaches": "wind_step",
-  "min_floor": 1,
-  "weight": 1.5,
   "desc": "Teaches Wind Step: Ride the wind to a free tile you can see."
  },
  {
@@ -610,8 +530,6 @@
    215
   ],
   "teaches": "shifting_winds",
-  "min_floor": 3,
-  "weight": 1.0,
   "desc": "Teaches Shifting Winds: Trade places with an enemy, leaving it dizzy and slowed."
  },
  {
@@ -625,8 +543,6 @@
    215
   ],
   "teaches": "vortex",
-  "min_floor": 3,
-  "weight": 1.0,
   "desc": "Teaches Vortex: A vortex drags enemies within 2 tiles toward its centre."
  },
  {
@@ -640,8 +556,6 @@
    215
   ],
   "teaches": "cyclone",
-  "min_floor": 3,
-  "weight": 1.0,
   "desc": "Teaches Cyclone: A cyclone hurls every adjacent enemy 3 tiles away."
  },
  {
@@ -655,8 +569,6 @@
    215
   ],
   "teaches": "hurricane",
-  "min_floor": 6,
-  "weight": 0.6,
   "desc": "Teaches Hurricane: A hurricane batters a 5x5 area and flings everything outward."
  },
  {
@@ -670,8 +582,6 @@
    45
   ],
   "teaches": "hellblood",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Hellblood: Your blood ignites inside an enemy: huge fire damage that heals you slightly."
  },
  {
@@ -685,8 +595,6 @@
    55
   ],
   "teaches": "plague_blood",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Plague Blood: A bolt of tainted blood: heavy stacking poison, and it drinks a little for you."
  },
  {
@@ -700,8 +608,6 @@
    152
   ],
   "teaches": "frozen_heart",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Frozen Heart: Your blood turns to ice: enemies within 2 tiles freeze often, and each heals you a little."
  },
  {
@@ -715,8 +621,6 @@
    85
   ],
   "teaches": "crimson_storm",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Crimson Storm: Blood lightning chains through 4 enemies and heals you a little from each."
  },
  {
@@ -730,8 +634,6 @@
    132
   ],
   "teaches": "sanguine_gale",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Sanguine Gale: A red wind tears through a line of enemies, throwing them back and draining them a little."
  },
  {
@@ -745,8 +647,6 @@
    65
   ],
   "teaches": "bloodstone_skin",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Bloodstone Skin: Pay in blood for +8 defense, thorns and 4% lifesteal for 12 turns."
  },
  {
@@ -760,8 +660,6 @@
    50
   ],
   "teaches": "toxic_pyre",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Toxic Pyre: A 3x3 pyre of poisoned flame burns and poisons for 6 turns."
  },
  {
@@ -775,8 +673,6 @@
    157
   ],
   "teaches": "rime_rot",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Rime Rot: Freezing rot covers a 3x3 area: long poison and a chance to freeze."
  },
  {
@@ -790,8 +686,6 @@
    90
   ],
   "teaches": "venom_arc",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Venom Arc: Poisoned lightning arcs through 3 more enemies, poisoning each."
  },
  {
@@ -805,8 +699,6 @@
    70
   ],
   "teaches": "thornrot_hide",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Thornrot Hide: Grow a hide of rotten thorns: +3 defense and thorns, and adjacent enemies are poisoned."
  },
  {
@@ -820,8 +712,6 @@
    137
   ],
   "teaches": "noxious_gust",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Noxious Gust: A toxic wind blows through a line of enemies, pushing and poisoning them."
  },
  {
@@ -835,8 +725,6 @@
    80
   ],
   "teaches": "plasma_storm",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Plasma Storm: Plasma erupts in a 3x3 area, burning and arcing to more enemies."
  },
  {
@@ -850,8 +738,6 @@
    147
   ],
   "teaches": "thermal_shock",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Thermal Shock: Fire and ice at once: double damage against chilled enemies, then chills."
  },
  {
@@ -865,8 +751,6 @@
    60
   ],
   "teaches": "magma_shell",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Magma Shell: Molten rock armours you (+6 defense, thorns) and burns adjacent enemies."
  },
  {
@@ -880,8 +764,6 @@
    127
   ],
   "teaches": "wildfire",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Wildfire: Wind-driven flame rolls through a line of enemies, burning and pushing."
  },
  {
@@ -895,8 +777,6 @@
    187
   ],
   "teaches": "static_frost",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Static Frost: Frozen lightning chains through 3 more enemies, chilling each."
  },
  {
@@ -910,8 +790,6 @@
    100
   ],
   "teaches": "thunder_ward",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Thunder Ward: A lodestone ward: +5 defense and shocking thorns, and nearby enemies are struck."
  },
  {
@@ -925,8 +803,6 @@
    167
   ],
   "teaches": "tempest",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Tempest: A storm bursts from you: enemies within 3 are shocked and blown away, and you are hasted."
  },
  {
@@ -940,8 +816,6 @@
    167
   ],
   "teaches": "glacier_shell",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Glacier Shell: Encase yourself in glacier ice: +8 defense, and adjacent enemies freeze often."
  },
  {
@@ -955,8 +829,6 @@
    235
   ],
   "teaches": "polar_gale",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Polar Gale: A freezing gale blows through a line of enemies, pushing and chilling them."
  },
  {
@@ -970,8 +842,6 @@
    147
   ],
   "teaches": "sandstorm",
-  "min_floor": 6,
-  "weight": 0.15,
   "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Sandstorm: Whirling sand blinds and scatters enemies within 2 while it hastes and shields you."
  }
 ]

@@ -45,10 +45,7 @@ def test_every_learnable_spell_has_a_tome(kit):
     taught = {it.teaches: it for it in kit.content.items.values() if it.kind == "tome"}
     assert set(taught) == set(kit.rules.spells.keys)
     for key, tome in taught.items():
-        template = kit.content.spells[key]
-        assert tome.consumable
-        if template.is_duo:
-            assert tome.min_floor >= 6 and tome.weight < 0.5
+        assert tome.consumable, key
 
 
 def test_owner_examples_exist(kit):

@@ -356,7 +356,7 @@ needed Intelligence: tier 1 = 4, tier 2 = 8, tier 3 = 12
 - A failed cast costs the turn and the mana or blood, but the spell has no cooldown.
 - Blood spells cost a percentage of max health and can't be cast if they would kill you.
 - Read a tome to learn a spell. Eight fit on the hotbar.
-- Two-school spells need a known spell from each school. Knowing two spells in both schools teaches them for free.
+- Two-school spells need a known spell from each school. They are never learned for free: you have to find the tome.
 - Monsters never fail.
 
 ## 10. Bows and crossbows
@@ -931,6 +931,17 @@ The last five never appear on floors 1 to 4.
 - **Placement:** monsters start at least 12 steps from where you arrive.
 - **On the ground:** 2 pieces of gear and 3 consumables per floor, plus a 60% chance for each treasure spot in set-piece rooms.
 - **From monsters:** 6.5% chance of gear, otherwise 10.5% chance of a consumable.
+- **Spell tomes:** consumables are potions, scrolls and tomes. How many of them are tomes depends on the floor and on the spell's tier. Within a tier every spell is equally likely.
+
+| Floors | Tier 1 | Tier 2 | Tier 3 | Two schools |
+|---|---|---|---|---|
+| Dungeon 1-2 | 21% | 0.3% | 0.05% | 0.015% |
+| Dungeon 3-7 | 17% | 0.3% | 0.05% | 0.015% |
+| Dungeon 8-14 | 17% | 1% rising to 4% | 0.05% | 0.015% |
+| Crypts | 17% | 4.5% rising to 7.5% | 0.05% | 0.015% |
+
+Tier 3 and two-school spells are meant for later branches. Until then they stay just above never.
+
 - **Fixed find:** Chronomancer's Hourglass on floor 8.
 - **Gear chance:** weapons, shields and armour follow the material table in section 16. Everything else is weighted by rarity x (1 + the item's first floor).
 

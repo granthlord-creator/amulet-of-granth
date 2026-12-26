@@ -1,16 +1,16 @@
 """
 Classes or Structs:
-    SpellLearning: Teaches spells, checks duo prerequisites and unlocks duo spells by mastery.
+    SpellLearning: Teaches spells and checks what a duo spell needs first.
 
 Purpose:
-    This module decides when a character may learn a spell and what learning it leads to.
+    This module decides when a character may learn a spell.
     Duo tomes need a known spell of each of their two schools before they can be read.
-    Knowing enough spells of two schools also lets the character comprehend their duo unaided.
+    Nothing teaches a duo for free, because these spells are meant to be rare finds.
 
 Description:
     SpellLearning reads spell templates from the ContentRegistry and writes the SpellbookComponent.
-    After every lesson it checks each duo in spells json order against DUO_UNLOCK_KNOWN.
-    The check is pure and ordered, so replays unlock the same duos on the same turn.
+    A problem comes back as a sentence for the player, and None means the way is free.
+    Every check is pure, so replays teach the same spells on the same turn.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from __future__ import annotations
 from aog.content.content_registry import ContentRegistry
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
-from aog.systems.spells.constants import DUO_UNLOCK_KNOWN, SCHOOL_NAMES
+from aog.systems.spells.constants import SCHOOL_NAMES
 
 
 class SpellLearning:
@@ -44,35 +44,7 @@ class SpellLearning:
         if book is None or not book.learn(key):
             return False
         world.log(f"You learn {self._content.spells[key].name}!")
-        self.unlock_duos(world, player)
         return True
-
-    def unlock_duos(self, world: World, player: Entity) -> list[str]:
-        """Learn every duo whose two schools the player has mastered; returns the new keys."""
-        book = player.spellbook
-        if book is None:
-            return []
-        counts = self.school_counts(player)
-        unlocked: list[str] = []
-        for key, template in self._content.spells.items():
-            if not template.is_duo or template.monster_only or book.knows(key):
-                continue
-            if all(counts.get(s, 0) >= DUO_UNLOCK_KNOWN for s in template.schools):
-                book.learn(key)
-                unlocked.append(key)
-                world.log(f"You comprehend {template.name}!")
-        return unlocked
-
-    def school_counts(self, player: Entity) -> dict[str, int]:
-        """How many single-school spells the player knows in each school."""
-        counts: dict[str, int] = {}
-        book = player.spellbook
-        for key in book.known if book is not None else ():
-            template = self._content.spells.get(key)
-            if template is not None and not template.is_duo:
-                for school in template.schools:
-                    counts[school] = counts.get(school, 0) + 1
-        return counts
 
     def _knows_school(self, player: Entity, school: str) -> bool:
         book = player.spellbook

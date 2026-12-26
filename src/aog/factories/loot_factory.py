@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module decides which item keys appear as loot.
     Deeper floors offer better materials, and rarer gear has a lower weight.
-    Floor generation and monster drops share the same rolls.
+    Floor generation and monster drops share the same rolls, and SpellTomeTable adds the spells.
 
 Description:
     LootFactory is a Factory over the item templates in the ContentRegistry.
@@ -19,6 +19,7 @@ import random
 
 from aog.content.content_registry import ContentRegistry
 from aog.core.item_key import ItemKey
+from aog.factories.spell_tome_table import SpellTomeTable
 
 CHAMPION_PLUS_TWO = 6
 FORGED_CHANCE = 0.65
@@ -30,6 +31,7 @@ NEVER_ENCHANTED = ("ring", "amulet")
 class LootFactory:
     def __init__(self, content: ContentRegistry) -> None:
         self._content = content
+        self._tomes = SpellTomeTable(content)
 
     def random_gear(self, floor: int, rng: random.Random) -> str:
         """Forged gear in one of the floor's materials, or a trinket or ammunition."""
@@ -75,9 +77,13 @@ class LootFactory:
         return ItemKey(key).with_element(rng.choice(sorted(self._content.elements))).text
 
     def random_consumable(self, floor: int, rng: random.Random) -> str:
+        """A spell tome with the floor's own odds, else a potion or a scroll by weight."""
+        tome = self._tomes.roll(floor, rng)
+        if tome is not None:
+            return tome
         pool = [
             self._content.items[k]
             for k in self._content.consumable_keys
-            if self._content.items[k].min_floor <= floor
+            if self._content.items[k].min_floor <= floor and not self._content.items[k].teaches
         ]
         return rng.choices(pool, [it.weight for it in pool])[0].key
