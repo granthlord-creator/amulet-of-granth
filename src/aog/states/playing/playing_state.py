@@ -31,6 +31,7 @@ from aog.commands.base_command import BaseCommand
 from aog.commands.choose_item_command import ChooseItemCommand
 from aog.commands.choose_perk_command import ChoosePerkCommand
 from aog.commands.choose_stat_command import ChooseStatCommand
+from aog.commands.choose_talent_command import ChooseTalentCommand
 from aog.concurrency.task_handle import TaskHandle
 from aog.content.constants import LEVEL_UP_STATS
 from aog.ecs.world import World
@@ -88,6 +89,7 @@ from aog.ui.perk_pick_overlay import PerkPickOverlay
 from aog.ui.settings.settings_screen import SettingsScreen
 from aog.ui.spellbook.spellbook_view import SpellbookView
 from aog.ui.stat_pick_overlay import StatPickOverlay
+from aog.ui.talent_pick_overlay import TalentPickOverlay
 from aog.ui.theme.close_button import CloseButton
 
 
@@ -154,6 +156,7 @@ class PlayingState(BaseGameState):
         pause = PauseMenu(services.theme, services.sounds)
         self.perk_overlay = PerkPickOverlay(services.theme)
         self.stat_overlay = StatPickOverlay(services.theme)
+        self.talent_overlay = TalentPickOverlay(services.theme)
         assets = services.assets
         self.item_overlay = ItemPickOverlay(services.theme, assets.icons, assets.describer)
         self.spellbook = SpellbookView(services.theme)
@@ -165,7 +168,7 @@ class PlayingState(BaseGameState):
             self.hotbar,
             pause,
             peek,
-            (self.stat_overlay, self.perk_overlay, self.item_overlay),
+            (self.stat_overlay, self.talent_overlay, self.perk_overlay, self.item_overlay),
             self.spellbook,
             self.settings,
         )
@@ -182,6 +185,9 @@ class PlayingState(BaseGameState):
         )
         self._stats = CardPickMode(
             self.controller, self.stat_overlay, self._stat_command, services.sounds
+        )
+        self._talents = CardPickMode(
+            self.controller, self.talent_overlay, self._talent_command, services.sounds
         )
         self._gifts = CardPickMode(
             self.controller,
@@ -246,20 +252,27 @@ class PlayingState(BaseGameState):
         return self._field
 
     def _choice_mode(self, world: World) -> BasePlayMode:
-        """Stats come first, then perks, then offered items, as in the view."""
+        """Stats come first, then talents, perks and offered items, as in the view."""
         if world.stat_points:
             return self._stats
+        if world.open_step is not None:
+            return self._talents
         return self._perks if world.perk_offers else self._gifts
 
     @property
     def choosing(self) -> bool:
-        """A level-up point, a perk or an offered item waits for the player's choice."""
+        """A level-up point, a talent, a perk or an offered item waits for the player's choice."""
         return self.session.world.choice_waiting
 
     @staticmethod
     def _perk_command(world: World, index: int) -> BaseCommand | None:
         offer = world.perk_offers[0]
         return ChoosePerkCommand(offer[index]) if index < len(offer) else None
+
+    @staticmethod
+    def _talent_command(world: World, index: int) -> BaseCommand | None:
+        options = world.open_step.options if world.open_step is not None else ()
+        return ChooseTalentCommand(options[index].key) if index < len(options) else None
 
     @staticmethod
     def _stat_command(world: World, index: int) -> BaseCommand | None:

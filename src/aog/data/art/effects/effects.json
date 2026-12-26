@@ -28,6 +28,26 @@
   ],
   "links": []
  },
+ "lunge": {"hit": 0.08, "turns": true, 
+  "tracks": [
+   {"name": "victim_over", "frames": 12, "size": [41, 17], "offset": [-20, -8], "anchor": "victim", "layer": "over"}
+  ],
+  "links": []},
+ "execute": {"hit": 0.1, 
+  "tracks": [
+   {"name": "victim_over", "frames": 16, "size": [37, 41], "offset": [-18, -20], "anchor": "victim", "layer": "over"}
+  ],
+  "links": []},
+ "disarm": {"hit": 0.0, 
+  "tracks": [
+   {"name": "victim_over", "frames": 20, "size": [37, 45], "offset": [-18, -22], "anchor": "victim", "layer": "over"}
+  ],
+  "links": []},
+ "weapon_throw": {
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [17, 17], "offset": [-8, -8], "anchor": "flight", "layer": "over", "loop": true}
+  ],
+  "links": []},
  "kunai": {
   "tracks": [
    {"name": "flight_over", "frames": 8, "size": [22, 4], "offset": [-17, -1], "anchor": "flight", "layer": "over", "loop": true},

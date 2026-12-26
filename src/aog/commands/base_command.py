@@ -47,6 +47,7 @@ class BaseCommand(ABC):
         cost = self._apply(world, rules, events)
         if cost is None:
             return None
+        rules.thrown.settle(world, events)
         if self.takes_time:
             self._change_pace(world)
             moved = world.player.position.point != start

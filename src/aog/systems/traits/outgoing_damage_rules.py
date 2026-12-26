@@ -29,6 +29,7 @@ from aog.systems.constants import (
     OPENING_BLOW_PCT,
     RAMPAGE_FURY,
 )
+from aog.systems.crafts.constants import OPENING
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.gear_traits.blow_traits import BlowTraits
 from aog.systems.trinkets.attack_traits import AttackTraits
@@ -68,7 +69,7 @@ class OutgoingDamageRules:
         if backstab:
             factor *= 1 + mods.get(mk.BACKSTAB) / 100
             notes.append("Backstab!")
-        if weapon and "opening_blow" in player.status.buffs:
+        if weapon and OPENING in player.status.buffs:
             factor *= 1 + OPENING_BLOW_PCT / 100
             notes.append("Opening blow!")
         if mods.has(mk.HOLY_BANE) and self.is_holy_target(target):
@@ -95,5 +96,8 @@ class OutgoingDamageRules:
     @staticmethod
     def spend(player: Entity) -> None:
         """Use up everything that only helps the next hit of a weapon."""
-        for key in ("ambush", "hidden", "keen_moment", "opening_blow", VENGEFUL):
+        for key in ("ambush", "hidden", "keen_moment", VENGEFUL):
             player.status.buffs.pop(key, None)
+        opening = player.status.buffs.pop(OPENING, 0)
+        if opening > 1:
+            player.status.buffs[OPENING] = opening - 1

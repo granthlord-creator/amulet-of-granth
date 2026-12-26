@@ -27,15 +27,10 @@ class ProgressionRules:
     max_enchant: int
     xp_base: float
     xp_exponent: float
-    xp_steep_from_level: int
-    xp_steep_factor: float
     xp_table: tuple[int, ...] = field(default=())
 
     def xp_to_next(self, level: int) -> int:
-        need = round(self.xp_base * level**self.xp_exponent)
-        if level >= self.xp_steep_from_level:
-            need = round(need * self.xp_steep_factor ** (level - self.xp_steep_from_level + 1))
-        return need
+        return round(self.xp_base * level**self.xp_exponent)
 
     def with_xp_table(self) -> ProgressionRules:
         """A copy with xp_table filled: xp_table[level] is the total needed to reach it."""
@@ -50,7 +45,5 @@ class ProgressionRules:
             self.max_enchant,
             self.xp_base,
             self.xp_exponent,
-            self.xp_steep_from_level,
-            self.xp_steep_factor,
             tuple(table),
         )

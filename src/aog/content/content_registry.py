@@ -22,6 +22,7 @@ from aog.content.appearance_tables import AppearanceTables
 from aog.content.argument_script import ArgumentScript
 from aog.content.biome_template import BiomeTemplate
 from aog.content.champion_book import ChampionBook
+from aog.content.class_path import NO_PATH, ClassPath
 from aog.content.element_template import ElementTemplate
 from aog.content.floor_spec import FloorSpec
 from aog.content.gear_catalog import GearCatalog
@@ -66,9 +67,14 @@ class ContentRegistry:
     spells: dict[str, SpellTemplate] = field(default_factory=dict)
     arguments: tuple[ArgumentScript, ...] = field(default=())
     branches: dict[str, str] = field(default_factory=dict)
+    paths: dict[str, ClassPath] = field(default_factory=dict)
 
     def __deepcopy__(self, memo: dict[int, Any]) -> ContentRegistry:
         return self
+
+    def path(self, class_key: str) -> ClassPath:
+        """What the class learns on its way up; empty for a class without a path yet."""
+        return self.paths.get(class_key, NO_PATH)
 
     def item(self, key: str) -> ItemTemplate:
         """The template for an item key, ignoring any enchantment suffix."""

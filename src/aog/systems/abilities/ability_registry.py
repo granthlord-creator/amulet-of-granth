@@ -31,18 +31,24 @@ from aog.systems.abilities.blood_harvest_ability import BloodHarvestAbility
 from aog.systems.abilities.bomb_ability import BombAbility
 from aog.systems.abilities.brace_ability import BraceAbility
 from aog.systems.abilities.cleave_ability import CleaveAbility
+from aog.systems.abilities.disarm_ability import DisarmAbility
 from aog.systems.abilities.distill_ability import DistillAbility
+from aog.systems.abilities.execute_ability import ExecuteAbility
 from aog.systems.abilities.holy_ground_ability import HolyGroundAbility
 from aog.systems.abilities.kunai_ability import KunaiAbility
+from aog.systems.abilities.lunge_ability import LungeAbility
 from aog.systems.abilities.self_buff_ability import SelfBuffAbility
 from aog.systems.abilities.self_buff_specs import SELF_BUFF_SPECS
 from aog.systems.abilities.shield_bash_ability import ShieldBashAbility
 from aog.systems.abilities.switch_ability import SwitchAbility
 from aog.systems.abilities.throw_ability import ThrowAbility
+from aog.systems.abilities.weapon_throw_ability import WeaponThrowAbility
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.ability_pace import AbilityPace
 from aog.systems.crafts.blood_debt import BloodDebt
 from aog.systems.crafts.brew_rules import BrewRules
+from aog.systems.crafts.thrown_weapons import ThrownWeapons
+from aog.systems.crafts.weapon_drills import WeaponDrills
 from aog.systems.crafts.weapon_sets import WeaponSets
 from aog.systems.fov_system import FovSystem
 from aog.systems.projectiles.projectile_system import ProjectileSystem
@@ -64,13 +70,19 @@ class AbilityRegistry:
         sets: WeaponSets,
         brews: BrewRules,
         oath: OathRules,
+        thrown: ThrownWeapons,
     ) -> None:
         self._stats = stats
+        drills = WeaponDrills(stats)
         abilities: list[BaseAbility] = [
-            CleaveAbility(content, combat, stats),
-            ShieldBashAbility(combat, stats),
+            CleaveAbility(content, combat, stats, drills),
+            ShieldBashAbility(combat, stats, drills),
             BraceAbility(content, stats),
-            SwitchAbility(sets),
+            SwitchAbility(sets, stats),
+            WeaponThrowAbility(combat, stats, sets, thrown),
+            LungeAbility(combat, stats),
+            ExecuteAbility(combat, stats),
+            DisarmAbility(stats),
             HolyGroundAbility(stats, zones, oath),
             AegisAbility(stats),
             BloodCallAbility(stats),

@@ -1,6 +1,6 @@
 # Class progression
 
-How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar and the icons are built. The new abilities are not.**
+How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar, the icons and the Warrior up to level 20 are built. The other classes, and everything from level 25 on, are not.**
 
 What each class can do at level 1 is in [CLASS_DESIGN.md](CLASS_DESIGN.md). This file adds what comes after, plus two new classes: the Elementalist and the Ranger.
 
@@ -29,15 +29,15 @@ A class gives 2-3 abilities at the start and then nothing for 45 floors. After a
 - The level 20 options are left out of Legend because they can contradict each other.
 - Legend rewards clearing side branches. Nobody needs it to beat Granth.
 
-### Experience needs a new curve
+### Experience
 
-Today the level cap is 30, and levels past 23 come very slowly. *Proposal* for someone who only clears the main floors:
+**Approved and built.** This is the plan for someone who clears the main floors:
 
 | After | Dungeon (15) | Crypts (25) | Sewer (35) | Depths (40) | Granth's Lair (45) |
 |---|---|---|---|---|---|
 | Level | 15 | 22 | 29 | 33 | 36 |
 
-The cap becomes 40, and only side branches bring you there.
+The cap is 40, and only side branches bring you there. The curve is one formula all the way up: 9 x Level^1.6 for the next level. In a test, clearing the first 25 floors gave level 21 to 22. The floors after that don't exist yet, so their monsters have to give enough experience to match the table.
 
 ## Rules for every class
 
@@ -97,6 +97,9 @@ The numbers of all nine classes are **approved**. They are first guesses and sti
 - **Sunder** is for armoured enemies: about 27% more damage to a Crypt Guardian, almost nothing to a goblin. Rhythm is the choice for everything else.
 - **Execute** doesn't ready itself, so it can't chain through a weak crowd.
 - **Zwerchhau:** blocked hits count too. Each enemy is hit back once per turn, with a normal hit. Arrows and spells don't trigger it. A Minotaur doesn't also headbutt for the same hit.
+- **A hurled weapon is never lost.** Taking the stairs brings it along. If its place in the set was filled meanwhile, it goes into the bag.
+- **One Cleave counts as one hit** of Follow-Up, however many enemies it strikes.
+- **Disarm** deals no damage itself. It stops arrows and the orcs' chains, but not spells.
 - **Meisterhau** doesn't stack with the bonus from switching, so you never have to switch during it.
 - **Duel** is short, and other enemies can still surround you.
 
@@ -451,8 +454,9 @@ Damage is in power, like spells. Costs are a share of max health.
 | Above it | Spells, only once you know one | Shift+1 to 8 |
 
 - A new spell never moves an ability, and a new ability never moves a spell.
-- *Comes with the new abilities:* every ability has a fixed place, and slots that are still locked show their level.
-- *Comes with the new abilities:* the ultimate has a gold frame. An upgraded ability gets a small gold mark instead of a new slot.
+- Every ability has a fixed place, and slots that are still locked show their level.
+- An upgraded ability gets a small gold mark instead of a new slot.
+- *Comes with the ultimates:* they have a gold frame.
 - Rewind, Peek and Rest move next to the clock, Bag and Spellbook under the minimap. Shooting leaves the bar, because Space already does it.
 - A setting (Plain number keys) swaps the rows, so an Elementalist can have spells on the plain numbers.
 - The key caps show Shift as an arrow.
@@ -461,9 +465,11 @@ Damage is in power, like spells. Costs are a share of max health.
 
 The style is approved: 11x11 dots, a few flat colours and a dark outline, each dot 4 pixels wide. Every ability and spell gets its own picture, and no two may look alike by shape. They are drawn from scratch, so they need no licence or credit. All of them, also those of abilities that don't exist yet, are in `src/aog/data/power_icons.json`.
 
-## Still to decide
+## Decided before building
 
-1. **The Elementalist and the Ranger:** main attribute, starting gear, Stealth and look. *Proposal:* Intelligence and Dexterity.
-2. **How the player picks:** right at level-up, or later from the character screen.
-3. **Old saves:** what a hero above level 5 gets when this arrives. *Proposal:* all picks they missed, at once.
-4. **The experience curve** and the level cap of 40, proposed at the top.
+1. **Picking:** a window with both options opens right at the level-up, like choosing a stat. Nobody fights on with an open pick.
+2. **Old saves:** a hero gets every missed pick at once, one after the other.
+3. **The experience curve** and the cap of 40, as described at the top.
+4. **The Elementalist and the Ranger** use Intelligence and Dexterity. Their starting gear, Stealth and look are designed when they are built.
+
+The Warrior comes first. The other classes follow once its numbers feel right in play.

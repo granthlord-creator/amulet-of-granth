@@ -48,6 +48,12 @@ class WeaponSets:
         spare = player.equipment.spare
         return " and ".join(self._content.item(spare[h]).name for h in HANDS if h in spare)
 
+    def spare_weapon(self, player: Entity) -> bool:
+        """Whether the stored set has something to fight with, and not just a shield."""
+        assert player.equipment is not None
+        spare = player.equipment.spare
+        return any(self._content.item(spare[h]).kind == "weapon" for h in HANDS if h in spare)
+
     def swap(self, player: Entity) -> None:
         assert player.equipment is not None
         worn, spare = player.equipment.slots, player.equipment.spare

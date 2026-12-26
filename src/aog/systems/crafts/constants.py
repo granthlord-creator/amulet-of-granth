@@ -15,6 +15,26 @@ Description:
 
 from __future__ import annotations
 
+SUNDERED = "sundered"
+SUNDER_DEFENSE_PCT = 50
+DISARMED = "disarmed"
+DISARM_BOSS_TURNS = 2
+DISARM_BLOW_PCT = 50
+# What a disarmed enemy can't use, because it needs its weapon for it.
+WEAPON_SPELLS = frozenset({"goblin_arrow", "bone_arrow", "orc_chain"})
+OPENING = "opening_blow"
+FOLLOW_UP_HITS = 2
+# Zwerchhau works while Brace has at least this many of its 5 turns left.
+COUNTER_LEFT = 2
+ZWERCHHAU = "zwerchhau"
+THROW_RANGE = 5
+THROW_POWER = 1.5
+THROW_SCATTER = 6
+LUNGE_STEPS = 3
+LUNGE_POWER = 1.25
+EXECUTE_SHARE = 3
+EXECUTE_POWER = 2.5
+
 BLADE_POISON = "blade_poison"
 BLADE_POISON_TURNS = 12
 BLADE_POISON_SHARE = 4

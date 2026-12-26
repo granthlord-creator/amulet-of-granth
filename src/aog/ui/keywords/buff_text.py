@@ -38,7 +38,9 @@ TEXTS: dict[str, str] = {
         f"but -{RAMPAGE_DEFENSE} Defense. You can't read scrolls or heal over time."
     ),
     "free_move": "Your next step or attack takes no time.",
-    "opening_blow": f"Your next hit deals {OPENING_BLOW_PCT}% more.",
+    "opening_blow": (
+        f"Your next hit deals {OPENING_BLOW_PCT}% more, or your next two with Follow-Up."
+    ),
     "flowing_water": "The first attack each turn turns back on your enemies.",
     "keen_moment": "Your next hit is a crit.",
     "stone_stance": f"You take {GUARD_BUFFS['stone_stance']}% less damage until you act.",

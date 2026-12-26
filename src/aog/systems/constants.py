@@ -152,6 +152,8 @@ MONSTER_BUFFS: dict[str, BuffSpec] = {
     "scorched": BuffSpec("Scorched", 3),
     "goaded": BuffSpec("Goaded", 4),
     "melted": BuffSpec("Melted armour", 5),
+    "sundered": BuffSpec("Broken armour", 4),
+    "disarmed": BuffSpec("Disarmed", 5),
     "spirit_ward": BuffSpec("Spirit-shielded", 4),
 }
 MONSTER_SLOW_PCT = 40

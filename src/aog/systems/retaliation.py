@@ -41,12 +41,14 @@ class Retaliation:
         player: Entity,
         stats: DerivedStats,
         events: list[BaseEvent],
+        headbutt: bool = True,
     ) -> None:
+        """Hurt an attacker; one that was struck back already isn't headbutted as well."""
         if not monster.alive:
             return
         self._burn(world, monster, player, stats, events)
         damage = stats.thorns
-        if self._rolls(world, stats, mk.HEADBUTT):
+        if headbutt and self._rolls(world, stats, mk.HEADBUTT):
             damage += DamageScaling.melee(HEADBUTT_BASE, stats.strength)
             world.log(f"You headbutt the {monster.name}!")
         if not damage:

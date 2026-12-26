@@ -30,6 +30,10 @@ class CraftChips:
         craft = player.craft
         if craft is None:
             return chips
+        for _, _, key, _ in craft.thrown:
+            label = f"Hurled: {hud.rules.content.item(key).name}"
+            about = "It lies on the floor. Walk over it to take it back."
+            chips.append(StatusChip("sword", label, 0, BRASS_LIGHT, about))
         if GuardRules.on_holy_ground(hud.world, player):
             about = f"You take {HOLY_GROUND_GUARD_PCT}% less damage while you stand here."
             chips.append(StatusChip("star", "On Holy Ground", 0, HOLY_COLOR, about))

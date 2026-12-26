@@ -376,11 +376,11 @@ crit   = damage x 200%        (backstab: 125%)
 ## 11. Levels and perks
 
 ```
-XP for next level = 9 x Level^1.6       (from level 22: also x 2.2 for each level past 21)
+XP for next level = 9 x Level^1.6
 XP from a kill    = monster XP, the same on every floor              (Human: +10%)
 ```
 
-Each level gives +2 max health and one point. You choose where it goes: Strength, Vitality, Dexterity or Intelligence. Each card shows what would change. The choice is free, final and saved, and rewinding past the level-up takes it back. Speed can't be raised this way. The cap is level 30.
+Each level gives +2 max health and one point. You choose where it goes: Strength, Vitality, Dexterity or Intelligence. Each card shows what would change. The choice is free, final and saved, and rewinding past the level-up takes it back. Speed can't be raised this way. The cap is level 40.
 
 | Level | Total XP |
 |---|---|
@@ -396,9 +396,12 @@ Each level gives +2 max health and one point. You choose where it goes: Strength
 | 18 | 5,899 |
 | 20 | 7,818 |
 | 22 | 10,078 |
-| 23 | 12,861 |
-| 25 | 34,916 |
-| 30 | 1,899,715 |
+| 25 | 14,155 |
+| 30 | 22,945 |
+| 35 | 34,476 |
+| 40 | 49,018 |
+
+At levels 5, 10, 15 and 20 a Warrior also picks one of two talents, listed under [Classes and abilities](#13-classes-and-abilities). The game waits until you choose. Other classes have no talents yet.
 
 ### Perks
 
@@ -601,6 +604,13 @@ Weapon master who switches weapons mid-fight.
 - **Abilities:** Cleave, Brace, Switch
 - **Starts with:** Rusty Sword, Rusty Buckler, Worn Jerkin, Rusty Greatsword (second set)
 
+| Level | Pick one | |
+|---|---|---|
+| 5 | **Weapon Throw** (ability) | **Lunge** (ability) |
+| 10 | **Rhythm:** Cleave and Shield Bash make Switch ready again | **Sunder:** Cleave and Shield Bash halve Defense for 4 turns |
+| 15 | **Execute** (ability) | **Disarm** (ability) |
+| 20 | **Zwerchhau:** for the first 4 turns of Brace, you hit back every enemy that hits you in melee, once per enemy each turn. Blocked hits count too | **Follow-Up:** after a Switch, your first two hits deal 50% more, instead of one |
+
 ### Rogue
 
 Fragile but slippery. Strikes once, then runs.
@@ -681,6 +691,10 @@ Humans recharge 20% faster, Kunai included.
 | Shield Bash | Warrior | 5 | Hit an enemy next to you, push it back and stun it |
 | Brace | Warrior | 20 | For 5 turns take 40% less damage with a shield, or 20% less and stand too firm to be pushed or stunned |
 | Switch | Warrior | 4 | Change to your other weapons in no time; your next hit deals 50% more |
+| Weapon Throw | Warrior, level 5 | 8 | Hurl your weapon up to 5 tiles for 150% damage and draw your other set at once. Walk over the weapon to get it back |
+| Lunge | Warrior, level 5 | 8 | Cross up to 3 tiles in a straight line and strike for 125% damage |
+| Execute | Warrior, level 15 | 10 | Strike an enemy below a third of its health for 250% damage. A kill makes your other abilities ready |
+| Disarm | Warrior, level 15 | 12 | An enemy next to you deals half damage and can't shoot for 5 turns, or 2 turns if it is a boss |
 | Kunai | Rogue | 6 per Kunai | Throw one of three knives up to 5 tiles in half a turn. An enemy that hasn't noticed you takes triple damage |
 | Poisoned Blade | Rogue | 15 | Your next melee hit poisons for 12 turns, and the poison hurts again with every step the enemy takes |
 | Rampage | Berserker | 30 | For 10 turns Fury counts double and every kill makes your next step or attack free, but you have 9 less Defense and can't read scrolls |
@@ -697,6 +711,7 @@ Humans recharge 20% faster, Kunai included.
 ### How the class powers work
 
 - **Second weapon set (Warrior):** fill the two extra slots beside the helmet in the bag screen. Only the weapons in your hands count. With a shield, button 1 is Shield Bash; without one it is Cleave. Switching during Brace changes the kind of guard. Bosses, Trolls and Ogres can't be pushed.
+- **Hurled weapons (Warrior):** the weapon hits the first enemy in its way and lands there. Picking it up costs no time, and taking the stairs brings it along. It returns to the set that misses it, or to your bag.
 - **Kunai (Rogue):** weapon + 2 for every 3 Dexterity decides the damage. Each one comes back 6 turns after the last. From the shadows it counts as a backstab.
 - **Poisoned Blade (Rogue):** waits for your next melee hit. Dexterity makes the poison stronger, and it hurts again whenever the enemy takes a step. So hit once and run.
 - **Rampage (Berserker):** Fury counts double. A kill makes the next step or attack free. No scrolls and no healing over time while it lasts.

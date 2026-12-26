@@ -15,15 +15,16 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
 from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.abilities.base_ability import BaseAbility
+from aog.systems.crafts.constants import FOLLOW_UP_HITS, OPENING
 from aog.systems.crafts.weapon_sets import WeaponSets
-
-OPENING = "opening_blow"
+from aog.systems.stats_system import StatsSystem
 
 
 class SwitchAbility(BaseAbility):
@@ -35,8 +36,9 @@ class SwitchAbility(BaseAbility):
     glyph = "SW"
     icon_color = (235, 200, 120)
 
-    def __init__(self, sets: WeaponSets) -> None:
+    def __init__(self, sets: WeaponSets, stats: StatsSystem) -> None:
         self._sets = sets
+        self._stats = stats
 
     def note(self, player: Entity) -> str:
         names = self._sets.names(player)
@@ -50,7 +52,8 @@ class SwitchAbility(BaseAbility):
     ) -> int:
         names = self._sets.names(player)
         self._sets.swap(player)
-        player.status.buffs[OPENING] = 1
-        events.append(StatusAppliedEvent(player.eid, OPENING, 1))
+        hits = FOLLOW_UP_HITS if self._stats.modifiers.of(player).has(mk.FOLLOW_UP) else 1
+        player.status.buffs[OPENING] = hits
+        events.append(StatusAppliedEvent(player.eid, OPENING, hits))
         world.log(f"You switch to your {names}.")
         return 0

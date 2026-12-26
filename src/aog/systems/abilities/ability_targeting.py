@@ -29,6 +29,12 @@ class AbilityTargeting:
             if world.spotted(m) and m.position.distance_to(player.position) == 1
         ]
 
+    @classmethod
+    def adjacent_at(cls, world: World, player: Entity, tile: Point | None) -> Entity | None:
+        """The enemy next to the hero on exactly this tile."""
+        foes = cls.adjacent(world, player)
+        return next((m for m in foes if m.position.point == tile), None)
+
     @staticmethod
     def nearest_visible(
         world: World, player: Entity, max_range: int, min_range: int = 1

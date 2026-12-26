@@ -1,0 +1,94 @@
+{
+  "warrior": [
+    {
+      "level": 5,
+      "options": [
+        {
+          "key": "weapon_throw",
+          "name": "Weapon Throw",
+          "ability": true,
+          "desc": "Hurl your weapon up to 5 tiles for 150% damage and draw your other set at once. Walk over it to get it back."
+        },
+        {
+          "key": "lunge",
+          "name": "Lunge",
+          "ability": true,
+          "desc": "Cross up to 3 tiles in a straight line and strike for 125% damage."
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "options": [
+        {
+          "key": "rhythm",
+          "name": "Rhythm",
+          "upgrades": [
+            "cleave",
+            "shield_bash"
+          ],
+          "mods": {
+            "rhythm": 1
+          },
+          "desc": "Cleave and Shield Bash make Switch ready again."
+        },
+        {
+          "key": "sunder",
+          "name": "Sunder",
+          "upgrades": [
+            "cleave",
+            "shield_bash"
+          ],
+          "mods": {
+            "sunder": 1
+          },
+          "desc": "Cleave and Shield Bash break armour: half Defense for 4 turns. Good against armoured enemies."
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "options": [
+        {
+          "key": "execute",
+          "name": "Execute",
+          "ability": true,
+          "desc": "Strike an enemy below a third of its health for 250% damage. A kill makes your other abilities ready."
+        },
+        {
+          "key": "disarm",
+          "name": "Disarm",
+          "ability": true,
+          "desc": "An enemy next to you deals half damage and can't shoot for 5 turns, or 2 turns if it is a boss."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "options": [
+        {
+          "key": "zwerchhau",
+          "name": "Zwerchhau",
+          "upgrades": [
+            "brace"
+          ],
+          "mods": {
+            "zwerchhau": 1
+          },
+          "desc": "For the first 4 turns of Brace, you hit back every enemy that hits you in melee, even when you block. Once per enemy each turn."
+        },
+        {
+          "key": "follow_up",
+          "name": "Follow-Up",
+          "upgrades": [
+            "switch"
+          ],
+          "mods": {
+            "follow_up": 1
+          },
+          "desc": "After a Switch, your first two hits deal 50% more damage instead of one."
+        }
+      ]
+    }
+  ]
+}

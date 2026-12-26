@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This component remembers what a hero's special powers are in the middle of.
-    It counts Kunai, blood debt, poured potions, a running start and the pain an Aegis has seen.
+    It counts Kunai, blood debt, poured potions, a running start, hurled weapons and much more.
     Keeping it in plain data lets rewinding, peeking and saving copy it exactly.
 
 Description:
@@ -15,9 +15,13 @@ Description:
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+
+from aog.core.types import Point
 
 KUNAI_HELD = 3
+# Where a hurled weapon lies: the floor, the tile, the item and the hand it came from.
+ThrownWeapon = tuple[int, Point, str, str]
 
 
 @dataclass(slots=True)
@@ -35,6 +39,9 @@ class CraftComponent:
     aegis_taken: int = 0
     aegis_blast: int = 0
     flow_tick: int = -1
+    counter_tick: int = -1
+    countered: list[int] = field(default_factory=list)
+    thrown: list[ThrownWeapon] = field(default_factory=list)
 
     def stop_running(self) -> None:
         self.run_dx = self.run_dy = self.run_length = 0

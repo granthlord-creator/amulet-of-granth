@@ -35,6 +35,7 @@ from aog.states.playing.travel_planner import TravelPlanner
 from aog.systems.crafts.brew_rules import BOMB_KEY
 from aog.systems.game_rules import GameRules
 from aog.ui.brew_picker_panel import BrewOption, BrewPickerPanel
+from aog.ui.closed_place import ClosedPlace
 from aog.ui.hotbar_powers import HotbarPowers
 
 
@@ -98,7 +99,7 @@ class PlayerController:
         """The abilities and memorized spells, in the rows the player's settings ask for."""
         rules, player = self.rules, self.world.player
         return HotbarPowers(
-            rules.abilities.for_player(player),
+            ClosedPlace.bar(rules, player),
             rules.spells.hotbar_keys(player),
             self.session.settings.spells_first,
         )
@@ -110,8 +111,10 @@ class PlayerController:
             self.use_slot(power)
 
     def use_slot(self, slot_id: str) -> None:
-        abilities = self.rules.abilities
-        if self.rules.spells.get(slot_id) is not None:
+        abilities, level = self.rules.abilities, ClosedPlace.level(slot_id)
+        if level is not None:
+            self.flash(f"Opens at level {level}", GREY)
+        elif self.rules.spells.get(slot_id) is not None:
             self.inventory_open = False
             self.release_keys()
             self.aim.begin_spell(slot_id)

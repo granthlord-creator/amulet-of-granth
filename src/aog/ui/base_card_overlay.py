@@ -34,6 +34,7 @@ HINT = "Click a card or press its number. Arrows and Enter work too."
 class BaseCardOverlay(ABC):
     card_height: ClassVar[int] = CARD_H
     card_width: ClassVar[int] = CARD_W
+    divider_y: ClassVar[int] = 120
 
     def __init__(self, theme: UiTheme) -> None:
         self._theme = theme
@@ -72,7 +73,8 @@ class BaseCardOverlay(ABC):
             chosen = i == self.selected
             (self._theme.frames.window if chosen else self._theme.frames.quiet)(screen, rect)
             self._theme.keys.draw(screen, str(i + 1), (rect.x + PADDING, rect.y + PADDING))
-            self._theme.frames.divider(screen, rect.x + PADDING, rect.y + 120, width - PADDING * 2)
+            line = rect.x + PADDING, rect.y + self.divider_y
+            self._theme.frames.divider(screen, *line, width - PADDING * 2)
             self.card(screen, rect, hud, i, chosen)
 
     @abstractmethod

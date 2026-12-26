@@ -20,6 +20,7 @@ import random
 
 import numpy as np
 
+from aog.content.class_path import PathStep
 from aog.content.constants import SLEEPING
 from aog.content.content_registry import ContentRegistry
 from aog.content.proper_names import ProperNames
@@ -94,9 +95,19 @@ class World:
         return self.floors[self.floor]
 
     @property
+    def open_step(self) -> PathStep | None:
+        """The step of the class path that waits for the hero's pick."""
+        progression = self.hero.progression
+        if progression is None:
+            return None
+        path = self.content.path(progression.class_key)
+        return path.pending(progression.level, progression.talents)
+
+    @property
     def choice_waiting(self) -> bool:
-        """The player must raise a stat or pick a perk or an item before playing on."""
+        """The player must raise a stat or pick a talent, perk or item before playing on."""
         waiting = self.stat_points > 0 or bool(self.perk_offers or self.item_offers)
+        waiting = waiting or self.open_step is not None
         return waiting and self.player.alive and not self.won
 
     def monsters(self) -> list[Entity]:

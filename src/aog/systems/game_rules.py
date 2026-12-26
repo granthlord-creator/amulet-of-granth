@@ -49,6 +49,7 @@ from aog.systems.crafts.brew_rules import BrewRules
 from aog.systems.crafts.holy_ground_effect import HolyGroundEffect
 from aog.systems.crafts.holy_retribution import HolyRetribution
 from aog.systems.crafts.kunai_payload import KunaiPayload
+from aog.systems.crafts.thrown_weapons import ThrownWeapons
 from aog.systems.crafts.weapon_sets import WeaponSets
 from aog.systems.death_system import DeathSystem
 from aog.systems.echo.echo_performer import EchoPerformer
@@ -82,6 +83,7 @@ from aog.systems.traits.consumable_rules import ConsumableRules
 from aog.systems.traits.equipment_rules import EquipmentRules
 from aog.systems.traits.modifier_system import ModifierSystem
 from aog.systems.traits.perk_system import PerkSystem
+from aog.systems.traits.talent_system import TalentSystem
 from aog.systems.trinkets.potion_traits import PotionTraits
 from aog.systems.zones.zone_effect_registry import ZoneEffectRegistry
 from aog.systems.zones.zone_system import ZoneSystem
@@ -127,6 +129,8 @@ class GameRules:
     interest: LootInterest
     sets: WeaponSets
     brews: BrewRules
+    thrown: ThrownWeapons
+    talents: TalentSystem
 
     @classmethod
     def build(cls, content: ContentRegistry) -> GameRules:
@@ -168,9 +172,10 @@ class GameRules:
         court = CourtSystem(monsters)
         pastimes = PastimeSystem()
         sets = WeaponSets(content, stats, equipment, gear_rules)
+        thrown = ThrownWeapons(content, sets, loot)
         brews = BrewRules(stats, afflictions)
         abilities = AbilityRegistry(
-            content, combat, stats, fov, zones, projectiles, sets, brews, gear_rules.oath
+            content, combat, stats, fov, zones, projectiles, sets, brews, gear_rules.oath, thrown
         )
         echoes = EchoSystem(stats, fov, EchoPerformer(combat, abilities, spells, ranged))
         gifts = GiftRoller(content, loot_factory)
@@ -229,4 +234,6 @@ class GameRules:
             interest=LootInterest(content, naming, stats),
             sets=sets,
             brews=brews,
+            thrown=thrown,
+            talents=TalentSystem(content),
         )

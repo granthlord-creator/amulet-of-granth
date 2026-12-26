@@ -23,11 +23,12 @@ from aog.ecs.world import World
 from aog.events.cleave_swung_event import CleaveSwungEvent
 from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.combat_system import CombatSystem
+from aog.systems.crafts.constants import OPENING
+from aog.systems.crafts.weapon_drills import WeaponDrills
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.gear_profile import GearProfile
 
 TWO_HAND_CLEAVE = 1.25
-OPENING = "opening_blow"
 
 
 class CleaveAbility(BaseAbility):
@@ -38,10 +39,17 @@ class CleaveAbility(BaseAbility):
     description = "Cleave: hit every enemy next to you, for 125% with a two-handed weapon"
     glyph = "CL"
 
-    def __init__(self, content: ContentRegistry, combat: CombatSystem, stats: StatsSystem) -> None:
+    def __init__(
+        self,
+        content: ContentRegistry,
+        combat: CombatSystem,
+        stats: StatsSystem,
+        drills: WeaponDrills,
+    ) -> None:
         self._content = content
         self._combat = combat
         self._stats = stats
+        self._drills = drills
 
     def variant(self, player: Entity) -> str:
         return "shield_bash" if GearProfile.of(player, self._content).shield else self.key
@@ -52,14 +60,16 @@ class CleaveAbility(BaseAbility):
         events.append(CleaveSwungEvent(player.eid))
         targets = [m for m in world.monsters() if m.position.distance_to(player.position) == 1]
         two_handed = GearProfile.of(player, self._content).two_handed
-        opening = OPENING in player.status.buffs
+        opening = player.status.buffs.get(OPENING, 0)
         for monster in targets:
             if not monster.alive:
                 continue
             if opening:
-                player.status.buffs[OPENING] = 1
+                player.status.buffs[OPENING] = opening
             strength = TWO_HAND_CLEAVE if two_handed else 1.0
             self._combat.player_attack(world, player, monster, events, multiplier=strength)
+            self._drills.sunder(player, monster, events)
         if not targets:
             world.log("You cleave the empty air.")
+        self._drills.keep_rhythm(world, player)
         return self._stats.attack_time(player)

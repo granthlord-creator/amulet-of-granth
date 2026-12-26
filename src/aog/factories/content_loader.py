@@ -36,6 +36,7 @@ from aog.content.trinket_forge import TrinketForge
 from aog.content.vault_template import VaultTemplate
 from aog.factories.champion_content_loader import ChampionContentLoader
 from aog.factories.character_content_loader import CharacterContentLoader
+from aog.factories.class_path_loader import ClassPathLoader
 from aog.factories.gear_forge import GearForge
 from aog.factories.gear_rank_loader import GearRankLoader
 from aog.factories.spell_content_loader import SpellContentLoader
@@ -124,6 +125,7 @@ class ContentLoader:
                 for r in self._read("arguments.json")
             ),
             branches=dict(floors_data["branches"]),
+            paths=ClassPathLoader.paths(self._read("class_paths.json")),
         )
         return registry
 

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.constants import REGEN_LIMIT_PCT
+from aog.ui.closed_place import ClosedPlace
 from aog.ui.constants import HOTBAR_HINTS
 from aog.ui.hud_state import HudState
 from aog.ui.theme.constants import BODY, BRASS_LIGHT, LOSS, MANA_TEXT, MUTED
@@ -26,6 +27,9 @@ from aog.ui.tooltip import Line
 class HotbarHints:
     @classmethod
     def lines(cls, hud: HudState, slot_id: str) -> list[Line]:
+        level = ClosedPlace.level(slot_id)
+        if level is not None:
+            return cls._closed(hud, level)
         if hud.rules.content.spells.get(slot_id) is not None:
             return cls._spell(hud, slot_id)
         if hud.rules.abilities.get(slot_id) is not None:
@@ -40,6 +44,17 @@ class HotbarHints:
             if reason is not None:
                 lines.append((reason, LOSS))
         return lines
+
+    @staticmethod
+    def _closed(hud: HudState, level: int) -> list[Line]:
+        """What the hero can pick once this place opens."""
+        steps = hud.rules.talents.closed_places(hud.world.player)
+        options = [o for step in steps if step.level == level for o in step.options]
+        lines: list[Line] = [
+            (f"Opens at level {level}", BRASS_LIGHT),
+            ("You will choose one of these:", BODY),
+        ]
+        return lines + [(f"{option.name}: {option.desc}", MUTED) for option in options]
 
     @staticmethod
     def _no_rewind(hud: HudState) -> str:
@@ -73,6 +88,8 @@ class HotbarHints:
         ]
         if ability.hp_cost_pct:
             lines.append((f"Costs {abilities.blood_cost(player, ability)} HP", LOSS))
+        for talent in hud.rules.talents.upgrades_of(player, key):
+            lines.append((f"{talent.name}: {talent.desc}", BRASS_LIGHT))
         note = ability.note(player)
         if note:
             lines.append((note, BRASS_LIGHT))

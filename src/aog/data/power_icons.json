@@ -1962,6 +1962,71 @@
    "...........",
    "....WW.....",
    "....WW....."
+  ],
+  "lock": [
+   "...........",
+   "...wwwww...",
+   "..ww...ww..",
+   "..w.....w..",
+   "..w.....w..",
+   ".YYYYYYYYY.",
+   ".YYYYkYYYY.",
+   ".YYYkkkYYY.",
+   ".yYYYkYYYy.",
+   ".yyyyyyyyy.",
+   "..........."
+  ],
+  "rhythm": [
+   ".....YYYYY.",
+   ".....Y...Y.",
+   ".....Y...Y.",
+   ".....Y...Y.",
+   ".....Y...Y.",
+   ".....Y.YYY.",
+   "...YYY.YYY.",
+   "..YYYY.....",
+   "..YYYY..W..",
+   "...YY..WWW.",
+   "........W.."
+  ],
+  "sunder": [
+   "WWWWw.wWWW.",
+   "WccCw..wcW.",
+   "WcCw..wCcW.",
+   "WcCCw..wcW.",
+   "WccCCw..wW.",
+   "WcCCw..wcW.",
+   ".Wcw..wCW..",
+   ".wCCw..wW..",
+   "..wCw.wW...",
+   "...w..w....",
+   "..........."
+  ],
+  "zwerchhau": [
+   "R......YYYW",
+   "RR....YYYWW",
+   "RRR...YYWWw",
+   ".RR....WWw.",
+   ".....WWWw..",
+   "....WWw....",
+   "...WWw.....",
+   "y.WWw......",
+   "yyWw..CC...",
+   ".yy...CCC..",
+   "b.yy...CCC."
+  ],
+  "follow_up": [
+   "..W.....W..",
+   ".WWw...WWw.",
+   ".WWw...WWw.",
+   ".WWw...WWw.",
+   ".WWw...WWw.",
+   ".WWw...WWw.",
+   "YYYYY.YYYYY",
+   "..b.....b..",
+   "..b.....b..",
+   "..b.....b..",
+   "..........."
   ]
  }
 }

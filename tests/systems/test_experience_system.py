@@ -19,11 +19,11 @@ from aog.events.level_gained_event import LevelGainedEvent
 from aog.systems.experience_system import ExperienceSystem
 
 
-def test_xp_curve_is_steep_at_the_top(kit):
+def test_xp_curve_climbs_smoothly_to_level_40(kit):
     table, top = kit.content.progression.xp_table, kit.content.progression.max_level
     steps = [table[n + 1] - table[n] for n in range(1, top)]
     assert all(b > a for a, b in zip(steps, steps[1:]))
-    assert steps[25] > 20 * steps[20]
+    assert top == 40 and max(b / a for a, b in zip(steps[10:], steps[11:])) < 1.2
 
 
 def test_killing_gives_xp_and_levels_up(kit):

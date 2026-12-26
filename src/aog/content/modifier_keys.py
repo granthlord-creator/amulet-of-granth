@@ -114,6 +114,10 @@ FLURRYING = "flurrying"
 SPRINGING = "springing"
 SURE_FOOTED = "sure_footed"
 SOFT = "soft"
+RHYTHM = "rhythm"
+SUNDER = "sunder"
+ZWERCHHAU = "zwerchhau"
+FOLLOW_UP = "follow_up"
 
 MOD_KEYS: frozenset[str] = frozenset(
     value for name, value in dict(globals()).items() if name.isupper() and isinstance(value, str)

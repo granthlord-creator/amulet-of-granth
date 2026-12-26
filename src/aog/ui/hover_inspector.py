@@ -47,6 +47,8 @@ CRAFT_LINES = {
     "blade_poison": "Poisoned: every step hurts it",
     "goaded": "Goaded: it must fight you up close",
     "melted": "Its armour has melted",
+    "sundered": "Its armour is broken: half Defense",
+    "disarmed": "Disarmed: half damage, and it can't shoot",
 }
 
 PASTIME_LINES = {

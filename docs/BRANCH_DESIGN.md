@@ -248,7 +248,7 @@ Humans see 4 choices again. Rogue crits on backstabs stay at +25%, also with Ass
 
 ## 6. What needs care
 
-- **Leveling:** the cap is 30, and levels past 23 take huge amounts of experience. That was made for 10 floors, so 80 floors need a new curve.
+- **Leveling:** the cap is 40, with a new curve (see [CLASS_PROGRESSION.md](CLASS_PROGRESSION.md)). Monsters in new branches have to give enough experience to follow it.
 - **Monster growth:** today a monster gains 10% health per floor. Attack and Defense grow too, and all of it needs checking up to danger 50.
 - **Items:** there is loot for about 10 floors. Deeper branches need their own.
 - **Total size:** this plan has 80 floors. The earlier goal was more than 150, so there is room for more branches later.

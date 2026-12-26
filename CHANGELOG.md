@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **The Warrior grows.** At levels 5, 10, 15 and 20 you choose one of two: Weapon Throw or Lunge, Rhythm or Sunder, Execute or Disarm, Zwerchhau or Follow-Up. Other classes will follow.
+- Closed places on the hotbar show the level that opens them. Hover one to see what you can choose.
+- An ability with an upgrade has a small gold mark.
+- Warriors in running games get every choice they missed.
+- **The level cap is 40,** and levels past 22 no longer take an enormous amount of experience.
 - **A new hotbar.** Abilities are on 1 to 8 and spells on Shift and 1 to 8, in a row of their own. Learning something no longer moves the other keys.
 - **Every ability and spell has its own picture,** on the hotbar, in the spellbook and on the character screen.
 - Rewind, Peek and Rest are now under the clock, and the bag and spellbook under the minimap.

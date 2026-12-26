@@ -46,6 +46,7 @@ from aog.systems.constants import (
     MONSTER_SLOW_PCT,
     STONESKIN_DEFENSE,
 )
+from aog.systems.crafts.constants import SUNDER_DEFENSE_PCT, SUNDERED
 from aog.systems.damage_scaling import DamageScaling
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.echo.echo_rules import EchoRules
@@ -204,7 +205,10 @@ class StatsSystem(BaseSystem):
     def defense(self, entity: Entity) -> int:
         if entity.is_player:
             return self.derive(entity).defense
-        return 0 if "melted" in entity.status.buffs else entity.combat.base_defense
+        buffs, defense = entity.status.buffs, entity.combat.base_defense
+        if "melted" in buffs:
+            return 0
+        return defense * SUNDER_DEFENSE_PCT // 100 if SUNDERED in buffs else defense
 
     def speed(self, entity: Entity) -> int:
         if entity.is_player:

@@ -145,6 +145,7 @@ class WorldFingerprint:
                 e.progression.level,
                 e.progression.xp,
                 tuple(sorted(e.progression.stats.items())),
+                tuple(e.progression.talents),
                 tuple(sorted(e.equipment.slots.items())),
                 tuple(e.inventory.cells),
                 tuple(sorted(e.equipment.spare.items())),

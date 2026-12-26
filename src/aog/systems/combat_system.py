@@ -44,9 +44,12 @@ from aog.systems.crafts.constants import (
     BLADE_POISON,
     BLADE_POISON_SHARE,
     BLADE_POISON_TURNS,
+    DISARM_BLOW_PCT,
+    DISARMED,
 )
 from aog.systems.crafts.curse_rules import CurseRules
 from aog.systems.crafts.flowing_water import FlowingWater
+from aog.systems.crafts.zwerchhau import Zwerchhau
 from aog.systems.damage_scaling import DamageScaling
 from aog.systems.death_system import DeathSystem
 from aog.systems.defense_rules import DefenseRules
@@ -81,6 +84,7 @@ class CombatSystem(BaseSystem):
         self.curses = CurseRules(death)
         self.flow = FlowingWater(stats, death)
         self.shield = ShieldTraits(self, stats)
+        self._counter = Zwerchhau(stats, self.player_attack)
 
     def traits(self, player: Entity) -> Modifiers:
         """What the hero's race, class and perks add, for rules outside of a blow."""
@@ -221,7 +225,8 @@ class CombatSystem(BaseSystem):
             return
         self.champion_hits.on_swing(world, monster, player, events)
         missed = self._incoming.avoid(rng, monster, player, stats)
-        if missed is None and self._incoming.blocks(rng, stats):
+        blocked = missed is None and self._incoming.blocks(rng, stats)
+        if blocked:
             missed = f"You block the {monster.name} with your shield."
             self.shield.block_blow(monster, player, stats, events)
         if missed is not None:
@@ -229,10 +234,14 @@ class CombatSystem(BaseSystem):
             world.log(missed)
             if player.is_echo:
                 world.log(f"The {monster.name} misses your Echo.", heard=True)
+            if blocked:
+                self._counter.answer(world, monster, player, events)
             return
         template = self._content.monsters[monster.monster.kind]
         crit = rng.random() * 100 < MONSTER_CRIT
         damage = (monster.combat.base_attack + rng.randint(0, 2)) * (2 if crit else 1)
+        if DISARMED in monster.status.buffs:
+            strength = strength * DISARM_BLOW_PCT // 100
         damage = max(1, damage * strength // 100)
         damage = self._incoming.blow(damage, template.element, stats)
         damage = ArmourTraits.wary(world, player, monster, damage, stats.mods)
@@ -246,7 +255,8 @@ class CombatSystem(BaseSystem):
             world.log(f"{blow}{' (CRIT!)' if crit else ''}.", heard=True)
             self._afflict_player(world, player, stats, template.poison, template.bleed, events)
         self.champion_hits.on_hurt(world, monster, player, damage, events)
-        self._retaliation.answer(world, monster, player, stats, events)
+        countered = self._counter.answer(world, monster, player, events)
+        self._retaliation.answer(world, monster, player, stats, events, headbutt=not countered)
         if player.health.hp <= 0:
             self._death.kill(world, player, events)
 

@@ -18,6 +18,7 @@ from __future__ import annotations
 import pygame
 
 from aog.core.types import Color
+from aog.ui.closed_place import ClosedPlace
 from aog.ui.constants import TOOL_LOOKS
 from aog.ui.hotbar_layout import HotbarSlot
 from aog.ui.hud_state import HudState
@@ -32,6 +33,7 @@ from aog.ui.theme.constants import (
     GLASS_LIFT,
     LOSS,
     MANA_TEXT,
+    MUTED,
     OUTLINE,
     SAND,
     TIME,
@@ -40,6 +42,8 @@ from aog.ui.theme.constants import (
 
 POWER_SCALE, TOOL_SCALE = 4, 3
 TINT_SHARE = 0.24
+MARK_STEPS = 5
+LOCK, LOCK_SCALE = "lock", 3
 Footer = tuple[str, Color]
 
 
@@ -49,6 +53,10 @@ class HotbarSlotPainter:
 
     def draw(self, screen: pygame.Surface, hud: HudState, slot: HotbarSlot, hover: bool) -> None:
         rect, slot_id = slot.rect, slot.slot_id
+        level = ClosedPlace.level(slot_id)
+        if level is not None:
+            self._draw_closed(screen, slot, level, hover)
+            return
         cooldown = hud.world.cooldowns.get(slot_id, 0)
         footer, usable = self._footer(hud, slot_id)
         usable = usable and not cooldown and self._tool_ready(hud, slot_id)
@@ -96,6 +104,30 @@ class HotbarSlotPainter:
             pygame.draw.polygon(screen, last, corners)
         image = self._theme.powers.icon(slot.slot_id, POWER_SCALE, usable)
         screen.blit(image, image.get_rect(center=slot.rect.center))
+        player = hud.world.player
+        if hud.rules.talents.upgrades_of(player, slot.slot_id):
+            self._draw_mark(screen, slot.rect)
+
+    @staticmethod
+    def _draw_mark(screen: pygame.Surface, rect: pygame.Rect) -> None:
+        """A small gold corner on an ability that a talent has improved."""
+        right, top = rect.right - UNIT * 2, rect.y + UNIT * 2
+        for step in range(MARK_STEPS):
+            width = (MARK_STEPS - step) * UNIT
+            screen.fill(BRASS_LIGHT, (right - width, top + step * UNIT, width, UNIT))
+
+    def _draw_closed(
+        self, screen: pygame.Surface, slot: HotbarSlot, level: int, hover: bool
+    ) -> None:
+        """An empty place with the level that opens it."""
+        rect = slot.rect
+        self._theme.frames.slot(screen, rect, BRASS if hover else GLASS_EDGE, hover)
+        image = self._theme.powers.icon(LOCK, LOCK_SCALE, usable=False)
+        screen.blit(image, image.get_rect(center=(rect.centerx, rect.centery - 8)))
+        place = (rect.centerx, rect.bottom - 20)
+        self._theme.text.draw(screen, f"Lv {level}", place, MUTED, center=True)
+        if slot.key:
+            self._theme.keys.draw(screen, slot.key, (rect.x - 4, rect.y - 10), slot.shifted)
 
     @staticmethod
     def _mix(tint: Color, back: Color) -> Color:

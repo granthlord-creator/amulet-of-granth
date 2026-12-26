@@ -133,6 +133,27 @@ def test_a_level_up_waits_for_a_stat_to_be_chosen(machine):
     assert state.session.world.turn == 1
 
 
+def test_a_level_up_waits_for_a_talent_to_be_chosen(machine):
+    pygame.init()
+    state = advance(machine, PlayingState)
+    screen = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
+    state.controller.use_slot("closed:5")
+    progression = state.session.world.player.progression
+    if not state.session.world.content.path(progression.class_key).steps:
+        progression.class_key = "warrior"
+    progression.level = 10
+    for key, pressed in (("lunge", pygame.K_2), ("rhythm", pygame.K_1)):
+        state.draw(screen)
+        press(state, pygame.K_PERIOD)
+        assert state.session.world.turn == 0
+        state.talent_overlay._shown_at = -10_000
+        press(state, pressed)
+        assert state.session.world.player.progression.talents[-1] == key
+    state.draw(screen)
+    press(state, pygame.K_PERIOD)
+    assert state.session.world.turn == 1
+
+
 def test_the_large_map_opens_closes_and_travels(machine):
     state = advance(machine, PlayingState)
     press(state, pygame.K_v)

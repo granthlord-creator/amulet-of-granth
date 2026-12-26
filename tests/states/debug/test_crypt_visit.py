@@ -46,7 +46,11 @@ def test_a_hero_stands_in_the_crypts_ready_to_play(kit, hero):
     timeline = CryptVisitFactory(kit.rules).create(4, hero)
     world, player = timeline.world, timeline.world.player
     assert world.floor == 16 and kit.content.floors[world.floor - 1].biome.startswith("crypt")
-    assert player.progression.level == 16 and not world.choice_waiting
+    assert player.progression.level == 16
+    while world.open_step is not None:  # the hero still picks what the class path offers
+        assert kit.step(timeline, "talent", world.open_step.options[0].key) is not None
+        world, player = timeline.world, timeline.world.player
+    assert not world.choice_waiting
     assert player.health.hp == kit.rules.stats.max_hp(player)
     for gear in (hero.gear, hero.spare):
         for slot, key in gear.items():

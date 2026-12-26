@@ -30,12 +30,14 @@ from aog.events.status_applied_event import StatusAppliedEvent
 from aog.rendering.constants import TILE
 from aog.rendering.hero_pose import HeroPose
 from aog.systems.abilities.blood_call_ability import GOADED
-from aog.systems.crafts.constants import BLADE_POISON, BLOOD_CURSE, RETRIBUTION
+from aog.systems.crafts.constants import BLADE_POISON, BLOOD_CURSE, DISARMED, RETRIBUTION
 
 BOMB, KUNAI, BACKSTAB = "bomb", "kunai", "backstab"
+WEAPON_THROW = "weapon_throw"
 POSES = {
     BOMB: HeroPose.THROW,
     "throw": HeroPose.THROW,
+    WEAPON_THROW: HeroPose.THROW,
     "holy_ground": HeroPose.CAST,
     "aegis": HeroPose.CAST,
     "blood_call": HeroPose.CAST,
@@ -43,9 +45,16 @@ POSES = {
     "blood_harvest": HeroPose.CAST,
     "distill": HeroPose.CAST,
 }
+# What flies in an arc, and how high compared with a bomb.
+LOBBED = {BOMB: 1.0, WEAPON_THROW: 0.25}
 GLOWING_HANDS = {"poisoned_blade": "cast_poison", "blood_harvest": "cast_blood"}
-SHOWN_ELSEWHERE = frozenset({BOMB, KUNAI})
-STATUS_ART = {BLADE_POISON: "poisoned_blade", BLOOD_CURSE: BLOOD_CURSE, GOADED: "blood_call"}
+SHOWN_ELSEWHERE = frozenset({BOMB, KUNAI, WEAPON_THROW})
+STATUS_ART = {
+    BLADE_POISON: "poisoned_blade",
+    BLOOD_CURSE: BLOOD_CURSE,
+    DISARMED: "disarm",
+    GOADED: "blood_call",
+}
 TICK_ART = {"holy": "holy_ground"}
 
 
@@ -66,8 +75,8 @@ class AbilityFeedback:
         visual = c.visuals.get(event.eid)
         if visual is not None and key in POSES:
             visual.strike_pose(POSES[key])
-        if key == BOMB and event.tile is not None:
-            self._lob(hero, Anchor.on_tile(*event.tile), event.eid)
+        if key in LOBBED and event.tile is not None:
+            self._lob(key, hero, Anchor.on_tile(*event.tile), event.eid)
         if sheet is None or key in SHOWN_ELSEWHERE:
             return
         stage.notes.travels[key] = sheet.hit
@@ -77,10 +86,12 @@ class AbilityFeedback:
         if key in ABILITY_GLOWS:
             c.effects.flash(hero.x, hero.y, dimmed(ABILITY_GLOWS[key], FLASH_SHARE), 5.0, 0.9)
 
-    def _lob(self, hero: Anchor, goal: Anchor, eid: int) -> None:
+    def _lob(self, key: str, hero: Anchor, goal: Anchor, eid: int) -> None:
         span = math.hypot(goal.x - hero.x, goal.y - hero.y) / TILE * BOMB_PACE
-        self._c.stage.notes.travels[BOMB] = span
-        self._c.stage.fly(-eid - 1, BOMB, (hero.x, hero.y), (goal.x, goal.y), span, BOMB_LIFT)
+        self._c.stage.notes.travels[key] = span
+        self._c.stage.fly(
+            -eid - 1, key, (hero.x, hero.y), (goal.x, goal.y), span, LOBBED[key] * BOMB_LIFT
+        )
 
     def on_hit(self, event: AttackHitEvent) -> None:
         c, notes = self._c, self._c.stage.notes
