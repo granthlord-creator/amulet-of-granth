@@ -62,7 +62,7 @@ These came up while designing, and new ideas should follow them too.
 | Decides a fight | 20-30 | Brace 20, Aegis 25, Rampage 30 |
 | Ultimate | 60 | About once per big fight |
 
-The numbers of the Warrior and the Rogue are **approved**. The other classes follow one at a time.
+The numbers of the Warrior, the Rogue and the Elementalist are **approved**. The other classes follow one at a time.
 
 ## Warrior: the Weapon Master
 
@@ -154,8 +154,8 @@ The numbers of the Warrior and the Rogue are **approved**. The other classes fol
 
 | Level | A | B |
 |---|---|---|
-| 1 | **Elemental Bolt:** free, and switches between your two elements by itself. **Elemental Burst:** hits everyone next to you with the Bolt's next element: burns, slows, shocks, roots or pushes | |
-| 5 | **Elemental Wall:** a short wall of your next element | **Absorb:** swallow the next enemy spell and gain mana |
+| 1 | **Elemental Bolt:** free, and switches to your other element each time it leaves a mark. **Elemental Burst:** hits everyone next to you with the Bolt's next element: burns, slows, shocks, roots or pushes | |
+| 5 | **Elemental Wall:** a short wall of your next element | **Absorb:** swallow the next enemy spell or arrow and gain mana |
 | 10 | **Forked Bolt:** also hits a second enemy for half | **Quick Change:** a reaction readies Elemental Burst |
 | 15 | **Prime:** mark a 3x3 group | **Conduit:** place a crystal that your next spells come from |
 | 20 | **Third Element:** your Bolt gains one more | **Devotion:** spells of your two elements cost a quarter less mana |
@@ -164,6 +164,26 @@ The numbers of the Warrior and the Rogue are **approved**. The other classes fol
 | 31 | **Limit Break:** the same element can react too | |
 | 34 | **Aftershock:** Convergence leaves new marks | **Wellspring:** Convergence gives mana for each reaction |
 
+Damage is in power, like spells (Spark has 5, Firebolt 10). No class ability costs mana.
+
+| Ability | Recharge | Numbers |
+|---|---|---|
+| Elemental Bolt | none | 3 power, 7 tiles |
+| Elemental Burst | 6 | 5 power to everyone next to you |
+| Elemental Wall | 15 | 3 tiles wide, 5 turns. Each step into it: 4 power and a mark |
+| Absorb | 15 | Waits up to 5 turns. Gives a quarter of your max mana |
+| Prime | 10 | 3x3 group, up to 7 tiles away, no damage |
+| Conduit | 20 | Up to 5 tiles away, 8 turns |
+| Convergence | 60 | Uses your Bolt's next element |
+| Elemental Storm | 30 | 5x5, 6 power a turn for 4 turns, the elements take turns |
+| Avatar | 30 | 8 turns. Melee attackers take 4 power and a mark |
+| Wellspring | - | 5 mana per reaction, 30 at most |
+| Fire reaction | - | 4 power to the target and everyone next to it |
+| Lightning reaction | - | Jumps up to 3 tiles for 5 power |
+
+- **The Bolt switches after it marks, not after it reacts:** Fire (mark), Frost (freeze), Frost (mark), Fire (explosion). If it switched after every shot, the same element would always react and the other reaction would never happen.
+- **Absorb** takes arrows too, because no normal monster in the Crypts casts a spell at you.
+- **Test first:** the Bolt's power. It is free, ranged and ignores Defense, so the reactions should do the work.
 - **Weaknesses:** Frail, no blood or poison spells, and weak against enemies that resist its elements.
 - A reaction can't cause another reaction, and each enemy reacts at most once per turn.
 - After a freeze or root, an enemy is immune to both for 4 turns. Bosses are only slowed.
@@ -347,9 +367,8 @@ The style is approved: 11x11 dots, a few flat colours and a dark outline, each d
 
 ## Still to decide
 
-1. **Recharge times** of every new ability, except the Warrior's and the Rogue's.
+1. **Recharge times** of every new ability, except those of the Warrior, the Rogue and the Elementalist.
 2. **Damage** of every new ability that has no number above.
 3. **The Elementalist and the Ranger:** main attribute, starting gear, Stealth and look. *Proposal:* Intelligence and Dexterity.
-4. **The numbers of reactions:** how much the fire explosion and the lightning jump deal.
-5. **How the player picks:** right at level-up, or later from the character screen.
-6. **Old saves:** what a hero above level 5 gets when this arrives. *Proposal:* all picks they missed, at once.
+4. **How the player picks:** right at level-up, or later from the character screen.
+5. **Old saves:** what a hero above level 5 gets when this arrives. *Proposal:* all picks they missed, at once.
