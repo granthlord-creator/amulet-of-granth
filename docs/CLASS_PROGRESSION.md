@@ -62,7 +62,7 @@ These came up while designing, and new ideas should follow them too.
 | Decides a fight | 20-30 | Brace 20, Aegis 25, Rampage 30 |
 | Ultimate | 60 | About once per big fight |
 
-The Warrior's numbers are **approved**. The other classes follow one at a time.
+The numbers of the Warrior and the Rogue are **approved**. The other classes follow one at a time.
 
 ## Warrior: the Weapon Master
 
@@ -118,6 +118,20 @@ The Warrior's numbers are **approved**. The other classes follow one at a time.
 | 31 | **Limit Break:** one press throws all your Kunai, spread over the nearest enemies | |
 | 34 | **Next Victim:** if the marked enemy dies early, the mark jumps to another | **Clean Exit:** when the mark ends, enemies lose track of you |
 
+| Ability | Recharge | Numbers |
+|---|---|---|
+| Smoke Bomb | 20 | 3x3 cloud, up to 5 tiles away, 4 turns |
+| Caltrops | 12 | 3x3, up to 5 tiles away, 8 turns. Each step deals 50% damage |
+| Shadowstep | 10 | 5 tiles |
+| Decoy | 20 | 4 turns, 2 against bosses |
+| Spreading Venom | - | Jumps up to 3 tiles |
+| Death Mark | 60 | 5 turns, then half of the damage lands again |
+| Vanish | 30 | 3 turns. Attacking ends it |
+| Tripwire | 20 | Trips the first 2 enemies. Only one wire at a time |
+| Next Victim | - | Jumps once, up to 5 tiles, with a fresh 5 turns. Stored damage stays behind |
+
+- **Undead:** Coated Kunai and Cruel Venom also make Poisoned Blade ignore half of an enemy's poison resistance. A Skeleton (75%) then takes about 63% of the poison instead of 25%. Without this, the Rogue would get weaker in the Crypts right after picking one.
+- **Decoy** doesn't allow backstabs. Enemies attacking it still know you are there.
 - **Wary enemies:** the first backstab on an enemy deals triple damage, later ones on the same enemy deal double. This covers bosses and every way of hiding.
 - **Shadowstep** moves you but doesn't hide you. It is no longer saved for the mixed schools.
 - **Spreading Venom** jumps once, keeps only its remaining turns, and never readies Poisoned Blade.
@@ -333,7 +347,7 @@ The style is approved: 11x11 dots, a few flat colours and a dark outline, each d
 
 ## Still to decide
 
-1. **Recharge times** of every new ability, except the Warrior's.
+1. **Recharge times** of every new ability, except the Warrior's and the Rogue's.
 2. **Damage** of every new ability that has no number above.
 3. **The Elementalist and the Ranger:** main attribute, starting gear, Stealth and look. *Proposal:* Intelligence and Dexterity.
 4. **The numbers of reactions:** how much the fire explosion and the lightning jump deal.
