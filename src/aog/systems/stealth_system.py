@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.content.constants import ARGUING, SLEEPING, WORKING
 from aog.content.content_registry import ContentRegistry
 from aog.core.base_event import BaseEvent
@@ -88,7 +89,7 @@ class StealthSystem(BaseSystem):
                 continue
             chance = self.notice_chance(world, monster)
             if chance <= 0:
-                awareness.suspicion = max(0, awareness.suspicion - SUSPICION_LOSS)
+                awareness.suspicion = max(0, awareness.suspicion - self._forgets(world))
             elif world.rng.random() * 100 < chance:
                 awareness.notice(world.player.position.point)
                 events.append(MonsterNoticedEvent(monster.eid))
@@ -96,6 +97,11 @@ class StealthSystem(BaseSystem):
                 awareness.suspicion += self.suspicion_gain(world, monster)
             if not awareness.aware:
                 self._look_at_echo(world, monster, events)
+
+    def _forgets(self, world: World) -> int:
+        """Suspicion lost each turn out of sight; a Fading cape doubles it."""
+        fading = self._stats.modifiers.of(world.player).get(mk.FADING)
+        return SUSPICION_LOSS * (100 + fading) // 100
 
     def _look_at_echo(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:
         """An Echo can be noticed too, with its own place and its own weaker Stealth."""

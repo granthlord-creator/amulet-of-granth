@@ -11,6 +11,7 @@
   },
   {
     "key": "copper_ring",
+    "unique": true,
     "name": "Copper Ring",
     "kind": "ring",
     "style": "ring",
@@ -19,6 +20,7 @@
   },
   {
     "key": "ring_of_vigor",
+    "unique": true,
     "name": "Ring of Vigor",
     "kind": "ring",
     "style": "ring",
@@ -28,6 +30,7 @@
   },
   {
     "key": "ring_of_embers",
+    "unique": true,
     "name": "Ring of Embers",
     "kind": "ring",
     "style": "ring",
@@ -38,6 +41,7 @@
   },
   {
     "key": "ring_of_shadows",
+    "unique": true,
     "name": "Ring of Shadows",
     "kind": "ring",
     "style": "ring",
@@ -48,6 +52,7 @@
   },
   {
     "key": "ring_borrowed_time",
+    "unique": true,
     "name": "Ring of Borrowed Time",
     "kind": "ring",
     "style": "ring",
@@ -58,6 +63,7 @@
   },
   {
     "key": "ring_of_thorns",
+    "unique": true,
     "name": "Ring of Thorns",
     "kind": "ring",
     "style": "ring",
@@ -67,6 +73,7 @@
   },
   {
     "key": "ring_of_regen",
+    "unique": true,
     "name": "Ring of Regeneration",
     "kind": "ring",
     "style": "ring",
@@ -76,6 +83,7 @@
   },
   {
     "key": "ring_of_haste",
+    "unique": true,
     "name": "Ring of Haste",
     "kind": "ring",
     "style": "ring",
@@ -87,6 +95,7 @@
   },
   {
     "key": "band_of_the_bear",
+    "unique": true,
     "name": "Band of the Bear",
     "kind": "ring",
     "style": "ring",
@@ -97,6 +106,7 @@
   },
   {
     "key": "bone_charm",
+    "unique": true,
     "name": "Bone Charm",
     "kind": "amulet",
     "style": "amulet",
@@ -106,6 +116,7 @@
   },
   {
     "key": "focus_amulet",
+    "unique": true,
     "name": "Amulet of Focus",
     "kind": "amulet",
     "style": "amulet",
@@ -126,6 +137,7 @@
   },
   {
     "key": "vampire_amulet",
+    "unique": true,
     "name": "Amulet of Vampirism",
     "kind": "amulet",
     "style": "amulet",
@@ -136,6 +148,7 @@
   },
   {
     "key": "troll_heart",
+    "unique": true,
     "name": "Troll Heart",
     "kind": "amulet",
     "style": "amulet",
@@ -148,6 +161,7 @@
   },
   {
     "key": "tattered_cloak",
+    "unique": true,
     "name": "Tattered Cloak",
     "kind": "cape",
     "style": "cape",
@@ -156,6 +170,7 @@
   },
   {
     "key": "travelers_cape",
+    "unique": true,
     "name": "Traveler's Cape",
     "kind": "cape",
     "style": "cape",
@@ -166,6 +181,7 @@
   },
   {
     "key": "ashen_mantle",
+    "unique": true,
     "name": "Ashen Mantle",
     "kind": "cape",
     "style": "cape",
@@ -177,6 +193,7 @@
   },
   {
     "key": "cloak_of_thorns",
+    "unique": true,
     "name": "Cloak of Thorns",
     "kind": "cape",
     "style": "cape",
@@ -187,6 +204,7 @@
   },
   {
     "key": "smoke_shroud",
+    "unique": true,
     "name": "Shroud of Smoke",
     "kind": "cape",
     "style": "cape",
@@ -198,6 +216,7 @@
   },
   {
     "key": "rope_belt",
+    "unique": true,
     "name": "Rope Belt",
     "kind": "belt",
     "style": "belt",
@@ -206,6 +225,7 @@
   },
   {
     "key": "studded_belt",
+    "unique": true,
     "name": "Studded Belt",
     "kind": "belt",
     "style": "belt",
@@ -216,6 +236,7 @@
   },
   {
     "key": "girdle_of_might",
+    "unique": true,
     "name": "Girdle of Might",
     "kind": "belt",
     "style": "belt",
@@ -225,6 +246,7 @@
   },
   {
     "key": "wolf_belt",
+    "unique": true,
     "name": "Wolfhide Belt",
     "kind": "belt",
     "style": "belt",

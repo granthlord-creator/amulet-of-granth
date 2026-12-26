@@ -90,7 +90,7 @@ class SpriteAtlas:
 
     def gear_icon(self, item_key: str, size: int = TILE) -> pygame.Surface:
         parsed = ItemKey.parse(item_key)
-        element = parsed.element or self._content.items[parsed.base].element
+        element = parsed.element or self._content.item(parsed.base).element
         key = (parsed.base, parsed.plus > 0, element, size)
         if key not in self._icon_cache:
             icon = pygame.transform.scale(finish(self._gear.paint(parsed.base), 1), (size, size))

@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     LootFactory is a Factory over the item templates in the ContentRegistry.
-    Forged gear takes its material from the floor's odds, and loose items favour deep finds.
+    Forged gear takes its material from the floor's odds, and TrinketRoller makes small gear.
     Every roll takes an explicit random stream, which keeps generation deterministic.
 """
 
@@ -20,11 +20,14 @@ import random
 from aog.content.content_registry import ContentRegistry
 from aog.core.item_key import ItemKey
 from aog.factories.spell_tome_table import SpellTomeTable
+from aog.factories.trinket_roller import TrinketRoller
 
 CHAMPION_PLUS_TWO = 6
 FORGED_CHANCE = 0.65
 ELEMENT_CHANCE = 0.1
 CHAMPION_ELEMENT_CHANCE = 0.5
+TRINKET_SHARE = 0.7
+CHAMPION_TRINKET_SHARE = 0.95
 NEVER_ENCHANTED = ("ring", "amulet")
 
 
@@ -32,11 +35,12 @@ class LootFactory:
     def __init__(self, content: ContentRegistry) -> None:
         self._content = content
         self._tomes = SpellTomeTable(content)
+        self._trinkets = TrinketRoller(content.trinkets.catalog)
 
     def random_gear(self, floor: int, rng: random.Random) -> str:
         """Forged gear in one of the floor's materials, or a trinket or ammunition."""
         if rng.random() >= FORGED_CHANCE:
-            return self._loose(floor, rng, ammo=True)
+            return self._unforged(floor, rng, ammo=True)
         key = self.forged(floor, rng)
         if self._takes_element(key) and rng.random() < ELEMENT_CHANCE:
             return self._with_element(key, rng)
@@ -45,7 +49,7 @@ class LootFactory:
     def champion_gear(self, floor: int, rng: random.Random) -> str:
         """Better gear: enchanted, a weapon with an element, or a plain ring or amulet."""
         forged = rng.random() < FORGED_CHANCE
-        key = self.forged(floor, rng) if forged else self._loose(floor, rng, ammo=False)
+        key = self.forged(floor, rng) if forged else self._unforged(floor, rng, ammo=False)
         if self._takes_element(key) and rng.random() < CHAMPION_ELEMENT_CHANCE:
             return self._with_element(key, rng)
         if self._content.item(key).kind in NEVER_ENCHANTED:
@@ -53,13 +57,26 @@ class LootFactory:
         return ItemKey(key).with_plus(2 if floor >= CHAMPION_PLUS_TWO else 1).text
 
     def forged(self, floor: int, rng: random.Random) -> str:
-        catalog, odds = self._content.gear, self._content.floors[floor - 1].gear_tiers
+        catalog = self._content.gear
         base = rng.choices(catalog.bases, [b.weight for b in catalog.bases])[0]
-        tier = rng.choices(range(1, len(odds) + 1), odds)[0]
-        return rng.choice(catalog.keys[base.key, tier])
+        return rng.choice(catalog.keys[base.key, self._tier(floor, rng)])
+
+    def _tier(self, floor: int, rng: random.Random) -> int:
+        """Usually what suits the floor, and almost never something far better."""
+        odds = self._content.floors[floor - 1].gear_tiers
+        return rng.choices(range(1, len(odds) + 1), odds)[0]
+
+    def _unforged(self, floor: int, rng: random.Random, ammo: bool) -> str:
+        """A ring, amulet, cape or belt, or something from the list of loose items."""
+        share = TRINKET_SHARE if ammo else CHAMPION_TRINKET_SHARE
+        listed = rng.random() >= share
+        if listed and (loose := self._loose(floor, rng, ammo)):
+            return loose
+        branch = self._content.biome_of(floor).branch
+        return self._trinkets.roll(branch, self._tier(floor, rng), rng)
 
     def _loose(self, floor: int, rng: random.Random, ammo: bool) -> str:
-        """An item without a material, favouring those of deeper floors."""
+        """A listed item without a material, or an empty text when the floor has none."""
         pool = [
             it
             for it in self._content.items.values()
@@ -67,6 +84,8 @@ class LootFactory:
             and it.min_floor <= floor
             and (ammo or not it.is_ammo)
         ]
+        if not pool:
+            return ""
         return rng.choices(pool, [it.weight * (1 + it.min_floor) for it in pool])[0].key
 
     def _takes_element(self, key: str) -> bool:

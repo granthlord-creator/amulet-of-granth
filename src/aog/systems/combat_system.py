@@ -59,6 +59,8 @@ from aog.systems.traits.guard_rules import GuardRules
 from aog.systems.traits.incoming_hit_rules import IncomingHitRules
 from aog.systems.traits.modifiers import Modifiers
 from aog.systems.traits.outgoing_damage_rules import OutgoingDamageRules
+from aog.systems.trinkets.attack_traits import AttackTraits
+from aog.systems.trinkets.guard_traits import GuardTraits
 
 
 class CombatSystem(BaseSystem):
@@ -89,7 +91,7 @@ class CombatSystem(BaseSystem):
         multiplier: float = 1.0,
     ) -> None:
         rng, stats = world.rng, self._stats.derive(player)
-        boost = self.outgoing.boost(player, target, stats, stats.max_hp, weapon=True)
+        boost = self.outgoing.boost(world, player, target, stats, weapon=True)
         crit = OutgoingDamageRules.is_crit(rng, player, stats)
         raw = (stats.phys_min + rng.randint(0, 2)) * multiplier * boost.factor
         phys = DefenseRules.hit(int(raw), self._stats.defense(target))
@@ -116,6 +118,7 @@ class CombatSystem(BaseSystem):
         if not boost.backstab:
             NoiseSystem.ring(world, target.position.point, events)
         self.leech(player, stats, total, events)
+        self.thirst(player, stats, crit, events)
         self.curses.share(world, target, total, events)
         if target.health.hp > 0:
             self._poison_blade(player, target, stats, events)
@@ -134,7 +137,7 @@ class CombatSystem(BaseSystem):
     ) -> int:
         """Deal ability damage that ignores armour but still gets trait boosts; returns it."""
         stats = self._stats.derive(player)
-        boost = self.outgoing.boost(player, target, stats, stats.max_hp, weapon=False)
+        boost = self.outgoing.boost(world, player, target, stats, weapon=False)
         total = EchoRules.dealt(player, max(1, int(amount * boost.factor)))
         total = self.guard.soften(world, player, target, total, events, magic=True)
         player.status.buffs.pop("hidden", None)
@@ -202,6 +205,7 @@ class CombatSystem(BaseSystem):
         crit = rng.random() * 100 < MONSTER_CRIT
         damage = (monster.combat.base_attack + rng.randint(0, 2)) * (2 if crit else 1)
         damage = self._incoming.blow(damage, template.element, stats)
+        damage = GuardTraits.soften(world, player, damage, stats, melee=True)
         damage = GuardRules.soften(world, player, damage)
         player.health.hp -= damage
         events.append(AttackHitEvent(monster.eid, player.eid, damage, crit, 0))
@@ -248,6 +252,13 @@ class CombatSystem(BaseSystem):
             return
         whole, health.leech = divmod(health.leech + dealt * stats.lifesteal, 100)
         self.heal(player, whole, events)
+
+    def thirst(
+        self, player: Entity, stats: DerivedStats, crit: bool, events: list[BaseEvent]
+    ) -> None:
+        """A Thirsty amulet drinks from every crit."""
+        if crit:
+            self.heal(player, AttackTraits.drink(stats), events)
 
     def _apply_procs(self, target: Entity, procs: tuple[str, ...], events: list[BaseEvent]) -> None:
         if "frost" in procs:

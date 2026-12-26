@@ -77,6 +77,7 @@ from aog.systems.traits.consumable_rules import ConsumableRules
 from aog.systems.traits.equipment_rules import EquipmentRules
 from aog.systems.traits.modifier_system import ModifierSystem
 from aog.systems.traits.perk_system import PerkSystem
+from aog.systems.trinkets.potion_traits import PotionTraits
 from aog.systems.zones.zone_effect_registry import ZoneEffectRegistry
 from aog.systems.zones.zone_system import ZoneSystem
 from aog.world.generators.level_generator import LevelGenerator
@@ -135,7 +136,7 @@ class GameRules:
         endings, bones = ChampionEndings(zones), BoneRules(zones)
         death = DeathSystem(content, experience, loot, modifiers, endings, bones)
         combat = CombatSystem(content, stats, death, ChampionHits(zones))
-        afflictions = AfflictionSystem(death)
+        afflictions = AfflictionSystem(death, stats)
         mana = ManaSystem(stats)
         status = StatusSystem(content, stats, death, fov, afflictions, mana)
         projectiles = ProjectileSystem(PayloadRegistry())
@@ -188,7 +189,9 @@ class GameRules:
             ),
             equipment=equipment,
             floors=FloorSystem(content, dungeon, fov),
-            items=ItemUseSystem(content, effects, ConsumableRules(content, modifiers)),
+            items=ItemUseSystem(
+                content, effects, ConsumableRules(content, modifiers), PotionTraits(stats)
+            ),
             abilities=abilities,
             modifiers=modifiers,
             perks=perks,

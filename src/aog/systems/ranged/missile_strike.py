@@ -44,7 +44,7 @@ class MissileStrike:
     ) -> int:
         """Hurt the target and return the damage; the caller settles a death with finish."""
         stats, outgoing = self._stats.derive(player), self._combat.outgoing
-        boost = outgoing.boost(player, target, stats, stats.max_hp, weapon=True)
+        boost = outgoing.boost(world, player, target, stats, weapon=True)
         crit = outgoing.is_crit(world.rng, player, stats)
         armour = self._stats.defense(target) * (100 - pierce) // 100
         damage = DefenseRules.hit(int(power * boost.factor), armour)
@@ -60,6 +60,7 @@ class MissileStrike:
         shot = f"{EchoRules.owner(player)} {missile} hits the {target.name} for {damage}"
         world.log(f"{shot}{' CRIT!' if crit else ''}{notes}.")
         self._combat.leech(player, stats, damage, events)
+        self._combat.thirst(player, stats, crit, events)
         self._combat.curses.share(world, target, damage, events)
         return damage
 

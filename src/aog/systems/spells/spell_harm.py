@@ -36,6 +36,7 @@ from aog.systems.spells.constants import (
 from aog.systems.spells.spell_context import SpellContext
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.incoming_hit_rules import IncomingHitRules
+from aog.systems.trinkets.guard_traits import GuardTraits
 
 
 class SpellHarm:
@@ -108,7 +109,14 @@ class SpellHarm:
         flow = self.combat.flow
         if flow.turn_arrow(ctx.world, ctx.caster, victim, amount, ctx.events):
             return True
-        return self._shield_stops(ctx, victim)
+        return self._shield_stops(ctx, victim) or self._wind_takes(ctx, victim)
+
+    def _wind_takes(self, ctx: SpellContext, victim: Entity) -> bool:
+        if not GuardTraits.wind_takes(ctx.world, self.stats.derive(victim)):
+            return False
+        ctx.events.append(AttackMissedEvent(ctx.caster.eid, victim.eid))
+        ctx.world.log(f"Your cape stirs, and the {ctx.caster.name}'s shot flies wide.")
+        return True
 
     def _shield_stops(self, ctx: SpellContext, victim: Entity) -> bool:
         """Whether the hero's shield catches a monster's arrow."""

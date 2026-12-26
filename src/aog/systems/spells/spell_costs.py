@@ -15,6 +15,8 @@ Description:
 
 from __future__ import annotations
 
+import math
+
 from aog.content import modifier_keys as mk
 from aog.content.spell_template import SpellTemplate
 from aog.ecs.entity import Entity
@@ -35,17 +37,27 @@ class SpellCosts:
             return 0
         stats = self._stats.derive(caster)
         share = template.hp_cost
-        if stats.mods.has(mk.BLOOD_MAGIC):
+        blood_magic = stats.mods.has(mk.BLOOD_MAGIC)
+        if blood_magic:
             share += template.mana * BLOOD_PER_MANA_PCT
         if not share:
             return 0
         cost = stats.max_hp * share * stats.mods.pct(mk.BLOOD_COST_PCT) / 100
+        if blood_magic and caster.health.hp >= stats.max_hp:
+            cost *= 1 - stats.mods.get(mk.OVERFLOWING) / 100
         return max(1, round(cost))
+
+    def mana_cost(self, caster: Entity, template: SpellTemplate) -> int:
+        """Mana for the next cast; an Overflowing amulet halves it while the pool is full."""
+        spare = self._stats.modifiers.of(caster).get(mk.OVERFLOWING)
+        if not spare or self.mana.current(caster) < self.mana.max_mana(caster):
+            return template.mana
+        return math.ceil(template.mana * (100 - spare) / 100)
 
     def label(self, caster: Entity, template: SpellTemplate) -> str:
         if self.blood_cost(caster, template):
             return f"{self.blood_cost(caster, template)} HP"
-        return f"{template.mana} mana" if template.mana else "free"
+        return f"{self.mana_cost(caster, template)} mana" if template.mana else "free"
 
     def problem(self, caster: Entity, template: SpellTemplate) -> str | None:
         if not caster.is_player:
@@ -53,7 +65,7 @@ class SpellCosts:
         blood = self.blood_cost(caster, template)
         if blood and caster.health.hp <= blood:
             return "Not enough blood"
-        if template.mana and not blood and self.mana.current(caster) < template.mana:
+        if not blood and self.mana.current(caster) < self.mana_cost(caster, template):
             return "Not enough mana"
         return None
 
@@ -66,5 +78,5 @@ class SpellCosts:
         if self._stats.modifiers.of(caster).has(mk.BLOOD_MAGIC):
             BloodDebt.owe(caster, blood)
         else:
-            self.mana.spend(caster, template.mana)
+            self.mana.spend(caster, self.mana_cost(caster, template))
         return blood

@@ -24,8 +24,10 @@ from aog.systems.constants import (
     MARTIAL_DODGE,
     MARTIAL_SPEED,
     MAX_STEALTH,
+    MIN_REGEN_EVERY,
     MIN_STEALTH,
     RAMPAGE_DEFENSE,
+    REGEN_EVERY,
     STONE_SKIN_BASE,
 )
 from aog.systems.traits.gear_profile import GearProfile
@@ -113,8 +115,10 @@ class TraitStatRules:
     def thorns(self) -> int:
         return self._mods.get(mk.THORNS)
 
-    def regen(self) -> int:
-        return self._mods.get(mk.REGEN)
+    def regen_every(self, gear: int) -> int:
+        """Turns between two points of natural healing."""
+        pace = (1 + gear + self._mods.get(mk.REGEN)) * (1 + self._mods.get(mk.MENDING))
+        return max(MIN_REGEN_EVERY, REGEN_EVERY // pace)
 
     def procs(self, gear_procs: list[str]) -> tuple[str, ...]:
         procs = list(gear_procs)

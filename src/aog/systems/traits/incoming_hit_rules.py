@@ -24,6 +24,7 @@ from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.constants import IMMUNE
 from aog.systems.defense_rules import DefenseRules
 from aog.systems.derived_stats import DerivedStats
+from aog.systems.trinkets.constants import SLIPPERY
 
 
 class IncomingHitRules:
@@ -36,6 +37,8 @@ class IncomingHitRules:
         if rng.random() * 100 < ChampionRules.dodge(monster, stats.dodge):
             if stats.mods.has(mk.DODGE_CRIT):
                 player.status.buffs["keen_moment"] = 1
+            if stats.mods.has(mk.SLIPPERY):
+                player.status.buffs[SLIPPERY] = 1
             return f"You dodge the {monster.name}."
         if IncomingHitRules.blocks(rng, stats):
             return f"You block the {monster.name} with your shield."

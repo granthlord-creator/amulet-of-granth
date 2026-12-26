@@ -57,7 +57,9 @@ def shoot(kit, shield: bool, armour: str) -> list[int]:
         player.equipment.slots["hand2"] = "rusty_buckler"
     archer = kit.place(world, "goblin_archer", (player.position.x + 3, player.position.y))
     combat = kit.rules.combat
-    harm = SpellHarm(combat, AfflictionSystem(combat._death), kit.rules.stats, kit.rules.fov)
+    stats = kit.rules.stats
+    afflictions = AfflictionSystem(combat._death, stats)
+    harm = SpellHarm(combat, afflictions, stats, kit.rules.fov)
     here = player.position.point
     arrow = kit.content.spells["goblin_arrow"]
     ctx = SpellContext(world, archer, arrow, 100, [], archer.position.point, here)

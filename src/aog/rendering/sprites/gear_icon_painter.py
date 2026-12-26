@@ -35,7 +35,7 @@ class GearIconPainter:
         self._content = content
 
     def paint(self, base_key: str) -> pygame.Surface:
-        item = self._content.items[base_key]
+        item = self._content.item(base_key)
         s = canvas()
         painter = getattr(self, f"_{item.kind}", None)
         if item.is_launcher:

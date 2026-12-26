@@ -18,7 +18,6 @@ from __future__ import annotations
 from aog.commands.base_command import Record
 from aog.commands.debug.base_debug_command import BaseDebugCommand
 from aog.core.base_event import BaseEvent
-from aog.core.item_key import ItemKey
 from aog.ecs.world import World
 from aog.events.inventory_changed_event import InventoryChangedEvent
 from aog.systems.game_rules import GameRules
@@ -34,7 +33,7 @@ class DebugGiveItemCommand(BaseDebugCommand):
 
     def _cheat(self, world: World, rules: GameRules, events: list[BaseEvent]) -> bool:
         inventory = world.player.inventory
-        if ItemKey.base_of(self.key) not in rules.content.items or inventory is None:
+        if not rules.content.has_item(self.key) or inventory is None:
             return False
         index = inventory.first_free()
         if index < 0:

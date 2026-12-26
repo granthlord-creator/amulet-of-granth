@@ -23,6 +23,7 @@ from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
 from aog.events.player_waited_event import PlayerWaitedEvent
 from aog.systems.game_rules import GameRules
+from aog.systems.trinkets.constants import DUG_IN
 
 
 class WaitCommand(BaseCommand):
@@ -35,4 +36,6 @@ class WaitCommand(BaseCommand):
         events.append(PlayerWaitedEvent(world.player.eid))
         if rules.modifiers.of(world.player).has(mk.STONE_STANCE):
             world.player.status.buffs["stone_stance"] = 1
+        if rules.modifiers.of(world.player).has(mk.BRACED):
+            world.player.status.buffs[DUG_IN] = 1
         return rules.stats.move_time(world.player)

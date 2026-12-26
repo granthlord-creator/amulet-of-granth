@@ -40,7 +40,17 @@ class ModifierSystem:
             self.player_class(entity).mods,
         ]
         sources += [self._content.perks[key].mods for key in progression.perks]
+        sources.append(self._worn(entity))
         return Modifiers.sum_of(sources)
+
+    def _worn(self, entity: Entity) -> dict[str, int]:
+        """Traits of worn items; wearing the same trait twice does nothing extra."""
+        worn: dict[str, int] = {}
+        slots = entity.equipment.slots.values() if entity.equipment is not None else ()
+        for key in slots:
+            for name, value in self._content.item(key).mods.items():
+                worn[name] = max(value, worn.get(name, 0))
+        return worn
 
     def race(self, entity: Entity) -> RaceTemplate:
         assert entity.progression is not None

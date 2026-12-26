@@ -33,6 +33,7 @@ from aog.content.progression_rules import ProgressionRules
 from aog.content.race_template import RaceTemplate
 from aog.content.special_spawns import SpecialTable
 from aog.content.spell_template import SpellTemplate
+from aog.content.trinket_forge import TrinketForge
 from aog.content.vault_template import VaultTemplate
 from aog.core.item_key import ItemKey
 
@@ -45,6 +46,7 @@ class ContentRegistry:
     monsters: dict[str, MonsterTemplate]
     items: dict[str, ItemTemplate]
     gear: GearCatalog
+    trinkets: TrinketForge
     elements: dict[str, ElementTemplate]
     biomes: tuple[BiomeTemplate, ...]
     vaults: dict[str, VaultTemplate]
@@ -66,7 +68,17 @@ class ContentRegistry:
 
     def item(self, key: str) -> ItemTemplate:
         """The template for an item key, ignoring any enchantment suffix."""
-        return self.items[ItemKey.base_of(key)]
+        base = ItemKey.base_of(key)
+        found = self.items.get(base)
+        return found if found is not None else self.trinkets.template(base)
+
+    def has_item(self, key: str) -> bool:
+        """Whether the key names a real item, listed or rolled."""
+        try:
+            self.item(key)
+        except (KeyError, IndexError, ValueError, StopIteration):
+            return False
+        return True
 
     def max_enchant(self, key: str) -> int:
         """How often an item can be enchanted; some materials hold more power."""

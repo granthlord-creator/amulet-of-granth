@@ -19,6 +19,7 @@ from aog.content.constants import RESIST_NAMES, STAT_NAMES, STATS
 from aog.content.content_registry import ContentRegistry
 from aog.content.item_template import ItemTemplate
 from aog.core.item_key import ItemKey
+from aog.core.trinket_key import AWAKENED, LEGENDARY, MAGIC
 from aog.ecs.world import World
 from aog.systems.item_naming_system import ItemNamingSystem
 from aog.systems.spells.spell_failure import SpellFailure
@@ -35,6 +36,8 @@ from aog.ui.theme.constants import TIME as CYAN
 from aog.ui.tooltip import Line
 
 PURPLE = SOURCE_COLORS["magic"]
+UNIQUE_COLOR = (255, 144, 56)
+RANK_COLORS = {MAGIC: (112, 160, 255), AWAKENED: PURPLE, LEGENDARY: GOLD}
 KIND_LABELS = {
     "weapon": "Weapon (either hand)",
     "offhand": "Off-hand (either hand)",
@@ -86,9 +89,10 @@ class ItemDescriber:
     def _gear(self, world: World, key: str, item: ItemTemplate) -> list[Line]:
         parsed = ItemKey.parse(key)
         plus, element = parsed.plus, parsed.element or item.element
-        title_color = GOLD if item.unique else (CYAN if plus or element else WHITE)
+        fine = CYAN if plus or element else WHITE
+        title_color = UNIQUE_COLOR if item.unique else RANK_COLORS.get(item.rank, fine)
         ranged = item.is_launcher or item.is_ammo
-        kind = KIND_LABELS.get(item.kind, item.kind.title())
+        kind = f"{item.rank.title()} {KIND_LABELS.get(item.kind, item.kind.title())}".strip()
         lines: list[Line] = [
             (self._naming.name(world, key) + self._ranged.title_suffix(key, item), title_color),
             (self._ranged.kind_label(item) if ranged else kind, GREY),
@@ -165,10 +169,12 @@ class ItemDescriber:
         if item.regen:
             pace = "much faster" if item.regen > 1 else "faster"
             lines.append((f"Regeneration: heal {pace}, up to half health", STAT_GAIN))
+        if item.mods:
+            lines.append((f"{item.desc}.", PURPLE))
         if item.desc and (item.is_launcher or item.is_ammo):
             lines.append((item.desc, GREY))
         if item.unique:
-            lines.append(("Unique", GOLD))
+            lines.append(("Unique", UNIQUE_COLOR))
         elif item.rare:
             lines.append(("Rare", PURPLE))
         return lines

@@ -41,6 +41,9 @@ TEXTS: dict[str, str] = {
     "flowing_water": "The first attack each turn turns back on your enemies.",
     "keen_moment": "Your next hit is a crit.",
     "stone_stance": f"You take {GUARD_BUFFS['stone_stance']}% less damage until you act.",
+    "vengeful": "Your next blow or shot hits harder.",
+    "slippery": "Your next step takes no time.",
+    "dug_in": "The next melee hit hurts less.",
     "hidden": "Enemies can't notice you. It ends when you hit something.",
     "brace": f"You take {GUARD_BUFFS['brace']}% less damage.",
     "brace_firm": (

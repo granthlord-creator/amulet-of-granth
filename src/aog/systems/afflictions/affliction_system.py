@@ -25,7 +25,9 @@ from aog.systems.afflictions.poison_rules import PoisonRules
 from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.crafts.constants import BLADE_POISON
 from aog.systems.death_system import DeathSystem
+from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.guard_rules import GuardRules
+from aog.systems.trinkets.guard_traits import GuardTraits
 
 POWER = 0
 TURNS = 1
@@ -41,7 +43,8 @@ CHILL_KEYS = frozenset({"slowed", "frozen", "sloth"})
 
 
 class AfflictionSystem:
-    def __init__(self, death: DeathSystem) -> None:
+    def __init__(self, death: DeathSystem, stats: StatsSystem) -> None:
+        self._stats = stats
         self._death = death
 
     @staticmethod
@@ -112,6 +115,8 @@ class AfflictionSystem:
         if not target.alive or amount <= 0:
             return 0
         if target.is_player:
+            worn = self._stats.derive(target)
+            amount = GuardTraits.soften(world, target, amount, worn, melee=False)
             amount = GuardRules.soften(world, target, amount)
         target.health.hp -= amount
         events.append(AttackHitEvent(attacker.eid, target.eid, amount, False, amount))

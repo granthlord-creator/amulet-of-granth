@@ -943,7 +943,7 @@ The last five never appear on floors 1 to 4.
 Tier 3 and two-school spells are meant for later branches. Until then they stay just above never.
 
 - **Fixed find:** Chronomancer's Hourglass on floor 8.
-- **Gear chance:** weapons, shields and armour follow the material table in section 16. Everything else is weighted by rarity x (1 + the item's first floor).
+- **Gear chance:** weapons, shields and armour follow the material table in section 16. Of the rest, 70% are rings, amulets, capes and belts. Ammunition and the Ashen Tome are weighted by rarity x (1 + the item's first floor).
 
 **Level styles:** more than half of all floors are mosaics of several regions: caves, chambers, pillar halls, ruins, cells, rings and small maze courts. The rest use a classic layout with 2 to 4 patches of other terrain. Every floor also gets 2 to 5 extra links, so there is usually more than one way round.
 
@@ -986,7 +986,11 @@ Weapons, shields and most armour are a **base** in a **material**, such as Iron 
 | T5 | Elven | Elven | Elven | Elven | Weapons swing 10% faster, heavy pieces cost half the Stealth |
 | T6 | Void, Heavenly or Demonic | the same | the same | the same | Equally strong for now |
 
-The Dungeon only holds T1 to T3. The others wait for deeper branches.
+The Dungeon and the Crypts are made for T1 to T3. Anything better than a floor's own materials is almost impossible, but never quite. These chances stay the same on every floor:
+
+| A better tier than the floor's own | T2 | T3 | T4 | T5 | T6 |
+|---|---|---|---|---|---|
+| Chance per piece | 0.3% | 0.05% | 0.02% | 0.008% | 0.002% |
 
 | Floors | T1 | T2 | T3 |
 |---|---|---|---|
@@ -999,7 +1003,7 @@ The Dungeon only holds T1 to T3. The others wait for deeper branches.
 | 13 | – | 86% | 14% |
 | 14 | – | 80% | 20% |
 
-- 65% of the gear you find has a material. The rest is jewellery, belts, capes, tomes for the off hand and ammunition.
+- 65% of the gear you find has a material. The rest is rings, amulets, belts, capes, tomes for the off hand and ammunition.
 - 1 in 10 melee weapons has an element, such as Fiery Iron Sword.
 - Every class starts with T1 gear.
 
@@ -1049,48 +1053,55 @@ Robes, cowls, wraps and sandals are cloth. Jerkins, hoods, gloves and boots are 
 
 An off-hand item from floor 4: +2 elemental damage and +3 Intelligence. It stays until Orbs exist.
 
-### Belts
+### Rings, amulets, capes and belts
 
-| Item | From floor | Stats |
+They are never plain and have no fixed names. Each one rolls a rank, and its tier follows the material table above.
+
+| Rank | Colour | What it gives | Dungeon | Crypts |
+|---|---|---|---|---|
+| Magic | Blue | 1 resistance and 1 stat | 76% | 71% |
+| Awakened | Purple | 1 trait and 1 stat | 23% | 27% |
+| Legendary | Gold | 4 random stats (5 from T5) and a random name | 1% | 2% |
+
+| Slot | Share of all gear | Possible stats |
 |---|---|---|
-| Rope Belt | 1 | +1 Vit |
-| Studded Belt | 3 | +1 Defense, +1 Str |
-| Wolfhide Belt | 5 | +1 Spd, +1 Dex, 15% Frost resistance |
-| Girdle of Might | 6 | +3 Str, +1 Vit |
+| Ring | 10% | Strength, Dexterity, Intelligence, Vitality, crit |
+| Cape | 6% | Dexterity, Intelligence, Stealth, Defense |
+| Belt | 5% | Strength, Vitality, health, Defense |
+| Amulet | 3% | Strength, Dexterity, Intelligence, Vitality, health, mana |
 
-### Capes
+| Size | T1 | T2 | T3 | T4 | T5 | T6 |
+|---|---|---|---|---|---|---|
+| Magic resistance | 8% | 12% | 16% | 20% | 24% | 30% |
+| Attribute | 1 | 1-2 | 2-3 | 3-4 | 4-5 | 5-6 |
+| Health | 3 | 5 | 8 | 11 | 14 | 18 |
+| Mana | 4 | 7 | 10 | 14 | 18 | 23 |
+| Crit | 2% | 3% | 4% | 5% | 6% | 8% |
+| Stealth | 3 | 5 | 8 | 10 | 12 | 15 |
+| Defense | 1 | 1 | 2 | 2 | 3 | 3 |
+| Legendary resistance, each | 5-8% | 8-12% | 11-16% | 15-20% | 18-24% | 22-30% |
+| Legendary attribute | 1-2 | 2-3 | 2-4 | 3-5 | 4-6 | 5-8 |
 
-| Item | From floor | Stats |
+| Trait | Slot | Effect |
 |---|---|---|
-| Tattered Cloak | 1 | +1 Defense |
-| Traveler's Cape | 2 | +1 Dex, 10% Frost resistance |
-| Cloak of Thorns | 4 | +1 Defense, 2 thorns |
-| Ashen Mantle | 5 | +2 Defense, +2 Int, 15% Fire resistance |
-| Shroud of Smoke | 7 | +2 Dex, +1 Spd, +10 stealth |
+| Reckless | Ring | Deal 20% more damage, take 15% more |
+| Crowded | Ring | +8% damage for each enemy next to you |
+| Lonely | Ring | 15% less damage taken while only one enemy is in sight |
+| Vengeful | Ring | After you take a hit, your next blow or shot deals 30% more |
+| Guardian | Amulet | Once per floor, a hit worth over a third of your health is halved |
+| Mending | Amulet | You recover health twice as fast over time |
+| Overflowing | Amulet | A spell cast at full mana costs half. For a Blood Warlock: at full health |
+| Thirsty | Amulet | Your crits heal 3% of your max health |
+| Smoky | Cape | Once per floor, fog covers you when an enemy sees you below a third of your health |
+| Fading | Cape | Suspicion fades twice as fast |
+| Slippery | Cape | After you dodge, your next step is free |
+| Windswept | Cape | 1 in 4 arrows that would hit you misses |
+| Thrifty | Belt | 1 in 5 potions isn't used up |
+| Cleansing | Belt | Every potion also cures poison and bleeding |
+| Fortifying | Belt | Drinking a potion shields you for 10% of your max health, for 10 turns |
+| Braced | Belt | After you wait a turn, the next melee hit deals 30% less |
 
-### Amulets
-
-| Item | From floor | Stats |
-|---|---|---|
-| Bone Charm | 1 | +1 Vit, 10% Venom resistance |
-| Amulet of Focus | 3 | +2 Int, +1 Dex |
-| Amulet of Vampirism | 6 | 3% lifesteal |
-| Chronomancer's Hourglass | 8 | +2 Int, +2 Sand, unique |
-| Troll Heart | 8 | +2 Vit, +2 regeneration, 15% Venom resistance |
-
-### Rings
-
-| Item | From floor | Stats |
-|---|---|---|
-| Copper Ring | 1 | +1 Str |
-| Ring of Vigor | 2 | +2 Vit |
-| Ring of Thorns | 3 | 2 thorns |
-| Ring of Embers | 4 | +1 elemental, +2 Int |
-| Ring of Regeneration | 4 | +1 regeneration |
-| Ring of Shadows | 5 | +3 Dex, +8 stealth |
-| Ring of Haste | 6 | +1 Spd, 15% Lightning resistance |
-| Band of the Bear | 7 | +3 Vit, +1 Str |
-| Ring of Borrowed Time | 7 | +1 Sand |
+Wearing the same trait twice does nothing extra. The old named pieces no longer drop and return later as uniques. The Chronomancer's Hourglass on floor 8 (+2 Int, +2 Sand) is the first of them.
 
 ### Bows and crossbows (wood, shot damage)
 

@@ -32,7 +32,9 @@ def cast(kit, race: str, spell: str, perks: tuple[str, ...] = (), caster: str = 
     px, py = player.position.point
     monster = kit.place(world, caster, (px + 3, py))
     combat = kit.rules.combat
-    harm = SpellHarm(combat, AfflictionSystem(combat._death), kit.rules.stats, kit.rules.fov)
+    stats = kit.rules.stats
+    afflictions = AfflictionSystem(combat._death, stats)
+    harm = SpellHarm(combat, afflictions, stats, kit.rules.fov)
     here, template = (px, py), kit.content.spells[spell]
     ctx = SpellContext(world, monster, template, 100, [], monster.position.point, here)
     before = player.health.hp

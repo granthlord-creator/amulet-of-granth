@@ -317,7 +317,7 @@ A trait is one special effect on an Awakened item. It changes **what you do**, w
 - **Traits don't grow with material.** A Springing pair of Hide Boots stays worth a thought next to plain Steel Greaves.
 - **Monsters use the traits of the gear they wear**, where that makes sense.
 
-Rings and amulets are never plain.
+**Decided and built:** rings, amulets, capes and belts are never plain and have no fixed names. A Magic or Awakened one also rolls one stat. The old named pieces come back later as uniques. The numbers and the new traits Vengeful, Overflowing, Thirsty, Slippery, Windswept, Fortifying and Braced are in [GAME_GUIDE.md](GAME_GUIDE.md), section 16.
 
 ### General traits
 

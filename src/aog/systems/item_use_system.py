@@ -23,15 +23,21 @@ from aog.ecs.world import World
 from aog.events.item_used_event import ItemUsedEvent
 from aog.systems.item_effects.item_effect_registry import ItemEffectRegistry
 from aog.systems.traits.consumable_rules import ConsumableRules
+from aog.systems.trinkets.potion_traits import PotionTraits
 
 
 class ItemUseSystem(BaseSystem):
     def __init__(
-        self, content: ContentRegistry, effects: ItemEffectRegistry, rules: ConsumableRules
+        self,
+        content: ContentRegistry,
+        effects: ItemEffectRegistry,
+        rules: ConsumableRules,
+        potions: PotionTraits,
     ) -> None:
         super().__init__(content)
         self._effects = effects
         self._rules = rules
+        self._potions = potions
 
     def use(
         self,
@@ -58,9 +64,13 @@ class ItemUseSystem(BaseSystem):
             return False
         item = self._content.item(key)
         was_known = world.identification.knows(key) or item.kind == "tome"
-        inventory.cells[bag_index] = None
+        drinking = item.kind == "potion"
+        if not (drinking and self._potions.is_saved(world, player)):
+            inventory.cells[bag_index] = None
+        if drinking:
+            self._potions.before(player)
         world.identification.learn(key)
-        verb = "drink" if item.kind == "potion" else "read"
+        verb = "drink" if drinking else "read"
         world.log(
             f"You {verb} the {item.name}." if was_known else f"You {verb} it. It was a {item.name}!"
         )
@@ -68,5 +78,7 @@ class ItemUseSystem(BaseSystem):
         effect_key = self._rules.effect_key(world, player, key)
         if not self._rules.is_blocked(world, player, effect_key):
             self._effects.get(effect_key).apply(world, player, target, events)
+        if drinking:
+            self._potions.after(player, events)
         self._rules.after_use(world, player, key)
         return True

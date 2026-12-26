@@ -6,8 +6,8 @@
     "level_ups": {"int": 9, "vit": 6},
     "gear": {
       "hand1": "iron_dagger", "armor": "linen_robe", "helmet": "linen_cowl",
-      "gloves": "ragged_wraps", "boots": "linen_sandals", "cape": "tattered_cloak",
-      "amulet": "bone_charm"
+      "gloves": "ragged_wraps", "boots": "linen_sandals", "cape": "cape@magic2.frost:12.int:1",
+      "amulet": "amulet@magic2.venom:12.vit:1"
     },
     "spells": ["blood_lance", "sanguine_siphon", "frost_bolt", "exsanguinate", "fireball"],
     "bag": ["potion_healing", "potion_healing", "scroll_blink", "scroll_teleport"]
@@ -20,7 +20,8 @@
     "gear": {
       "hand1": "steel_dagger+1", "hand2": "iron_dagger+1", "armor": "hardened_jerkin+1",
       "helmet": "hide_hood+1", "gloves": "hide_gloves+1", "boots": "hardened_boots",
-      "cape": "smoke_shroud", "belt": "wolf_belt", "ring1": "ring_of_shadows"
+      "cape": "cape@awakened3.slippery.stealth:8", "belt": "belt@awakened2.thrifty.vit:2",
+      "ring1": "ring@awakened3.vengeful.crit:4"
     },
     "spells": [],
     "bag": ["potion_healing", "potion_healing", "potion_haste", "scroll_blink", "scroll_fog"]
@@ -33,8 +34,10 @@
     "gear": {
       "hand1": "orichalcum_sword+2", "hand2": "steel_kite_shield+2", "armor": "steel_plate+2",
       "helmet": "steel_helm+2", "gloves": "steel_gauntlets+1", "boots": "steel_greaves+1",
-      "cape": "ashen_mantle+1", "belt": "girdle_of_might", "ring1": "band_of_the_bear",
-      "ring2": "ring_of_regen", "amulet": "troll_heart"
+      "cape": "cape@magic3.frost:16.defense:2+1", "belt": "belt@awakened3.fortifying.health:8",
+      "ring1": "ring@awakened3.crowded.str:3",
+      "ring2": "ring@magic3.frost:16.vit:3",
+      "amulet": "amulet@legendary3.Vrety.str:3.health:8.frost:14.venom:12"
     },
     "spare": {"hand1": "orichalcum_greatsword+1"},
     "spells": [],

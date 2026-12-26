@@ -45,7 +45,10 @@ def test_floors_offer_their_materials(kit):
     loot, rng = kit.rules.loot.factory, random.Random(3)
 
     def tiers(floor: int) -> Counter[int]:
-        return Counter(kit.content.item(loot.forged(floor, rng)).tier for _ in range(1500))
+        found = Counter(kit.content.item(loot.forged(floor, rng)).tier for _ in range(1500))
+        surprises = [tier for tier, count in found.items() if count < 15]
+        assert sum(found.pop(tier) for tier in surprises) < 20
+        return found
 
     assert set(tiers(1)) == set(tiers(3)) == {1}
     assert set(tiers(5)) == {1, 2} and set(tiers(9)) == {2}

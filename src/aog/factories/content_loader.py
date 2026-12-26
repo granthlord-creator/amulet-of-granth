@@ -31,11 +31,13 @@ from aog.content.light_template import LightTemplate
 from aog.content.monster_template import MonsterTemplate
 from aog.content.progression_rules import ProgressionRules
 from aog.content.special_spawns import SpecialSpawn, SpecialTable
+from aog.content.trinket_forge import TrinketForge
 from aog.content.vault_template import VaultTemplate
 from aog.factories.champion_content_loader import ChampionContentLoader
 from aog.factories.character_content_loader import CharacterContentLoader
 from aog.factories.gear_forge import GearForge
 from aog.factories.spell_content_loader import SpellContentLoader
+from aog.factories.trinket_loader import TrinketLoader
 
 logger = logging.getLogger(__name__)
 
@@ -86,6 +88,7 @@ class ContentLoader:
             },
             items=items,
             gear=gear,
+            trinkets=TrinketForge(TrinketLoader.catalog(self._read("trinkets.json"))),
             elements={
                 r["key"]: ElementTemplate(**_with_colors(r))
                 for r in self._read("elements.json")

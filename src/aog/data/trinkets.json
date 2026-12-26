@@ -1,0 +1,45 @@
+{
+  "kinds": [
+    {"kind": "ring", "name": "Ring", "style": "ring", "weight": 41, "stats": ["str", "dex", "int", "vit", "crit"]},
+    {"kind": "cape", "name": "Cape", "style": "cape", "weight": 23, "stats": ["dex", "int", "stealth", "defense"]},
+    {"kind": "belt", "name": "Belt", "style": "belt", "weight": 22, "stats": ["str", "vit", "health", "defense"]},
+    {"kind": "amulet", "name": "Amulet", "style": "amulet", "weight": 14, "stats": ["str", "dex", "int", "vit", "health", "mana"]}
+  ],
+  "rank_odds": {
+    "dungeon": {"magic": 76, "awakened": 23, "legendary": 1},
+    "crypts": {"magic": 71, "awakened": 27, "legendary": 2}
+  },
+  "attribute": [[1, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]],
+  "extras": {
+    "health": [3, 5, 8, 11, 14, 18],
+    "mana": [4, 7, 10, 14, 18, 23],
+    "crit": [2, 3, 4, 5, 6, 8],
+    "stealth": [3, 5, 8, 10, 12, 15],
+    "defense": [1, 1, 2, 2, 3, 3]
+  },
+  "resistance": [8, 12, 16, 20, 24, 30],
+  "legendary": {
+    "attribute": [[1, 2], [2, 3], [2, 4], [3, 5], [4, 6], [5, 8]],
+    "resistance": [[5, 8], [8, 12], [11, 16], [15, 20], [18, 24], [22, 30]],
+    "rolls": [4, 4, 4, 4, 5, 5],
+    "resistance_share": 0.45
+  },
+  "traits": [
+    {"key": "reckless", "name": "Reckless", "kind": "ring", "mods": {"reckless": 20, "reckless_harm": 15}, "text": "You deal 20% more damage, but take 15% more"},
+    {"key": "crowded", "name": "Crowded", "kind": "ring", "mods": {"crowded": 8}, "text": "+8% damage for each enemy next to you"},
+    {"key": "lonely", "name": "Lonely", "kind": "ring", "mods": {"lonely": 15}, "text": "You take 15% less damage while only one enemy is in sight"},
+    {"key": "vengeful", "name": "Vengeful", "kind": "ring", "mods": {"vengeful": 30}, "text": "After you take a hit, your next blow or shot deals 30% more"},
+    {"key": "guardian", "name": "Guardian", "kind": "amulet", "mods": {"guardian": 50}, "text": "Once per floor, a hit worth over a third of your health is halved"},
+    {"key": "mending", "name": "Mending", "kind": "amulet", "mods": {"mending": 1}, "text": "You recover health twice as fast over time"},
+    {"key": "overflowing", "name": "Overflowing", "kind": "amulet", "mods": {"overflowing": 50}, "text": "A spell cast at full mana costs half. If you cast with blood: at full health"},
+    {"key": "thirsty", "name": "Thirsty", "kind": "amulet", "mods": {"thirsty": 3}, "text": "Your crits heal 3% of your maximum health"},
+    {"key": "smoky", "name": "Smoky", "kind": "cape", "mods": {"smoky": 1}, "text": "Once per floor, fog covers you when an enemy sees you below a third of your health"},
+    {"key": "fading", "name": "Fading", "kind": "cape", "mods": {"fading": 100}, "text": "Suspicion fades twice as fast"},
+    {"key": "slippery", "name": "Slippery", "kind": "cape", "mods": {"slippery": 1}, "text": "After you dodge, your next step is free"},
+    {"key": "windswept", "name": "Windswept", "kind": "cape", "mods": {"windswept": 25}, "text": "1 in 4 arrows that would hit you misses"},
+    {"key": "thrifty", "name": "Thrifty", "kind": "belt", "mods": {"thrifty": 20}, "text": "1 in 5 potions isn't used up"},
+    {"key": "cleansing", "name": "Cleansing", "kind": "belt", "mods": {"cleansing": 1}, "text": "Every potion also cures poison and bleeding"},
+    {"key": "fortifying", "name": "Fortifying", "kind": "belt", "mods": {"fortifying": 10}, "text": "Drinking a potion shields you for 10% of your maximum health"},
+    {"key": "braced", "name": "Braced", "kind": "belt", "mods": {"braced": 30}, "text": "After you wait a turn, the next melee hit deals 30% less"}
+  ]
+}

@@ -94,7 +94,7 @@ class SpellbookView:
         if template.hp_cost:
             price, color = f"-{costs.blood_cost(player, template)}", LOSS
         else:
-            price, color = str(template.mana or ""), MANA_TEXT
+            price, color = str(costs.mana_cost(player, template) or ""), MANA_TEXT
         text.draw(screen, price, (row.rect.right - 4, y + 5), color, right=True)
 
     def _details(self, screen: pygame.Surface, hud: HudState, template: SpellTemplate) -> None:

@@ -74,6 +74,8 @@ class ItemTemplate:
     fists: int = 0
     mana: int = 0
     harmful: bool = False
+    rank: str = ""
+    mods: dict[str, int] = field(default_factory=dict)
 
     @property
     def consumable(self) -> bool:

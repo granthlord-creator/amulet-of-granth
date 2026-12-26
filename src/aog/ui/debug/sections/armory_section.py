@@ -18,6 +18,7 @@ from __future__ import annotations
 from aog.commands.debug.debug_equip_item_command import DebugEquipItemCommand
 from aog.commands.debug.debug_give_item_command import DebugGiveItemCommand
 from aog.content.item_template import ItemTemplate
+from aog.factories.trinket_samples import TrinketSamples
 from aog.ui.debug.debug_host_protocol import DebugHostProtocol
 from aog.ui.debug.imgui import ImguiContext, button, collapsing_header, label, selectable_list
 
@@ -25,10 +26,16 @@ ALL_KINDS = "*"
 
 
 class ArmorySection:
+    def __init__(self) -> None:
+        self._samples: dict[str, ItemTemplate] | None = None
+
     def draw(self, ctx: ImguiContext, host: DebugHostProtocol) -> None:
         if not collapsing_header(ctx, "Armory (weapons, ammo, gear)"):
             return
-        items = host.rules.content.items
+        content = host.rules.content
+        if self._samples is None:
+            self._samples = TrinketSamples.of(content.trinkets)
+        items = content.items | self._samples
         kinds = sorted({t.kind for t in items.values()})
         kind_entries = [(ALL_KINDS, "all kinds")] + [(k, k) for k in kinds]
         kind = selectable_list(ctx, "armory.kind", kind_entries, rows=5, filtered=False)

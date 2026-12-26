@@ -18,7 +18,6 @@ from __future__ import annotations
 from aog.commands.base_command import Record
 from aog.commands.debug.base_debug_command import BaseDebugCommand
 from aog.core.base_event import BaseEvent
-from aog.core.item_key import ItemKey
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.inventory_changed_event import InventoryChangedEvent
@@ -37,7 +36,7 @@ class DebugEquipItemCommand(BaseDebugCommand):
     def _cheat(self, world: World, rules: GameRules, events: list[BaseEvent]) -> bool:
         player = world.player
         content = rules.content
-        if ItemKey.base_of(self.key) not in content.items or player.equipment is None:
+        if not content.has_item(self.key) or player.equipment is None:
             return False
         slots = content.item(self.key).slots
         slot = self.slot or (slots[0] if slots else "")

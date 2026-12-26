@@ -30,7 +30,7 @@ class FloorSpec:
     biome: str
     size: int
     monsters: tuple[WeightedKey, ...]
-    gear_tiers: tuple[int, ...] = (100,)
+    gear_tiers: tuple[float, ...] = (100,)
     layout: str = ""
     boss: str = ""
     guards: tuple[str, ...] = ()

@@ -90,6 +90,9 @@ BUFFS: dict[str, BuffSpec] = {
     "flowing_water": BuffSpec("Flowing like water", 3),
     "keen_moment": BuffSpec("Seeing an opening", 1),
     "stone_stance": BuffSpec("Still as stone", 1),
+    "vengeful": BuffSpec("Out for revenge", 1),
+    "slippery": BuffSpec("Slipping away", 1),
+    "dug_in": BuffSpec("Dug in", 1),
     "stone_ward": BuffSpec("Stone-warded", 15),
     "earthen_might": BuffSpec("Earth-strong", 15),
     "mountain_heart": BuffSpec("Mountain-hearted", 20),
@@ -104,7 +107,16 @@ BUFFS: dict[str, BuffSpec] = {
 }
 # These wait for their moment instead of running out.
 WAITING_BUFFS: frozenset[str] = frozenset(
-    {"poisoned_blade", "free_move", "opening_blow", "keen_moment", "stone_stance"}
+    {
+        "poisoned_blade",
+        "free_move",
+        "opening_blow",
+        "keen_moment",
+        "stone_stance",
+        "vengeful",
+        "slippery",
+        "dug_in",
+    }
 )
 BUFF_BONUSES: dict[str, BuffBonus] = {
     "stone_ward": BuffBonus(defense=15),

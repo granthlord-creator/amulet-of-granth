@@ -22,6 +22,7 @@ from dataclasses import dataclass
 from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.ecs.entity import Entity
+from aog.ecs.world import World
 from aog.systems.constants import (
     BACKSTAB_CRIT_MULT,
     HEX_DAMAGE_PCT,
@@ -29,6 +30,8 @@ from aog.systems.constants import (
     RAMPAGE_FURY,
 )
 from aog.systems.derived_stats import DerivedStats
+from aog.systems.trinkets.attack_traits import AttackTraits
+from aog.systems.trinkets.constants import VENGEFUL
 
 HOLY_TAGS = frozenset({"undead", "cultist"})
 
@@ -49,10 +52,11 @@ class OutgoingDamageRules:
         self._content = content
 
     def boost(
-        self, player: Entity, target: Entity, stats: DerivedStats, max_hp: int, weapon: bool
+        self, world: World, player: Entity, target: Entity, stats: DerivedStats, weapon: bool
     ) -> DamageBoost:
-        mods, notes = stats.mods, []
+        mods, notes, max_hp = stats.mods, [], stats.max_hp
         factor = max(0.0, 1 + stats.damage_pct / 100)
+        factor *= AttackTraits.factor(world, player, stats, weapon)
         if mods.has(mk.FURY) and max_hp > 0:
             missing = max(0, max_hp - player.health.hp) * 100 // max_hp
             fury = mods.get(mk.FURY) * (RAMPAGE_FURY if "rampage" in player.status.buffs else 1)
@@ -88,5 +92,5 @@ class OutgoingDamageRules:
     @staticmethod
     def spend(player: Entity) -> None:
         """Use up everything that only helps the next hit of a weapon."""
-        for key in ("ambush", "hidden", "keen_moment", "opening_blow"):
+        for key in ("ambush", "hidden", "keen_moment", "opening_blow", VENGEFUL):
             player.status.buffs.pop(key, None)
