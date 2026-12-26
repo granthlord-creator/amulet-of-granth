@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module runs the arena exactly like a real run while a second window shows the tools.
     Input from the tool window goes to the immediate-mode panel and never reaches the game.
-    Debug runs are never saved, and leaving the arena closes the tool window.
+    Debug runs are never saved, and a visit starts with the tool window closed.
 
 Description:
     DebugPlayingState subclasses PlayingState and overrides save and finish so no save job runs.
@@ -50,6 +50,7 @@ class DebugPlayingState(PlayingState):
         states: StateFactoryProtocol,
         timeline: Timeline,
         window_factory: WindowFactory | None = None,
+        tools: bool = True,
     ) -> None:
         super().__init__(services, machine, states, timeline)
         self.debug = DebugController(self.controller)
@@ -57,9 +58,11 @@ class DebugPlayingState(PlayingState):
         self.panel = DebugPanel()
         self._window_factory: WindowFactory = window_factory or DebugWindow.open
         self.window: DebugWindowProtocol | None = None
+        self._tools = tools
 
     def enter(self) -> None:
-        self.open_window()
+        if self._tools:
+            self.open_window()
 
     def leave(self) -> None:
         super().leave()

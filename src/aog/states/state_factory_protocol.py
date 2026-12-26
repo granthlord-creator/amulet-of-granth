@@ -18,6 +18,7 @@ from __future__ import annotations
 from typing import Protocol
 
 from aog.content.character_choice import CharacterChoice
+from aog.content.ready_hero import ReadyHero
 from aog.states.base_game_state import BaseGameState
 from aog.timeline.timeline import Timeline
 
@@ -37,4 +38,8 @@ class StateFactoryProtocol(Protocol):
 
     def debug_loading(self, choice: CharacterChoice) -> BaseGameState: ...
 
-    def debug_playing(self, timeline: Timeline) -> BaseGameState: ...
+    def debug_playing(self, timeline: Timeline, tools: bool = True) -> BaseGameState: ...
+
+    def crypt_heroes(self) -> BaseGameState: ...
+
+    def crypt_loading(self, hero: ReadyHero) -> BaseGameState: ...

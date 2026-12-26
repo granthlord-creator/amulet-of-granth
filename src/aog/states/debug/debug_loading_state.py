@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     DebugLoadingState submits a BuildArenaJob to the TaskRunner and polls its handle each frame.
-    The arena seed is fixed, so every debug session starts from the same room.
+    Subclasses replace the job, the text and the way the finished run is opened.
     Screens are created through the StateFactoryProtocol, the Abstract Factory of the game.
 """
 
@@ -34,6 +34,8 @@ LOADING_CYCLE = 2.0
 
 
 class DebugLoadingState(BaseGameState):
+    message = "Raising the arena..."
+
     def __init__(
         self,
         services: AppServices,
@@ -50,8 +52,14 @@ class DebugLoadingState(BaseGameState):
         self._clock = 0.0
 
     def enter(self) -> None:
+        self._job = self._submit()
+
+    def _submit(self) -> TaskHandle[Timeline]:
         factory = ArenaTimelineFactory(self._services.assets.rules)
-        self._job = self._services.runner.submit(BuildArenaJob(factory, ARENA_SEED, self._choice))
+        return self._services.runner.submit(BuildArenaJob(factory, ARENA_SEED, self._choice))
+
+    def _open(self, timeline: Timeline) -> None:
+        self._machine.change(self._states.debug_playing(timeline))
 
     def handle_event(self, event: pygame.event.Event) -> None:
         if event.type == pygame.QUIT:
@@ -63,10 +71,10 @@ class DebugLoadingState(BaseGameState):
             return
         timeline = self._job.result()
         self._job = None
-        self._machine.change(self._states.debug_playing(timeline))
+        self._open(timeline)
 
     def draw(self, screen: pygame.Surface) -> None:
         theme = self._services.theme
         theme.backdrop.draw(screen, self._clock)
         self._hourglass.draw(screen, (SCREEN_WIDTH // 2, 320), self._clock, LOADING_CYCLE)
-        theme.headings.draw(screen, "Raising the arena...", SCREEN_WIDTH // 2, 490, 34)
+        theme.headings.draw(screen, self.message, SCREEN_WIDTH // 2, 490, 34)

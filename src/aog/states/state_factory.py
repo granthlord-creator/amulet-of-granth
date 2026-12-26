@@ -17,9 +17,12 @@ from __future__ import annotations
 
 from aog.app.app_services import AppServices
 from aog.content.character_choice import CharacterChoice
+from aog.content.ready_hero import ReadyHero
 from aog.states.base_game_state import BaseGameState
 from aog.states.boot_state import BootState
 from aog.states.character_select_state import CharacterSelectState
+from aog.states.debug.crypt_hero_state import CryptHeroState
+from aog.states.debug.crypt_loading_state import CryptLoadingState
 from aog.states.debug.debug_character_select_state import DebugCharacterSelectState
 from aog.states.debug.debug_loading_state import DebugLoadingState
 from aog.states.debug.debug_playing_state import DebugPlayingState
@@ -59,5 +62,11 @@ class StateFactory:
     def debug_loading(self, choice: CharacterChoice) -> BaseGameState:
         return DebugLoadingState(self._services, self._machine, self, choice)
 
-    def debug_playing(self, timeline: Timeline) -> BaseGameState:
-        return DebugPlayingState(self._services, self._machine, self, timeline)
+    def debug_playing(self, timeline: Timeline, tools: bool = True) -> BaseGameState:
+        return DebugPlayingState(self._services, self._machine, self, timeline, tools=tools)
+
+    def crypt_heroes(self) -> BaseGameState:
+        return CryptHeroState(self._services, self._machine, self)
+
+    def crypt_loading(self, hero: ReadyHero) -> BaseGameState:
+        return CryptLoadingState(self._services, self._machine, self, hero)

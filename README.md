@@ -114,6 +114,8 @@ python main.py --seed 42  # new run with a fixed map
 SDL_VIDEODRIVER=dummy python -m pytest -q
 ```
 
+**Explore the Crypts** in the title menu starts right after Grumhold with one of three ready-made heroes. They live in `src/aog/data/crypt_heroes.json`. Such a visit is never saved, and F12 opens the debug tools.
+
 ### Layout
 
 All code lives in the `aog` package under `src/`; `main.py` only reads the command line and starts `GameApp`. Every module is small, has one main class and starts with a fixed header (classes, purpose, description).

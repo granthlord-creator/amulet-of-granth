@@ -36,8 +36,8 @@ GAME_NAME = "The Amulet of Granth"
 SUBTITLE = "Rewind fate. Peek at doom. Die for real."
 CENTER_X = SCREEN_WIDTH // 2
 CONTINUE, NEW_GAME, DEBUG_ARENA = "Continue", "New game", "Debug arena"
-SETTINGS, QUIT = "Settings", "Quit"
-MENU = (NEW_GAME, SETTINGS, DEBUG_ARENA, QUIT)
+CRYPTS, SETTINGS, QUIT = "Explore the Crypts", "Settings", "Quit"
+MENU = (NEW_GAME, CRYPTS, SETTINGS, DEBUG_ARENA, QUIT)
 
 
 class TitleState(BaseGameState):
@@ -76,6 +76,8 @@ class TitleState(BaseGameState):
             self._machine.change(self._states.load_game())
         elif option == NEW_GAME:
             self._machine.change(self._states.character_select(None))
+        elif option == CRYPTS:
+            self._machine.change(self._states.crypt_heroes())
         elif option == SETTINGS:
             self.settings_open = True
         elif option == DEBUG_ARENA:
@@ -93,10 +95,10 @@ class TitleState(BaseGameState):
     def draw(self, screen: pygame.Surface) -> None:
         theme, clock = self._services.theme, self._clock
         theme.backdrop.draw(screen, clock)
-        self._hourglass.draw(screen, (CENTER_X, 322), clock, SAND_CYCLE)
+        self._hourglass.draw(screen, (CENTER_X, 306), clock, SAND_CYCLE)
         bob = round(math.sin(clock * 1.5) * 2) * 2
         theme.headings.draw(screen, GAME_NAME, CENTER_X, 50 + bob, 96)
         theme.text.draw(screen, SUBTITLE, (CENTER_X, 150), MUTED, 26, center=True)
-        self.menu.draw(screen, CENTER_X, 474, clock)
+        self.menu.draw(screen, CENTER_X, 440, clock)
         if self.settings_open:
             self.settings.draw(screen)
