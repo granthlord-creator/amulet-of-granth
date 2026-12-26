@@ -311,9 +311,18 @@ class PlayingState(BaseGameState):
         record = self._services.assets.serializer.to_record(self.session.timeline)
         return self._services.runner.submit(SaveGameJob(self._services.saves, record))
 
-    def finish(self, outcome: PlayOutcome) -> None:
+    def suspend(self) -> None:
+        """Store what closing the window would store, but keep playing."""
+        if self._leaving is None:
+            self._store(PlayOutcome.QUIT)
+
+    def _store(self, outcome: PlayOutcome) -> TaskHandle[bool]:
+        """Save a living run and delete one that is over."""
         keep = outcome is not PlayOutcome.FINISHED and self.session.world.player.alive
-        job = self.save() if keep else self._services.runner.submit(self._delete_job())
+        return self.save() if keep else self._services.runner.submit(self._delete_job())
+
+    def finish(self, outcome: PlayOutcome) -> None:
+        job = self._store(outcome)
         if outcome is PlayOutcome.QUIT:
             self._machine.quit()
         else:

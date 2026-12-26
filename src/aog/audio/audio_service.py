@@ -37,6 +37,7 @@ from aog.audio.jobs.render_music_job import RenderedTrack, RenderMusicJob
 from aog.audio.jobs.render_sound_bank_job import RenderedSounds, RenderSoundBankJob
 from aog.audio.music_track import MusicTrack
 from aog.audio.pcm_converter import PcmConverter
+from aog.audio.recorded_music import RecordedMusic
 from aog.audio.recorded_sounds import RecordedSounds
 from aog.audio.render_queue import AudioRenderQueue
 from aog.audio.sound_bank import SoundBank
@@ -53,8 +54,11 @@ class AudioService:
         self._bank: SoundBank[pygame.mixer.Sound] = SoundBank(rng)
         self._music: dict[MusicTrack, pygame.mixer.Sound] = {}
         self._recordings = RecordedSounds()
+        self._recorded_music = RecordedMusic()
         self._renders = AudioRenderQueue(
-            runner, self._sound_jobs(self._recordings.cues), self._music_jobs()
+            runner,
+            self._sound_jobs(self._recordings.cues),
+            self._music_jobs(self._recorded_music.tracks),
         )
         self._channels = [pygame.mixer.Channel(i) for i in range(MUSIC_CHANNELS)]
         self._active = 0
@@ -67,15 +71,13 @@ class AudioService:
     @staticmethod
     def _sound_jobs(recorded: frozenset[SoundCue]) -> list[BaseJob[Any]]:
         """Menu clicks come first, because the title screen needs them at once."""
+        interface = [cue for cue in INTERFACE_CUES if cue not in recorded]
         others = [cue for cue in SoundCue if cue not in recorded.union(INTERFACE_CUES)]
-        return [
-            RenderSoundBankJob(AUDIO_SEED, INTERFACE_CUES),
-            RenderSoundBankJob(AUDIO_SEED, others),
-        ]
+        return [RenderSoundBankJob(AUDIO_SEED, cues) for cues in (interface, others) if cues]
 
     @staticmethod
-    def _music_jobs() -> list[BaseJob[Any]]:
-        return [RenderMusicJob(track, AUDIO_SEED) for track in MusicTrack]
+    def _music_jobs(recorded: frozenset[MusicTrack]) -> list[BaseJob[Any]]:
+        return [RenderMusicJob(track, AUDIO_SEED) for track in MusicTrack if track not in recorded]
 
     def play(self, cue: SoundCue, volume: float = 1.0, pan: float = 0.0) -> None:
         cooldown = CUE_COOLDOWNS.get(cue, CUE_COOLDOWN)
@@ -105,7 +107,11 @@ class AudioService:
     def play_music(self, track: MusicTrack | None) -> None:
         self._wanted = track
         if track is not None and track not in self._music:
-            self._renders.prioritize(RenderMusicJob.key_of(track))
+            recording = self._recorded_music.load(track)
+            if recording is not None:
+                self._music[track] = recording
+            else:
+                self._renders.prioritize(RenderMusicJob.key_of(track))
         self._sync_music()
 
     def update(self, dt: float) -> None:

@@ -33,8 +33,8 @@ logger = logging.getLogger(__name__)
 
 class AudioServiceFactory:
     @staticmethod
-    def configure_mixer() -> None:
-        pygame.mixer.pre_init(SAMPLE_RATE, -16, 2, MIXER_BUFFER)
+    def configure_mixer(buffer: int = MIXER_BUFFER) -> None:
+        pygame.mixer.pre_init(SAMPLE_RATE, -16, 2, buffer)
 
     @staticmethod
     def create(runner: TaskRunner, enabled: bool) -> AudioProtocol:

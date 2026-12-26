@@ -15,6 +15,16 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 > Want to try a version that's still being worked on? Open the **Actions** tab, click the newest run, scroll down to **Artifacts**, and download **AmuletOfGranth-Windows**.
 
+### Play in your browser
+
+The web version is the same game in the same Python code: [Pyodide](https://pyodide.org) runs Python inside the page. It needs a computer with a keyboard, and [Python](https://www.python.org/downloads/) to start it.
+
+1. Unzip **AmuletOfGranth-Web.zip** (see [Builds](#builds) for how to make it).
+2. Double-click **play.py**, or run `python play.py` in that folder.
+3. Your browser opens the game. Keep the small window open while you play.
+
+Your run is saved in the browser every few seconds and when you close the tab. Another browser, or clearing the browser's data, means another set of saves. The Debug Arena opens without its tool window, because a page can't open a second one.
+
 ### Controls
 
 | Do this | Keys | Mouse |
@@ -142,7 +152,8 @@ All code lives in the `aog` package under `src/`; `main.py` only reads the comma
 | `src/aog/ui/` | HUD, hotbar, tooltips, menus, and the character sheet and bag screen. `ui/theme/` holds the hourglass look: colours, frames, clocks and icons. |
 | `src/aog/input/` | Key bindings. |
 | `src/aog/states/` | Screens: boot, title, character select, loading and playing. |
-| `src/aog/app/` | Window, main loop and service wiring. |
+| `src/aog/app/` | Window, main loop and service wiring. `WebGameApp` runs the loop in a browser. |
+| `web/` | The web version: its build script and its page. |
 | `tests/` | Mirrors `src/aog/`. |
 
 ### How time manipulation works
@@ -157,4 +168,14 @@ The tests check these guarantees: replay equals the original, rewind restores th
 
 ### Builds
 
-`.github/workflows/build.yml` runs the tests, packages the game with PyInstaller for Windows, and smoke-tests the build. Pushes to `main` publish the zip on the `latest` release. Pushing a version tag such as `v0.1` publishes it as its own release, "AoG Version 0.1".
+**Web.** This makes `build/web` and `build/AmuletOfGranth-Web.zip`:
+
+```bash
+pip install -r requirements.txt -r web/requirements.txt
+python web/build.py --zip
+python build/web/play.py
+```
+
+The folder is a plain static site, so it also works on GitHub Pages, itch.io (choose "This file will be played in the browser") or any web host. `web/page/` holds the page itself. The first build downloads Python for the browser and renders the music, which a browser would need minutes for.
+
+**Windows.** `.github/workflows/build.yml` runs the tests, packages the game with PyInstaller for Windows, and smoke-tests the build. Pushes to `main` publish the zip on the `latest` release. Pushing a version tag such as `v0.1` publishes it as its own release, "AoG Version 0.1".

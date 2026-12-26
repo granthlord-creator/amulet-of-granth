@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     BaseGameState is the abstract State in the State pattern.
-    The enter and leave hooks run when the machine switches screens.
+    The enter and leave hooks run on screen changes, and suspend before the game may vanish.
     All methods run on the main thread, which owns the window and input.
 """
 
@@ -26,6 +26,9 @@ class BaseGameState(ABC):
 
     def leave(self) -> None:
         """Called once when another state replaces this one."""
+
+    def suspend(self) -> None:
+        """Called when the game may vanish without a goodbye, such as a hidden browser tab."""
 
     @abstractmethod
     def handle_event(self, event: pygame.event.Event) -> None:
