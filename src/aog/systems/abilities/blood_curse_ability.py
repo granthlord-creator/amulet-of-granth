@@ -35,7 +35,7 @@ class BloodCurseAbility(BaseTargetedAbility):
     key = "blood_curse"
     display_name = "Blood Curse"
     summary = "Up to 3 enemies share their pain."
-    cooldown = 2
+    cooldown = 3
     hp_cost_pct = 5
     description = (
         "Blood Curse: an enemy bleeds for 8 turns, and up to 3 cursed enemies share half of the "

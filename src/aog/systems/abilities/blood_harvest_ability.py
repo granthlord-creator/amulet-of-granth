@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module is the payoff of a Blood Warlock's debt.
-    Every cursed enemy takes damage that grows with the health the hero has paid.
+    Every cursed enemy takes damage that grows with their number and the health the hero paid.
     Enemies that die from it pay that health back, so risk turns into relief.
 
 Description:
@@ -22,7 +22,7 @@ from aog.ecs.world import World
 from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.blood_debt import BloodDebt
-from aog.systems.crafts.constants import BLOOD_CURSE, HARVEST_POWER
+from aog.systems.crafts.constants import BLOOD_CURSE, HARVEST_POWERS
 from aog.systems.crafts.curse_rules import CurseRules
 from aog.systems.stats_system import StatsSystem
 
@@ -31,10 +31,10 @@ class BloodHarvestAbility(BaseAbility):
     key = "blood_harvest"
     display_name = "Blood Harvest"
     summary = "End all curses in one burst of blood."
-    cooldown = 12
+    cooldown = 8
     description = (
-        "Blood Harvest: end all curses; each cursed enemy takes a heavy hit "
-        "plus all the health you owe"
+        "Blood Harvest: end all curses; each cursed enemy takes a hit plus all the health "
+        "you owe. The more enemies are cursed, the harder it hits"
     )
     glyph = "HA"
     icon_color = (235, 60, 60)
@@ -43,11 +43,14 @@ class BloodHarvestAbility(BaseAbility):
         self._combat = combat
         self._stats = stats
 
-    def _power(self, player: Entity) -> int:
-        return self._stats.ability_damage(player, HARVEST_POWER) + BloodDebt.owed(player)
+    def _power(self, player: Entity, cursed: int) -> int:
+        """Damage to each cursed enemy, which grows with how many there are."""
+        base = HARVEST_POWERS[min(cursed, len(HARVEST_POWERS)) - 1]
+        return self._stats.ability_damage(player, base) + BloodDebt.owed(player)
 
     def note(self, player: Entity) -> str:
-        return f"Hits for {self._power(player)} right now."
+        one, two, three = (self._power(player, count) for count in (1, 2, 3))
+        return f"Hits each for {one}, {two} or {three} with 1, 2 or 3 cursed."
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         return None if CurseRules.cursed(world) else "Nobody is cursed"
@@ -55,9 +58,10 @@ class BloodHarvestAbility(BaseAbility):
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None
     ) -> int:
-        power = self._power(player)
+        cursed = CurseRules.cursed(world)
+        power = self._power(player, len(cursed))
         world.log("You call the cursed blood home!")
-        for monster in CurseRules.cursed(world):
+        for monster in cursed:
             if monster.alive:
                 self._combat.spell_hit(world, player, monster, power, events, shared=False)
             monster.status.dots.pop(BLOOD_CURSE, None)

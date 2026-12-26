@@ -193,8 +193,8 @@ Kemal: a Warlock can **only** use health to power spells. This defines the class
 
 | Starts with | What it does | Cost | Recharge |
 |---|---|---|---|
-| **Blood Curse** (button 1) | Curses an enemy up to 7 tiles away for 8 turns, up to 3 at once. It bleeds for 3 a turn at level 1. Cursed enemies share pain: damage you deal to one hits the others for half. Bleeding and shared pain don't spread again | 5% health | 2 |
-| **Blood Harvest** (button 2) | Ends all curses. Each cursed enemy takes 9 damage at level 1 plus all the health you owe | Free | 12 |
+| **Blood Curse** (button 1) | Curses an enemy up to 7 tiles away for 8 turns, up to 3 at once. It bleeds for 1 a turn at level 1. Cursed enemies share pain: damage you deal to one hits the others for half. Bleeding and shared pain don't spread again | 5% health | 3 |
+| **Blood Harvest** (button 2) | Ends all curses. Each cursed enemy takes 7, 10 or 13 damage at level 1 with 1, 2 or 3 cursed, plus all the health you owe | Free | 8 |
 | **Blood Bolt** (spell) | *Since 2026-12-26 no class starts with a spell, so this one is not handed out any more.* A plain shot, power 8, as today. *Proposal:* 4% health instead of 8%, and only Warlocks have it | 4% health | 1 |
 
 - Damage grows with Intelligence.

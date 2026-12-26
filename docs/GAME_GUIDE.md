@@ -170,7 +170,7 @@ damage  = power x spell % / 100, then x boosts
 - Spells ignore Defense, never miss once they connect, and can't crit or backstab. All the other boosts apply.
 - They don't trigger lifesteal. Drain spells heal by their own percentage.
 - The same percentage raises damage over time, shields and healing from spells.
-- Ability power: Blood Bolt 8, Bomb 8 plus perks, Blood Harvest 9 plus the blood you owe.
+- Ability power: Blood Bolt 8, Bomb 8 plus perks, Blood Curse 1 each turn, Blood Harvest 5, 7 or 9 with 1, 2 or 3 cursed, plus the blood you owe.
 
 Example: Intelligence 10 at level 1 gives 150%, so Blood Bolt does 8 x 1.5 = **12**.
 
@@ -690,8 +690,8 @@ Humans recharge 20% faster, Kunai included.
 | Flowing Water | Monk | 15 | For 3 turns, the first attack against you each turn hits another enemy or flies back |
 | Bomb | Alchemist | 10 | Hit a 3x3 group up to 7 tiles away; choose a potion from your bag to mix in |
 | Distill | Alchemist | 5 | Turn two other potions into a Potion of Healing |
-| Blood Curse | Blood Warlock | 2 | An enemy bleeds for 8 turns, and up to 3 cursed enemies share half of the damage you deal to one. When one dies, it pays back health you spent. Costs 5% health |
-| Blood Harvest | Blood Warlock | 12 | End all curses; each cursed enemy takes a heavy hit plus all the health you owe |
+| Blood Curse | Blood Warlock | 3 | An enemy bleeds for 8 turns, and up to 3 cursed enemies share half of the damage you deal to one. When one dies, it pays back health you spent. Costs 5% health |
+| Blood Harvest | Blood Warlock | 8 | End all curses; each cursed enemy takes a hit plus all the health you owe. The more enemies are cursed, the harder it hits |
 
 ### How the class powers work
 
@@ -718,7 +718,7 @@ Humans recharge 20% faster, Kunai included.
 - **Blood magic (Blood Warlock):** you have no mana. A spell that costs mana for others costs you 0.7% health for each point. A price can never kill you.
 - **Blood owed:** health you spend is remembered for 10 turns (the dark part of your health bar). When a cursed enemy dies, it pays back up to 10% of your maximum health from that debt.
 - **Blood Curse:** a red drop marks cursed enemies. Up to 3 share half of the damage you deal to one of them.
-- **Blood Harvest:** hits every cursed enemy for power 9 plus all the blood you owe, then the curses end.
+- **Blood Harvest:** hits every cursed enemy for power 5, 7 or 9 with 1, 2 or 3 cursed, plus all the blood you owe, then the curses end.
 
 ## 14. Monsters
 

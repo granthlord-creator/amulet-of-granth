@@ -125,6 +125,32 @@ def test_blood_harvest_ends_curses_and_grows_with_debt(kit):
     assert dealt[12] > dealt[0] > 0
 
 
+def test_a_curse_alone_does_not_kill_a_goblin(kit):
+    world = field(kit, "blood_warlock")
+    target = foe(kit, world, 5, kind="goblin", hp=11)
+    curse = kit.rules.abilities.get("blood_curse")
+    curse.activate(world, world.player, [], target.position.point)
+    for _ in range(12):
+        kit.rules.afflictions.tick_dots(world, target, [])
+    assert target.health.hp == 3 and "blood_curse" not in target.status.dots
+
+
+def test_blood_harvest_grows_with_the_number_of_cursed(kit):
+    hits = []
+    for count in (1, 2, 3):
+        world = field(kit, "blood_warlock")
+        group = [foe(kit, world, 3, dy) for dy in range(count)]
+        for target in group:
+            kit.rules.abilities.get("blood_curse").activate(
+                world, world.player, [], target.position.point
+            )
+        kit.rules.abilities.get("blood_harvest").activate(world, world.player, [])
+        lost = {500 - target.health.hp for target in group}
+        assert len(lost) == 1
+        hits += lost
+    assert hits == [7, 10, 13]
+
+
 def test_the_warlock_has_no_mana_and_casts_from_blood(kit):
     world = field(kit, "blood_warlock")
     player = world.player
