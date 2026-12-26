@@ -82,6 +82,7 @@ POISON_SCROLL_REACH = 2
 BUFFS: dict[str, BuffSpec] = {
     "haste": BuffSpec("Hasted", 15),
     "sloth": BuffSpec("Slowed", 10),
+    "rooted": BuffSpec("Rooted", 2),
     "might": BuffSpec("Mighty", 20),
     "stoneskin": BuffSpec("Stoneskin", 20),
     "hidden": BuffSpec("Hidden", 6),

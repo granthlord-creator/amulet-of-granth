@@ -23,6 +23,7 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.game_won_event import GameWonEvent
 from aog.systems.constants import PATROL_PACE
+from aog.systems.court.court_system import CourtSystem
 from aog.systems.crafts.holy_retribution import HolyRetribution
 from aog.systems.echo.echo_system import EchoSystem
 from aog.systems.echo.foe_picker import FoePicker
@@ -50,6 +51,7 @@ class TimeSystem:
         echoes: EchoSystem,
         pastimes: PastimeSystem,
         retribution: HolyRetribution,
+        court: CourtSystem,
     ) -> None:
         self._stats = stats
         self._status = status
@@ -61,12 +63,14 @@ class TimeSystem:
         self._echoes = echoes
         self._pastimes = pastimes
         self._retribution = retribution
+        self._court = court
 
     def advance(self, world: World, cost: int, events: list[BaseEvent]) -> None:
         player = world.player
         world.time += cost
         self._fov.update(world)
         self._projectiles.release(world)
+        self._court.settle(world, events)
         remaining = cost
         while remaining > 0 and player.alive:
             step = min(TIME_SLICE, remaining)
@@ -81,6 +85,7 @@ class TimeSystem:
                 self._end_turn(world, events)
             if player.alive:
                 self._retribution.release(world, events)
+            self._court.settle(world, events)
         self._check_victory(world, events)
 
     def _end_turn(self, world: World, events: list[BaseEvent]) -> None:
@@ -91,6 +96,7 @@ class TimeSystem:
         if world.player.alive:
             self._stealth.watch(world, events)
             self._pastimes.tick(world, events)
+            self._court.tick(world, events)
 
     def _run_monsters(self, world: World, step: int, events: list[BaseEvent]) -> None:
         """Give every monster a slice of time, interleaved with flying projectiles."""

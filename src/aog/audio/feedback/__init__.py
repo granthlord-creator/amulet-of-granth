@@ -24,6 +24,7 @@ from aog.audio.feedback.item_sound_feedback import ItemSoundFeedback
 from aog.audio.feedback.magic_sound_feedback import MagicSoundFeedback
 from aog.audio.feedback.music_director import MusicDirector
 from aog.audio.feedback.projectile_sound_feedback import ProjectileSoundFeedback
+from aog.audio.feedback.queen_sound_feedback import QueenSoundFeedback
 from aog.audio.feedback.sound_context import SoundContext
 from aog.audio.feedback.status_sound_feedback import StatusSoundFeedback
 
@@ -35,11 +36,13 @@ SOUND_FEEDBACK = (
     ProjectileSoundFeedback,
     InterfaceSoundFeedback,
     CryptSoundFeedback,
+    QueenSoundFeedback,
 )
 
 __all__ = [
     "CombatSoundFeedback",
     "CryptSoundFeedback",
+    "QueenSoundFeedback",
     "FloorMusicSelector",
     "InterfaceSoundFeedback",
     "ItemSoundFeedback",

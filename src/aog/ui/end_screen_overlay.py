@@ -28,17 +28,24 @@ WINDOW = pygame.Rect(CENTER_X - 300, SCREEN_HEIGHT // 2 - 230, 600, 440)
 GLASS_SIZE = (33, 44)
 GLASS_SCALE = 4
 SAND_CYCLE = 4.0
+QUIET_TIME = 5.0
 
 
 class EndScreenOverlay:
     def __init__(self, theme: UiTheme) -> None:
         self._theme = theme
+        self._won_at: float | None = None
 
     def draw(self, screen: pygame.Surface, hud: HudState) -> None:
         if not hud.world.player.alive:
             self.draw_death(screen, hud)
-        elif hud.world.won:
-            self.draw_victory(screen, hud)
+        elif not hud.world.won:
+            self._won_at = None
+        else:
+            if self._won_at is None:
+                self._won_at = hud.clock
+            if hud.clock - self._won_at >= QUIET_TIME:
+                self.draw_victory(screen, hud)
 
     def draw_death(self, screen: pygame.Surface, hud: HudState) -> None:
         self._theme.frames.dim(screen, (40, 4, 12, 170))

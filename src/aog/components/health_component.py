@@ -23,3 +23,4 @@ class HealthComponent:
     hp: int
     base_max_hp: int
     leech: int = 0
+    gate: int = 0

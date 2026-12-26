@@ -25,7 +25,7 @@
     {"biome": "crypt_royal", "size": 26, "gear": [0, 15, 85, 0.02, 0.008, 0.002], "spells": [17, 6.75, 0.05, 0.015], "monsters": [{"key": "skeleton", "weight": 8}, {"key": "bone_knight", "weight": 6}, {"key": "skeleton_archer", "weight": 8}, {"key": "bone_priest", "weight": 2}, {"key": "ghoul", "weight": 6}, {"key": "frost_wraith", "weight": 6}, {"key": "crypt_guardian", "weight": 4}]},
     {"biome": "crypt_royal", "size": 27, "gear": [0, 8, 92, 0.02, 0.008, 0.002], "spells": [17, 7.12, 0.05, 0.015], "monsters": [{"key": "skeleton", "weight": 8}, {"key": "bone_knight", "weight": 6}, {"key": "skeleton_archer", "weight": 8}, {"key": "bone_priest", "weight": 2}, {"key": "ghoul", "weight": 6}, {"key": "frost_wraith", "weight": 6}, {"key": "crypt_guardian", "weight": 4}]},
     {"biome": "crypt_royal", "size": 28, "gear": [0, 0, 100, 0.02, 0.008, 0.002], "spells": [17, 7.5, 0.05, 0.015], "monsters": [{"key": "skeleton", "weight": 8}, {"key": "bone_knight", "weight": 6}, {"key": "skeleton_archer", "weight": 8}, {"key": "bone_priest", "weight": 2}, {"key": "ghoul", "weight": 6}, {"key": "frost_wraith", "weight": 6}, {"key": "crypt_guardian", "weight": 4}]},
-    {"biome": "crypt_hall", "size": 8, "layout": "queens_hall", "guards": ["bone_priest", "bone_knight", "skeleton_archer", "skeleton_archer", "crypt_guardian", "crypt_guardian", "skeleton", "skeleton"], "gear": [0, 0, 100, 0.02, 0.008, 0.002], "spells": [17, 7.5, 0.05, 0.015], "monsters": []}
+    {"biome": "crypt_hall", "size": 8, "layout": "queens_hall", "boss": "queen_ossaria", "gear": [0, 0, 100, 0.02, 0.008, 0.002], "spells": [17, 7.5, 0.05, 0.015], "monsters": []}
   ],
   "specials": {
     "draws": 4,

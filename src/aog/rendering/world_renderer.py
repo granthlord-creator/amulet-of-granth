@@ -24,6 +24,7 @@ from aog.rendering.awareness_marker_renderer import AwarenessMarkerRenderer
 from aog.rendering.brazier_renderer import BrazierRenderer
 from aog.rendering.champion_glow_renderer import ChampionGlowRenderer
 from aog.rendering.coffin_renderer import CoffinRenderer
+from aog.rendering.court_renderer import CourtRenderer
 from aog.rendering.danger_mark_renderer import DangerMarkRenderer
 from aog.rendering.effects_renderer import EffectsRenderer
 from aog.rendering.entity_renderer import EntityRenderer
@@ -36,6 +37,7 @@ from aog.rendering.lighting import (
     LightMapRenderer,
     SightVeil,
 )
+from aog.rendering.lighting.candle_snuffer import CandleSnuffer
 from aog.rendering.lighting.light_sprite_book import LightSpriteBook
 from aog.rendering.map_surface_builder import MapSurfaceBuilder
 from aog.rendering.projectile_renderer import ProjectileRenderer
@@ -87,6 +89,8 @@ class WorldRenderer:
         self._light = LightMapRenderer(self._sprites)
         self._fixtures = FixtureRenderer(self._sprites)
         self._veil = SightVeil()
+        self._court = CourtRenderer()
+        self._snuffer = CandleSnuffer()
         self.effects = effects
         self._clock = 0.0
         self._map_id: int | None = None
@@ -105,7 +109,10 @@ class WorldRenderer:
         self, screen: pygame.Surface, scene: Scene, offset: tuple[int, int], clock: float
     ) -> None:
         world, visuals = scene.world, scene.visuals
-        screen.blit(self.map_surface(world), offset)
+        picture = self.map_surface(world)
+        fixtures = self._snuffer.burning(scene.fixtures, world.won, clock)
+        self._snuffer.darken(picture, scene.fixtures, fixtures)
+        screen.blit(picture, offset)
         if scene.lighting.lit:
             self._fixtures.sconces(
                 screen, scene.fixtures, scene.explored, scene.mood.torch, offset
@@ -114,6 +121,7 @@ class WorldRenderer:
             screen, world, scene.explored, offset, clock, scene.lighting.flickers
         )
         CoffinRenderer.draw(screen, world, scene.explored, self._atlas.props, offset)
+        self._court.draw_coffins(screen, world, scene.explored, self._atlas.props, offset)
         RemainsRenderer.draw(screen, world, self._atlas, offset)
         self._items.draw(screen, world, scene.explored, offset, clock)
         stage = scene.stage
@@ -133,6 +141,7 @@ class WorldRenderer:
         self._zone_art.draw(screen, world, stage, offset, clock, OVER)
         self._auras.draw(screen, world, stage, visuals, offset, clock, OVER)
         self._marks.draw(screen, world, offset, clock)
+        self._court.draw_barrier(screen, world, visuals, offset, clock)
         self._champions.draw(screen, world, visuals, offset, clock)
         self._entities.draw_bars(screen, world, visuals, offset, clock)
         ShieldRenderer.draw(screen, world, visuals, offset)
@@ -143,6 +152,7 @@ class WorldRenderer:
         self, screen: pygame.Surface, scene: Scene, offset: tuple[int, int], clock: float
     ) -> None:
         moving, mood = scene.lighting.flickers, scene.mood
+        fixtures = self._snuffer.burning(scene.fixtures, scene.world.won, clock)
         lights = list(
             LightCollector.moving(
                 scene.world, scene.visuals, scene.shots, scene.effects, mood, clock, moving
@@ -152,13 +162,13 @@ class WorldRenderer:
             screen,
             mood.ambient,
             scene.world.game_map.transparent,
-            LightCollector.fixed(scene.fixtures, mood, offset, clock, moving),
+            LightCollector.fixed(fixtures, mood, offset, clock, moving),
             lights,
             self._veil,
             offset,
         )
         self._fixtures.flames(
-            screen, scene.world, scene.fixtures, mood.torch, offset, clock, moving
+            screen, scene.world, fixtures, mood.torch, offset, clock, moving
         )
         self._fixtures.halos(screen, lights, offset)
 

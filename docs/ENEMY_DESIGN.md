@@ -224,7 +224,7 @@ So floor 14 is now about half as dangerous as before, mostly because packs, arch
 ### The order
 
 1. Races and classes.
-2. The Crypts, designed with these ideas from the start. **Built,** except Queen Ossaria.
+2. The Crypts, designed with these ideas from the start. **Built.**
 3. Kemal plays them.
 4. The Dungeon gets what worked, mainly on floors 8 to 14.
 5. Every later branch gets its own mix.

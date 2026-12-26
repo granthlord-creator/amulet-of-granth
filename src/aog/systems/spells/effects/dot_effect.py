@@ -30,6 +30,8 @@ class DotEffect(BaseSpellEffect):
         self._harm = harm
 
     def apply(self, ctx: SpellContext, target: Entity, spec: SpellEffectSpec) -> None:
+        if spec.num("if_hurt") and not ctx.last_dealt:
+            return
         turns = spec.num("turns", 3)
         kind = spec.text("kind", "burn")
         power = EchoRules.dealt(ctx.caster, ctx.scaled(spec.num("power")))

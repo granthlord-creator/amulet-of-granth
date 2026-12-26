@@ -22,6 +22,7 @@ import numpy as np
 
 from aog.content.constants import SLEEPING
 from aog.content.content_registry import ContentRegistry
+from aog.content.proper_names import ProperNames
 from aog.core.constants import TICK
 from aog.core.types import Point
 from aog.ecs.debug_flags import DebugFlags
@@ -158,7 +159,8 @@ class World:
     def log(self, text: str, heard: bool = False) -> None:
         """Tell the player something; an Echo's own lines stay silent unless meant to be heard."""
         if heard or self.stand_in is None:
-            self.messages.add(text)
+            bosses = tuple(m.name for m in self.content.monsters.values() if m.boss)
+            self.messages.add(ProperNames.tidy(text, bosses))
 
     def clone(self) -> World:
         """Copy of all live state; maps, content and the stored floors are shared."""

@@ -68,14 +68,6 @@ class DungeonFactory:
                 coffins=dict.fromkeys(game_map.coffins, ""),
             )
             built[number] = floor_state
-            if spec.guards:
-                floor_state.monsters += [
-                    self._monsters.create(kind, spot, eid)
-                    for eid, (kind, spot) in enumerate(
-                        zip(spec.guards, game_map.monster_spots), start=1
-                    )
-                ]
-                continue
             if spec.boss:
                 throne = game_map.monster_spots[0]
                 floor_state.monsters.append(self._monsters.create(spec.boss, throne, 1))

@@ -58,9 +58,12 @@ class MoveCommand(BaseCommand):
         if not world.game_map.walkable[tx, ty]:
             used = rules.braziers.kick(world, player, (tx, ty), events)
             used = used or rules.coffins.open(world, (tx, ty), events)
+            used = used or rules.court.strike(world, (tx, ty), events)
             return rules.stats.move_time(player) if used else None
         if RemainsRules.smash(world, (tx, ty), events):
             return rules.stats.attack_time(player)
+        if "rooted" in player.status.buffs:
+            return None
         cost = 0 if PaceTraits.free_step(player) else rules.stats.move_time(player)
         if player.craft is not None:
             player.craft.run(self.dx, self.dy)

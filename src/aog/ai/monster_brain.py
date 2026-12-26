@@ -27,6 +27,7 @@ from aog.ai.behaviours.helper_behaviour import HelperBehaviour
 from aog.ai.behaviours.mender_behaviour import MenderBehaviour
 from aog.ai.behaviours.phaser_behaviour import PhaserBehaviour
 from aog.ai.behaviours.protector_behaviour import ProtectorBehaviour
+from aog.ai.behaviours.queen_behaviour import QueenBehaviour
 from aog.ai.behaviours.shooter_behaviour import ShooterBehaviour
 from aog.ai.behaviours.slammer_behaviour import SlammerBehaviour
 from aog.ai.behaviours.splitter_behaviour import SplitterBehaviour
@@ -46,6 +47,7 @@ from aog.content.constants import (
     MENDER,
     PHASER,
     PROTECTOR,
+    QUEEN,
     SHOOTER,
     SLAMMER,
     SPLITTER,
@@ -59,6 +61,8 @@ from aog.ecs.world import World
 from aog.factories.monster_factory import MonsterFactory
 from aog.systems.bones.bone_rules import BoneRules
 from aog.systems.combat_system import CombatSystem
+from aog.systems.court.queen_attacks import QueenAttacks
+from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.remains.remains_rules import RemainsRules
 from aog.systems.zones.zone_system import ZoneSystem
 
@@ -70,6 +74,7 @@ class MonsterBrain(BaseMonsterAi):
         caster: MonsterCasterProtocol,
         zones: ZoneSystem,
         monsters: MonsterFactory,
+        projectiles: ProjectileSystem,
     ) -> None:
         self._chase = ChaseAi(combat, caster)
         self._behaviours: dict[str, BaseBehaviour] = {
@@ -89,6 +94,7 @@ class MonsterBrain(BaseMonsterAi):
             TOLLER: TollerBehaviour(RemainsRules(monsters)),
             FEEDER: FeederBehaviour(),
             PHASER: PhaserBehaviour(),
+            QUEEN: QueenBehaviour(QueenAttacks(zones, projectiles)),
         }
 
     def act(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:

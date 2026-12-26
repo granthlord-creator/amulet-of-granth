@@ -41,6 +41,10 @@ from aog.systems.champions.echo_zone_effect import EchoZoneEffect
 from aog.systems.charges.charge_zone_effect import ChargeZoneEffect
 from aog.systems.coffins.coffin_system import CoffinSystem
 from aog.systems.combat_system import CombatSystem
+from aog.systems.court.court_system import CourtSystem
+from aog.systems.court.hands_effect import HandsEffect
+from aog.systems.court.sweep_effect import SweepEffect
+from aog.systems.court.veil_effect import VeilEffect
 from aog.systems.crafts.brew_rules import BrewRules
 from aog.systems.crafts.holy_ground_effect import HolyGroundEffect
 from aog.systems.crafts.holy_retribution import HolyRetribution
@@ -119,6 +123,7 @@ class GameRules:
     echoes: EchoSystem
     braziers: BrazierSystem
     coffins: CoffinSystem
+    court: CourtSystem
     interest: LootInterest
     sets: WeaponSets
     brews: BrewRules
@@ -148,6 +153,8 @@ class GameRules:
         zones.effects.register(SlamZoneEffect(stats, afflictions))
         zones.effects.register(ChargeZoneEffect(stats, afflictions))
         zones.effects.register(RiseZoneEffect())
+        for landing in (SweepEffect, HandsEffect, VeilEffect):
+            zones.effects.register(landing(stats, afflictions))
         zones.effects.register(HolyGroundEffect(combat.outgoing, death))
         projectiles.payloads.register(KunaiPayload(MissileStrike(combat, stats, death)))
         spells = SpellRegistry(content, combat, stats, fov, projectiles, zones, afflictions, mana)
@@ -157,7 +164,8 @@ class GameRules:
         dungeon = DungeonFactory(content, levels, populator, PastimeAssigner(content))
         equipment = EquipmentSystem(content, stats)
         stealth = StealthSystem(content, stats)
-        ai = MonsterBrain(combat, spells, zones, monsters)
+        ai = MonsterBrain(combat, spells, zones, monsters, projectiles)
+        court = CourtSystem(monsters)
         pastimes = PastimeSystem()
         sets = WeaponSets(content, stats, equipment, gear_rules)
         brews = BrewRules(stats, afflictions)
@@ -190,6 +198,7 @@ class GameRules:
                 echoes,
                 pastimes,
                 HolyRetribution(combat),
+                court,
             ),
             equipment=equipment,
             floors=FloorSystem(content, dungeon, fov),
@@ -216,6 +225,7 @@ class GameRules:
             echoes=echoes,
             braziers=BrazierSystem(zones),
             coffins=CoffinSystem(loot),
+            court=court,
             interest=LootInterest(content, naming, stats),
             sets=sets,
             brews=brews,

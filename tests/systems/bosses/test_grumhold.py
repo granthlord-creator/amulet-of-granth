@@ -46,7 +46,9 @@ def meet(kit, timeline, offset=(0, 1)):
 def act(kit, world, boss):
     events = []
     rules = kit.rules
-    MonsterBrain(rules.combat, rules.spells, rules.zones, rules.monsters).act(world, boss, events)
+    MonsterBrain(
+        rules.combat, rules.spells, rules.zones, rules.monsters, rules.projectiles
+    ).act(world, boss, events)
     return events
 
 

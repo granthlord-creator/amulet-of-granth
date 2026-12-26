@@ -29,7 +29,7 @@ class TreasurePlanner:
         floors = [
             number
             for number in content.branch_floors(floor)
-            if not (content.floors[number - 1].boss or content.floors[number - 1].guards)
+            if not content.floors[number - 1].boss
         ]
         return tuple(
             key

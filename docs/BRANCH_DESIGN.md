@@ -94,7 +94,7 @@ Today each floor has one staircase each way, and nothing ever follows you.
 
 ### Crypts (10 floors)
 
-**Built,** except Queen Ossaria. The rules and numbers are in sections 14 and 15 of [GAME_GUIDE.md](GAME_GUIDE.md).
+**Built.** The rules and numbers are in sections 14 and 15 of [GAME_GUIDE.md](GAME_GUIDE.md).
 
 **Decided:** as gothic as possible, and a funeral that never ended. Queen Ossaria refused to be buried. Nobody may be buried before the Queen, so the dead keep standing up.
 
@@ -116,11 +116,11 @@ Today each floor has one staircase each way, and nothing ever follows you.
 
 #### Boss: Queen Ossaria, the Unburied
 
-**Decided, not built.** Until she exists, guards hold her hall. Every number here is a first draft.
+**Built,** except her perk. The exact numbers are in section 14 of [GAME_GUIDE.md](GAME_GUIDE.md).
 
 - **Look:** tall and thin, in a black burial dress with a torn train and a veil. Her crown has grown into her skull, and she carries red roses.
 - **Her army:** the four coffins slowly let out undead, up to a limit. A magical barrier protects the coffins.
-- **The waves:** at 80%, 60%, 40% and 20% of her health the barrier leaves the coffins and closes around her, and a bigger wave comes. Beat the wave and break one coffin. Then the barrier goes back to the coffins that are left, and she can be hurt again.
+- **The waves:** at 80%, 60%, 40% and 20% of her health the barrier leaves the coffins and closes around her, and a bigger wave comes. Break one coffin, before or after the wave is dead. Then the barrier goes back to the coffins that are left, and she can be hurt again.
 
 | Her health | Wave |
 |---|---|
@@ -131,7 +131,8 @@ Today each floor has one staircase each way, and nothing ever follows you.
 
 - **The last bell:** after the fourth coffin the great bell tolls once, and every body still whole in the hall stands up.
 - **The Queen herself** walks slowly towards you, hits very hard and never stops, not even behind the barrier. So every turn spent breaking a body brings her closer. How many you leave behind is your choice.
-- **She never heals.**
+- **Her attacks:** Burial Sweep, Grave Hands, Lifted Veil, Thorned Roses and Funeral Flame.
+- **She never heals** and never speaks.
 - **Her end:** she falls into the empty grave. The bell stops and the candles go out one by one. No words.
 
 ### Sewer (10 floors)
@@ -261,7 +262,7 @@ Humans see 4 choices again. Rogue crits on backstabs stay at +25%, also with Ass
 2. **The Dungeon:** new look, orcs and trolls, 15 floors. The Ashen Halls move to the Depths.
 3. **Boss basics and Grumhold:** boss room, health bar, warnings before big attacks, no rewinding, perk choice.
 4. **Strandhold:** the first side branch, with the 1 of 3 item reward.
-5. **Crypts** (built, without Queen Ossaria), then **Khaki Fields** and **Lunar Temple**.
+5. **Crypts** (built), then **Khaki Fields** and **Lunar Temple**.
 6. **Sewer**, then **Arocha's Prison**.
 7. **Depths**, then **The Pact Halls** and **The Void**.
 8. **Granth's Lair** and the ending.

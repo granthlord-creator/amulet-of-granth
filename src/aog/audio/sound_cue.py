@@ -81,6 +81,7 @@ class SoundCue(Enum):
     TAKE_TRINKET = "take_trinket"
     DROP_TRINKET = "drop_trinket"
     HANDBELL = "handbell"
+    GREAT_BELL = "great_bell"
     UI_MOVE = "ui_move"
     UI_PRESS = "ui_press"
     UI_BACK = "ui_back"

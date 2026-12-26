@@ -37,10 +37,11 @@ PLAYER_CONDITIONS: dict[str, str] = {
     "slowed": "sloth",
     "frozen": "sloth",
     "rooted": "sloth",
+    "grasped": "rooted",
     "hasted": "haste",
 }
-SHAKES = frozenset({"slowed", "frozen", "rooted", "fear"})
-STUNS = frozenset({"frozen", "rooted"})
+SHAKES = frozenset({"slowed", "frozen", "rooted", "grasped", "fear"})
+STUNS = frozenset({"frozen", "rooted", "grasped"})
 CHILL_KEYS = frozenset({"slowed", "frozen", "sloth"})
 
 
@@ -83,7 +84,7 @@ class AfflictionSystem:
             mods = self._stats.modifiers.of(target)
             if mapped is None or (key in STUNS and GuardRules.steady(target)):
                 return
-            if key == "rooted" and mods.has(mk.SURE_FOOTED):
+            if key in ("rooted", "grasped") and mods.has(mk.SURE_FOOTED):
                 return
             if key in SHAKES:
                 turns = ArmourTraits.lasting(mods, turns)

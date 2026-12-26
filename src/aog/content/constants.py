@@ -27,6 +27,7 @@ STAT_NAMES: dict[str, str] = {
 SHOOTER, COWARD, CALLER = "shooter", "coward", "caller"
 PROTECTOR, HELPER, THIEF = "protector", "helper", "thief"
 TROLL_KING = "troll_king"
+QUEEN = "queen"
 FLUTTER, SPLITTER, BOMBER, MENDER = "flutter", "splitter", "bomber", "mender"
 CHARGER, SLAMMER, RISER = "charger", "slammer", "riser"
 TOLLER, FEEDER, PHASER = "toller", "feeder", "phaser"
@@ -39,6 +40,7 @@ BEHAVIOURS: frozenset[str] = frozenset(
         HELPER,
         THIEF,
         TROLL_KING,
+        QUEEN,
         FLUTTER,
         SPLITTER,
         BOMBER,

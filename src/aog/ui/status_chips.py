@@ -41,6 +41,7 @@ UNKNOWN_DOT = ("drop", "Hurting", LOSS)
 BUFF_ICONS = {
     "haste": "bolt",
     "sloth": "down",
+    "rooted": "down",
     "might": "sword",
     "stoneskin": "shield",
     "brace": "shield",
@@ -71,7 +72,7 @@ BUFF_ICONS = {
     "glacier_shell": "snow",
     "weakened": "down",
 }
-HARMFUL = frozenset({"sloth", "weakened"})
+HARMFUL = frozenset({"sloth", "rooted", "weakened"})
 CHIP_HEIGHT = 30
 ABOUT_POISON = KEYWORDS["Poison"][1]
 ABOUT_BLEED = KEYWORDS["Bleed"][1]

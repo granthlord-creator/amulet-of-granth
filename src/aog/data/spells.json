@@ -2376,5 +2376,46 @@
     "power": 10
    }
   ]
+ },
+ {
+  "key": "queen_rose",
+  "name": "Thorned Rose",
+  "schools": ["blood"],
+  "delivery": "projectile",
+  "shape": "single",
+  "desc": "A thrown rose with thorns like knives.",
+  "glyph": "QR",
+  "tier": 1,
+  "color": [196, 24, 48],
+  "cooldown": 4,
+  "range": 8,
+  "speed": 4,
+  "style": "arrow",
+  "monster_only": true,
+  "effects": [
+   {"type": "damage", "power": 14},
+   {"type": "dot", "kind": "blood", "power": 2, "turns": 3, "if_hurt": 1}
+  ]
+ },
+ {
+  "key": "queen_flame",
+  "name": "Funeral Flame",
+  "schools": ["frost"],
+  "delivery": "projectile",
+  "shape": "single",
+  "desc": "A slow, cold flame that bursts where it lands.",
+  "glyph": "QF",
+  "tier": 1,
+  "color": [120, 190, 255],
+  "cooldown": 10,
+  "range": 8,
+  "speed": 2,
+  "burst": 1,
+  "style": "orb",
+  "monster_only": true,
+  "effects": [
+   {"type": "damage", "power": 22},
+   {"type": "chill", "turns": 3, "freeze": 0, "freeze_turns": 0}
+  ]
  }
 ]

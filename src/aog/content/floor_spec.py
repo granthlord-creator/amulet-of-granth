@@ -33,5 +33,4 @@ class FloorSpec:
     gear_tiers: tuple[float, ...] = (100,)
     layout: str = ""
     boss: str = ""
-    guards: tuple[str, ...] = ()
     spell_odds: tuple[float, ...] = ()

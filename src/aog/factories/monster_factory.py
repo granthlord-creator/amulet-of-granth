@@ -16,9 +16,11 @@ Description:
 from __future__ import annotations
 
 from aog.components.combat_stats_component import CombatStatsComponent
+from aog.components.court_component import CourtComponent
 from aog.components.health_component import HealthComponent
 from aog.components.monster_component import MonsterComponent
 from aog.components.position_component import PositionComponent
+from aog.content.constants import QUEEN
 from aog.content.content_registry import ContentRegistry
 from aog.content.monster_template import MonsterTemplate
 from aog.core.types import Point
@@ -58,6 +60,9 @@ class MonsterFactory:
             health=HealthComponent(template.hp, template.hp),
             combat=CombatStatsComponent(template.attack, template.defense),
             monster=MonsterComponent(
-                template.key, boss=True, poison_resist=template.poison_resist
+                template.key,
+                boss=True,
+                poison_resist=template.poison_resist,
+                court=CourtComponent() if QUEEN in template.behaviours else None,
             ),
         )

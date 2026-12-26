@@ -30,6 +30,7 @@ from aog.systems.constants import (
 TEXTS: dict[str, str] = {
     "haste": f"+{HASTE_SPEED} Speed.",
     "sloth": f"-{SLOTH_SPEED} Speed.",
+    "rooted": "You can't walk.",
     "might": f"+{MIGHT_DAMAGE} weapon damage.",
     "stoneskin": f"+{STONESKIN_DEFENSE} Defense.",
     "rampage": (

@@ -45,7 +45,7 @@ class EncounterPlanner:
     def _is_plain(self, floor: int) -> bool:
         """Boss floors and guarded halls choose their own monsters."""
         spec = self._content.floors[floor - 1]
-        return not spec.boss and not spec.guards
+        return not spec.boss
 
     def specials(self, floor: int, rng: random.Random) -> list[str]:
         """Draw the floor's special monsters and packs."""

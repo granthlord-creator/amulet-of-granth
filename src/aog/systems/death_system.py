@@ -70,6 +70,9 @@ class DeathSystem(BaseSystem):
             return
         if victim.is_player and self._refuses_to_die(world, victim):
             return
+        if victim.health.gate:
+            victim.health.hp = victim.health.gate
+            return
         if self._endings.takes_back(world, victim, events):
             return
         if self._bones.collapse(world, victim, events):
@@ -93,7 +96,7 @@ class DeathSystem(BaseSystem):
         """Pay out a kill to the real player, even when their Echo landed the blow."""
         assert victim.monster is not None
         world.log(f"The {victim.name} is slain!")
-        if victim.monster.raised:
+        if victim.monster.raised or victim.monster.summoned:
             return
         world.kills += 1
         self._kills.reward(world.player, events)

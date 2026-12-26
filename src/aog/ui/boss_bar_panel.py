@@ -19,6 +19,8 @@ import pygame
 
 from aog.rendering.constants import SCREEN_WIDTH
 from aog.systems.bosses.boss_rules import BossRules
+from aog.systems.court.constants import BARRIER_BLUE, MARKS
+from aog.systems.court.court_rules import CourtRules
 from aog.ui.constants import NOTICE_TOP
 from aog.ui.hud_state import HudState
 from aog.ui.theme import UiTheme
@@ -41,6 +43,11 @@ class BossBarPanel:
         text.draw(screen, boss.name, (PLATE.centerx, PLATE.y + 9), BRASS_LIGHT, center=True)
         tube = pygame.Rect(PLATE.x + 14, PLATE.y + 30, PLATE.w - 28, 18)
         health, most = boss.health.hp, boss.health.base_max_hp
-        color = LOSS if boss.monster.brain.enraged else BLOOD
+        shielded = CourtRules.shielded(boss)
+        color = BARRIER_BLUE if shielded else LOSS if boss.monster.brain.enraged else BLOOD
         self._theme.frames.bar(screen, tube, health / most, color, BLOOD_DARK)
+        if boss.monster.court is not None:
+            for mark in MARKS:
+                x = tube.x + tube.w * mark // 100
+                pygame.draw.line(screen, BRASS_LIGHT, (x, tube.y + 2), (x, tube.bottom - 3), 2)
         text.draw(screen, f"{health}/{most}", (tube.centerx, tube.y + 2), BODY, center=True)

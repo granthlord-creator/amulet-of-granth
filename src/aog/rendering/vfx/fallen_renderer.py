@@ -40,8 +40,9 @@ class FallenRenderer:
         for figure in stage.fallen:
             step = int(figure.progress * STEPS)
             image = self._crumbled(figure.kind, min(step, STEPS - 1))
-            x = figure.x - image.get_width() // 2 + offset[0]
-            screen.blit(image, (x, figure.y + TILE // 2 - image.get_height() + offset[1]))
+            px, py = figure.spot
+            x = px - image.get_width() // 2 + offset[0]
+            screen.blit(image, (x, py + TILE // 2 - image.get_height() + offset[1]))
 
     def _crumbled(self, kind: str, step: int) -> pygame.Surface:
         key = (kind, step)

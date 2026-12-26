@@ -65,7 +65,7 @@ def test_the_hall_waits_for_its_queen(kit):
     props = Counter(first.game_map.prop[first.game_map.prop > 0].tolist())
     assert props[PropType.ROYAL_COFFIN] == 4
     assert props[PropType.THRONE] == props[PropType.ROYAL_GRAVE] == 1
-    assert len(first.monsters) == len(kit.content.floors[24].guards)
+    assert [m.name for m in first.monsters] == ["Queen Ossaria"]
 
 
 def test_floors_are_counted_within_their_branch(kit):

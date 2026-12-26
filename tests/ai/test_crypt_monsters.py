@@ -46,7 +46,7 @@ def body(kit, world, kind, dx, dy=0):
 
 def act(kit, world, monster):
     events, rules = [], kit.rules
-    MonsterBrain(rules.combat, rules.spells, rules.zones, rules.monsters).act(
+    MonsterBrain(rules.combat, rules.spells, rules.zones, rules.monsters, rules.projectiles).act(
         world, monster, events
     )
     return events

@@ -155,7 +155,6 @@ class ContentLoader:
             tuple(record["gear"]),
             record.get("layout", ""),
             record.get("boss", ""),
-            tuple(record.get("guards", ())),
             tuple(record["spells"]),
         )
 

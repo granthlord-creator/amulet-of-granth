@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 
 from aog.components.brain_component import BrainComponent
 from aog.components.champion_component import ChampionComponent
+from aog.components.court_component import CourtComponent
 from aog.components.pastime_component import PastimeComponent
 
 
@@ -32,4 +33,6 @@ class MonsterComponent:
     boss: bool = False
     remains: str = ""
     raised: bool = False
+    summoned: bool = False
+    court: CourtComponent | None = None
     poison_resist: int = 0

@@ -27,11 +27,24 @@ class FallenFigure:
     y: float
     wait: float
     age: float = 0.0
+    goal: tuple[float, float] | None = None
+    glide: float = 0.0
+    span: float = FALLEN_TIME
+
+    @property
+    def spot(self) -> tuple[float, float]:
+        """Where the figure is now; some are drawn to a goal before they fade."""
+        if self.goal is None or not self.glide:
+            return self.x, self.y
+        share = max(0.0, min(1.0, (self.age - self.wait) / self.glide))
+        share *= share
+        gx, gy = self.goal
+        return self.x + (gx - self.x) * share, self.y + (gy - self.y) * share
 
     @property
     def progress(self) -> float:
-        return max(0.0, min(1.0, (self.age - self.wait) / FALLEN_TIME))
+        return max(0.0, min(1.0, (self.age - self.wait - self.glide) / self.span))
 
     @property
     def done(self) -> bool:
-        return self.age >= self.wait + FALLEN_TIME
+        return self.age >= self.wait + self.glide + self.span

@@ -690,5 +690,22 @@
     "pastimes": ["guarding"],
     "blood": [70, 90, 80],
     "desc": "Its wounds no longer heal, but it hits harder than it did alive."
+  },
+  {
+    "key": "queen_ossaria",
+    "poison_resist": 50,
+    "name": "Queen Ossaria",
+    "hp": 300,
+    "attack": 20,
+    "defense": 20,
+    "perception": 60,
+    "speed": 6,
+    "xp": 1000,
+    "boss": true,
+    "tags": ["undead"],
+    "behaviours": ["queen"],
+    "pastimes": ["guarding"],
+    "blood": [150, 18, 40],
+    "desc": "The Queen who refused to be buried."
   }
 ]

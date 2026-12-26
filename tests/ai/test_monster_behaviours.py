@@ -53,7 +53,7 @@ def gap(world, monster):
 def act(kit, world, monster):
     events = []
     rules = kit.rules
-    brain = MonsterBrain(rules.combat, rules.spells, rules.zones, rules.monsters)
+    brain = MonsterBrain(rules.combat, rules.spells, rules.zones, rules.monsters, rules.projectiles)
     brain.act(world, monster, events)
     return events
 

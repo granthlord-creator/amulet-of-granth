@@ -10,7 +10,7 @@ Every rule, formula and number in the game, taken from the current code and data
 
 ## 1. Basics
 
-- Fight down 15 floors of the Dungeon, beat Old Grumhold on the last one, and go on through the 10 floors of the Crypts. For now you win by clearing the Queen's hall on Crypts 10.
+- Fight down 15 floors of the Dungeon, beat Old Grumhold on the last one, and go on through the 10 floors of the Crypts. For now you win by beating Queen Ossaria on Crypts 10.
 - Death is permanent, unless you start the run as Merciful (see Difficulty).
 - Every window has an X in its top right corner. Clicking it does the same as Esc.
 
@@ -865,6 +865,41 @@ He waits on floor 15, in one big hall with six burning braziers.
 - The stairs behind him stay sealed until he is dead. They lead to the Crypts.
 - His perk is not in the game yet.
 
+### Queen Ossaria, the Unburied
+
+She waits at her throne on Crypts 10, with four coffins and her own open grave. Beating her wins the run.
+
+| Health | Attack | Defense | Speed | Healing | XP |
+|---|---|---|---|---|---|
+| 300 | 20 to 22 | 20 | 6 | none | 1000 |
+
+She walks towards you and never stops, not even behind her barrier.
+
+| Move | What it does | Ready again after |
+|---|---|---|
+| **Burial Sweep** | When you stand next to her, she marks all 8 tiles around her and strikes them two turns later, for 200% of her attack | 7 turns |
+| **Grave Hands** | Marks 3x3 tiles under you from up to 8 tiles away. Two turns later they deal 25 damage and hold you in place for 2 turns | 9 turns |
+| **Thorned Roses** | Three roses in a spread, up to 8 tiles. Each deals 14 damage and 2 bleeding for 3 turns. They count as arrows | 4 turns |
+| **Funeral Flame** | From 80% health. A slow flame that bursts over 3x3 tiles for 22 frost damage and slows you for 3 turns | 10 turns |
+| **Lifted Veil** | From 60% health. She stops, and three turns later everyone who can see her takes 20 damage and is slowed for 4 turns. Stand behind a pillar | 15 turns |
+
+- **What helps:** Defense lowers the Sweep, the Hands and the Roses. Only frost resistance lowers the Flame, and nothing lowers the Veil. Dodge and shields don't stop the Sweep, the Hands or the Veil.
+- **Between two attacks** she only walks and hits for at least 2 turns.
+- **Slow coffins:** every 10 turns a Skeleton climbs out, with at most 3 alive. After two broken coffins it is a Skeleton Archer or an Undead Wolf. They give no experience.
+- **The barrier** protects the coffins. At 80%, 60%, 40% and 20% health it moves to her and a wave comes. No blow takes her past one of these marks, and nothing hurts her behind it. There she uses only the Sweep, the Hands and the Roses.
+- **Breaking a coffin** takes 3 turns next to it and works only while the barrier is on her. You don't have to kill the wave first. Then the barrier goes back to the coffins that are left.
+- **The last bell:** when the fourth coffin breaks, every whole body in the hall stands up with half its health, and the barrier is gone for good.
+- **When she falls,** her army falls with her.
+- **Boss rules** are the same as for Grumhold. If you leave, the whole fight starts over, and waves that already came give no experience again.
+- Her perk is not in the game yet.
+
+| Her health | Wave |
+|---|---|
+| 80% | 4 Skeletons |
+| 60% | 3 Skeleton Archers and 3 Undead Wolves |
+| 40% | 2 Ghouls and 2 Bone Knights |
+| 20% | A Crypt Guardian, a Bone Knight, 2 Skeleton Archers and a Ghoul |
+
 ### Before they notice you
 
 Every monster is busy with something until it notices you. A pack or party shares one activity.
@@ -960,7 +995,7 @@ Ten floors below Old Grumhold. The screen counts them as Crypts 1 to 10.
 | 1-3 | Guests' tombs | 20 to 22 | Skeleton 38%, Bone Knight 12%, Skeleton Archer 25%, Bone Priest 6%, Ghoul 19% |
 | 4-6 | Chapels | 23 to 25 | Skeleton 28%, Bone Knight 17%, Skeleton Archer 22%, Bone Priest 6%, Ghoul 17%, Frost Wraith 11% |
 | 7-9 | Royal tombs | 26 to 28 | Skeleton 20%, Bone Knight 15%, Skeleton Archer 20%, Bone Priest 5%, Ghoul 15%, Frost Wraith 15%, Crypt Guardian 10% |
-| 10 | The Queen's hall | 8 guards | Always the same: 2 Crypt Guardians, 2 Skeleton Archers, 2 Skeletons, a Bone Knight and a Bone Priest |
+| 10 | The Queen's hall | Queen Ossaria, alone | – |
 
 Frost Wraiths and Crypt Guardians can arrive a floor early or late, like any ordinary kind.
 
@@ -969,7 +1004,7 @@ Frost Wraiths and Crypt Guardians can arrive a floor early or late, like any ord
 - **A crooked lid** means a Ghoul sleeps inside. You can attack it there.
 - **Furniture** such as pews, tombs and statues blocks your way, but not your sight or your shots.
 - **Set-piece rooms:** the set table, the dug-up grave, the wolf tombs and the unfinished statue come at most once per floor. Look around in them.
-- **Queen Ossaria is not in the game yet.** Clear her hall to win the run.
+- **Queen Ossaria** waits on Crypts 10. Section 14 describes her fight.
 
 ## 16. Items
 

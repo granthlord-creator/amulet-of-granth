@@ -25,8 +25,11 @@ from aog.systems.bombs.constants import BOMB_ZONE
 from aog.systems.bosses.constants import SLAM_ZONE
 from aog.systems.charges.constants import CHARGE_ZONE
 from aog.systems.champions.constants import BURST_ZONE, ECHO_ZONE
+from aog.systems.court.constants import HANDS_ZONE, SWEEP_ZONE
 
-MARKED = frozenset({BOMB_ZONE, BURST_ZONE, CHARGE_ZONE, ECHO_ZONE, SLAM_ZONE})
+MARKED = frozenset(
+    {BOMB_ZONE, BURST_ZONE, CHARGE_ZONE, ECHO_ZONE, SLAM_ZONE, SWEEP_ZONE, HANDS_ZONE}
+)
 PULSE = 7.0
 
 

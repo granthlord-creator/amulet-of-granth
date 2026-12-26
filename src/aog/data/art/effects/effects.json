@@ -264,6 +264,20 @@
   "links": []
  },
  "grumhold_boulder": {"same_as": "boulder"},
+ "queen_rose": {"hit": 0, 
+  "tracks": [
+   {"name": "flight_over", "frames": 4, "size": [20, 11], "offset": [-14, -5], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_over", "frames": 10, "size": [32, 28], "offset": [-16, -14], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
+ "queen_flame": {"hit": 0, 
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [24, 22], "offset": [-15, -11], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_over", "frames": 14, "size": [64, 60], "offset": [-32, -34], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
  "tremor": {"hit": 0.18, 
   "tracks": [
    {"name": "caster_ground", "frames": 42, "size": [73, 65], "offset": [-40, -32], "anchor": "caster", "layer": "ground"},

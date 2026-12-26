@@ -33,7 +33,9 @@ class CryptSoundFeedback:
         ]
 
     def on_toll(self, event: MonsterTolledEvent) -> None:
-        self._c.play_at(SoundCue.HANDBELL, event.eid)
+        monster = self._c.entity(event.eid).monster
+        royal = monster is not None and monster.court is not None
+        self._c.play_at(SoundCue.GREAT_BELL if royal else SoundCue.HANDBELL, event.eid)
 
     def on_smash(self, event: RemainsSmashedEvent) -> None:
         self._c.play_at_tile(SoundCue.DEATH_BONES, event.x, event.y, 0.8)

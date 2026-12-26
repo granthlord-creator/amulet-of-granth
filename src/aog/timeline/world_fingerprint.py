@@ -18,6 +18,7 @@ from __future__ import annotations
 from dataclasses import astuple
 
 from aog.components.champion_component import ChampionComponent
+from aog.components.court_component import CourtComponent
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 
@@ -89,6 +90,8 @@ class WorldFingerprint:
             e.monster.carried,
             e.monster.remains,
             e.monster.raised,
+            e.monster.summoned,
+            WorldFingerprint._court(e.monster.court),
             WorldFingerprint._champion(e.monster.champion),
             pastime.kind,
             pastime.facing,
@@ -99,6 +102,20 @@ class WorldFingerprint:
             pastime.script,
             pastime.line,
             pastime.quiet,
+        )
+
+    @staticmethod
+    def _court(court: CourtComponent | None) -> tuple:
+        if court is None:
+            return ()
+        return (
+            court.seated,
+            tuple(sorted(court.coffins.items())),
+            court.shielded,
+            court.waves,
+            court.paid,
+            court.until_spawn,
+            tuple(court.crawlers),
         )
 
     @staticmethod
@@ -135,6 +152,7 @@ class WorldFingerprint:
         return (
             e.position.point,
             e.health.hp,
+            e.health.gate,
             e.alive,
             e.awareness.aware,
             e.energy.energy,

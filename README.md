@@ -71,7 +71,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **The Dungeon.** Fight down 15 floors, with a few more monsters and new kinds as you go. Rats and goblins come first, then skeletons and orcs, and at last charging Reavers, Bone Knights and Ogres. Monsters never grow with depth, so the ones that scared you early fall quickly later. Special monsters follow no schedule, so no two runs are alike. Old Grumhold, the Troll King, waits on floor 15. Use his braziers: he heals unless he burns. The stairs behind him lead on. Most floors mix several styles, such as a cave that opens into a pillared hall or a court with a small maze inside. Floors stay exactly as you left them, so you can go back up.
 
-**The Crypts.** Ten gothic floors of tombs, chapels and royal graves lie below the Dungeon. Here the dead leave their bodies behind, and a Bone Priest's bell wakes every body it can see. Break the bodies, or stop the priest while its bell is raised. Coffins may hold loot, but a crooked lid means a Ghoul. Clear the Queen's hall on the tenth floor to win. Queen Ossaria herself is not in the game yet.
+**The Crypts.** Ten gothic floors of tombs, chapels and royal graves lie below the Dungeon. Here the dead leave their bodies behind, and a Bone Priest's bell wakes every body it can see. Break the bodies, or stop the priest while its bell is raised. Coffins may hold loot, but a crooked lid means a Ghoul. Beat Queen Ossaria on the tenth floor to win.
 
 **Enemies think differently.** Archers and casters keep their distance, hurt goblins and rats run for help, and hunting dogs bark to wake the floor unless you stop them during their warning.
 

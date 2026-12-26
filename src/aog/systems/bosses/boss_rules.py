@@ -19,6 +19,7 @@ from aog.components.brain_component import BrainComponent
 from aog.components.status_component import StatusComponent
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
+from aog.systems.court.court_rules import CourtRules
 
 
 class BossRules:
@@ -52,5 +53,7 @@ class BossRules:
             monster.status = StatusComponent()
             monster.monster.brain = BrainComponent()
             monster.awareness.forget()
+            if monster.monster.court is not None:
+                CourtRules.dismiss(world)
             if throne is not None:
                 monster.position.move_to(*throne)

@@ -23,6 +23,7 @@ from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.champions.constants import AURA_PCT, AURA_RANGE, BOND_RANGE, WARDED_PCT
 from aog.systems.constants import SPIRIT_WARD, SPIRIT_WARD_PCT
+from aog.systems.court.court_rules import CourtRules
 from aog.systems.death_system import DeathSystem
 from aog.systems.shield_rules import ShieldRules
 
@@ -40,7 +41,10 @@ class HitGuard:
         events: list[BaseEvent],
         magic: bool = False,
     ) -> int:
-        """The damage the target takes itself, at least one."""
+        """The damage the target takes itself: at least one, unless a barrier stops it."""
+        if CourtRules.shielded(target):
+            events.append(StatusAppliedEvent(target.eid, "shielded", 0))
+            return 0
         amount = ShieldRules.soften(world, attacker, target, amount, events)
         if magic and ChampionRules.has(target, "warded"):
             amount = max(1, amount * (100 - WARDED_PCT) // 100)
@@ -51,7 +55,7 @@ class HitGuard:
             amount = max(1, amount * (100 - SPIRIT_WARD_PCT) // 100)
         if ChampionRules.has(target, "bonded"):
             amount = self._share(world, attacker, target, amount, events)
-        return amount
+        return min(amount, target.health.hp - target.health.gate) if target.health.gate else amount
 
     @staticmethod
     def _sheltered(world: World, target: Entity) -> bool:
