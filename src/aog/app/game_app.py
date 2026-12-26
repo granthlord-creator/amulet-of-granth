@@ -24,6 +24,7 @@ from aog.app.app_services import AppServices
 from aog.app.smoke_test_driver import SmokeTestDriver
 from aog.audio.audio_service_factory import AudioServiceFactory
 from aog.audio.constants import MIXER_BUFFER
+from aog.audio.effects import BaseEffectsPlayer
 from aog.concurrency.task_runner import TaskRunner
 from aog.core.event_bus import EventBus
 from aog.persistence.save_repository import SaveRepository
@@ -56,7 +57,13 @@ class GameApp:
         finally:
             self.stop()
 
-    def start(self, runner: TaskRunner, flags: int, mixer_buffer: int = MIXER_BUFFER) -> None:
+    def start(
+        self,
+        runner: TaskRunner,
+        flags: int,
+        mixer_buffer: int = MIXER_BUFFER,
+        effects: BaseEffectsPlayer | None = None,
+    ) -> None:
         """Open the window, build the services and enter the first screen."""
         AudioServiceFactory.configure_mixer(mixer_buffer)
         pygame.init()
@@ -75,7 +82,9 @@ class GameApp:
             theme=UiTheme.build(fonts),
             saves=SaveRepository(),
             options=self._options,
-            audio=AudioServiceFactory.create(runner, enabled=not self._options.testing),
+            audio=AudioServiceFactory.create(
+                runner, enabled=not self._options.testing, effects=effects
+            ),
             settings=store,
         )
         self._machine = GameStateMachine()

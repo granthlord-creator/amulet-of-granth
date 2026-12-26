@@ -20,24 +20,37 @@ from collections.abc import Awaitable, Callable
 
 from aog.app.app_config import LaunchOptions
 from aog.app.game_app import GameApp
+from aog.audio.effects import BaseEffectsPlayer
 from aog.concurrency.cooperative_executor import CooperativeExecutor
 from aog.concurrency.task_runner import TaskRunner
 from aog.rendering.constants import FPS
 
-# The page mixes sound between frames, so it needs a longer buffer than the desktop.
+# The page mixes music between frames, so it needs a longer buffer than the desktop.
+# Sound effects do not wait for it, because the browser plays them itself.
 WEB_MIXER_BUFFER = 2048
 # Fast screens refresh more often than the game draws; slightly early frames still count.
 MIN_FRAME_TIME = 0.9 / FPS
 
 
 class WebGameApp:
-    def __init__(self, options: LaunchOptions, next_frame: Callable[[], Awaitable[object]]) -> None:
+    def __init__(
+        self,
+        options: LaunchOptions,
+        next_frame: Callable[[], Awaitable[object]],
+        effects: BaseEffectsPlayer,
+    ) -> None:
         self._game = GameApp(options)
         self._next_frame = next_frame
+        self._effects = effects
         self._jobs = CooperativeExecutor()
 
     async def run(self) -> None:
-        self._game.start(TaskRunner(executor=self._jobs), flags=0, mixer_buffer=WEB_MIXER_BUFFER)
+        self._game.start(
+            TaskRunner(executor=self._jobs),
+            flags=0,
+            mixer_buffer=WEB_MIXER_BUFFER,
+            effects=self._effects,
+        )
         try:
             last = time.perf_counter()
             playing = True

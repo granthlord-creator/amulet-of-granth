@@ -24,6 +24,8 @@ import pygame
 from aog.audio.audio_protocol import AudioProtocol
 from aog.audio.audio_service import AudioService
 from aog.audio.constants import MIXER_BUFFER, MIXER_CHANNELS, MUSIC_CHANNELS, SAMPLE_RATE
+from aog.audio.effects.base_effects_player import BaseEffectsPlayer
+from aog.audio.effects.mixer_effects_player import MixerEffectsPlayer
 from aog.audio.null_audio_service import NullAudioService
 from aog.audio.pcm_converter import PcmConverter
 from aog.concurrency.task_runner import TaskRunner
@@ -37,7 +39,10 @@ class AudioServiceFactory:
         pygame.mixer.pre_init(SAMPLE_RATE, -16, 2, buffer)
 
     @staticmethod
-    def create(runner: TaskRunner, enabled: bool) -> AudioProtocol:
+    def create(
+        runner: TaskRunner, enabled: bool, effects: BaseEffectsPlayer | None = None
+    ) -> AudioProtocol:
+        """Effects go through the mixer like the music, unless another player is given."""
         if not enabled:
             return NullAudioService()
         try:
@@ -49,4 +54,7 @@ class AudioServiceFactory:
         pygame.mixer.set_num_channels(MIXER_CHANNELS)
         pygame.mixer.set_reserved(MUSIC_CHANNELS)
         logger.info("mixer open: %s", pygame.mixer.get_init())
-        return AudioService(runner, PcmConverter.from_mixer(), random.Random())
+        converter = PcmConverter.from_mixer()
+        return AudioService(
+            runner, converter, random.Random(), effects or MixerEffectsPlayer(converter)
+        )

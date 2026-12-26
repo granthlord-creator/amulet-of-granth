@@ -1,5 +1,6 @@
 // Loads Python (Pyodide) and the game, then hands every browser frame to the Python code.
 import { loadPyodide } from "./pyodide/pyodide.mjs";
+import { Effects } from "./effects.js";
 
 const HOME = "/home/pyodide";
 const SAVES = `${HOME}/.amulet_of_granth`;
@@ -97,20 +98,22 @@ async function load() {
   python.unpackArchive(await files, "zip", { extractDir: HOME });
   python.FS.writeFile(`${HOME}/web_main.py`, await main);
   const saves = new Saves(python.FS);
+  const effects = new Effects(python.FS);
   python.canvas.setCanvas2D(canvas);
   show("Lighting the torches...", 0.9);
   await new Promise((resolve) => setTimeout(resolve));
   const game = python.pyimport("web_main").create_game(
-    () => { saves.store(); return new Promise(requestAnimationFrame); });
-  return { game, saves };
+    () => { saves.store(); return new Promise(requestAnimationFrame); }, effects);
+  return { game, saves, effects };
 }
 
 try {
-  const { game, saves } = await load();
+  const { game, saves, effects } = await load();
   show(saves.work ? "Best with a keyboard and a mouse." :
     "This browser does not keep saves here, so a run lasts until you close the page.", 1);
   // Browsers allow sound only after a click.
   await pressed("Play");
+  effects.wake();
   document.body.classList.add("playing");
   canvas.focus();
   canvas.addEventListener("contextmenu", (event) => event.preventDefault());
