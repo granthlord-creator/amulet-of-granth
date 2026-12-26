@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     AchievementProtocol is a typing Protocol, like AudioProtocol, meant for Dependency Injection.
-    An unlock is permanent because stores cannot take one back, so callers decide when a turn counts.
+    Stores cannot take an unlock back, so callers decide when a turn counts.
     All methods are called on the main thread and must return without waiting for the network.
 """
 
