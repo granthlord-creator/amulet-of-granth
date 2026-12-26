@@ -23,6 +23,7 @@ from aog.ecs.world import World
 from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.entity_healed_event import EntityHealedEvent
 from aog.systems.afflictions.affliction_system import AfflictionSystem
+from aog.systems.afflictions.poison_rules import PoisonRules
 from aog.systems.champions.champion_turns import ChampionTurns
 from aog.systems.constants import (
     BUFFS,
@@ -157,9 +158,10 @@ class StatusSystem(BaseSystem):
         status = monster.status
         if status.poison_turns <= 0:
             return
-        monster.health.hp -= status.poison
+        power = PoisonRules.felt(monster, "poison", status.poison)
+        monster.health.hp -= power
         status.poison_turns -= 1
-        events.append(DamageTickedEvent(monster.eid, status.poison, "poison"))
+        events.append(DamageTickedEvent(monster.eid, power, "poison"))
         if status.poison_turns == 0:
             status.poison = 0
         if monster.health.hp <= 0:

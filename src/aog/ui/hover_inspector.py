@@ -125,6 +125,8 @@ class HoverInspector:
         ]
         if template.element in RESIST_NAMES:
             lines.append((f"Half of each blow is {RESIST_NAMES[template.element]}", LOSS))
+        if monster.monster.poison_resist:
+            lines.append((f"Poison hurts it {monster.monster.poison_resist}% less", LOSS))
         if SPIRIT_WARD in monster.status.buffs:
             lines.append((f"Shielded: takes {SPIRIT_WARD_PCT}% less from direct hits", LOSS))
         lines += [

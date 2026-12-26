@@ -32,3 +32,4 @@ class MonsterComponent:
     boss: bool = False
     remains: str = ""
     raised: bool = False
+    poison_resist: int = 0

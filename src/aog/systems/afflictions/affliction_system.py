@@ -130,6 +130,7 @@ class AfflictionSystem:
             power = entry[POWER]
             if kind == BLADE_POISON:
                 power *= 1 + self._steps_taken(target)
+            power = PoisonRules.felt(target, kind, power)
             target.health.hp -= power
             events.append(DamageTickedEvent(target.eid, power, kind))
             entry[TURNS] -= 1

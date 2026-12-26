@@ -45,7 +45,7 @@ class MonsterFactory:
             combat=CombatStatsComponent(
                 round(template.attack * ATTACK_PCT / 100), template.defense
             ),
-            monster=MonsterComponent(key),
+            monster=MonsterComponent(key, poison_resist=template.poison_resist),
         )
 
     @staticmethod
@@ -57,5 +57,7 @@ class MonsterFactory:
             position=PositionComponent(*position),
             health=HealthComponent(template.hp, template.hp),
             combat=CombatStatsComponent(template.attack, template.defense),
-            monster=MonsterComponent(template.key, boss=True),
+            monster=MonsterComponent(
+                template.key, boss=True, poison_resist=template.poison_resist
+            ),
         )

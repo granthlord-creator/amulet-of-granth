@@ -787,6 +787,13 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don
 - **Bombs:** they hurt monsters as well, and Defense softens them. They explode even if the bomber is dead. Two steps straight away from the middle always get you out.
 - **Shamans:** they only help goblins who have noticed you, and only while you can see the shaman. Alone, a shaman walks up and fights.
 - **Chains:** the chain deals 2 damage and drags you up to 3 tiles towards the orc. Walls stop it.
+- **Poison resistance:** some monsters lose less health to poison, whatever it comes from. The first hit of a poison spell is not affected. Hovering over a monster shows it.
+
+| Less poison damage | Monsters |
+|---|---|
+| 75% | Skeleton, Skeleton Archer, Bone Knight and its bones, Bone Priest, Crypt Guardian, Frost Wraith |
+| 50% | Ghoul, Undead Wolf, Risen Orc, Risen Troll, Deathadder, Slime, Small Slime, Bog Witch |
+
 - **Trolls:** burning stops the healing, and so does a weapon with fire damage, for 3 turns. Poison, bleeding and other lingering damage lower it to 1 a turn.
 - **Bone Knights:** the first time one falls, it leaves bones that glow on the ground. Any hit destroys them. Otherwise it stands up after 3 turns with half its health. It rises only once, and only its real death gives experience and loot. Leave the floor and it is standing again when you return.
 - **Stopping a charge:** kill, freeze, root or frighten the Reaver during its warning. Another monster in the way stops it too.

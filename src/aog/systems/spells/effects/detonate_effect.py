@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from aog.content.spell_effect_spec import SpellEffectSpec
 from aog.ecs.entity import Entity
+from aog.systems.afflictions.poison_rules import PoisonRules
 from aog.systems.spells.effects.base_spell_effect import BaseSpellEffect
 from aog.systems.spells.spell_context import SpellContext
 from aog.systems.spells.spell_harm import SpellHarm
@@ -30,8 +31,9 @@ class DetonateEffect(BaseSpellEffect):
 
     def apply(self, ctx: SpellContext, target: Entity, spec: SpellEffectSpec) -> None:
         dots = target.status.dots
-        total = sum(power * turns for power, turns in dots.values())
-        total += target.status.poison * target.status.poison_turns
+        harms = [(kind, power, turns) for kind, (power, turns, *_) in dots.items()]
+        harms.append(("poison", target.status.poison, target.status.poison_turns))
+        total = sum(PoisonRules.felt(target, kind, power) * turns for kind, power, turns in harms)
         if total <= 0:
             if ctx.caster.is_player:
                 ctx.world.log(f"Nothing festers in the {target.name}.")

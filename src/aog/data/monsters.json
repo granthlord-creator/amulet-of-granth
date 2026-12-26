@@ -42,7 +42,8 @@
     "tags": ["cultist"]
   },
   {
-    "key": "skeleton", "remains": "skeleton",
+    "key": "skeleton",
+    "poison_resist": 75, "remains": "skeleton",
     "name": "Skeleton",
     "hp": 15,
     "attack": 7,
@@ -71,6 +72,7 @@
   },
   {
     "key": "deathadder",
+    "poison_resist": 50,
     "name": "Deathadder",
     "hp": 14,
     "attack": 3,
@@ -115,6 +117,7 @@
   },
   {
     "key": "frost_wraith",
+    "poison_resist": 75,
     "name": "Frost Wraith",
     "hp": 20,
     "attack": 19,
@@ -149,6 +152,7 @@
   },
   {
     "key": "bog_witch",
+    "poison_resist": 50,
     "name": "Bog Witch",
     "hp": 11,
     "attack": 3,
@@ -348,6 +352,7 @@
   },
   {
     "key": "slime",
+    "poison_resist": 50,
     "name": "Slime",
     "hp": 14,
     "attack": 4,
@@ -373,6 +378,7 @@
   },
   {
     "key": "small_slime",
+    "poison_resist": 50,
     "name": "Small Slime",
     "hp": 6,
     "attack": 2,
@@ -478,7 +484,8 @@
     "desc": "Charges in a straight line. Step aside and it loses its balance."
   },
   {
-    "key": "bone_knight", "remains": "bone_knight",
+    "key": "bone_knight",
+    "poison_resist": 75, "remains": "bone_knight",
     "name": "Bone Knight",
     "hp": 27,
     "attack": 11,
@@ -505,6 +512,7 @@
   },
   {
     "key": "bone_pile",
+    "poison_resist": 75,
     "name": "Bones",
     "hp": 1,
     "attack": 0,
@@ -550,6 +558,7 @@
   },
   {
     "key": "skeleton_archer",
+    "poison_resist": 75,
     "name": "Skeleton Archer",
     "hp": 18,
     "attack": 11,
@@ -569,6 +578,7 @@
   },
   {
     "key": "bone_priest",
+    "poison_resist": 75,
     "name": "Bone Priest",
     "hp": 22,
     "attack": 5,
@@ -584,6 +594,7 @@
   },
   {
     "key": "ghoul",
+    "poison_resist": 50,
     "name": "Ghoul",
     "hp": 38,
     "attack": 12,
@@ -600,6 +611,7 @@
   },
   {
     "key": "undead_wolf",
+    "poison_resist": 50,
     "name": "Undead Wolf",
     "hp": 17,
     "attack": 9,
@@ -617,6 +629,7 @@
   },
   {
     "key": "crypt_guardian",
+    "poison_resist": 75,
     "name": "Crypt Guardian",
     "hp": 67,
     "attack": 9,
@@ -649,6 +662,7 @@
   },
   {
     "key": "raised_orc",
+    "poison_resist": 50,
     "name": "Orc",
     "hp": 18,
     "attack": 8,
@@ -663,6 +677,7 @@
   },
   {
     "key": "raised_troll",
+    "poison_resist": 50,
     "name": "Troll",
     "hp": 38,
     "attack": 14,

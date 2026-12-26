@@ -35,6 +35,7 @@ class MonsterTemplate:
     attack_time: int = 100
     poison: int = 0
     bleed: int = 0
+    poison_resist: int = 0
     desc: str = ""
     xp: int = 1
     element: str = ""

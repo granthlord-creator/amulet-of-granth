@@ -1,21 +1,25 @@
 """
 Classes or Structs:
-    PoisonRules: Says how strong the poison in the hero's veins may become.
+    PoisonRules: Says how strong poison may become, and who shrugs it off.
 
 Purpose:
     This module keeps poison dangerous without letting it decide a fight alone.
     Poison used to grow with every bite, so a short fight could end in certain death.
-    Now only the first bites add up, and later ones just keep the poison going.
+    Now only the first bites add up on the hero, and bones or slime feel little of any poison.
 
 Description:
     PoisonRules is a stateless rule helper used by combat, spells and lingering harm.
-    A dose is what one bite or spell brings, halved by HERO_POISON_PCT and lowered by resistance.
-    The total never rises above POISON_DOSES times the newest dose, but it never drops either.
+    The hero's dose is halved and resisted once, and never adds up beyond POISON_DOSES doses.
+    A monster resists each tick instead, so every source of poison is covered in one place.
 """
 
 from __future__ import annotations
 
+from aog.ecs.entity import Entity
 from aog.systems.constants import HERO_POISON_PCT, POISON_DOSES
+from aog.systems.crafts.constants import BLADE_POISON
+
+POISONS = frozenset({"poison", "poison_dot", "venom", BLADE_POISON})
 
 
 class PoisonRules:
@@ -28,3 +32,10 @@ class PoisonRules:
     def stack(old: int, dose: int) -> int:
         """The poison after another dose."""
         return max(old, min(old + dose, dose * POISON_DOSES))
+
+    @staticmethod
+    def felt(target: Entity, kind: str, power: int) -> int:
+        """What a tick of harm really does to a creature; the hero resisted it already."""
+        if target.monster is None or kind not in POISONS:
+            return power
+        return -(-power * (100 - target.monster.poison_resist) // 100)
