@@ -187,6 +187,7 @@ W:\AoG\
 │   ├── rendering/              # renderers, consoles, camera
 │   ├── ui/                     # widgets, panels, message log
 │   ├── persistence/            # save/load, serialization
+│   ├── achievements/           # achievement interface for store services
 │   └── data/                   # JSON/TOML definitions (monsters, items, tiles)
 └── tests/                      # mirrors src/aog/
 ```
