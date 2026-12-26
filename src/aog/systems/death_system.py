@@ -29,6 +29,7 @@ from aog.events.loot_dropped_event import LootDroppedEvent
 from aog.systems.bones.bone_rules import BoneRules
 from aog.systems.champions.champion_endings import ChampionEndings
 from aog.systems.constants import MONSTER_CONSUMABLE_CHANCE, MONSTER_DROP_CHANCE
+from aog.systems.crafts.blade_venom import BladeVenom
 from aog.systems.crafts.blood_debt import BloodDebt
 from aog.systems.experience_system import ExperienceSystem
 from aog.systems.gear_traits.kill_traits import KillTraits
@@ -85,6 +86,7 @@ class DeathSystem(BaseSystem):
             return
         RemainsRules.leave(world, victim)
         BloodDebt.repay(world, victim, events)
+        BladeVenom.reap(world, victim, self._modifiers.of(world.hero), events)
         stand_in, world.stand_in = world.stand_in, None
         try:
             self._reward(world, victim, events)

@@ -36,6 +36,7 @@ from aog.ai.behaviours.toller_behaviour import TollerBehaviour
 from aog.ai.behaviours.troll_king_behaviour import TrollKingBehaviour
 from aog.ai.chase_ai import ChaseAi
 from aog.ai.close_quarters import CloseQuarters
+from aog.ai.decoyed_ai import DecoyedAi
 from aog.ai.monster_caster_protocol import MonsterCasterProtocol
 from aog.content.constants import (
     BOMBER,
@@ -101,6 +102,8 @@ class MonsterBrain(BaseMonsterAi):
     def act(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:
         assert monster.monster is not None
         if BoneRules.is_pile(monster):
+            return
+        if DecoyedAi.try_act(world, monster, events):
             return
         lost = CloseQuarters.begin(world, monster)
         if not lost or "fear" in monster.status.buffs:

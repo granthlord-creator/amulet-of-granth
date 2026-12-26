@@ -46,6 +46,7 @@ from aog.systems.court.hands_effect import HandsEffect
 from aog.systems.court.sweep_effect import SweepEffect
 from aog.systems.court.veil_effect import VeilEffect
 from aog.systems.crafts.brew_rules import BrewRules
+from aog.systems.crafts.caltrops import Caltrops
 from aog.systems.crafts.holy_ground_effect import HolyGroundEffect
 from aog.systems.crafts.holy_retribution import HolyRetribution
 from aog.systems.crafts.kunai_payload import KunaiPayload
@@ -160,7 +161,7 @@ class GameRules:
         for landing in (SweepEffect, HandsEffect, VeilEffect):
             zones.effects.register(landing(stats, afflictions))
         zones.effects.register(HolyGroundEffect(combat.outgoing, death))
-        projectiles.payloads.register(KunaiPayload(MissileStrike(combat, stats, death)))
+        projectiles.payloads.register(KunaiPayload(MissileStrike(combat, stats, death), stats))
         spells = SpellRegistry(content, combat, stats, fov, projectiles, zones, afflictions, mana)
         ranged = RangedSystem(content, combat, stats, projectiles, afflictions, death)
         levels = LevelGenerator(content)
@@ -204,6 +205,7 @@ class GameRules:
                 pastimes,
                 HolyRetribution(combat),
                 court,
+                Caltrops(stats, death),
             ),
             equipment=equipment,
             floors=FloorSystem(content, dungeon, fov),

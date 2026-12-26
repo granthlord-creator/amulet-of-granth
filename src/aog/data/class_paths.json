@@ -90,5 +90,93 @@
         }
       ]
     }
+  ],
+  "rogue": [
+    {
+      "level": 5,
+      "options": [
+        {
+          "key": "smoke_bomb",
+          "name": "Smoke Bomb",
+          "ability": true,
+          "desc": "A 3x3 cloud, up to 5 tiles away or on yourself, for 4 turns. Enemies in it or behind it lose track of you."
+        },
+        {
+          "key": "caltrops",
+          "name": "Caltrops",
+          "ability": true,
+          "desc": "Spikes on a 3x3 area for 8 turns. Every enemy step onto them deals 50% damage and makes Poisoned Blade's poison hurt twice."
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "options": [
+        {
+          "key": "coated_kunai",
+          "name": "Coated Kunai",
+          "upgrades": [
+            "poisoned_blade",
+            "kunai"
+          ],
+          "mods": {
+            "coated_kunai": 1
+          },
+          "desc": "Poisoned Blade also works on your next Kunai. Its poison ignores half of an enemy's poison resistance."
+        },
+        {
+          "key": "cruel_venom",
+          "name": "Cruel Venom",
+          "upgrades": [
+            "poisoned_blade"
+          ],
+          "mods": {
+            "cruel_venom": 1
+          },
+          "desc": "When an enemy dies with your poison in it, Poisoned Blade is ready again. The poison ignores half of an enemy's poison resistance."
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "options": [
+        {
+          "key": "shadowstep",
+          "name": "Shadowstep",
+          "ability": true,
+          "desc": "Appear behind an enemy up to 5 tiles away. This doesn't hide you."
+        },
+        {
+          "key": "decoy",
+          "name": "Decoy",
+          "ability": true,
+          "desc": "Put a dummy next to you. Enemies that are fighting you attack it for 4 turns, or 2 turns if it is a boss."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "options": [
+        {
+          "key": "unseen",
+          "name": "Unseen",
+          "mods": {
+            "silent": 3
+          },
+          "desc": "Killing an enemy that hasn't noticed you hides you for 3 turns, so you can sneak up on the next one."
+        },
+        {
+          "key": "spreading_venom",
+          "name": "Spreading Venom",
+          "upgrades": [
+            "poisoned_blade"
+          ],
+          "mods": {
+            "spreading_venom": 1
+          },
+          "desc": "When an enemy dies with your poison in it, the poison jumps to the nearest enemy within 3 tiles. It jumps only once."
+        }
+      ]
+    }
   ]
 }

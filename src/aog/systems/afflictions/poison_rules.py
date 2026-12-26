@@ -38,4 +38,6 @@ class PoisonRules:
         """What a tick of harm really does to a creature; the hero resisted it already."""
         if target.monster is None or kind not in POISONS:
             return power
-        return -(-power * (100 - target.monster.poison_resist) // 100)
+        keen = kind == BLADE_POISON and target.status.keen_venom
+        resist = target.monster.poison_resist * (1 if keen else 2)
+        return -(-power * (200 - resist) // 200)

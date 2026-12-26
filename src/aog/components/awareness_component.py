@@ -26,6 +26,7 @@ class AwarenessComponent:
     last_seen: Point | None = None
     suspicion: int = 0
     lost_turns: int = 0
+    wary: bool = False
 
     def notice(self, point: Point) -> None:
         self.aware = True

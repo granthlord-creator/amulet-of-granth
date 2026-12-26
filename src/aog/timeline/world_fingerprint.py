@@ -169,6 +169,7 @@ class WorldFingerprint:
             e.awareness.suspicion,
             e.awareness.lost_turns,
             status.poison_trail,
+            (status.spiked, status.keen_venom, status.jumped_venom, e.awareness.wary),
             WorldFingerprint._brain(e),
             tuple(sorted(status.buffs.items())),
             tuple(sorted((k, tuple(v)) for k, v in status.dots.items())),

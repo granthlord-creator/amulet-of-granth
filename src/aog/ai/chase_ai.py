@@ -22,6 +22,7 @@ from aog.ai.monster_caster_protocol import MonsterCasterProtocol, NullMonsterCas
 from aog.ai.path_finder import PathFinder
 from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
+from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.entity_moved_event import EntityMovedEvent
@@ -61,6 +62,14 @@ class ChaseAi(BaseMonsterAi):
         if position.point == goal:
             awareness.forget()
             return
+        self.step_toward(world, monster, goal, events)
+
+    @staticmethod
+    def step_toward(
+        world: World, monster: Entity, goal: Point, events: list[BaseEvent]
+    ) -> None:
+        """Take one step on the shortest way around the other monsters."""
+        position = monster.position
         others = [m.position.point for m in world.monsters() if m is not monster]
         path = PathFinder.path(world.game_map.walkable, position.point, goal, others)
         if path:

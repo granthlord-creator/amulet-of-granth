@@ -1,9 +1,9 @@
 """
 Classes or Structs:
-    WarriorBot: Plays a Warrior who fights, explores and uses every ability it has.
+    ClassBot: Plays a hero who fights, explores and uses every ability it has.
 
 Purpose:
-    These tests play real floors with a Warrior who has learned everything up to level 20.
+    These tests play real floors with heroes who have learned everything up to level 20.
     Saving, loading and rewinding must give exactly the same hero, talents and weapons.
     No hurled weapon may ever vanish or appear twice on the way.
 
@@ -28,6 +28,9 @@ from aog.persistence.timeline_serializer import TimelineSerializer
 from aog.systems.game_rules import GameRules
 from aog.timeline.world_fingerprint import WorldFingerprint
 
+SMOKE = ("smoke_bomb", "coated_kunai", "shadowstep", "unseen")
+SPIKES = ("caltrops", "cruel_venom", "decoy", "spreading_venom")
+UNAIMED = ("brace", "switch", "cleave", "poisoned_blade")
 FIRST = ("weapon_throw", "rhythm", "execute", "zwerchhau")
 SECOND = ("lunge", "sunder", "disarm", "follow_up")
 SWORD, SPARE = "rusty_sword", "rusty_greatsword"
@@ -40,10 +43,10 @@ def quick_rules(kit):
     return GameRules.build(dataclasses.replace(kit.content, progression=curve))
 
 
-class WarriorBot:
-    def __init__(self, rules, picks: tuple[str, ...], seed: int) -> None:
+class ClassBot:
+    def __init__(self, rules, class_key: str, picks: tuple[str, ...], seed: int) -> None:
         self.serializer = TimelineSerializer(rules)
-        self.timeline = self.serializer.new_timeline(seed, "warrior")
+        self.timeline = self.serializer.new_timeline(seed, class_key)
         self.rules, self.picks = rules, picks
         self.used: set[str] = set()
         self.explored = np.zeros_like(self.world.visible)
@@ -73,7 +76,7 @@ class WarriorBot:
             return False
         for key in reversed(registry.for_player(player)):
             tile = registry.auto_tile(world, player, key) or ()
-            if (tile or key in ("brace", "switch", "cleave")) and self.do("ability", key, *tile):
+            if (tile or key in UNAIMED) and self.do("ability", key, *tile):
                 self.used.add(key)
                 return True
         return False
@@ -93,11 +96,14 @@ class WarriorBot:
         return sorted(k for k in [*found, *world.floor_items.values()] if k in (SWORD, SPARE))
 
 
-@pytest.mark.parametrize("picks", [FIRST, SECOND])
-def test_a_grown_warrior_saves_and_rewinds_exactly(quick_rules, picks):
+@pytest.mark.parametrize(
+    "class_key, picks",
+    [("warrior", FIRST), ("warrior", SECOND), ("rogue", SMOKE), ("rogue", SPIKES)],
+)
+def test_a_grown_hero_saves_and_rewinds_exactly(quick_rules, class_key, picks):
     used: set[str] = set()
     for seed in (2, 5):
-        bot = WarriorBot(quick_rules, picks, seed)
+        bot = ClassBot(quick_rules, class_key, picks, seed)
         owned = bot.weapons()
         for _ in range(260):
             if not bot.world.player.alive:

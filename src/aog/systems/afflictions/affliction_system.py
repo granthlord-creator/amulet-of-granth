@@ -144,15 +144,16 @@ class AfflictionSystem:
                 continue
             power = entry[POWER]
             if kind == BLADE_POISON:
-                power *= 1 + self._steps_taken(target)
+                power *= 1 + self._steps_taken(target) + target.status.spiked
+                target.status.spiked = 0
             power = PoisonRules.felt(target, kind, power)
             target.health.hp -= power
             events.append(DamageTickedEvent(target.eid, power, kind))
             entry[TURNS] -= 1
-            if entry[TURNS] <= 0:
-                del dots[kind]
             if target.health.hp <= 0 and not target.is_player:
                 self._death.kill(world, target, events)
+            if entry[TURNS] <= 0:
+                dots.pop(kind, None)
 
     @staticmethod
     def _steps_taken(target: Entity) -> int:

@@ -288,11 +288,14 @@ First-turn chance at 1 / 4 / 8 tiles, and how often you reach the monster unseen
 - The monster chases you to the last place it saw you. If it gets there and can't see you, it becomes unaware again. A Halfling is forgotten after 2 turns out of sight, except by bosses.
 - Hitting, hexing or frightening a monster makes it aware. A Scroll of Noise alerts the whole floor.
 - One monster noticing you does **not** alert the others, unless it is a Hunting Dog that gets to bark or a coward that reaches a friend. See Behaviours in section 14.
+- While you or a monster stand in fog, that monster can't notice you.
 - A closed eye marks unaware monsters. Point at one to see its exact chance.
 
 ### Backstab
 
 Only Rogues backstab, with melee weapons, arrows or Kunai. The target must be unaware.
+
+An enemy that survives a backstab stays wary for good: later backstabs on it get half the bonus, so x2 instead of x3.
 
 A crit on a backstab adds only 25% damage, for everyone. Bonuses to crit damage don't change that.
 
@@ -401,7 +404,7 @@ Each level gives +2 max health and one point. You choose where it goes: Strength
 | 35 | 34,476 |
 | 40 | 49,018 |
 
-At levels 5, 10, 15 and 20 a Warrior also picks one of two talents, listed under [Classes and abilities](#13-classes-and-abilities). The game waits until you choose. Other classes have no talents yet.
+At levels 5, 10, 15 and 20 a Warrior or Rogue also picks one of two talents, listed under [Classes and abilities](#13-classes-and-abilities). The game waits until you choose. Other classes have no talents yet.
 
 ### Perks
 
@@ -622,6 +625,15 @@ Fragile but slippery. Strikes once, then runs.
 - **Abilities:** Kunai, Poisoned Blade
 - **Starts with:** Rusty Dagger, Rusty Dagger, Worn Jerkin
 
+| Level | Choose one | or the other |
+|---|---|---|
+| 5 | **Smoke Bomb** (ability) | **Caltrops** (ability) |
+| 10 | **Coated Kunai:** Poisoned Blade also works on your next Kunai | **Cruel Venom:** when an enemy dies with your poison in it, Poisoned Blade is ready again |
+| 15 | **Shadowstep** (ability) | **Decoy** (ability) |
+| 20 | **Unseen:** killing an enemy that hasn't noticed you hides you for 3 turns | **Spreading Venom:** when an enemy dies with your poison in it, the poison jumps once to the nearest enemy within 3 tiles |
+
+Coated Kunai and Cruel Venom also make the poison ignore half of an enemy's poison resistance.
+
 ### Berserker
 
 The closer to death, the harder the blows.
@@ -697,6 +709,10 @@ Humans recharge 20% faster, Kunai included.
 | Disarm | Warrior, level 15 | 12 | An enemy next to you deals half damage and can't shoot for 5 turns, or 2 turns if it is a boss |
 | Kunai | Rogue | 6 per Kunai | Throw one of three knives up to 5 tiles in half a turn. An enemy that hasn't noticed you takes triple damage |
 | Poisoned Blade | Rogue | 15 | Your next melee hit poisons for 12 turns, and the poison hurts again with every step the enemy takes |
+| Smoke Bomb | Rogue, level 5 | 20 | A 3x3 cloud up to 5 tiles away, or on yourself, for 4 turns. Enemies in it or behind it lose track of you |
+| Caltrops | Rogue, level 5 | 12 | Spikes on a 3x3 area up to 5 tiles away for 8 turns. Every enemy step onto them deals 50% damage |
+| Shadowstep | Rogue, level 15 | 10 | Appear behind an enemy up to 5 tiles away. This doesn't hide you |
+| Decoy | Rogue, level 15 | 20 | Put a dummy next to you. Enemies that are fighting you attack it for 4 turns, or 2 turns if it is a boss |
 | Rampage | Berserker | 30 | For 10 turns Fury counts double and every kill makes your next step or attack free, but you have 9 less Defense and can't read scrolls |
 | Blood Call | Berserker | 20 | Every enemy within 5 tiles must come and fight you up close for 4 turns |
 | Holy Ground | Paladin | 20 | Bless the 3x3 tiles around you for 8 turns. You take 25% less damage there, and enemies burn, the undead and cultists most of all |
@@ -713,7 +729,9 @@ Humans recharge 20% faster, Kunai included.
 - **Second weapon set (Warrior):** fill the two extra slots beside the helmet in the bag screen. Only the weapons in your hands count. With a shield, button 1 is Shield Bash; without one it is Cleave. Switching during Brace changes the kind of guard. Bosses, Trolls and Ogres can't be pushed.
 - **Hurled weapons (Warrior):** the weapon hits the first enemy in its way and lands there. Picking it up costs no time, and taking the stairs brings it along. It returns to the set that misses it, or to your bag.
 - **Kunai (Rogue):** weapon + 2 for every 3 Dexterity decides the damage. Each one comes back 6 turns after the last. From the shadows it counts as a backstab.
-- **Poisoned Blade (Rogue):** waits for your next melee hit. Dexterity makes the poison stronger, and it hurts again whenever the enemy takes a step. So hit once and run.
+- **Poisoned Blade (Rogue):** waits for your next melee hit. Dexterity makes the poison stronger, and it hurts again whenever the enemy takes a step. So hit once and run. A step onto Caltrops makes it hurt twice.
+- **Smoke Bomb (Rogue):** you can't see through the cloud either. The quick key throws it at your own feet.
+- **Decoy (Rogue):** fooled enemies still know about you, so you can't backstab them. Archers and casters walk up to the dummy instead of shooting.
 - **Rampage (Berserker):** Fury counts double. A kill makes the next step or attack free. No scrolls and no healing over time while it lasts.
 - **Blood Call (Berserker):** archers and casters drop their tricks too. Champions listen for half as long, bosses not at all.
 - **Holy Ground (Paladin):** each turn it burns enemies for 7% of your maximum health, three times as much for undead and cultists. Poison potions and Venom weapons break your oath until the next new floor.

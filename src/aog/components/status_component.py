@@ -29,6 +29,9 @@ class StatusComponent:
     buffs: dict[str, int] = field(default_factory=dict)
     dots: dict[str, list[int]] = field(default_factory=dict)
     poison_trail: tuple[int, int] | None = None
+    spiked: int = 0
+    keen_venom: bool = False
+    jumped_venom: bool = False
     spent: set[str] = field(default_factory=set)
     met: set[str] = field(default_factory=set)
     flurry: int = 0

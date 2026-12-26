@@ -18,12 +18,14 @@ from __future__ import annotations
 import numpy as np
 import pygame
 
+from aog.content import modifier_keys as mk
 from aog.content.constants import ARGUING, PATROLLING, RESIST_NAMES, SLEEPING, WORKING
 from aog.core.types import Point
 from aog.ecs.world import World
 from aog.rendering.camera import Camera
 from aog.rendering.constants import CHAMPION_BLUE, TILE
 from aog.systems.constants import SPIRIT_WARD, SPIRIT_WARD_PCT
+from aog.systems.crafts.decoy import Decoy
 from aog.systems.defense_rules import DefenseRules
 from aog.systems.game_rules import GameRules
 from aog.ui.inventory.gear_comparison import GearComparison
@@ -136,6 +138,10 @@ class HoverInspector:
             for key, text in CRAFT_LINES.items()
             if key in monster.status.buffs or key in monster.status.dots
         ]
+        if Decoy.lure(world, monster) is not None:
+            lines.append(("Fooled: it attacks your decoy", GAIN))
+        if monster.awareness.wary and rules.combat.traits(world.player).has(mk.BACKSTAB):
+            lines.append(("Wary: backstabs are half as strong", LOSS))
         if champion is not None:
             book = rules.content.champions
             traits = [book.trait(key) for key in (*champion.modifiers, champion.power)]

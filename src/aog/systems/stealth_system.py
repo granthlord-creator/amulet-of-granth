@@ -46,6 +46,8 @@ class StealthSystem(BaseSystem):
         player, position = world.player, monster.position
         if "hidden" in player.status.buffs or not world.is_visible(position.x, position.y):
             return 0.0
+        if player.position.point in world.fog.tiles or position.point in world.fog.tiles:
+            return 0.0
         if self._looks_away(player, monster):
             return 0.0
         perception = self._perception(monster)

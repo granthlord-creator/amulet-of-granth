@@ -67,8 +67,9 @@ class OutgoingDamageRules:
             factor *= 1 + missing * fury / 10000
         backstab = weapon and mods.has(mk.BACKSTAB) and self.is_unaware(player, target)
         if backstab:
-            factor *= 1 + mods.get(mk.BACKSTAB) / 100
-            notes.append("Backstab!")
+            wary = target.awareness.wary
+            factor *= 1 + mods.get(mk.BACKSTAB) / (200 if wary else 100)
+            notes.append("Backstab, but it was wary!" if wary else "Backstab!")
         if weapon and OPENING in player.status.buffs:
             factor *= 1 + OPENING_BLOW_PCT / 100
             notes.append("Opening blow!")

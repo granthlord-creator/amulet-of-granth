@@ -43,6 +43,26 @@
    {"name": "victim_over", "frames": 20, "size": [37, 45], "offset": [-18, -22], "anchor": "victim", "layer": "over"}
   ],
   "links": []},
+ "caltrops": {"hit": 0.0,
+  "tracks": [
+   {"name": "hold_ground", "frames": 8, "size": [48, 48], "offset": [-24, -24], "anchor": "zone", "layer": "ground", "loop": true}
+  ],
+  "links": []},
+ "decoy": {"hit": 0.0,
+  "tracks": [
+   {"name": "hold_over", "frames": 6, "size": [21, 28], "offset": [-10, -21], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []},
+ "smoke_bomb": {"hit": 0.0,
+  "tracks": [
+   {"name": "target_over", "frames": 16, "size": [64, 64], "offset": [-32, -32], "anchor": "target", "layer": "over"}
+  ],
+  "links": []},
+ "shadowstep": {"hit": 0.0,
+  "tracks": [
+   {"name": "target_over", "frames": 14, "size": [35, 45], "offset": [-17, -22], "anchor": "target", "layer": "over"}
+  ],
+  "links": []},
  "weapon_throw": {
   "tracks": [
    {"name": "flight_over", "frames": 8, "size": [17, 17], "offset": [-8, -8], "anchor": "flight", "layer": "over", "loop": true}

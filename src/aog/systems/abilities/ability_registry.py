@@ -30,7 +30,9 @@ from aog.systems.abilities.blood_curse_ability import BloodCurseAbility
 from aog.systems.abilities.blood_harvest_ability import BloodHarvestAbility
 from aog.systems.abilities.bomb_ability import BombAbility
 from aog.systems.abilities.brace_ability import BraceAbility
+from aog.systems.abilities.caltrops_ability import CaltropsAbility
 from aog.systems.abilities.cleave_ability import CleaveAbility
+from aog.systems.abilities.decoy_ability import DecoyAbility
 from aog.systems.abilities.disarm_ability import DisarmAbility
 from aog.systems.abilities.distill_ability import DistillAbility
 from aog.systems.abilities.execute_ability import ExecuteAbility
@@ -39,7 +41,9 @@ from aog.systems.abilities.kunai_ability import KunaiAbility
 from aog.systems.abilities.lunge_ability import LungeAbility
 from aog.systems.abilities.self_buff_ability import SelfBuffAbility
 from aog.systems.abilities.self_buff_specs import SELF_BUFF_SPECS
+from aog.systems.abilities.shadowstep_ability import ShadowstepAbility
 from aog.systems.abilities.shield_bash_ability import ShieldBashAbility
+from aog.systems.abilities.smoke_bomb_ability import SmokeBombAbility
 from aog.systems.abilities.switch_ability import SwitchAbility
 from aog.systems.abilities.throw_ability import ThrowAbility
 from aog.systems.abilities.weapon_throw_ability import WeaponThrowAbility
@@ -87,6 +91,10 @@ class AbilityRegistry:
             AegisAbility(stats),
             BloodCallAbility(stats),
             KunaiAbility(stats, projectiles),
+            SmokeBombAbility(stats, fov),
+            CaltropsAbility(stats, zones),
+            ShadowstepAbility(stats, fov),
+            DecoyAbility(stats, zones),
             ThrowAbility(combat, stats, fov),
             BombAbility(content, combat, stats, brews),
             DistillAbility(content, stats),

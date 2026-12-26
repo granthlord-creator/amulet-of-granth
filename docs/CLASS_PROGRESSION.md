@@ -1,6 +1,6 @@
 # Class progression
 
-How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar, the icons and the Warrior up to level 20 are built. The other classes, and everything from level 25 on, are not.**
+How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar, the icons and the Warrior and the Rogue up to level 20 are built. The other classes, and everything from level 25 on, are not.**
 
 What each class can do at level 1 is in [CLASS_DESIGN.md](CLASS_DESIGN.md). This file adds what comes after, plus two new classes: the Elementalist and the Ranger.
 
@@ -115,7 +115,7 @@ The numbers of all nine classes are **approved**. They are first guesses and sti
 | 5 | **Smoke Bomb:** a cloud that makes enemies lose track of you | **Caltrops:** spikes in a 3x3 area. Steps there hurt, and trigger Poisoned Blade's poison twice |
 | 10 | **Coated Kunai:** Poisoned Blade also works on your next Kunai | **Cruel Venom:** when a poisoned enemy dies, Poisoned Blade is ready again |
 | 15 | **Shadowstep:** appear behind an enemy up to 5 tiles away | **Decoy:** leave a dummy that enemies attack for a few turns |
-| 20 | **Unseen:** killing an unaware enemy alerts nobody | **Spreading Venom:** when a poisoned enemy dies, its poison jumps to one enemy nearby |
+| 20 | **Unseen:** killing an unaware enemy hides you for 3 turns | **Spreading Venom:** when a poisoned enemy dies, its poison jumps to one enemy nearby |
 | 25 | **Death Mark:** mark an enemy for 5 turns. When it ends, half of all the damage you dealt to it lands again | |
 | 28 | **Vanish:** disappear for 3 turns, even in plain sight | **Tripwire:** a wire across a corridor. The first enemies to cross it fall and lose 2 turns |
 | 31 | **Limit Break:** one press throws all your Kunai, spread over the nearest enemies | |
@@ -137,6 +137,9 @@ The numbers of all nine classes are **approved**. They are first guesses and sti
 - **Decoy** doesn't allow backstabs. Enemies attacking it still know you are there.
 - **Wary enemies:** the first backstab on an enemy deals triple damage, later ones on the same enemy deal double. This covers bosses and every way of hiding.
 - **Shadowstep** moves you but doesn't hide you. It is no longer saved for the mixed schools.
+- **Unseen** was first written as "alerts nobody", but silent kills never alerted anyone. So it hides the Rogue instead. A Silent dagger adds its own 3 turns.
+- **Smoke** blinds both sides: the Rogue can't see into the cloud either. While you or an enemy stand in any fog, that enemy can't notice you. This counts for the Scroll of Fog too.
+- **Shadowstep** needs a free tile next to the enemy, and works while you are rooted.
 - **Spreading Venom** jumps once, keeps only its remaining turns, and never readies Poisoned Blade.
 
 ## Elementalist: the Combiner (new)

@@ -35,6 +35,22 @@ LUNGE_POWER = 1.25
 EXECUTE_SHARE = 3
 EXECUTE_POWER = 2.5
 
+POISONED_BLADE = "poisoned_blade"
+VENOM_JUMP = 3
+TOSS_RANGE = 5
+SMOKE_TURNS = 4
+CALTROPS = "caltrops"
+CALTROPS_TURNS = 8
+CALTROPS_PCT = 50
+CALTROPS_COLOR = (190, 196, 210)
+SHADOWSTEP_RANGE = 5
+DECOY, DECOYED = "decoy", "decoyed"
+DECOY_TURNS = 4
+DECOY_BOSS_TURNS = 2
+DECOY_COLOR = (222, 184, 96)
+# Things that simply lie on the floor: they neither shine nor give off magic.
+PLAIN_ZONES = frozenset({CALTROPS, DECOY})
+
 BLADE_POISON = "blade_poison"
 BLADE_POISON_TURNS = 12
 BLADE_POISON_SHARE = 4

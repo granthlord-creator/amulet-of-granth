@@ -60,6 +60,7 @@ from aog.rendering.lighting.light_mood import LightMood
 from aog.rendering.lighting.light_source import LightSource
 from aog.rendering.projectile_tracker import ProjectileTracker
 from aog.rendering.visual_tracker import VisualTracker
+from aog.systems.crafts.constants import PLAIN_ZONES
 
 SPELL_SHARE = 0.32
 ZONE_SHARE = 0.18
@@ -115,7 +116,7 @@ class LightCollector:
                 yield LightSource(x, y, PROJECTILE_REACH, color, glow=0.8)
         for zone in world.zones:
             tiles = [tile for tile in zone.tiles if cls._seen(world, *tile)]
-            if tiles:
+            if tiles and zone.effect_key not in PLAIN_ZONES:
                 x, y = Camera.tile_center(
                     sum(t[0] for t in tiles) / len(tiles), sum(t[1] for t in tiles) / len(tiles)
                 )

@@ -37,6 +37,7 @@ from aog.rendering.lighting.light_mood import LightMood
 from aog.rendering.projectile_tracker import ProjectileTracker
 from aog.rendering.visual_tracker import VisualTracker
 from aog.systems.constants import SIGHT_RADIUS
+from aog.systems.crafts.constants import PLAIN_ZONES
 
 MAX_PARTICLES = 420
 DRIFT_RATE = 34.0
@@ -121,6 +122,8 @@ class AmbientEmitter:
 
     def _zones(self, dt: float, world: World) -> None:
         for zone in world.zones:
+            if zone.effect_key in PLAIN_ZONES:
+                continue
             styles = self._styles.of(zone.color) or (MAGIC,)
             for tile in zone.tiles:
                 if self._seen(world, tile):

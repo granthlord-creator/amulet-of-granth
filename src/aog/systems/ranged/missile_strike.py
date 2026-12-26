@@ -57,6 +57,7 @@ class MissileStrike:
         unseen = not target.awareness.aware
         target.health.hp -= damage
         target.awareness.notice(player.position.point)
+        target.awareness.wary = target.awareness.wary or boost.backstab
         events.append(AttackHitEvent(player.eid, target.eid, damage, crit, 0))
         notes = "".join(f" {note}" for note in boost.notes)
         shot = f"{EchoRules.owner(player)} {missile} hits the {target.name} for {damage}"

@@ -40,17 +40,11 @@ from aog.systems.constants import (
     VENOM_POISON,
     VENOM_TURNS,
 )
-from aog.systems.crafts.constants import (
-    BLADE_POISON,
-    BLADE_POISON_SHARE,
-    BLADE_POISON_TURNS,
-    DISARM_BLOW_PCT,
-    DISARMED,
-)
+from aog.systems.crafts.blade_venom import BladeVenom
+from aog.systems.crafts.constants import DISARM_BLOW_PCT, DISARMED
 from aog.systems.crafts.curse_rules import CurseRules
 from aog.systems.crafts.flowing_water import FlowingWater
 from aog.systems.crafts.zwerchhau import Zwerchhau
-from aog.systems.damage_scaling import DamageScaling
 from aog.systems.death_system import DeathSystem
 from aog.systems.defense_rules import DefenseRules
 from aog.systems.derived_stats import DerivedStats
@@ -138,13 +132,15 @@ class CombatSystem(BaseSystem):
         notes = "".join(f" {note}" for note in boost.notes)
         blow = f"{EchoRules.subject(player)} the {target.name} for {total}{extra}"
         world.log(f"{blow}{' CRIT!' if crit else ''}{notes}.", heard=True)
-        if not boost.backstab:
+        if boost.backstab:
+            target.awareness.wary = True
+        else:
             NoiseSystem.ring(world, target.position.point, events)
         self.leech(player, stats, total, events)
         self.thirst(player, stats, crit, events)
         self.curses.share(world, target, total, events)
         if target.health.hp > 0:
-            self._poison_blade(player, target, stats, events)
+            BladeVenom.coat(player, target, stats, events)
             self._apply_procs(target, stats.procs, events)
         BlowTraits.crush(self._stats, target, stats, crit, events)
         BlowTraits.vanish(player, target, stats, unseen)
@@ -190,19 +186,6 @@ class CombatSystem(BaseSystem):
         """Every kill of a rampaging hero makes the next step or attack free."""
         if "rampage" in player.status.buffs:
             player.status.buffs["free_move"] = 1
-
-    @staticmethod
-    def _poison_blade(
-        player: Entity, target: Entity, stats: DerivedStats, events: list[BaseEvent]
-    ) -> None:
-        """A coated blade leaves a poison that hurts more the further its victim walks."""
-        if player.status.buffs.pop("poisoned_blade", None) is None:
-            return
-        power = DamageScaling.technique(stats.weapon, stats.dexterity, BLADE_POISON_SHARE)
-        power = EchoRules.dealt(player, power)
-        target.status.dots[BLADE_POISON] = [power, BLADE_POISON_TURNS]
-        target.status.poison_trail = target.position.point
-        events.append(StatusAppliedEvent(target.eid, BLADE_POISON, BLADE_POISON_TURNS))
 
     def heal(self, player: Entity, amount: int, events: list[BaseEvent]) -> int:
         heal = max(0, min(amount, self._stats.max_hp(player) - player.health.hp))

@@ -36,7 +36,7 @@ from aog.rendering.camera import Camera
 from aog.rendering.constants import TILE
 from aog.rendering.hero_pose import HeroPose
 from aog.rendering.projectile_art import projectile_art
-from aog.systems.crafts.constants import HOLY_ZONE, KUNAI_PAYLOAD
+from aog.systems.crafts.constants import HOLY_ZONE, KUNAI_PAYLOAD, PLAIN_ZONES
 from aog.systems.spells.constants import ZONE_EFFECT
 
 ZONE_PARTICLES = 4
@@ -47,7 +47,7 @@ SPARE_LAUNCHES = 32
 WOUNDING_ART = frozenset({"goblin_arrow", "bone_arrow", "orc_chain"})
 # Whether a missile wounds is known only after all events of the action were heard.
 NEXT_FRAME = 0.001
-DRAWN_ZONES = frozenset({HOLY_ZONE, ZONE_EFFECT})
+DRAWN_ZONES = frozenset({HOLY_ZONE, ZONE_EFFECT}) | PLAIN_ZONES
 
 
 class ProjectileFeedback:

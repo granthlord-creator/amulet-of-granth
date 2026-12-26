@@ -36,7 +36,7 @@ def test_missed_picks_come_one_after_the_other(kit):
 
 
 def test_other_classes_have_nothing_to_pick_yet(kit):
-    timeline = kit.timeline(3, "rogue")
+    timeline = kit.timeline(3, "monk")
     timeline.world.player.progression.level = 30
     assert not timeline.world.choice_waiting
     assert not any(
@@ -76,5 +76,5 @@ def test_every_talent_in_the_data_file_is_real(kit):
             for option in step.options:
                 assert option.key in icons
                 assert (option.key in abilities) is option.ability
-                assert option.ability or (option.mods and option.upgrades)
+                assert option.ability or option.mods
                 assert set(option.upgrades) <= abilities

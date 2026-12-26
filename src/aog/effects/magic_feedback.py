@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 from aog.core.event_bus import EventBus
+from aog.effects.ability_feedback import SHADOWSTEP, SMOKE_BOMB
 from aog.effects.constants import FOG_COLOR, LEVEL_FLASH, TELEPORT_FLASH
 from aog.effects.feedback_context import FeedbackContext
 from aog.effects.particle_styles import MAGIC
@@ -53,8 +54,10 @@ class MagicFeedback:
         self._c.effects.text(cx, cy - 30, "SHRIEK!", RED, 34, 1.0)
 
     def on_fog(self, event: FogReleasedEvent) -> None:
-        cx, cy = self._c.center(event.eid)
+        cx, cy = Camera.tile_center(*event.tile) if event.tile else self._c.center(event.eid)
         self._c.effects.burst(cx, cy, FOG_COLOR, 40, 120, size=5, life=0.9)
+        if event.tile is not None:
+            self._c.stage.play(SMOKE_BOMB, target=Anchor(cx, cy))
 
     def on_teleport(self, event: EntityTeleportedEvent) -> None:
         fx = self._c.effects
@@ -65,6 +68,11 @@ class MagicFeedback:
             self._c.visuals.place(event.eid, position.x, position.y)
             if stage.notes.act == WIND_STEP:
                 stage.play(WIND_STEP, Anchor(cx, cy), self._c.anchor(event.eid))
+            return
+        if stage.notes.act == SHADOWSTEP:
+            self._c.visuals.place(event.eid, position.x, position.y)
+            for spot in (Anchor(cx, cy), self._c.anchor(event.eid)):
+                stage.play(SHADOWSTEP, target=spot)
             return
         fx.burst(cx, cy, PURPLE, 30, 200, size=3, life=0.6, style=MAGIC)
         fx.flash(cx, cy, TELEPORT_FLASH, 4.0, 0.35)

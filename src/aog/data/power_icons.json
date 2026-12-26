@@ -2027,6 +2027,58 @@
    "..b.....b..",
    "..b.....b..",
    "..........."
+  ],
+  "coated_kunai": [
+   ".........GG",
+   "......GGGGg",
+   ".....GGGGg.",
+   "....WWGGg..",
+   "....WWWs...",
+   "....Wss..G.",
+   "...bb...GGG",
+   "..bb....GGG",
+   "YYb......G.",
+   "Y.Y..G.....",
+   "YYY.GGG...."
+  ],
+  "cruel_venom": [
+   "..wWWWWWw..",
+   ".WWWWWWWWW.",
+   ".WkkWWWkkW.",
+   ".WkGWWWGkW.",
+   ".WWWWkWWWW.",
+   "..wWWWWWw..",
+   "..W.W.W.W..",
+   "..G...G....",
+   "..G..GGG.G.",
+   ".....GGG.G.",
+   "......G...."
+  ],
+  "unseen": [
+   "...........",
+   "...........",
+   "P.........P",
+   "PP.......PP",
+   ".PPp...pPP.",
+   "..PPPPPPP..",
+   ".P.PPPPP.P.",
+   "P..P.P.P..P",
+   "..P..P..P..",
+   ".....P.....",
+   "..........."
+  ],
+  "spreading_venom": [
+   ".GG........",
+   "GGGG...Y...",
+   "GkGG...YY..",
+   "GGGGgggGYY.",
+   ".GG....YY..",
+   "...g...Y...",
+   "....g......",
+   "...Y.g.GG..",
+   "...YYgGGGG.",
+   "...YYYGkGG.",
+   ".......GG.."
   ]
  }
 }

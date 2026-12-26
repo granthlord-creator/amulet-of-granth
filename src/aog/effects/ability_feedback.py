@@ -44,11 +44,14 @@ POSES = {
     "blood_curse": HeroPose.CAST,
     "blood_harvest": HeroPose.CAST,
     "distill": HeroPose.CAST,
+    "smoke_bomb": HeroPose.THROW,
+    "caltrops": HeroPose.THROW,
 }
 # What flies in an arc, and how high compared with a bomb.
 LOBBED = {BOMB: 1.0, WEAPON_THROW: 0.25}
 GLOWING_HANDS = {"poisoned_blade": "cast_poison", "blood_harvest": "cast_blood"}
-SHOWN_ELSEWHERE = frozenset({BOMB, KUNAI, WEAPON_THROW})
+SMOKE_BOMB, SHADOWSTEP = "smoke_bomb", "shadowstep"
+SHOWN_ELSEWHERE = frozenset({BOMB, KUNAI, WEAPON_THROW, SMOKE_BOMB, SHADOWSTEP})
 STATUS_ART = {
     BLADE_POISON: "poisoned_blade",
     BLOOD_CURSE: BLOOD_CURSE,

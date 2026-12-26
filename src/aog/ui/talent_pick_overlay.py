@@ -65,5 +65,7 @@ class TalentPickOverlay(BaseCardOverlay):
         ability = abilities.get(talent.key)
         if ability is not None:
             return f"Recharge: {abilities.pace(hud.world.player, ability)} turns"
+        if not talent.upgrades:
+            return "Always active"
         names = [abilities.get(key).display_name for key in talent.upgrades]
         return f"Improves {' and '.join(names)}"

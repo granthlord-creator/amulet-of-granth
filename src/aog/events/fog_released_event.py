@@ -18,8 +18,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from aog.core.base_event import BaseEvent
+from aog.core.types import Point
 
 
 @dataclass(frozen=True, slots=True)
 class FogReleasedEvent(BaseEvent):
     eid: int
+    tile: Point | None = None

@@ -60,6 +60,7 @@ STATUS_LABELS = {
     "sundered": ("ARMOUR BREAKS!", GOLD),
     "disarmed": ("DISARMED!", CYAN),
     "zwerchhau": ("ZWERCHHAU!", GOLD),
+    "decoyed": ("FOOLED!", GOLD),
     "fleeing": ("FLEES!", GOLD),
     "fear": ("AFRAID!", GOLD),
     "shielded": ("BLOCKED", GREY),

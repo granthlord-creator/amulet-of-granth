@@ -118,6 +118,9 @@ RHYTHM = "rhythm"
 SUNDER = "sunder"
 ZWERCHHAU = "zwerchhau"
 FOLLOW_UP = "follow_up"
+COATED_KUNAI = "coated_kunai"
+CRUEL_VENOM = "cruel_venom"
+SPREADING_VENOM = "spreading_venom"
 
 MOD_KEYS: frozenset[str] = frozenset(
     value for name, value in dict(globals()).items() if name.isupper() and isinstance(value, str)
