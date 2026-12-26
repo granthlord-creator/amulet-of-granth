@@ -62,7 +62,7 @@ These came up while designing, and new ideas should follow them too.
 | Decides a fight | 20-30 | Brace 20, Aegis 25, Rampage 30 |
 | Ultimate | 60 | About once per big fight |
 
-The numbers of the Warrior, the Rogue, the Elementalist, the Berserker, the Paladin, the Ranger, the Monk and the Alchemist are **approved**. The Blood Warlock is next.
+The numbers of all nine classes are **approved**. They are first guesses and still need testing in fights. An ability without a row in its class's number table already has its numbers in the text.
 
 ## Warrior: the Weapon Master
 
@@ -414,8 +414,24 @@ Bombs and flasks are in power, like spells. A normal Bomb has 8 and recharges in
 | 25 | **Red Eclipse:** every enemy in sight is cursed at once, ignoring the limit of 3 | |
 | 28 | **Blood Rain:** a 5x5 storm for 4 turns that hits cursed enemies harder | **Heartstopper:** heavy damage to a cursed enemy, which can't act for 2 turns |
 | 31 | **Limit Break:** your debt never expires | |
-| 34 | **Reaping:** when Red Eclipse ends, Blood Harvest happens by itself, for free | **Paid in Full:** Red Eclipse gives back all the blood you owe |
+| 34 | **Reaping:** when Red Eclipse ends, Blood Harvest happens by itself, for free | **Paid in Full:** when Red Eclipse ends, it gives back all the blood you owe |
 
+Damage is in power, like spells. Costs are a share of max health.
+
+| Ability | Recharge | Cost | Numbers |
+|---|---|---|---|
+| Crimson Veil | 15 | 10% | Absorbs 25% of max health for 8 turns |
+| Vein Rip | 8 | free | 12 power, up to 7 tiles away. Pays back up to 5% |
+| Blood Terror | 20 | 5% | 3 turns |
+| Share Wounds | 20 | 5% | 4 turns |
+| Inheritance | - | - | Moves to the nearest enemy within 5 tiles |
+| Blood Price | - | - | +2% spell damage for each 1% of max health you owe, up to 50% |
+| Red Eclipse | 60 | 15% | 8 turns |
+| Blood Rain | 25 | 15% | 5x5, 4 turns, 5 power a turn, or 8 to cursed enemies |
+| Heartstopper | 20 | 10% | 18 power, up to 7 tiles away |
+
+- **Limit Break:** once debt never expires, each Blood Harvest uses up half of what you owe. Otherwise the same debt would add to every Harvest forever.
+- **Reaping and Paid in Full together** (possible with Legend): the Harvest comes first, the healing after it.
 - **Shared pain:** all other cursed enemies *together* never take more than the original hit.
 - An inherited curse keeps only its remaining turns.
 - The debt part of Blood Harvest is capped at half your maximum health.
@@ -447,8 +463,7 @@ The style is approved: 11x11 dots, a few flat colours and a dark outline, each d
 
 ## Still to decide
 
-1. **Recharge times** of every new ability, except those of the Warrior, the Rogue, the Elementalist, the Berserker, the Paladin, the Ranger, the Monk and the Alchemist.
-2. **Damage** of every new ability that has no number above.
-3. **The Elementalist and the Ranger:** main attribute, starting gear, Stealth and look. *Proposal:* Intelligence and Dexterity.
-4. **How the player picks:** right at level-up, or later from the character screen.
-5. **Old saves:** what a hero above level 5 gets when this arrives. *Proposal:* all picks they missed, at once.
+1. **The Elementalist and the Ranger:** main attribute, starting gear, Stealth and look. *Proposal:* Intelligence and Dexterity.
+2. **How the player picks:** right at level-up, or later from the character screen.
+3. **Old saves:** what a hero above level 5 gets when this arrives. *Proposal:* all picks they missed, at once.
+4. **The experience curve** and the level cap of 40, proposed at the top.
