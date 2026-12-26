@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     GearProfile is a frozen slotted dataclass built by the of class method from worn items.
-    It counts heavy pieces and weapons and notes a shield, a two-hander and body armour.
+    It adds up heavy pieces, burden and weapons, and notes a shield or a two-hander.
     The martial_arts method says whether a monk's unarmed bonuses are allowed right now.
 """
 
@@ -27,6 +27,7 @@ BODY_SLOT = "armor"
 class GearProfile:
     weapons: int
     heavy_pieces: int
+    burden: int
     noise: int
     shield: bool
     two_handed: bool
@@ -41,6 +42,7 @@ class GearProfile:
         return cls(
             weapons=sum(1 for item in items.values() if item.kind == "weapon"),
             heavy_pieces=sum(1 for item in items.values() if item.heavy),
+            burden=sum(item.burden for item in items.values()),
             noise=sum(item.noise for item in items.values()),
             shield=any(item.shield for item in items.values()),
             two_handed=any(item.two_handed for item in items.values()),

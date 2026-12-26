@@ -220,8 +220,9 @@ def test_champions_pay_triple_and_always_drop_better_gear(kit):
         assert abs(xp[1] - xp[0] * 3) <= 1
         (key,) = world.floor_items.values()
         parsed = ItemKey.parse(key)
-        assert (parsed.plus > 0) != bool(parsed.element)
-        assert kit.content.item(key).slots
+        item = kit.content.item(key)
+        jewel = item.kind in ("ring", "amulet")
+        assert item.slots and ((parsed.plus > 0) != bool(parsed.element)) != jewel
 
 
 def sandy(kit):

@@ -20,9 +20,9 @@ from aog.content.content_registry import ContentRegistry
 from aog.content.item_template import ItemTemplate
 from aog.core.item_key import ItemKey
 from aog.ecs.world import World
-from aog.systems.constants import ENCHANT_DEFENSE
 from aog.systems.item_naming_system import ItemNamingSystem
 from aog.systems.spells.spell_failure import SpellFailure
+from aog.systems.traits.gear_defense import GearDefense
 from aog.ui.ranged_item_lines import RangedItemLines
 from aog.ui.theme.constants import BODY as WHITE
 from aog.ui.theme.constants import GAIN as STAT_GAIN
@@ -114,11 +114,10 @@ class ItemDescriber:
         if element:
             spec = self._content.elements[element]
             lines.append((f"{spec.name}: {spec.description}", spec.color))
-        if item.kind != "weapon" and plus:
-            defense = item.defense + ENCHANT_DEFENSE * plus
-            lines.append((f"+{defense} Defense (+{plus} enchanted)", WHITE))
-        elif item.defense:
-            lines.append((f"+{item.defense} Defense", WHITE))
+        defense = GearDefense.of(item, plus)
+        if defense:
+            enchanted = f" (+{plus} enchanted)" if plus and item.kind != "weapon" else ""
+            lines.append((f"+{defense} Defense{enchanted}", WHITE))
         if item.max_hp:
             lines.append((f"+{item.max_hp} Max HP", WHITE))
         lines += self._base_bonuses(item)
@@ -137,6 +136,8 @@ class ItemDescriber:
         lines: list[Line] = [(text, STAT_GAIN) for value, text in rows if value]
         if item.heavy:
             lines.append((f"Heavy: -{item.noise} Stealth", STAT_LOSS))
+        if item.burden:
+            lines.append((f"Spells fail {item.burden}% more, less with Strength", STAT_LOSS))
         return lines
 
     @staticmethod

@@ -20,6 +20,7 @@ import pygame
 from aog.content.content_registry import ContentRegistry
 from aog.content.item_template import ItemTemplate
 from aog.rendering.constants import OUTLINE
+from aog.rendering.sprites.hood_icon_painter import HoodIconPainter
 from aog.rendering.sprites.pixel_canvas import canvas, shade
 from aog.rendering.sprites.ranged_gear_painter import RangedGearPainter
 
@@ -130,8 +131,7 @@ class GearIconPainter:
     def _helmet(s: pygame.Surface, it: ItemTemplate) -> None:
         c = it.color
         if it.style == "hood":
-            pygame.draw.polygon(s, c, [(8, 2), (13, 7), (13, 14), (3, 14), (3, 7)])
-            pygame.draw.rect(s, OUTLINE, (6, 8, 4, 5))
+            HoodIconPainter.paint(s, it)
             return
         pygame.draw.ellipse(s, c, (3, 3, 10, 10))
         pygame.draw.rect(s, c, (3, 8, 10, 5))

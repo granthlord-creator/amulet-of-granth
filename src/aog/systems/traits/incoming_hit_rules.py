@@ -19,6 +19,7 @@ import random
 
 from aog.content import modifier_keys as mk
 from aog.ecs.entity import Entity
+from aog.systems.afflictions.poison_rules import PoisonRules
 from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.constants import IMMUNE
 from aog.systems.defense_rules import DefenseRules
@@ -75,7 +76,7 @@ class IncomingHitRules:
 
     @staticmethod
     def poison_stacks(amount: int, player: Entity, stats: DerivedStats) -> int:
-        return amount * (100 - stats.resists["venom"]) // 100
+        return PoisonRules.dose(amount, stats.resists["venom"])
 
     @staticmethod
     def bleed_stacks(amount: int, stats: DerivedStats) -> int:

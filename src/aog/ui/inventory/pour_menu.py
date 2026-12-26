@@ -4,8 +4,8 @@ Classes or Structs:
 
 Purpose:
     This module lets an Alchemist choose what happens to a potion.
-    It opens with one click on a potion that can be poured.
-    A double click still drinks at once, so nobody is slowed down.
+    It opens with any click on a potion that can be poured.
+    A double or right click no longer drinks at once, which wasted good poison.
 
 Description:
     PourMenu only knows its rectangles and draws them with the UiTheme.

@@ -27,6 +27,7 @@ from aog.ui.inventory.inventory_cell_painter import InventoryCellPainter
 from aog.ui.inventory.inventory_controller import InventoryController
 from aog.ui.inventory.inventory_gear_panel import PORTRAIT, InventoryGearPanel
 from aog.ui.inventory.inventory_stats_panel import InventoryStatsPanel
+from aog.ui.inventory.pour_hint import PourHint
 from aog.ui.inventory.pour_menu import PourMenu
 from aog.ui.item_describer import ItemDescriber
 from aog.ui.theme import UiTheme
@@ -116,6 +117,7 @@ class InventoryView:
         lines = self._describer.lines(world, key)
         left = DIVIDERS_X[0] + TOOLTIP_GAP
         if hovered.is_bag:
+            lines = PourHint.add(hud.rules, world.player, key, lines)
             lines += GearComparison.lines(world, hud.rules, hovered.bag_index)
             left = DIVIDERS_X[1] - TOOLTIP_GAP - self._tooltip.size(lines)[0]
         self._tooltip.draw(screen, lines, (left, mouse[1] - TOOLTIP_RISE))

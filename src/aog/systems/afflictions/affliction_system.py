@@ -21,6 +21,7 @@ from aog.ecs.world import World
 from aog.events.attack_hit_event import AttackHitEvent
 from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
+from aog.systems.afflictions.poison_rules import PoisonRules
 from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.crafts.constants import BLADE_POISON
 from aog.systems.death_system import DeathSystem
@@ -59,7 +60,10 @@ class AfflictionSystem:
         if old is None:
             target.status.dots[kind] = [power, turns]
         else:
-            old[POWER] = old[POWER] + power if stack else max(old[POWER], power)
+            if stack and target.is_player:
+                old[POWER] = PoisonRules.stack(old[POWER], power)
+            else:
+                old[POWER] = old[POWER] + power if stack else max(old[POWER], power)
             old[TURNS] = max(old[TURNS], turns)
         events.append(StatusAppliedEvent(target.eid, kind, target.status.dots[kind][POWER]))
 

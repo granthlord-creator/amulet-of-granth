@@ -36,9 +36,9 @@ from aog.ecs.world import World
 from aog.effects.ability_feedback import AbilityFeedback
 from aog.effects.ambient_emitter import AmbientEmitter
 from aog.effects.combat_feedback import CombatFeedback
+from aog.effects.crypt_feedback import CryptFeedback
 from aog.effects.effects_layer import EffectsLayer
 from aog.effects.element_style_book import ElementStyleBook
-from aog.effects.crypt_feedback import CryptFeedback
 from aog.effects.feedback_context import FeedbackContext
 from aog.effects.impact_tracker import ImpactTracker
 from aog.effects.item_feedback import ItemFeedback
@@ -58,6 +58,7 @@ from aog.states.playing.auto_pilot import AutoPilot
 from aog.states.playing.game_session import GameSession
 from aog.states.playing.modes.base_play_mode import BasePlayMode
 from aog.states.playing.modes.blink_mode import BlinkMode
+from aog.states.playing.modes.brew_pick_mode import BrewPickMode
 from aog.states.playing.modes.card_pick_mode import CardPickMode
 from aog.states.playing.modes.field_mode import FieldMode
 from aog.states.playing.modes.help_mode import HelpMode
@@ -179,6 +180,7 @@ class PlayingState(BaseGameState):
         self._book = SpellbookMode(
             self.controller, self.spellbook, services.sounds, settings.keys
         )
+        self._brew = BrewPickMode(self.controller, self.view.brews, settings.keys)
         self._aim = TargetingMode(
             self.controller.aim,
             self.session.camera,
@@ -188,7 +190,15 @@ class PlayingState(BaseGameState):
         )
         self._screens = ScreenSounds(
             services.sounds,
-            panels=(self._bag, self._pause, self._help, self._book, self._map, self._settings),
+            panels=(
+                self._bag,
+                self._pause,
+                self._help,
+                self._book,
+                self._map,
+                self._settings,
+                self._brew,
+            ),
             aiming=(self._blink, self._aim),
         )
         self.clock = 0.0
@@ -217,6 +227,8 @@ class PlayingState(BaseGameState):
             return self._map
         if self.controller.blink_for is not None:
             return self._blink
+        if self.controller.brew_options:
+            return self._brew
         if self.controller.targeting is not None:
             return self._aim
         return self._field

@@ -103,10 +103,13 @@ class InventoryController:
         return True
 
     def _open_menu(self, ref: CellRef) -> None:
-        """One click on a potion lets an Alchemist choose between drinking and pouring."""
-        brews, player = self._host.rules.brews, self._host.world.player
-        if ref.is_bag and brews.can_pour(player, self.item_at(ref)):
+        """Any click on a potion lets an Alchemist choose between drinking and pouring."""
+        if self._pourable(ref):
             self.menu_for = ref.bag_index
+
+    def _pourable(self, ref: CellRef) -> bool:
+        brews, player = self._host.rules.brews, self._host.world.player
+        return ref.is_bag and brews.can_pour(player, self.item_at(ref))
 
     def _handle_menu(self, event: pygame.event.Event) -> bool:
         """Any click closes the menu; True when it was meant for the menu."""
@@ -160,7 +163,9 @@ class InventoryController:
 
     def double_click(self, ref: CellRef) -> None:
         key = self.item_at(ref)
-        if ref.is_bag and self._host.rules.content.item(key).consumable:
+        if self._pourable(ref):
+            self._open_menu(ref)
+        elif ref.is_bag and self._host.rules.content.item(key).consumable:
             self.use(ref.bag_index)
         else:
             self.planner.wear_or_remove(ref)

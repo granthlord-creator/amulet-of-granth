@@ -20,9 +20,9 @@ from collections.abc import Sequence
 
 from aog.commands.base_command import BaseCommand
 from aog.commands.cast_spell_command import CastSpellCommand
-from aog.commands.debug.debug_command_table import DEBUG_COMMANDS
 from aog.commands.choose_perk_command import ChoosePerkCommand
 from aog.commands.choose_stat_command import ChooseStatCommand
+from aog.commands.debug.debug_command_table import DEBUG_COMMANDS
 from aog.commands.drop_from_bag_command import DropFromBagCommand
 from aog.commands.drop_worn_item_command import DropWornItemCommand
 from aog.commands.equip_command import EquipCommand
@@ -37,6 +37,7 @@ from aog.commands.sort_bag_command import SortBagCommand
 from aog.commands.store_weapon_command import StoreWeaponCommand
 from aog.commands.swap_worn_slots_command import SwapWornSlotsCommand
 from aog.commands.take_stairs_command import TakeStairsCommand
+from aog.commands.throw_brew_command import ThrowBrewCommand
 from aog.commands.unequip_command import UnequipCommand
 from aog.commands.use_ability_command import UseAbilityCommand
 from aog.commands.use_item_command import UseItemCommand
@@ -52,6 +53,7 @@ COMMANDS: dict[str, type[BaseCommand]] = {
     "stairs": TakeStairsCommand,
     "descend": TakeStairsCommand,
     "ability": UseAbilityCommand,
+    "throw_brew": ThrowBrewCommand,
     "equip": EquipCommand,
     "unequip": UnequipCommand,
     "drop_slot": DropWornItemCommand,

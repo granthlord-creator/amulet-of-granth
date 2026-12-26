@@ -10,14 +10,17 @@ Purpose:
 Description:
     AimController holds the current TargetRequest and asks the matching targeting provider.
     SpellRegistry, RangedSystem and AbilityRegistry are the three TargetingProviders.
-    Confirming sends the command that fits the request, and self spells are cast at once.
+    Confirming sends the fitting command, or asks for a place after an enemy was chosen.
 """
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from aog.commands.base_command import BaseCommand
 from aog.commands.cast_spell_command import CastSpellCommand
 from aog.commands.fire_ranged_command import FireRangedCommand
+from aog.commands.throw_brew_command import ThrowBrewCommand
 from aog.commands.use_ability_command import UseAbilityCommand
 from aog.core.types import Point
 from aog.rendering.constants import GREY
@@ -29,6 +32,7 @@ from aog.states.playing.target_request import (
     TargetRequest,
 )
 from aog.systems.abilities.ability_targeting import AbilityTargeting
+from aog.systems.abilities.base_two_step_ability import BaseTwoStepAbility
 from aog.systems.game_rules import GameRules
 from aog.systems.ranged.ranged_system import FIRE_SLOT
 from aog.systems.targeting.target_preview import TargetPreview
@@ -56,14 +60,33 @@ class AimController:
             return
         self.request = TargetRequest(SPELL_TARGET, key, spell.display_name)
 
-    def begin_ability(self, key: str) -> None:
+    def begin_ability(self, key: str, bag_index: int | None = None, label: str = "") -> None:
         abilities, world = self._s.rules.abilities, self._s.world
         ability = abilities.get(key)
         reason = abilities.unavailable(world, world.player, key)
         if ability is None or reason is not None:
             self._s.refuse(reason or "Unknown ability", GREY)
             return
-        self.request = TargetRequest(ABILITY_TARGET, key, ability.display_name)
+        self.request = TargetRequest(
+            ABILITY_TARGET, key, label or ability.display_name, bag_index, hint=self._hint(key)
+        )
+
+    def _hint(self, key: str) -> str:
+        """What to click first, for abilities that need an enemy and then a place."""
+        world = self._s.world
+        choosing = self._s.rules.abilities.needs_source(world, world.player, key)
+        return "choose who" if choosing else ""
+
+    def _choose_source(self, request: TargetRequest, tile: Point) -> Point | None:
+        """Take the first of two clicks; returns the enemy when nothing else is left to ask."""
+        ability, world = self._s.rules.abilities.get(request.key), self._s.world
+        assert isinstance(ability, BaseTwoStepAbility)
+        if ability.finished(world, tile):
+            return tile
+        victim = world.blocker_at(*tile)
+        label = f"{request.label} the {victim.name}" if victim is not None else request.label
+        self.request = replace(request, source=tile, label=label, hint="choose where")
+        return None
 
     @staticmethod
     def _provider(rules: GameRules, kind: str) -> TargetingProviderProtocol:
@@ -73,8 +96,10 @@ class AimController:
 
     @staticmethod
     def _command(request: TargetRequest, tile: Point) -> BaseCommand:
+        if request.bag_index is not None:
+            return ThrowBrewCommand(request.bag_index, *tile)
         if request.kind == ABILITY_TARGET:
-            return UseAbilityCommand(request.key, *tile)
+            return UseAbilityCommand(request.key, *tile, *(request.source or ()))
         if request.kind == FIRE_TARGET:
             return FireRangedCommand(*tile)
         return CastSpellCommand(request.key, *tile)
@@ -93,6 +118,10 @@ class AimController:
         if request is None:
             return None
         rules, world = self._s.rules, self._s.world
+        if request.source is not None:
+            return rules.abilities.preview(
+                world, world.player, request.key, tile, request.source
+            )
         provider = self._provider(rules, request.kind)
         return provider.preview(world, world.player, request.key, tile)
 
@@ -104,6 +133,14 @@ class AimController:
         if preview is not None and not preview.valid:
             self._s.refuse(preview.reason or "Can't aim there", GREY)
             return
+        world, abilities = self._s.world, self._s.rules.abilities
+        if request.kind == ABILITY_TARGET and abilities.needs_source(
+            world, world.player, request.key, request.source
+        ):
+            source = self._choose_source(request, tile)
+            if source is None:
+                return
+            request = replace(request, source=source)
         if self._s.act(self._command(request, tile)):
             self.request = None
         else:
@@ -113,7 +150,10 @@ class AimController:
         """Aim at the nearest visible enemy, the keyboard shortcut while targeting."""
         world = self._s.world
         if self.request is not None and self.request.kind == ABILITY_TARGET:
-            tile = self._s.rules.abilities.auto_tile(world, world.player, self.request.key)
+            request = self.request
+            tile = self._s.rules.abilities.auto_tile(
+                world, world.player, request.key, request.source
+            )
             if tile is None:
                 self._s.refuse("Nothing to aim at", GREY)
             else:

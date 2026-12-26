@@ -69,7 +69,9 @@ def test_champions_drop_enchanted_or_elemental_gear(kit):
         for _ in range(300):
             key = loot.champion_gear(floor, rng)
             parsed = ItemKey.parse(key)
-            assert (parsed.plus or parsed.element) and not kit.content.item(key).is_ammo
+            item = kit.content.item(key)
+            jewel = item.kind in ("ring", "amulet")
+            assert bool(parsed.plus or parsed.element) != jewel and not item.is_ammo
 
 
 def test_cloth_and_leather_extras_reach_the_hero(kit):

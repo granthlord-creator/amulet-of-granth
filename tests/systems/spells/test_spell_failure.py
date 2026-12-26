@@ -50,3 +50,21 @@ def test_a_fizzle_costs_the_turn_and_the_mana(kit):
             fizzled += 1
             assert goblin.health.hp == kit.rules.stats.max_hp(goblin)
     assert 2 <= fizzled <= 8
+
+
+def test_heavier_gear_spoils_more_and_strength_makes_up_for_it(kit):
+    player, bolt = kit.world(1, "alchemist").player, kit.content.spells["frost_bolt"]
+    failure, slots = kit.rules.spells.failure, player.equipment.slots
+    stats = player.progression.stats
+    stats["int"], stats["str"] = failure.needed(bolt), 0
+    chances = []
+    for gear in (None, "hide_jerkin", "iron_chainmail", "iron_plate"):
+        slots.clear()
+        slots.update({"armor": gear} if gear else {})
+        chances.append(failure.chance(player, bolt))
+    assert chances[0] == 0 and chances == sorted(set(chances))
+    bare = chances[-1]
+    slots["hand2"] = "iron_buckler"
+    assert failure.chance(player, bolt) > bare
+    stats["str"] = 60
+    assert failure.chance(player, bolt) == 0

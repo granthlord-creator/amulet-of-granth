@@ -27,13 +27,15 @@ from aog.commands.wait_command import WaitCommand
 from aog.core.types import Color, Point
 from aog.ecs.world import World
 from aog.rendering.constants import GREY, RED
+from aog.states.playing.aim_controller import AimController
 from aog.states.playing.auto_pilot import AutoPilot
 from aog.states.playing.game_session import GameSession
-from aog.states.playing.aim_controller import AimController
 from aog.states.playing.target_request import TargetRequest
 from aog.states.playing.travel_planner import TravelPlanner
+from aog.systems.crafts.brew_rules import BOMB_KEY
 from aog.systems.game_rules import GameRules
 from aog.systems.ranged.ranged_system import FIRE_SLOT
+from aog.ui.brew_picker_panel import BrewOption, BrewPickerPanel
 
 
 class PlayerController:
@@ -55,6 +57,7 @@ class PlayerController:
         self.travel = TravelPlanner(session)
         self.blink_for: int | None = None
         self.aim = AimController(session)
+        self.brew_options: tuple[BrewOption, ...] = ()
         self.rewind_held = False
         self.rewind_timer = 0.0
 
@@ -119,7 +122,7 @@ class PlayerController:
             elif abilities.get(slot_id).targeted:
                 self.inventory_open = False
                 self.release_keys()
-                self.aim.begin_ability(slot_id)
+                self._begin_ability(slot_id)
             else:
                 self.act(UseAbilityCommand(slot_id))
         elif slot_id == "rewind":
@@ -134,6 +137,20 @@ class PlayerController:
         elif slot_id == "spells":
             self.spellbook_open = not self.spellbook_open
             self.release_keys()
+
+    def _begin_ability(self, key: str) -> None:
+        """Start aiming, but let an Alchemist with potions choose one for the bomb first."""
+        if key == BOMB_KEY:
+            self.brew_options = BrewPickerPanel.options(self.world, self.rules)
+        if not self.brew_options:
+            self.aim.begin_ability(key)
+
+    def pick_brew(self, row: int) -> None:
+        if not 0 <= row < len(self.brew_options):
+            return
+        option, self.brew_options = self.brew_options[row], ()
+        label = f"Bomb with {option.name}" if option.bag_index is not None else option.name
+        self.aim.begin_ability(BOMB_KEY, option.bag_index, label)
 
     def pick_up(self) -> None:
         player = self.world.player

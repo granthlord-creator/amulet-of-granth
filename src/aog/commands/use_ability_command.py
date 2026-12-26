@@ -28,20 +28,21 @@ class UseAbilityCommand(BaseCommand):
     def __init__(self, ability_key: str, *tile: int) -> None:
         super().__init__()
         self.ability_key = str(ability_key)
-        self.tile: Point | None = (int(tile[0]), int(tile[1])) if len(tile) == 2 else None
+        self.tile: Point | None = (int(tile[0]), int(tile[1])) if len(tile) >= 2 else None
+        self.source: Point | None = (int(tile[2]), int(tile[3])) if len(tile) == 4 else None
 
     def to_record(self) -> Record:
-        return ["ability", self.ability_key, *(self.tile or ())]
+        return ["ability", self.ability_key, *(self.tile or ()), *(self.source or ())]
 
     def _apply(self, world: World, rules: GameRules, events: list[BaseEvent]) -> int | None:
         registry, player = rules.abilities, world.player
         ability = registry.get(self.ability_key)
         if ability is None or (ability.targeted and self.tile is None):
             return None
-        if registry.unavailable(world, player, self.ability_key, self.tile) is not None:
+        if registry.unavailable(world, player, ability.key, self.tile, self.source) is not None:
             return None
         events.append(AbilityUsedEvent(player.eid, ability.key, self.tile))
         blood = registry.spend(world, player, ability)
         if blood:
             events.append(DamageTickedEvent(player.eid, blood, "blood"))
-        return ability.activate(world, player, events, self.tile)
+        return registry.activate(world, player, ability, events, self.tile, self.source)

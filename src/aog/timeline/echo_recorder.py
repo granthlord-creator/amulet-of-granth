@@ -18,9 +18,11 @@ from __future__ import annotations
 from itertools import takewhile
 
 from aog.commands.base_command import BaseCommand
+from aog.commands.use_ability_command import UseAbilityCommand
 from aog.ecs.echo_turn import EchoMove, EchoTurn
 from aog.ecs.state_copier import StateCopier
 from aog.ecs.world import World
+from aog.systems.crafts.brew_rules import BOMB_KEY
 
 LEAVING_TAGS = frozenset({"stairs", "descend"})
 
@@ -38,6 +40,7 @@ class EchoRecorder:
             key=key,
             cooldowns=dict(before.cooldowns),
             counters=dict(before.floor_counters),
+            source=command.source if isinstance(command, UseAbilityCommand) else None,
         )
 
     @staticmethod
@@ -53,8 +56,10 @@ class EchoRecorder:
             tile = (here[0] + int(values[0]), here[1] + int(values[1]))
             struck = before.blocker_at(*tile) is not None
             return (EchoMove.STRIKE if struck else EchoMove.STEP), tile, ""
+        if tag == "throw_brew":
+            return EchoMove.ABILITY, (int(values[1]), int(values[2])), BOMB_KEY
         if tag == "ability":
-            aimed = (int(values[1]), int(values[2])) if len(values) == 3 else here
+            aimed = (int(values[1]), int(values[2])) if len(values) >= 3 else here
             return EchoMove.ABILITY, aimed, str(values[0])
         if tag == "cast":
             return EchoMove.SPELL, (int(values[1]), int(values[2])), str(values[0])

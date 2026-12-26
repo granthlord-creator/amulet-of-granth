@@ -1,7 +1,7 @@
 """
 Classes or Structs:
     ThrowPlan: Frozen outcome of a throw that has not happened yet.
-    ThrowPlanner: Works out who a Monk throws, and where they land.
+    ThrowPlanner: Works out how a Monk's throw ends, and where everybody lands.
 
 Purpose:
     This module decides what a throw at a chosen tile would do.
@@ -10,7 +10,7 @@ Purpose:
 
 Description:
     ThrowPlanner is a stateless rule class that returns a ThrowPlan, or a reason against it.
-    It throws the enemy next to the hero that is closest to the chosen tile.
+    The player names the enemy to throw, unless only one stands next to the hero.
     An occupied tile means that the thrown enemy lands beside whoever stands there.
 """
 
@@ -40,21 +40,22 @@ class ThrowPlan:
 
 class ThrowPlanner:
     @classmethod
-    def plan(cls, world: World, player: Entity, tile: Point) -> ThrowPlan | str:
-        """The throw towards this tile, or a short reason why there is none."""
-        foes = AbilityTargeting.adjacent(world, player)
-        if not foes:
-            return "No enemy in reach"
+    def plan(
+        cls, world: World, player: Entity, tile: Point, source: Point | None = None
+    ) -> ThrowPlan | str:
+        """The throw of the enemy on `source` to this tile, or a short reason against it."""
+        thrown = cls._chosen(world, player, source)
+        if isinstance(thrown, str):
+            return thrown
         if not world.game_map.in_bounds(*tile) or not world.is_visible(*tile):
             return "You can't see there"
         there = world.blocker_at(*tile)
         if there is not None and there.is_player:
             return "Choose where to throw"
-        light = [m for m in foes if not AbilityTargeting.is_heavy(world, m)]
-        light = [m for m in light if m is not there]
-        if not light:
-            return cls._vault(world, player, foes, there)
-        thrown = min(light, key=lambda m: (_gap(m.position.point, tile), m.eid))
+        if AbilityTargeting.is_heavy(world, thrown):
+            return cls._vault(world, player, thrown)
+        if there is thrown:
+            return "Choose where it should land"
         start = thrown.position.point
         if _gap(start, tile) > THROW_RANGE:
             return "Too far to throw"
@@ -63,6 +64,17 @@ class ThrowPlanner:
                 return "There is a wall"
             return ThrowPlan(thrown, tile)
         return ThrowPlan(thrown, cls._beside(world, there, start), there)
+
+    @staticmethod
+    def _chosen(world: World, player: Entity, source: Point | None) -> Entity | str:
+        """The enemy on the source tile; nobody has to be named when only one is in reach."""
+        foes = AbilityTargeting.adjacent(world, player)
+        if not foes:
+            return "No enemy in reach"
+        if source is None:
+            return foes[0] if len(foes) == 1 else "Choose an enemy next to you"
+        chosen = (m for m in foes if m.position.point == source)
+        return next(chosen, "Choose an enemy next to you")
 
     @staticmethod
     def _beside(world: World, struck: Entity, start: Point) -> Point:
@@ -79,33 +91,30 @@ class ThrowPlanner:
         return min(spots, key=lambda p: (_gap(p, start), p), default=start)
 
     @staticmethod
-    def _vault(
-        world: World, player: Entity, foes: list[Entity], there: Entity | None
-    ) -> ThrowPlan | str:
-        heavy = [m for m in foes if AbilityTargeting.is_heavy(world, m)]
-        if not heavy:
-            return "Choose where it should land"
-        target = there if there in heavy else heavy[0]
+    def _vault(world: World, player: Entity, target: Entity) -> ThrowPlan | str:
         landing = AbilityTargeting.landing_beside(world, player, target, behind=True)
         if landing is None:
             return "No room behind it"
         return ThrowPlan(target, landing, vault=True)
 
     @classmethod
-    def best_tile(cls, world: World, player: Entity) -> Point | None:
+    def best_tile(
+        cls, world: World, player: Entity, source: Point | None = None
+    ) -> Point | None:
         """The quick choice: into another enemy, else as far away as possible."""
-        foes = AbilityTargeting.adjacent(world, player)
-        light = [m for m in foes if not AbilityTargeting.is_heavy(world, m)]
-        if not light:
-            return foes[0].position.point if foes else None
+        thrown = cls._chosen(world, player, source)
+        if isinstance(thrown, str):
+            return None
+        if AbilityTargeting.is_heavy(world, thrown):
+            return thrown.position.point
         for other in sorted(world.monsters(), key=lambda m: (m.health.hp, m.eid)):
             tile = other.position.point
-            plan = cls.plan(world, player, tile) if world.spotted(other) else ""
-            if isinstance(plan, ThrowPlan) and not plan.vault:
+            plan = cls.plan(world, player, tile, source) if world.spotted(other) else ""
+            if isinstance(plan, ThrowPlan):
                 return tile
-        (px, py), (x, y) = player.position.point, light[0].position.point
+        (px, py), (x, y) = player.position.point, thrown.position.point
         for steps in range(THROW_RANGE, 0, -1):
             tile = (x + (x - px) * steps, y + (y - py) * steps)
-            if isinstance(cls.plan(world, player, tile), ThrowPlan):
+            if isinstance(cls.plan(world, player, tile, source), ThrowPlan):
                 return tile
         return None

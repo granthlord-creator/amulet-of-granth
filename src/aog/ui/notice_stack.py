@@ -56,7 +56,8 @@ class NoticeStack:
         if hud.blinking:
             rows.append(Notice("spark", "Blink: click a spot you can see (Esc cancels)", TIME))
         if hud.aiming_label:
-            sentence = f"{hud.aiming_label}: click a target, Space for nearest (Esc cancels)"
+            hint = hud.aiming_hint or "click a target, Space for nearest"
+            sentence = f"{hud.aiming_label}: {hint} (Esc cancels)"
             rows.append(Notice("star", sentence, TIME))
         if hud.exploring:
             rows.append(Notice("boot", "Exploring... any key stops", SAND))

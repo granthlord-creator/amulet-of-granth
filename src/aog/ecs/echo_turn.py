@@ -42,3 +42,4 @@ class EchoTurn:
     key: str
     cooldowns: dict[str, int]
     counters: dict[str, int]
+    source: Point | None = None

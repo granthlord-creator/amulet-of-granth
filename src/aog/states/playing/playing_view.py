@@ -32,10 +32,11 @@ from aog.states.playing.game_session import GameSession
 from aog.states.playing.player_controller import PlayerController
 from aog.timeline.future_preview import FuturePreview
 from aog.timeline.peek_service import PeekService
-from aog.ui.character_summary_panel import CharacterSummaryPanel
-from aog.ui.constants import HUD_PLATES, MINIMAP_PLATE
 from aog.ui.base_card_overlay import BaseCardOverlay
 from aog.ui.boss_bar_panel import BossBarPanel
+from aog.ui.brew_picker_panel import BrewPickerPanel
+from aog.ui.character_summary_panel import CharacterSummaryPanel
+from aog.ui.constants import HUD_PLATES, MINIMAP_PLATE
 from aog.ui.context_prompt import ContextPrompt
 from aog.ui.end_screen_overlay import EndScreenOverlay
 from aog.ui.help_overlay import HelpOverlay
@@ -73,6 +74,7 @@ class PlayingView:
     ) -> None:
         assets, theme = services.assets, services.theme
         self._hotbar = hotbar
+        self.brews = BrewPickerPanel(theme, assets.icons, hotbar)
         self.pause = pause
         self._choices = choices
         self._spellbook = spellbook
@@ -132,6 +134,7 @@ class PlayingView:
             hotbar_keys=controller.hotbar_keys(),
             aiming=aim.key if aim is not None else "",
             aiming_label=aim.label if aim is not None else "",
+            aiming_hint=aim.hint if aim is not None else "",
             preview=preview,
             rewinding=session.impact.rewind_fx > 0,
             clock=clock,
@@ -174,6 +177,10 @@ class PlayingView:
             aim = controller.aim.target_preview(tile)
             if aim is not None:
                 self._aim.draw(screen, aim, tile, offset, request.label)
+            if request.source is not None:
+                x, y = request.source
+                chosen = (x * TILE + offset[0], y * TILE + offset[1], TILE, TILE)
+                pygame.draw.rect(screen, GOLD, chosen, 2)
         preview = self._peek.latest(session.timeline) if controller.peek_active else None
         if preview is not None:
             self._peek_ghosts.draw(screen, world, session.visuals, preview, offset)
@@ -197,6 +204,7 @@ class PlayingView:
             or controller.paused
             or controller.show_help
             or world.choice_waiting
+            or bool(controller.brew_options)
         )
         status = None if covered else self._hud.chips.hint_at(mouse)
         on_panel = status or any(plate.collidepoint(mouse) for plate in HUD_PLATES)
@@ -251,7 +259,10 @@ class PlayingView:
         self._prompt.draw(screen, hud, self._hotbar.top)
         self._boss_bar.draw(screen, hud)
         self._notices.draw(screen, hud)
-        self._hotbar.draw_hint(screen, hud, mouse)
+        if controller.brew_options:
+            self.brews.draw(screen, hud.world, controller.brew_options, mouse)
+        else:
+            self._hotbar.draw_hint(screen, hud, mouse)
         if controller.inventory_open:
             self._inventory.draw(screen, hud, inventory, mouse)
         if controller.spellbook_open:

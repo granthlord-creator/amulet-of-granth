@@ -38,7 +38,10 @@ class BombAbility(BaseTargetedAbility):
     display_name = "Bomb"
     summary = "Hit a 3x3 group from afar."
     cooldown = 10
-    description = "Bomb: hit a 3x3 group up to 7 tiles away; pour a potion in your bag to change it"
+    description = (
+        "Bomb: hit a 3x3 group up to 7 tiles away. "
+        "Choose a potion from your bag to mix in"
+    )
     glyph = "BO"
     icon_color = (150, 230, 90)
     max_range = BOMB_RANGE

@@ -80,9 +80,20 @@ def test_shield_bash_pushes_and_stuns_but_not_a_troll(kit):
         world = field(kit, "warrior")
         target = foe(kit, world, 1, kind=kind)
         start = target.position.point
-        kit.rules.abilities.get("shield_bash").activate(world, world.player, [])
+        kit.rules.abilities.get("shield_bash").activate(world, world.player, [], start)
         assert (target.position.point != start) == moved, kind
         assert target.energy.energy < 0, kind
+
+
+def test_shield_bash_strikes_the_enemy_that_was_chosen(kit):
+    world = field(kit, "warrior")
+    world.player.progression.stats["dex"] = 60
+    troll, rat = foe(kit, world, 1, kind="troll"), foe(kit, world, -1, kind="rat")
+    x, y = world.player.position.point
+    assert kit.perform(world, "ability", "shield_bash") is None
+    assert kit.perform(world, "ability", "shield_bash", x, y + 1) is None
+    assert kit.perform(world, "ability", "shield_bash", *rat.position.point) is not None
+    assert troll.health.hp == 500 and rat.position.point != (x - 1, y)
 
 
 def test_brace_follows_the_shield(kit):

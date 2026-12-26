@@ -188,7 +188,9 @@ def test_a_shield_bash_stops_a_call(kit):
     dog = put(kit, world, "dog", 1)
     dog.health.hp = dog.health.base_max_hp = 200
     dog.monster.brain.calling_since = world.time
-    kit.rules.abilities.get("shield_bash").activate(world, world.player, [])
+    kit.rules.abilities.get("shield_bash").activate(
+        world, world.player, [], dog.position.point
+    )
     assert dog.monster.brain.called and not dog.monster.brain.is_calling
 
 

@@ -130,7 +130,7 @@ def test_the_warlock_has_no_mana_and_casts_from_blood(kit):
     player = world.player
     target = foe(kit, world, 3)
     assert kit.rules.mana.max_mana(player) == 0
-    assert player.spellbook.known == ["blood_bolt"]
+    player.spellbook.learn("blood_bolt")
     player.spellbook.learn("frost_bolt")
     for key in ("blood_bolt", "frost_bolt"):
         before = player.health.hp

@@ -69,7 +69,6 @@
     "bag": ["potion_healing", "potion_poison", "potion_might"],
     "tunic": [90, 120, 130],
     "abilities": ["bomb", "distill"],
-    "spells": ["venom_bolt"],
     "mods": {"know_potions": 1, "potion_power": 50, "scroll_misread": 10, "frail": 1, "stealth": -10},
     "pros": ["Knows every potion from the start", "Potions work 50% better"],
     "cons": ["Frail: a quarter less health from Vitality", "Misreads 10% of scrolls", "Coughs from the fumes: -10 Stealth"]
@@ -82,9 +81,8 @@
     "gear": {"hand1": "rusty_dagger", "armor": "ragged_robe"},
     "tunic": [110, 20, 40],
     "abilities": ["blood_curse", "blood_harvest"],
-    "spells": ["blood_bolt"],
     "mods": {"blood_magic": 1, "frail": 1, "no_heavenly": 1, "stealth": 5},
-    "pros": ["Cursed enemies that die pay back health you spent", "Starts with the Blood Bolt spell", "Lurks in the dark: +5 Stealth"],
+    "pros": ["Cursed enemies that die pay back health you spent", "Lurks in the dark: +5 Stealth"],
     "cons": ["No mana: every spell costs health", "Frail: a quarter less health from Vitality", "Can't use Heavenly weapons"]
   }
 ]

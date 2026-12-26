@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     ShieldBashAbility takes the button of Cleave while a shield is worn.
-    It picks the enemy that hits hardest, and StunRules takes its turn away.
+    The player aims it at an enemy in reach, and StunRules takes that enemy's turn away.
     AbilityTargeting finds out whether the tile behind the enemy is free.
 """
 
@@ -21,20 +21,21 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.entity_moved_event import EntityMovedEvent
 from aog.systems.abilities.ability_targeting import AbilityTargeting
-from aog.systems.abilities.base_ability import BaseAbility
+from aog.systems.abilities.base_targeted_ability import BaseTargetedAbility
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.stun_rules import StunRules
 from aog.systems.stats_system import StatsSystem
+from aog.systems.targeting.target_preview import TargetPreview
 
 STUN_TURNS = 1
 
 
-class ShieldBashAbility(BaseAbility):
+class ShieldBashAbility(BaseTargetedAbility):
     key = "shield_bash"
     display_name = "Shield Bash"
     summary = "Hit, push back and stun one enemy."
     cooldown = 5
-    description = "Shield Bash: hit the strongest enemy next to you, push it back and stun it"
+    description = "Shield Bash: hit an enemy next to you, push it back and stun it"
     glyph = "SB"
     icon_color = (190, 200, 225)
 
@@ -45,11 +46,21 @@ class ShieldBashAbility(BaseAbility):
     def unavailable(self, world: World, player: Entity) -> str | None:
         return None if AbilityTargeting.adjacent(world, player) else "No enemy in reach"
 
+    def preview(self, world: World, player: Entity, tile: Point) -> TargetPreview:
+        if self._foe_at(world, player, tile) is None:
+            return TargetPreview(reason="Choose an enemy next to you")
+        return TargetPreview(area=(tile,), valid=True, color=self.icon_color)
+
+    @staticmethod
+    def _foe_at(world: World, player: Entity, tile: Point | None) -> Entity | None:
+        foes = AbilityTargeting.adjacent(world, player)
+        return next((m for m in foes if m.position.point == tile), None)
+
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None
     ) -> int:
-        foes = AbilityTargeting.adjacent(world, player)
-        target = max(foes, key=lambda m: (m.combat.base_attack, -m.eid))
+        target = self._foe_at(world, player, tile)
+        assert target is not None
         self._combat.player_attack(world, player, target, events)
         if target.alive:
             self._push(world, player, target, events)

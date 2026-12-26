@@ -25,6 +25,7 @@ from aog.events.attack_missed_event import AttackMissedEvent
 from aog.events.element_proc_triggered_event import ElementProcTriggeredEvent
 from aog.events.entity_healed_event import EntityHealedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
+from aog.systems.afflictions.poison_rules import PoisonRules
 from aog.systems.champions.champion_hits import ChampionHits
 from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.champions.hit_guard import HitGuard
@@ -227,7 +228,7 @@ class CombatSystem(BaseSystem):
         poison = self._incoming.poison_stacks(poison, player, stats)
         bleed = self._incoming.bleed_stacks(bleed, stats)
         if poison:
-            status.poison += poison
+            status.poison = PoisonRules.stack(status.poison, poison)
             status.poison_turns = POISON_TURNS
             events.append(StatusAppliedEvent(player.eid, "poison", status.poison))
             world.log(f"You are poisoned! ({status.poison} per turn)")

@@ -204,7 +204,7 @@ Enemy arrows can't be dodged by chance, but **a shield can block them and Defens
 
 Shots wait for one of your actions before they fly. Red tiles are hit next turn, orange ones later.
 
-**Defense** = armour + 3 for each enchantment + perks + buffs. A Gargoyle also gets 5 + Level.
+**Defense** = armour and shields + 3 for each of their enchantments + perks + buffs. A belt or cape gives +1 for each enchantment and never more than 3 in all. Rings and amulets give no Defense. A Gargoyle also gets 5 + Level.
 
 | Defense | 5 | 10 | 25 | 50 | 100 | 150 and more |
 |---|---|---|---|---|---|---|
@@ -299,7 +299,7 @@ A crit on a backstab adds only 25% damage, for everyone. Bonuses to crit damage 
 
 | Effect | On you | On monsters |
 |---|---|---|
-| Poison | Its strength each turn for 5 turns; each bite adds more | Venom: +2 per hit, 4 turns |
+| Poison | Half the bite's strength each turn for 5 turns; a second bite can double it, more bites only keep it going | Venom: +2 per hit, 4 turns |
 | Bleeding | 4% of max health per stack each turn, 6 turns, up to 4 stacks | 2 per stack each turn |
 | Burning and spell effects | Power each turn; the strongest one counts unless it stacks | The same |
 | Slowed, frozen or rooted | -4 Speed | Slowed: -40% speed. Frozen: can't act. Rooted: can't move |
@@ -339,10 +339,20 @@ Spells can set their own duration.
 ## 9. Spells
 
 ```
-fail % = 8 x missing Intelligence + 6 x heavy armour pieces     (max 95)
+fail % = 8 x missing Intelligence + what is left of the burden     (max 95)
+burden left = burden of your gear - 2 x Strength - Intelligence above the needed amount
 needed Intelligence: tier 1 = 4, tier 2 = 8, tier 3 = 12
 ```
 
+- Every piece of armour has a burden, whatever its material:
+
+| Leather | Burden | Metal | Burden | Shield | Burden |
+|---|---|---|---|---|---|
+| Jerkin | 12 | Chainmail | 30 | Buckler | 8 |
+| Hood, Gloves, Boots | 4 each | Plate | 40 | Kite Shield | 14 |
+| | | Helm, Gauntlets, Greaves | 10 each | Tower Shield | 22 |
+
+- Cloth has no burden. Example: Plate with Helm, Gauntlets and Greaves is 70. With 15 Strength and 10 Intelligence more than the spell needs, 30% is left.
 - A failed cast costs the turn and the mana or blood, but the spell has no cooldown.
 - Blood spells cost a percentage of max health and can't be cast if they would kill you.
 - Read a tome to learn a spell. Eight fit on the hotbar.
@@ -646,20 +656,19 @@ Drinks brews, throws them or distills them.
 - *Drawback:* Misreads 10% of scrolls
 - *Drawback:* Coughs from the fumes: -10 Stealth
 - **Abilities:** Bomb, Distill
-- **Starts with:** Rusty Dagger, Ragged Robe, Potion of Healing, Potion of Poison, Potion of Might, Venom Bolt (spell)
+- **Starts with:** Rusty Dagger, Ragged Robe, Potion of Healing, Potion of Poison, Potion of Might
 
 ### Blood Warlock
 
 Borrows power from their own blood.
 
 - Cursed enemies that die pay back health you spent
-- Starts with the Blood Bolt spell
 - Lurks in the dark: +5 Stealth
 - *Drawback:* No mana: every spell costs health
 - *Drawback:* Frail: a quarter less health from Vitality
 - *Drawback:* Can't use Heavenly weapons
 - **Abilities:** Blood Curse, Blood Harvest
-- **Starts with:** Rusty Dagger, Ragged Robe, Blood Bolt (spell)
+- **Starts with:** Rusty Dagger, Ragged Robe
 
 ### All abilities
 
@@ -668,7 +677,7 @@ Humans recharge 20% faster, Kunai included.
 | Ability | Who | Recharge | Effect |
 |---|---|---|---|
 | Cleave | Warrior | 5 | Hit every enemy next to you, for 125% with a two-handed weapon |
-| Shield Bash | Warrior | 5 | Hit the strongest enemy next to you, push it back and stun it |
+| Shield Bash | Warrior | 5 | Hit an enemy next to you, push it back and stun it |
 | Brace | Warrior | 20 | For 5 turns take 40% less damage with a shield, or 20% less and stand too firm to be pushed or stunned |
 | Switch | Warrior | 4 | Change to your other weapons in no time; your next hit deals 50% more |
 | Kunai | Rogue | 6 per Kunai | Throw one of three knives up to 5 tiles in half a turn. An enemy that hasn't noticed you takes triple damage |
@@ -677,9 +686,9 @@ Humans recharge 20% faster, Kunai included.
 | Blood Call | Berserker | 20 | Every enemy within 5 tiles must come and fight you up close for 4 turns |
 | Holy Ground | Paladin | 20 | Bless the 3x3 tiles around you for 8 turns. You take 25% less damage there, and enemies burn, the undead and cultists most of all |
 | Aegis | Paladin | 25 | A shield absorbs damage worth 30% of your health for 8 turns. When it ends, all the pain you took strikes the enemies next to you |
-| Throw | Monk | 6 | Hurl an enemy next to you up to 3 tiles away. If it lands on another enemy, both are hurt and lose a turn |
+| Throw | Monk | 6 | Choose an enemy next to you, then where it lands, up to 3 tiles away. If it lands on another enemy, both are hurt and lose a turn |
 | Flowing Water | Monk | 15 | For 3 turns, the first attack against you each turn hits another enemy or flies back |
-| Bomb | Alchemist | 10 | Hit a 3x3 group up to 7 tiles away; pour a potion in your bag to change it |
+| Bomb | Alchemist | 10 | Hit a 3x3 group up to 7 tiles away; choose a potion from your bag to mix in |
 | Distill | Alchemist | 5 | Turn two other potions into a Potion of Healing |
 | Blood Curse | Blood Warlock | 2 | An enemy bleeds for 8 turns, and up to 3 cursed enemies share half of the damage you deal to one. When one dies, it pays back health you spent. Costs 5% health |
 | Blood Harvest | Blood Warlock | 12 | End all curses; each cursed enemy takes a heavy hit plus all the health you owe |
@@ -693,9 +702,9 @@ Humans recharge 20% faster, Kunai included.
 - **Blood Call (Berserker):** archers and casters drop their tricks too. Champions listen for half as long, bosses not at all.
 - **Holy Ground (Paladin):** each turn it burns enemies for 7% of your maximum health, three times as much for undead and cultists. Poison potions and Venom weapons break your oath until the next new floor.
 - **Aegis (Paladin):** when it fades, everything it saw hits the enemies next to you. If it breaks, the blast reaches 2 tiles.
-- **Throw (Monk):** throws the neighbour that is closest to the tile you choose, up to 3 tiles from where it stands. If it lands on another enemy, both take a hit and lose a turn. Trolls, Ogres and bosses are too heavy: you vault over them and strike.
+- **Throw (Monk):** click the enemy you want to throw, then the place, up to 3 tiles from where it stands. With one enemy in reach the first click is skipped. If it lands on another enemy, both take a hit and lose a turn. Trolls, Ogres and bosses are too heavy: you vault over them and strike, with one click.
 - **Flowing Water (Monk):** the first attack each turn hits another enemy next to you, or the attacker itself. Arrows fly back to the archer. Bosses only miss.
-- **Pouring (Alchemist):** click a potion in the bag once and choose *Pour into bombs*. It takes a turn and changes your next 3 bombs. A new potion replaces the old one. Healing and Fortitude can only be drunk.
+- **Pouring (Alchemist):** press Bomb with a fitting potion in your bag, and a small list opens above the button. Choose a potion or a plain bomb, then aim. Mixing costs no extra turn, and the potion is only used up when the bomb flies. It changes that bomb and your next 2, and a new potion replaces the old one. You can also pour one from the bag, which takes a turn. Healing and Fortitude can only be drunk.
 
 | Potion | In a bomb |
 |---|---|
@@ -799,7 +808,7 @@ A Champion is a normal monster with a blue glow, **one modifier and one power**.
 
 - **How many:** none on floor 1, a 50% chance on floor 2, then one per floor. It replaces a normal monster. If the floor has a pack, there is a 50% chance that the Champion belongs to it.
 - **Strength:** x1.3 health before its modifier.
-- **Reward:** x3 experience, and always one piece of better gear: enchanted (+1, or +2 from floor 6), or a melee weapon with an element.
+- **Reward:** x3 experience, and always one piece of better gear: enchanted (+1, or +2 from floor 6), a melee weapon with an element, or a ring or amulet, which are never enchanted.
 - **Never Champions:** The Hunter and the Deathadder.
 
 | Modifier | Effect | From floor |
@@ -1027,7 +1036,7 @@ An off-hand item from floor 4: +2 elemental damage and +3 Intelligence. It stays
 | Item | From floor | Stats |
 |---|---|---|
 | Rope Belt | 1 | +1 Vit |
-| Studded Belt | 3 | +3 Defense, +1 Str |
+| Studded Belt | 3 | +1 Defense, +1 Str |
 | Wolfhide Belt | 5 | +1 Spd, +1 Dex, 15% Frost resistance |
 | Girdle of Might | 6 | +3 Str, +1 Vit |
 
@@ -1035,10 +1044,10 @@ An off-hand item from floor 4: +2 elemental damage and +3 Intelligence. It stays
 
 | Item | From floor | Stats |
 |---|---|---|
-| Tattered Cloak | 1 | +3 Defense |
+| Tattered Cloak | 1 | +1 Defense |
 | Traveler's Cape | 2 | +1 Dex, 10% Frost resistance |
-| Cloak of Thorns | 4 | +3 Defense, 2 thorns |
-| Ashen Mantle | 5 | +6 Defense, +2 Int, 15% Fire resistance |
+| Cloak of Thorns | 4 | +1 Defense, 2 thorns |
+| Ashen Mantle | 5 | +2 Defense, +2 Int, 15% Fire resistance |
 | Shroud of Smoke | 7 | +2 Dex, +1 Spd, +10 stealth |
 
 ### Amulets
@@ -1120,7 +1129,7 @@ For drain, the number is the percent of damage healed. For frost, it is the chan
 | Potion of Might | 1 | 6 | +3 weapon damage for 20 turns. |
 | Potion of Stoneskin | 1 | 6 | +12 Defense for 20 turns. |
 | Potion of Fortitude | 3 | 2 | Permanently +1 Vitality. |
-| Potion of Poison | 1 | 5 | Bad! Poisons you (4 damage per turn for 5 turns). |
+| Potion of Poison | 1 | 5 | Bad! Poisons you (2 damage per turn for 5 turns). |
 | Potion of Sloth | 1 | 4 | Bad! -4 Speed for 10 turns. |
 
 Higher weight means more common. Healing restores 50% of max health, raised by potion perks and halved for Vampires. Purity restores 20%.

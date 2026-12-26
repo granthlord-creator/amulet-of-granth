@@ -37,6 +37,7 @@ class HudState:
     hotbar_keys: tuple[str, ...] = ()
     aiming: str = ""
     aiming_label: str = ""
+    aiming_hint: str = ""
     preview: FuturePreview | None = None
     rewinding: bool = False
     clock: float = 0.0

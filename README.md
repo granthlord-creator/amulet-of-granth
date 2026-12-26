@@ -55,7 +55,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Scrolls and potions.** You don't know what a scroll or potion does until you try it: each run they have random labels and colours ("Scroll labelled ZELGO MER", "Murky Potion"). Once you use one, you know that kind for the rest of the run. A Scroll of Identify tells you what one item is without using it. Some potions are bad for you! Scrolls: Enchant Weapon, Enchant Armor, Enchantment (gives your weapon Fire, Frost, Venom or Storm), Noise, Fog, Identify, Teleportation and Blink. Potions: Healing, Purity, Haste, Might, Stoneskin, Fortitude, Poison and Sloth.
 
-**Spells.** Read a tome to learn its spell. Most spells cost mana (the blue bar), blood spells cost health, a Blood Warlock pays for everything in health, and the price stands under each hotbar icon. Each spell needs some Intelligence (4, 8 or 12 by tier): below that you can still try, but every missing point and every heavy piece of armour adds a chance that the spell fizzles and wastes the turn. You can know many spells and keep 8 on the hotbar.
+**Spells.** Read a tome to learn its spell. Most spells cost mana (the blue bar), blood spells cost health, a Blood Warlock pays for everything in health, and the price stands under each hotbar icon. Each spell needs some Intelligence (4, 8 or 12 by tier): below that you can still try, but every missing point adds a chance that the spell fizzles and wastes the turn. Heavy armour and shields add to it as well, leather a little, and Strength makes up for the weight. You can know many spells and keep 8 on the hotbar.
 
 **Bows and crossbows.** Wear one with arrows or bolts in the Ammo slot, then press Space to aim and again to shoot the nearest enemy.
 

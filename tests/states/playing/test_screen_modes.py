@@ -56,6 +56,7 @@ def press(state, key):
 
 @pytest.fixture
 def machine(tmp_path):
+    pygame.init()  # the screens read the mouse, whichever test runs first
     fonts = FontBook()
     services = AppServices(
         runner=TaskRunner(),

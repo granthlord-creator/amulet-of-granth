@@ -50,7 +50,7 @@ def test_abilities_play_on_the_hero(kit, class_key, ability):
 def test_shield_bash_turns_towards_its_victim(kit):
     rig = FeedbackRig(kit)
     foe = rig.foe(-1, 0)
-    assert rig.act("ability", "shield_bash")
+    assert rig.act("ability", "shield_bash", *foe.position.point)
     playing = [t for t in rig.stage.tracks if t.track.key == "shield_bash"]
     assert any(t.track.anchor == CASTER and t.mirrored for t in playing)
     assert any(t.track.anchor == VICTIM and t.anchor.eid == foe.eid for t in playing)

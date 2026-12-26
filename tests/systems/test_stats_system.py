@@ -44,7 +44,7 @@ def test_poison_stacks_and_bleed_scales_with_max_hp(kit):
     player.progression.stats["dex"] = 0
     for _ in range(3):
         kit.rules.combat.monster_attack(world, adder, player, [])
-    assert player.status.poison == 9
+    assert player.status.poison == 4  # two doses at most
     player.status.bleed = 2
     small = kit.rules.stats.bleed_damage(player)
     player.progression.stats["vit"] += 40

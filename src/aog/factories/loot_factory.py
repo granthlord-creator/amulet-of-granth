@@ -24,6 +24,7 @@ CHAMPION_PLUS_TWO = 6
 FORGED_CHANCE = 0.65
 ELEMENT_CHANCE = 0.1
 CHAMPION_ELEMENT_CHANCE = 0.5
+NEVER_ENCHANTED = ("ring", "amulet")
 
 
 class LootFactory:
@@ -40,11 +41,13 @@ class LootFactory:
         return key
 
     def champion_gear(self, floor: int, rng: random.Random) -> str:
-        """Better gear: enchanted, or a plain weapon with an element."""
+        """Better gear: enchanted, a weapon with an element, or a plain ring or amulet."""
         forged = rng.random() < FORGED_CHANCE
         key = self.forged(floor, rng) if forged else self._loose(floor, rng, ammo=False)
         if self._takes_element(key) and rng.random() < CHAMPION_ELEMENT_CHANCE:
             return self._with_element(key, rng)
+        if self._content.item(key).kind in NEVER_ENCHANTED:
+            return key
         return ItemKey(key).with_plus(2 if floor >= CHAMPION_PLUS_TWO else 1).text
 
     def forged(self, floor: int, rng: random.Random) -> str:

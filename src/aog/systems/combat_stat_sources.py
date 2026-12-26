@@ -26,7 +26,6 @@ from aog.systems.constants import (
     BASE_HP,
     BASE_MANA,
     BASE_SAND,
-    ENCHANT_DEFENSE,
     FIRE_ELEMENTAL_BONUS,
     FRAIL_HP_PER_TWO_VIT,
     HP_PER_VIT,
@@ -44,6 +43,7 @@ from aog.systems.derived_stats import DerivedStats
 from aog.systems.ranged.ranged_system import RangedSystem
 from aog.systems.stat_source import ATTRIBUTE, BASE, CLASS, GEAR, LEVEL, StatSource
 from aog.systems.trait_sources import TraitSources
+from aog.systems.traits.gear_defense import GearDefense
 from aog.systems.traits.gear_profile import GearProfile
 
 COMBAT_STATS: tuple[str, ...] = (
@@ -174,7 +174,7 @@ class CombatStatSources:
 
     def _defense(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:
         def amount(item, key: ItemKey) -> int:
-            return item.defense + (0 if item.kind == "weapon" else ENCHANT_DEFENSE * key.plus)
+            return GearDefense.of(item, key.plus)
 
         stone = STONE_SKIN_BASE + player.progression.level
         traits = self._traits

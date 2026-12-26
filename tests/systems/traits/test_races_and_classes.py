@@ -79,7 +79,7 @@ def test_orc_is_relentless_once_per_floor(kit):
 
 
 def test_gargoyle_shrugs_off_poison_but_dwarf_halves_it(kit):
-    for race, expected in (("gargoyle", 0), ("dwarf", 1), ("human", 3)):
+    for race, expected in (("gargoyle", 0), ("dwarf", 1), ("human", 2)):
         world = kit.world(3, "warrior", race)
         adder = kit.spawn(world, "deathadder")
         world.player.progression.stats["dex"] = -50

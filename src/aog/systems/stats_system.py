@@ -31,7 +31,6 @@ from aog.systems.constants import (
     BLEED_PCT,
     BUFF_BONUSES,
     DRUM_HASTE_PCT,
-    ENCHANT_DEFENSE,
     FINESSE_STYLES,
     FIRE_ELEMENTAL_BONUS,
     HASTE_SPEED,
@@ -52,6 +51,7 @@ from aog.systems.constants import (
 from aog.systems.damage_scaling import DamageScaling
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.echo.echo_rules import EchoRules
+from aog.systems.traits.gear_defense import GearDefense
 from aog.systems.traits.gear_profile import GearProfile
 from aog.systems.traits.modifier_system import ModifierSystem
 from aog.systems.traits.resistance_rules import ResistanceRules
@@ -93,15 +93,13 @@ class StatsSystem(BaseSystem):
                 stats[stat] = stats.get(stat, 0) + value
             for kind, value in item.resists.items():
                 worn_resists[kind] = worn_resists.get(kind, 0) + value
-            defense += item.defense
+            defense += GearDefense.of(item, parsed.plus)
             max_hp += item.max_hp
             elemental += item.elemental
             sand += item.sand
             if item.kind == "weapon":
                 light = item.style in FINESSE_STYLES
                 weapons.append((item.attack + parsed.plus, item.attack_time, light))
-            else:
-                defense += ENCHANT_DEFENSE * parsed.plus
             if element:
                 procs.append(element)
                 elemental += FIRE_ELEMENTAL_BONUS if element == "fire" else OTHER_ELEMENTAL_BONUS

@@ -8,7 +8,7 @@ Purpose:
     It also makes room, because the thrown enemy has to walk back.
 
 Description:
-    ThrowAbility carries out the plan that ThrowPlanner made for the chosen tile.
+    ThrowAbility carries out the plan ThrowPlanner made for the chosen enemy and tile.
     Both blows are ordinary attacks of CombatSystem, and StunRules takes the lost turns.
     Trolls, Ogres and bosses are vaulted over, which needs a fresh look around through FovSystem.
 """
@@ -21,7 +21,7 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.entity_moved_event import EntityMovedEvent
 from aog.systems.abilities.ability_targeting import AbilityTargeting
-from aog.systems.abilities.base_targeted_ability import BaseTargetedAbility
+from aog.systems.abilities.base_two_step_ability import BaseTwoStepAbility
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.stun_rules import StunRules
 from aog.systems.crafts.throw_plan import THROW_RANGE, ThrowPlan, ThrowPlanner
@@ -32,13 +32,13 @@ from aog.systems.targeting.target_preview import TargetPreview
 LOST_TURNS = 1
 
 
-class ThrowAbility(BaseTargetedAbility):
+class ThrowAbility(BaseTwoStepAbility):
     key = "throw"
     display_name = "Throw"
     summary = "Hurl an enemy up to 3 tiles away."
     cooldown = 6
     description = (
-        "Throw: hurl an enemy next to you up to 3 tiles away. "
+        "Throw: choose an enemy next to you, then where it lands, up to 3 tiles away. "
         "If it lands on another enemy, both are hurt and lose a turn"
     )
     glyph = "TH"
@@ -53,21 +53,32 @@ class ThrowAbility(BaseTargetedAbility):
     def unavailable(self, world: World, player: Entity) -> str | None:
         return None if AbilityTargeting.adjacent(world, player) else "No enemy in reach"
 
-    def auto_tile(self, world: World, player: Entity) -> Point | None:
-        return ThrowPlanner.best_tile(world, player)
+    def finished(self, world: World, source: Point) -> bool:
+        """Somebody too heavy to throw is vaulted over, which needs no landing place."""
+        target = world.blocker_at(*source)
+        return target is not None and AbilityTargeting.is_heavy(world, target)
 
-    def preview(self, world: World, player: Entity, tile: Point) -> TargetPreview:
-        plan = ThrowPlanner.plan(world, player, tile)
+    def auto_tile_from(self, world: World, player: Entity, source: Point | None) -> Point | None:
+        return ThrowPlanner.best_tile(world, player, source)
+
+    def preview_from(
+        self, world: World, player: Entity, tile: Point, source: Point | None
+    ) -> TargetPreview:
+        plan = ThrowPlanner.plan(world, player, tile, source)
         if isinstance(plan, str):
             return TargetPreview(reason=plan)
         start = plan.thrown.position.point
         return TargetPreview(path=(start, plan.landing), area=(tile,), valid=True)
 
-    def activate(
-        self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None
+    def activate_from(
+        self,
+        world: World,
+        player: Entity,
+        events: list[BaseEvent],
+        tile: Point,
+        source: Point | None,
     ) -> int:
-        assert tile is not None
-        plan = ThrowPlanner.plan(world, player, tile)
+        plan = ThrowPlanner.plan(world, player, tile, source)
         assert isinstance(plan, ThrowPlan)
         cost = self._stats.attack_time(player)
         if plan.vault:

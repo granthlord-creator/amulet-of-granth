@@ -78,3 +78,13 @@ def test_one_click_on_a_potion_offers_pouring(kit):
         assert (controller.menu_for == index) == works
         mouse(controller, pygame.MOUSEBUTTONDOWN, PourMenu.buttons(index)[POUR].center, 5000)
         assert (session.world.player.craft.brew == "potion_might") == works
+
+
+def test_no_click_drinks_a_potion_by_accident(kit):
+    session, controller = bag(kit, "alchemist")
+    index = kit.put(session.world, "potion_poison")
+    place = InventoryLayout.bag_rect(index).center
+    right = pygame.event.Event(pygame.MOUSEBUTTONDOWN, pos=place, button=3)
+    controller.handle_event(right, 1000)
+    assert controller.menu_for == index
+    assert session.world.player.inventory.cells[index] == "potion_poison"

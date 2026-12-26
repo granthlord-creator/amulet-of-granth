@@ -47,6 +47,7 @@ class ItemTemplate:
     thorns: int = 0
     regen: int = 0
     heavy: bool = False
+    burden: int = 0
     shield: bool = False
     teaches: str = ""
     launcher: str = ""

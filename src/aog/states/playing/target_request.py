@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from aog.core.types import Point
+
 SPELL_TARGET = "spell"
 FIRE_TARGET = "fire"
 ABILITY_TARGET = "ability"
@@ -27,3 +29,6 @@ class TargetRequest:
     kind: str
     key: str
     label: str
+    bag_index: int | None = None
+    source: Point | None = None
+    hint: str = ""

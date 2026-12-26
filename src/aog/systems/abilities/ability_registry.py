@@ -17,12 +17,14 @@ from __future__ import annotations
 
 from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
+from aog.core.base_event import BaseEvent
 from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.abilities.aegis_ability import AegisAbility
 from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.abilities.base_targeted_ability import BaseTargetedAbility
+from aog.systems.abilities.base_two_step_ability import BaseTwoStepAbility
 from aog.systems.abilities.blood_call_ability import BloodCallAbility
 from aog.systems.abilities.blood_curse_ability import BloodCurseAbility
 from aog.systems.abilities.blood_harvest_ability import BloodHarvestAbility
@@ -105,7 +107,12 @@ class AbilityRegistry:
         return max(1, round(cost))
 
     def unavailable(
-        self, world: World, player: Entity, key: str, tile: Point | None = None
+        self,
+        world: World,
+        player: Entity,
+        key: str,
+        tile: Point | None = None,
+        source: Point | None = None,
     ) -> str | None:
         ability = self.get(key)
         if ability is None or key not in self.for_player(player):
@@ -117,20 +124,68 @@ class AbilityRegistry:
         reason = ability.unavailable(world, player)
         if reason is not None or tile is None or not isinstance(ability, BaseTargetedAbility):
             return reason
-        preview = ability.preview(world, player, tile)
+        if self.needs_source(world, player, key, source):
+            return "Choose an enemy first"
+        preview = self._look(world, player, ability, tile, source)
         return None if preview.valid else preview.reason
 
-    def preview(self, world: World, player: Entity, key: str, tile: Point) -> TargetPreview:
+    def needs_source(
+        self, world: World, player: Entity, key: str, source: Point | None = None
+    ) -> bool:
+        """Whether the next click still has to name the enemy that is meant."""
+        ability = self.get(key)
+        return isinstance(ability, BaseTwoStepAbility) and ability.must_choose(
+            world, player, source
+        )
+
+    @staticmethod
+    def _look(
+        world: World,
+        player: Entity,
+        ability: BaseTargetedAbility,
+        tile: Point,
+        source: Point | None,
+    ) -> TargetPreview:
+        if source is not None and isinstance(ability, BaseTwoStepAbility):
+            return ability.preview_from(world, player, tile, source)
+        return ability.preview(world, player, tile)
+
+    @staticmethod
+    def activate(
+        world: World,
+        player: Entity,
+        ability: BaseAbility,
+        events: list[BaseEvent],
+        tile: Point | None = None,
+        source: Point | None = None,
+    ) -> int:
+        """Perform an ability that was found available, and return its time cost."""
+        if source is not None and tile is not None and isinstance(ability, BaseTwoStepAbility):
+            return ability.activate_from(world, player, events, tile, source)
+        return ability.activate(world, player, events, tile)
+
+    def preview(
+        self,
+        world: World,
+        player: Entity,
+        key: str,
+        tile: Point,
+        source: Point | None = None,
+    ) -> TargetPreview:
         """TargetingProviderProtocol: what aiming the ability at this tile would do."""
         ability = self.get(key)
         if not isinstance(ability, BaseTargetedAbility):
             return TargetPreview(reason="Unknown ability")
         reason = self.unavailable(world, player, key)
-        preview = ability.preview(world, player, tile)
+        preview = self._look(world, player, ability, tile, source)
         return preview if reason is None else TargetPreview(reason=reason)
 
-    def auto_tile(self, world: World, player: Entity, key: str) -> Point | None:
+    def auto_tile(
+        self, world: World, player: Entity, key: str, source: Point | None = None
+    ) -> Point | None:
         ability = self.get(key)
+        if source is not None and isinstance(ability, BaseTwoStepAbility):
+            return ability.auto_tile_from(world, player, source)
         if not isinstance(ability, BaseTargetedAbility):
             return None
         return ability.auto_tile(world, player)
