@@ -1,0 +1,310 @@
+# Class progression
+
+How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **Nothing here is built yet.**
+
+What each class can do at level 1 is in [CLASS_DESIGN.md](CLASS_DESIGN.md). This file adds what comes after, plus two new classes: the Elementalist and the Ranger.
+
+All numbers are first guesses and need testing in fights.
+
+## The problem
+
+A class gives 2-3 abilities at the start and then nothing for 45 floors. After a while, the items make the hero and the class hardly matters. A class should be worth picking for what you *become*.
+
+## The levels
+
+| Level | Roughly where | You get |
+|---|---|---|
+| 1 | Dungeon 1 | The starting kit |
+| 5 | Early Dungeon | **New ability**, pick 1 of 2 |
+| 10 | Late Dungeon | Upgrade for a starting ability, pick 1 of 2 |
+| 15 | Around Grumhold | **New ability**, pick 1 of 2 |
+| 20 | Late Crypts | A change to the core rule of the class, pick 1 of 2 |
+| **25** | **Sewer 4** | **Ultimate**, the same for everyone in the class |
+| 28 | Late Sewer | ★ **Master ability**, pick 1 of 2 |
+| 31 | Middle of the Depths | ★ **Limit Break:** removes a limit the class has had since level 1 |
+| 34 | Early Granth's Lair | ★ **Final form** of the ultimate, pick 1 of 2 |
+| 40 | Side branches only | ★ **Legend:** take one option you passed up, except the level 20 one |
+
+- After the ultimate, rewards come every 3 levels instead of 5, so the end of the game speeds up.
+- The level 20 options are left out of Legend because they can contradict each other.
+- Legend rewards clearing side branches. Nobody needs it to beat Granth.
+
+### Experience needs a new curve
+
+Today the level cap is 30, and levels past 23 come very slowly. *Proposal* for someone who only clears the main floors:
+
+| After | Dungeon (15) | Crypts (25) | Sewer (35) | Depths (40) | Granth's Lair (45) |
+|---|---|---|---|---|---|
+| Level | 15 | 22 | 29 | 33 | 36 |
+
+The cap becomes 40, and only side branches bring you there.
+
+## Rules for every class
+
+These came up while designing, and new ideas should follow them too.
+
+1. **New buttons are fine, juggling is not.** The best way to play should never need several presses in one turn.
+2. **Nothing that adds up all your gear.** Effects that stack several weapons or every potion can't be balanced, because every new item could break them.
+3. **An ultimate is one idea.** Not two effects glued together.
+4. **Every ability has an obvious purpose.** If it needs an explanation of why you would press it, it goes.
+5. **No pets.** A companion is a whole second character to balance.
+6. **Classes don't share tricks.** Striking back belongs to the Warrior, turning attacks away to the Monk, healing from blood to the Vampire.
+
+## Warrior: the Weapon Master
+
+**Protect this:** everyone else picks one way to fight. The Warrior brings two and changes between them. Only the weapons in your hands ever count.
+
+| Level | A | B |
+|---|---|---|
+| 1 | Cleave / Shield Bash, Brace, Switch | |
+| 5 | **Weapon Throw:** hurl your weapon up to 5 tiles and draw your other set at once. Walk over it to get it back | **Lunge:** cross up to 3 tiles and strike |
+| 10 | **Rhythm:** Cleave or Shield Bash readies Switch | **Sunder:** Cleave and Shield Bash break armour for a few turns |
+| 15 | **Execute:** a huge hit on an enemy below a third of its health. A kill readies your other abilities | **Disarm:** for a few turns the enemy hits weakly and can't shoot |
+| 20 | **Zwerchhau** (Kemal's idea): part of Brace. For the first 4 of its 5 turns, you hit back every enemy that hits you in melee | **Follow-Up:** after a switch, your first *two* hits deal 50% more, instead of one |
+| 25 | **Meisterhau:** for 6 turns, every normal attack hits everyone next to you and deals 50% more | |
+| 28 | **Blade Storm:** move 4 tiles and hit everything you pass | **Duel:** you and one enemy can only hurt each other for a few turns |
+| 31 | **Limit Break:** Shield Bash moves anything, and Cleave reaches 2 tiles | |
+| 34 | **Unending:** each kill adds a turn to Meisterhau, up to 10 in total | **Final Cut:** the last attack of Meisterhau deals double damage |
+
+- **Execute** doesn't ready itself, so it can't chain through a weak crowd.
+- **Zwerchhau:** blocked hits count too. Each enemy is hit back once per turn, with a normal hit. Arrows and spells don't trigger it. A Minotaur doesn't also headbutt for the same hit.
+- **Meisterhau** doesn't stack with the bonus from switching, so you never have to switch during it.
+- **Duel** is short, and other enemies can still surround you.
+
+**Rejected:** a third weapon set, bonuses from the set on your back, fighting with both sets at once, and an ultimate that makes Switch free (three presses a turn).
+
+## Rogue: stab and run
+
+**Protect this:** the Rogue wins by *leaving*. Strike once, get away and let the enemy die behind you.
+
+| Level | A | B |
+|---|---|---|
+| 1 | Kunai, Poisoned Blade | |
+| 5 | **Smoke Bomb:** a cloud that makes enemies lose track of you | **Caltrops:** spikes in a 3x3 area. Steps there hurt, and trigger Poisoned Blade's poison twice |
+| 10 | **Coated Kunai:** Poisoned Blade also works on your next Kunai | **Cruel Venom:** when a poisoned enemy dies, Poisoned Blade is ready again |
+| 15 | **Shadowstep:** appear behind an enemy up to 5 tiles away | **Decoy:** leave a dummy that enemies attack for a few turns |
+| 20 | **Unseen:** killing an unaware enemy alerts nobody | **Spreading Venom:** when a poisoned enemy dies, its poison jumps to one enemy nearby |
+| 25 | **Death Mark:** mark an enemy for 5 turns. When it ends, half of all the damage you dealt to it lands again | |
+| 28 | **Vanish:** disappear for 3 turns, even in plain sight | **Tripwire:** a wire across a corridor. The first enemies to cross it fall and lose 2 turns |
+| 31 | **Limit Break:** one press throws all your Kunai, spread over the nearest enemies | |
+| 34 | **Next Victim:** if the marked enemy dies early, the mark jumps to another | **Clean Exit:** when the mark ends, enemies lose track of you |
+
+- **Wary enemies:** the first backstab on an enemy deals triple damage, later ones on the same enemy deal double. This covers bosses and every way of hiding.
+- **Shadowstep** moves you but doesn't hide you. It is no longer saved for the mixed schools.
+- **Spreading Venom** jumps once, keeps only its remaining turns, and never readies Poisoned Blade.
+
+## Elementalist: the Combiner (new)
+
+**Protect this:** anyone can cast Fireball. Only the Elementalist makes elements *react*. It is the class built around mana and tomes.
+
+**At the start you pick two elements** of fire, frost, lightning, earth and wind. That makes 10 different beginnings, and tomes add the rest.
+
+**Reactions:** your elemental hits leave a mark. Hitting a marked enemy with a *different* element uses up the mark. The second element decides what happens:
+
+| Second element | Reaction |
+|---|---|
+| Fire | Explodes and hurts enemies next to it |
+| Frost | Freezes for 1 turn |
+| Lightning | Jumps to another enemy |
+| Earth | Roots for 2 turns |
+| Wind | Marks everyone next to it with the first element |
+
+| Level | A | B |
+|---|---|---|
+| 1 | **Elemental Bolt:** free, and switches between your two elements by itself. **Elemental Burst:** hits everyone next to you with the Bolt's next element: burns, slows, shocks, roots or pushes | |
+| 5 | **Elemental Wall:** a short wall of your next element | **Absorb:** swallow the next enemy spell and gain mana |
+| 10 | **Forked Bolt:** also hits a second enemy for half | **Quick Change:** a reaction readies Elemental Burst |
+| 15 | **Prime:** mark a 3x3 group | **Conduit:** place a crystal that your next spells come from |
+| 20 | **Third Element:** your Bolt gains one more | **Devotion:** spells of your two elements cost a quarter less mana |
+| 25 | **Convergence:** every marked enemy in sight reacts at once | |
+| 28 | **Elemental Storm:** both elements rage over a 5x5 area | **Avatar:** become your element. Melee attackers get marked |
+| 31 | **Limit Break:** the same element can react too | |
+| 34 | **Aftershock:** Convergence leaves new marks | **Wellspring:** Convergence gives mana for each reaction |
+
+- **Weaknesses:** Frail, no blood or poison spells, and weak against enemies that resist its elements.
+- A reaction can't cause another reaction, and each enemy reacts at most once per turn.
+- After a freeze or root, an enemy is immune to both for 4 turns. Bosses are only slowed.
+- The Bolt makes reactions by itself, so the class works without finding a single tome.
+- The Bolt's button shows its next element, and aiming shows the reaction before you fire.
+
+## Berserker: never stop
+
+**Protect this:** being hurt makes you dangerous, and killing keeps you moving. The problems to solve are one big enemy, and healing that feels like a punishment because it lowers Fury.
+
+| Level | A | B |
+|---|---|---|
+| 1 | Rampage, Blood Call | |
+| 5 | **Leap:** jump up to 4 tiles, even over enemies, and hurt everyone where you land | **Skullsplitter:** one heavy hit that ignores Defense |
+| 10 | **Red Mist:** kills make Rampage last longer, up to 15 turns | **Come and Die:** enemies answering Blood Call arrive with broken armour |
+| 15 | **Rend:** a deep bleed that grows with your Fury | **Shrug Off:** throw off stuns, slows, roots and poison, and ignore new ones for 3 turns |
+| 20 | **Old Wounds:** Fury counts your *lowest* health from the last 10 turns, so healing doesn't calm you at once | **Grudge:** Fury is 50% stronger while only one enemy is next to you |
+| 25 | **Bloodbath:** for 6 turns, Fury acts as if you were at 10% health, whatever your real health is | |
+| 28 | **Carnage:** hit everyone next to you. If anyone dies, hit again, up to 3 times | **Hunt:** choose an enemy in sight. Until it dies, or for 8 turns, you run faster towards it and nothing can slow you |
+| 31 | **Limit Break:** nothing ignores Blood Call. Bosses answer it for 2 turns | |
+| 34 | **Drenched:** kills during Bloodbath give a free move, as in Rampage | **Last Breath:** when Bloodbath ends, you recover a quarter of your missing health |
+
+- **Fury has one hard cap: +180% damage.** Rampage already gives that at 10% health, so the highest bonus stays the same as today.
+- A kill gives one free action, even if Carnage kills five enemies at once.
+- Rampage only starts to recharge when it ends.
+
+## Paladin: this ground is mine
+
+**Protect this:** the Paladin chooses *where* the fight happens. The problem to solve is archers and casters who stay outside Holy Ground.
+
+| Level | A | B |
+|---|---|---|
+| 1 | Holy Ground, Aegis | |
+| 5 | **Judgement:** a chain of light drags an enemy up to 6 tiles to you | **Lay on Hands:** heal a fifth of your health, twice as much on Holy Ground. Once per floor |
+| 10 | **Wide Blessing:** Holy Ground covers 5x5 tiles | **Faithful Shield:** raising Aegis on Holy Ground renews the ground |
+| 15 | **Chains of Light:** enemies on Holy Ground can't leave it for 3 turns | **Shield of Faith:** for 4 turns, arrows and spells can't enter Holy Ground |
+| 20 | **Crusade:** Holy Ground moves with you | **Sanctuary:** Holy Ground lasts until you leave it |
+| 25 | **Cathedral:** everything within 6 tiles that you can see becomes Holy Ground for 8 turns | |
+| 28 | **Vigil:** kneel on your Holy Ground. Every turn you hold still, the ground grows stronger | **Hammer of Dawn:** throw a holy hammer in a line, leaving Holy Ground behind it for 3 turns |
+| 31 | **Limit Break: Unbroken Aegis.** No time limit, and it absorbs 60% of your health instead of 30% | |
+| 34 | **Evensong:** when Cathedral ends, heal 5% for each enemy that died in it, up to 25% | **Judgement Day:** Cathedral ends with a Holy Retribution that hits everyone in it |
+
+**Vigil** counts the turns you hold still. You can still attack. Moving, being pushed or dragged, or the end of the Holy Ground ends it.
+
+| Turns held | Damage you take | Burning |
+|---|---|---|
+| 0 | 25% less | normal |
+| 1 | 30% less | 25% stronger |
+| 2 | 35% less | 50% stronger |
+| 3 | 40% less | 75% stronger |
+| 4 | 45% less | doubled |
+
+- **Lay on Hands** comes back only on a *new* floor, so walking up and down the stairs doesn't refill it.
+- **Crusade:** the moving ground burns for half.
+- **Sanctuary:** the burning stops after 8 turns, and only the protection stays. The recharge starts when you leave. This also counts for Vigil.
+- **Cathedral** burns undead and cultists twice as hard instead of three times, and bosses normally.
+- **Unbroken Aegis** only ends by breaking, so Holy Retribution always reaches 2 tiles. The recharge starts when it breaks.
+- **Holy Retribution** can never deal more than your maximum health, Judgement Day included.
+- **The oath** still applies: poison breaks every kind of Holy Ground for that floor, Cathedral too.
+
+**Rejected:** two Holy Grounds at once, and setting off Aegis early (the whole point is to let it fill up).
+
+## Ranger: keep your distance (new)
+
+**Protect this:** distance is the Ranger's armour *and* weapon.
+
+- **Long shot:** shots deal 10% more for each tile past 3, up to 50% more at 8 tiles.
+- **Too close:** shots at an enemy next to you deal 40% less.
+- **Fletcher:** if you are low on arrows, you make up to 10 plain ones on each new floor.
+- **Weakness:** melee weapons deal 25% less.
+
+| Level | A | B |
+|---|---|---|
+| 1 | **Falcon:** blinds an enemy in sight for 2 turns, so it can't shoot, cast or find you. **Disengage:** shoot an enemy next to you at half strength, then leap back up to 3 tiles | |
+| 5 | **Volley:** arrows hit a 3x3 group | **Pinning Shot:** nails an enemy in place for 3 turns |
+| 10 | **Keen Falcon:** your next shot at the falcon's target is a sure crit | **Light Feet:** Disengage also makes you faster for 3 turns |
+| 15 | **Ricochet:** a shot that bounces to 2 more enemies for half damage | **Driving Shot:** throws the enemy back 3 tiles. If it hits a wall or another enemy, it loses its next turn |
+| 20 | **Eagle Eye:** see and shoot 3 tiles farther | **Skirmisher:** after moving, your next shot takes half the time |
+| 25 | **Heartseeker:** one perfect shot for triple damage. It flies through every enemy in a line and always gets the full distance bonus | |
+| 28 | **Arrow Storm:** arrows rain on a 5x5 area for 3 turns | **Barrage:** five fast shots at one enemy, each for half damage |
+| 31 | **Limit Break:** no more "too close". Shots next to you get the full distance bonus | |
+| 34 | **Second Heart:** if Heartseeker kills, you can fire it once more | **Nailed Down:** enemies that survive it are stunned for 2 turns |
+
+- **The falcon is not a pet.** It has no health, can't be attacked and deals no damage. Bosses are blinded for 1 turn.
+- **Disengage** doesn't also take the "too close" penalty, so it is exactly half.
+- **Driving Shot:** Trolls, Ogres and bosses are too heavy, so they are slowed for 2 turns instead.
+- **Skirmisher** works at most once every 3 turns.
+- **Heartseeker** can't crit, and nothing else multiplies it. Nailed Down slows bosses instead of stunning them.
+- With abilities that hit many times, the special effect of an arrow counts once per enemy.
+
+**Rejected:** Overwatch (you already shoot everything you see).
+
+## Monk: your enemies are your weapons
+
+**Protect this:** the Monk doesn't overpower a crowd, but uses it against itself. The problem to solve is a single heavy enemy.
+
+| Level | A | B |
+|---|---|---|
+| 1 | Throw, Flowing Water | |
+| 5 | **Empty Step:** swap places with an enemy up to 3 tiles away. The next attack aimed at you this turn hits *it* | **Hundred Palms:** four fast hits on one enemy, each for 60% |
+| 10 | **Rolling Stone:** thrown enemies knock down everyone in their path | **Still Water:** Flowing Water turns back two attacks each turn, instead of one |
+| 15 | **Pressure Point:** for 3 turns, an enemy attacks its nearest ally instead of you | **Stone Breaker:** ruins an enemy's armour and leaves it hitting weaker for 5 turns |
+| 20 | **Crane Style:** once per turn, dodging an attack gives you a free step or hit | **Tiger Style:** each hit in a row on the same enemy deals 10% more, up to 50% |
+| 25 | **Perfect Flow:** for 5 turns, *every* attack against you turns back, arrows and spells included | |
+| 28 | **Whirlpool:** pull everyone within 3 tiles together. Each one that slams into another gets hurt | **One Inch Punch:** sends an enemy flying 5 tiles. Whatever it hits takes the same damage |
+| 31 | **Limit Break:** nothing is too heavy. Throw Trolls, Ogres, even Granth | |
+| 34 | **Ripples:** attacks you turn back also hurt enemies next to the one they hit | **Inner Calm:** each attack you turn back heals you a little, up to a fifth of your health in total |
+
+- **Perfect Flow against bosses:** the first attack each turn misses, the others deal half damage. They don't turn back.
+- A thrown boss can't be thrown again for 5 turns.
+- **Pressure Point:** an enemy with no ally nearby hits you for half damage instead. Bosses do too.
+- **Hundred Palms:** extra effects such as fire or venom count once, not four times.
+- **For later:** the Monk uses no weapon or body armour, so it finds far less useful loot than anyone else. Wraps and sandals need strong late versions. See [ITEM_DESIGN.md](ITEM_DESIGN.md).
+
+## Alchemist: drink it, throw it, or distill it
+
+**Protect this:** every potion is a choice, and the class can grow into a bomber *or* a melee brute. The problems to solve are the long wait between bombs, and running out of potions.
+
+| Level | A | B |
+|---|---|---|
+| 1 | Bomb, Distill | |
+| 5 | **Tar Flask:** sticky tar on a 3x3 area for 5 turns. Enemies in it only move every other turn, and your next bomb sets it on fire | **Mutagen:** for 8 turns your melee damage grows with Intelligence, and you get extra temporary health |
+| 10 | **Strong Mixture:** a poured potion lasts for 5 bombs instead of 3 | **Fine Distilling:** Distill can make any potion you have already drunk, not only Healing |
+| 15 | **Acid Flask:** a 3x3 pool that burns and melts armour for 4 turns | **Field Brew:** once per floor, brew 1 of 3 random potions |
+| 20 | **Toxic Clouds:** bombs with a potion in them leave a cloud of it for 3 turns | **Long Brew:** potions you drink last three times as long, but only one at a time |
+| 25 | **Magnum Opus:** one enormous 7x7 bomb for three times a normal bomb's damage. It never hurts you, and a poured potion affects everyone in it | |
+| 28 | **Carpet of Flasks:** throw three bombs in a line | **Midas Touch:** turn a badly hurt enemy into a gold statue. It is dead, and leaves a potion behind |
+| 31 | **Limit Break:** mix *two* potions into one bomb | |
+| 34 | **Fallout:** the area of Magnum Opus keeps burning for 4 turns | **Breathe It In:** if Magnum Opus carries Might, Haste or Stoneskin, you get that effect as well |
+
+- **Field Brew** comes back only on a new floor. **Midas Touch** leaves a potion once per floor, and doesn't work on bosses or Champions.
+- **Long Brew:** Haste lasts twice as long instead of three times.
+- After being turned to stone, an enemy is immune to it for 4 turns. Bosses are only slowed.
+
+**Rejected:** a bomb with every potion in it, a homunculus (a pet), Sticky Bomb (a slower Bomb), and an ultimate with free bombs and exploding fists.
+
+## Blood Warlock: borrowed blood
+
+**Protect this:** you power everything with your own health, then make your victims pay it back. The problem to solve is one big enemy, because nothing repays you until it dies.
+
+| Level | A | B |
+|---|---|---|
+| 1 | Blood Curse, Blood Harvest | |
+| 5 | **Crimson Veil:** pay 10% health for a shield that absorbs 25% | **Vein Rip:** a heavy hit on a cursed enemy that pays back some of your debt at once, without a kill |
+| 10 | **Shared Curse:** Blood Curse also curses one enemy next to the target | **Heavy Curse:** if only one enemy is cursed, it bleeds three times as much |
+| 15 | **Blood Terror:** all your cursed enemies flee from you for 3 turns, still bleeding and still sharing pain | **Share Wounds:** for 4 turns, cursed enemies take half the damage meant for you |
+| 20 | **Inheritance:** when a cursed enemy dies, its curse moves to another | **Blood Price:** the more you owe, the stronger your spells, up to 50% |
+| 25 | **Red Eclipse:** every enemy in sight is cursed at once, ignoring the limit of 3 | |
+| 28 | **Blood Rain:** a 5x5 storm for 4 turns that hits cursed enemies harder | **Heartstopper:** heavy damage to a cursed enemy, which can't act for 2 turns |
+| 31 | **Limit Break:** your debt never expires | |
+| 34 | **Reaping:** when Red Eclipse ends, Blood Harvest happens by itself, for free | **Paid in Full:** Red Eclipse gives back all the blood you owe |
+
+- **Shared pain:** all other cursed enemies *together* never take more than the original hit.
+- An inherited curse keeps only its remaining turns.
+- The debt part of Blood Harvest is capped at half your maximum health.
+- Debt only ever returns blood you *spent*. Wounds from enemies still don't heal.
+- **Blood Terror:** bosses ignore it, Champions flee for 1 turn, and the same enemy can't be terrified again for 6 turns. An enemy with nowhere to run cowers and doesn't attack. A fleeing enemy can wake others.
+- **Bosses:** Heartstopper slows them, and Share Wounds passes on only a quarter of the damage.
+
+**Rejected:** a blood golem (a pet), a blood teleport (Shadowstep again), unlimited curses, and Red Strings, which dragged cursed enemies together for no benefit.
+
+## The hotbar
+
+***Proposal*, shown to Kemal as a working mock-up. Not approved yet.** Today's bar numbers its buttons in order, so learning an ability would move every spell to another key. It also has only 10 keys, while a Warrior can reach 8 abilities next to 8 spells.
+
+| Row | Holds | Keys |
+|---|---|---|
+| Bottom | Class abilities | 1 to 8 |
+| Above it | Spells, only once you know one | Shift+1 to 8 |
+
+- Every ability has a fixed place. Slots that are still locked show their level.
+- The ultimate has a gold frame. An upgraded ability gets a small gold mark instead of a new slot.
+- Rewind, Peek and Rest move next to the clock, Bag and Spellbook under the minimap. Shooting leaves the bar, because Space already does it.
+- A setting swaps the rows, so an Elementalist can have spells on the plain numbers.
+
+## The icons
+
+The style is approved: 11x11 dots, a few flat colours and a dark outline, each dot 4 pixels wide. Every ability and spell gets its own picture, and no two may look alike by shape. They are drawn from scratch, so they need no licence or credit.
+
+## Still to decide
+
+1. **Recharge times** of every new ability.
+2. **Damage** of every new ability that has no number above.
+3. **The Elementalist and the Ranger:** main attribute, starting gear, Stealth and look. *Proposal:* Intelligence and Dexterity.
+4. **The numbers of reactions:** how much the fire explosion and the lightning jump deal.
+5. **How the player picks:** right at level-up, or later from the character screen.
+6. **Old saves:** what a hero above level 5 gets when this arrives. *Proposal:* all picks they missed, at once.

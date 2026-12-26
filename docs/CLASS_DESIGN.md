@@ -4,7 +4,9 @@ Being designed with Kemal since 2026-12-24. **Built** on branch `fixed-monsters`
 
 Every class should have something that no other class can get.
 
-**Few buttons:** two abilities per class, because some classes also cast spells and more is too much to think about. The Warrior's Switch is allowed on top: it isn't a third skill, it changes what the other two do.
+**After level 1:** how each class grows, and the new Elementalist and Ranger, are in [CLASS_PROGRESSION.md](CLASS_PROGRESSION.md) (approved 2026-12-26, not built).
+
+**Few buttons at the start:** two abilities per class at level 1, because some classes also cast spells and more is too much to think about. The Warrior's Switch is allowed on top: it isn't a third skill, it changes what the other two do.
 
 ## Weaknesses
 
@@ -78,7 +80,7 @@ Everyone else picks one way to fight. The Warrior brings two and changes between
 | 1 | **Shield Bash:** hit, push back 1 tile and stun for 1 turn | **Cleave:** hit everyone next to you for 125% | **Cleave** at 100% |
 | 2 | **Brace:** 40% less damage for 5 turns | **Brace:** 20% less damage for 5 turns, and nothing can push, pull or stun you | Same as with a two-hander |
 
-Rejected for the Warrior: Grit (too close to the Berserker) and counterattacks (too close to the Minotaur and the planned sword habit).
+Rejected for the Warrior: Grit (too close to the Berserker) and counterattacks (too close to the Minotaur and the planned sword habit). Counterattacks came back on 2026-12-26 as Zwerchhau, a level 20 choice, because you choose the moment yourself.
 
 To settle when building: whether switching to a bow set is allowed, and how Shield Bash treats bosses and Champions.
 
@@ -133,7 +135,7 @@ Bursts one enemy, then gets away. Backstab (triple damage on enemies that haven'
 - A backstab does not make the poison stronger.
 - **Why it isn't a Venom weapon:** Venom rewards many hits, this rewards leaving.
 - **Weak spots:** archers don't need to chase, dogs run you down, dead ends.
-- **Shadowstep** leaves the class. It was too powerful for level 1 and is saved for the mixed schools. See TO_ADD.md.
+- **Shadowstep** leaves the class. It was too powerful for level 1. Since 2026-12-26 it is a level 15 choice, see [CLASS_PROGRESSION.md](CLASS_PROGRESSION.md).
 - **Rejected:** poison doses that a backstab sets off, because they reward many hits.
 
 ### Monk: Throw and Flowing Water
