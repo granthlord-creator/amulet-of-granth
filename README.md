@@ -17,11 +17,9 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 ### Play in your browser
 
-The web version is the same game in the same Python code: [Pyodide](https://pyodide.org) runs Python inside the page. It needs a computer with a keyboard, and [Python](https://www.python.org/downloads/) to start it.
+**[Play it here](https://granthlord-creator.github.io/amulet-of-granth/)**, with nothing to install. You need a computer with a keyboard. It is the same game in the same Python code: [Pyodide](https://pyodide.org) runs Python inside the page.
 
-1. Unzip **AmuletOfGranth-Web.zip** (see [Builds](#builds) for how to make it).
-2. Double-click **play.py**, or run `python play.py` in that folder.
-3. Your browser opens the game. Keep the small window open while you play.
+To play without internet, make the web version yourself (see [Builds](#builds)), unzip **AmuletOfGranth-Web.zip** and double-click **play.py**. That needs [Python](https://www.python.org/downloads/).
 
 Your run is saved in the browser every few seconds and when you close the tab. Another browser, or clearing the browser's data, means another set of saves. The Debug Arena opens without its tool window, because a page can't open a second one.
 
@@ -176,6 +174,6 @@ python web/build.py --zip
 python build/web/play.py
 ```
 
-The folder is a plain static site, so it also works on GitHub Pages, itch.io (choose "This file will be played in the browser") or any web host. `web/page/` holds the page itself. The first build downloads Python for the browser and renders the music, which a browser would need minutes for.
+`.github/workflows/pages.yml` tests, builds and publishes it to GitHub Pages on every push to `main`. The folder is a plain static site, so it also works on itch.io (choose "This file will be played in the browser") or any web host. `web/page/` holds the page itself. The first build downloads Python for the browser and renders the music, which a browser would need minutes for.
 
 **Windows.** `.github/workflows/build.yml` runs the tests, packages the game with PyInstaller for Windows, and smoke-tests the build. Pushes to `main` publish the zip on the `latest` release. Pushing a version tag such as `v0.1` publishes it as its own release, "AoG Version 0.1".
