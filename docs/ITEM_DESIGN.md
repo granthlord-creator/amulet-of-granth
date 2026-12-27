@@ -77,11 +77,12 @@ All three are tier 6 and equally strong, so none of them replaces another. The b
 | **Mace** | 4 | 5 | 7 | 9 | 11 | 14 | 120% | 1 | Each hit cracks the target's Defense |
 | **Spear** | 3 | 4 | 6 | 7 | 9 | 11 | 110% | 1 | Hits two tiles in a line |
 | **Greatsword** | 6 | 8 | 11 | 14 | 18 | 22 | 150% | 2 | Staggers. The fastest of the three |
-| **Greataxe** | 6 | 9 | 13 | 16 | 20 | 25 | 160% | 2 | Staggers, also beside the target, but briefly |
+| **Greataxe** | 6 | 8 | 11 | 14 | 18 | 22 | 165% | 2 | Staggers, also beside the target, but briefly |
 | **Warhammer** | 7 | 10 | 14 | 18 | 22 | 28 | 170% | 2 | Staggers the longest |
 | **Staff** | 2 | 3 | 4 | 5 | 7 | 8 | 110% | 2 | Strong spell boost |
 | **Wand** | 2 | 3 | 4 | 5 | 6 | 7 | 100% | 1 | Small spell boost, leaves a hand free |
 
+- **Built after the playtest:** normal attacks with axes also hit enemies beside the target, 30% with an Axe and 50% with a Greataxe. The Greataxe was slower than the Greatsword with nothing to show for it, so now it has the same damage and hits the group. The other habits, such as staggering, are not built.
 - **Metal:** everything except the staff and wand, which are wood.
 - **Two weapons:** works as today. The off hand adds half its damage.
 
@@ -95,6 +96,8 @@ Spell boost of the two magic weapons:
 ## 4. Bows and crossbows
 
 *Proposal.* All are wood and need two hands.
+
+**Changed after the playtest:** shooting was too quick, so enemies died before they arrived. Now 100%, 115% and 160% for the bows, and 130%, 165% and 210% for the crossbows. The Repeating Crossbow got the damage of a Hunting Bow in return. The current numbers are in [GAME_GUIDE.md](GAME_GUIDE.md).
 
 | Base | T1 | T2 | T3 | T4 | T5 | T6 | Draw time | Reach | Ignores Defense | Feel |
 |---|---|---|---|---|---|---|---|---|---|---|

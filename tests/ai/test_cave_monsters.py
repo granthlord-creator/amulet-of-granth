@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import pytest
 
-from aog.ai.monster_brain import MonsterBrain
 from aog.content.character_choice import CharacterChoice
 from aog.events.bomb_exploded_event import BombExplodedEvent
 from aog.states.debug.arena_timeline_factory import ArenaTimelineFactory
@@ -41,8 +40,7 @@ def put(kit, world, kind, dx, dy=0):
 def act(kit, world, monster):
     events = []
     rules = kit.rules
-    brain = MonsterBrain(rules.combat, rules.spells, rules.zones, rules.monsters, rules.projectiles)
-    brain.act(world, monster, events)
+    rules.time._ai.act(world, monster, events)
     return events
 
 
@@ -149,11 +147,13 @@ def test_a_shaman_heals_and_shields_only_goblins(kit, field):
     assert goblin.health.hp == healed, "it needs to rest between spells"
 
 
-def test_a_lone_shaman_walks_up_and_fights(kit, field):
-    shaman = put(kit, field, "goblin_shaman", 3)
-    for _ in range(4):
+def test_a_lone_shaman_keeps_away_and_throws_bolts(kit, field):
+    shaman = put(kit, field, "goblin_shaman", 4)
+    for _ in range(12):
         act(kit, field, shaman)
-    assert distance(field, shaman) == 1
+        shaman.status.buffs.clear()
+        assert distance(field, shaman) == 4
+    assert {p.payload_key for p in field.projectiles} and len(field.projectiles) >= 3
 
 
 def drag(kit, world):

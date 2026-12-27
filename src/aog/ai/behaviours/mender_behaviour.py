@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module makes the Goblin Shaman the first target in any goblin fight.
-    Its magic only reaches other goblins, so alone it is a weak fighter.
+    Its prayers only reach other goblins, so alone it has nothing but a weak bolt.
     It needs the player in sight, so healing never happens unseen.
 
 Description:
@@ -22,7 +22,6 @@ from aog.ai.behaviours.constants import (
     MEND_KEY,
     MEND_PCT,
     MEND_RANGE,
-    SHOOTER_HOLD_RANGE,
 )
 from aog.ai.behaviours.retreat_step import RetreatStep
 from aog.core.base_event import BaseEvent
@@ -44,7 +43,7 @@ class MenderBehaviour(BaseBehaviour):
         if MEND_KEY not in monster.status.buffs and self._help(world, monster, friends, events):
             monster.status.buffs[MEND_KEY] = MEND_COOLDOWN
             return True
-        return 1 < monster.position.distance_to(world.player.position) <= SHOOTER_HOLD_RANGE
+        return False  # Between two prayers it fights as a shooter.
 
     @staticmethod
     def _help(

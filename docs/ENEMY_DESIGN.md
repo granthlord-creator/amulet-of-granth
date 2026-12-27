@@ -163,7 +163,7 @@ Approved by Kemal on 2026-12-24. **Built** on 2026-12-24. Weak monsters should f
 
 | New enemy | Health | Attack | Defense | Speed | XP | Usual floor | What it does |
 |---|---|---|---|---|---|---|---|
-| **Orc Reaver** | 36 | 10-12 | 12 | 10 | 32 | 8 | Charges up to 4 tiles in a straight line and hits harder. If you step aside, it is off balance for a turn |
+| **Orc Reaver** | 36 | 10-12 | 12 | 10 | 32 | 8 | Charges at once from 3 tiles away and hits harder. Since the playtest there is no warning and no stepping aside |
 | **Bone Knight** | 32 | 9-11 | 30 | 8 | 42 | 10 | Gets up once with 16 health after 3 turns, unless you hit its bones first |
 | **Ogre** | 70 | 14-16 | 8 | 7 | 75 | 13 | Slams a 3x3 area; the tiles turn red a turn before |
 

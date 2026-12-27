@@ -19,7 +19,6 @@ import pytest
 
 from aog.ai.behaviours.constants import MAX_RETREATS
 from aog.ai.close_quarters import CloseQuarters
-from aog.ai.monster_brain import MonsterBrain
 from aog.events.attack_hit_event import AttackHitEvent
 from aog.events.attack_missed_event import AttackMissedEvent
 from aog.events.monster_tolled_event import MonsterTolledEvent
@@ -46,9 +45,7 @@ def put(kit, world, kind, tired=True):
 
 def swings(kit, world, monster):
     events, rules = [], kit.rules
-    MonsterBrain(
-        rules.combat, rules.spells, rules.zones, rules.monsters, rules.projectiles
-    ).act(world, monster, events)
+    rules.time._ai.act(world, monster, events)
     blows = (AttackHitEvent, AttackMissedEvent)
     return [e for e in events if isinstance(e, blows)]
 
@@ -82,9 +79,7 @@ def test_a_raised_bell_waits_when_the_priest_is_reached(kit, field):
     priest = put(kit, field, "bone_priest")
     priest.monster.brain.ringing = True
     rules, events = kit.rules, []
-    brain = MonsterBrain(
-        rules.combat, rules.spells, rules.zones, rules.monsters, rules.projectiles
-    )
+    brain = rules.time._ai
     brain.act(field, priest, events)
     assert not any(isinstance(e, MonsterTolledEvent) for e in events)
     brain.act(field, priest, events)

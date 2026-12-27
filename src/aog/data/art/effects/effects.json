@@ -767,6 +767,13 @@
   ],
   "links": []
  },
+ "spirit_bolt": {"hit": 0, 
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [32, 8], "offset": [-27, -3], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_over", "frames": 28, "size": [52, 48], "offset": [-27, -30], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
  "rime_field": {"hit": 0.1, 
   "tracks": [
    {"name": "target_ground", "frames": 9, "size": [48, 47], "offset": [-24, -21], "anchor": "target", "layer": "ground"},

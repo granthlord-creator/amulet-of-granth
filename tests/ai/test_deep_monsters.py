@@ -21,7 +21,7 @@ from aog.content.character_choice import CharacterChoice
 from aog.states.debug.arena_timeline_factory import ArenaTimelineFactory
 from aog.systems.bones.constants import BONE_PILE
 from aog.systems.bosses.constants import SLAM_ZONE
-from aog.systems.charges.constants import CHARGE_ZONE
+from aog.systems.charges.constants import CHARGE_KEY
 from aog.timeline.world_fingerprint import WorldFingerprint
 
 
@@ -72,51 +72,50 @@ def test_deep_monsters_have_the_planned_numbers(kit, field):
     }
 
 
-def test_standing_still_gets_you_charged(kit, field):
-    reaver = put(kit, field, "orc_reaver", 4)
-    wait_for(kit, field, CHARGE_ZONE)
-    kit.perform(field, "wait")
-    assert gap(field, reaver) == 1 and field.player.health.hp < 900
+def think(kit, world, monster):
+    events = []
+    kit.rules.time._ai.act(world, monster, events)
+    return events
 
 
-def test_stepping_aside_leaves_the_reaver_off_balance(kit, field):
-    reaver = put(kit, field, "orc_reaver", 4)
-    wait_for(kit, field, CHARGE_ZONE)
-    start = reaver.position.x
-    kit.perform(field, "move", 0, 1)
-    assert field.player.health.hp == 900 and reaver.position.x == start - 4
-    assert reaver.energy.energy < 0
-    spot = reaver.position.point
-    kit.perform(field, "wait")
-    assert reaver.position.point == spot and field.player.health.hp == 900
+@pytest.mark.parametrize("kind", ["orc_reaver", "goblin_shieldbearer"])
+@pytest.mark.parametrize("spot", [(2, 0), (3, 0), (3, 1), (-3, 2), (3, 3)])
+def test_a_charge_hits_at_once_from_every_angle(kit, field, kind, spot):
+    monster = put(kit, field, kind, *spot)
+    think(kit, field, monster)
+    assert gap(field, monster) == 1 and field.player.health.hp < 900
+    assert monster.position.point != field.player.position.point
 
 
-@pytest.mark.parametrize("stopper", ["frozen", "rooted", "fear"])
-def test_a_stopped_reaver_never_arrives(kit, field, stopper):
-    put(kit, field, "orc_reaver", 4)
-    wait_for(kit, field, CHARGE_ZONE)
-    field.monsters()[0].status.buffs[stopper] = 5
-    kit.perform(field, "wait")
+def test_a_charge_hits_harder_than_a_blow_and_needs_rest(kit, field):
+    reaver = put(kit, field, "orc_reaver", 3)
+    think(kit, field, reaver)
+    assert CHARGE_KEY in reaver.status.buffs
+    lost = 900 - field.player.health.hp
+    reaver.position.move_to(reaver.position.x + 2, reaver.position.y)
+    think(kit, field, reaver)
+    assert gap(field, reaver) == 2 and 900 - field.player.health.hp == lost
+
+
+def test_nobody_charges_from_farther_away(kit, field):
+    reaver = put(kit, field, "orc_reaver", 5)
+    think(kit, field, reaver)
+    assert gap(field, reaver) == 4 and field.player.health.hp == 900
+
+
+@pytest.mark.parametrize("stopper", ["rooted", "fear", "blinded"])
+def test_a_stopped_reaver_never_charges(kit, field, stopper):
+    reaver = put(kit, field, "orc_reaver", 3)
+    reaver.status.buffs[stopper] = 5
+    think(kit, field, reaver)
     assert field.player.health.hp == 900
 
 
-def test_a_reaver_needs_a_clear_straight_line(kit, field):
-    reaver = put(kit, field, "orc_reaver", 4, 1)
-    kit.rules.time._ai.act(field, reaver, [])
-    assert not field.zones
-    blocked = put(kit, field, "orc_reaver", -4)
-    put(kit, field, "slime", -2)
-    kit.rules.time._ai.act(field, blocked, [])
-    assert not field.zones
-
-
-def test_a_charge_stops_behind_another_monster(kit, field):
-    reaver = put(kit, field, "orc_reaver", 4)
-    wait_for(kit, field, CHARGE_ZONE)
+def test_a_blocked_way_stops_a_charge(kit, field):
+    reaver = put(kit, field, "orc_reaver", 3)
     put(kit, field, "slime", 1)
-    kit.perform(field, "wait")
-    points = [e.position.point for e in field.entities]
-    assert len(points) == len(set(points)) and gap(field, reaver) == 2
+    think(kit, field, reaver)
+    assert field.player.health.hp == 900 and CHARGE_KEY not in reaver.status.buffs
 
 
 def fell(kit, world, knight):
@@ -195,4 +194,5 @@ def test_fights_with_deep_monsters_rewind_exactly(kit, seed):
         kit.step(timeline, "wait")
         seen |= {z.effect_key for z in timeline.world.zones}
         seen |= {m.monster.kind for m in timeline.world.monsters()}
-    assert {CHARGE_ZONE, SLAM_ZONE, "bone_knight"} <= seen
+        seen |= {key for m in timeline.world.monsters() for key in m.status.buffs}
+    assert {CHARGE_KEY, SLAM_ZONE, "bone_knight"} <= seen

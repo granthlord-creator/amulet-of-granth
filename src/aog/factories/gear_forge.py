@@ -22,6 +22,10 @@ from aog.content.item_template import ItemTemplate
 from aog.systems.constants import HEAVY_STEALTH_PENALTY
 
 
+# No material makes a bow or crossbow quicker than a plain blow.
+FASTEST_SHOT = 100
+
+
 class GearForge:
     def __init__(self, data: dict[str, Any]) -> None:
         self._materials = [
@@ -51,7 +55,9 @@ class GearForge:
         numbers = {name: values[material.tier - 1] for name, values in base.tiers.items()}
         fixed = dict(base.fixed)
         if base.kind == "weapon":
-            fixed["attack_time"] = round(fixed["attack_time"] * material.swing_pct / 100)
+            swing = round(fixed["attack_time"] * material.swing_pct / 100)
+            fixed["attack_time"] = max(FASTEST_SHOT, swing) if "launcher" in fixed else swing
+        fixed["mods"] = dict(fixed.get("mods", {}))
         loud = fixed.pop("noisy", False) or fixed.get("heavy", False)
         noise = HEAVY_STEALTH_PENALTY * material.noise_pct // 100 if loud else 0
         return ItemTemplate(

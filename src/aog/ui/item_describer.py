@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.content.constants import RESIST_NAMES, STAT_NAMES, STATS
 from aog.content.content_registry import ContentRegistry
 from aog.content.item_template import ItemTemplate
@@ -133,11 +134,13 @@ class ItemDescriber:
 
     @staticmethod
     def _base_bonuses(item: ItemTemplate) -> list[Line]:
+        wide = item.mods.get(mk.WIDE_SWING, 0)
         rows = (
             (item.block, f"Blocks {item.block}% of melee hits and arrows"),
             (item.spell_power, f"+{item.spell_power}% spell power"),
             (item.mana, f"+{item.mana} Mana"),
             (item.crit, f"+{item.crit}% crit chance"),
+            (wide, f"Also hits enemies beside your target for {wide}% damage"),
             (item.fists, f"+{item.fists} fist damage for Monks"),
         )
         lines: list[Line] = [(text, STAT_GAIN) for value, text in rows if value]

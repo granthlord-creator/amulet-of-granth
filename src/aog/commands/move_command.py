@@ -27,6 +27,7 @@ from aog.events.entity_moved_event import EntityMovedEvent
 from aog.systems.constants import MOMENTUM_STEPS
 from aog.systems.game_rules import GameRules
 from aog.systems.gear_traits.pace_traits import PaceTraits
+from aog.systems.gear_traits.wide_swing import WideSwing
 from aog.systems.remains.remains_rules import RemainsRules
 from aog.world.tile_type import TileType
 
@@ -53,7 +54,7 @@ class MoveCommand(BaseCommand):
         if target is not None:
             free = PaceTraits.free_hit(player)
             speed = self._run_up(world, rules, player, target)
-            rules.combat.player_attack(world, player, target, events, multiplier=speed)
+            WideSwing.strike(rules.combat, world, player, target, events, speed)
             return 0 if free else rules.stats.attack_time(player)
         if not world.game_map.walkable[tx, ty]:
             used = rules.braziers.kick(world, player, (tx, ty), events)

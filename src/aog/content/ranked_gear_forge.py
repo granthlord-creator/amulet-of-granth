@@ -63,7 +63,7 @@ class RankedGearForge:
         trait = self.catalog.traits[word]
         changes: dict[str, Any] = {
             "name": f"{trait.name} {plain.name}",
-            "mods": dict(trait.mods),
+            "mods": {**plain.mods, **trait.mods},
             "trait": trait.text,
         }
         if trait.light:

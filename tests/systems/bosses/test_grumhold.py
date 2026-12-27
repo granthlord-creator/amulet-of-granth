@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import pytest
 
-from aog.ai.monster_brain import MonsterBrain
 from aog.core.fan_shape import fan_tiles
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.bosses.constants import SLAM_KEY, SLAM_ZONE, SMASH_KEY
@@ -46,9 +45,7 @@ def meet(kit, timeline, offset=(0, 1)):
 def act(kit, world, boss):
     events = []
     rules = kit.rules
-    MonsterBrain(
-        rules.combat, rules.spells, rules.zones, rules.monsters, rules.projectiles
-    ).act(world, boss, events)
+    rules.time._ai.act(world, boss, events)
     return events
 
 

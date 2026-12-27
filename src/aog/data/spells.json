@@ -2317,6 +2317,23 @@
   ]
  },
  {
+  "key": "spirit_bolt",
+  "name": "Spirit Bolt",
+  "schools": ["wind"],
+  "delivery": "projectile",
+  "shape": "single",
+  "desc": "An angry goblin spirit, thrown with a shake of the staff.",
+  "glyph": "SB",
+  "tier": 1,
+  "color": [120, 235, 170],
+  "cooldown": 2,
+  "range": 7,
+  "speed": 5,
+  "style": "orb",
+  "monster_only": true,
+  "effects": [{"type": "damage", "power": 4}]
+ },
+ {
   "key": "orc_chain",
   "name": "Chain",
   "schools": [

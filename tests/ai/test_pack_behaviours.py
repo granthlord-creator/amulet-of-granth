@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import pytest
 
-from aog.ai.monster_brain import MonsterBrain
 from aog.content.character_choice import CharacterChoice
 from aog.content.constants import GUARDING, SLEEPING
 from aog.core.directions import in_front, toward
@@ -45,8 +44,7 @@ def put(kit, world, kind, dx, dy=0, aware=True):
 def act(kit, world, monster):
     events = []
     rules = kit.rules
-    brain = MonsterBrain(rules.combat, rules.spells, rules.zones, rules.monsters, rules.projectiles)
-    brain.act(world, monster, events)
+    rules.time._ai.act(world, monster, events)
     return events
 
 

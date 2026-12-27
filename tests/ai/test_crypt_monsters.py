@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import pytest
 
-from aog.ai.monster_brain import MonsterBrain
 from aog.events.monster_tolled_event import MonsterTolledEvent
 from aog.world.tile_type import TileType
 
@@ -46,7 +45,7 @@ def body(kit, world, kind, dx, dy=0):
 
 def act(kit, world, monster):
     events, rules = [], kit.rules
-    MonsterBrain(rules.combat, rules.spells, rules.zones, rules.monsters, rules.projectiles).act(
+    rules.time._ai.act(
         world, monster, events
     )
     return events

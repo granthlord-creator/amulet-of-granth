@@ -77,7 +77,7 @@ STATUS_LABELS = {
     "fear": ("AFRAID!", GOLD),
     "shielded": ("BLOCKED", GREY),
     "split": ("SPLITS!", GREEN),
-    "off_balance": ("OFF BALANCE!", GOLD),
+    "charge": ("CHARGE!", GOLD),
     "collapsed": ("FALLS APART!", GREY),
     "risen": ("RISES AGAIN!", RED),
     "drumming": ("DRUMS!", GOLD),

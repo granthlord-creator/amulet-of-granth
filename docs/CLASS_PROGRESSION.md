@@ -325,7 +325,7 @@ Damage is in power, like spells (Spark has 5, Firebolt 10). No class ability cos
 
 - **Every ability uses one arrow,** however many shots it fires. Otherwise one Barrage would empty the quiver.
 - **Barrage** was five shots at half damage, which came too close to Heartseeker while recharging much faster.
-- A Shortbow reaches 6 tiles, so it stops at a 30% distance bonus. It shoots almost twice as fast as a Longbow, so that is a fair choice.
+- A Shortbow reaches 6 tiles, so it stops at a 30% distance bonus. It shoots 1.6 times as fast as a Longbow, so that is a fair choice.
 - **The falcon is not a pet.** It has no health, can't be attacked and deals no damage. Bosses are blinded for 2 turns.
 - **Disengage** doesn't also take the "too close" penalty, so it is exactly half.
 - **Driving Shot:** Trolls, Ogres and bosses are too heavy, so they are slowed for 2 turns instead.

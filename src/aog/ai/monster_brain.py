@@ -64,6 +64,7 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.factories.monster_factory import MonsterFactory
 from aog.systems.bones.bone_rules import BoneRules
+from aog.systems.charges.charge_rules import ChargeRules
 from aog.systems.combat_system import CombatSystem
 from aog.systems.court.queen_attacks import QueenAttacks
 from aog.systems.crafts.constants import CHAINED
@@ -85,6 +86,7 @@ class MonsterBrain(BaseMonsterAi):
         zones: ZoneSystem,
         monsters: MonsterFactory,
         projectiles: ProjectileSystem,
+        charges: ChargeRules,
     ) -> None:
         self._chase = ChaseAi(combat, caster)
         self._turned = TurnedAi(combat)
@@ -101,7 +103,7 @@ class MonsterBrain(BaseMonsterAi):
             SPLITTER: SplitterBehaviour(monsters),
             BOMBER: BomberBehaviour(zones),
             MENDER: MenderBehaviour(),
-            CHARGER: ChargerBehaviour(zones),
+            CHARGER: ChargerBehaviour(charges),
             SLAMMER: SlammerBehaviour(zones),
             TOLLER: TollerBehaviour(RemainsRules(monsters)),
             FEEDER: FeederBehaviour(),

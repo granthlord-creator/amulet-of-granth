@@ -215,7 +215,7 @@ def test_driving_shot_throws_an_enemy_back(kit):
     x, y = orc.position.point
     energy = orc.energy.energy
     assert kit.perform(world, "ability", "driving_shot", x, y) is not None
-    assert orc.position.point == (x + 3, y) and orc.energy.energy >= energy
+    assert orc.position.point == (x + 3, y) and orc.energy.energy - energy > 80
 
 
 def test_driving_shot_stuns_whoever_crashes(kit):
@@ -224,7 +224,8 @@ def test_driving_shot_stuns_whoever_crashes(kit):
     x, y = orc.position.point
     energy = orc.energy.energy
     assert kit.perform(world, "ability", "driving_shot", x, y) is not None
-    assert orc.position.point == (x + 1, y) and orc.energy.energy < energy
+    # The shot took a whole turn, and the crash ate nearly all the time the orc got for it.
+    assert orc.position.point == (x + 1, y) and orc.energy.energy - energy < 20
     assert wall.position.point == (x + 2, y)
 
 

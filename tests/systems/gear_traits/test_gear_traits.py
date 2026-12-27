@@ -257,3 +257,28 @@ def test_the_element_scroll_wants_a_plain_melee_weapon(kit):
         assert (kit.perform(world, "use", index) is not None) == works
         assert (world.player.inventory.cells[index] is None) == works
         assert ("~" in world.player.equipment.slots["hand1"]) == (works or "~" in weapon)
+
+
+@pytest.mark.parametrize("key", ["steel_sword", "steel_axe", "steel_greatsword", "steel_greataxe"])
+def test_only_axes_hit_enemies_beside_the_target(kit, key):
+    world = field(kit)
+    slots = world.player.equipment.slots
+    slots.clear()
+    slots["hand1"] = key
+    x, y = world.player.position.point
+    spots = ((x + 1, y), (x + 1, y + 1), (x, y - 1), (x - 1, y))
+    foes = [kit.place(world, "orc", spot) for spot in spots]
+    for monster in foes:
+        monster.health.hp = monster.health.base_max_hp = 500
+        monster.awareness.notice((x, y))
+        monster.energy.energy = -9999
+    kit.perform(world, "move", 1, 0)
+    main, near, _, behind = (500 - m.health.hp for m in foes)
+    assert main > 0 and behind == 0
+    assert 0 < near < main if "axe" in key else near == 0
+
+
+def test_an_awakened_axe_still_swings_wide(kit):
+    for base in ("axe", "greataxe"):
+        mods = kit.content.item(f"steel_{base}@awakened3.hungry").mods
+        assert mods["wide_swing"] and mods["hungry"]

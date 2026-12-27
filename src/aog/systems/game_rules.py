@@ -39,7 +39,7 @@ from aog.systems.champions.burst_zone_effect import BurstZoneEffect
 from aog.systems.champions.champion_endings import ChampionEndings
 from aog.systems.champions.champion_hits import ChampionHits
 from aog.systems.champions.echo_zone_effect import EchoZoneEffect
-from aog.systems.charges.charge_zone_effect import ChargeZoneEffect
+from aog.systems.charges.charge_rules import ChargeRules
 from aog.systems.coffins.coffin_system import CoffinSystem
 from aog.systems.combat_system import CombatSystem
 from aog.systems.court.court_system import CourtSystem
@@ -171,7 +171,6 @@ class GameRules:
         zones.effects.register(CoalsZoneEffect(stats, afflictions))
         zones.effects.register(BombZoneEffect(stats, afflictions))
         zones.effects.register(SlamZoneEffect(stats, afflictions))
-        zones.effects.register(ChargeZoneEffect(stats, afflictions))
         zones.effects.register(RiseZoneEffect())
         for landing in (SweepEffect, HandsEffect, VeilEffect):
             zones.effects.register(landing(stats, afflictions))
@@ -194,7 +193,8 @@ class GameRules:
         dungeon = DungeonFactory(content, levels, populator, PastimeAssigner(content), director)
         equipment = EquipmentSystem(content, stats)
         stealth = StealthSystem(content, stats)
-        ai = MonsterBrain(combat, spells, zones, monsters, projectiles)
+        charges = ChargeRules(stats, afflictions)
+        ai = MonsterBrain(combat, spells, zones, monsters, projectiles, charges)
         court = CourtSystem(monsters)
         pastimes = PastimeSystem()
         sets = WeaponSets(content, stats, equipment, gear_rules)

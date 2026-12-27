@@ -229,11 +229,11 @@
     "attack": 3,
     "defense": 12,
     "perception": 60,
-    "behaviours": ["protector"],
+    "behaviours": ["charger", "protector"],
     "shield": true,
     "blood": [60, 160, 40],
     "speed": 9,
-    "desc": "Guards its friends. Its shield halves blows from the front, so step around it.",
+    "desc": "Guards its friends and charges at you from 3 tiles away. Its shield halves blows from the front, so step around it.",
     "xp": 9
   },
   {
@@ -434,14 +434,18 @@
     ],
     "perception": 65,
     "behaviours": [
-      "mender"
+      "mender",
+      "shooter"
     ],
+    "spells": ["spirit_bolt"],
+    "cast_range": 6,
+    "cast_chance": 60,
     "speed": 9,
     "xp": 10,
     "tags": [
       "goblin"
     ],
-    "desc": "Heals and shields other goblins. Weak on its own."
+    "desc": "Heals and shields other goblins, and throws Spirit Bolts."
   },
   {
     "key": "orc_chainman", "remains": "raised_orc",
@@ -481,7 +485,7 @@
     "behaviours": [
       "charger"
     ],
-    "desc": "Charges in a straight line. Step aside and it loses its balance."
+    "desc": "Charges at you from 3 tiles away. Only a blocked way stops it."
   },
   {
     "key": "bone_knight",

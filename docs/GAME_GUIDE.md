@@ -918,7 +918,7 @@ A monster has the same numbers on every floor. Deeper floors bring deadlier kind
 | Cult Pyromancer | 14 | 3 to 5 | 5 | 9 | 65 | 11 | Fire | cultist | casts Firebolt (60% a turn within 7 tiles) |
 | Frost Shaman | 17 | 3 to 5 | 12 | 9 | 70 | 12 | Frost | – | casts Frost Nova, Frost Bolt (60% a turn within 6 tiles) |
 | Storm Caller | 19 | 4 to 6 | 12 | 10 | 75 | 15 | Storm | – | casts Chain Lightning, Spark (50% a turn within 7 tiles) |
-| Goblin Shieldbearer | 16 | 2 to 4 | 12 | 9 | 60 | 9 | – | goblin | shield |
+| Goblin Shieldbearer | 16 | 2 to 4 | 12 | 9 | 60 | 9 | – | goblin | shield, charges |
 | Goblin Pickpocket | 10 | 2 to 4 | 0 | 13 (8 with loot) | 70 | 8 | – | goblin | steals |
 | Orc | 24 | 6 to 8 | 12 | 9 | 55 | 16 | – | – | – |
 | Orc Drummer | 16 | 2 to 4 | 5 | 9 | 60 | 12 | – | – | drums |
@@ -927,7 +927,7 @@ A monster has the same numbers on every floor. Deeper floors bring deadlier kind
 | Slime | 17 | 3 to 5 | 0 | 7 | 35 | 8 | – | – | splits |
 | Small Slime | 7 | 2 to 4 | 0 | 9 | 35 | 4 | – | – | – |
 | Goblin Bomber | 10 | 3 to 5 | 0 | 10 | 70 | 8 | – | goblin | bombs |
-| Goblin Shaman | 12 | 2 to 4 | 0 | 9 | 65 | 10 | – | goblin | heals goblins |
+| Goblin Shaman | 12 | 2 to 4 | 0 | 9 | 65 | 10 | – | goblin | heals goblins; casts Spirit Bolt (60% a turn within 6 tiles) |
 | Orc Chainman | 20 | 5 to 7 | 12 | 9 | 60 | 17 | – | – | casts Chain (every 7 turns within 4 tiles) |
 | Orc Reaver | 36 | 10 to 12 | 12 | 10 | 60 | 32 | – | – | charges |
 | Bone Knight | 32 | 9 to 11 | 30 | 8 | 50 | 42 | – | undead | rises once |
@@ -940,7 +940,7 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don
 | Behaviour | Monsters | What it does |
 |---|---|---|
 | **Rusher** | Skeleton, Bone Knight, Ash Cultist, Deathadder, The Hunter, Orc, Orc Chainman, Troll | Comes straight at you |
-| **Shooter** | Goblin Archer, Skeleton Archer, Goblin Bomber, Bog Witch, Cult Pyromancer, Frost Shaman, Storm Caller | Comes no closer than 4 tiles. Within 3 tiles it steps back every second action, at most 2 times, and then stands its ground. The Frost Shaman never steps back |
+| **Shooter** | Goblin Archer, Skeleton Archer, Goblin Bomber, Goblin Shaman, Bog Witch, Cult Pyromancer, Frost Shaman, Storm Caller | Comes no closer than 4 tiles. Within 3 tiles it steps back every second action, at most 2 times, and then stands its ground. The Frost Shaman never steps back |
 | **Coward** | Goblin, Giant Rat | At 30% health or less it runs, once, for up to 10 actions. If it reaches a friend who hasn't noticed you, up to 2 of them come for you. Rats stay brave while three are together |
 | **Caller** | Hunting Dog, Rime Wolf, Undead Wolf | Warns for one action, then wakes everything within 8 tiles. Only calls when someone nearby is still unaware |
 | **Protector** | Goblin Shieldbearer, Crypt Guardian | Stands in front of the nearest shooter, drummer, shaman or Bone Priest. The Shieldbearer's shield halves direct hits from its three front tiles |
@@ -949,8 +949,8 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don
 | **Flutterer** | Cave Bat | Bites, flies two steps away and comes back. With no room to fly, it stays and bites |
 | **Splitter** | Slime | On its action, if it lost 40% of its full health since its last one, it becomes two Small Slimes that share what health is left |
 | **Bomber** | Goblin Bomber | Every 5 turns, within 6 tiles, throws a bomb at your tile. It marks 3 x 3 tiles and explodes two turns later for 300% of the thrower's attack. Never throws one that would reach itself |
-| **Mender** | Goblin Shaman | Every 4 turns, heals the weakest goblin at 70% health or less within 5 tiles for 35%. If none needs it, shields the goblin nearest to you: 40% less damage from direct hits for 4 turns |
-| **Charger** | Orc Reaver | With a clear straight or diagonal line to you, 2 to 4 tiles long, it marks 4 tiles and runs down them a turn later for 150% of its attack. You can't dodge or block it, only step aside. If it hits nobody it loses its next turn. Once every 6 turns |
+| **Mender** | Goblin Shaman | Every 4 turns, heals the weakest goblin at 70% health or less within 5 tiles for 35%. If none needs it, shields the goblin nearest to you: 40% less damage from direct hits for 4 turns. In between it fights like a Shooter |
+| **Charger** | Orc Reaver, Goblin Shieldbearer | From 2 or 3 tiles away it runs into you at once, for 125% of its attack. There is no warning, and you can't dodge, block or step aside. It needs a free way to you, in any direction. Once every 6 turns |
 | **Slammer** | Ogre | Next to you, it marks the 8 tiles around itself and hits them a turn later for 150% of its attack. You can't dodge or block it, only step back. Once every 5 turns |
 
 | **Toller** | Bone Priest | If it sees a body within 8 tiles, it raises its bell for one action and then rings. Every body it can see stands up. It can ring again after 5 turns |
@@ -964,7 +964,7 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don
 - **Thieves:** killing one always returns the item. If it reaches the stairs, it waits on the next floor with your item. On floor 14 it has nowhere to run and fights.
 - **Slimes:** a killing blow, many light hits, or fire all prevent the split. A split slime gives the same experience as a whole one.
 - **Bombs:** they hurt monsters as well, and Defense softens them. They explode even if the bomber is dead. Two steps straight away from the middle always get you out.
-- **Shamans:** they only help goblins who have noticed you, and only while you can see the shaman. Alone, a shaman walks up and fights.
+- **Shamans:** they only help goblins who have noticed you, and only while you can see the shaman. Between prayers, or alone, they keep their distance and throw Spirit Bolts.
 - **Chains:** the chain deals 2 damage and drags you up to 3 tiles towards the orc. Walls stop it.
 - **Poison resistance:** some monsters lose less health to poison, whatever it comes from. The first hit of a poison spell is not affected. Hovering over a monster shows it.
 
@@ -975,7 +975,7 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don
 
 - **Trolls:** burning stops the healing, and so does a weapon with fire damage, for 3 turns. Poison, bleeding and other lingering damage lower it to 1 a turn.
 - **Bone Knights:** the first time one falls, it leaves bones that glow on the ground. Any hit destroys them. Otherwise it stands up after 3 turns with half its health. It rises only once, and only its real death gives experience and loot. Leave the floor and it is standing again when you return.
-- **Stopping a charge:** kill, freeze, root or frighten the Reaver during its warning. Another monster in the way stops it too.
+- **Stopping a charge:** root, freeze, blind or frighten the monster, or put a wall, furniture or another monster in between. Defense softens the hit.
 
 ### Bodies that rise again
 
@@ -1233,6 +1233,8 @@ The Dungeon and the Crypts are made for T1 to T3. Anything better than a floor's
 
 ### Melee weapons (metal, damage)
 
+Axes swing wide: a normal attack also hits the enemies beside your target, for 30% damage with an Axe and 50% with a Greataxe. They must stand next to you as well. Swords are quicker against a single enemy.
+
 | Base | T1 | T2 | T3 | T4 | T5 | T6 | Swing |
 |---|---|---|---|---|---|---|---|
 | Dagger | 2 | 3 | 4 | 5 | 7 | 8 | 75% |
@@ -1240,7 +1242,7 @@ The Dungeon and the Crypts are made for T1 to T3. Anything better than a floor's
 | Axe | 3 | 4 | 6 | 7 | 9 | 11 | 105% |
 | Mace | 4 | 5 | 7 | 9 | 11 | 14 | 120% |
 | Greatsword | 6 | 8 | 11 | 14 | 18 | 22 | 150%, two-handed |
-| Greataxe | 6 | 9 | 13 | 16 | 20 | 25 | 160%, two-handed |
+| Greataxe | 6 | 8 | 11 | 14 | 18 | 22 | 165%, two-handed |
 | Warhammer | 7 | 10 | 14 | 18 | 22 | 28 | 170%, two-handed |
 
 ### Shields (metal, Defense)
@@ -1368,16 +1370,16 @@ Wearing the same trait twice does nothing extra. The old named pieces no longer 
 
 ### Bows and crossbows (wood, shot damage)
 
-All need two hands.
+All need two hands. No material makes a shot quicker than 100%.
 
 | Base | T1 | T2 | T3 | T4 | T5 | T6 | Draw | Reach | Ignores Defense |
 |---|---|---|---|---|---|---|---|---|---|
-| Shortbow | 3 | 4 | 5 | 6 | 9 | 10 | 85% | 6 | – |
-| Hunting Bow | 4 | 5 | 8 | 9 | 11 | 14 | 100% | 7 | – |
-| Longbow | 6 | 9 | 13 | 16 | 19 | 25 | 150% | 8 | – |
-| Repeating Crossbow | 3 | 4 | 5 | 6 | 9 | 10 | 80% | 6 | 10% |
-| Light Crossbow | 5 | 6 | 9 | 11 | 14 | 18 | 130% | 7 | 25% |
-| Heavy Crossbow | 8 | 10 | 14 | 18 | 23 | 28 | 175% | 8 | 40% |
+| Shortbow | 3 | 4 | 5 | 6 | 9 | 10 | 100% | 6 | – |
+| Hunting Bow | 4 | 5 | 8 | 9 | 11 | 14 | 115% | 7 | – |
+| Longbow | 6 | 9 | 13 | 16 | 19 | 25 | 160% | 8 | – |
+| Repeating Crossbow | 4 | 5 | 8 | 9 | 11 | 14 | 130% | 6 | 10% |
+| Light Crossbow | 5 | 6 | 9 | 11 | 14 | 18 | 165% | 7 | 25% |
+| Heavy Crossbow | 8 | 10 | 14 | 18 | 23 | 28 | 210% | 8 | 40% |
 
 ### Ammunition
 

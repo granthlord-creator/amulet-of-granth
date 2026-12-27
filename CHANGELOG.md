@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Charges can't be dodged any more.** From 2 or 3 tiles away an Orc Reaver runs into you at once, from any angle. Only a blocked way, or stopping it with a root or the like, helps.
+- **Goblin Shieldbearers charge too,** and guard their friends in between.
+- **Goblin Shamans throw Spirit Bolts** and keep their distance, also when they are alone.
+- **Bows and crossbows are slower.** The quickest bow now takes a full turn, and crossbows take longer still. The Repeating Crossbow hits harder in return.
+- **Axes swing wide.** Normal attacks also hit the enemies beside your target, for 30% with an Axe and 50% with a Greataxe. A Greatsword is quicker against a single enemy.
 - **39 story rooms.** Some floors now hide hand-made rooms, from a gap in the wall to a full throne hall. Their monsters and loot are placed by hand. Look around, and listen in the Dungeon.
 - **The halls are lived in.** Crates, beds, campfires and tables in the Dungeon, and urns, shrouds and prayer chairs in the Crypts.
 - **More ways round.** Extra passages now open where a wall hides a long detour, so far fewer floors have a single way to the stairs.

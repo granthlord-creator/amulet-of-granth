@@ -20,7 +20,6 @@ import pytest
 from aog.ai.auto_attack_strategy import AutoAttackStrategy
 from aog.ai.auto_explore_strategy import AutoExploreStrategy
 from aog.ai.behaviours.constants import CALL_RANGE, MAX_RETREATS, SHOOTER_HOLD_RANGE
-from aog.ai.monster_brain import MonsterBrain
 from aog.content.character_choice import CharacterChoice
 from aog.content.constants import BEHAVIOURS
 from aog.events.monster_called_event import MonsterCalledEvent
@@ -53,8 +52,7 @@ def gap(world, monster):
 def act(kit, world, monster):
     events = []
     rules = kit.rules
-    brain = MonsterBrain(rules.combat, rules.spells, rules.zones, rules.monsters, rules.projectiles)
-    brain.act(world, monster, events)
+    rules.time._ai.act(world, monster, events)
     return events
 
 

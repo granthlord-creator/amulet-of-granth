@@ -4,22 +4,19 @@ Classes or Structs:
 
 Purpose:
     This module keeps the numbers of a charge in one place.
-    The behaviour that announces it and the effect that runs it share them.
+    Every monster that charges shares them, so the player learns one rule.
     Balancing a charge therefore never needs a change in the rules.
 
 Description:
-    CHARGE_REACH is the length of the lane in tiles, and CHARGE_TURNS leaves one step to escape.
-    CHARGE_PCT turns the monster's attack into the damage of the hit.
-    OFF_BALANCE_TIME is the time a monster loses when its charge finds nobody.
+    CHARGE_REACH is how many tiles away the victim may stand, and CHARGE_PCT its damage.
+    CHARGE_KEY names the recharge among the monster's buffs, counted in turns.
+    CHARGE is the key of the floating text that tells the player what happened.
 """
 
 from __future__ import annotations
 
-CHARGE_ZONE = "charge"
-CHARGE_COLOR = (235, 70, 50)
-CHARGE_REACH = 4
-CHARGE_TURNS = 2
-CHARGE_PCT = 150
+CHARGE = "charge"
+CHARGE_REACH = 3
+CHARGE_PCT = 125
 CHARGE_COOLDOWN = 6
 CHARGE_KEY = "cd_charge"
-OFF_BALANCE_TIME = 100
