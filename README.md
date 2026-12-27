@@ -54,9 +54,11 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 - **Intelligence** adds elemental damage to every attack and gives you mana for spells.
 - **Speed** lets you act more often. At speed 12 you get 6 moves for every 5 of a normal monster's. Daggers swing quickly, and two-handed weapons hit hard but swing slowly.
 
-**Scrolls and potions.** You don't know what a scroll or potion does until you try it: each run they have random labels and colours ("Scroll labelled ZELGO MER", "Murky Potion"). Once you use one, you know that kind for the rest of the run. A Scroll of Identify tells you what one item is without using it. Some potions are bad for you! Scrolls: Enchant Weapon, Enchant Armor, Enchantment (gives your weapon Fire, Frost, Venom or Storm), Noise, Fog, Fear, Poison, Acquirement, Identify, Teleportation and Blink. Potions: Healing, Purity, Haste, Might, Stoneskin, Fortitude, Poison and Sloth.
+**Scrolls and potions.** You don't know what a scroll or potion does until you try it: each run they have random labels and colours ("Scroll labelled ZELGO MER", "Murky Potion"). Once you use one, you know that kind for the rest of the run. A Scroll of Identify tells you what one item is without using it. Some potions are bad for you! Scrolls: Enchant Weapon, Enchant Armor, Enchantment (gives your weapon Fire, Frost, Venom or Storm), Noise, Fog, Fear, Poison, Acquirement, Transfer (moves the trait of one item to another), Identify, Teleportation and Blink. Potions: Healing, Purity, Haste, Might, Stoneskin, Fortitude, Poison and Sloth.
 
 **Spells.** Read a tome to learn its spell. Most spells cost mana (the blue bar), blood spells cost health, a Blood Warlock pays for everything in health, and the price stands on each hotbar icon. Each spell needs some Intelligence (8 to 12 for tier 1, 15 to 20 for tier 2, 24 to 30 for tier 3): below that you can still try, but every missing point adds a chance that the spell fizzles and wastes the turn. Heavy armour and shields add to it as well, leather a little, and Strength makes up for the weight. You can know many spells and keep 8 on the hotbar.
+
+**Every weapon fights its own way.** A sword answers a dodge with a free hit, a spear strikes from a tile away, a warhammer pushes enemies into walls, and a staff rewards standing still. Point at a weapon to read what it does. Enchanted to +3, it does it better.
 
 **Bows and crossbows.** Wear one with arrows or bolts in the Ammo slot, then press Space to aim and again to shoot the nearest enemy.
 
@@ -92,9 +94,9 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 - 10 races and 9 classes with Strength, Vitality, Dexterity and Intelligence, raised by your own choice on every level.
 - 65 spells from tomes in seven schools, and bows and crossbows with many kinds of ammunition.
-- 12 gear slots (helmet, amulet, cape, armour, gloves, belt, boots, two rings, two hands, ammo) and 29 kinds of weapons, shields and armour in rising materials, from rusty to steel in the Dungeon. Jewellery, belts and capes add lifesteal, thorns, regeneration and more. Gear shows on your character, and enchanted gear glows.
-- 11 scrolls and 8 potions, unidentified until you use or identify them.
-- Experience levels (cap 30), auto-explore and auto-attack.
+- 12 gear slots (helmet, amulet, cape, armour, gloves, belt, boots, two rings, two hands, ammo) and 33 kinds of weapons, shields and armour in rising materials, from rusty to steel in the Dungeon. Jewellery, belts and capes add lifesteal, thorns, regeneration and more. Gear shows on your character, and enchanted gear glows.
+- 12 scrolls and 8 potions, unidentified until you use or identify them.
+- Experience levels (cap 40), auto-explore and auto-attack.
 - Inventory and character sheet with drag and drop and double-click.
 - The Dungeon: 15 procedurally generated floors built from 8 layout styles and 7 kinds of region that mix on one floor, themed set-pieces, and up and down stairs. Floors persist.
 - A Speed stat and weapon swing speeds, with an energy-based turn system.
