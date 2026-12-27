@@ -4,7 +4,7 @@ Being designed with Kemal since 2026-12-24. **Built** on branch `fixed-monsters`
 
 Every class should have something that no other class can get.
 
-**After level 1:** how each class grows, and the new Elementalist and Ranger, are in [CLASS_PROGRESSION.md](CLASS_PROGRESSION.md) (approved 2026-12-26; the Warrior, the Rogue, the Berserker and the Elementalist are built up to level 20).
+**After level 1:** how each class grows, and the new Elementalist and Ranger, are in [CLASS_PROGRESSION.md](CLASS_PROGRESSION.md) (approved 2026-12-26; the Warrior, the Rogue, the Berserker, the Paladin and the Elementalist are built up to level 20).
 
 **Few buttons at the start:** two abilities per class at level 1, because some classes also cast spells and more is too much to think about. The Warrior's Switch is allowed on top: it isn't a third skill, it changes what the other two do.
 
@@ -92,7 +92,7 @@ The Warrior changes weapons, the Paladin chooses where the fight happens. Two bu
 
 | Button | Ability | What it does | Recharge |
 |---|---|---|---|
-| 1 | **Holy Ground** | Blesses the 3x3 tiles around you for 8 turns. You take 25% less damage on it, and enemies burn for 7% of your max health a turn (three times that for undead and cultists) | 20 |
+| 1 | **Holy Ground** | Blesses the 3x3 tiles around you for 8 turns. You take 25% less damage on it, and enemies burn for 7% of your max health a turn (twice that for undead and cultists) | 20 |
 | 2 | **Aegis** | Absorbs damage worth 30% of your health for 8 turns, then strikes back with **Holy Retribution** | 25 |
 
 - **Holy Retribution** (Kemal's idea; details are proposals): Aegis remembers all damage dealt to you while it is up, absorbed or not. When it breaks or runs out, it explodes for that much holy damage to every enemy next to you. If it broke, the blast reaches 2 tiles. No damage taken means no explosion.

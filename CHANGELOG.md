@@ -5,13 +5,16 @@
 - **The Warrior grows.** At levels 5, 10, 15 and 20 you choose one of two: Weapon Throw or Lunge, Rhythm or Sunder, Execute or Disarm, Zwerchhau or Follow-Up. Other classes will follow.
 - **The Rogue grows too:** Smoke Bomb or Caltrops, Coated Kunai or Cruel Venom, Shadowstep or Decoy, Unseen or Spreading Venom.
 - **The Berserker grows too:** Leap or Skullsplitter, Red Mist or Come and Die, Rend or Shrug Off, Old Wounds or Grudge.
+- **The Paladin grows too:** Judgement or Lay on Hands, Wide Blessing or Faithful Shield, Chains of Light or Shield of Faith, Crusade or Sanctuary.
+- Holy Ground burns the undead and cultists twice as hard as others, not three times. Breaking your oath now also ends a Holy Ground that is already there.
+- Holy Retribution never deals more than your maximum health.
 - Fury shows its bonus above the health bar, and it never goes past +180%. Rampage starts to recharge when it ends.
 - **A new class: the Elementalist.** Pick two of five elements at the start. Your elemental hits leave a mark, and a different element makes it react: explode, freeze, jump, root or spread. It learns Elemental Wall or Absorb, Forked Bolt or Quick Change, Prime or Conduit, Third Element or Devotion.
 - **Enemies get wary.** The first backstab on an enemy still deals triple damage, but later ones on the same enemy deal double.
 - While you or an enemy stand in fog, that enemy can't notice you.
 - Closed places on the hotbar show the level that opens them. Hover one to see what you can choose.
 - An ability with an upgrade has a small gold mark.
-- Warriors and Rogues in running games get every choice they missed.
+- Warriors, Rogues, Berserkers and Paladins in running games get every choice they missed.
 - **The level cap is 40,** and levels past 22 no longer take an enormous amount of experience.
 - **A new hotbar.** Abilities are on 1 to 8 and spells on Shift and 1 to 8, in a row of their own. Learning something no longer moves the other keys.
 - **Every ability and spell has its own picture,** on the hotbar, in the spellbook and on the character screen.

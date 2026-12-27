@@ -18,6 +18,8 @@ from __future__ import annotations
 from aog.systems.constants import HOLY_GROUND_GUARD_PCT
 from aog.systems.crafts.constants import BREWS, FURY_CAP, HOLY_COLOR
 from aog.systems.crafts.fury import FuryRules
+from aog.systems.crafts.holy_ground_rules import LASTING, HolyGroundRules
+from aog.systems.crafts.holy_retribution import HolyRetribution
 from aog.systems.traits.guard_rules import GuardRules
 from aog.ui.hud_state import HudState
 from aog.ui.status_chip import StatusChip
@@ -41,11 +43,10 @@ class CraftChips:
             label = f"Hurled: {hud.rules.content.item(key).name}"
             about = "It lies on the floor. Walk over it to take it back."
             chips.append(StatusChip("sword", label, 0, BRASS_LIGHT, about))
-        if GuardRules.on_holy_ground(hud.world, player):
-            about = f"You take {HOLY_GROUND_GUARD_PCT}% less damage while you stand here."
-            chips.append(StatusChip("star", "On Holy Ground", 0, HOLY_COLOR, about))
+        chips += CraftChips._holy_ground(hud)
         if craft.aegis_up:
-            label = f"Holy Retribution: {craft.aegis_taken}"
+            power = HolyRetribution.power(craft.aegis_taken, hud.rules.stats.max_hp(player))
+            label = f"Holy Retribution: {power}"
             about = "Your Aegis strikes back with this much damage when it ends."
             chips.append(StatusChip("star", label, 0, HOLY_COLOR, about))
         brew = hud.rules.brews.loaded(player)
@@ -55,3 +56,14 @@ class CraftChips:
             about = f"{BREWS[brew].capitalize()}."
             chips.append(StatusChip("flask", label, 0, BRASS_LIGHT, about))
         return chips
+
+    @staticmethod
+    def _holy_ground(hud: HudState) -> list[StatusChip]:
+        """The blessed floor under the hero, with the turns that it still lasts."""
+        world, player = hud.world, hud.world.player
+        if not GuardRules.on_holy_ground(world, player):
+            return []
+        about = f"You take {HOLY_GROUND_GUARD_PCT}% less damage while you stand here."
+        zone = HolyGroundRules.of(world, player)
+        turns = 0 if zone is None or zone.data.get(LASTING) else zone.turns_left
+        return [StatusChip("star", "On Holy Ground", turns, HOLY_COLOR, about)]

@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module makes a Paladin's Holy Ground hurt whoever fights on it.
-    Undead and cultists burn three times as much as other enemies.
+    Undead and cultists burn twice as much as other enemies.
     The protection it gives the hero lives in GuardRules, because every hit passes there.
 
 Description:
@@ -21,6 +21,7 @@ from aog.ecs.ground_zone import GroundZone
 from aog.ecs.world import World
 from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.systems.crafts.constants import HOLY_FOE_MULT, HOLY_ZONE
+from aog.systems.crafts.holy_ground_rules import HolyGroundRules
 from aog.systems.death_system import DeathSystem
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.traits.outgoing_damage_rules import OutgoingDamageRules
@@ -37,6 +38,8 @@ class HolyGroundEffect(BaseZoneEffect):
     def on_tick(
         self, world: World, zone: GroundZone, victim: Entity, events: list[BaseEvent]
     ) -> None:
+        if zone.power <= 0:
+            return
         owner = world.actor(zone.owner_eid) or world.hero
         unholy = self._outgoing.is_holy_target(victim)
         burn = EchoRules.dealt(owner, zone.power * (HOLY_FOE_MULT if unholy else 1))
@@ -45,3 +48,6 @@ class HolyGroundEffect(BaseZoneEffect):
         events.append(DamageTickedEvent(victim.eid, burn, "holy"))
         if victim.health.hp <= 0:
             self._death.kill(world, victim, events)
+
+    def on_turn(self, world: World, zone: GroundZone) -> None:
+        HolyGroundRules.age(world, zone)

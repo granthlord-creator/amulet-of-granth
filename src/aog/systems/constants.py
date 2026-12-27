@@ -91,6 +91,7 @@ BUFFS: dict[str, BuffSpec] = {
     "poisoned_blade": BuffSpec("Poison-bladed", 1),
     "rampage": BuffSpec("Rampaging", 10),
     "shrug_off": BuffSpec("Shrugging it all off", 3),
+    "shield_of_faith": BuffSpec("Shielded by faith", 4),
     "free_move": BuffSpec("Unstoppable", 1),
     "brace_firm": BuffSpec("Rooted to the spot", 5),
     "absorb": BuffSpec("Ready to absorb", 5),
@@ -158,6 +159,7 @@ MONSTER_BUFFS: dict[str, BuffSpec] = {
     "melted": BuffSpec("Melted armour", 5),
     "sundered": BuffSpec("Broken armour", 4),
     "disarmed": BuffSpec("Disarmed", 5),
+    "chained": BuffSpec("Chained", 3),
     "spirit_ward": BuffSpec("Spirit-shielded", 4),
 }
 MONSTER_SLOW_PCT = 40

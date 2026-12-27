@@ -83,6 +83,8 @@ class ZoneSystem:
                     if victim.alive:
                         effect.on_tick(world, zone, victim, events)
             zone.turns_left -= 1
+            if effect is not None:
+                effect.on_turn(world, zone)
             if zone.turns_left <= 0:
                 world.zones.remove(zone)
                 if effect is not None:

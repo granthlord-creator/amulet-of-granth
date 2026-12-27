@@ -32,6 +32,7 @@ class BaseAbility(ABC):
     cooldown: int = 0
     description: str = ""
     hp_cost_pct: int = 0
+    once_per_floor: bool = False
     targeted: bool = False
     glyph: str = ""
     icon_color: Color = DEFAULT_ICON_COLOR

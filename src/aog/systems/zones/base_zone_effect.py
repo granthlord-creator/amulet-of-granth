@@ -32,5 +32,8 @@ class BaseZoneEffect(ABC):
     ) -> None:
         """Affect one creature standing in the zone for one turn."""
 
+    def on_turn(self, world: World, zone: GroundZone) -> None:
+        """Called after each turn has been counted, when a zone may still get more time."""
+
     def on_expire(self, world: World, zone: GroundZone, events: list[BaseEvent]) -> None:
         """Called once when the zone runs out of turns."""

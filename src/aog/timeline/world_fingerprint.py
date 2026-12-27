@@ -51,7 +51,10 @@ class WorldFingerprint:
             tuple(
                 (p.pid, p.index, p.budget, p.held, p.payload_key, p.path) for p in world.projectiles
             ),
-            tuple((z.zid, z.effect_key, z.tiles, z.turns_left) for z in world.zones),
+            tuple(
+                (z.zid, z.effect_key, z.tiles, z.turns_left, z.power, tuple(z.data.items()))
+                for z in world.zones
+            ),
             tuple(sorted(world.braziers)),
             tuple(sorted(world.coffins.items())),
             tuple(sorted(world.left_behind)),

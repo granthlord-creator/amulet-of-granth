@@ -24,6 +24,7 @@ from aog.ecs.ground_zone import GroundZone
 from aog.ecs.world import World
 from aog.events.queen_acted_event import QueenActedEvent
 from aog.systems.afflictions.affliction_system import AfflictionSystem
+from aog.systems.crafts.shield_of_faith import ShieldOfFaith
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.noise_system import NoiseSystem
 from aog.systems.stats_system import StatsSystem
@@ -32,6 +33,7 @@ from aog.systems.zones.base_zone_effect import BaseZoneEffect
 
 class BaseQueenEffect(BaseZoneEffect):
     by_hand: ClassVar[bool] = True
+    magic: ClassVar[bool] = False
     title: ClassVar[str] = ""
 
     def __init__(self, stats: StatsSystem, afflictions: AfflictionSystem) -> None:
@@ -53,6 +55,10 @@ class BaseQueenEffect(BaseZoneEffect):
         NoiseSystem.ring(world, queen.position.point, events)
         for victim in world.party():
             if not zone.covers(victim.position.point):
+                continue
+            if self.magic and ShieldOfFaith.holds_back(
+                world, queen.position.point, queen, victim, self.title, events
+            ):
                 continue
             power = self._power(queen, zone, victim)
             dealt = self._afflictions.harm(world, queen, victim, power, events)

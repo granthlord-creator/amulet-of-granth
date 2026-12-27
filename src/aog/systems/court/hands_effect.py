@@ -27,6 +27,7 @@ class HandsEffect(BaseQueenEffect):
     key = HANDS_ZONE
     title = "Grave Hands"
     by_hand = False
+    magic = True
 
     def _power(self, queen: Entity, zone: GroundZone, victim: Entity) -> int:
         return IncomingHitRules.blow(zone.power, "", self._stats.derive(victim))

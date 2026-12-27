@@ -1,6 +1,6 @@
 # Class progression
 
-How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar, the icons and the Warrior, the Rogue, the Berserker and the Elementalist up to level 20 are built. The other classes, and everything from level 25 on, are not.**
+How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar, the icons and the Warrior, the Rogue, the Berserker, the Paladin and the Elementalist up to level 20 are built. The other classes, and everything from level 25 on, are not.**
 
 What each class can do at level 1 is in [CLASS_DESIGN.md](CLASS_DESIGN.md). This file adds what comes after, plus two new classes: the Elementalist and the Ranger.
 
@@ -272,8 +272,8 @@ Damage is in power, like spells (Spark has 5, Firebolt 10). No class ability cos
 | Hammer of Dawn | 15 | 150% damage to everything in a 6-tile line, leaves Holy Ground for 3 turns |
 | Judgement Day | - | Deals the damage you took during Cathedral, up to your max health |
 
-- **Undead and cultists burn twice as hard on every Holy Ground, not three times.** At three times, Chains of Light would kill nearly everything in the Crypts without a single swing. *This changes an ability that is already in the game, and isn't built yet.*
-- **Test first:** Wide Blessing against Faithful Shield. 25 tiles instead of 9 may simply be better.
+- **Undead and cultists burn twice as hard on every Holy Ground, not three times.** At three times, Chains of Light would kill nearly everything in the Crypts without a single swing.
+- **Tested:** Wide Blessing and Faithful Shield are about equal. In 12 Crypts runs each, a simple bot ended with 40% and 36% of its health (with Judgement, Chains of Light and Crusade), and 47% and 46% (with Judgement, Shield of Faith and Sanctuary).
 - **Lay on Hands** comes back only on a *new* floor, so walking up and down the stairs doesn't refill it.
 - **Crusade:** the moving ground burns for half.
 - **Sanctuary:** the burning stops after 8 turns, and only the protection stays. The recharge starts when you leave. This also counts for Vigil.
@@ -281,6 +281,7 @@ Damage is in power, like spells (Spark has 5, Firebolt 10). No class ability cos
 - **Unbroken Aegis** only ends by breaking, so Holy Retribution always reaches 2 tiles. The recharge starts when it breaks.
 - **Holy Retribution** can never deal more than your maximum health, Judgement Day included.
 - **The oath** still applies: poison breaks every kind of Holy Ground for that floor, Cathedral too.
+- **Decided while building:** breaking the oath also ends a ground that is already there. Judgement needs a free line and an enemy at least 2 tiles away. Lay on Hands is halved by whatever halves other healing. Chained enemies may still fight and walk about on the ground; if the ground ends or moves away, they are free. Shield of Faith needs a Holy Ground, doesn't stop an enemy who stands on it, and also stops the Queen's Grave Hands and Lifted Veil. Leaving a Sanctuary ends it, even in its first 8 turns. Faithful Shield makes a Sanctuary burn again. The cap on Holy Retribution counts before the bonus against undead and cultists.
 
 **Rejected:** two Holy Grounds at once, and setting off Aegis early (the whole point is to let it fill up).
 

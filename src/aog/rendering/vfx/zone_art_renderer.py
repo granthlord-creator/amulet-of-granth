@@ -27,11 +27,15 @@ from aog.rendering.camera import Camera
 from aog.rendering.constants import TILE
 from aog.rendering.vfx.frame_book import FrameBook
 from aog.rendering.vfx.wall_clipper import WallClipper
+from aog.rendering.visual_tracker import VisualTracker
+from aog.systems.crafts.constants import FAITH, HOLY_ZONE, WIDE_ART
+from aog.systems.crafts.holy_ground_rules import FOLLOWS
 
 if TYPE_CHECKING:
     from aog.effects.vfx.effect_stage import EffectStage
 
 NEAR = TILE
+FAITH_WALL, WIDE_SHIELD = "faith_wall", "faith_wall_wide"
 
 
 class ZoneArtRenderer:
@@ -44,18 +48,29 @@ class ZoneArtRenderer:
     def key(zone: GroundZone) -> str:
         return str(zone.data.get("spell", zone.effect_key))
 
-    def tracks(self, stage: EffectStage, zone: GroundZone, layer: str) -> tuple[EffectTrack, ...]:
-        sheet = stage.book.get(self.key(zone))
+    @staticmethod
+    def shield_key(world: World, zone: GroundZone) -> str:
+        """The wall of light around a Holy Ground whose owner holds a Shield of Faith."""
+        owner = world.actor(zone.owner_eid) if zone.effect_key == HOLY_ZONE else None
+        if owner is None or FAITH not in owner.status.buffs:
+            return ""
+        return WIDE_SHIELD if zone.data.get("spell") == WIDE_ART else FAITH_WALL
+
+    @staticmethod
+    def tracks(stage: EffectStage, key: str, layer: str) -> tuple[EffectTrack, ...]:
+        sheet = stage.book.get(key)
         return tuple(t for t in sheet.of(ZONE) if t.layer == layer) if sheet is not None else ()
 
     def has_art(self, stage: EffectStage, zone: GroundZone) -> bool:
-        return bool(self.tracks(stage, zone, GROUND) or self.tracks(stage, zone, OVER))
+        key = self.key(zone)
+        return bool(self.tracks(stage, key, GROUND) or self.tracks(stage, key, OVER))
 
     def draw(
         self,
         screen: pygame.Surface,
         world: World,
         stage: EffectStage,
+        visuals: VisualTracker,
         offset: tuple[int, int],
         clock: float,
         layer: str,
@@ -64,13 +79,22 @@ class ZoneArtRenderer:
         self._spans = {zid: span for zid, span in self._spans.items() if zid in alive}
         for zone in world.zones:
             self._spans[zone.zid] = max(zone.turns_left, self._spans.get(zone.zid, 1))
-            center = Camera.tile_center(*self._middle(zone))
-            if stage.showing(self.key(zone), center, NEAR):
-                continue
-            for track in self.tracks(stage, zone, layer):
+            center = self._center(zone, visuals)
+            key = self.key(zone)
+            tracks = () if stage.showing(key, center, NEAR) else self.tracks(stage, key, layer)
+            tracks += self.tracks(stage, self.shield_key(world, zone), layer)
+            for track in tracks:
                 image, corner = self._frames.frame(track, self._index(zone, track, clock))
                 at = (center[0] + corner[0], center[1] + corner[1])
                 self._blit(screen, world, zone, image, at, offset, layer)
+
+    @classmethod
+    def _center(cls, zone: GroundZone, visuals: VisualTracker) -> tuple[float, float]:
+        """A ground that moves with its owner glides along with the owner's picture."""
+        owner = visuals.get(zone.owner_eid) if zone.data.get(FOLLOWS) else None
+        if owner is None:
+            return Camera.tile_center(*cls._middle(zone))
+        return (owner.px + 0.5) * TILE, (owner.py + 0.5) * TILE
 
     @staticmethod
     def _middle(zone: GroundZone) -> tuple[int, int]:

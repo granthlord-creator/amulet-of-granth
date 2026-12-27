@@ -125,7 +125,7 @@ class WorldRenderer:
         stage = scene.stage
         drawn = {z.zid for z in world.zones if self._zone_art.has_art(stage, z)}
         self._zones.draw(screen, world, offset, clock, scene.lighting.lit, drawn)
-        self._zone_art.draw(screen, world, stage, offset, clock, GROUND)
+        self._zone_art.draw(screen, world, stage, visuals, offset, clock, GROUND)
         self._stage.draw_ground(screen, stage, world, offset)
         BrazierRenderer.draw(
             screen, world, scene.explored, offset, clock, scene.lighting.flickers
@@ -141,7 +141,7 @@ class WorldRenderer:
         if scene.lighting.lit:
             self._veil.update(self._map_id or 0, world.visible, scene.explored, dt)
             self._draw_light(screen, scene, offset, clock)
-        self._zone_art.draw(screen, world, stage, offset, clock, OVER)
+        self._zone_art.draw(screen, world, stage, visuals, offset, clock, OVER)
         self._auras.draw(screen, world, stage, visuals, offset, clock, OVER)
         self._marks.draw(screen, world, offset, clock)
         self._court.draw_barrier(screen, world, visuals, offset, clock)

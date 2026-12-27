@@ -22,7 +22,7 @@ from typing import TYPE_CHECKING
 import pygame
 
 from aog.effects.vfx.constants import ART_FPS, ART_SCALE
-from aog.effects.vfx.effect_link import BOLT
+from aog.effects.vfx.effect_link import BOLT, CHAIN
 
 if TYPE_CHECKING:
     from aog.effects.vfx.playing_link import PlayingLink
@@ -30,6 +30,7 @@ if TYPE_CHECKING:
 MARGIN = 14
 STEP = 1.4
 BOLT_STEP = 7.0
+CHAIN_STEP = 5
 BOLT_CHANGES = 18
 INK = (14, 10, 18)
 Points = list[tuple[float, float]]
@@ -51,6 +52,8 @@ class LinkPainter:
         start, goal = ((x - left, y - top) for x, y in ends)
         if playing.link.kind == BOLT:
             cls._bolt(art, playing, start, goal)
+        elif playing.link.kind == CHAIN:
+            cls._chain(art, playing, start, goal)
         else:
             cls._stream(art, playing, start, goal)
         big = pygame.transform.scale(art, (width * ART_SCALE, height * ART_SCALE))
@@ -81,6 +84,31 @@ class LinkPainter:
         light, warm, cool = link.palette[:3]
         for color, thick in ((cool, width + 3), (warm, width + 1), (light, max(1, width - 1))):
             pygame.draw.lines(art, color, False, points, thick)
+
+    @staticmethod
+    def _chain(
+        art: pygame.Surface,
+        playing: PlayingLink,
+        start: tuple[float, float],
+        goal: tuple[float, float],
+    ) -> None:
+        """Round links and side-on links in turn, outlined so they read on every floor."""
+        light, warm, dark = playing.link.palette[:3]
+        dx, dy = goal[0] - start[0], goal[1] - start[1]
+        length = math.hypot(dx, dy) or 1.0
+        ux, uy = dx / length, dy / length
+        for pass_color in (dark, None):
+            for i in range(int(length / CHAIN_STEP) + 1):
+                x = goal[0] - ux * i * CHAIN_STEP
+                y = goal[1] - uy * i * CHAIN_STEP
+                if i % 2:
+                    ends = (x - ux * 2, y - uy * 2), (x + ux * 2, y + uy * 2)
+                    pygame.draw.line(art, pass_color or light, *ends, 3 if pass_color else 1)
+                else:
+                    radius = 4 if pass_color else 3
+                    spot = (round(x), round(y))
+                    rim = 0 if pass_color else 1
+                    pygame.draw.circle(art, pass_color or warm, spot, radius, rim)
 
     @staticmethod
     def _stream(

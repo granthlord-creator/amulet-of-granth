@@ -28,6 +28,7 @@ from aog.ecs.world import World
 from aog.events.entity_moved_event import EntityMovedEvent
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.combat_system import CombatSystem
+from aog.systems.crafts.light_chains import LightChains
 from aog.systems.constants import ELUSIVE_TURNS
 
 
@@ -74,7 +75,8 @@ class ChaseAi(BaseMonsterAi):
         path = PathFinder.path(world.game_map.walkable, position.point, goal, others)
         if path:
             nx, ny = path[0]
-            if world.blocker_at(nx, ny) is None:
+            free = world.blocker_at(nx, ny) is None
+            if free and not LightChains.holds(world, monster, (nx, ny)):
                 events.append(EntityMovedEvent(monster.eid, position.x, position.y))
                 position.move_to(nx, ny)
 

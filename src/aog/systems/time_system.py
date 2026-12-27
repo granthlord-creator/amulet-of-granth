@@ -27,6 +27,7 @@ from aog.systems.court.court_system import CourtSystem
 from aog.systems.crafts.decoy import Decoy
 from aog.systems.crafts.floor_traps import FloorTraps
 from aog.systems.crafts.fury import FuryRules
+from aog.systems.crafts.holy_ground_rules import HolyGroundRules
 from aog.systems.crafts.holy_retribution import HolyRetribution
 from aog.systems.echo.echo_system import EchoSystem
 from aog.systems.echo.foe_picker import FoePicker
@@ -81,6 +82,7 @@ class TimeSystem:
             step = min(TIME_SLICE, remaining)
             remaining -= step
             self._echoes.act(world, events)
+            HolyGroundRules.follow(world)
             self._projectiles.advance(world, step, events)
             self._run_monsters(world, step, events)
             self._echoes.spend(world, step, events)
@@ -98,6 +100,7 @@ class TimeSystem:
         """Tick timed effects and ground zones, then let unaware monsters look around and talk."""
         self._status.tick(world, events)
         if world.player.alive:
+            HolyGroundRules.follow(world)
             self._zones.tick(world, events)
         if world.player.alive:
             self._stealth.watch(world, events)

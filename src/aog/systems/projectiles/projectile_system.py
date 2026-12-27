@@ -26,6 +26,7 @@ from aog.ecs.projectile import Projectile
 from aog.ecs.world import World
 from aog.events.projectile_impacted_event import ProjectileImpactedEvent
 from aog.events.projectile_launched_event import ProjectileLaunchedEvent
+from aog.systems.crafts.shield_of_faith import ShieldOfFaith
 from aog.systems.projectiles.payload_registry import PayloadRegistry
 
 logger = logging.getLogger(__name__)
@@ -102,6 +103,9 @@ class ProjectileSystem:
         if projectile.finished:
             self._end(world, projectile, events)
             return
+        if self._held_back(world, projectile):
+            self._end(world, projectile, events, landed=False)
+            return
         projectile.index += 1
         x, y = projectile.point
         target = self._victim_at(world, projectile, x, y)
@@ -130,6 +134,17 @@ class ProjectileSystem:
             self._end(world, projectile, events)
 
     @staticmethod
+    def _held_back(world: World, projectile: Projectile) -> bool:
+        """Whether a Shield of Faith stops this enemy shot before its next tile."""
+        if projectile.owner_eid in (world.hero.eid, ECHO_EID):
+            return False
+        ahead = projectile.path[projectile.index + 1]
+        if not ShieldOfFaith.blocks(world, projectile.origin, ahead):
+            return False
+        world.log("A shot breaks against the light.", heard=True)
+        return True
+
+    @staticmethod
     def _victim_at(world: World, projectile: Projectile, x: int, y: int) -> Entity | None:
         if projectile.owner_eid in (world.hero.eid, ECHO_EID):
             foes = world.monsters()
@@ -140,7 +155,14 @@ class ProjectileSystem:
                 return foe
         return None
 
-    def _end(self, world: World, projectile: Projectile, events: list[BaseEvent]) -> None:
+    def _end(
+        self,
+        world: World,
+        projectile: Projectile,
+        events: list[BaseEvent],
+        landed: bool = True,
+    ) -> None:
+        """Take the shot off the map; one that never landed doesn't do anything there."""
         if projectile not in world.projectiles:
             return
         world.projectiles.remove(projectile)
@@ -158,5 +180,5 @@ class ProjectileSystem:
                 )
             )
         payload = self.payloads.get(projectile.payload_key)
-        if payload is not None:
+        if payload is not None and landed:
             payload.on_end(world, projectile, (x, y), events)

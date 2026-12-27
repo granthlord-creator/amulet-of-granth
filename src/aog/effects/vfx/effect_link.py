@@ -21,6 +21,7 @@ from aog.core.types import Color
 
 FLUID = "fluid"
 BOLT = "bolt"
+CHAIN = "chain"
 
 
 @dataclass(frozen=True, slots=True)

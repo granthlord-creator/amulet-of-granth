@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module holds the promise that gives a Paladin holy powers.
     Poison breaks it, whether it comes from a potion or from a Venom weapon.
-    A broken oath takes Holy Ground away until the next new floor.
+    A broken oath ends every Holy Ground and allows no new one until the next new floor.
 
 Description:
     OathRules is a small Strategy shared by potions, equipment and the ability.
@@ -19,6 +19,7 @@ from aog.content.content_registry import ContentRegistry
 from aog.core.item_key import ItemKey
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
+from aog.systems.crafts.holy_ground_rules import HolyGroundRules
 from aog.systems.traits.modifier_system import ModifierSystem
 
 OATH_COUNTER = "oath_broken"
@@ -38,6 +39,7 @@ class OathRules:
             return
         if not world.floor_counters.get(OATH_COUNTER):
             world.floor_counters[OATH_COUNTER] = 1
+            HolyGroundRules.banish(world)
             world.log("You have broken your oath! Holy Ground fails you until the next floor.")
 
     def check_gear(self, world: World, player: Entity) -> None:

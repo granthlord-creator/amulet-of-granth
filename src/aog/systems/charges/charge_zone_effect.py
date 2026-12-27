@@ -29,7 +29,7 @@ from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.incoming_hit_rules import IncomingHitRules
 from aog.systems.zones.base_zone_effect import BaseZoneEffect
 
-STOPPERS: frozenset[str] = frozenset({"frozen", "rooted", "fear"})
+STOPPERS: frozenset[str] = frozenset({"frozen", "rooted", "chained", "fear"})
 
 
 class ChargeZoneEffect(BaseZoneEffect):

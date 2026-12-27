@@ -223,6 +223,48 @@
    {"name": "caster_over", "frames": 14, "size": [55, 55], "offset": [-27, -27], "anchor": "caster", "layer": "over"}
   ],
   "links": []},
+ "judgement": {"hit": 0.0,
+  "tracks": [
+   {"name": "victim_over", "frames": 10, "size": [41, 41], "offset": [-20, -20], "anchor": "victim", "layer": "over"}
+  ],
+  "links": [{"kind": "chain", "start": 0.0, "width": 1, "bend": 0, "seed": 0, "palette": [[255, 250, 224], [255, 214, 110], [74, 48, 22]], "from": "caster", "to": "victim", "life": 0.45, "who": "each"}]},
+ "lay_on_hands": {"hit": 0.0,
+  "tracks": [
+   {"name": "caster_over", "frames": 24, "size": [33, 61], "offset": [-16, -30], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []},
+ "chained": {"hit": 0.0,
+  "tracks": [
+   {"name": "victim_over", "frames": 20, "size": [35, 35], "offset": [-17, -17], "anchor": "victim", "layer": "over"}
+  ],
+  "links": []},
+ "chains_of_light": {"hit": 0.0,
+  "tracks": [
+   {"name": "caster_ground", "frames": 14, "size": [59, 51], "offset": [-29, -25], "anchor": "caster", "layer": "ground"}
+  ],
+  "links": []},
+ "faith_wall": {"hit": 0.0,
+  "tracks": [
+   {"name": "hold_over", "frames": 16, "size": [52, 76], "offset": [-26, -38], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []},
+ "faith_wall_wide": {"hit": 0.0,
+  "tracks": [
+   {"name": "hold_over", "frames": 16, "size": [84, 108], "offset": [-42, -54], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []},
+ "wide_blessing": {"hit": 0.0,
+  "tracks": [
+   {"name": "target_ground", "frames": 15, "size": [80, 80], "offset": [-40, -40], "anchor": "target", "layer": "ground"},
+   {"name": "hold_ground", "frames": 39, "size": [80, 80], "offset": [-40, -40], "anchor": "zone", "layer": "ground", "loop": true},
+   {"name": "hold_over", "frames": 39, "size": [80, 92], "offset": [-40, -50], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []},
+ "shield_of_faith": {"hit": 0.0,
+  "tracks": [
+   {"name": "caster_over", "frames": 16, "size": [35, 51], "offset": [-17, -25], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []},
  "weapon_throw": {
   "tracks": [
    {"name": "flight_over", "frames": 8, "size": [17, 17], "offset": [-8, -8], "anchor": "flight", "layer": "over", "loop": true}

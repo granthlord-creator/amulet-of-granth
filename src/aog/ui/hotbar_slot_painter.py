@@ -172,6 +172,9 @@ class HotbarSlotPainter:
         charges = ability.charges(player) if ability is not None else None
         if charges is not None:
             return (f"x{charges}", SAND), charges > 0
+        if ability is not None and ability.once_per_floor:
+            left = 0 if hud.world.floor_counters.get(slot_id) else 1
+            return (f"x{left}", SAND), left > 0
         if ability is not None and ability.hp_cost_pct:
             cost = rules.abilities.blood_cost(player, ability)
             return (f"-{cost}", LOSS), player.health.hp > cost

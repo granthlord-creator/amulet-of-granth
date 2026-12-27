@@ -42,7 +42,7 @@ PLAYER_CONDITIONS: dict[str, str] = {
     "grasped": "rooted",
     "hasted": "haste",
 }
-SHAKES = frozenset({"slowed", "frozen", "rooted", "grasped", "fear"})
+SHAKES = frozenset({"slowed", "frozen", "rooted", "grasped", "fear", "chained"})
 STUNS = frozenset({"frozen", "rooted", "grasped"})
 CHILL_KEYS = frozenset({"slowed", "frozen", "sloth"})
 

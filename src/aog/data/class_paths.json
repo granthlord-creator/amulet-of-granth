@@ -263,6 +263,96 @@
       ]
     }
   ],
+  "paladin": [
+    {
+      "level": 5,
+      "options": [
+        {
+          "key": "judgement",
+          "name": "Judgement",
+          "ability": true,
+          "desc": "A chain of light drags an enemy up to 6 tiles to you for 50% damage. Trolls, Ogres and bosses move only 2 tiles."
+        },
+        {
+          "key": "lay_on_hands",
+          "name": "Lay on Hands",
+          "ability": true,
+          "desc": "Heal 20% of your maximum health, or 40% on Holy Ground. Only a new floor brings it back."
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "options": [
+        {
+          "key": "wide_blessing",
+          "name": "Wide Blessing",
+          "upgrades": [
+            "holy_ground"
+          ],
+          "mods": {
+            "wide_blessing": 1
+          },
+          "desc": "Holy Ground covers 5x5 tiles instead of 3x3."
+        },
+        {
+          "key": "faithful_shield",
+          "name": "Faithful Shield",
+          "upgrades": [
+            "aegis"
+          ],
+          "mods": {
+            "faithful_shield": 1
+          },
+          "desc": "Raising Aegis on your Holy Ground renews the ground to its full 8 turns."
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "options": [
+        {
+          "key": "chains_of_light",
+          "name": "Chains of Light",
+          "ability": true,
+          "desc": "Enemies on Holy Ground can't leave it for 3 turns, or 1 for bosses."
+        },
+        {
+          "key": "shield_of_faith",
+          "name": "Shield of Faith",
+          "ability": true,
+          "desc": "For 4 turns, arrows and spells can't enter your Holy Ground."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "options": [
+        {
+          "key": "crusade",
+          "name": "Crusade",
+          "upgrades": [
+            "holy_ground"
+          ],
+          "mods": {
+            "crusade": 1
+          },
+          "desc": "Holy Ground moves with you, but burns enemies for half."
+        },
+        {
+          "key": "sanctuary",
+          "name": "Sanctuary",
+          "upgrades": [
+            "holy_ground"
+          ],
+          "mods": {
+            "sanctuary": 1
+          },
+          "desc": "Holy Ground lasts until you leave it. It stops burning after 8 turns, and recharges once you have left."
+        }
+      ]
+    }
+  ],
   "elementalist": [
     {
       "level": 1,

@@ -35,9 +35,12 @@ WALLS += ("element_wind",)
 CRYSTAL = ("element_lightning", "element_earth", "absorb", "quick_change", "conduit", "devotion")
 MIST = ("leap", "red_mist", "rend", "old_wounds")
 DUEL = ("skullsplitter", "come_and_die", "shrug_off", "grudge")
+PULL = ("judgement", "wide_blessing", "chains_of_light", "crusade")
+HEAL = ("lay_on_hands", "faithful_shield", "shield_of_faith", "sanctuary")
+HOLY = ("holy_ground", "aegis", "lay_on_hands", "chains_of_light", "shield_of_faith")
 SELF = ("rampage", "blood_call", "shrug_off")
 UNAIMED = (*SELF, "brace", "switch", "cleave", "poisoned_blade", "elemental_burst")
-UNAIMED += ("absorb",)
+UNAIMED += ("absorb", *HOLY)
 FIRST = ("weapon_throw", "rhythm", "execute", "zwerchhau")
 SECOND = ("lunge", "sunder", "disarm", "follow_up")
 SWORD, SPARE = "rusty_sword", "rusty_greatsword"
@@ -112,6 +115,8 @@ class ClassBot:
         ("rogue", SPIKES),
         ("berserker", MIST),
         ("berserker", DUEL),
+        ("paladin", PULL),
+        ("paladin", HEAL),
         ("elementalist", WALLS),
         ("elementalist", CRYSTAL),
     ],

@@ -2080,6 +2080,58 @@
    "...YYYGkGG.",
    ".......GG.."
   ],
+  "wide_blessing": [
+   "Y.YYYYYYY.Y",
+   "...........",
+   "Y.yyyyyyy.Y",
+   "Y.y.....y.Y",
+   "Y.y..W..y.Y",
+   "Y.y.WWW.y.Y",
+   "Y.y..W..y.Y",
+   "Y.y.....y.Y",
+   "Y.yyyyyyy.Y",
+   "...........",
+   "Y.YYYYYYY.Y"
+  ],
+  "faithful_shield": [
+   ".sssssssss.",
+   ".sYYYWYYYs.",
+   ".sYYYWYYYs.",
+   ".sYWWWWWYs.",
+   ".sYYYWYYYs.",
+   ".ssYYWYYss.",
+   "..ssYWYss..",
+   "...sssss...",
+   "....sss....",
+   "...........",
+   "YYYYYYYYYYY"
+  ],
+  "crusade": [
+   ".L.........",
+   ".LRRRRRRR..",
+   ".LRRRWRRRR.",
+   ".LRRWWWRR..",
+   ".LRRRWRRRR.",
+   ".LRRRRRRR..",
+   ".L.........",
+   ".L......Y..",
+   ".L.YYYYYYY.",
+   ".L......Y..",
+   ".L........."
+  ],
+  "sanctuary": [
+   ".....W.....",
+   "....WWW....",
+   ".....W.....",
+   "....YYY....",
+   "...YYYYY...",
+   "..YYYYYYY..",
+   ".YYYYYYYYY.",
+   "..sssssss..",
+   "..ssyyyss..",
+   "..ssyyyss..",
+   "..ssyyyss.."
+  ],
   "red_mist": [
    "YYYYYYYYYYY",
    ".RRRRRRRRR.",

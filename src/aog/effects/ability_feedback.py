@@ -30,7 +30,13 @@ from aog.events.status_applied_event import StatusAppliedEvent
 from aog.rendering.constants import TILE
 from aog.rendering.hero_pose import HeroPose
 from aog.systems.abilities.blood_call_ability import GOADED
-from aog.systems.crafts.constants import BLADE_POISON, BLOOD_CURSE, DISARMED, RETRIBUTION
+from aog.systems.crafts.constants import (
+    BLADE_POISON,
+    BLOOD_CURSE,
+    CHAINED,
+    DISARMED,
+    RETRIBUTION,
+)
 from aog.systems.elements.constants import ABSORB, ABSORBED, BOLT, BURST, CONDUIT, WALL
 
 PRIME = "prime"
@@ -49,6 +55,10 @@ POSES = {
     "blood_harvest": HeroPose.CAST,
     "distill": HeroPose.CAST,
     "shrug_off": HeroPose.CAST,
+    "judgement": HeroPose.CAST,
+    "lay_on_hands": HeroPose.CAST,
+    "chains_of_light": HeroPose.CAST,
+    "shield_of_faith": HeroPose.CAST,
     **dict.fromkeys((BOLT, BURST, WALL, ABSORB, PRIME, CONDUIT), HeroPose.CAST),
     "smoke_bomb": HeroPose.THROW,
     "caltrops": HeroPose.THROW,
@@ -63,6 +73,7 @@ STATUS_ART = {
     BLOOD_CURSE: BLOOD_CURSE,
     DISARMED: "disarm",
     GOADED: "blood_call",
+    CHAINED: CHAINED,
 }
 TICK_ART = {"holy": "holy_ground"}
 

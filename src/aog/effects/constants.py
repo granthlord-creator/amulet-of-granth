@@ -47,6 +47,10 @@ HEAL_FLASH = (30, 90, 44)
 ABILITY_GLOWS = {
     "holy_ground": (255, 226, 130),
     "aegis": (255, 214, 120),
+    "judgement": (255, 226, 130),
+    "lay_on_hands": (255, 236, 170),
+    "chains_of_light": (255, 214, 120),
+    "shield_of_faith": (255, 226, 130),
     "rampage": (230, 70, 50),
     "blood_call": (220, 40, 50),
     "shrug_off": (240, 184, 144),

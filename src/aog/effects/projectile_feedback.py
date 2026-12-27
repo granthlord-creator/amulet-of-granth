@@ -36,7 +36,7 @@ from aog.rendering.camera import Camera
 from aog.rendering.constants import TILE
 from aog.rendering.hero_pose import HeroPose
 from aog.rendering.projectile_art import projectile_art
-from aog.systems.crafts.constants import HOLY_ZONE, KUNAI_PAYLOAD, PLAIN_ZONES
+from aog.systems.crafts.constants import HOLY_ZONE, KUNAI_PAYLOAD, PLAIN_ZONES, WIDE_ART
 from aog.systems.spells.constants import ZONE_EFFECT
 
 ZONE_PARTICLES = 4
@@ -47,6 +47,8 @@ SPARE_LAUNCHES = 32
 WOUNDING_ART = frozenset({"goblin_arrow", "bone_arrow", "orc_chain"})
 # Whether a missile wounds is known only after all events of the action were heard.
 NEXT_FRAME = 0.001
+# A Holy Ground with more tiles than this was laid with Wide Blessing.
+SMALL_GROUND = 9
 DRAWN_ZONES = frozenset({HOLY_ZONE, ZONE_EFFECT}) | PLAIN_ZONES
 
 
@@ -146,6 +148,8 @@ class ProjectileFeedback:
         c.impact.at_least_shake(BLAST_SHAKE)
 
     def on_zone(self, event: ZoneCreatedEvent) -> None:
+        if event.effect_key == HOLY_ZONE and len(event.tiles) > SMALL_GROUND:
+            self._c.stage.play(WIDE_ART, target=Anchor(*Camera.tile_center(*self._middle(event))))
         if event.effect_key in DRAWN_ZONES:
             return
         styles = self._c.styles.of(event.color) or (MAGIC,)
@@ -163,3 +167,10 @@ class ProjectileFeedback:
                     style=style,
                     spread=14,
                 )
+
+    def _middle(self, event: ZoneCreatedEvent) -> Point:
+        """Where the ground was laid, even when walls cut off a part of it."""
+        zone = next((z for z in self._c.source.world.zones if z.zid == event.zid), None)
+        if zone is None:
+            return event.tiles[len(event.tiles) // 2]
+        return int(zone.data["x"]), int(zone.data["y"])

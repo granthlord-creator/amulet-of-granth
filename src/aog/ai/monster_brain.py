@@ -64,9 +64,14 @@ from aog.factories.monster_factory import MonsterFactory
 from aog.systems.bones.bone_rules import BoneRules
 from aog.systems.combat_system import CombatSystem
 from aog.systems.court.queen_attacks import QueenAttacks
+from aog.systems.crafts.constants import CHAINED
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.remains.remains_rules import RemainsRules
 from aog.systems.zones.zone_system import ZoneSystem
+
+HELD = frozenset({"rooted", "goaded"})
+# A chained monster has no use for these, because they lead it away.
+WANDERING = frozenset({CHARGER, COWARD, FEEDER, PHASER, PROTECTOR, THIEF})
 
 
 class MonsterBrain(BaseMonsterAi):
@@ -115,8 +120,10 @@ class MonsterBrain(BaseMonsterAi):
         buffs = monster.status.buffs
         if "fear" in buffs:
             monster.monster.brain.interrupt()
-        elif "rooted" not in buffs and "goaded" not in buffs:
+        elif not HELD & buffs.keys():
             for key in world.content.monsters[monster.monster.kind].behaviours:
+                if CHAINED in buffs and key in WANDERING:
+                    continue
                 behaviour = self._behaviours.get(key)
                 if behaviour is not None and behaviour.try_act(world, monster, events):
                     return

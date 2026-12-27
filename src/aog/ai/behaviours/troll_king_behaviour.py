@@ -36,6 +36,7 @@ from aog.systems.bosses.constants import (
     SMASH_KEY,
     SMASH_RANGE,
 )
+from aog.systems.crafts.light_chains import LightChains
 from aog.systems.zones.zone_system import ZoneSystem
 
 
@@ -82,6 +83,8 @@ class TrollKingBehaviour(BaseBehaviour):
         others = [m.position.point for m in world.monsters() if m is not monster]
         path = PathFinder.path(open_floor, position.point, tile, others)
         if not path or world.blocker_at(*path[0]) is not None:
+            return False
+        if LightChains.holds(world, monster, path[0]):
             return False
         events.append(EntityMovedEvent(monster.eid, position.x, position.y))
         position.move_to(*path[0])

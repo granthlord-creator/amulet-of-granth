@@ -21,6 +21,7 @@ from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
 from aog.ecs.ground_zone import GroundZone
 from aog.ecs.world import World
+from aog.systems.crafts.shield_of_faith import ShieldOfFaith
 from aog.systems.spells.constants import ZONE_EFFECT
 from aog.systems.spells.spell_executor import SpellExecutor
 from aog.systems.stats_system import StatsSystem
@@ -48,6 +49,10 @@ class SpellZoneEffect(BaseZoneEffect):
             return
         step = next((s for s in template.ground if s.type == "zone"), None)
         if step is None:
+            return
+        if ShieldOfFaith.holds_back(
+            world, caster.position.point, caster, victim, template.name, events
+        ):
             return
         ctx = self._executor.context(
             world, caster, template, zone.power, victim.position.point, events, zone.tiles

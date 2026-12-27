@@ -23,6 +23,7 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.element_proc_triggered_event import ElementProcTriggeredEvent
 from aog.events.spell_struck_event import SpellStruckEvent
+from aog.systems.crafts.shield_of_faith import ShieldOfFaith
 from aog.systems.elements.absorb_rules import AbsorbRules
 from aog.systems.elements.constants import ELEMENTS
 from aog.systems.elements.element_reactions import ElementReactions
@@ -69,7 +70,10 @@ class SpellExecutor:
         """Resolve the spell's victim steps on one creature, with its school's sparks."""
         if victim.eid not in ctx.hits:
             ctx.hits.append(victim.eid)
-        if self._absorb.swallow(ctx.world, ctx.caster, victim, ctx.template.name, ctx.events):
+        name = ctx.template.name
+        if ShieldOfFaith.holds_back(
+            ctx.world, ctx.origin, ctx.caster, victim, name, ctx.events
+        ) or self._absorb.swallow(ctx.world, ctx.caster, victim, name, ctx.events):
             return
         ctx.events.append(SpellStruckEvent(ctx.caster.eid, ctx.template.key, victim.eid))
         schools = ctx.template.schools

@@ -51,6 +51,7 @@ CRAFT_LINES = {
     "blade_poison": "Poisoned: every step hurts it",
     "rend": "Torn open: it bleeds every turn",
     "goaded": "Goaded: it must fight you up close",
+    "chained": "Chained: it can't leave the Holy Ground",
     "melted": "Its armour has melted",
     "sundered": "Its armour is broken: half Defense",
     "disarmed": "Disarmed: half damage, and it can't shoot",

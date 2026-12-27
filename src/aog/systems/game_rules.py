@@ -207,6 +207,7 @@ class GameRules:
             strike,
             BurstEffects(stats, afflictions, control),
             AbsorbRules(mana),
+            afflictions,
         )
         echoes = EchoSystem(stats, fov, EchoPerformer(combat, abilities, spells, ranged))
         gifts = GiftRoller(content, loot_factory)
@@ -233,7 +234,7 @@ class GameRules:
                 stealth,
                 echoes,
                 pastimes,
-                HolyRetribution(combat),
+                HolyRetribution(combat, stats),
                 court,
                 FloorTraps(Caltrops(stats, death), ElementWall(strike)),
             ),

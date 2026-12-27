@@ -15,11 +15,13 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
 from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.abilities.base_ability import BaseAbility
+from aog.systems.crafts.holy_ground_rules import HolyGroundRules
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.guard_rules import GuardRules
 
@@ -50,4 +52,7 @@ class AegisAbility(BaseAbility):
         if player.craft is not None:
             player.craft.aegis_up, player.craft.aegis_taken = True, 0
         world.log(f"A shield of light surrounds you, ready to absorb {amount}.")
+        faithful = self._stats.modifiers.of(player).has(mk.FAITHFUL_SHIELD)
+        if faithful and HolyGroundRules.renew(world, player):
+            world.log("Your faith renews the Holy Ground.")
         return self._stats.move_time(player)

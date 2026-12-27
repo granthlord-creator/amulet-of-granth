@@ -405,7 +405,7 @@ Each level gives +2 max health and one point. You choose where it goes: Strength
 | 35 | 34,476 |
 | 40 | 49,018 |
 
-At levels 5, 10, 15 and 20 a Warrior, Rogue, Berserker or Elementalist also picks one of two talents, listed under [Classes and abilities](#13-classes-and-abilities). The game waits until you choose. Other classes have no talents yet.
+At levels 5, 10, 15 and 20 a Warrior, Rogue, Berserker, Paladin or Elementalist also picks one of two talents, listed under [Classes and abilities](#13-classes-and-abilities). The game waits until you choose. Other classes have no talents yet.
 
 ### Perks
 
@@ -668,6 +668,13 @@ Holy warrior who makes a stand on blessed ground.
 - **Abilities:** Holy Ground, Aegis
 - **Starts with:** Rusty Mace, Rusty Buckler, Worn Jerkin
 
+| Level | Choose one |
+|---|---|
+| 5 | **Judgement** or **Lay on Hands** |
+| 10 | **Wide Blessing:** Holy Ground covers 5x5 tiles. **Faithful Shield:** raising Aegis on your Holy Ground renews the ground to its full 8 turns |
+| 15 | **Chains of Light** or **Shield of Faith** |
+| 20 | **Crusade:** Holy Ground moves with you, but burns for half. **Sanctuary:** Holy Ground lasts until you leave it. It stops burning after 8 turns and starts to recharge when you leave |
+
 ### Monk
 
 Bare fists, quick feet. Uses enemies against each other.
@@ -764,6 +771,10 @@ Humans recharge 20% faster, Kunai included.
 | Shrug Off | Berserker, level 15 | 20 | Lose stuns, slows, roots and poison, and ignore new ones for 3 turns |
 | Holy Ground | Paladin | 20 | Bless the 3x3 tiles around you for 8 turns. You take 25% less damage there, and enemies burn, the undead and cultists most of all |
 | Aegis | Paladin | 25 | A shield absorbs damage worth 30% of your health for 8 turns. When it ends, all the pain you took strikes the enemies next to you |
+| Judgement | Paladin, level 5 | 10 | Drag an enemy up to 6 tiles away to you for 50% damage. Trolls, Ogres and bosses move only 2 tiles |
+| Lay on Hands | Paladin, level 5 | once per floor | Heal 20% of your maximum health, or 40% on Holy Ground |
+| Chains of Light | Paladin, level 15 | 15 | Enemies on Holy Ground can't leave it for 3 turns, 1 for bosses |
+| Shield of Faith | Paladin, level 15 | 20 | For 4 turns, arrows and spells can't enter your Holy Ground |
 | Throw | Monk | 6 | Choose an enemy next to you, then where it lands, up to 3 tiles away. If it lands on another enemy, both are hurt and lose a turn |
 | Flowing Water | Monk | 15 | For 3 turns, the first attack against you each turn hits another enemy or flies back |
 | Bomb | Alchemist | 10 | Hit a 3x3 group up to 7 tiles away; choose a potion from your bag to mix in |
@@ -787,8 +798,12 @@ Humans recharge 20% faster, Kunai included.
 - **Decoy (Rogue):** fooled enemies still know about you, so you can't backstab them. Archers and casters walk up to the dummy instead of shooting.
 - **Rampage (Berserker):** Fury counts double. A kill makes the next step or attack free. No scrolls and no healing over time while it lasts.
 - **Blood Call (Berserker):** archers and casters drop their tricks too. Champions listen for half as long, bosses not at all.
-- **Holy Ground (Paladin):** each turn it burns enemies for 7% of your maximum health, three times as much for undead and cultists. Poison potions and Venom weapons break your oath until the next new floor.
-- **Aegis (Paladin):** when it fades, everything it saw hits the enemies next to you. If it breaks, the blast reaches 2 tiles.
+- **Holy Ground (Paladin):** each turn it burns enemies for 7% of your maximum health, twice as much for undead and cultists. Poison potions and Venom weapons break your oath until the next new floor, and end a Holy Ground that is already there.
+- **Aegis (Paladin):** when it fades, everything it saw hits the enemies next to you. If it breaks, the blast reaches 2 tiles. It never counts more pain than your maximum health.
+- **Judgement (Paladin):** the way has to be free, so walls and other enemies stop the chain. It also breaks off a charge.
+- **Lay on Hands (Paladin):** only a floor you have never seen brings it back, so walking up and down the stairs doesn't help.
+- **Chains of Light (Paladin):** chained enemies can still fight and move around on the ground, but they can't step off, flee or charge away.
+- **Shield of Faith (Paladin):** an archer who stands on the ground can still shoot you. It also stops the Queen's roses, flames, Grave Hands and Lifted Veil.
 - **Throw (Monk):** click the enemy you want to throw, then the place, up to 3 tiles from where it stands. With one enemy in reach the first click is skipped. If it lands on another enemy, both take a hit and lose a turn. Trolls, Ogres and bosses are too heavy: you vault over them and strike, with one click.
 - **Flowing Water (Monk):** the first attack each turn hits another enemy next to you, or the attacker itself. Arrows fly back to the archer. Bosses only miss.
 - **Pouring (Alchemist):** press Bomb with a fitting potion in your bag, and a small list opens above the button. Choose a potion or a plain bomb, then aim. Mixing costs no extra turn, and the potion is only used up when the bomb flies. It changes that bomb and your next 2, and a new potion replaces the old one. You can also pour one from the bag, which takes a turn. Healing and Fortitude can only be drunk.

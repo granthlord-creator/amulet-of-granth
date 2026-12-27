@@ -65,6 +65,8 @@ class TalentPickOverlay(BaseCardOverlay):
         """The recharge of a new ability, or the abilities that an upgrade improves."""
         abilities = hud.rules.abilities
         ability = abilities.get(talent.key)
+        if ability is not None and ability.once_per_floor:
+            return "Once per floor"
         if ability is not None:
             return f"Recharge: {abilities.pace(hud.world.player, ability)} turns"
         if not talent.mods:

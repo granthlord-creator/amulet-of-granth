@@ -33,6 +33,7 @@ from aog.systems.abilities.bomb_ability import BombAbility
 from aog.systems.abilities.brace_ability import BraceAbility
 from aog.systems.abilities.caltrops_ability import CaltropsAbility
 from aog.systems.abilities.cleave_ability import CleaveAbility
+from aog.systems.abilities.chains_of_light_ability import ChainsOfLightAbility
 from aog.systems.abilities.conduit_ability import ConduitAbility
 from aog.systems.abilities.decoy_ability import DecoyAbility
 from aog.systems.abilities.disarm_ability import DisarmAbility
@@ -42,7 +43,9 @@ from aog.systems.abilities.elemental_burst_ability import ElementalBurstAbility
 from aog.systems.abilities.elemental_wall_ability import ElementalWallAbility
 from aog.systems.abilities.execute_ability import ExecuteAbility
 from aog.systems.abilities.holy_ground_ability import HolyGroundAbility
+from aog.systems.abilities.judgement_ability import JudgementAbility
 from aog.systems.abilities.kunai_ability import KunaiAbility
+from aog.systems.abilities.lay_on_hands_ability import LayOnHandsAbility
 from aog.systems.abilities.leap_ability import LeapAbility
 from aog.systems.abilities.lunge_ability import LungeAbility
 from aog.systems.abilities.prime_ability import PrimeAbility
@@ -51,12 +54,14 @@ from aog.systems.abilities.self_buff_ability import SelfBuffAbility
 from aog.systems.abilities.self_buff_specs import SELF_BUFF_SPECS
 from aog.systems.abilities.shadowstep_ability import ShadowstepAbility
 from aog.systems.abilities.shield_bash_ability import ShieldBashAbility
+from aog.systems.abilities.shield_of_faith_ability import ShieldOfFaithAbility
 from aog.systems.abilities.shrug_off_ability import ShrugOffAbility
 from aog.systems.abilities.skullsplitter_ability import SkullsplitterAbility
 from aog.systems.abilities.smoke_bomb_ability import SmokeBombAbility
 from aog.systems.abilities.switch_ability import SwitchAbility
 from aog.systems.abilities.throw_ability import ThrowAbility
 from aog.systems.abilities.weapon_throw_ability import WeaponThrowAbility
+from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.ability_pace import AbilityPace
 from aog.systems.crafts.blood_debt import BloodDebt
@@ -91,6 +96,7 @@ class AbilityRegistry:
         strike: ElementStrike,
         bursts: BurstEffects,
         absorb: AbsorbRules,
+        afflictions: AfflictionSystem,
     ) -> None:
         self._stats = stats
         drills = WeaponDrills(stats)
@@ -105,6 +111,10 @@ class AbilityRegistry:
             DisarmAbility(stats),
             HolyGroundAbility(stats, zones, oath),
             AegisAbility(stats),
+            JudgementAbility(combat, stats),
+            LayOnHandsAbility(combat, stats),
+            ChainsOfLightAbility(stats, afflictions),
+            ShieldOfFaithAbility(stats),
             BloodCallAbility(stats),
             LeapAbility(combat, stats, fov),
             SkullsplitterAbility(combat, stats),

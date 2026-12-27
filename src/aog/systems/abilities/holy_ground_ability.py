@@ -10,7 +10,7 @@ Purpose:
 Description:
     HolyGroundAbility lays a ground zone whose rules live in HolyGroundEffect.
     The burn is a share of the Paladin's maximum health at that moment.
-    GuardRules lowers the damage taken while the hero stands on the zone.
+    HolyGroundRules adds what the hero's talents change about it.
 """
 
 from __future__ import annotations
@@ -21,12 +21,11 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.crafts.constants import HOLY_BURN_PCT, HOLY_COLOR, HOLY_TURNS, HOLY_ZONE
+from aog.systems.crafts.holy_ground_rules import REACH, HolyGroundRules
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.oath_rules import OathRules
 from aog.systems.zones.zone_system import ZoneSystem
 from aog.world.blast_area import BlastArea
-
-HOLY_RADIUS = 1
 
 
 class HolyGroundAbility(BaseAbility):
@@ -50,7 +49,8 @@ class HolyGroundAbility(BaseAbility):
         return f"Burns for {self._burn(player)} a turn."
 
     def _burn(self, player: Entity) -> int:
-        return max(1, self._stats.max_hp(player) * HOLY_BURN_PCT // 100)
+        full = max(1, self._stats.max_hp(player) * HOLY_BURN_PCT // 100)
+        return HolyGroundRules.burn(self._stats.modifiers.of(player), full)
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         return "Your oath is broken" if self._oath.is_broken(world, player) else None
@@ -58,8 +58,11 @@ class HolyGroundAbility(BaseAbility):
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None
     ) -> int:
-        x, y = player.position.point
-        tiles = BlastArea.square(world.game_map, (x, y), HOLY_RADIUS)
+        old, burn = HolyGroundRules.of(world, player), self._burn(player)
+        if old is not None:
+            world.zones.remove(old)
+        data = HolyGroundRules.data(player, self._stats.modifiers.of(player), burn)
+        tiles = BlastArea.square(world.game_map, player.position.point, int(data[REACH]))
         self._zones.create(
             world,
             player,
@@ -67,9 +70,9 @@ class HolyGroundAbility(BaseAbility):
             tiles,
             HOLY_TURNS,
             events,
-            power=self._burn(player),
+            power=burn,
             color=HOLY_COLOR,
-            data={"x": x, "y": y},
+            data=data,
         )
         world.log("The ground beneath you fills with light.")
         return self._stats.move_time(player)

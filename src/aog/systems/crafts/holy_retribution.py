@@ -20,12 +20,19 @@ from aog.ecs.world import World
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.constants import RETRIBUTION
+from aog.systems.stats_system import StatsSystem
 from aog.world.blast_area import BlastArea
 
 
 class HolyRetribution:
-    def __init__(self, combat: CombatSystem) -> None:
+    def __init__(self, combat: CombatSystem, stats: StatsSystem) -> None:
         self._combat = combat
+        self._stats = stats
+
+    @staticmethod
+    def power(taken: int, max_hp: int) -> int:
+        """The strength of the blast; no amount of pain makes it more than the hero's health."""
+        return min(taken, max_hp)
 
     def release(self, world: World, events: list[BaseEvent]) -> None:
         """Set off the waiting blast of the hero and of an active Echo."""
@@ -33,7 +40,8 @@ class HolyRetribution:
             craft = body.craft
             if craft is None or not craft.aegis_blast:
                 continue
-            reach, power = craft.aegis_blast, craft.aegis_taken
+            reach = craft.aegis_blast
+            power = self.power(craft.aegis_taken, self._stats.max_hp(body))
             craft.aegis_blast = craft.aegis_taken = 0
             events.append(StatusAppliedEvent(body.eid, RETRIBUTION, reach))
             world.log(f"Holy Retribution! Your Aegis strikes back for {power}.")

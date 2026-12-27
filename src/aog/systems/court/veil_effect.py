@@ -25,6 +25,7 @@ from aog.systems.court.constants import VEIL_SLOW, VEIL_ZONE
 class VeilEffect(BaseQueenEffect):
     key = VEIL_ZONE
     title = "Lifted Veil"
+    magic = True
 
     def _power(self, queen: Entity, zone: GroundZone, victim: Entity) -> int:
         return zone.power
