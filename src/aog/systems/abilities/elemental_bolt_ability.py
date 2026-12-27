@@ -24,9 +24,8 @@ from aog.systems.abilities.base_targeted_ability import BaseTargetedAbility
 from aog.systems.elements.conduit import Conduit
 from aog.systems.elements.constants import (
     BOLT,
+    BOLT_GROWTH,
     BOLT_PAYLOAD,
-    BOLT_POWER,
-    BOLT_RANGE,
     BOLT_SPEED,
     ELEMENT_COLORS,
 )
@@ -43,25 +42,36 @@ class ElementalBoltAbility(BaseTargetedAbility):
     display_name = "Elemental Bolt"
     summary = "A free bolt that switches elements."
     description = (
-        "Elemental Bolt: hits an enemy up to 7 tiles away and ignores Defense. "
+        "Elemental Bolt: hits an enemy at range and ignores Defense. It grows with your level. "
         "It switches to your other element each time it leaves a mark"
     )
     glyph = "EB"
     icon_color = (200, 160, 220)
-    max_range = BOLT_RANGE
+    max_range = BOLT_GROWTH[-1][2]
 
     def __init__(self, stats: StatsSystem, projectiles: ProjectileSystem) -> None:
         self._stats = stats
         self._projectiles = projectiles
 
+    @staticmethod
+    def _grown(player: Entity) -> tuple[int, int]:
+        """Power and range at the hero's level."""
+        level = player.progression.level if player.progression is not None else 1
+        _, power, reach = [step for step in BOLT_GROWTH if step[0] <= level][-1]
+        return power, reach
+
     def power(self, player: Entity) -> int:
-        return self._stats.ability_damage(player, BOLT_POWER)
+        return self._stats.ability_damage(player, self._grown(player)[0])
+
+    def reach(self, player: Entity) -> int:
+        return self._grown(player)[1]
 
     def element(self, player: Entity) -> str:
         return ElementChoice.next(player)
 
     def note(self, player: Entity) -> str:
-        return f"Next: {self.element(player)}. Hits for {self.power(player)}."
+        power, reach = self.power(player), self.reach(player)
+        return f"Next: {self.element(player)}. Hits for {power}, up to {reach} tiles away."
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         return None if any(world.spotted(m) for m in world.monsters()) else "No enemy in sight"
@@ -76,10 +86,11 @@ class ElementalBoltAbility(BaseTargetedAbility):
         here = player.position.point
         if tile == here or not world.game_map.in_bounds(*tile) or not world.is_visible(*tile):
             return TargetPreview(reason="You can't aim there")
-        start = Conduit.muzzle(world, player, tile, self.max_range)
-        path = LineOfFire.trace(world.game_map, start, tile, self.max_range)
+        reach = self.reach(player)
+        start = Conduit.muzzle(world, player, tile, reach)
+        path = LineOfFire.trace(world.game_map, start, tile, reach)
         if tile not in path:
-            far = max(abs(tile[0] - start[0]), abs(tile[1] - start[1])) > self.max_range
+            far = max(abs(tile[0] - start[0]), abs(tile[1] - start[1])) > reach
             return TargetPreview(reason="Too far away" if far else "No clear shot")
         element = self.element(player)
         return TargetPreview(
@@ -94,12 +105,13 @@ class ElementalBoltAbility(BaseTargetedAbility):
     ) -> int:
         assert tile is not None
         element = self.element(player)
-        start = Conduit.muzzle(world, player, tile, self.max_range)
+        reach = self.reach(player)
+        start = Conduit.muzzle(world, player, tile, reach)
         self._projectiles.launch(
             world,
             player,
             BOLT_PAYLOAD + element,
-            LineOfFire.trace(world.game_map, start, tile, self.max_range),
+            LineOfFire.trace(world.game_map, start, tile, reach),
             BOLT_SPEED,
             events,
             power=self.power(player),

@@ -33,7 +33,11 @@ SPIKES = ("caltrops", "cruel_venom", "decoy", "spreading_venom")
 WALLS = ("element_fire", "element_frost", "elemental_wall", "forked_bolt", "prime", "third_element")
 WALLS += ("element_wind",)
 CRYSTAL = ("element_lightning", "element_earth", "absorb", "quick_change", "conduit", "devotion")
-UNAIMED = ("brace", "switch", "cleave", "poisoned_blade", "elemental_burst", "absorb")
+MIST = ("leap", "red_mist", "rend", "old_wounds")
+DUEL = ("skullsplitter", "come_and_die", "shrug_off", "grudge")
+SELF = ("rampage", "blood_call", "shrug_off")
+UNAIMED = (*SELF, "brace", "switch", "cleave", "poisoned_blade", "elemental_burst")
+UNAIMED += ("absorb",)
 FIRST = ("weapon_throw", "rhythm", "execute", "zwerchhau")
 SECOND = ("lunge", "sunder", "disarm", "follow_up")
 SWORD, SPARE = "rusty_sword", "rusty_greatsword"
@@ -106,6 +110,8 @@ class ClassBot:
         ("warrior", SECOND),
         ("rogue", SMOKE),
         ("rogue", SPIKES),
+        ("berserker", MIST),
+        ("berserker", DUEL),
         ("elementalist", WALLS),
         ("elementalist", CRYSTAL),
     ],

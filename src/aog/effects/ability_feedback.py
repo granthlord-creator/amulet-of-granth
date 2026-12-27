@@ -34,6 +34,8 @@ from aog.systems.crafts.constants import BLADE_POISON, BLOOD_CURSE, DISARMED, RE
 from aog.systems.elements.constants import ABSORB, ABSORBED, BOLT, BURST, CONDUIT, WALL
 
 PRIME = "prime"
+# Drawn on the tile that was aimed at instead of on the hero.
+ON_TILE = frozenset({PRIME, "leap"})
 BOMB, KUNAI, BACKSTAB = "bomb", "kunai", "backstab"
 WEAPON_THROW = "weapon_throw"
 POSES = {
@@ -46,6 +48,7 @@ POSES = {
     "blood_curse": HeroPose.CAST,
     "blood_harvest": HeroPose.CAST,
     "distill": HeroPose.CAST,
+    "shrug_off": HeroPose.CAST,
     **dict.fromkeys((BOLT, BURST, WALL, ABSORB, PRIME, CONDUIT), HeroPose.CAST),
     "smoke_bomb": HeroPose.THROW,
     "caltrops": HeroPose.THROW,
@@ -87,7 +90,7 @@ class AbilityFeedback:
             return
         stage.notes.travels[key] = sheet.hit
         if not sheet.turns:
-            aimed = key == PRIME and event.tile is not None
+            aimed = key in ON_TILE and event.tile is not None
             stage.play(key, hero, Anchor.on_tile(*event.tile) if aimed else hero)
             stage.play(GLOWING_HANDS.get(key, ""), hero)
         if key in ABILITY_GLOWS:

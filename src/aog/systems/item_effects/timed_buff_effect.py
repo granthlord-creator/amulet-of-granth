@@ -21,6 +21,7 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.constants import BUFFS
+from aog.systems.crafts.shrug_off import ShrugOff
 from aog.systems.item_effects.base_item_effect import BaseItemEffect
 from aog.systems.traits.modifier_system import ModifierSystem
 
@@ -36,6 +37,9 @@ class TimedBuffEffect(BaseItemEffect):
         self, world: World, player: Entity, target: tuple[int, ...], events: list[BaseEvent]
     ) -> None:
         spec = BUFFS[self._buff]
+        if ShrugOff.ignores(player, self._buff):
+            world.log("You shrug it off.")
+            return
         turns = spec.turns
         if self._buff not in HARMFUL_BUFFS:
             turns = int(turns * self._modifiers.of(player).pct(mk.POTION_POWER))

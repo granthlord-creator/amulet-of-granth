@@ -179,6 +179,90 @@
       ]
     }
   ],
+  "berserker": [
+    {
+      "level": 5,
+      "options": [
+        {
+          "key": "leap",
+          "name": "Leap",
+          "ability": true,
+          "desc": "Jump up to 4 tiles, even over enemies, and hit everyone next to where you land."
+        },
+        {
+          "key": "skullsplitter",
+          "name": "Skullsplitter",
+          "ability": true,
+          "desc": "Strike an enemy next to you for 175% damage, ignoring Defense."
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "options": [
+        {
+          "key": "red_mist",
+          "name": "Red Mist",
+          "upgrades": [
+            "rampage"
+          ],
+          "mods": {
+            "red_mist": 1
+          },
+          "desc": "Every kill during Rampage makes it last 1 turn longer, up to 15 turns in total."
+        },
+        {
+          "key": "come_and_die",
+          "name": "Come and Die",
+          "upgrades": [
+            "blood_call"
+          ],
+          "mods": {
+            "come_and_die": 1
+          },
+          "desc": "Enemies that answer Blood Call have half Defense as long as it lasts."
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "options": [
+        {
+          "key": "rend",
+          "name": "Rend",
+          "ability": true,
+          "desc": "Strike for 50% damage, then the enemy bleeds for 25% each turn for 6 turns. It keeps the Fury you had when you struck."
+        },
+        {
+          "key": "shrug_off",
+          "name": "Shrug Off",
+          "ability": true,
+          "desc": "Throw off stuns, slows, roots and poison, and ignore new ones for 3 turns."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "options": [
+        {
+          "key": "old_wounds",
+          "name": "Old Wounds",
+          "mods": {
+            "old_wounds": 1
+          },
+          "desc": "Fury counts your lowest health from the last 10 turns, so healing doesn't calm you at once."
+        },
+        {
+          "key": "grudge",
+          "name": "Grudge",
+          "mods": {
+            "grudge": 1
+          },
+          "desc": "Fury is 50% stronger while exactly one enemy is next to you."
+        }
+      ]
+    }
+  ],
   "elementalist": [
     {
       "level": 1,

@@ -24,7 +24,9 @@ from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.afflictions.poison_rules import PoisonRules
 from aog.systems.champions.champion_rules import ChampionRules
-from aog.systems.crafts.constants import BLADE_POISON
+from aog.systems.crafts.constants import BLADE_POISON, REND
+from aog.systems.crafts.rampage import RampageRules
+from aog.systems.crafts.shrug_off import ShrugOff
 from aog.systems.death_system import DeathSystem
 from aog.systems.gear_traits.armour_traits import ArmourTraits
 from aog.systems.stats_system import StatsSystem
@@ -60,7 +62,7 @@ class AfflictionSystem:
         stack: bool = False,
     ) -> None:
         """Start or refresh a damage-over-time effect; stacking adds power, else keeps the best."""
-        if not target.alive or power <= 0 or turns <= 0:
+        if not target.alive or power <= 0 or turns <= 0 or ShrugOff.ignores(target, kind):
             return
         old = target.status.dots.get(kind)
         if old is None:
@@ -77,7 +79,7 @@ class AfflictionSystem:
         self, target: Entity, key: str, turns: int, events: list[BaseEvent]
     ) -> None:
         """Put a timed condition such as slowed, frozen, rooted or hasted on a creature."""
-        if not target.alive or turns <= 0:
+        if not target.alive or turns <= 0 or ShrugOff.ignores(target, key):
             return
         if target.is_player:
             mapped = PLAYER_CONDITIONS.get(key)
@@ -152,6 +154,8 @@ class AfflictionSystem:
             entry[TURNS] -= 1
             if target.health.hp <= 0 and not target.is_player:
                 self._death.kill(world, target, events)
+                if kind == REND and not target.alive:
+                    RampageRules.feed(world.hero, self._stats.modifiers.of(world.hero))
             if entry[TURNS] <= 0:
                 dots.pop(kind, None)
 

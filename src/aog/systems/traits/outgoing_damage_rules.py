@@ -27,9 +27,9 @@ from aog.systems.constants import (
     BACKSTAB_CRIT_MULT,
     HEX_DAMAGE_PCT,
     OPENING_BLOW_PCT,
-    RAMPAGE_FURY,
 )
 from aog.systems.crafts.constants import OPENING
+from aog.systems.crafts.fury import FuryRules
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.gear_traits.blow_traits import BlowTraits
 from aog.systems.trinkets.attack_traits import AttackTraits
@@ -56,15 +56,12 @@ class OutgoingDamageRules:
     def boost(
         self, world: World, player: Entity, target: Entity, stats: DerivedStats, weapon: bool
     ) -> DamageBoost:
-        mods, notes, max_hp = stats.mods, [], stats.max_hp
+        mods, notes = stats.mods, []
         factor = max(0.0, 1 + stats.damage_pct / 100)
         factor *= AttackTraits.factor(world, player, stats, weapon)
         if weapon:
             factor *= BlowTraits.factor(target, stats)
-        if mods.has(mk.FURY) and max_hp > 0:
-            missing = max(0, max_hp - player.health.hp) * 100 // max_hp
-            fury = mods.get(mk.FURY) * (RAMPAGE_FURY if "rampage" in player.status.buffs else 1)
-            factor *= 1 + missing * fury / 10000
+        factor *= 1 + FuryRules.pct(world, player, stats) / 100
         backstab = weapon and mods.has(mk.BACKSTAB) and self.is_unaware(player, target)
         if backstab:
             wary = target.awareness.wary

@@ -4,7 +4,7 @@ Being designed with Kemal since 2026-12-24. **Built** on branch `fixed-monsters`
 
 Every class should have something that no other class can get.
 
-**After level 1:** how each class grows, and the new Elementalist and Ranger, are in [CLASS_PROGRESSION.md](CLASS_PROGRESSION.md) (approved 2026-12-26; the Warrior, the Rogue and the Elementalist are built up to level 20).
+**After level 1:** how each class grows, and the new Elementalist and Ranger, are in [CLASS_PROGRESSION.md](CLASS_PROGRESSION.md) (approved 2026-12-26; the Warrior, the Rogue, the Berserker and the Elementalist are built up to level 20).
 
 **Few buttons at the start:** two abilities per class at level 1, because some classes also cast spells and more is too much to think about. The Warrior's Switch is allowed on top: it isn't a third skill, it changes what the other two do.
 
@@ -107,7 +107,7 @@ The Warrior changes weapons, the Paladin holds a spot, the Berserker never stops
 
 | Button | Ability | What it does | Recharge |
 |---|---|---|---|
-| 1 | **Rampage** (replaces Rage) | For 10 turns, Fury counts double, and every kill makes your next step or attack free. -9 Defense, no scrolls and no healing over time while it lasts | 30 |
+| 1 | **Rampage** (replaces Rage) | For 10 turns, Fury counts double, and every kill makes your next step or attack free. -9 Defense, no scrolls and no healing over time while it lasts | 30, counted from its end |
 | 2 | **Blood Call** (replaces War Cry) | Every enemy within 5 tiles must come and fight you up close for 4 turns. Archers put down their bows. Bosses ignore it, Champions shake it off sooner | 20 |
 
 | Damage at | Fury alone | Old Rage | Rampage |

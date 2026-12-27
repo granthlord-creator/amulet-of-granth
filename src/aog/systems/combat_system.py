@@ -44,6 +44,8 @@ from aog.systems.crafts.blade_venom import BladeVenom
 from aog.systems.crafts.constants import DISARM_BLOW_PCT, DISARMED
 from aog.systems.crafts.curse_rules import CurseRules
 from aog.systems.crafts.flowing_water import FlowingWater
+from aog.systems.crafts.rampage import RampageRules
+from aog.systems.crafts.shrug_off import ShrugOff
 from aog.systems.crafts.zwerchhau import Zwerchhau
 from aog.systems.death_system import DeathSystem
 from aog.systems.defense_rules import DefenseRules
@@ -91,12 +93,13 @@ class CombatSystem(BaseSystem):
         target: Entity,
         events: list[BaseEvent],
         multiplier: float = 1.0,
+        pierce: bool = False,
     ) -> None:
         """A melee hit, which Flurrying gloves sometimes land twice."""
-        self._strike(world, player, target, events, multiplier)
+        self._strike(world, player, target, events, multiplier, pierce)
         if BlowTraits.flurries(player, target, self._stats.derive(player)):
             world.log("Your hands are faster than the eye!")
-            self._strike(world, player, target, events, multiplier)
+            self._strike(world, player, target, events, multiplier, pierce)
 
     def _strike(
         self,
@@ -105,12 +108,13 @@ class CombatSystem(BaseSystem):
         target: Entity,
         events: list[BaseEvent],
         multiplier: float,
+        pierce: bool,
     ) -> None:
         rng, stats = world.rng, self._stats.derive(player)
         boost = self.outgoing.boost(world, player, target, stats, weapon=True)
         crit = OutgoingDamageRules.is_crit(rng, player, stats)
         raw = (stats.phys_min + rng.randint(0, 2)) * multiplier * boost.factor
-        phys = DefenseRules.hit(int(raw), self._stats.defense(target))
+        phys = DefenseRules.hit(int(raw), 0 if pierce else self._stats.defense(target))
         elemental = stats.elemental
         if crit:
             mult = boost.crit_mult(stats.crit_mult)
@@ -181,11 +185,8 @@ class CombatSystem(BaseSystem):
         if not target.alive:
             self.feed_rampage(player)
 
-    @staticmethod
-    def feed_rampage(player: Entity) -> None:
-        """Every kill of a rampaging hero makes the next step or attack free."""
-        if "rampage" in player.status.buffs:
-            player.status.buffs["free_move"] = 1
+    def feed_rampage(self, player: Entity) -> None:
+        RampageRules.feed(player, self.traits(player))
 
     def heal(self, player: Entity, amount: int, events: list[BaseEvent]) -> int:
         heal = max(0, min(amount, self._stats.max_hp(player) - player.health.hp))
@@ -255,7 +256,7 @@ class CombatSystem(BaseSystem):
         status = player.status
         poison = self._incoming.poison_stacks(poison, player, stats)
         bleed = self._incoming.bleed_stacks(bleed, stats)
-        if poison:
+        if poison and not ShrugOff.ignores(player, "poison"):
             status.poison = PoisonRules.stack(status.poison, poison)
             status.poison_turns = POISON_TURNS
             events.append(StatusAppliedEvent(player.eid, "poison", status.poison))

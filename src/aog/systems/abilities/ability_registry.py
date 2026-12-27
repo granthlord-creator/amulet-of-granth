@@ -43,12 +43,16 @@ from aog.systems.abilities.elemental_wall_ability import ElementalWallAbility
 from aog.systems.abilities.execute_ability import ExecuteAbility
 from aog.systems.abilities.holy_ground_ability import HolyGroundAbility
 from aog.systems.abilities.kunai_ability import KunaiAbility
+from aog.systems.abilities.leap_ability import LeapAbility
 from aog.systems.abilities.lunge_ability import LungeAbility
 from aog.systems.abilities.prime_ability import PrimeAbility
+from aog.systems.abilities.rend_ability import RendAbility
 from aog.systems.abilities.self_buff_ability import SelfBuffAbility
 from aog.systems.abilities.self_buff_specs import SELF_BUFF_SPECS
 from aog.systems.abilities.shadowstep_ability import ShadowstepAbility
 from aog.systems.abilities.shield_bash_ability import ShieldBashAbility
+from aog.systems.abilities.shrug_off_ability import ShrugOffAbility
+from aog.systems.abilities.skullsplitter_ability import SkullsplitterAbility
 from aog.systems.abilities.smoke_bomb_ability import SmokeBombAbility
 from aog.systems.abilities.switch_ability import SwitchAbility
 from aog.systems.abilities.throw_ability import ThrowAbility
@@ -102,6 +106,10 @@ class AbilityRegistry:
             HolyGroundAbility(stats, zones, oath),
             AegisAbility(stats),
             BloodCallAbility(stats),
+            LeapAbility(combat, stats, fov),
+            SkullsplitterAbility(combat, stats),
+            RendAbility(combat, stats),
+            ShrugOffAbility(stats),
             KunaiAbility(stats, projectiles),
             SmokeBombAbility(stats, fov),
             CaltropsAbility(stats, zones),

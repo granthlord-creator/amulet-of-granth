@@ -90,6 +90,7 @@ BUFFS: dict[str, BuffSpec] = {
     "ambush": BuffSpec("Ready to ambush", 3),
     "poisoned_blade": BuffSpec("Poison-bladed", 1),
     "rampage": BuffSpec("Rampaging", 10),
+    "shrug_off": BuffSpec("Shrugging it all off", 3),
     "free_move": BuffSpec("Unstoppable", 1),
     "brace_firm": BuffSpec("Rooted to the spot", 5),
     "absorb": BuffSpec("Ready to absorb", 5),
@@ -114,6 +115,8 @@ BUFFS: dict[str, BuffSpec] = {
     "weakened": BuffSpec("Weakened", 6),
     "glacier_shell": BuffSpec("Glacier-shelled", 14),
 }
+# These only start to recharge once their effect has ended.
+LATE_RECHARGE: frozenset[str] = frozenset({"rampage"})
 # These wait for their moment instead of running out.
 WAITING_BUFFS: frozenset[str] = frozenset(
     {

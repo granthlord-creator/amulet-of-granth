@@ -10,11 +10,12 @@ Purpose:
 Description:
     BloodCallAbility gives each enemy the goaded buff, which MonsterBrain obeys.
     Champions shake it off after half the time, and bosses never listen.
-    The call is loud, so sleepers within sight wake up and come too.
+    The call is loud, so sleepers wake up, and Come and Die breaks everyone's armour.
 """
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
 from aog.core.types import Point
 from aog.ecs.entity import Entity
@@ -24,6 +25,7 @@ from aog.systems.abilities.ability_targeting import AbilityTargeting
 from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.constants import MONSTER_BUFFS
+from aog.systems.crafts.constants import SUNDERED
 from aog.systems.stats_system import StatsSystem
 
 CALL_RANGE = 5
@@ -55,6 +57,7 @@ class BloodCallAbility(BaseAbility):
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None
     ) -> int:
+        breaks = self._stats.modifiers.of(player).has(mk.COME_AND_DIE)
         for monster in self._listeners(world, player):
             champion = monster.monster is not None and monster.monster.champion is not None
             turns = MONSTER_BUFFS[GOADED].turns // (2 if champion else 1)
@@ -64,5 +67,8 @@ class BloodCallAbility(BaseAbility):
             if monster.monster is not None:
                 monster.monster.brain.interrupt()
             events.append(StatusAppliedEvent(monster.eid, GOADED, turns))
+            if breaks and monster.combat.base_defense > 0:
+                monster.status.buffs[SUNDERED] = turns + 1
+                events.append(StatusAppliedEvent(monster.eid, SUNDERED, turns))
         world.log("You roar for blood! Your enemies come running.")
         return self._stats.move_time(player)

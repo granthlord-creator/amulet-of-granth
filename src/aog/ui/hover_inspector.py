@@ -49,6 +49,7 @@ BODY_HINT = ("A bell could wake it. Walk into it to break it", GREY)
 CRAFT_LINES = {
     "blood_curse": "Cursed: bleeds, and shares pain with the other cursed",
     "blade_poison": "Poisoned: every step hurts it",
+    "rend": "Torn open: it bleeds every turn",
     "goaded": "Goaded: it must fight you up close",
     "melted": "Its armour has melted",
     "sundered": "Its armour is broken: half Defense",

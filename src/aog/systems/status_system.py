@@ -27,6 +27,7 @@ from aog.systems.afflictions.poison_rules import PoisonRules
 from aog.systems.champions.champion_turns import ChampionTurns
 from aog.systems.constants import (
     BUFFS,
+    LATE_RECHARGE,
     MONSTER_BLEED_DAMAGE,
     REGEN_LIMIT_PCT,
     WAITING_BUFFS,
@@ -64,7 +65,8 @@ class StatusSystem(BaseSystem):
         player = world.player
         world.ticks += 1
         for key in world.cooldowns:
-            world.cooldowns[key] = max(0, world.cooldowns[key] - 1)
+            if key not in LATE_RECHARGE or key not in player.status.buffs:
+                world.cooldowns[key] = max(0, world.cooldowns[key] - 1)
         self._tick_buffs(world, player)
         self._tick_ward(world, player)
         CraftClock.tick(player, self._stats.modifiers.of(player))

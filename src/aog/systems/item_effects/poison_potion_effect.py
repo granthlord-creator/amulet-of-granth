@@ -21,6 +21,7 @@ from aog.ecs.world import World
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.afflictions.poison_rules import PoisonRules
 from aog.systems.constants import POISON_POTION_DAMAGE, POISON_TURNS
+from aog.systems.crafts.shrug_off import ShrugOff
 from aog.systems.item_effects.base_item_effect import BaseItemEffect
 
 
@@ -28,6 +29,9 @@ class PoisonPotionEffect(BaseItemEffect):
     def apply(
         self, world: World, player: Entity, target: tuple[int, ...], events: list[BaseEvent]
     ) -> None:
+        if ShrugOff.ignores(player, "poison"):
+            world.log("It was poison, but you shrug it off.")
+            return
         player.status.poison = PoisonRules.stack(player.status.poison, POISON_POTION_DAMAGE)
         player.status.poison_turns = POISON_TURNS
         events.append(StatusAppliedEvent(player.eid, "poison", player.status.poison))

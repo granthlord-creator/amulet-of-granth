@@ -42,8 +42,8 @@ JUMP_POWER = 5
 JUMP_RANGE = 3
 
 BOLT, BURST = "elemental_bolt", "elemental_burst"
-BOLT_POWER = 3
-BOLT_RANGE = 7
+# The bolt is free, so it starts small: level needed, power, range in tiles.
+BOLT_GROWTH = ((1, 2, 4), (5, 2, 5), (10, 3, 6), (15, 3, 7))
 # Fast enough to cross its whole range before anybody can step aside.
 BOLT_SPEED = 28
 BOLT_PAYLOAD = "element_bolt_"

@@ -47,6 +47,7 @@ BUFF_ICONS = {
     "brace": "shield",
     "brace_firm": "shield",
     "rampage": "flame",
+    "shrug_off": "shield",
     "free_move": "boot",
     "opening_blow": "sword",
     "flowing_water": "wind",

@@ -2080,6 +2080,58 @@
    "...YYYGkGG.",
    ".......GG.."
   ],
+  "red_mist": [
+   "YYYYYYYYYYY",
+   ".RRRRRRRRR.",
+   ".RRRRRRRRR.",
+   "..RRRRRRR..",
+   "...RRRRR...",
+   ".....R.....",
+   "...W.R.W...",
+   "..W..R..W..",
+   ".W..RRR..W.",
+   ".WRRRRRRRW.",
+   "YYYYYYYYYYY"
+  ],
+  "come_and_die": [
+   "ww.......ww",
+   "wWw.....wWw",
+   "wWWwwRwwWWw",
+   "wWWWkRWWWWw",
+   ".wWWWkRWWw.",
+   ".wWWkRWWWw.",
+   ".wWWkRWWWw.",
+   ".wWWWkRWWw.",
+   "..wWkRWWw..",
+   "..wwwkRww..",
+   "..........."
+  ],
+  "old_wounds": [
+   ".RRR...RRR.",
+   "RRRRR.RRRRR",
+   "RRRRRRRWRRR",
+   "RRRWRRWRRRR",
+   "RRRRWWRRRRR",
+   ".RRRWWRRRR.",
+   "..RWRRWRR..",
+   "..WRRRRRr..",
+   "...RRRRr...",
+   "....RRr....",
+   ".....r....."
+  ],
+  "grudge": [
+   "RR.......RR",
+   "rRRR...RRRr",
+   "..rRR.RRr..",
+   "...........",
+   ".WWW...WWW.",
+   "WWRW...WRWW",
+   ".WWW...WWW.",
+   "...........",
+   "..WWWWWWW..",
+   "..WkWkWkW..",
+   "..WWWWWWW.."
+  ],
   "forked_bolt": [
    "...........",
    ".......OO.O",

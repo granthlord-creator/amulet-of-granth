@@ -49,6 +49,7 @@ ABILITY_GLOWS = {
     "aegis": (255, 214, 120),
     "rampage": (230, 70, 50),
     "blood_call": (220, 40, 50),
+    "shrug_off": (240, 184, 144),
     "blood_curse": (200, 30, 50),
     "blood_harvest": (200, 30, 50),
     "flowing_water": (110, 190, 235),

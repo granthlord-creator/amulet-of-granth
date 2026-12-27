@@ -26,6 +26,7 @@ from aog.systems.constants import PATROL_PACE
 from aog.systems.court.court_system import CourtSystem
 from aog.systems.crafts.decoy import Decoy
 from aog.systems.crafts.floor_traps import FloorTraps
+from aog.systems.crafts.fury import FuryRules
 from aog.systems.crafts.holy_retribution import HolyRetribution
 from aog.systems.echo.echo_system import EchoSystem
 from aog.systems.echo.foe_picker import FoePicker
@@ -90,6 +91,7 @@ class TimeSystem:
             if player.alive:
                 self._retribution.release(world, events)
             self._court.settle(world, events)
+        FuryRules.suffer(player)
         self._check_victory(world, events)
 
     def _end_turn(self, world: World, events: list[BaseEvent]) -> None:

@@ -49,6 +49,7 @@ STATUS_LABELS = {
     "poisoned_blade": ("POISON BLADE", POISON_COLOR),
     "blade_poison": ("POISONED!", POISON_COLOR),
     "rampage": ("RAMPAGE!", RED),
+    "shrug_off": ("SHRUGGED OFF!", GOLD),
     "goaded": ("GOADED!", RED),
     "brace_firm": ("BRACED", (190, 190, 200)),
     "opening_blow": ("SWITCH!", GOLD),

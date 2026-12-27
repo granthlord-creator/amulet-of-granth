@@ -27,6 +27,7 @@ def mage(kit, *picks: str, seed: int = 7, race: str = "human"):
     world = kit.open_field(kit.world(seed, "elementalist", race))
     picks = tuple(f"element_{p}" if p in ELEMENTS else p for p in picks)
     world.player.progression.talents.extend(picks)
+    world.player.progression.level = 15  # the bolt has its full range
     return world
 
 
@@ -62,6 +63,20 @@ def test_a_run_starts_with_two_different_elements(kit):
     assert kit.step(timeline, "talent", "element_fire") is not None
     assert not timeline.world.choice_waiting
     assert ElementChoice.known(timeline.world.player) == ("wind", "fire")
+
+
+def test_the_bolt_grows_from_a_weak_start(kit):
+    world = mage(kit, "fire", "frost")
+    ability, player = kit.rules.abilities.get("elemental_bolt"), world.player
+    x, y = player.position.point
+    seen = []
+    for level in (1, 4, 5, 10, 15, 40):
+        player.progression.level = level
+        reach = ability.reach(player)
+        assert ability.preview(world, player, (x, y + reach)).valid
+        assert not ability.preview(world, player, (x + reach + 1, y)).valid
+        seen.append((reach, ability.power(player) == kit.rules.stats.ability_damage(player, 3)))
+    assert seen == [(4, False), (4, False), (5, False), (6, True), (7, True), (7, True)]
 
 
 def test_the_bolt_switches_after_a_mark_but_not_after_a_reaction(kit):

@@ -203,6 +203,26 @@
    {"name": "target_over", "frames": 14, "size": [55, 55], "offset": [-27, -27], "anchor": "target", "layer": "over"}
   ],
   "links": []},
+ "leap": {"hit": 0.12,
+  "tracks": [
+   {"name": "target_ground", "frames": 14, "size": [55, 45], "offset": [-27, -22], "anchor": "target", "layer": "ground"}
+  ],
+  "links": []},
+ "skullsplitter": {"hit": 0.08,
+  "tracks": [
+   {"name": "victim_over", "frames": 14, "size": [49, 49], "offset": [-24, -24], "anchor": "victim", "layer": "over"}
+  ],
+  "links": []},
+ "rend": {"hit": 0.08,
+  "tracks": [
+   {"name": "victim_over", "frames": 16, "size": [35, 41], "offset": [-17, -20], "anchor": "victim", "layer": "over"}
+  ],
+  "links": []},
+ "shrug_off": {"hit": 0.0,
+  "tracks": [
+   {"name": "caster_over", "frames": 14, "size": [55, 55], "offset": [-27, -27], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []},
  "weapon_throw": {
   "tracks": [
    {"name": "flight_over", "frames": 8, "size": [17, 17], "offset": [-8, -8], "anchor": "flight", "layer": "over", "loop": true}

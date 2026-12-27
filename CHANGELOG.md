@@ -4,6 +4,8 @@
 
 - **The Warrior grows.** At levels 5, 10, 15 and 20 you choose one of two: Weapon Throw or Lunge, Rhythm or Sunder, Execute or Disarm, Zwerchhau or Follow-Up. Other classes will follow.
 - **The Rogue grows too:** Smoke Bomb or Caltrops, Coated Kunai or Cruel Venom, Shadowstep or Decoy, Unseen or Spreading Venom.
+- **The Berserker grows too:** Leap or Skullsplitter, Red Mist or Come and Die, Rend or Shrug Off, Old Wounds or Grudge.
+- Fury shows its bonus above the health bar, and it never goes past +180%. Rampage starts to recharge when it ends.
 - **A new class: the Elementalist.** Pick two of five elements at the start. Your elemental hits leave a mark, and a different element makes it react: explode, freeze, jump, root or spread. It learns Elemental Wall or Absorb, Forked Bolt or Quick Change, Prime or Conduit, Third Element or Devotion.
 - **Enemies get wary.** The first backstab on an enemy still deals triple damage, but later ones on the same enemy deal double.
 - While you or an enemy stand in fog, that enemy can't notice you.

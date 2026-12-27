@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module shows what a class power is doing right now.
-    A blessed floor, the pain in an Aegis and the potion in the next bombs are listed here.
+    Fury, a blessed floor, the pain in an Aegis and the potion in the next bombs are listed here.
     Without it a player would have to remember these numbers.
 
 Description:
@@ -16,11 +16,14 @@ Description:
 from __future__ import annotations
 
 from aog.systems.constants import HOLY_GROUND_GUARD_PCT
-from aog.systems.crafts.constants import BREWS, HOLY_COLOR
+from aog.systems.crafts.constants import BREWS, FURY_CAP, HOLY_COLOR
+from aog.systems.crafts.fury import FuryRules
 from aog.systems.traits.guard_rules import GuardRules
 from aog.ui.hud_state import HudState
 from aog.ui.status_chip import StatusChip
 from aog.ui.theme.constants import BRASS_LIGHT
+
+FURY_COLOR = (255, 120, 80)
 
 
 class CraftChips:
@@ -30,6 +33,10 @@ class CraftChips:
         craft = player.craft
         if craft is None:
             return chips
+        fury = FuryRules.pct(hud.world, player, hud.rules.stats.derive(player))
+        if fury:
+            about = f"Your missing health makes you hit harder, up to +{FURY_CAP}%."
+            chips.append(StatusChip("flame", f"Fury: +{fury}% damage", 0, FURY_COLOR, about))
         for _, _, key, _ in craft.thrown:
             label = f"Hurled: {hud.rules.content.item(key).name}"
             about = "It lies on the floor. Walk over it to take it back."

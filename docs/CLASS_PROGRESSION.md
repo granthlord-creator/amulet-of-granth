@@ -1,6 +1,6 @@
 # Class progression
 
-How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar, the icons and the Warrior, the Rogue and the Elementalist up to level 20 are built. The other classes, and everything from level 25 on, are not.**
+How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar, the icons and the Warrior, the Rogue, the Berserker and the Elementalist up to level 20 are built. The other classes, and everything from level 25 on, are not.**
 
 What each class can do at level 1 is in [CLASS_DESIGN.md](CLASS_DESIGN.md). This file adds what comes after, plus two new classes: the Elementalist and the Ranger.
 
@@ -174,7 +174,7 @@ Damage is in power, like spells (Spark has 5, Firebolt 10). No class ability cos
 
 | Ability | Recharge | Numbers |
 |---|---|---|
-| Elemental Bolt | none | 3 power, 7 tiles |
+| Elemental Bolt | none | 2 power and 4 tiles at first. 5 tiles from level 5, 3 power and 6 tiles from level 10, 7 tiles from level 15 |
 | Elemental Burst | 6 | 5 power to everyone next to you |
 | Elemental Wall | 15 | 3 tiles wide, 5 turns. Each step into it: 4 power and a mark |
 | Absorb | 15 | Waits up to 5 turns. Gives a quarter of your max mana |
@@ -189,7 +189,7 @@ Damage is in power, like spells (Spark has 5, Firebolt 10). No class ability cos
 
 - **The Bolt switches after it marks, not after it reacts:** Fire (mark), Frost (freeze), Frost (mark), Fire (explosion). If it switched after every shot, the same element would always react and the other reaction would never happen.
 - **Absorb** takes arrows too, because no normal monster in the Crypts casts a spell at you.
-- **Test first:** the Bolt's power. It is free, ranged and ignores Defense, so the reactions should do the work.
+- **The Bolt grows with your level.** Kemal found 3 power and 7 tiles too safe and too strong early on.
 - **Weaknesses:** Frail, no blood or poison spells, and weak against enemies that resist its elements.
 - A reaction can't cause another reaction, and each enemy reacts at most once per turn.
 - After a freeze or root, an enemy is immune to both for 4 turns. Bosses are only slowed. An immune enemy is slowed for 2 turns instead.
@@ -232,6 +232,7 @@ Damage is in power, like spells (Spark has 5, Firebolt 10). No class ability cos
 - **Fury has one hard cap: +180% damage.** Rampage already gives that at 10% health, so the highest bonus stays the same as today.
 - A kill gives one free action, even if Carnage kills five enemies at once.
 - Rampage only starts to recharge when it ends.
+- **Decided while building:** Leap needs a free tile and can't pass walls, but it works without a target. Rend's bleeding ignores Defense, and a kill by it counts for Rampage. Shrug Off doesn't stop fire, bleeding or pushes. Come and Die doesn't reach bosses, because they ignore Blood Call. Grudge doesn't count bone piles.
 
 ## Paladin: this ground is mine
 

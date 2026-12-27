@@ -124,7 +124,7 @@ Elemental damage ignores Defense and isn't raised by step 4.
 | Boost | Multiplier |
 |---|---|
 | Damage bonuses | 1 + sum of: Blood Pact 40%, Heavy Hands perk 10% |
-| Fury (Berserker) | 1 + percent of health missing (at 60% missing: x1.6). Rampage counts it double |
+| Fury (Berserker) | 1 + percent of health missing (at 60% missing: x1.6). Rampage counts it double, Grudge adds half again, and the bonus stops at x2.8 |
 | Backstab (Rogue) | x3 on an unaware enemy, also with Kunai and arrows. Each backstab perk adds 1 more |
 | Holy (Paladin) | x1.25 against undead and cultists (x1.5 with Zealot) |
 | Opening blow (Warrior) | x1.5 on the first hit after Switch |
@@ -405,7 +405,7 @@ Each level gives +2 max health and one point. You choose where it goes: Strength
 | 35 | 34,476 |
 | 40 | 49,018 |
 
-At levels 5, 10, 15 and 20 a Warrior, Rogue or Elementalist also picks one of two talents, listed under [Classes and abilities](#13-classes-and-abilities). The game waits until you choose. Other classes have no talents yet.
+At levels 5, 10, 15 and 20 a Warrior, Rogue, Berserker or Elementalist also picks one of two talents, listed under [Classes and abilities](#13-classes-and-abilities). The game waits until you choose. Other classes have no talents yet.
 
 ### Perks
 
@@ -647,6 +647,13 @@ The closer to death, the harder the blows.
 - **Abilities:** Rampage, Blood Call
 - **Starts with:** Rusty Axe, Worn Jerkin
 
+| Level | Choose one |
+|---|---|
+| 5 | **Leap** or **Skullsplitter** |
+| 10 | **Red Mist:** every kill makes Rampage last 1 turn longer, up to 15 turns in total. **Come and Die:** enemies that answer Blood Call have half Defense as long as it lasts |
+| 15 | **Rend** or **Shrug Off** |
+| 20 | **Old Wounds:** Fury counts your lowest health from the last 10 turns. **Grudge:** Fury is 50% stronger while exactly one enemy is next to you |
+
 ### Paladin
 
 Holy warrior who makes a stand on blessed ground.
@@ -749,8 +756,12 @@ Humans recharge 20% faster, Kunai included.
 | Caltrops | Rogue, level 5 | 12 | Spikes on a 3x3 area up to 5 tiles away for 8 turns. Every enemy step onto them deals 50% damage |
 | Shadowstep | Rogue, level 15 | 10 | Appear behind an enemy up to 5 tiles away. This doesn't hide you |
 | Decoy | Rogue, level 15 | 20 | Put a dummy next to you. Enemies that are fighting you attack it for 4 turns, or 2 turns if it is a boss |
-| Rampage | Berserker | 30 | For 10 turns Fury counts double and every kill makes your next step or attack free, but you have 9 less Defense and can't read scrolls |
+| Rampage | Berserker | 30 | For 10 turns Fury counts double and every kill makes your next step or attack free, but you have 9 less Defense and can't read scrolls. It starts to recharge when it ends |
 | Blood Call | Berserker | 20 | Every enemy within 5 tiles must come and fight you up close for 4 turns |
+| Leap | Berserker, level 5 | 10 | Jump up to 4 tiles, even over enemies, and hit everyone next to where you land |
+| Skullsplitter | Berserker, level 5 | 10 | Hit an enemy next to you for 175% damage, ignoring Defense |
+| Rend | Berserker, level 15 | 12 | 50% damage, then the enemy bleeds for 25% of a normal hit each turn for 6 turns. It keeps the Fury you had when you struck |
+| Shrug Off | Berserker, level 15 | 20 | Lose stuns, slows, roots and poison, and ignore new ones for 3 turns |
 | Holy Ground | Paladin | 20 | Bless the 3x3 tiles around you for 8 turns. You take 25% less damage there, and enemies burn, the undead and cultists most of all |
 | Aegis | Paladin | 25 | A shield absorbs damage worth 30% of your health for 8 turns. When it ends, all the pain you took strikes the enemies next to you |
 | Throw | Monk | 6 | Choose an enemy next to you, then where it lands, up to 3 tiles away. If it lands on another enemy, both are hurt and lose a turn |
@@ -759,7 +770,7 @@ Humans recharge 20% faster, Kunai included.
 | Distill | Alchemist | 5 | Turn two other potions into a Potion of Healing |
 | Blood Curse | Blood Warlock | 3 | An enemy bleeds for 8 turns, and up to 3 cursed enemies share half of the damage you deal to one. When one dies, it pays back health you spent. Costs 5% health |
 | Blood Harvest | Blood Warlock | 8 | End all curses; each cursed enemy takes a hit plus all the health you owe. The more enemies are cursed, the harder it hits |
-| Elemental Bolt | Elementalist | none | 3 power up to 7 tiles away, ignores Defense. Switches to your other element each time it leaves a mark |
+| Elemental Bolt | Elementalist | none | 2 power up to 4 tiles away, ignores Defense. 5 tiles from level 5, 3 power and 6 tiles from level 10, 7 tiles from level 15. Switches to your other element each time it leaves a mark |
 | Elemental Burst | Elementalist | 6 | 5 power to every enemy next to you, plus an effect of the element |
 | Elemental Wall | Elementalist, level 5 | 15 | A wall 3 tiles wide, up to 5 tiles away, for 5 turns. Every enemy step into it deals 4 power and leaves a mark |
 | Absorb | Elementalist, level 5 | 15 | For 5 turns, the next enemy spell or arrow does nothing and gives a quarter of your maximum mana |
