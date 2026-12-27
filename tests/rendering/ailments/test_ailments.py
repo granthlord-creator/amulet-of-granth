@@ -18,7 +18,7 @@ from __future__ import annotations
 import pygame
 import pytest
 
-from aog.rendering.ailments import AilmentRenderer, Ailments, CoatRenderer
+from aog.rendering.ailments import AilmentRenderer, Ailments, CoatRenderer, WoundRenderer
 from aog.rendering.ailments.ailment_signs import AilmentSigns
 from aog.rendering.ailments.ailments import FIRE, ICE, SIGNS, STONE
 from aog.rendering.visual_tracker import VisualTracker
@@ -94,3 +94,16 @@ def test_every_sign_has_a_picture():
     assert set(SIGNS.values()) <= set(AilmentSigns.names)
     pictures = {pygame.image.tobytes(AilmentSigns.of(name), "RGBA") for name in AilmentSigns.names}
     assert len(pictures) == len(AilmentSigns.names)
+
+
+def test_blood_runs_on_the_body_and_never_in_the_air():
+    pygame.init()
+    white = pygame.Surface((32, 32), pygame.SRCALPHA)
+    pygame.draw.rect(white, (255, 255, 255, 255), (8, 8, 16, 20))
+    for clock in (0.0, 0.4, 1.1):
+        screen = pygame.Surface((32, 32))
+        WoundRenderer.cuts(screen, white, (0, 0), clock)
+        body = pygame.Rect(8, 8, 16, 20)
+        red = [(x, y) for x in range(32) for y in range(32) if screen.get_at((x, y))[0] > 90]
+        assert len(red) > 20
+        assert all(body.collidepoint(point) for point in red)

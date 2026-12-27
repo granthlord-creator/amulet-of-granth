@@ -157,8 +157,8 @@ class AmbientEmitter:
                 for _ in range(self._count(BODY_RATE / 3, dt)):
                     self._puff(cx, cy, BUBBLE, 9, 0.8, 2, 8)
             if Ailments.bleeding(entity):
-                for _ in range(self._count(BODY_RATE / 4, dt)):
-                    self._puff(cx, cy + 4, GORE, 8, 0.45, 2, 10)
+                for _ in range(self._count(BODY_RATE / 2, dt)):
+                    self._puff(cx, cy + 4, GORE, 9, 0.5, 3, 12)
             if status.buffs.get("frozen", 0) > 0:
                 for _ in range(self._count(BODY_RATE / 3, dt)):
                     self._puff(cx, cy - 6, SHARD, 12, 0.5, 2, 6)

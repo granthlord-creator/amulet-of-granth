@@ -69,3 +69,16 @@ def test_tomes_say_the_same_as_their_spell(kit):
     assert tomes
     for tome in tomes:
         assert tome.desc == kit.content.spells[tome.teaches].desc, tome.key
+
+
+def test_brace_shows_both_guards_whatever_is_in_hand(kit):
+    world = kit.open_field(kit.world(1))
+    brace = kit.rules.abilities.get("brace")
+    texts = [fact.text for fact in kit.rules.abilities.facts(world, world.player, brace)]
+    assert texts == [
+        "With a shield:",
+        "Damage taken: -40%",
+        "Without a shield:",
+        "Damage taken: -20% and can't be pushed or stunned.",
+        "Duration: 5 turns",
+    ]

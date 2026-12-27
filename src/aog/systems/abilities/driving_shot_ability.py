@@ -25,8 +25,8 @@ class DrivingShotAbility(BaseShotAbility):
     summary = "Throw an enemy back 3 tiles."
     cooldown = 10
     description = (
-        "Throws the enemy back 3 tiles. If it hits something, it loses a turn. Trolls, Ogres and "
-        "bosses are only slowed."
+        "Throws the enemy back 3 tiles. If it hits something, it loses a turn. Giant enemies "
+        "and bosses are slowed."
     )
     glyph = "DS"
     icon_color = (210, 120, 80)

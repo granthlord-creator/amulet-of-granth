@@ -22,8 +22,8 @@ SELF_BUFF_SPECS: tuple[SelfBuffSpec, ...] = (
         "rampage",
         "Rampage",
         "Double Fury, and kills give free moves.",
-        "Fury counts double, and every kill makes your next step or attack free. But you have "
-        "9 less Defense and can't read scrolls. It recharges once it ends.",
+        "The bonus damage from Fury is doubled, and every kill makes your next step or attack "
+        "free. But you have 9 less Defense and can't read scrolls. It recharges once it ends.",
         "rampage",
         "You go on a rampage!",
         "RA",

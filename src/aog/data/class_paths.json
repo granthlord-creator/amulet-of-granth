@@ -237,7 +237,7 @@
           "key": "shrug_off",
           "name": "Shrug Off",
           "ability": true,
-          "desc": "Throws off stuns, slows, roots and poison, and ignores new ones."
+          "desc": "Throws off stuns, slows, roots and poison, and ignores new ones for a duration."
         }
       ]
     },
@@ -367,7 +367,7 @@
           "key": "pinning_shot",
           "name": "Pinning Shot",
           "ability": true,
-          "desc": "Nails the enemy in place. It can still attack what it reaches."
+          "desc": "Pins an enemy in place."
         }
       ]
     },
@@ -411,7 +411,7 @@
           "key": "driving_shot",
           "name": "Driving Shot",
           "ability": true,
-          "desc": "Throws the enemy back 3 tiles. If it hits something, it loses a turn. Trolls, Ogres and bosses are only slowed."
+          "desc": "Throws the enemy back 3 tiles. If it hits something, it loses a turn. Giant enemies and bosses are slowed."
         }
       ]
     },

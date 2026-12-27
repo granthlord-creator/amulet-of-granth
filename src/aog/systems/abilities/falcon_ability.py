@@ -42,7 +42,7 @@ class FalconAbility(BaseTargetedAbility):
     display_name = "Falcon"
     summary = "Blind an enemy in sight."
     cooldown = 15
-    description = "The enemy can't shoot, cast or find you, but still hits you from the next tile."
+    description = "Your falcon blinds the enemy."
     glyph = "FA"
     icon_color = (190, 160, 120)
 

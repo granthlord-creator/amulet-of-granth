@@ -34,7 +34,9 @@ class ShrugOffAbility(BaseAbility):
     display_name = "Shrug Off"
     summary = "Lose slows, roots and poison."
     cooldown = 20
-    description = "Throws off stuns, slows, roots and poison, and ignores new ones."
+    description = (
+        "Throws off stuns, slows, roots and poison, and ignores new ones for a duration."
+    )
     glyph = "SO"
     icon_color = (240, 184, 144)
 

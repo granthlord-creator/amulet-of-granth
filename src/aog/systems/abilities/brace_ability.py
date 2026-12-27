@@ -29,6 +29,8 @@ from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.gear_profile import GearProfile
 
+SHIELDED, FIRM = "brace", "brace_firm"
+
 
 class BraceAbility(BaseAbility):
     key = "brace"
@@ -49,15 +51,19 @@ class BraceAbility(BaseAbility):
     def facts(
         self, world: World, player: Entity, forecast: DamageForecast
     ) -> tuple[Fact, ...]:
+        shielded, firm = GUARD_BUFFS[SHIELDED], GUARD_BUFFS[FIRM]
         buff = self.guard(self._content, player)
         return (
-            Fact("Damage taken", f"-{GUARD_BUFFS[buff]}%", HELP),
+            Fact("With a shield"),
+            Fact("Damage taken", f"-{shielded}%", HELP),
+            Fact("Without a shield"),
+            Fact("Damage taken", f"-{firm}% and can't be pushed or stunned.", HELP),
             FactText.duration(BUFFS[buff].turns),
         )
 
     @staticmethod
     def guard(content: ContentRegistry, player: Entity) -> str:
-        return "brace" if GearProfile.of(player, content).shield else "brace_firm"
+        return SHIELDED if GearProfile.of(player, content).shield else FIRM
 
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None

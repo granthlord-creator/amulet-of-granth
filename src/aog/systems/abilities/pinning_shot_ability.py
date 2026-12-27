@@ -28,9 +28,9 @@ from aog.systems.ranged.trick_shot import TrickShot
 class PinningShotAbility(BaseShotAbility):
     key = "pinning_shot"
     display_name = "Pinning Shot"
-    summary = "Nail an enemy in place."
+    summary = "Pin an enemy in place."
     cooldown = 12
-    description = "Nails the enemy in place. It can still attack what it reaches."
+    description = "Pins an enemy in place."
     glyph = "PS"
     icon_color = (200, 170, 110)
     trick = TrickShot(key)

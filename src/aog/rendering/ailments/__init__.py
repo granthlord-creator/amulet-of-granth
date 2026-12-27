@@ -18,5 +18,6 @@ from __future__ import annotations
 from aog.rendering.ailments.ailment_renderer import AilmentRenderer
 from aog.rendering.ailments.ailments import Ailments
 from aog.rendering.ailments.coat_renderer import CoatRenderer
+from aog.rendering.ailments.wound_renderer import WoundRenderer
 
-__all__ = ["AilmentRenderer", "Ailments", "CoatRenderer"]
+__all__ = ["AilmentRenderer", "Ailments", "CoatRenderer", "WoundRenderer"]

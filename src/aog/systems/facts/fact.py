@@ -23,9 +23,9 @@ HARM, HELP, PLAIN = "harm", "help", "plain"
 @dataclass(frozen=True, slots=True)
 class Fact:
     label: str
-    value: str
+    value: str = ""
     tone: str = PLAIN
 
     @property
     def text(self) -> str:
-        return f"{self.label}: {self.value}"
+        return f"{self.label}: {self.value}".rstrip()
