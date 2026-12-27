@@ -19,7 +19,7 @@ Description:
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 Span = tuple[int, int]
 
@@ -40,6 +40,8 @@ class TrinketTrait:
     kind: str
     mods: Mapping[str, int]
     text: str
+    difficult: bool = False
+    price: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -48,6 +50,7 @@ class LegendaryRolls:
     resistance: tuple[Span, ...]
     rolls: tuple[int, ...]
     resistance_share: float
+    flawed_pct: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -59,6 +62,8 @@ class TrinketCatalog:
     extras: Mapping[str, tuple[int, ...]]
     resistance: tuple[int, ...]
     legendary: LegendaryRolls
+    favoured: Mapping[str, Mapping[str, int]] = field(default_factory=dict)
+    opposed_pct: int = 0
 
     def traits_of(self, kind: str) -> tuple[TrinketTrait, ...]:
         return tuple(trait for trait in self.traits.values() if trait.kind == kind)

@@ -18,4 +18,9 @@ from __future__ import annotations
 SPRINGING = "springing"
 STEADY_AIM = "steady_aim"
 CRUSHED = "crushed"
+IMPATIENT = "impatient"
+NERVOUS = "nervous"
+TIPSY = "tipsy"
+SHOWY_LOSS_PCT = 20
+BOAST_SHARE = 4
 LOW_PART = 3

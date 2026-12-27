@@ -30,6 +30,7 @@ RESIST_COLORS: dict[str, Color] = {
     "storm": (232, 216, 104),
     "venom": (112, 200, 84),
 }
+OPPOSED_NAMES = {"fire": "Embers", "frost": "Winter", "venom": "Vipers", "storm": "Storms"}
 RANK_COLORS: dict[str, Color] = {AWAKENED: (168, 104, 224), LEGENDARY: (244, 196, 72)}
 
 
@@ -59,7 +60,12 @@ class TrinketForge:
                 fields[FIELDS.get(name, name)] = value
         if roll.rank == AWAKENED:
             trait = self.catalog.traits[roll.word]
-            fields |= {"mods": dict(trait.mods), "trait": trait.text}
+            fields |= {
+                "mods": dict(trait.mods),
+                "trait": trait.text,
+                "difficult": trait.difficult,
+                "price": trait.price,
+            }
         return ItemTemplate(
             key=key,
             name=self._name(roll, kind.name, resists),
@@ -74,6 +80,8 @@ class TrinketForge:
         )
 
     def _name(self, roll: TrinketKey, base: str, resists: dict[str, int]) -> str:
+        if roll.rank == MAGIC and min(resists.values()) < 0:
+            return f"{base} of {OPPOSED_NAMES[next(iter(resists))]}"
         if roll.rank == MAGIC:
             return f"{base} of {RESIST_NAMES[next(iter(resists))]} Resistance"
         if roll.rank == AWAKENED:

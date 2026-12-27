@@ -30,6 +30,7 @@ from aog.systems.targeting.target_preview import TargetPreview
 
 class VeinRipAbility(BaseTargetedAbility):
     key = "vein_rip"
+    magic = True
     display_name = "Vein Rip"
     summary = "Hit a cursed enemy and win back blood."
     cooldown = 8

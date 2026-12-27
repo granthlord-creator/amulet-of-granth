@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Every weapon fights its own way.** Daggers punish enemies that look away, swords answer a dodge or block with a free hit, maces break armour, warhammers push enemies into walls and each other. Bows and crossbows differ too.
+- **Enchanting to +3 makes that habit stronger.**
+- **New weapon: the Spear.** It strikes from a tile away and hits the enemy behind your target.
+- **Staves, wands and orbs.** A staff rewards standing still, a wand mixing spells, and an orb killing with magic. Elementalists and Blood Warlocks now start with their own.
+- **Monk fists change with what you wear on your hands.**
+- **38 new traits.** 17 belong to one kind of weapon, and 13 are difficult: clearly stronger, but with a price.
+- **More to find.** More Awakened items, rings with a strong resistance and a weakness, flawed Legendaries, and fewer outdated plain pieces.
+- **Scroll of Transfer,** from floor 5: destroy an Awakened item to move its trait onto a plain one.
+- The Repeating Crossbow holds 3 bolts and shoots faster, but has to be reloaded.
+- The Ashen Tome no longer drops.
 - **Charges can't be dodged any more.** From 2 or 3 tiles away an Orc Reaver runs into you at once, from any angle. Only a blocked way, or stopping it with a root or the like, helps.
 - **Goblin Shieldbearers charge too,** and guard their friends in between.
 - **Goblin Shamans throw Spirit Bolts** and keep their distance, also when they are alone.

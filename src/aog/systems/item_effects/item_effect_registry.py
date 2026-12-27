@@ -38,6 +38,7 @@ from aog.systems.item_effects.purity_effect import PurityEffect
 from aog.systems.item_effects.teleport_effect import TeleportEffect
 from aog.systems.item_effects.timed_buff_effect import TimedBuffEffect
 from aog.systems.item_effects.tome_effect import TomeEffect
+from aog.systems.item_effects.transfer_effect import TransferEffect
 from aog.systems.item_naming_system import ItemNamingSystem
 from aog.systems.spells.spell_learning import SpellLearning
 from aog.systems.stats_system import StatsSystem
@@ -60,6 +61,7 @@ class ItemEffectRegistry:
             "scroll_enchant_weapon": EnchantWeaponEffect(content, equipment, naming),
             "scroll_enchantment": ElementalEnchantEffect(content, naming),
             "scroll_enchant_armor": EnchantArmorEffect(content, naming),
+            "scroll_transfer": TransferEffect(content, naming),
             "scroll_fear": FearEffect(afflictions),
             "scroll_poison": PoisonCloudEffect(afflictions),
             "scroll_acquirement": AcquirementEffect(gifts, gear_rules),

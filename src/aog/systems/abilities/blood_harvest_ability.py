@@ -30,6 +30,7 @@ from aog.systems.stats_system import StatsSystem
 
 class BloodHarvestAbility(BaseAbility):
     key = "blood_harvest"
+    magic = True
     display_name = "Blood Harvest"
     summary = "End all curses in one burst of blood."
     cooldown = 8

@@ -126,6 +126,7 @@ Elemental damage ignores Defense and isn't raised by step 4.
 | Damage bonuses | 1 + sum of: Blood Pact 40%, Heavy Hands perk 10% |
 | Fury (Berserker) | 1 + percent of health missing (at 60% missing: x1.6). Rampage counts it double, Grudge adds half again, and the bonus stops at x2.8 |
 | Backstab (Rogue) | x3 on an unaware enemy, also with Kunai and arrows. Each backstab perk adds 1 more |
+| Weapon habit | See Weapon habits in section 16 |
 | Holy (Paladin) | x1.25 against undead and cultists (x1.5 with Zealot) |
 | Opening blow (Warrior) | x1.5 on the first hit after Switch |
 | Run-up (Minotaur) | x1.5 after 3 steps straight at the enemy |
@@ -135,7 +136,7 @@ Elemental damage ignores Defense and isn't raised by step 4.
 
 **Daggers and fists** use Dexterity instead of Strength: base = weapon x (200 + 3 x Dexterity) / 200, without the flat bonus.
 
-**Monk fists** replace the weapon when you hold no weapon and wear no body armour: weapon = 2, plus wraps and perks. They swing at 80% and give +2 Speed and +10% dodge.
+**Monk fists** replace the weapon when you hold no weapon and wear no body armour: weapon = 2, plus wraps and perks. They swing at 80% and give +2 Speed and +10% dodge. What you wear on your hands gives them a habit, see section 16.
 
 **Elemental damage** is the sum of gear with elemental damage, plus the element on each piece:
 
@@ -157,8 +158,8 @@ Elemental damage ignores Defense and isn't raised by step 4.
 | Monk | 3 | 10 Dex | 3 x 115% = 3 | 3 to 5 | 3 to 5 |
 | Ranger, one shot | 3 | 11 Dex | 3 x 133% = 3 | 3 to 5 | 3 to 5 |
 | Alchemist | 2 | 7 Dex | 2 x 110% = 2 | 2 to 4 | 2 to 4 |
-| Blood Warlock | 2 | 5 Dex | 2 x 107% = 2 | 2 to 4 | 2 to 4 |
-| Elementalist | 2 | 6 Dex | 2 x 109% = 2 | 2 to 4 | 2 to 4 |
+| Blood Warlock | 2 | 5 | (2 + 0) x 115% = 2 | 2 to 4 | 2 to 4 |
+| Elementalist | 2 | 4 | (2 + 0) x 112% = 2 | 2 to 4 | 2 to 4 |
 
 **Worked example.** A human Rogue backstabs a floor 1 skeleton (Defense 18, which blocks 26%). Base 3, roll 3 to 5, x3 = 9 to 15, and 74% of that = **7 to 11**. A crit adds 25%: 8 to 13. The skeleton has 18 health.
 
@@ -380,6 +381,7 @@ crit   = damage x 200%        (backstab: 125%)
 - A Ranger's shots deal 10% more for each tile past 3, up to 50%, and 40% less at an enemy next to them.
 - Shots can miss if the target walks out of the way.
 - Exploding ammo hits a 3x3 area for a fixed amount.
+- Each bow and crossbow has a habit, see section 16. A Repeating Crossbow holds 3 bolts. Then reloading takes a turn, and it also reloads after 2 turns without a shot.
 
 ## 11. Levels and perks
 
@@ -1157,7 +1159,7 @@ The last five never appear on floors 1 to 4.
 Tier 3 and two-school spells are meant for later branches. Until then they stay just above never.
 
 - **Fixed find:** Chronomancer's Hourglass on floor 8.
-- **Gear chance:** weapons, shields and armour follow the material table in section 16. Of the rest, 70% are rings, amulets, capes and belts. Ammunition and the Ashen Tome are weighted by rarity x (1 + the item's first floor).
+- **Gear chance:** weapons, shields and armour follow the material table in section 16. Of the rest, 70% are rings, amulets, capes and belts. Ammunition is weighted by rarity x (1 + the item's first floor). A plain piece below the floor's most common material is rolled again once.
 
 **Level styles:** more than half of all floors are mosaics of several regions: caves, chambers, pillar halls, ruins, cells, rings and small maze courts. The rest use a classic layout with 2 to 4 patches of other terrain. Extra links are dug only where a wall hides a long way round: up to 12 straight ones that save more than 20 steps, and up to 2 bent ones that save more than 34. Most floors have a second way to the stairs.
 
@@ -1227,13 +1229,13 @@ The Dungeon and the Crypts are made for T1 to T3. Anything better than a floor's
 | 13 | – | 86% | 14% |
 | 14 | – | 80% | 20% |
 
-- 65% of the gear you find has a material. The rest is rings, amulets, belts, capes, tomes for the off hand and ammunition.
+- 65% of the gear you find has a material. The rest is rings, amulets, belts, capes and ammunition.
 - Most of it is plain. The rest has a rank, see Ranked weapons and armour below.
 - Every class starts with T1 gear.
 
 ### Melee weapons (metal, damage)
 
-Axes swing wide: a normal attack also hits the enemies beside your target, for 30% damage with an Axe and 50% with a Greataxe. They must stand next to you as well. Swords are quicker against a single enemy.
+Enemies beside your target must stand next to you as well to be hit by an axe. Staff and Wand are in the next table.
 
 | Base | T1 | T2 | T3 | T4 | T5 | T6 | Swing |
 |---|---|---|---|---|---|---|---|
@@ -1241,9 +1243,58 @@ Axes swing wide: a normal attack also hits the enemies beside your target, for 3
 | Sword | 3 | 4 | 6 | 7 | 9 | 11 | 100% |
 | Axe | 3 | 4 | 6 | 7 | 9 | 11 | 105% |
 | Mace | 4 | 5 | 7 | 9 | 11 | 14 | 120% |
+| Spear | 3 | 4 | 6 | 7 | 9 | 11 | 110% |
 | Greatsword | 6 | 8 | 11 | 14 | 18 | 22 | 150%, two-handed |
 | Greataxe | 6 | 8 | 11 | 14 | 18 | 22 | 165%, two-handed |
 | Warhammer | 7 | 10 | 14 | 18 | 22 | 28 | 170%, two-handed |
+
+### Staves, wands and orbs (wood)
+
+| Base | Damage T1-T6 | Swing | Spell power T1-T6 | Hands |
+|---|---|---|---|---|
+| Staff | 2, 3, 4, 5, 7, 8 | 110% | +5/10/18/26/34/45% | Two |
+| Wand | 2, 3, 4, 5, 6, 7 | 100% | +3/5/9/13/17/22% | One |
+| Orb | – | – | +3/5/9/13/17/22% | Off hand |
+
+Each enchantment on one of them also gives 2% spell power. An orb gives no Defense.
+
+### Weapon habits
+
+Every weapon does something of its own, even a Rusty one. Enchanted to +3 it does it better.
+
+| Base | Habit | At +3 |
+|---|---|---|
+| Dagger | 50% more damage to enemies that haven't noticed you | 75% more damage to enemies that haven't noticed you |
+| Sword | After you dodge or block, your next hit takes no time | After you dodge or block, your next hit takes no time and crits 15% more often |
+| Axe | Also hits enemies beside your target for 30% damage | Also hits enemies beside your target for 45% damage |
+| Mace | Each hit breaks 15% of the enemy's Defense, up to 60%, until 2 turns pass without one | Each hit breaks 25% of the enemy's Defense, up to 75%, until 2 turns pass without one |
+| Spear | Reaches enemies a tile away. The enemy behind your target takes 60% damage | Reaches enemies a tile away. The enemy behind your target takes full damage |
+| Greatsword | An enemy that steps next to you takes 25% of a hit | An enemy that steps next to you takes 40% of a hit |
+| Greataxe | Also hits enemies beside your target for 50% damage. Damage left over from a kill hits one more | Also hits enemies beside your target for 50% damage. Damage left over from a kill can carry on twice |
+| Warhammer | Pushes the enemy back a tile. Hitting a wall or another enemy deals 15% more, to both | Pushes the enemy back 2 tiles. Hitting a wall or another enemy deals 25% more, to both |
+| Shortbow | Your first step after a shot takes half the time | Your first two steps after a shot take half the time |
+| Hunting Bow | The effects of special arrows are 50% stronger | The effects of special arrows are 75% stronger |
+| Longbow | 50% more damage to unhurt enemies | 75% more damage to unhurt enemies |
+| Repeating Crossbow | Holds 3 bolts. Reloading takes a turn, and happens by itself after 2 turns without a shot | Holds 4 bolts. Reloading takes a turn, and happens by itself after 2 turns without a shot |
+| Light Crossbow | Pushes an enemy next to you back 2 tiles | Pushes an enemy next to you back 3 tiles |
+| Heavy Crossbow | Goes through every enemy in the line, 20% weaker each time | Goes through every enemy in the line, 10% weaker each time |
+| Staff | After a turn without moving or casting, your next magic is 30% stronger | After a turn without moving or casting, your next magic is 45% stronger |
+| Wand | A spell costs 30% less if the one before it was a different spell | A spell costs 45% less if the one before it was a different spell |
+| Orb | A spell that kills gives back half of its cost | A spell that kills gives back three quarters of its cost |
+| Wraps | Fists: after two hits in a row on the same enemy, your next step is free | – |
+| Gloves | Fists: 40% more damage to stunned, frozen or rooted enemies | – |
+| Gauntlets | Fists: 60% more damage, but a hit takes 110% of the time | – |
+
+- Habits work with normal attacks and shots only. Abilities keep their own rules, and your Echo has no habits.
+- With two weapons, only the stronger one uses its habit. Traits work on both.
+- If a trait changes the same habit, the better number counts. They never add up.
+- The free sword hit comes once per turn at most, and the Greatsword stops one enemy per turn. It does nothing when you are the one who steps closer.
+- Trolls, Ogres and bosses can't be pushed. They are slowed instead.
+- With a Spear, walking straight at an enemy two tiles away strikes instead of stepping.
+- A Rogue's backstab with a dagger deals x3.5 instead of x3.
+- A Ranger's penalty for close shots doesn't count with a Light Crossbow.
+- "Magic" means spells and the abilities that grow with Intelligence, such as Bomb, Elemental Bolt and Blood Curse. "Cost" means mana, or health for a Blood Warlock.
+- The rows for Wraps, Gloves and Gauntlets count for bare Monk fists only.
 
 ### Shields (metal, Defense)
 
@@ -1275,10 +1326,6 @@ Warriors and Paladins add their class bonus to the block chance.
 
 Robes, cowls, wraps and sandals are cloth. Jerkins, hoods, gloves and boots are leather. The rest is metal. Each heavy piece costs 8 Stealth.
 
-### Ashen Tome
-
-An off-hand item from floor 4: +2 elemental damage and +3 Intelligence. It stays until Orbs exist.
-
 ### Ranked weapons and armour
 
 A ranked piece keeps everything its plain version has. Starting gear is always plain.
@@ -1286,8 +1333,8 @@ A ranked piece keeps everything its plain version has. Starting gear is always p
 | Rank | Colour | What it adds | Weapons, Dungeon | Weapons, Crypts | Armour and shields, Dungeon | Armour and shields, Crypts |
 |---|---|---|---|---|---|---|
 | Plain | White | – | 88% | 82% | 70% | 62% |
-| Magic | Blue | 1 resistance | – | – | 20% | 24% |
-| Awakened | Purple | 1 trait | 11.7% | 17.4% | 9.7% | 13.4% |
+| Magic | Blue | 1 resistance | – | – | 14% | 17% |
+| Awakened | Purple | 1 trait | 11.7% | 17.4% | 15.7% | 20.4% |
 | Legendary | Gold | 4 random stats (5 from T5) and a random name | 0.3% | 0.6% | 0.3% | 0.6% |
 
 The sizes are those of rings and belts, in the table further down. A Legendary weapon never gives Defense.
@@ -1299,7 +1346,7 @@ The sizes are those of rings and belts, in the table further down. A Legendary w
 | Merciless | Melee weapon | +40% damage to enemies below a third of their health |
 | Hungry | Melee weapon | Each kill heals 5% of your maximum health |
 | Silent | Dagger, bow | Killing an enemy that hasn't noticed you hides you for 3 turns |
-| Piercing | Bow, crossbow | Shots also hit the enemy behind the first |
+| Piercing | Bow, Light and Repeating Crossbow | Shots also hit the enemy behind the first |
 | Returning | Bow, crossbow | Every shot that isn't burned up can be picked up again |
 | Steady | Bow, crossbow | +30% damage if you didn't move last turn |
 | Answering | Shield | A melee attacker you block loses its next turn |
@@ -1317,6 +1364,50 @@ The sizes are those of rings and belts, in the table further down. A Legendary w
 | Springing | Boots | Your first step after a kill is free |
 | Sure-footed | Boots | You can't be pushed, rooted or slowed by the ground |
 | Soft | Boots | Monsters that can see you grow suspicious half as fast |
+| Twisting | Dagger | Hitting an enemy that hasn't noticed you also makes it bleed for 4 turns |
+| Dueling | Sword | The free hit after a dodge or block deals 40% more |
+| Sweeping | Axe | Enemies beside your target take 60% damage |
+| Tolling | Mace | An enemy whose Defense you break completely loses a turn, once |
+| Vaulting | Spear | After you hit from a tile away, your next step is free |
+| Patient | Greatsword | An enemy that steps next to you takes 50% of a hit, but your own attacks deal 15% less |
+| Reaping | Greataxe | Damage left over from a kill is doubled |
+| Toppling | Warhammer | An enemy pushed into another makes both lose a turn |
+| Fleeting | Shortbow | Once every 3 turns, your first step after a shot is free |
+| Thorough | Hunting Bow | You find special arrows again twice as often |
+| Keen-eyed | Longbow | The bonus against unhurt enemies counts above three quarters of their health |
+| Talkative | Repeating Crossbow | Holds 5 bolts. Reloading takes a turn, and happens by itself after 2 turns without a shot |
+| Rude | Light Crossbow | Pushes an enemy next to you back 3 tiles. If something is in the way, it loses a turn |
+| Spiteful | Heavy Crossbow | Bolts go through every enemy in the line, and each one takes 15% more than the one before |
+| Unmoving | Staff | The bonus for standing still grows by 15% each turn, up to 60% |
+| Fickle | Wand | A different spell costs 60% less, but the same spell twice in a row costs 50% more |
+| Kindled | Orb | After your spell hurts an enemy, your next weapon hit on it deals 40% more |
+| Resonant | Staff, wand, orb | Every third spell costs half, and a quarter on a staff |
+| Restless | Staff, wand, orb | Killing with a spell shortens your other waiting times by 2 turns |
+| Ringing | Gauntlets | After you block, your next hit deals 40% more |
+| Tipsy | Gloves, Wraps | After a potion, +25% damage for 5 turns |
+
+**Which trait:** 1 in 4 Awakened items is difficult. 1 in 4 Awakened weapons has the trait of its own base, such as Twisting on a Dagger. The rest share the common traits. Elements come twice as often on Daggers and Swords, Eager and Merciless on Greatswords, Greataxes and Warhammers, and Hungry on Axes. Staves, wands, orbs and shields count the same way.
+
+**Difficult traits** are stronger than others and have a price. You can always take the item off.
+
+| Trait | Found on | Good | Price |
+|---|---|---|---|
+| Boastful | Melee weapon | +25% damage | Each kill is heard across half the floor |
+| Jealous | Melee weapon, bow, crossbow | +40% damage | Only while nothing else you wear is Awakened |
+| Impatient | Melee weapon | Swings 20% faster | Waiting a turn halves your next hit |
+| Fussy | Staff, wand, orb | Spells of one random school, fixed for the item, are 25% stronger | All other spells are 25% weaker |
+| Clingy | Shield | Blocks 20% more often | You can't step away from an enemy next to you |
+| Heavy-hearted | Chainmail, plate | 50% more Defense | It weighs on you: -2 Speed |
+| Thin-skinned | Robe, Jerkin | +15% dodge | You take 20% more damage from hits |
+| Proud | Helmet | +12% crit chance | Potions heal you half as much |
+| Showy | Everything worn on the hands | Your crits deal 50% more | Your normal hits deal 20% less |
+| Nervous | Boots | +2 Speed while an enemy sees you | Monsters notice you sooner: -10 Stealth |
+| Reckless | Ring | +20% damage | You take 15% more damage |
+| Dramatic | Cape | +15 Stealth | When one enemy notices you, everyone within 8 tiles does |
+| Greedy | Belt | Potions are 50% stronger | 1 in 4 uses up a second one |
+| Grudging | Amulet | +30% maximum health | You can't rest |
+
+Half of all Magic items in the Crypts carry frost resistance.
 
 ### Rings, amulets, capes and belts
 
@@ -1324,8 +1415,8 @@ They are never plain and have no fixed names. Each one rolls a rank, and its tie
 
 | Rank | Colour | What it gives | Dungeon | Crypts |
 |---|---|---|---|---|
-| Magic | Blue | 1 resistance and 1 stat | 76% | 71% |
-| Awakened | Purple | 1 trait and 1 stat | 23% | 27% |
+| Magic | Blue | 1 resistance and 1 stat | 60% | 56% |
+| Awakened | Purple | 1 trait and 1 stat | 39% | 42% |
 | Legendary | Gold | 4 random stats (5 from T5) and a random name | 1% | 2% |
 
 | Slot | Share of all gear | Possible stats |
@@ -1349,7 +1440,6 @@ They are never plain and have no fixed names. Each one rolls a rank, and its tie
 
 | Trait | Slot | Effect |
 |---|---|---|
-| Reckless | Ring | Deal 20% more damage, take 15% more |
 | Crowded | Ring | +8% damage for each enemy next to you |
 | Lonely | Ring | 15% less damage taken while only one enemy is in sight |
 | Vengeful | Ring | After you take a hit, your next blow or shot deals 30% more |
@@ -1365,6 +1455,13 @@ They are never plain and have no fixed names. Each one rolls a rank, and its tie
 | Cleansing | Belt | Every potion also cures poison and bleeding |
 | Fortifying | Belt | Drinking a potion shields you for 10% of your max health, for 10 turns |
 | Braced | Belt | After you wait a turn, the next melee hit deals 30% less |
+| Festering | Ring | +20% damage to poisoned or bleeding enemies |
+| Brittle | Ring | +25% crit chance against slowed or frozen enemies |
+| Smouldering | Cape | Burning enemies hit you 20% weaker |
+| Studious | Amulet | After a weapon hit, your next spell costs 30% less |
+
+- **Opposed rings:** 1 in 3 Magic rings has twice the resistance to one element and a weakness of half that size to its opposite. Embers (fire) stands against Winter (frost), and Vipers (venom) against Storms (lightning).
+- **Flawed Legendaries:** 1 in 3 Legendary items of any kind has one more good stat, and one bad one: a weakness or a lower attribute.
 
 Wearing the same trait twice does nothing extra. The old named pieces no longer drop and return later as uniques. The Chronomancer's Hourglass on floor 8 (+2 Int, +2 Sand) is the first of them.
 
@@ -1377,7 +1474,7 @@ All need two hands. No material makes a shot quicker than 100%.
 | Shortbow | 3 | 4 | 5 | 6 | 9 | 10 | 100% | 6 | – |
 | Hunting Bow | 4 | 5 | 8 | 9 | 11 | 14 | 115% | 7 | – |
 | Longbow | 6 | 9 | 13 | 16 | 19 | 25 | 160% | 8 | – |
-| Repeating Crossbow | 4 | 5 | 8 | 9 | 11 | 14 | 130% | 6 | 10% |
+| Repeating Crossbow | 4 | 5 | 8 | 9 | 11 | 14 | 100%, then a turn to reload | 6 | 10% |
 | Light Crossbow | 5 | 6 | 9 | 11 | 14 | 18 | 165% | 7 | 25% |
 | Heavy Crossbow | 8 | 10 | 14 | 18 | 23 | 28 | 210% | 8 | 40% |
 
@@ -1409,12 +1506,13 @@ For drain, the number is the percent of damage healed. For frost, it is the chan
 
 | Item | From floor | Rarity weight | Effect |
 |---|---|---|---|
-| Scroll of Enchant Weapon | 1 | 4 | Your main weapon gains +1 damage (up to +5, or +7 for T4). |
+| Scroll of Enchant Weapon | 1 | 4 | Your main weapon gains +1 damage (up to +5, or +7 for T4). At +3 its habit gets better. With an orb in your other hand, you choose which of the two gets it. |
 | Scroll of Enchant Armor | 1 | 4 | Your body armor gains +3 Defense (at most 5 times). |
 | Scroll of Enchantment | 2 | 1 | Awakens a plain melee weapon with a random element: Fire, Frost, Venom or Storm. It isn't used up without one. |
 | Scroll of Fear | 1 | 4 | Every enemy you can see runs from you for 6 turns. Bosses and Unshaken Champions recover in half the time. |
 | Scroll of Poison | 1 | 5 | Poisons every enemy within 2 tiles for 6 turns: 2 damage a turn, +1 for every 4 floors. The undead resist it. |
 | Scroll of Acquirement | – | – | One in the Dungeon and one in the Crypts, on a random floor. Offers an Awakened weapon, an Awakened piece of armour or shield, and an Awakened trinket, and you keep one. Always recognised, never misread. |
+| Scroll of Transfer | 5 | 1 | Destroys an Awakened weapon, shield or piece of armour and moves its trait onto a plain one that could have had it. Worn items can be chosen too. Always recognised. |
 | Scroll of Noise | 1 | 7 | A deafening shriek. Every monster on the floor comes looking for you. |
 | Scroll of Fog | 1 | 7 | Thick fog fills the 3x3 area around you for 12 turns. Nothing sees in or out. |
 | Scroll of Identify | 1 | 12 | Choose an unknown scroll or potion in your bag and learn what it is. |

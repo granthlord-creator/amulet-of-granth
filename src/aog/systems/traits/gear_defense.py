@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.content.gear_rank_catalog import GearRankCatalog
 from aog.content.item_template import ItemTemplate
 from aog.systems.constants import ENCHANT_DEFENSE, LIGHT_DEFENSE_MAX
 
@@ -25,7 +26,7 @@ LIGHT = frozenset({"belt", "cape"})
 class GearDefense:
     @staticmethod
     def of(item: ItemTemplate, plus: int) -> int:
-        if item.kind in JEWELRY:
+        if item.kind in JEWELRY or GearRankCatalog.is_magic(item):
             return 0
         if item.kind in LIGHT:
             return min(LIGHT_DEFENSE_MAX, item.defense + plus)

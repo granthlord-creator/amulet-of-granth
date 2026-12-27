@@ -18,6 +18,7 @@ from __future__ import annotations
 import random
 from collections import Counter
 
+from aog.content.gear_rank_catalog import ARMOUR, GearRankCatalog
 from aog.core.item_key import ItemKey
 
 GROWING = ("attack", "ranged_attack", "defense", "spell_power", "fists", "mana")
@@ -25,7 +26,7 @@ GROWING = ("attack", "ranged_attack", "defense", "spell_power", "fists", "mana")
 
 def test_every_base_exists_in_every_tier_and_grows(kit):
     catalog = kit.content.gear
-    assert len(catalog.bases) == 29
+    assert len(catalog.bases) == 33
     for base in catalog.bases:
         ladder = [kit.content.item(catalog.keys[base.key, tier][0]) for tier in range(1, 7)]
         assert len(catalog.keys[base.key, 6]) == 3
@@ -61,15 +62,16 @@ def test_ranks_and_elements_follow_their_odds(kit):
     loot, rng = kit.rules.loot.factory, random.Random(5)
     keys = [loot.random_gear(8, rng) for _ in range(20000)]
     forged = [key for key in keys if kit.content.item(key).tier and kit.content.item(key).base]
-    armour = [key for key in forged if kit.content.item(key).kind != "weapon"]
+    side = GearRankCatalog.side
+    armour = [key for key in forged if side(kit.content.item(key)) == ARMOUR]
     ranks = Counter(kit.content.item(key).rank for key in armour)
-    assert abs(ranks["magic"] / len(armour) - 0.20) < 0.02
-    assert abs(ranks["awakened"] / len(armour) - 0.097) < 0.015
+    assert abs(ranks["magic"] / len(armour) - 0.14) < 0.02
+    assert abs(ranks["awakened"] / len(armour) - 0.157) < 0.02
     assert ranks["legendary"] / len(armour) < 0.008
     weapons = [key for key in forged if key not in armour]
     assert not any(kit.content.item(key).rank == "magic" for key in weapons)
     melee = [key for key in weapons if not kit.content.item(key).launcher]
-    assert 0.04 < sum(bool(ItemKey.parse(key).element) for key in melee) / len(melee) < 0.09
+    assert 0.02 < sum(bool(ItemKey.parse(key).element) for key in melee) / len(melee) < 0.06
     assert not any(ItemKey.parse(key).element for key in armour)
 
 

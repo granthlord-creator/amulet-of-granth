@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
+from aog.content.gear_rank_catalog import GearRankCatalog
 from aog.content.monster_template import MonsterTemplate
 from aog.core.item_key import ItemKey
 from aog.ecs.base_system import BaseSystem
@@ -31,6 +32,7 @@ from aog.systems.constants import (
     BLEED_PCT,
     BUFF_BONUSES,
     DRUM_HASTE_PCT,
+    ENCHANT_SPELL_POWER,
     FINESSE_STYLES,
     FIRE_ELEMENTAL_BONUS,
     HASTE_SPEED,
@@ -51,6 +53,8 @@ from aog.systems.damage_scaling import DamageScaling
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.gear_traits.armour_traits import ArmourTraits
+from aog.systems.habits.constants import BATTERED, BROKEN_STAMP, FIST_WEIGHT_TIME
+from aog.systems.habits.focus_habit import FocusHabit
 from aog.systems.traits.gear_defense import GearDefense
 from aog.systems.traits.gear_profile import GearProfile
 from aog.systems.traits.modifier_system import ModifierSystem
@@ -83,6 +87,8 @@ class StatsSystem(BaseSystem):
             block += item.block
             crit += item.crit
             spell_power += item.spell_power
+            if GearRankCatalog.is_magic(item):
+                spell_power += ENCHANT_SPELL_POWER * parsed.plus
             fists += item.fists + (parsed.plus if item.fists else 0)
             mana += item.mana
             thorns += item.thorns
@@ -125,6 +131,10 @@ class StatsSystem(BaseSystem):
         )
         if traits.martial:
             weapon, attack_time = traits.martial_weapon() + fists, traits.martial_attack_time()
+            if mods.has(mk.FIST_WEIGHT):
+                attack_time = FIST_WEIGHT_TIME
+        elif mods.has(mk.IMPATIENT):
+            attack_time = attack_time * (100 - mods.get(mk.IMPATIENT)) // 100
         if "might" in buffs:
             weapon += MIGHT_DAMAGE
         strength, vit, dex, intel = (max(0, stats.get(s, 0)) for s in ("str", "vit", "dex", "int"))
@@ -133,6 +143,8 @@ class StatsSystem(BaseSystem):
             phys = DamageScaling.finesse(weapon, dex)
         else:
             phys = traits.two_hand_damage(DamageScaling.melee(weapon, strength))
+        if traits.martial:
+            phys = phys * (100 + mods.get(mk.FIST_WEIGHT)) // 100
         phys = traits.weak_arm(phys)
         hp_per_level = self._content.progression.hp_per_level
         base_hp = BASE_HP + traits.health_from(vit) + hp_per_level * (player.progression.level - 1)
@@ -197,11 +209,12 @@ class StatsSystem(BaseSystem):
     def ability_pct(self, player: Entity) -> int:
         assert player.progression is not None
         stats = self.derive(player)
-        return DamageScaling.ability_pct(
+        whole = DamageScaling.ability_pct(
             stats.intelligence,
             player.progression.level,
             stats.mods.get(mk.ELEMENTAL_PCT) + stats.spell_power,
         )
+        return whole * (100 + FocusHabit.pct(player, stats.mods)) // 100
 
     def defense(self, entity: Entity) -> int:
         if entity.is_player:
@@ -209,7 +222,10 @@ class StatsSystem(BaseSystem):
         buffs, defense = entity.status.buffs, entity.combat.base_defense
         if "melted" in buffs:
             return 0
-        return defense * SUNDER_DEFENSE_PCT // 100 if SUNDERED in buffs else defense
+        if SUNDERED in buffs:
+            defense = defense * SUNDER_DEFENSE_PCT // 100
+        broken = entity.status.stamps.get(BROKEN_STAMP, 0) if BATTERED in buffs else 0
+        return defense * (100 - broken) // 100
 
     def speed(self, entity: Entity) -> int:
         if entity.is_player:

@@ -68,7 +68,7 @@ def test_every_base_can_be_awakened_with_its_own_traits(kit):
         for rank in (AWAKENED, LEGENDARY):
             assert kit.content.has_item(rolls.of_rank(item, rank, rng))
     names = {t.key for t in catalog.traits_of(kit.content.item("silk_robe"))}
-    assert names == {"thorned", "stubborn"}
+    assert names == {"thorned", "stubborn", "thin_skinned"}
     assert "silent" in {t.key for t in catalog.traits_of(kit.content.item("yew_longbow"))}
     assert "silent" not in {t.key for t in catalog.traits_of(kit.content.item("steel_sword"))}
 
@@ -78,8 +78,9 @@ def test_legendary_weapons_never_give_defense(kit):
     sword = kit.content.item("elven_sword")
     for _ in range(200):
         key = TrinketKey.parse(rolls.of_rank(sword, LEGENDARY, rng))
+        flawed = any(value < 0 for _, value in key.rolls)
         names = [name for name, _ in key.rolls]
-        assert len(names) == len(set(names)) == 5
+        assert len(names) == len(set(names)) == (7 if flawed else 5)
         assert not {"defense", "spd", "sand"} & set(names)
 
 

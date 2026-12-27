@@ -33,6 +33,7 @@ from aog.systems.crafts.pressure_rules import PressureRules
 from aog.systems.echo.echo_system import EchoSystem
 from aog.systems.echo.foe_picker import FoePicker
 from aog.systems.fov_system import FovSystem
+from aog.systems.habits.ward_off import WardOff
 from aog.systems.pastime_system import PastimeSystem
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.stats_system import StatsSystem
@@ -58,6 +59,7 @@ class TimeSystem:
         retribution: HolyRetribution,
         court: CourtSystem,
         traps: FloorTraps,
+        ward: WardOff,
     ) -> None:
         self._stats = stats
         self._status = status
@@ -71,6 +73,7 @@ class TimeSystem:
         self._retribution = retribution
         self._court = court
         self._traps = traps
+        self._ward = ward
 
     def advance(self, world: World, cost: int, events: list[BaseEvent]) -> None:
         player = world.player
@@ -153,6 +156,7 @@ class TimeSystem:
             else:
                 self._ai.act(world, monster, events)
             self._traps.crossed(world, monster, start, events)
+            self._ward.stepped(world, monster, start, events)
 
     @staticmethod
     def _check_victory(world: World, events: list[BaseEvent]) -> None:

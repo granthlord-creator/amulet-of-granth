@@ -5,8 +5,8 @@
       "crypts": {"plain": 82, "awakened": 17.4, "legendary": 0.6}
     },
     "armour": {
-      "dungeon": {"plain": 70, "magic": 20, "awakened": 9.7, "legendary": 0.3},
-      "crypts": {"plain": 62, "magic": 24, "awakened": 13.4, "legendary": 0.6}
+      "dungeon": {"plain": 70, "magic": 14, "awakened": 15.7, "legendary": 0.3},
+      "crypts": {"plain": 62, "magic": 17, "awakened": 20.4, "legendary": 0.6}
     }
   },
   "champion_magic": 65,
@@ -15,15 +15,15 @@
     "armour": ["str", "dex", "int", "vit", "health", "mana", "crit", "stealth", "defense"]
   },
   "traits": [
-    {"key": "fiery", "name": "Fiery", "on": ["melee"], "element": "fire"},
-    {"key": "frozen", "name": "Frozen", "on": ["melee"], "element": "frost"},
-    {"key": "venomous", "name": "Venomous", "on": ["melee"], "element": "venom"},
-    {"key": "stormy", "name": "Stormy", "on": ["melee"], "element": "storm"},
-    {"key": "eager", "name": "Eager", "on": ["melee"], "mods": {"eager": 40}, "text": "+40% damage to enemies at full health"},
-    {"key": "merciless", "name": "Merciless", "on": ["melee"], "mods": {"merciless": 40}, "text": "+40% damage to enemies below a third of their health"},
-    {"key": "hungry", "name": "Hungry", "on": ["melee"], "mods": {"hungry": 5}, "text": "Each kill heals 5% of your maximum health"},
+    {"key": "fiery", "name": "Fiery", "on": ["melee"], "likes": ["dagger", "sword"], "element": "fire"},
+    {"key": "frozen", "name": "Frozen", "on": ["melee"], "likes": ["dagger", "sword"], "element": "frost"},
+    {"key": "venomous", "name": "Venomous", "on": ["melee"], "likes": ["dagger", "sword"], "element": "venom"},
+    {"key": "stormy", "name": "Stormy", "on": ["melee"], "likes": ["dagger", "sword"], "element": "storm"},
+    {"key": "eager", "name": "Eager", "on": ["melee"], "likes": ["greatsword", "greataxe", "warhammer"], "mods": {"eager": 40}, "text": "+40% damage to enemies at full health"},
+    {"key": "merciless", "name": "Merciless", "on": ["melee"], "likes": ["greatsword", "greataxe", "warhammer"], "mods": {"merciless": 40}, "text": "+40% damage to enemies below a third of their health"},
+    {"key": "hungry", "name": "Hungry", "on": ["melee"], "likes": ["axe"], "mods": {"hungry": 5}, "text": "Each kill heals 5% of your maximum health"},
     {"key": "silent", "name": "Silent", "on": ["dagger", "bow"], "mods": {"silent": 3}, "text": "Killing an enemy that hasn't noticed you hides you for 3 turns"},
-    {"key": "piercing", "name": "Piercing", "on": ["launcher"], "mods": {"piercing": 2}, "text": "Shots also hit the enemy behind the first"},
+    {"key": "piercing", "name": "Piercing", "on": ["launcher"], "not_on": ["heavy_crossbow"], "mods": {"piercing": 2}, "text": "Shots also hit the enemy behind the first"},
     {"key": "returning", "name": "Returning", "on": ["launcher"], "mods": {"returning": 1}, "text": "Every shot that isn't burned up can be picked up again"},
     {"key": "steady", "name": "Steady", "on": ["launcher"], "mods": {"steady": 30}, "text": "+30% damage if you didn't move last turn"},
     {"key": "answering", "name": "Answering", "on": ["shield"], "mods": {"answering": 1}, "text": "A melee attacker you block loses its next turn"},
@@ -40,6 +40,37 @@
     {"key": "flurrying", "name": "Flurrying", "on": ["gloves"], "mods": {"flurrying": 4}, "text": "Every fourth melee hit lands twice"},
     {"key": "springing", "name": "Springing", "on": ["boots"], "mods": {"springing": 1}, "text": "Your first step after a kill is free"},
     {"key": "sure_footed", "name": "Sure-footed", "on": ["boots"], "mods": {"sure_footed": 1}, "text": "You can't be pushed, rooted or slowed by the ground"},
-    {"key": "soft", "name": "Soft", "on": ["boots"], "mods": {"soft": 50}, "text": "Monsters that can see you grow suspicious half as fast"}
+    {"key": "soft", "name": "Soft", "on": ["boots"], "mods": {"soft": 50}, "text": "Monsters that can see you grow suspicious half as fast"},
+    {"key": "twisting", "name": "Twisting", "bases": ["dagger"], "mods": {"twisting": 1}, "text": "Hitting an enemy that hasn't noticed you also makes it bleed for 4 turns"},
+    {"key": "dueling", "name": "Dueling", "bases": ["sword"], "habit": {"dueling": 40}, "text": "The free hit after a dodge or block deals 40% more"},
+    {"key": "sweeping", "name": "Sweeping", "bases": ["axe"], "habit": {"wide_swing": 60}, "text": "Enemies beside your target take 60% damage"},
+    {"key": "tolling", "name": "Tolling", "bases": ["mace"], "habit": {"tolling": 1}, "text": "An enemy whose Defense you break completely loses a turn, once"},
+    {"key": "vaulting", "name": "Vaulting", "bases": ["spear"], "habit": {"vaulting": 1}, "text": "After you hit from a tile away, your next step is free"},
+    {"key": "patient", "name": "Patient", "bases": ["greatsword"], "habit": {"ward_off": 50, "patient": 15}, "text": "An enemy that steps next to you takes 50% of a hit, but your own attacks deal 15% less"},
+    {"key": "reaping", "name": "Reaping", "bases": ["greataxe"], "habit": {"reaping": 100}, "text": "Damage left over from a kill is doubled"},
+    {"key": "toppling", "name": "Toppling", "bases": ["warhammer"], "habit": {"toppling": 1}, "text": "An enemy pushed into another makes both lose a turn"},
+    {"key": "fleeting", "name": "Fleeting", "bases": ["shortbow"], "habit": {"fleeting": 1}, "text": "Once every 3 turns, your first step after a shot is free"},
+    {"key": "thorough", "name": "Thorough", "bases": ["hunting_bow"], "habit": {"thorough": 1}, "text": "You find special arrows again twice as often"},
+    {"key": "keen_eyed", "name": "Keen-eyed", "bases": ["longbow"], "habit": {"keen_eyed": 75}, "text": "The bonus against unhurt enemies counts above three quarters of their health"},
+    {"key": "talkative", "name": "Talkative", "bases": ["repeating_crossbow"], "habit": {"magazine": 5}, "text": "Holds 5 bolts. Reloading takes a turn, and happens by itself after 2 turns without a shot"},
+    {"key": "rude", "name": "Rude", "bases": ["light_crossbow"], "habit": {"repel": 3, "rude": 1}, "text": "Pushes an enemy next to you back 3 tiles. If something is in the way, it loses a turn"},
+    {"key": "spiteful", "name": "Spiteful", "bases": ["heavy_crossbow"], "habit": {"skewer": 115}, "text": "Bolts go through every enemy in the line, and each one takes 15% more than the one before"},
+    {"key": "unmoving", "name": "Unmoving", "bases": ["staff"], "habit": {"unmoving": 60}, "text": "The bonus for standing still grows by 15% each turn, up to 60%"},
+    {"key": "fickle", "name": "Fickle", "bases": ["wand"], "habit": {"weave": 60, "fickle": 50}, "text": "A different spell costs 60% less, but the same spell twice in a row costs 50% more"},
+    {"key": "kindled", "name": "Kindled", "bases": ["orb"], "mods": {"kindled": 40}, "text": "After your spell hurts an enemy, your next weapon hit on it deals 40% more"},
+    {"key": "resonant", "name": "Resonant", "on": ["magic"], "mods": {"resonant": 50}, "text": "Every third spell costs half, and a quarter on a staff"},
+    {"key": "restless", "name": "Restless", "on": ["magic"], "mods": {"restless": 2}, "text": "Killing with a spell shortens your other waiting times by 2 turns"},
+    {"key": "ringing", "name": "Ringing", "bases": ["gauntlets"], "mods": {"ringing": 40}, "text": "After you block, your next hit deals 40% more"},
+    {"key": "tipsy", "name": "Tipsy", "bases": ["gloves", "wraps"], "mods": {"tipsy": 5}, "text": "After a potion, +25% damage for 5 turns"},
+    {"key": "boastful", "name": "Boastful", "on": ["melee"], "mods": {"boastful": 25}, "text": "+25% damage", "difficult": true, "price": "Each kill is heard across half the floor"},
+    {"key": "jealous", "name": "Jealous", "on": ["melee", "launcher"], "mods": {"jealous": 40}, "text": "+40% damage", "difficult": true, "price": "Only while nothing else you wear is Awakened"},
+    {"key": "impatient", "name": "Impatient", "on": ["melee"], "mods": {"impatient": 20}, "text": "Swings 20% faster", "difficult": true, "price": "Waiting a turn halves your next hit"},
+    {"key": "fussy", "name": "Fussy", "on": ["magic"], "text": "{school} spells are 25% stronger", "difficult": true, "price": "All other spells are 25% weaker"},
+    {"key": "clingy", "name": "Clingy", "on": ["shield"], "mods": {"block": 20, "clingy": 1}, "text": "Blocks 20% more often", "difficult": true, "price": "You can't step away from an enemy next to you"},
+    {"key": "heavy_hearted", "name": "Heavy-hearted", "on": ["heavy_armor"], "changes": {"defense_pct": 50, "spd": -2}, "text": "50% more Defense", "difficult": true, "price": "It weighs on you: -2 Speed"},
+    {"key": "thin_skinned", "name": "Thin-skinned", "bases": ["robe", "jerkin"], "mods": {"dodge": 15, "thin_skinned": 20}, "text": "+15% dodge", "difficult": true, "price": "You take 20% more damage from hits"},
+    {"key": "proud", "name": "Proud", "on": ["helmet"], "mods": {"crit": 12, "proud": 50}, "text": "+12% crit chance", "difficult": true, "price": "Potions heal you half as much"},
+    {"key": "showy", "name": "Showy", "on": ["gloves"], "mods": {"showy": 50}, "text": "Your crits deal 50% more", "difficult": true, "price": "Your normal hits deal 20% less"},
+    {"key": "nervous", "name": "Nervous", "on": ["boots"], "mods": {"nervous": 2, "stealth": -10}, "text": "+2 Speed while an enemy sees you", "difficult": true, "price": "Monsters notice you sooner: -10 Stealth"}
   ]
 }

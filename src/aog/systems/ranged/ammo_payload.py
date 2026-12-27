@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.core.base_event import BaseEvent
 from aog.core.item_key import ItemKey
@@ -22,6 +23,7 @@ from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.projectile import Projectile
 from aog.ecs.world import World
+from aog.systems.habits.shot_habits import ShotHabits
 from aog.systems.projectiles.base_projectile_payload import BaseProjectilePayload
 from aog.systems.ranged.ammo_effects import AmmoEffects
 from aog.systems.ranged.ammo_recovery import AmmoRecovery
@@ -64,7 +66,9 @@ class AmmoPayload(BaseProjectilePayload):
         if not ammo_key or ItemKey.base_of(ammo_key) not in self._content.items:
             return
         shooter = world.actor(projectile.owner_eid) or world.player
-        self._effects.on_land(world, shooter, self._content.item(ammo_key), point, events)
+        ammo = self._content.item(ammo_key)
+        self._effects.on_land(world, shooter, ShotHabits.sharpen(ammo, projectile), point, events)
         if not shooter.is_echo:  # an Echo's arrows are not real, so they can't be picked up
             sure = bool(projectile.data.get("returning"))
-            self._recovery.roll(world, ammo_key, point, sure)
+            twice = bool(ammo.ammo_effect and projectile.data.get(mk.THOROUGH))
+            self._recovery.roll(world, ammo_key, point, sure, 2 if twice else 1)

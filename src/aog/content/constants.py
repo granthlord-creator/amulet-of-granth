@@ -94,6 +94,8 @@ RESIST_NAMES: dict[str, str] = {
     "storm": "Lightning",
     "venom": "Venom",
 }
+OPPOSITES: dict[str, str] = {"fire": "frost", "frost": "fire", "venom": "storm", "storm": "venom"}
+
 HAND_SLOTS: tuple[str, ...] = ("hand1", "hand2")
 
 CONSUMABLE_KINDS: tuple[str, ...] = ("scroll", "potion", "tome")

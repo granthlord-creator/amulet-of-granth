@@ -31,6 +31,7 @@ from aog.systems.crafts.shared_wounds import SharedWounds
 from aog.systems.crafts.shrug_off import ShrugOff
 from aog.systems.death_system import DeathSystem
 from aog.systems.gear_traits.armour_traits import ArmourTraits
+from aog.systems.gear_traits.setup_traits import SetupTraits
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.guard_rules import GuardRules
 from aog.systems.trinkets.guard_traits import GuardTraits
@@ -133,6 +134,7 @@ class AfflictionSystem:
             worn = self._stats.derive(target)
             amount = FoeStrength.soften(attacker, amount)
             amount = ArmourTraits.wary(world, target, attacker, amount, worn.mods)
+            amount = SetupTraits.soften(attacker, amount, worn.mods)
             amount = GuardTraits.soften(world, target, amount, worn, melee=False)
             amount, passed = SharedWounds.split(world, target, attacker, amount)
             amount = GuardRules.soften(world, target, amount)

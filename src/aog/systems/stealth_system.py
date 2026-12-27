@@ -101,10 +101,20 @@ class StealthSystem(BaseSystem):
             elif world.rng.random() * 100 < chance:
                 awareness.notice(world.player.position.point)
                 events.append(MonsterNoticedEvent(monster.eid))
+                self._make_a_scene(world, monster, events)
             else:
                 awareness.suspicion += self.suspicion_gain(world, monster)
             if not awareness.aware:
                 self._look_at_echo(world, monster, events)
+
+    def _make_a_scene(self, world: World, noticer: Entity, events: list[BaseEvent]) -> None:
+        """A Dramatic cape shows its wearer to everybody around the one who noticed."""
+        reach = self._stats.modifiers.of(world.player).get(mk.DRAMATIC)
+        for monster in world.monsters() if reach else ():
+            near = monster.position.distance_to(noticer.position) <= reach
+            if near and not monster.awareness.aware:
+                monster.awareness.notice(world.player.position.point)
+                events.append(MonsterNoticedEvent(monster.eid))
 
     def _forgets(self, world: World) -> int:
         """Suspicion lost each turn out of sight; a Fading cape doubles it."""

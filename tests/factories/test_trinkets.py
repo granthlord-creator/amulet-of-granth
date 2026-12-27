@@ -59,7 +59,7 @@ def test_no_small_gear_is_plain_or_a_named_piece(kit):
 def test_ranks_follow_their_odds(kit):
     roller, rng = TrinketRoller(kit.content.trinkets.catalog), random.Random(2)
     ranks = Counter(TrinketKey.parse(roller.roll("dungeon", 2, rng)).rank for _ in range(20000))
-    assert abs(ranks[AWAKENED] / 200 - 23) < 1.5
+    assert abs(ranks[AWAKENED] / 200 - 39) < 1.5
     assert 0.6 < ranks[LEGENDARY] / 200 < 1.4
 
 

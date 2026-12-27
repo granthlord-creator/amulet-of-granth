@@ -27,7 +27,8 @@ from aog.events.entity_moved_event import EntityMovedEvent
 from aog.systems.constants import MOMENTUM_STEPS
 from aog.systems.game_rules import GameRules
 from aog.systems.gear_traits.pace_traits import PaceTraits
-from aog.systems.gear_traits.wide_swing import WideSwing
+from aog.systems.habits.guard_habits import GuardHabits
+from aog.systems.habits.step_habits import StepHabits
 from aog.systems.remains.remains_rules import RemainsRules
 from aog.world.tile_type import TileType
 
@@ -52,10 +53,11 @@ class MoveCommand(BaseCommand):
             return None
         target = world.blocker_at(tx, ty)
         if target is not None:
-            free = PaceTraits.free_hit(player)
             speed = self._run_up(world, rules, player, target)
-            WideSwing.strike(rules.combat, world, player, target, events, speed)
-            return 0 if free else rules.stats.attack_time(player)
+            return self._strike(world, rules, player, target, events, speed)
+        distant = rules.habits.in_reach(world, player, (self.dx, self.dy))
+        if distant is not None:
+            return self._strike(world, rules, player, distant, events, 1.0)
         if not world.game_map.walkable[tx, ty]:
             used = rules.braziers.kick(world, player, (tx, ty), events)
             used = used or rules.coffins.open(world, (tx, ty), events)
@@ -65,13 +67,34 @@ class MoveCommand(BaseCommand):
             return rules.stats.attack_time(player)
         if "rooted" in player.status.buffs:
             return None
-        cost = 0 if PaceTraits.free_step(player) else rules.stats.move_time(player)
+        mods, cost = rules.modifiers.of(player), 0
+        if not PaceTraits.may_leave(world, player, mods, (tx, ty)):
+            world.log("Your shield clings to the enemy and won't let you go.")
+            return None
+        if not PaceTraits.free_step(player):
+            cost = StepHabits.step_time(world, player, mods, rules.stats.move_time(player))
         if player.craft is not None:
             player.craft.run(self.dx, self.dy)
         events.append(EntityMovedEvent(player.eid, position.x, position.y))
         position.move_to(tx, ty)
         self._describe_tile(world, rules, tx, ty)
         return cost
+
+    @staticmethod
+    def _strike(
+        world: World,
+        rules: GameRules,
+        player: Entity,
+        target: Entity,
+        events: list[BaseEvent],
+        power: float,
+    ) -> int:
+        """A normal attack with the weapon in hand; returns the time it takes."""
+        riposte = GuardHabits.spend_riposte(player, rules.modifiers.of(player))
+        free = riposte or PaceTraits.free_hit(player)
+        time = 0 if free else rules.stats.attack_time(player)
+        rules.habits.strike(world, player, target, events, power, riposte)
+        return time
 
     def _run_up(self, world: World, rules: GameRules, player: Entity, target: Entity) -> float:
         """How much harder a Minotaur hits after running straight at the enemy."""

@@ -43,6 +43,14 @@ class IdentifyEffect(BaseItemEffect):
             and not self._naming.is_known(world, cells[index])
         )
 
+    def choices(
+        self, world: World, player: Entity, bag_index: int, chosen: tuple[int, ...]
+    ) -> tuple[int, ...]:
+        if chosen:
+            return ()
+        cells = range(len(player.inventory.cells))
+        return tuple(i for i in cells if self.is_valid_target(world, player, bag_index, (i,)))
+
     def apply(
         self, world: World, player: Entity, target: tuple[int, ...], events: list[BaseEvent]
     ) -> None:

@@ -88,11 +88,12 @@ class InventoryGearPanel:
             rect = controller.layout.slot_rect(slot)
             key = controller.item_at(CellRef.worn(slot))
             hand = SPARE_HANDS.get(slot, slot)
-            valid = drag_key is not None and hand in rules.content.item(drag_key).slots
+            fits = drag_key is not None and hand in rules.content.item(drag_key).slots
+            choice = TIME if controller.is_choice(CellRef.worn(slot)) else None
             hidden = controller.dragging and controller.press == CellRef.worn(slot)
             hover = bool(rect.collidepoint(mouse))
             self._cells.paint(
-                screen, world, rules, rect, key, hidden, GAIN if valid else None, hover
+                screen, world, rules, rect, key, hidden, GAIN if fits else choice, hover
             )
             if not key:
                 label = SHORT_NAMES.get(slot) or SLOT_NAMES[slot]

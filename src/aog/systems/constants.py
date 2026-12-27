@@ -68,6 +68,7 @@ DEFENSE_HALF = 50
 MAX_MITIGATION = 75
 IMMUNE = 100
 ENCHANT_DEFENSE = 3
+ENCHANT_SPELL_POWER = 2
 LIGHT_DEFENSE_MAX = 3
 POISON_POTION_DAMAGE = 2
 HERO_POISON_PCT = 50
@@ -110,6 +111,16 @@ BUFFS: dict[str, BuffSpec] = {
     "dug_in": BuffSpec("Dug in", 1),
     "springing": BuffSpec("Light on your feet", 1),
     "steady_aim": BuffSpec("Taking aim", 1),
+    "riposte": BuffSpec("Ready to answer", 1),
+    "quick_feet": BuffSpec("Quick on your feet", 1),
+    "fist_step": BuffSpec("In the flow", 1),
+    "vaulting": BuffSpec("Ready to vault back", 1),
+    "ringing": BuffSpec("Ringing", 1),
+    "focus": BuffSpec("Focused", 1),
+    "studious": BuffSpec("Full of ideas", 1),
+    "nervous": BuffSpec("Nervous", 1),
+    "impatient": BuffSpec("Out of patience", 1),
+    "tipsy": BuffSpec("Tipsy", 5),
     "stone_ward": BuffSpec("Stone-warded", 15),
     "earthen_might": BuffSpec("Earth-strong", 15),
     "mountain_heart": BuffSpec("Mountain-hearted", 20),
@@ -139,10 +150,21 @@ WAITING_BUFFS: frozenset[str] = frozenset(
         "springing",
         "steady_aim",
         "skirmish",
+        "riposte",
+        "quick_feet",
+        "fist_step",
+        "vaulting",
+        "ringing",
+        "focus",
+        "studious",
+        "nervous",
+        "impatient",
     }
 )
 BUFF_BONUSES: dict[str, BuffBonus] = {
     "light_feet": BuffBonus(stats={"spd": 5}),
+    "nervous": BuffBonus(stats={"spd": 2}),
+    "tipsy": BuffBonus(damage_pct=25),
     "stone_ward": BuffBonus(defense=15),
     "earthen_might": BuffBonus(stats={"str": 4}),
     "mountain_heart": BuffBonus(defense=9),
@@ -170,6 +192,8 @@ MONSTER_BUFFS: dict[str, BuffSpec] = {
     "goaded": BuffSpec("Goaded", 4),
     "melted": BuffSpec("Melted armour", 5),
     "sundered": BuffSpec("Broken armour", 4),
+    "battered": BuffSpec("Battered armour", 2),
+    "kindled": BuffSpec("Kindled", 3),
     "disarmed": BuffSpec("Disarmed", 5),
     "pressured": BuffSpec("Turned on its friends", 3),
     "numbed": BuffSpec("Numb arms", 5),

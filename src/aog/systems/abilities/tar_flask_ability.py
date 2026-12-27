@@ -27,6 +27,7 @@ from aog.systems.stats_system import StatsSystem
 
 class TarFlaskAbility(BaseGroundAbility):
     key = TAR
+    magic = True
     display_name = "Tar Flask"
     summary = "Sticky tar that a bomb sets on fire."
     cooldown = 12

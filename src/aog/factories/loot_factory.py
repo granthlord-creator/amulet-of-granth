@@ -42,7 +42,10 @@ class LootFactory:
         """Forged gear in one of the floor's materials, or a trinket or ammunition."""
         if rng.random() >= FORGED_CHANCE:
             return self._unforged(floor, rng, ammo=True)
-        return self._ranker.roll(self.forged(floor, rng), self._branch(floor), rng)
+        key = self._ranker.roll(self.forged(floor, rng), self._branch(floor), rng)
+        if self._outdated(key, floor):
+            key = self._ranker.roll(self.forged(floor, rng), self._branch(floor), rng)
+        return key
 
     def champion_gear(self, floor: int, rng: random.Random) -> str:
         """Never plain: ranked gear, a trinket, or a loose item with an enchantment."""
@@ -63,6 +66,12 @@ class LootFactory:
         odds = self._content.floors[floor - 1].gear_tiers
         return rng.choices(range(1, len(odds) + 1), odds)[0]
 
+    def _outdated(self, key: str, floor: int) -> bool:
+        """A plain piece worse than what the floor usually holds."""
+        item, odds = self._content.item(key), self._content.floors[floor - 1].gear_tiers
+        plain = not item.rank and not ItemKey.parse(key).element
+        return plain and item.tier <= odds.index(max(odds))
+
     def _unforged(self, floor: int, rng: random.Random, ammo: bool) -> str:
         """A ring, amulet, cape or belt, or something from the list of loose items."""
         share = TRINKET_SHARE if ammo else CHAMPION_TRINKET_SHARE
@@ -76,7 +85,7 @@ class LootFactory:
         pool = [
             it
             for it in self._content.items.values()
-            if not (it.tier or it.unique or it.consumable)
+            if it.weight and not (it.tier or it.unique or it.consumable)
             and it.min_floor <= floor
             and (ammo or not it.is_ammo)
         ]

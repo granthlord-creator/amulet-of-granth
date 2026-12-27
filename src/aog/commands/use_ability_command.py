@@ -34,6 +34,10 @@ class UseAbilityCommand(BaseCommand):
     def to_record(self) -> Record:
         return ["ability", self.ability_key, *(self.tile or ()), *(self.source or ())]
 
+    def _is_magic(self, rules: GameRules) -> bool:
+        ability = rules.abilities.get(self.ability_key)
+        return ability is not None and ability.magic
+
     def _apply(self, world: World, rules: GameRules, events: list[BaseEvent]) -> int | None:
         registry, player = rules.abilities, world.player
         ability = registry.get(self.ability_key)

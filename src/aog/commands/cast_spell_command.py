@@ -31,5 +31,8 @@ class CastSpellCommand(BaseCommand):
     def to_record(self) -> Record:
         return ["cast", self.spell_key, self.x, self.y]
 
+    def _is_magic(self, rules: GameRules) -> bool:
+        return True
+
     def _apply(self, world: World, rules: GameRules, events: list[BaseEvent]) -> int | None:
         return rules.spells.cast(world, world.player, self.spell_key, (self.x, self.y), events)

@@ -34,6 +34,7 @@ from aog.systems.zones.zone_system import ZoneSystem
 
 class ElementalWallAbility(BaseGroundAbility):
     key = WALL
+    magic = True
     display_name = "Elemental Wall"
     summary = "A wall that hurts and marks."
     cooldown = 15

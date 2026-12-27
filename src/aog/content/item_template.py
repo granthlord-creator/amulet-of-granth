@@ -78,6 +78,12 @@ class ItemTemplate:
     rank: str = ""
     trait: str = ""
     mods: dict[str, int] = field(default_factory=dict)
+    habit: dict[str, int] = field(default_factory=dict)
+    honed: dict[str, int] = field(default_factory=dict)
+    habit_text: str = ""
+    honed_text: str = ""
+    difficult: bool = False
+    price: str = ""
 
     @property
     def consumable(self) -> bool:

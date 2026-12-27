@@ -15,6 +15,8 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
+from aog.content.spell_template import SpellTemplate
 from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
@@ -24,10 +26,14 @@ from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.champions.constants import WARDED_PCT
 from aog.systems.combat_system import CombatSystem
+from aog.systems.constants import MONSTER_BUFFS
 from aog.systems.crafts.blood_price import BloodPrice
 from aog.systems.defense_rules import DefenseRules
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.fov_system import FovSystem
+from aog.systems.habits.constants import KINDLED
+from aog.systems.habits.spell_habits import SpellHabits
+from aog.systems.mana.mana_system import ManaSystem
 from aog.systems.noise_system import NoiseSystem
 from aog.systems.spells.constants import (
     ARROW_STYLE,
@@ -52,11 +58,18 @@ class SpellHarm:
         self.afflictions = afflictions
         self.stats = stats
         self.fov = fov
+        self.mana = ManaSystem(stats)
 
     def scale(self, caster: Entity) -> int:
         if caster.is_player and caster.progression is not None:
             return self.stats.ability_pct(caster)
         return SCALE_BASE
+
+    def taste(self, caster: Entity, template: SpellTemplate) -> int:
+        """Percent of its strength that a Fussy item leaves this spell."""
+        if not caster.is_player:
+            return SCALE_BASE
+        return SpellHabits.school_pct(self.stats.modifiers.of(caster), template.schools)
 
     @staticmethod
     def enemies(world: World, caster: Entity) -> list[Entity]:
@@ -78,6 +91,7 @@ class SpellHarm:
             dealt = self.combat.spell_hit(world, caster, victim, amount, ctx.events, loud)
             spell = f"{EchoRules.owner(caster)} {ctx.template.name}"
             world.log(f"{spell} hits the {victim.name} for {dealt}.", heard=True)
+            self._harvest(ctx, victim)
         else:
             amount += ChampionRules.spell_might(caster)
             if not loud and self._arrow_stopped(ctx, victim, amount):
@@ -94,6 +108,23 @@ class SpellHarm:
                 NoiseSystem.ring(world, victim.position.point, ctx.events)
         ctx.dealt += dealt
         return dealt
+
+    def _harvest(self, ctx: SpellContext, victim: Entity) -> None:
+        """What an orb and the traits of magic gear make of a spell that hit."""
+        mods = self.stats.modifiers.of(ctx.caster)
+        if victim.alive:
+            if mods.has(mk.KINDLED):
+                victim.status.buffs[KINDLED] = MONSTER_BUFFS[KINDLED].turns
+            return
+        SpellHabits.killed(
+            ctx.world,
+            ctx.caster,
+            mods,
+            self.mana,
+            ctx.template.key,
+            self.stats.max_hp(ctx.caster),
+            ctx.events,
+        )
 
     def _resisted(self, ctx: SpellContext, victim: Entity, amount: int) -> int:
         """Defense stops arrows, and resistances the element of a spell's first school."""

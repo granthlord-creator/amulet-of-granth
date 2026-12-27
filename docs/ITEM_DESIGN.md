@@ -82,7 +82,8 @@ All three are tier 6 and equally strong, so none of them replaces another. The b
 | **Staff** | 2 | 3 | 4 | 5 | 7 | 8 | 110% | 2 | Strong spell boost |
 | **Wand** | 2 | 3 | 4 | 5 | 6 | 7 | 100% | 1 | Small spell boost, leaves a hand free |
 
-- **Built after the playtest:** normal attacks with axes also hit enemies beside the target, 30% with an Axe and 50% with a Greataxe. The Greataxe was slower than the Greatsword with nothing to show for it, so now it has the same damage and hits the group. The other habits, such as staggering, are not built.
+- **Built on 2026-12-27:** all habits, the Spear, staves, wands, orbs and the traits around them. The list with the final numbers is [BUILD_CHANGES.md](BUILD_CHANGES.md), and it counts where it differs from this page.
+- **Built after the playtest:** normal attacks with axes also hit enemies beside the target, 30% with an Axe and 50% with a Greataxe. The Greataxe was slower than the Greatsword with nothing to show for it, so now it has the same damage and hits the group.
 - **Metal:** everything except the staff and wand, which are wood.
 - **Two weapons:** works as today. The off hand adds half its damage.
 
@@ -442,10 +443,10 @@ A trait is one special effect on an Awakened item. It changes **what you do**, w
 *Proposal*
 
 1. New Defense formula and resistances (done)
-2. Item system, bases and materials (built: 29 bases. Spear, Staff, Wand and Orb come with step 3, and the effects of Void, Heavenly and Demonic with their branches)
-3. Weapon habits, staves and wands
+2. Item system, bases and materials (built: 33 bases, the effects of Void, Heavenly and Demonic come with their branches)
+3. Weapon habits, staves, wands and orbs (built)
 4. Monsters wearing gear
-5. Magic items and legendaries, then Awakened items with general traits (built, except for staves, wands and orbs)
+5. Magic items and legendaries, then Awakened items with general traits (built)
 6. Time traits, after the time mechanic is rebuilt
 7. Uniques, added with their bosses
 

@@ -26,6 +26,7 @@ from aog.events.attack_missed_event import AttackMissedEvent
 from aog.systems.combat_system import CombatSystem
 from aog.systems.death_system import DeathSystem
 from aog.systems.echo.echo_rules import EchoRules
+from aog.systems.habits.shot_habits import ShotHabits
 from aog.systems.ranged.ammo_effects import AmmoEffects
 from aog.systems.ranged.constants import FALCON_MARK
 from aog.systems.ranged.distance_rules import DistanceRules
@@ -71,12 +72,15 @@ class RangedHitResolver:
         power *= int(projectile.data.get("share", 100)) / 100
         if not projectile.data.get("flat"):
             mods, end = self._combat.traits(player), measured or target.position.point
-            power *= DistanceRules.pct(mods, projectile.origin, end) / 100
+            pct = DistanceRules.pct(mods, projectile.origin, end)
+            power *= max(100, pct) / 100 if projectile.data.get(mk.REPEL) else pct / 100
+            power *= ShotHabits.factor(projectile, target)
         sure = target.status.buffs.pop(FALCON_MARK, 0) > 0
         pierce = min(100, max(0, int(projectile.data.get("ap", 0))))
         missile = "bolt" if ammo.launcher == "crossbow" else "arrow"
         damage = self._missiles.hit(world, player, target, power, pierce, missile, events, sure)
-        self._effects.on_hit(world, player, target, ammo, damage, events)
+        sharp = ShotHabits.sharpen(ammo, projectile)
+        self._effects.on_hit(world, player, target, sharp, damage, events)
         self._missiles.finish(world, player, target, events)
         return damage
 

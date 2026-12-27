@@ -30,6 +30,9 @@ from aog.systems.combat_system import CombatSystem
 from aog.systems.damage_scaling import DamageScaling
 from aog.systems.death_system import DeathSystem
 from aog.systems.gear_traits.pace_traits import PaceTraits
+from aog.systems.habits.magazine import Magazine
+from aog.systems.habits.shot_habits import ShotHabits
+from aog.systems.habits.step_habits import StepHabits
 from aog.systems.item_stacks import ItemStacks
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.ranged.ammo_effects import BLAST_RADIUS, AmmoEffects
@@ -101,6 +104,8 @@ class RangedSystem:
             )
         mods = self._stats.modifiers.of(player)
         note = DistanceRules.note(mods, player.position.point, tile)
+        if Magazine.left(world, player, mods) == 0:
+            note = "Empty: this turn goes into reloading"
         return TargetPreview(LineOfFire.until(path, tile), area, valid=True, note=note)
 
     def _check(
@@ -123,10 +128,14 @@ class RangedSystem:
         launcher, ammo, ammo_key = loadout.launcher, loadout.ammo, loadout.ammo_key
         if reason is not None or launcher is None or ammo is None or ammo_key is None:
             return None
+        mods = self._stats.modifiers.of(player)
+        if trick is None and Magazine.left(world, player, mods) == 0:
+            Magazine.reload(world, player)
+            return self._stats.move_time(player)
         shots = max(1, min(launcher.shots, self.stacks.count(ammo_key))) if trick is None else 1
         payload, data = self._missile(player, loadout, trick)
-        through = launcher.pierce or ammo.pierce
-        mods = self._stats.modifiers.of(player)
+        skewers = trick is None and mods.has(mk.SKEWER)
+        through = launcher.pierce or ammo.pierce or skewers
         second = 0 if through or ammo.ammo_effect == BLAST else mods.get(mk.PIERCING)
         power = self.shot_power(player, loadout)
         for volley in range(shots):
@@ -149,7 +158,12 @@ class RangedSystem:
         self._spend(world, player, ammo_key, shots)
         if shots > 1:
             world.log(f"You loose {shots} {ammo.name.lower()} at once!")
-        return self._shot_time(player, launcher)
+        if trick is not None:
+            return Magazine.trick_time(mods, self._shot_time(player, launcher))
+        cost = self._shot_time(player, launcher)
+        StepHabits.shot(player, mods)
+        Magazine.shoot(world, player, mods, cost)
+        return cost
 
     def rain(
         self, world: World, player: Entity, tile: Point, events: list[BaseEvent], trick: TrickShot
@@ -168,7 +182,8 @@ class RangedSystem:
             self.resolver.strike(world, shot, foe, events)
         self._projectiles.payloads.get(payload).on_end(world, shot, tile, events)
         self._spend(world, player, loadout.ammo_key, 1)
-        return self._shot_time(player, loadout.launcher)
+        mods = self._stats.modifiers.of(player)
+        return Magazine.trick_time(mods, self._shot_time(player, loadout.launcher))
 
     def _missile(
         self, player: Entity, loadout: RangedLoadout, trick: TrickShot | None
@@ -183,6 +198,8 @@ class RangedSystem:
         }
         if trick is not None:
             data.update(trick.data())
+        else:
+            data.update(ShotHabits.data(self._stats.modifiers.of(player)))
         return (BOLT_PAYLOAD if launcher.launcher == "crossbow" else ARROW_PAYLOAD), data
 
     def _shot_time(self, player: Entity, launcher: ItemTemplate) -> int:

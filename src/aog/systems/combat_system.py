@@ -58,7 +58,9 @@ from aog.systems.derived_stats import DerivedStats
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.gear_traits.armour_traits import ArmourTraits
 from aog.systems.gear_traits.blow_traits import BlowTraits
+from aog.systems.gear_traits.setup_traits import SetupTraits
 from aog.systems.gear_traits.shield_traits import ShieldTraits
+from aog.systems.habits.guard_habits import GuardHabits
 from aog.systems.noise_system import NoiseSystem
 from aog.systems.retaliation import Retaliation
 from aog.systems.stats_system import StatsSystem
@@ -101,14 +103,22 @@ class CombatSystem(BaseSystem):
         multiplier: float = 1.0,
         pierce: bool = False,
         plain: bool = False,
-    ) -> None:
-        """A melee hit, which Flurrying gloves sometimes land twice; a plain one is only a fist."""
-        self._strike(world, player, target, events, multiplier, pierce, plain)
-        if plain:
-            return
+        keen: int = 0,
+        glancing: bool = False,
+    ) -> int:
+        """A melee hit, which Flurrying gloves sometimes land twice; returns the damage.
+
+        A plain one is only a fist, and a glancing one uses nothing up that waits for a real hit.
+        """
+        dealt = self._strike(
+            world, player, target, events, multiplier, pierce, plain, keen, glancing
+        )
+        if plain or glancing:
+            return dealt
         if BlowTraits.flurries(player, target, self._stats.derive(player)):
             world.log("Your hands are faster than the eye!")
-            self._strike(world, player, target, events, multiplier, pierce)
+            dealt += self._strike(world, player, target, events, multiplier, pierce)
+        return dealt
 
     def _strike(
         self,
@@ -119,24 +129,31 @@ class CombatSystem(BaseSystem):
         multiplier: float,
         pierce: bool,
         plain: bool = False,
-    ) -> None:
+        keen: int = 0,
+        glancing: bool = False,
+    ) -> int:
         rng, stats = world.rng, self._stats.derive(player)
         boost = self.outgoing.boost(world, player, target, stats, weapon=True)
         multiplier *= MutagenRules.factor(player, stats)
-        crit = OutgoingDamageRules.is_crit(rng, player, stats)
+        crit = OutgoingDamageRules.is_crit(rng, player, stats, target, keen)
         raw = (stats.phys_min + rng.randint(0, 2)) * multiplier * boost.factor
         phys = DefenseRules.hit(int(raw), 0 if pierce else self._stats.defense(target))
         elemental, procs = (0, ()) if plain else (stats.elemental, stats.procs)
+        if glancing:
+            elemental = int(elemental * multiplier)
         if crit:
             mult = boost.crit_mult(stats.crit_mult)
             phys, elemental = phys * mult // 100, elemental * mult // 100
+        phys = max(1, round(phys * SetupTraits.show(stats.mods, crit)))
         if "storm" in procs and rng.random() * 100 < STORM_CHANCE:
             elemental += STORM_DAMAGE
             events.append(ElementProcTriggeredEvent(target.eid, "storm"))
         total = EchoRules.dealt(player, phys + elemental)
         total = self.guard.soften(world, player, target, total, events)
         elemental = min(total, EchoRules.dealt(player, elemental))
-        OutgoingDamageRules.spend(player)
+        if not glancing:
+            OutgoingDamageRules.spend(player, target)
+            SetupTraits.landed(player, stats.mods)
         TigerStyle.count(world, player, target, stats.mods)
         unseen = not target.awareness.aware
         target.health.hp -= total
@@ -161,6 +178,18 @@ class CombatSystem(BaseSystem):
         BlowTraits.crush(self._stats, target, stats, crit, events)
         BlowTraits.vanish(player, target, stats, unseen)
         self._finish(world, player, target, events)
+        return total
+
+    def raw_hit(
+        self, world: World, player: Entity, target: Entity, amount: int, events: list[BaseEvent]
+    ) -> int:
+        """Pass on a share of damage that was already dealt, so Defense doesn't count again."""
+        total = self.guard.soften(world, player, target, max(1, amount), events)
+        target.health.hp -= total
+        target.awareness.notice(player.position.point)
+        events.append(AttackHitEvent(player.eid, target.eid, total, False, 0))
+        self._finish(world, player, target, events)
+        return total
 
     def spell_hit(
         self,
@@ -226,6 +255,7 @@ class CombatSystem(BaseSystem):
             missed = f"You block the {monster.name} with your shield."
             self.shield.block_blow(monster, player, stats, events)
         if missed is not None:
+            GuardHabits.avoided(world, player, stats.mods, blocked)
             if not blocked:
                 CraneStyle.dodged(world, player, stats.mods)
             events.append(AttackMissedEvent(monster.eid, player.eid))
@@ -243,6 +273,7 @@ class CombatSystem(BaseSystem):
         damage = FoeStrength.soften(monster, max(1, damage * strength // 100))
         damage = self._incoming.blow(damage, template.element, stats)
         damage = ArmourTraits.wary(world, player, monster, damage, stats.mods)
+        damage = SetupTraits.soften(monster, damage, stats.mods)
         damage = GuardTraits.soften(world, player, damage, stats, melee=True)
         damage, passed = SharedWounds.split(world, player, monster, damage)
         damage = GuardRules.soften(world, player, damage)

@@ -18,13 +18,15 @@ from __future__ import annotations
 import random
 from collections.abc import Mapping
 
-from aog.content.constants import RESIST_NAMES
 from aog.content.content_registry import ContentRegistry
 from aog.content.gear_rank_catalog import WEAPON
 from aog.content.item_template import ItemTemplate
+from aog.content.modifier_keys import FUSSY_SCHOOLS
+from aog.content.ranked_gear_forge import FUSSY, FUSSY_PCT
 from aog.core.item_key import ItemKey
 from aog.core.trinket_key import AWAKENED, LEGENDARY, MAGIC, TrinketKey
 from aog.factories.legend_namer import LegendNamer
+from aog.factories.trait_picker import TraitPicker
 from aog.factories.trinket_roller import TrinketRoller
 
 
@@ -38,7 +40,7 @@ class GearRanker:
     def roll(self, key: str, branch: str, rng: random.Random) -> str:
         item = self._content.item(key)
         odds = self._odds(item, branch)
-        return self.of_rank(item, rng.choices(list(odds), list(odds.values()))[0], rng)
+        return self.of_rank(item, rng.choices(list(odds), list(odds.values()))[0], rng, branch)
 
     def champion(self, key: str, branch: str, rng: random.Random) -> str:
         """Never plain, and no more often Legendary than anything else."""
@@ -47,15 +49,17 @@ class GearRanker:
             return self.of_rank(item, LEGENDARY, rng)
         weapon = self._catalog.side(item) == WEAPON
         magic = not weapon and rng.random() * 100 < self._catalog.champion_magic
-        return self.of_rank(item, MAGIC if magic else AWAKENED, rng)
+        return self.of_rank(item, MAGIC if magic else AWAKENED, rng, branch)
 
-    def of_rank(self, item: ItemTemplate, rank: str, rng: random.Random) -> str:
+    def of_rank(
+        self, item: ItemTemplate, rank: str, rng: random.Random, branch: str = ""
+    ) -> str:
         if rank == MAGIC:
-            element = rng.choice(tuple(RESIST_NAMES))
+            element = self._trinkets.element(branch, rng)
             rolls = ((element, self._sizes[item.tier - 1]),)
             return TrinketKey(item.key, MAGIC, item.tier, rolls).text
         if rank == AWAKENED:
-            return self.awakened(item, rng.choice(self._catalog.traits_of(item)).key)
+            return self.awakened(item, TraitPicker.for_gear(self._catalog, item, rng).key, rng)
         if rank == LEGENDARY:
             name = LegendNamer.name(rng)
             pool = self._catalog.legendary_stats[self._catalog.side(item)]
@@ -63,11 +67,16 @@ class GearRanker:
             return TrinketKey(item.key, LEGENDARY, item.tier, rolls, name).text
         return item.key
 
-    def awakened(self, item: ItemTemplate, trait_key: str) -> str:
+    def awakened(
+        self, item: ItemTemplate, trait_key: str, rng: random.Random | None = None
+    ) -> str:
         trait = self._catalog.traits[trait_key]
         if trait.element:
             return ItemKey(item.key).with_element(trait.element).text
-        return TrinketKey(item.key, AWAKENED, item.tier, word=trait.key).text
+        rolls = ()
+        if trait.key == FUSSY:
+            rolls = ((rng.choice(FUSSY_SCHOOLS) if rng else FUSSY_SCHOOLS[0], FUSSY_PCT),)
+        return TrinketKey(item.key, AWAKENED, item.tier, rolls, trait.key).text
 
     def _odds(self, item: ItemTemplate, branch: str) -> Mapping[str, float]:
         """The table of the branch; one without its own uses the last."""

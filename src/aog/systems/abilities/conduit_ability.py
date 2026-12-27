@@ -33,6 +33,7 @@ from aog.systems.zones.zone_system import ZoneSystem
 
 class ConduitAbility(BaseGroundAbility):
     key = CONDUIT
+    magic = True
     display_name = "Conduit"
     summary = "A crystal that casts for you."
     cooldown = 20

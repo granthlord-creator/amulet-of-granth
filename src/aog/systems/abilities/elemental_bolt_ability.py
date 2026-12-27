@@ -39,6 +39,7 @@ from aog.world.line_of_fire import LineOfFire
 
 class ElementalBoltAbility(BaseTargetedAbility):
     key = BOLT
+    magic = True
     display_name = "Elemental Bolt"
     summary = "A free bolt that switches elements."
     description = (

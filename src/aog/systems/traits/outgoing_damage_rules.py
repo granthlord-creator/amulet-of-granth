@@ -33,6 +33,9 @@ from aog.systems.crafts.fury import FuryRules
 from aog.systems.crafts.tiger_style import TigerStyle
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.gear_traits.blow_traits import BlowTraits
+from aog.systems.gear_traits.constants import IMPATIENT
+from aog.systems.gear_traits.setup_traits import SetupTraits
+from aog.systems.habits.constants import KINDLED, RINGING
 from aog.systems.trinkets.attack_traits import AttackTraits
 from aog.systems.trinkets.constants import VENGEFUL
 
@@ -62,7 +65,9 @@ class OutgoingDamageRules:
         factor *= AttackTraits.factor(world, player, stats, weapon)
         if weapon:
             factor *= BlowTraits.factor(target, stats)
+            factor *= SetupTraits.weapon_factor(player, target, mods)
             factor *= TigerStyle.factor(world, player, target, mods)
+        factor *= SetupTraits.factor(target, mods)
         factor *= 1 + FuryRules.pct(world, player, stats) / 100
         backstab = weapon and mods.has(mk.BACKSTAB) and self.is_unaware(player, target)
         if backstab:
@@ -88,16 +93,20 @@ class OutgoingDamageRules:
         return not target.awareness.aware or "ambush" in player.status.buffs
 
     @staticmethod
-    def is_crit(rng: random.Random, player: Entity, stats: DerivedStats) -> bool:
+    def is_crit(
+        rng: random.Random, player: Entity, stats: DerivedStats, target: Entity, keen: int = 0
+    ) -> bool:
         """Roll for a crit; an Elf who just dodged always finds the opening."""
-        lucky = rng.random() * 100 < stats.crit
+        keen += SetupTraits.keen(target, stats.mods)
+        lucky = rng.random() * 100 < stats.crit + keen
         return lucky or "keen_moment" in player.status.buffs
 
     @staticmethod
-    def spend(player: Entity) -> None:
+    def spend(player: Entity, target: Entity) -> None:
         """Use up everything that only helps the next hit of a weapon."""
-        for key in ("ambush", "hidden", "keen_moment", VENGEFUL):
+        for key in ("ambush", "hidden", "keen_moment", VENGEFUL, RINGING, IMPATIENT):
             player.status.buffs.pop(key, None)
+        target.status.buffs.pop(KINDLED, None)
         opening = player.status.buffs.pop(OPENING, 0)
         if opening > 1:
             player.status.buffs[OPENING] = opening - 1

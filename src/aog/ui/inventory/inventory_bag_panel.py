@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import pygame
 
+from aog.core.item_key import ItemKey
 from aog.ui.hud_state import HudState
 from aog.ui.inventory.cell_ref import CellRef
 from aog.ui.inventory.constants import (
@@ -35,7 +36,14 @@ from aog.ui.inventory.perk_list_panel import PerkListPanel
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import BRASS_LIGHT, FAINT, GLASS_EDGE, LOSS, MUTED, TIME
 
-PICK_LINES = ("Click the unknown item you want to identify.", "Esc cancels.")
+PICK_LINES = {
+    "scroll_identify": ("Click the unknown item you want to identify.",),
+    "scroll_enchant_weapon": ("Click your weapon or your orb to enchant it.",),
+    "scroll_transfer": (
+        "Click the Awakened item to destroy.",
+        "Click the plain item that takes its trait.",
+    ),
+}
 
 
 class InventoryBagPanel:
@@ -60,19 +68,24 @@ class InventoryBagPanel:
         for index in range(layout.bag_size):
             rect, key = layout.bag_rect(index), world.player.inventory.cells[index]
             hidden = controller.dragging and controller.press == CellRef.bag(index)
-            target = picking and key and index != controller.pick_for
-            unknown = target and not hud.rules.naming.is_known(world, key)
+            choice = controller.is_choice(CellRef.bag(index))
             hover = bool(rect.collidepoint(mouse))
             self._cells.paint(
-                screen, world, hud.rules, rect, key, hidden, TIME if unknown else None, hover
+                screen, world, hud.rules, rect, key, hidden, TIME if choice else None, hover
             )
         y = BAG_ORIGIN[1] + BAG_ROWS * (CELL + CELL_GAP) + 14
-        for sentence in PICK_LINES if picking else HELP_LINES:
+        for sentence in self._pick_lines(hud, controller) if picking else HELP_LINES:
             for line in text.wrap(sentence, BAG_WIDTH):
                 text.draw(screen, line, (BAG_ORIGIN[0], y), TIME if picking else MUTED)
                 y += 22
         self.perks.draw(screen, hud, y + 8, DROP_ZONE.y - 6)
         self._draw_drop_zone(screen, controller, mouse)
+
+    @staticmethod
+    def _pick_lines(hud: HudState, controller: InventoryController) -> tuple[str, ...]:
+        key = hud.world.player.inventory.cells[controller.pick_for]
+        lines = PICK_LINES[ItemKey.base_of(key)]
+        return lines[min(len(controller.picked), len(lines) - 1)], "Esc cancels."
 
     def _draw_sort_button(self, screen: pygame.Surface, hover: bool) -> None:
         self._theme.frames.slot(screen, SORT_BUTTON, BRASS_LIGHT if hover else GLASS_EDGE, hover)

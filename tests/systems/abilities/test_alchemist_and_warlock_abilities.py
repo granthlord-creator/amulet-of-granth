@@ -148,7 +148,7 @@ def test_blood_harvest_grows_with_the_number_of_cursed(kit):
         lost = {500 - target.health.hp for target in group}
         assert len(lost) == 1
         hits += lost
-    assert hits == [7, 10, 13]
+    assert hits == [7, 10, 14]
 
 
 def test_the_warlock_has_no_mana_and_casts_from_blood(kit):

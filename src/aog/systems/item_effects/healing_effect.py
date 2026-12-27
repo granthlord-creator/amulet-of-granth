@@ -34,6 +34,7 @@ class HealingEffect(BaseItemEffect):
         max_hp = self._stats.max_hp(player)
         mods = self._stats.modifiers.of(player)
         power = max(0, 100 + mods.get(mk.HEALING_PCT) + mods.get(mk.POTION_POWER))
+        power = power * (100 - mods.get(mk.PROUD)) // 100
         heal = min(max_hp - player.health.hp, max(1, max_hp * power // 200))
         player.health.hp += heal
         player.status.clear_poison()

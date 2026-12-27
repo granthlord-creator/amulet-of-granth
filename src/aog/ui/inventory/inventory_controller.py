@@ -24,6 +24,7 @@ from aog.commands.use_item_command import UseItemCommand
 from aog.core.item_key import ItemKey
 from aog.input.key_bindings import KeyBindings
 from aog.rendering.constants import GREY
+from aog.systems.item_cells import ItemCells
 from aog.ui.inventory.cell_ref import CellRef
 from aog.ui.inventory.constants import (
     DOUBLE_CLICK_MS,
@@ -31,6 +32,7 @@ from aog.ui.inventory.constants import (
     DROP_ZONE,
     PANEL,
     SORT_BUTTON,
+    SPARE_HANDS,
 )
 from aog.ui.inventory.inventory_command_planner import InventoryCommandPlanner
 from aog.ui.inventory.inventory_host_protocol import InventoryHostProtocol
@@ -54,6 +56,7 @@ class InventoryController:
         self.layout = layout
         self.planner = InventoryCommandPlanner(host)
         self.pick_for: int | None = None
+        self.picked: tuple[int, ...] = ()
         self.menu_for: int | None = None
         self.press: CellRef | None = None
         self.press_pos = (0, 0)
@@ -146,15 +149,32 @@ class InventoryController:
         self.press, self.press_pos, self.dragging = ref, pos, False
         self._on_grab(key)
 
+    def choices(self) -> tuple[int, ...]:
+        """What the player can click while a scroll asks for an item."""
+        if self.pick_for is None:
+            return ()
+        world, rules = self._host.world, self._host.rules
+        return rules.items.choices(world, world.player, self.pick_for, self.picked)
+
+    def is_choice(self, ref: CellRef) -> bool:
+        return self.pick_for is not None and self._code(ref) in self.choices()
+
+    @staticmethod
+    def _code(ref: CellRef | None) -> int | None:
+        if ref is None or ref.slot in SPARE_HANDS:
+            return None
+        return ref.bag_index if ref.is_bag else ItemCells.of_slot(ref.slot)
+
     def _handle_pick(self, event: pygame.event.Event) -> None:
         index = self.pick_for
         cancel = event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE
         if event.type == pygame.MOUSEBUTTONDOWN:
-            ref = self.layout.hit(event.pos)
-            key = self.item_at(ref)
-            if ref and ref.is_bag and key and ref.bag_index != index and not self.is_known(key):
-                self.pick_for = None
-                self.planner.act(UseItemCommand(index, ref.bag_index))
+            code = self._code(self.layout.hit(event.pos))
+            if code in self.choices():
+                self.picked += (code,)
+                if not self.choices():
+                    self.pick_for = None
+                    self.planner.act(UseItemCommand(index, *self.picked))
                 return
             cancel = event.button == 3
         if cancel:
@@ -172,18 +192,14 @@ class InventoryController:
             self.planner.wear_or_remove(ref)
 
     def use(self, index: int) -> None:
-        """Read or drink a bag item; Identify and Blink ask for a target first."""
-        cells = self._host.world.player.inventory.cells
-        key = cells[index]
+        """Read or drink a bag item; some scrolls ask for a target first."""
+        world = self._host.world
+        key = world.player.inventory.cells[index]
         base = ItemKey.base_of(key)
-        if base == "scroll_identify":
-            unknown = [j for j, k in enumerate(cells) if k and j != index and not self.is_known(k)]
-            if unknown:
-                self.pick_for = index
-            elif self.is_known(key):
-                self._host.flash("Nothing to identify", GREY)
-            else:
-                self.planner.act(UseItemCommand(index))
+        if self._host.rules.items.choices(world, world.player, index):
+            self.pick_for, self.picked = index, ()
+        elif base == "scroll_identify" and self.is_known(key):
+            self._host.flash("Nothing to identify", GREY)
         elif base == "scroll_blink":
             self._host.start_blink(index)
         else:

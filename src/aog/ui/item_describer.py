@@ -15,16 +15,18 @@ Description:
 
 from __future__ import annotations
 
-from aog.content import modifier_keys as mk
 from aog.content.constants import RESIST_NAMES, STAT_NAMES, STATS
 from aog.content.content_registry import ContentRegistry
+from aog.content.gear_rank_catalog import GearRankCatalog
 from aog.content.item_template import ItemTemplate
 from aog.core.item_key import ItemKey
 from aog.core.trinket_key import AWAKENED, LEGENDARY, MAGIC
 from aog.ecs.world import World
+from aog.systems.constants import ENCHANT_SPELL_POWER
 from aog.systems.item_naming_system import ItemNamingSystem
 from aog.systems.spells.spell_failure import SpellFailure
 from aog.systems.traits.gear_defense import GearDefense
+from aog.systems.traits.worn_modifiers import HONED_AT
 from aog.ui.ranged_item_lines import RangedItemLines
 from aog.ui.theme.constants import BODY as WHITE
 from aog.ui.theme.constants import GAIN as STAT_GAIN
@@ -36,6 +38,7 @@ from aog.ui.theme.constants import SOURCE_COLORS
 from aog.ui.theme.constants import TIME as CYAN
 from aog.ui.tooltip import Line
 
+TRAIT_TEXT = STAT_GAIN
 PURPLE = SOURCE_COLORS["magic"]
 UNIQUE_COLOR = (255, 144, 56)
 RANK_COLORS = {MAGIC: (112, 160, 255), AWAKENED: PURPLE, LEGENDARY: GOLD}
@@ -128,19 +131,24 @@ class ItemDescriber:
             lines.append((f"+{defense} Defense{enchanted}", WHITE))
         if item.max_hp:
             lines.append((f"+{item.max_hp} Max HP", WHITE))
-        lines += self._base_bonuses(item)
+        honed = plus >= HONED_AT and bool(item.honed_text)
+        if item.habit_text:
+            lines.append((f"{item.honed_text if honed else item.habit_text}.", TRAIT_TEXT))
+        if item.honed_text and not honed:
+            lines.append((f"At +{HONED_AT}: {item.honed_text}.", GREY))
+        lines += self._base_bonuses(item, plus)
         lines += self._powers(item)
         return lines
 
     @staticmethod
-    def _base_bonuses(item: ItemTemplate) -> list[Line]:
-        wide = item.mods.get(mk.WIDE_SWING, 0)
+    def _base_bonuses(item: ItemTemplate, plus: int) -> list[Line]:
+        magic = GearRankCatalog.is_magic(item)
+        spell_power = item.spell_power + (ENCHANT_SPELL_POWER * plus if magic else 0)
         rows = (
             (item.block, f"Blocks {item.block}% of melee hits and arrows"),
-            (item.spell_power, f"+{item.spell_power}% spell power"),
+            (spell_power, f"+{spell_power}% spell power"),
             (item.mana, f"+{item.mana} Mana"),
             (item.crit, f"+{item.crit}% crit chance"),
-            (wide, f"Also hits enemies beside your target for {wide}% damage"),
             (item.fists, f"+{item.fists} fist damage for Monks"),
         )
         lines: list[Line] = [(text, STAT_GAIN) for value, text in rows if value]
@@ -163,7 +171,8 @@ class ItemDescriber:
                     )
                 )
         for element, value in item.resists.items():
-            lines.append((f"{value:+d}% {RESIST_NAMES[element]} resistance", STAT_GAIN))
+            color = STAT_GAIN if value > 0 else STAT_LOSS
+            lines.append((f"{value:+d}% {RESIST_NAMES[element]} resistance", color))
         if item.stealth:
             lines.append((f"{item.stealth:+d} Stealth", STAT_GAIN))
         if item.sand:
@@ -177,6 +186,8 @@ class ItemDescriber:
             lines.append((f"Regeneration: heal {pace}, up to half health", STAT_GAIN))
         if item.trait:
             lines.append((f"{item.trait}.", PURPLE))
+        if item.price:
+            lines.append((f"Difficult: {item.price[0].lower()}{item.price[1:]}.", STAT_LOSS))
         if item.desc and (item.is_launcher or item.is_ammo):
             lines.append((item.desc, GREY))
         if item.unique:

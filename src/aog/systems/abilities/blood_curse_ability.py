@@ -34,6 +34,7 @@ from aog.systems.targeting.target_preview import TargetPreview
 
 class BloodCurseAbility(BaseTargetedAbility):
     key = "blood_curse"
+    magic = True
     display_name = "Blood Curse"
     summary = "Up to 3 enemies share their pain."
     cooldown = 3

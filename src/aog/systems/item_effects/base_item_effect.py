@@ -29,6 +29,12 @@ class BaseItemEffect(ABC):
         """Checked before the item is consumed; a False refuses the whole action."""
         return True
 
+    def choices(
+        self, world: World, player: Entity, bag_index: int, chosen: tuple[int, ...]
+    ) -> tuple[int, ...]:
+        """The items to choose from next, as numbers of ItemCells; empty when none is needed."""
+        return ()
+
     def waste(self, player: Entity) -> str | None:
         """Why a known item would do nothing now, so it isn't used up for nothing."""
         return None

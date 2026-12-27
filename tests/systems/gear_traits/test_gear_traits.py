@@ -280,5 +280,5 @@ def test_only_axes_hit_enemies_beside_the_target(kit, key):
 
 def test_an_awakened_axe_still_swings_wide(kit):
     for base in ("axe", "greataxe"):
-        mods = kit.content.item(f"steel_{base}@awakened3.hungry").mods
-        assert mods["wide_swing"] and mods["hungry"]
+        item = kit.content.item(f"steel_{base}@awakened3.hungry")
+        assert item.habit["wide_swing"] and item.mods["hungry"]

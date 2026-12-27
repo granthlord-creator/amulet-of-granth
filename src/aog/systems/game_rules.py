@@ -74,6 +74,10 @@ from aog.systems.equipment_system import EquipmentSystem
 from aog.systems.experience_system import ExperienceSystem
 from aog.systems.floor_system import FloorSystem
 from aog.systems.fov_system import FovSystem
+from aog.systems.habits.habit_strike import HabitStrike
+from aog.systems.habits.repel_habit import RepelHabit
+from aog.systems.habits.shove_habit import ShoveHabit
+from aog.systems.habits.ward_off import WardOff
 from aog.systems.item_effects.item_effect_registry import ItemEffectRegistry
 from aog.systems.item_naming_system import ItemNamingSystem
 from aog.systems.item_use_system import ItemUseSystem
@@ -147,6 +151,7 @@ class GameRules:
     brews: BrewRules
     thrown: ThrownWeapons
     talents: TalentSystem
+    habits: HabitStrike
 
     @classmethod
     def build(cls, content: ContentRegistry) -> GameRules:
@@ -187,6 +192,7 @@ class GameRules:
         )
         ranged = RangedSystem(content, combat, stats, projectiles, afflictions, death)
         ranged.tricks.update(ShotTricks(stats, afflictions, ranged.resolver).handlers)
+        ranged.tricks.update(RepelHabit(ShoveHabit(combat, stats)).handlers)
         levels = LevelGenerator(content)
         populator = FloorPopulator(content, monsters, loot_factory)
         director = SceneDirector(content, monsters, loot_factory)
@@ -247,6 +253,7 @@ class GameRules:
                 HolyRetribution(combat, stats),
                 court,
                 FloorTraps(Caltrops(stats, death), ElementWall(strike), StickyTar(stats)),
+                WardOff(combat),
             ),
             equipment=equipment,
             floors=FloorSystem(content, dungeon, fov, Fletcher(content, modifiers)),
@@ -279,4 +286,5 @@ class GameRules:
             brews=brews,
             thrown=thrown,
             talents=TalentSystem(content),
+            habits=HabitStrike(combat, stats),
         )

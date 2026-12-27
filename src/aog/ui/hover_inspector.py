@@ -60,6 +60,8 @@ CRAFT_LINES = {
     "falcon_mark": "Marked: your next shot at it is a sure crit",
     "terrified": "Terrified: it runs, or cowers in a corner",
     "stone_proof": "Can't be turned to stone again for now",
+    "battered": "Its Defense is battered. It recovers after 2 turns without a hit",
+    "kindled": "Kindled: your next weapon hit on it deals 40% more",
     "disarmed": "Disarmed: half damage, and it can't shoot",
 }
 

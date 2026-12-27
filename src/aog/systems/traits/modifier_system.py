@@ -24,6 +24,7 @@ from aog.content.race_template import RaceTemplate
 from aog.content.talent_template import TalentTemplate
 from aog.ecs.entity import Entity
 from aog.systems.traits.modifiers import Modifiers
+from aog.systems.traits.worn_modifiers import WornModifiers
 
 NO_MODIFIERS = Modifiers()
 
@@ -31,6 +32,7 @@ NO_MODIFIERS = Modifiers()
 class ModifierSystem:
     def __init__(self, content: ContentRegistry) -> None:
         self._content = content
+        self._gear = WornModifiers(content)
 
     def of(self, entity: Entity) -> Modifiers:
         progression = entity.progression
@@ -42,17 +44,8 @@ class ModifierSystem:
         ]
         sources += [self._content.perks[key].mods for key in progression.perks]
         sources += [talent.mods for talent in self.talents(entity)]
-        sources.append(self._worn(entity))
+        sources.append(self._gear.of(entity))
         return Modifiers.sum_of(sources)
-
-    def _worn(self, entity: Entity) -> dict[str, int]:
-        """Traits of worn items; wearing the same trait twice does nothing extra."""
-        worn: dict[str, int] = {}
-        slots = entity.equipment.slots.values() if entity.equipment is not None else ()
-        for key in slots:
-            for name, value in self._content.item(key).mods.items():
-                worn[name] = max(value, worn.get(name, 0))
-        return worn
 
     def race(self, entity: Entity) -> RaceTemplate:
         assert entity.progression is not None

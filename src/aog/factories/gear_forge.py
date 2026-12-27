@@ -57,7 +57,8 @@ class GearForge:
         if base.kind == "weapon":
             swing = round(fixed["attack_time"] * material.swing_pct / 100)
             fixed["attack_time"] = max(FASTEST_SHOT, swing) if "launcher" in fixed else swing
-        fixed["mods"] = dict(fixed.get("mods", {}))
+        for table in ("mods", "habit", "honed"):
+            fixed[table] = dict(fixed.get(table, {}))
         loud = fixed.pop("noisy", False) or fixed.get("heavy", False)
         noise = HEAVY_STEALTH_PENALTY * material.noise_pct // 100 if loud else 0
         return ItemTemplate(

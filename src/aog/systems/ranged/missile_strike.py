@@ -24,6 +24,7 @@ from aog.systems.death_system import DeathSystem
 from aog.systems.defense_rules import DefenseRules
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.gear_traits.blow_traits import BlowTraits
+from aog.systems.gear_traits.setup_traits import SetupTraits
 from aog.systems.stats_system import StatsSystem
 
 
@@ -47,14 +48,16 @@ class MissileStrike:
         """Hurt the target and return the damage; the caller settles a death with finish."""
         stats, outgoing = self._stats.derive(player), self._combat.outgoing
         boost = outgoing.boost(world, player, target, stats, weapon=True)
-        crit = outgoing.is_crit(world.rng, player, stats) or sure
+        crit = outgoing.is_crit(world.rng, player, stats, target) or sure
         armour = self._stats.defense(target) * (100 - pierce) // 100
         damage = DefenseRules.hit(int(power * boost.factor), armour)
         if crit:
             damage = damage * boost.crit_mult(stats.crit_mult) // 100
+        damage = max(1, round(damage * SetupTraits.show(stats.mods, crit)))
         damage = EchoRules.dealt(player, damage)
         damage = self._combat.guard.soften(world, player, target, damage, events)
-        outgoing.spend(player)
+        outgoing.spend(player, target)
+        SetupTraits.landed(player, stats.mods)
         unseen = not target.awareness.aware
         target.health.hp -= damage
         target.awareness.notice(player.position.point)

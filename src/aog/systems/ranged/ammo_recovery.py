@@ -30,9 +30,11 @@ class AmmoRecovery:
         self._content = content
         self._stacks = stacks
 
-    def roll(self, world: World, ammo_key: str, point: Point, sure: bool = False) -> bool:
+    def roll(
+        self, world: World, ammo_key: str, point: Point, sure: bool = False, times: int = 1
+    ) -> bool:
         """Maybe leave one missile at point; a sure one only fails if it burned up."""
-        chance = self._content.item(ammo_key).recover
+        chance = min(100, self._content.item(ammo_key).recover * times)
         if chance > 0 and sure:
             return self.drop(world, ammo_key, point)
         if chance <= 0 or world.rng.random() * 100 >= chance:

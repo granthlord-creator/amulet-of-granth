@@ -22,8 +22,11 @@ from typing import Any
 from aog.content.constants import RESIST_NAMES, STATS
 from aog.content.gear_rank_catalog import GearRankCatalog
 from aog.content.item_template import ItemTemplate
+from aog.content.modifier_keys import FUSSY_SCHOOLS
 from aog.content.trinket_forge import FIELDS
 from aog.core.trinket_key import AWAKENED, MAGIC, TrinketKey
+
+FUSSY, FUSSY_PCT = "fussy", 25
 
 
 class RankedGearForge:
@@ -43,7 +46,7 @@ class RankedGearForge:
         plain = self._items[roll.kind]
         changes: dict[str, Any] = {"key": key, "rank": roll.rank}
         if roll.rank == AWAKENED:
-            return replace(plain, **changes, **self._awaken(plain, roll.word))
+            return replace(plain, **changes, **self._awaken(plain, roll))
         stats, resists = dict(plain.stats), dict(plain.resists)
         for name, value in roll.rolls:
             if name in STATS:
@@ -59,14 +62,36 @@ class RankedGearForge:
         name = f"{plain.name} of {suffix}"
         return replace(plain, name=name, stats=stats, resists=resists, **changes)
 
-    def _awaken(self, plain: ItemTemplate, word: str) -> dict[str, Any]:
-        trait = self.catalog.traits[word]
+    def _awaken(self, plain: ItemTemplate, roll: TrinketKey) -> dict[str, Any]:
+        trait = self.catalog.traits[roll.word]
         changes: dict[str, Any] = {
             "name": f"{trait.name} {plain.name}",
             "mods": {**plain.mods, **trait.mods},
+            "habit": self._better(plain.habit, trait.habit),
+            "honed": self._better(plain.honed, trait.habit) if plain.honed else {},
             "trait": trait.text,
+            "difficult": trait.difficult,
+            "price": trait.price,
         }
+        if set(plain.habit) & set(trait.habit):
+            changes |= {"habit_text": "", "honed_text": ""}
+        if trait.key == FUSSY:
+            school = roll.rolls[0][0] if roll.rolls else FUSSY_SCHOOLS[0]
+            changes["mods"] = {**plain.mods, f"{FUSSY}_{school}": FUSSY_PCT}
+            changes["trait"] = trait.text.format(school=school.capitalize())
+        for name, value in trait.changes.items():
+            if name == "defense_pct":
+                changes["defense"] = round(plain.defense * (100 + value) / 100)
+            else:
+                changes["stats"] = {**plain.stats, name: plain.stats.get(name, 0) + value}
         if trait.light:
             stats = {stat: value for stat, value in plain.stats.items() if stat != "spd"}
             changes |= {"noise": plain.noise // 2, "burden": plain.burden // 2, "stats": stats}
         return changes
+
+    @staticmethod
+    def _better(habit: Mapping[str, int], change: Mapping[str, int]) -> dict[str, int]:
+        """The habit with whatever the trait does better."""
+        return {
+            key: max(habit.get(key, 0), change.get(key, 0)) for key in (*habit, *change)
+        }

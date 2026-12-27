@@ -175,6 +175,7 @@ class WorldFingerprint:
             (status.spiked, status.keen_venom, status.jumped_venom, e.awareness.wary),
             WorldFingerprint._brain(e),
             tuple(sorted(status.buffs.items())),
+            (tuple(sorted(status.stamps.items())), status.last_spell),
             tuple(sorted((k, tuple(v)) for k, v in status.dots.items())),
             spells,
             mana,

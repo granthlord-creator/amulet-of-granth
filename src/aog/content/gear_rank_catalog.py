@@ -28,11 +28,18 @@ WEAPON, ARMOUR = "weapon", "armour"
 class GearTrait:
     key: str
     name: str
-    on: tuple[str, ...]
+    on: tuple[str, ...] = ()
     mods: Mapping[str, int] = field(default_factory=dict)
     text: str = ""
     element: str = ""
     light: bool = False
+    habit: Mapping[str, int] = field(default_factory=dict)
+    changes: Mapping[str, int] = field(default_factory=dict)
+    difficult: bool = False
+    price: str = ""
+    bases: tuple[str, ...] = ()
+    not_on: tuple[str, ...] = ()
+    likes: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,13 +51,21 @@ class GearRankCatalog:
 
     @staticmethod
     def side(item: ItemTemplate) -> str:
-        return WEAPON if item.kind == "weapon" else ARMOUR
+        magic = GearRankCatalog.is_magic(item)
+        return WEAPON if item.kind == "weapon" or magic else ARMOUR
+
+    @staticmethod
+    def is_magic(item: ItemTemplate) -> bool:
+        """Staves, wands and orbs, which live from their spell power."""
+        return item.kind in ("weapon", "offhand") and item.spell_power > 0
 
     @staticmethod
     def groups(item: ItemTemplate) -> frozenset[str]:
         """The words under which traits look for this item."""
         if item.is_launcher:
             return frozenset({"launcher", "bow"} if item.launcher == "bow" else {"launcher"})
+        if GearRankCatalog.is_magic(item):
+            return frozenset({"magic"})
         if item.kind == "weapon":
             return frozenset({"melee", item.style})
         if item.shield:
@@ -60,4 +75,9 @@ class GearRankCatalog:
 
     def traits_of(self, item: ItemTemplate) -> tuple[GearTrait, ...]:
         groups = self.groups(item)
-        return tuple(trait for trait in self.traits.values() if groups & set(trait.on))
+        return tuple(
+            trait
+            for trait in self.traits.values()
+            if item.base not in trait.not_on
+            and (groups & set(trait.on) or item.base in trait.bases)
+        )

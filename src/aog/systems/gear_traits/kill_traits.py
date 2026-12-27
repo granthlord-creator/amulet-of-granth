@@ -18,8 +18,10 @@ from __future__ import annotations
 from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
+from aog.ecs.world import World
 from aog.events.entity_healed_event import EntityHealedEvent
-from aog.systems.gear_traits.constants import SPRINGING
+from aog.events.monster_noticed_event import MonsterNoticedEvent
+from aog.systems.gear_traits.constants import BOAST_SHARE, SPRINGING
 from aog.systems.stats_system import StatsSystem
 
 
@@ -38,3 +40,15 @@ class KillTraits:
         if healed > 0:
             player.health.hp += healed
             events.append(EntityHealedEvent(player.eid, healed))
+
+    def boast(self, world: World, player: Entity, events: list[BaseEvent]) -> None:
+        """A Boastful weapon tells half the floor about its kill."""
+        if not self._stats.modifiers.of(player).has(mk.BOASTFUL):
+            return
+        reach = world.game_map.walkable.shape[0] // BOAST_SHARE
+        for monster in world.monsters():
+            near = monster.position.distance_to(player.position) <= reach
+            if near and not monster.awareness.aware:
+                monster.awareness.notice(player.position.point)
+                events.append(MonsterNoticedEvent(monster.eid))
+        world.log("Your weapon boasts loudly about the kill.")

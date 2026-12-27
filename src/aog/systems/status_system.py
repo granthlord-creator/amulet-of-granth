@@ -38,6 +38,7 @@ from aog.systems.crafts.holy_ground_rules import HolyGroundRules
 from aog.systems.death_system import DeathSystem
 from aog.systems.fov_system import FovSystem
 from aog.systems.gear_traits.armour_traits import ArmourTraits
+from aog.systems.gear_traits.pace_traits import PaceTraits
 from aog.systems.item_effects.fog_effect import FogEffect
 from aog.systems.mana.mana_system import ManaSystem
 from aog.systems.stats_system import StatsSystem
@@ -92,6 +93,7 @@ class StatusSystem(BaseSystem):
         self._regenerate(world, player)
         stats = self._stats.derive(player)
         ArmourTraits.look_around(world, player, stats.mods)
+        PaceTraits.shake(world, player, stats.mods)
         if GuardTraits.smoke_rises(world, player, stats):
             self._smoke.apply(world, player, (), events)
         if self._mana is not None:

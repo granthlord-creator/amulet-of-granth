@@ -24,8 +24,12 @@ from aog.content.modifier_keys import MOD_KEYS
 class GearRankLoader:
     @staticmethod
     def catalog(data: dict[str, Any]) -> GearRankCatalog:
-        traits = [GearTrait(**{**record, "on": tuple(record["on"])}) for record in data["traits"]]
-        unknown = {key for trait in traits for key in trait.mods} - MOD_KEYS
+        lists = ("on", "bases", "not_on", "likes")
+        traits = [
+            GearTrait(**{**record, **{name: tuple(record.get(name, ())) for name in lists}})
+            for record in data["traits"]
+        ]
+        unknown = {key for trait in traits for key in (*trait.mods, *trait.habit)} - MOD_KEYS
         if unknown:
             raise ValueError(f"unknown modifiers in gear ranks: {sorted(unknown)}")
         return GearRankCatalog(

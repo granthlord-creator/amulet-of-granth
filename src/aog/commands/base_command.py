@@ -24,6 +24,7 @@ from aog.commands.undo_snapshot_protocol import UndoSnapshotProtocol
 from aog.ecs.world import World
 from aog.systems.game_rules import GameRules
 from aog.systems.gear_traits.pace_traits import PaceTraits
+from aog.systems.habits.focus_habit import FocusHabit
 from aog.systems.ranged.skirmish_rules import SkirmishRules
 
 Record = list[str | int]
@@ -55,10 +56,16 @@ class BaseCommand(ABC):
             mods = rules.modifiers.of(world.player)
             PaceTraits.settle(world.player, mods, moved)
             SkirmishRules.settle(world.player, mods, moved)
+            FocusHabit.settle(world.player, mods, moved, self._is_magic(rules))
         if self.takes_time and self.advances_world:
             rules.time.advance(world, cost, events)
+            FocusHabit.fade(world.player)
             self._finish(world, rules)
         return events
+
+    def _is_magic(self, rules: GameRules) -> bool:
+        """Whether the command used magic, which spends the Focus of a staff."""
+        return False
 
     def _change_pace(self, world: World) -> None:
         """Acting ends a Gargoyle's stillness, and anything but walking a Minotaur's run."""

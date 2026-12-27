@@ -38,6 +38,8 @@ def test_bow_identities_exist(kit):
     assert all(it.attack_time >= 100 for it in launchers(kit, "bow"))
     bows = {it.base: it.attack_time for it in launchers(kit, "bow") if it.tier == 1}
     bolts = {it.base: it.attack_time for it in launchers(kit, "crossbow") if it.tier == 1}
+    # Three quick bolts and a turn of reloading keep the old pace of a repeating crossbow.
+    assert bolts.pop("repeating_crossbow") == 100
     assert min(bolts.values()) > sorted(bows.values())[1] and max(bolts.values()) == 210
     assert quick.ranged_attack < slow.ranged_attack and quick.reach < slow.reach
     assert all(it.armor_pierce for it in launchers(kit, "crossbow"))

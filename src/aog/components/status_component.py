@@ -35,6 +35,8 @@ class StatusComponent:
     spent: set[str] = field(default_factory=set)
     met: set[str] = field(default_factory=set)
     flurry: int = 0
+    stamps: dict[str, int] = field(default_factory=dict)
+    last_spell: str = ""
 
     def clear_poison(self) -> None:
         self.poison = self.poison_turns = 0

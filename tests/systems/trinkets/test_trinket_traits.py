@@ -224,5 +224,5 @@ def test_braced_softens_the_next_melee_hit(kit):
 
 def test_every_trait_is_covered_by_a_modifier(kit):
     traits = kit.content.trinkets.catalog.traits
-    assert len(traits) == 16
+    assert len(traits) == 23
     assert all(set(trait.mods) <= mk.MOD_KEYS for trait in traits.values())

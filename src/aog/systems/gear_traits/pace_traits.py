@@ -16,14 +16,17 @@ Description:
 from __future__ import annotations
 
 from aog.content import modifier_keys as mk
+from aog.core.types import Point
 from aog.ecs.entity import Entity
+from aog.ecs.world import World
 from aog.systems.crafts.constants import CRANE
-from aog.systems.gear_traits.constants import SPRINGING, STEADY_AIM
+from aog.systems.gear_traits.constants import NERVOUS, SPRINGING, STEADY_AIM
 from aog.systems.traits.modifiers import Modifiers
+from aog.systems.habits.constants import FIST_STEP, VAULTING
 from aog.systems.trinkets.constants import SLIPPERY
 
 HANDS = frozenset({"hand1", "hand2"})
-FREE_STEPS = ("free_move", CRANE, SPRINGING, SLIPPERY)
+FREE_STEPS = ("free_move", CRANE, SPRINGING, SLIPPERY, FIST_STEP, VAULTING)
 FREE_HITS = ("free_move", CRANE)
 
 
@@ -53,6 +56,29 @@ class PaceTraits:
             player.status.buffs.pop(STEADY_AIM, None)
         else:
             player.status.buffs[STEADY_AIM] = 1
+
+    @staticmethod
+    def shake(world: World, player: Entity, mods: Modifiers) -> None:
+        """Nervous boots hurry while an enemy that noticed the hero is in sight."""
+        watched = mods.has(mk.NERVOUS) and any(
+            monster.awareness.aware and world.spotted(monster) for monster in world.monsters()
+        )
+        if watched:
+            player.status.buffs[NERVOUS] = 1
+        else:
+            player.status.buffs.pop(NERVOUS, None)
+
+    @staticmethod
+    def may_leave(world: World, player: Entity, mods: Modifiers, tile: Point) -> bool:
+        """A Clingy shield never lets go of an enemy next to its hero."""
+        if not mods.has(mk.CLINGY):
+            return True
+        beside = [
+            m.position.point
+            for m in world.monsters()
+            if world.spotted(m) and m.position.distance_to(player.position) <= 1
+        ]
+        return all(max(abs(x - tile[0]), abs(y - tile[1])) <= 1 for x, y in beside)
 
     @staticmethod
     def shot_factor(player: Entity, mods: Modifiers) -> float:

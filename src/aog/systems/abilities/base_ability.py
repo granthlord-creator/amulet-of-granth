@@ -34,6 +34,7 @@ class BaseAbility(ABC):
     hp_cost_pct: int = 0
     once_per_floor: bool = False
     targeted: bool = False
+    magic: bool = False
     glyph: str = ""
     icon_color: Color = DEFAULT_ICON_COLOR
 

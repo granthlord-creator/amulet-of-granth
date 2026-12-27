@@ -21,6 +21,7 @@ from aog.systems.constants import BUFFS, WAITING_BUFFS
 from aog.systems.crafts.constants import MUTAGEN
 from aog.ui.constants import VITALS_PLATE
 from aog.ui.craft_chips import CraftChips
+from aog.ui.habit_chips import OWN_CHIPS, HabitChips
 from aog.ui.hud_state import HudState
 from aog.ui.keywords.buff_text import BuffText
 from aog.ui.keywords.constants import KEYWORDS
@@ -81,8 +82,18 @@ BUFF_ICONS = {
     "thunder_ward": "bolt",
     "glacier_shell": "snow",
     "weakened": "down",
+    "riposte": "sword",
+    "quick_feet": "boot",
+    "fist_step": "boot",
+    "vaulting": "boot",
+    "ringing": "sword",
+    "focus": "star",
+    "studious": "star",
+    "nervous": "boot",
+    "impatient": "down",
+    "tipsy": "flask",
 }
-HARMFUL = frozenset({"sloth", "rooted", "weakened"})
+HARMFUL = frozenset({"sloth", "rooted", "weakened", "impatient"})
 CHIP_HEIGHT = 30
 ABOUT_POISON = KEYWORDS["Poison"][1]
 ABOUT_BLEED = KEYWORDS["Bleed"][1]
@@ -113,14 +124,14 @@ class StatusChips:
             icon, name, color = DOTS.get(kind, UNKNOWN_DOT)
             chips.append(StatusChip(icon, f"{name}: -{power} HP a turn", turns, color, ABOUT_DOT))
         for buff, turns in sorted(status.buffs.items()):
-            if buff == MUTAGEN:
-                continue  # CraftChips shows it with its bonus.
+            if buff == MUTAGEN or buff in OWN_CHIPS:
+                continue  # Shown with its bonus by the chips below.
             color = LOSS if buff in HARMFUL else TIME
             icon = BUFF_ICONS.get(buff, "spark")
             name, about = BUFFS[buff].display_name, BuffText.of(buff)
             left = 0 if buff in WAITING_BUFFS else turns
             chips.append(StatusChip(icon, name, left, color, about))
-        return chips + CraftChips.of(hud)
+        return chips + HabitChips.of(hud) + CraftChips.of(hud)
 
     def hint_at(self, pos: tuple[int, int]) -> tuple[list[Line], pygame.Rect] | None:
         """The explanation of the effect under the mouse, and where its label is."""

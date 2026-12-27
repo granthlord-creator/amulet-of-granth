@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
@@ -32,6 +33,8 @@ class RestSystem:
     def refusal(self, world: World, sand: int | None = None) -> str | None:
         """Why the hero can't rest now, or None; leave sand out to ignore the price."""
         player = world.player
+        if self._stats.modifiers.of(player).has(mk.GRUDGING):
+            return "Your amulet holds a grudge and won't let you rest"
         if BossRules.fighting(world):
             return "Can't rest in a boss fight"
         if any(world.spotted(monster) for monster in world.monsters()):

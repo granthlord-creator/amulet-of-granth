@@ -105,6 +105,7 @@ class DeathSystem(BaseSystem):
             return
         world.kills += 1
         self._kills.reward(world.player, events)
+        self._kills.boast(world, world.player, events)
         template = self._content.monsters[victim.monster.kind]
         xp = template.xp * self._modifiers.of(world.player).pct(mk.XP_PCT)
         champion = victim.monster.champion is not None

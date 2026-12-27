@@ -17,10 +17,11 @@ from __future__ import annotations
 
 import random
 
-from aog.content.constants import RESIST_NAMES
+from aog.content.constants import OPPOSITES, RESIST_NAMES, STATS
 from aog.content.trinket_catalog import Span, TrinketCatalog, TrinketKind
 from aog.core.trinket_key import AWAKENED, LEGENDARY, MAGIC, TrinketKey
 from aog.factories.legend_namer import LegendNamer
+from aog.factories.trait_picker import TraitPicker
 
 Roll = tuple[str, int]
 
@@ -36,18 +37,31 @@ class TrinketRoller:
         tables = self._catalog.rank_odds
         odds = tables.get(branch) or list(tables.values())[-1]
         rank = rng.choices(list(odds), list(odds.values()))[0]
-        return self.of_rank(kind, rank, tier, rng).text
+        return self.of_rank(kind, rank, tier, rng, branch).text
 
-    def of_rank(self, kind: TrinketKind, rank: str, tier: int, rng: random.Random) -> TrinketKey:
+    def element(self, branch: str, rng: random.Random) -> str:
+        """The element of a Magic item; some branches favour one."""
+        for name, pct in self._catalog.favoured.get(branch, {}).items():
+            if rng.random() * 100 < pct:
+                return name
+            return rng.choice([other for other in RESIST_NAMES if other != name])
+        return rng.choice(tuple(RESIST_NAMES))
+
+    def of_rank(
+        self, kind: TrinketKind, rank: str, tier: int, rng: random.Random, branch: str = ""
+    ) -> TrinketKey:
         if rank == LEGENDARY:
             name = LegendNamer.name(rng)
             return TrinketKey(kind.kind, rank, tier, self.legend_rolls(kind.stats, tier, rng), name)
         stat = self.stat(kind, tier, rng)
         if rank == AWAKENED:
-            trait = rng.choice(self._catalog.traits_of(kind.kind))
+            trait = TraitPicker.for_trinket(self._catalog.traits_of(kind.kind), rng)
             return TrinketKey(kind.kind, rank, tier, (stat,), trait.key)
-        resist = (rng.choice(tuple(RESIST_NAMES)), self._catalog.resistance[tier - 1])
-        return TrinketKey(kind.kind, MAGIC, tier, (resist, stat))
+        element, size = self.element(branch, rng), self._catalog.resistance[tier - 1]
+        resists: tuple[Roll, ...] = ((element, size),)
+        if kind.kind == "ring" and rng.random() * 100 < self._catalog.opposed_pct:
+            resists = ((element, 2 * size), (OPPOSITES[element], -size))
+        return TrinketKey(kind.kind, MAGIC, tier, (*resists, stat))
 
     def stat(self, kind: TrinketKind, tier: int, rng: random.Random) -> Roll:
         """The one stat of a Magic or Awakened piece."""
@@ -60,7 +74,8 @@ class TrinketRoller:
         table = self._catalog.legendary
         stats, resists = list(pool), list(RESIST_NAMES)
         rolls: list[Roll] = []
-        for _ in range(table.rolls[tier - 1]):
+        flawed = rng.random() * 100 < table.flawed_pct
+        for _ in range(table.rolls[tier - 1] + flawed):
             resisting = rng.random() < table.resistance_share
             if resists and (resisting or not stats):
                 element = resists.pop(rng.randrange(len(resists)))
@@ -68,7 +83,17 @@ class TrinketRoller:
             else:
                 name = stats.pop(rng.randrange(len(stats)))
                 rolls.append(self._stat(name, tier, table.attribute, rng))
+        if flawed:
+            rolls.append(self._flaw([s for s in stats if s in STATS], resists, tier, rng))
         return tuple(sorted(rolls, key=lambda roll: roll[0] in RESIST_NAMES))
+
+    def _flaw(
+        self, stats: list[str], resists: list[str], tier: int, rng: random.Random
+    ) -> Roll:
+        """The bad side of a flawed Legendary: a weakness or a lower attribute."""
+        table, name = self._catalog.legendary, rng.choice([*stats, *resists])
+        spans = table.resistance if name in RESIST_NAMES else table.attribute
+        return name, -rng.randint(*spans[tier - 1])
 
     def _stat(
         self, name: str, tier: int, attribute: tuple[Span, ...], rng: random.Random

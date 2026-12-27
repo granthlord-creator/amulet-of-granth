@@ -19,6 +19,7 @@ from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
+from aog.systems.gear_traits.constants import TIPSY
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.guard_rules import GuardRules
 from aog.systems.trinkets.constants import FORTIFY_TURNS
@@ -47,3 +48,11 @@ class PotionTraits:
         if share:
             amount = max(1, self._stats.max_hp(player) * share // 100)
             GuardRules.raise_ward(player, amount, FORTIFY_TURNS, events)
+        tipsy = self._stats.modifiers.of(player).get(mk.TIPSY)
+        if tipsy:
+            player.status.buffs[TIPSY] = tipsy
+
+    def wants_more(self, world: World, player: Entity) -> bool:
+        """Whether a Greedy belt takes a second potion."""
+        chance = self._stats.modifiers.of(player).get(mk.GREEDY)
+        return chance > 0 and world.rng.random() * 100 < chance

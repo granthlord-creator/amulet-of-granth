@@ -49,7 +49,10 @@ WEAPON_STYLES = {
     "warhammer": ItemMaterial.BLUNT,
     "axe": ItemMaterial.AXE,
     "greataxe": ItemMaterial.AXE,
+    "staff": ItemMaterial.BLUNT,
+    "wand": ItemMaterial.TRINKET,
 }
+OFFHAND_STYLES = {"tome": ItemMaterial.BOOK, "orb": ItemMaterial.TRINKET}
 METAL = "metal"
 
 TAKE_CUES = {m: SoundCue(f"take_{m.value}") for m in ItemMaterial}
@@ -71,7 +74,7 @@ class ItemSoundSelector:
                 return ItemMaterial.BOW
             return WEAPON_STYLES.get(item.style, ItemMaterial.BLADE)
         if item.kind == "offhand":
-            return ItemMaterial.BOOK if item.style == "tome" else ItemMaterial.METAL
+            return OFFHAND_STYLES.get(item.style, ItemMaterial.METAL)
         return ItemMaterial.METAL if item.family == METAL else ItemMaterial.CLOTH
 
     def take(self, item: ItemTemplate) -> SoundCue:

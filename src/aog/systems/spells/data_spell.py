@@ -66,7 +66,7 @@ class DataSpell(BaseSpell):
         origin = self._targeting.origin(world, caster, t, tile)
         if t.is_self_cast:
             tile = origin
-        scale = self._harm.scale(caster)
+        scale = self._harm.scale(caster) * self._harm.taste(caster, self.template) // 100
         area = self._targeting.area(world, caster, t, tile)
         ctx = self._executor.context(world, caster, t, scale, tile, events, area, origin)
         self._announce(world, caster)

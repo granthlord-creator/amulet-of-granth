@@ -7,7 +7,8 @@
     "color": [120, 40, 40],
     "elemental": 2,
     "stats": {"int": 3},
-    "min_floor": 4
+    "min_floor": 4,
+    "weight": 0
   },
   {
     "key": "copper_ring",
@@ -262,7 +263,7 @@
     "style": "scroll",
     "color": [220, 200, 150],
     "weight": 4,
-    "desc": "Your main weapon gains +1 damage (up to +5)."
+    "desc": "Your main weapon gains +1 damage, or an orb +2% spell power (up to +5)."
   },
   {
     "key": "scroll_enchant_armor",
@@ -300,6 +301,17 @@
     "color": [220, 200, 150],
     "weight": 5,
     "desc": "Poisons every enemy within 2 tiles of you for 6 turns. It is stronger the deeper you are."
+  },
+  {
+    "key": "scroll_transfer",
+    "name": "Scroll of Transfer",
+    "kind": "scroll",
+    "style": "scroll",
+    "color": [220, 200, 150],
+    "familiar": true,
+    "min_floor": 5,
+    "weight": 1,
+    "desc": "Destroys an Awakened weapon, shield or piece of armour and moves its trait onto a plain one."
   },
   {
     "key": "scroll_acquirement",

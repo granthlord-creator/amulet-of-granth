@@ -31,6 +31,7 @@ class GuardTraits:
             return damage
         mods, buffs = stats.mods, player.status.buffs
         left = damage * (100 + mods.get(mk.RECKLESS_HARM)) / 100
+        left *= 1 + mods.get(mk.THIN_SKINNED) / 100
         if mods.has(mk.LONELY) and cls._alone_with_one(world):
             left *= 1 - mods.get(mk.LONELY) / 100
         if melee and buffs.pop(DUG_IN, None) is not None:

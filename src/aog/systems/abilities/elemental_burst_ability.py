@@ -46,6 +46,7 @@ EFFECTS = {
 
 class ElementalBurstAbility(BaseAbility):
     key = BURST
+    magic = True
     display_name = "Elemental Burst"
     summary = "Hit everyone next to you."
     cooldown = 6

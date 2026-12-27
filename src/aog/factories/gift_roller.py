@@ -48,5 +48,6 @@ class GiftRoller:
         while True:
             key = self._loot.forged(floor, rng)
             item = self._content.item(key)
-            if GearRankCatalog.side(item) == side and wearable(key):
+            orb = item.kind == "offhand" and GearRankCatalog.is_magic(item)
+            if GearRankCatalog.side(item) == side and not orb and wearable(key):
                 return self._ranker.of_rank(item, AWAKENED, rng)

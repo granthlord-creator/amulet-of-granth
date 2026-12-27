@@ -27,6 +27,7 @@ from aog.systems.stats_system import StatsSystem
 
 class AcidFlaskAbility(BaseGroundAbility):
     key = ACID
+    magic = True
     display_name = "Acid Flask"
     summary = "A pool that burns and melts armour."
     cooldown = 15

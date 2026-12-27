@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from aog.content.content_registry import ContentRegistry
 from aog.core.base_event import BaseEvent
+from aog.core.item_key import ItemKey
 from aog.ecs.base_system import BaseSystem
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
@@ -41,6 +42,16 @@ class ItemUseSystem(BaseSystem):
         self._rules = rules
         self._potions = potions
         self._stacks = ItemStacks(content)
+
+    def choices(
+        self, world: World, player: Entity, bag_index: int, chosen: tuple[int, ...] = ()
+    ) -> tuple[int, ...]:
+        """The items that the player can choose from before using this one."""
+        key = player.inventory.cells[bag_index]
+        if key is None or not self._content.item(key).consumable:
+            return ()
+        effect = self._effects.get(ItemKey.base_of(key))
+        return effect.choices(world, player, bag_index, chosen)
 
     def use(
         self,
@@ -86,6 +97,16 @@ class ItemUseSystem(BaseSystem):
             self._effects.get(effect_key).apply(world, player, target, events)
         if drinking:
             self._potions.after(player, events)
+            self._take_second(world, player, key)
             PotionMemory.taste(player, key)
         self._rules.after_use(world, player, key)
         return True
+
+    def _take_second(self, world: World, player: Entity, key: str) -> None:
+        """A Greedy belt swallows another potion of the same kind, if there is one."""
+        cells = player.inventory.cells
+        same = (i for i, cell in enumerate(cells) if cell and self._stacks.same_kind(cell, key))
+        index = next(same, None)
+        if index is not None and self._potions.wants_more(world, player):
+            cells[index] = self._stacks.split(cells[index])[1]
+            world.log("Your greedy belt empties a second bottle.")

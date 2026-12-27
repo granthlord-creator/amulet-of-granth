@@ -22,6 +22,7 @@ from aog.content.spell_template import SpellTemplate
 from aog.ecs.entity import Entity
 from aog.systems.crafts.blood_debt import BloodDebt
 from aog.systems.elements.element_choice import ElementChoice
+from aog.systems.habits.spell_habits import SpellHabits
 from aog.systems.mana.mana_system import ManaSystem
 from aog.systems.stats_system import StatsSystem
 
@@ -46,6 +47,7 @@ class SpellCosts:
         cost = stats.max_hp * share * stats.mods.pct(mk.BLOOD_COST_PCT) / 100
         if blood_magic and caster.health.hp >= stats.max_hp:
             cost *= 1 - stats.mods.get(mk.OVERFLOWING) / 100
+        cost *= SpellHabits.cost_share(caster, stats.mods, template.key)
         return max(1, round(cost))
 
     def mana_cost(self, caster: Entity, template: SpellTemplate) -> int:
@@ -56,7 +58,8 @@ class SpellCosts:
         spare = mods.get(mk.OVERFLOWING)
         if spare and self.mana.current(caster) >= self.mana.max_mana(caster):
             share = share * (100 - spare) / 100
-        return math.ceil(template.mana * share / 100)
+        share *= SpellHabits.cost_share(caster, mods, template.key)
+        return math.ceil(round(template.mana * share / 100, 6))
 
     def label(self, caster: Entity, template: SpellTemplate) -> str:
         if self.blood_cost(caster, template):
@@ -77,10 +80,12 @@ class SpellCosts:
         """Charge the caster and return the health spent."""
         if not caster.is_player:
             return 0
-        blood = self.blood_cost(caster, template)
+        blood, mana = self.blood_cost(caster, template), 0
         caster.health.hp -= blood
         if self._stats.modifiers.of(caster).has(mk.BLOOD_MAGIC):
             BloodDebt.owe(caster, blood)
         else:
-            self.mana.spend(caster, self.mana_cost(caster, template))
+            mana = self.mana_cost(caster, template)
+            self.mana.spend(caster, mana)
+        SpellHabits.paid(caster, template.key, mana, blood)
         return blood

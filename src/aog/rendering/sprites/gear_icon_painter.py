@@ -27,6 +27,7 @@ from aog.rendering.sprites.ranged_gear_painter import RangedGearPainter
 HANDLE = (120, 85, 50)
 GUARD = (110, 80, 50)
 GOLD_TRIM = (220, 190, 80)
+GLASS, GLASS_SHINE = (92, 158, 224), (214, 240, 255)
 METAL = "metal"
 
 
@@ -51,6 +52,12 @@ class GearIconPainter:
     @staticmethod
     def _two_hander(s: pygame.Surface, it: ItemTemplate) -> None:
         c = it.color
+        if it.style == "staff":
+            pygame.draw.line(s, c, (2, 14), (10, 6), 2)
+            pygame.draw.line(s, shade(c, 0.7), (4, 13), (10, 7))
+            pygame.draw.circle(s, shade(c, 0.8), (12, 4), 4, 1)
+            GearIconPainter._glass(s, (12, 4), 2)
+            return
         pygame.draw.line(s, HANDLE, (1, 15), (8, 8), 2)
         if it.style == "greatsword":
             pygame.draw.line(s, c, (5, 10), (15, 0), 3)
@@ -63,6 +70,12 @@ class GearIconPainter:
             pygame.draw.polygon(s, c, [(9, 0), (15, 0), (15, 9), (11, 5)])
 
     @staticmethod
+    def _glass(s: pygame.Surface, middle: tuple[int, int], radius: int) -> None:
+        """The shining glass that every tool of a caster carries."""
+        pygame.draw.circle(s, GLASS, middle, radius)
+        s.set_at((middle[0] - 1, middle[1] - 1), GLASS_SHINE)
+
+    @staticmethod
     def _one_hander(s: pygame.Surface, it: ItemTemplate) -> None:
         c = it.color
         if it.style == "dagger":
@@ -72,6 +85,14 @@ class GearIconPainter:
         elif it.style == "axe":
             pygame.draw.line(s, HANDLE, (3, 13), (11, 5), 2)
             pygame.draw.polygon(s, c, [(9, 3), (14, 2), (13, 8), (11, 6)])
+        elif it.style == "spear":
+            pygame.draw.line(s, HANDLE, (1, 14), (10, 5), 2)
+            pygame.draw.polygon(s, c, [(9, 4), (15, 0), (11, 6)])
+            pygame.draw.line(s, GUARD, (8, 5), (10, 7))
+        elif it.style == "wand":
+            pygame.draw.line(s, c, (3, 12), (10, 5), 2)
+            pygame.draw.line(s, GOLD_TRIM, (4, 10), (6, 12))
+            GearIconPainter._glass(s, (11, 4), 2)
         elif it.style == "mace":
             pygame.draw.line(s, HANDLE, (3, 13), (10, 6), 2)
             pygame.draw.circle(s, c, (11, 5), 3)
@@ -87,6 +108,11 @@ class GearIconPainter:
             pygame.draw.rect(s, c, (3, 2, 10, 12))
             pygame.draw.rect(s, (230, 220, 190), (4, 3, 1, 10))
             pygame.draw.rect(s, (240, 200, 90), (7, 6, 4, 3))
+        elif it.style == "orb":
+            pygame.draw.rect(s, c, (4, 11, 8, 3))
+            pygame.draw.line(s, shade(c, 0.7), (3, 14), (12, 14))
+            GearIconPainter._glass(s, (8, 7), 5)
+            pygame.draw.circle(s, GLASS_SHINE, (6, 5), 1)
         elif it.style == "buckler":
             pygame.draw.circle(s, c, (8, 8), 6)
             pygame.draw.circle(s, (200, 200, 210), (8, 8), 2)

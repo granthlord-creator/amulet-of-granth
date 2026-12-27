@@ -51,7 +51,10 @@ class TrinketLoader:
                 cls._spans(best["resistance"]),
                 tuple(best["rolls"]),
                 best["resistance_share"],
+                best["flawed_pct"],
             ),
+            favoured=data["favoured"],
+            opposed_pct=data["opposed_pct"],
         )
 
     @staticmethod
