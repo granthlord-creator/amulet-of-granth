@@ -40,6 +40,7 @@ TEXTS: dict[str, str] = {
     "shrug_off": "Slows, stuns, roots and poison don't work on you.",
     "shield_of_faith": "Arrows and spells can't enter your Holy Ground.",
     "absorb": "The next enemy spell or arrow does nothing and gives you mana.",
+    "crane_step": "Your next step or hit takes no time.",
     "free_move": "Your next step or attack takes no time.",
     "opening_blow": (
         f"Your next hit deals {OPENING_BLOW_PCT}% more, or your next two with Follow-Up."

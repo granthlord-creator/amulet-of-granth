@@ -51,7 +51,7 @@ class MoveCommand(BaseCommand):
             return None
         target = world.blocker_at(tx, ty)
         if target is not None:
-            free = player.status.buffs.pop("free_move", None) is not None
+            free = PaceTraits.free_hit(player)
             speed = self._run_up(world, rules, player, target)
             rules.combat.player_attack(world, player, target, events, multiplier=speed)
             return 0 if free else rules.stats.attack_time(player)

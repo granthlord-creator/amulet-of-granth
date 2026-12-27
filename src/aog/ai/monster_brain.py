@@ -38,6 +38,7 @@ from aog.ai.chase_ai import ChaseAi
 from aog.ai.close_quarters import CloseQuarters
 from aog.ai.decoyed_ai import DecoyedAi
 from aog.ai.monster_caster_protocol import MonsterCasterProtocol
+from aog.ai.turned_ai import TurnedAi
 from aog.content.constants import (
     BOMBER,
     CALLER,
@@ -84,6 +85,7 @@ class MonsterBrain(BaseMonsterAi):
         projectiles: ProjectileSystem,
     ) -> None:
         self._chase = ChaseAi(combat, caster)
+        self._turned = TurnedAi(combat)
         self._behaviours: dict[str, BaseBehaviour] = {
             SHOOTER: ShooterBehaviour(caster),
             COWARD: CowardBehaviour(),
@@ -109,6 +111,8 @@ class MonsterBrain(BaseMonsterAi):
         if BoneRules.is_pile(monster):
             return
         if DecoyedAi.try_act(world, monster, events):
+            return
+        if self._turned.try_act(world, monster, events):
             return
         lost = CloseQuarters.begin(world, monster)
         if not lost or "fear" in monster.status.buffs:

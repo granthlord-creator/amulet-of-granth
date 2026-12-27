@@ -46,6 +46,23 @@ REND_POWER = 0.5
 REND_BLEED_PCT = 25
 REND_TURNS = 6
 
+PRESSURED = "pressured"
+PRESSURE_TURNS = 3
+PRESSURE_REACH = 5
+PRESSURE_BLOW_PCT = 50
+NUMBED = "numbed"
+NUMBED_BLOW_PCT = 75
+STONE_BREAK_TURNS = 5
+STEP_RANGE = 3
+PALM_HITS = 4
+PALM_POWER = 0.6
+ROLL_POWER = 0.5
+CRANE = "crane_step"
+TIGER_STEP_PCT = 10
+TIGER_CAP_PCT = 50
+# Tiger Style forgets its target after this many turns without a hit.
+TIGER_MEMORY = 2
+
 POISONED_BLADE = "poisoned_blade"
 VENOM_JUMP = 3
 TOSS_RANGE = 5

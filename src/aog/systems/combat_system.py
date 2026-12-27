@@ -42,10 +42,13 @@ from aog.systems.constants import (
 )
 from aog.systems.crafts.blade_venom import BladeVenom
 from aog.systems.crafts.constants import DISARM_BLOW_PCT, DISARMED
+from aog.systems.crafts.crane_style import CraneStyle
 from aog.systems.crafts.curse_rules import CurseRules
 from aog.systems.crafts.flowing_water import FlowingWater
+from aog.systems.crafts.foe_strength import FoeStrength
 from aog.systems.crafts.rampage import RampageRules
 from aog.systems.crafts.shrug_off import ShrugOff
+from aog.systems.crafts.tiger_style import TigerStyle
 from aog.systems.crafts.zwerchhau import Zwerchhau
 from aog.systems.death_system import DeathSystem
 from aog.systems.defense_rules import DefenseRules
@@ -94,9 +97,12 @@ class CombatSystem(BaseSystem):
         events: list[BaseEvent],
         multiplier: float = 1.0,
         pierce: bool = False,
+        plain: bool = False,
     ) -> None:
-        """A melee hit, which Flurrying gloves sometimes land twice."""
-        self._strike(world, player, target, events, multiplier, pierce)
+        """A melee hit, which Flurrying gloves sometimes land twice; a plain one is only a fist."""
+        self._strike(world, player, target, events, multiplier, pierce, plain)
+        if plain:
+            return
         if BlowTraits.flurries(player, target, self._stats.derive(player)):
             world.log("Your hands are faster than the eye!")
             self._strike(world, player, target, events, multiplier, pierce)
@@ -109,23 +115,25 @@ class CombatSystem(BaseSystem):
         events: list[BaseEvent],
         multiplier: float,
         pierce: bool,
+        plain: bool = False,
     ) -> None:
         rng, stats = world.rng, self._stats.derive(player)
         boost = self.outgoing.boost(world, player, target, stats, weapon=True)
         crit = OutgoingDamageRules.is_crit(rng, player, stats)
         raw = (stats.phys_min + rng.randint(0, 2)) * multiplier * boost.factor
         phys = DefenseRules.hit(int(raw), 0 if pierce else self._stats.defense(target))
-        elemental = stats.elemental
+        elemental, procs = (0, ()) if plain else (stats.elemental, stats.procs)
         if crit:
             mult = boost.crit_mult(stats.crit_mult)
             phys, elemental = phys * mult // 100, elemental * mult // 100
-        if "storm" in stats.procs and rng.random() * 100 < STORM_CHANCE:
+        if "storm" in procs and rng.random() * 100 < STORM_CHANCE:
             elemental += STORM_DAMAGE
             events.append(ElementProcTriggeredEvent(target.eid, "storm"))
         total = EchoRules.dealt(player, phys + elemental)
         total = self.guard.soften(world, player, target, total, events)
         elemental = min(total, EchoRules.dealt(player, elemental))
         OutgoingDamageRules.spend(player)
+        TigerStyle.count(world, player, target, stats.mods)
         unseen = not target.awareness.aware
         target.health.hp -= total
         target.awareness.notice(player.position.point)
@@ -145,7 +153,7 @@ class CombatSystem(BaseSystem):
         self.curses.share(world, target, total, events)
         if target.health.hp > 0:
             BladeVenom.coat(player, target, stats, events)
-            self._apply_procs(target, stats.procs, events)
+            self._apply_procs(target, procs, events)
         BlowTraits.crush(self._stats, target, stats, crit, events)
         BlowTraits.vanish(player, target, stats, unseen)
         self._finish(world, player, target, events)
@@ -214,6 +222,8 @@ class CombatSystem(BaseSystem):
             missed = f"You block the {monster.name} with your shield."
             self.shield.block_blow(monster, player, stats, events)
         if missed is not None:
+            if not blocked:
+                CraneStyle.dodged(world, player, stats.mods)
             events.append(AttackMissedEvent(monster.eid, player.eid))
             world.log(missed)
             if player.is_echo:
@@ -226,7 +236,7 @@ class CombatSystem(BaseSystem):
         damage = (monster.combat.base_attack + rng.randint(0, 2)) * (2 if crit else 1)
         if DISARMED in monster.status.buffs:
             strength = strength * DISARM_BLOW_PCT // 100
-        damage = max(1, damage * strength // 100)
+        damage = FoeStrength.soften(monster, max(1, damage * strength // 100))
         damage = self._incoming.blow(damage, template.element, stats)
         damage = ArmourTraits.wary(world, player, monster, damage, stats.mods)
         damage = GuardTraits.soften(world, player, damage, stats, melee=True)

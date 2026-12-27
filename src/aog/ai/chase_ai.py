@@ -72,6 +72,7 @@ class ChaseAi(BaseMonsterAi):
         """Take one step on the shortest way around the other monsters."""
         position = monster.position
         others = [m.position.point for m in world.monsters() if m is not monster]
+        others = [point for point in others if point != goal]
         path = PathFinder.path(world.game_map.walkable, position.point, goal, others)
         if path:
             nx, ny = path[0]

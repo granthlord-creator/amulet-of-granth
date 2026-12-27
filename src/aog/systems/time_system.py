@@ -29,6 +29,7 @@ from aog.systems.crafts.floor_traps import FloorTraps
 from aog.systems.crafts.fury import FuryRules
 from aog.systems.crafts.holy_ground_rules import HolyGroundRules
 from aog.systems.crafts.holy_retribution import HolyRetribution
+from aog.systems.crafts.pressure_rules import PressureRules
 from aog.systems.echo.echo_system import EchoSystem
 from aog.systems.echo.foe_picker import FoePicker
 from aog.systems.fov_system import FovSystem
@@ -94,6 +95,9 @@ class TimeSystem:
                 self._retribution.release(world, events)
             self._court.settle(world, events)
         FuryRules.suffer(player)
+        for body in world.party():
+            if body.craft is not None:
+                body.craft.stand_in = -1
         self._check_victory(world, events)
 
     def _end_turn(self, world: World, events: list[BaseEvent]) -> None:
@@ -136,7 +140,8 @@ class TimeSystem:
         while player.alive and monster.alive:
             foe = FoePicker.pick(world, monster)
             start = monster.position.point
-            mark = Decoy.lure(world, monster) or foe.position.point
+            ally = PressureRules.ally(world, monster) or foe
+            mark = Decoy.lure(world, monster) or ally.position.point
             adjacent = Decoy.beside(start, mark)
             need = self._stats.attack_time(monster) if adjacent else self._stats.move_time(monster)
             if monster.energy.energy < need:

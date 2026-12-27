@@ -2132,6 +2132,58 @@
    "..ssyyyss..",
    "..ssyyyss.."
   ],
+  "rolling_stone": [
+   ".....www...",
+   "....wwwww..",
+   ".C.wwswwww.",
+   "C..wwwwsww.",
+   ".C.wswwwww.",
+   "C..wwwwwws.",
+   "....wwsws..",
+   ".R...sss...",
+   "RRR......R.",
+   ".R...R..RRR",
+   "....RRR..R."
+  ],
+  "still_water": [
+   "...........",
+   "....WWW....",
+   "..WW...WW..",
+   ".W..CCC..W.",
+   "W..C...C..W",
+   "W..C.W.C..W",
+   "W..C...C..W",
+   ".W..CCC..W.",
+   "..WW...WW..",
+   "....WWW....",
+   "..........."
+  ],
+  "crane_style": [
+   ".WW........",
+   "RWWWO......",
+   "..WW.......",
+   "..WW...WW..",
+   "...WWWWWWk.",
+   "...WWWWWkk.",
+   "....WWWWk..",
+   ".....O.O...",
+   ".....O.OO..",
+   ".....O.....",
+   "....OO....."
+  ],
+  "tiger_style": [
+   "O.k.O.k.O..",
+   "OO.OOO.OOk.",
+   ".OOOOOOO...",
+   "kOkOOOkOk..",
+   ".OOOOOOO...",
+   "kOOWWWOOk..",
+   ".OWWkWWO...",
+   "..OWWWO....",
+   "...........",
+   ".R..R..R...",
+   "R..R..R...."
+  ],
   "red_mist": [
    "YYYYYYYYYYY",
    ".RRRRRRRRR.",

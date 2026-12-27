@@ -50,6 +50,7 @@ BUFF_ICONS = {
     "shrug_off": "shield",
     "shield_of_faith": "star",
     "free_move": "boot",
+    "crane_step": "boot",
     "opening_blow": "sword",
     "flowing_water": "wind",
     "keen_moment": "star",

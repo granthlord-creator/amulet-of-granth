@@ -38,9 +38,11 @@ DUEL = ("skullsplitter", "come_and_die", "shrug_off", "grudge")
 PULL = ("judgement", "wide_blessing", "chains_of_light", "crusade")
 HEAL = ("lay_on_hands", "faithful_shield", "shield_of_faith", "sanctuary")
 HOLY = ("holy_ground", "aegis", "lay_on_hands", "chains_of_light", "shield_of_faith")
+SHOVE = ("empty_step", "rolling_stone", "pressure_point", "crane_style")
+FISTS = ("hundred_palms", "still_water", "stone_breaker", "tiger_style")
 SELF = ("rampage", "blood_call", "shrug_off")
 UNAIMED = (*SELF, "brace", "switch", "cleave", "poisoned_blade", "elemental_burst")
-UNAIMED += ("absorb", *HOLY)
+UNAIMED += ("absorb", "flowing_water", *HOLY)
 FIRST = ("weapon_throw", "rhythm", "execute", "zwerchhau")
 SECOND = ("lunge", "sunder", "disarm", "follow_up")
 SWORD, SPARE = "rusty_sword", "rusty_greatsword"
@@ -117,6 +119,8 @@ class ClassBot:
         ("berserker", DUEL),
         ("paladin", PULL),
         ("paladin", HEAL),
+        ("monk", SHOVE),
+        ("monk", FISTS),
         ("elementalist", WALLS),
         ("elementalist", CRYSTAL),
     ],

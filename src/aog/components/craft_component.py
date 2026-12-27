@@ -39,6 +39,12 @@ class CraftComponent:
     aegis_taken: int = 0
     aegis_blast: int = 0
     flow_tick: int = -1
+    flow_used: int = 0
+    stand_in: int = -1
+    crane_tick: int = -1
+    tiger_foe: int = -1
+    tiger_hits: int = 0
+    tiger_tick: int = 0
     counter_tick: int = -1
     countered: list[int] = field(default_factory=list)
     element_turn: int = 0

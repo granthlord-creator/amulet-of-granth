@@ -353,6 +353,90 @@
       ]
     }
   ],
+  "monk": [
+    {
+      "level": 5,
+      "options": [
+        {
+          "key": "empty_step",
+          "name": "Empty Step",
+          "ability": true,
+          "desc": "Swap places with an enemy up to 3 tiles away. The next blow or arrow aimed at you this turn hits it instead."
+        },
+        {
+          "key": "hundred_palms",
+          "name": "Hundred Palms",
+          "ability": true,
+          "desc": "Four fast hits on an enemy next to you, each for 60% damage."
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "options": [
+        {
+          "key": "rolling_stone",
+          "name": "Rolling Stone",
+          "upgrades": [
+            "throw"
+          ],
+          "mods": {
+            "rolling_stone": 1
+          },
+          "desc": "A thrown enemy knocks down everyone in its path for 50% damage. They lose a turn."
+        },
+        {
+          "key": "still_water",
+          "name": "Still Water",
+          "upgrades": [
+            "flowing_water"
+          ],
+          "mods": {
+            "still_water": 1
+          },
+          "desc": "Flowing Water turns back two attacks each turn instead of one."
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "options": [
+        {
+          "key": "pressure_point",
+          "name": "Pressure Point",
+          "ability": true,
+          "desc": "For 3 turns, an enemy next to you attacks its nearest ally. Bosses and lone enemies hurt you half as much instead."
+        },
+        {
+          "key": "stone_breaker",
+          "name": "Stone Breaker",
+          "ability": true,
+          "desc": "Hit an enemy next to you. For 5 turns it has half Defense and deals 25% less damage."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "options": [
+        {
+          "key": "crane_style",
+          "name": "Crane Style",
+          "mods": {
+            "crane_style": 1
+          },
+          "desc": "Once per turn, dodging a blow makes your next step or hit take no time."
+        },
+        {
+          "key": "tiger_style",
+          "name": "Tiger Style",
+          "mods": {
+            "tiger_style": 1
+          },
+          "desc": "Each hit in a row on the same enemy deals 10% more damage, up to 50%."
+        }
+      ]
+    }
+  ],
   "elementalist": [
     {
       "level": 1,

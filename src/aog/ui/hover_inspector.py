@@ -52,6 +52,8 @@ CRAFT_LINES = {
     "rend": "Torn open: it bleeds every turn",
     "goaded": "Goaded: it must fight you up close",
     "chained": "Chained: it can't leave the Holy Ground",
+    "pressured": "Turned: it attacks its friends, or hurts you half as much",
+    "numbed": "Its arms are numb: 25% less damage",
     "melted": "Its armour has melted",
     "sundered": "Its armour is broken: half Defense",
     "disarmed": "Disarmed: half damage, and it can't shoot",

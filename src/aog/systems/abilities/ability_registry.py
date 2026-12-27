@@ -41,13 +41,16 @@ from aog.systems.abilities.distill_ability import DistillAbility
 from aog.systems.abilities.elemental_bolt_ability import ElementalBoltAbility
 from aog.systems.abilities.elemental_burst_ability import ElementalBurstAbility
 from aog.systems.abilities.elemental_wall_ability import ElementalWallAbility
+from aog.systems.abilities.empty_step_ability import EmptyStepAbility
 from aog.systems.abilities.execute_ability import ExecuteAbility
 from aog.systems.abilities.holy_ground_ability import HolyGroundAbility
+from aog.systems.abilities.hundred_palms_ability import HundredPalmsAbility
 from aog.systems.abilities.judgement_ability import JudgementAbility
 from aog.systems.abilities.kunai_ability import KunaiAbility
 from aog.systems.abilities.lay_on_hands_ability import LayOnHandsAbility
 from aog.systems.abilities.leap_ability import LeapAbility
 from aog.systems.abilities.lunge_ability import LungeAbility
+from aog.systems.abilities.pressure_point_ability import PressurePointAbility
 from aog.systems.abilities.prime_ability import PrimeAbility
 from aog.systems.abilities.rend_ability import RendAbility
 from aog.systems.abilities.self_buff_ability import SelfBuffAbility
@@ -58,6 +61,7 @@ from aog.systems.abilities.shield_of_faith_ability import ShieldOfFaithAbility
 from aog.systems.abilities.shrug_off_ability import ShrugOffAbility
 from aog.systems.abilities.skullsplitter_ability import SkullsplitterAbility
 from aog.systems.abilities.smoke_bomb_ability import SmokeBombAbility
+from aog.systems.abilities.stone_breaker_ability import StoneBreakerAbility
 from aog.systems.abilities.switch_ability import SwitchAbility
 from aog.systems.abilities.throw_ability import ThrowAbility
 from aog.systems.abilities.weapon_throw_ability import WeaponThrowAbility
@@ -126,6 +130,10 @@ class AbilityRegistry:
             ShadowstepAbility(stats, fov),
             DecoyAbility(stats, zones),
             ThrowAbility(combat, stats, fov),
+            EmptyStepAbility(stats, fov),
+            HundredPalmsAbility(combat, stats),
+            PressurePointAbility(stats),
+            StoneBreakerAbility(combat, stats),
             BombAbility(content, combat, stats, brews),
             DistillAbility(content, stats),
             BloodCurseAbility(stats),

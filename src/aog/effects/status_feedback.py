@@ -51,6 +51,7 @@ STATUS_LABELS = {
     "rampage": ("RAMPAGE!", RED),
     "shrug_off": ("SHRUGGED OFF!", GOLD),
     "goaded": ("GOADED!", RED),
+    "pressured": ("TURNED!", PURPLE),
     "chained": ("CHAINED!", GOLD),
     "shield_of_faith": ("SHIELD OF FAITH!", GOLD),
     "faith_held": ("HELD BACK!", GOLD),

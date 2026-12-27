@@ -25,6 +25,7 @@ from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.afflictions.poison_rules import PoisonRules
 from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.crafts.constants import BLADE_POISON, REND
+from aog.systems.crafts.foe_strength import FoeStrength
 from aog.systems.crafts.rampage import RampageRules
 from aog.systems.crafts.shrug_off import ShrugOff
 from aog.systems.death_system import DeathSystem
@@ -127,6 +128,7 @@ class AfflictionSystem:
             return 0
         if target.is_player:
             worn = self._stats.derive(target)
+            amount = FoeStrength.soften(attacker, amount)
             amount = ArmourTraits.wary(world, target, attacker, amount, worn.mods)
             amount = GuardTraits.soften(world, target, amount, worn, melee=False)
             amount = GuardRules.soften(world, target, amount)

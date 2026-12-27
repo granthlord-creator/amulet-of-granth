@@ -20,6 +20,7 @@ from aog.systems.crafts.constants import BREWS, FURY_CAP, HOLY_COLOR
 from aog.systems.crafts.fury import FuryRules
 from aog.systems.crafts.holy_ground_rules import LASTING, HolyGroundRules
 from aog.systems.crafts.holy_retribution import HolyRetribution
+from aog.systems.crafts.tiger_style import TigerStyle
 from aog.systems.traits.guard_rules import GuardRules
 from aog.ui.hud_state import HudState
 from aog.ui.status_chip import StatusChip
@@ -44,6 +45,10 @@ class CraftChips:
             about = "It lies on the floor. Walk over it to take it back."
             chips.append(StatusChip("sword", label, 0, BRASS_LIGHT, about))
         chips += CraftChips._holy_ground(hud)
+        tiger = TigerStyle.pct(hud.world, player, hud.rules.modifiers.of(player))
+        if tiger:
+            about = "Your next hit on the same enemy deals this much more damage."
+            chips.append(StatusChip("sword", f"Tiger Style: +{tiger}%", 0, FURY_COLOR, about))
         if craft.aegis_up:
             power = HolyRetribution.power(craft.aegis_taken, hud.rules.stats.max_hp(player))
             label = f"Holy Retribution: {power}"

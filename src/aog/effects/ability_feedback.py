@@ -35,6 +35,7 @@ from aog.systems.crafts.constants import (
     BLOOD_CURSE,
     CHAINED,
     DISARMED,
+    PRESSURED,
     RETRIBUTION,
 )
 from aog.systems.elements.constants import ABSORB, ABSORBED, BOLT, BURST, CONDUIT, WALL
@@ -74,6 +75,7 @@ STATUS_ART = {
     DISARMED: "disarm",
     GOADED: "blood_call",
     CHAINED: CHAINED,
+    PRESSURED: PRESSURED,
 }
 TICK_ART = {"holy": "holy_ground"}
 

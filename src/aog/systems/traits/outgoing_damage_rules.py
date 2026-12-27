@@ -30,6 +30,7 @@ from aog.systems.constants import (
 )
 from aog.systems.crafts.constants import OPENING
 from aog.systems.crafts.fury import FuryRules
+from aog.systems.crafts.tiger_style import TigerStyle
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.gear_traits.blow_traits import BlowTraits
 from aog.systems.trinkets.attack_traits import AttackTraits
@@ -61,6 +62,7 @@ class OutgoingDamageRules:
         factor *= AttackTraits.factor(world, player, stats, weapon)
         if weapon:
             factor *= BlowTraits.factor(target, stats)
+            factor *= TigerStyle.factor(world, player, target, mods)
         factor *= 1 + FuryRules.pct(world, player, stats) / 100
         backstab = weapon and mods.has(mk.BACKSTAB) and self.is_unaware(player, target)
         if backstab:

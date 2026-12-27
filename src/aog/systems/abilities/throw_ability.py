@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
 from aog.core.types import Point
 from aog.ecs.entity import Entity
@@ -23,11 +24,13 @@ from aog.events.entity_moved_event import EntityMovedEvent
 from aog.systems.abilities.ability_targeting import AbilityTargeting
 from aog.systems.abilities.base_two_step_ability import BaseTwoStepAbility
 from aog.systems.combat_system import CombatSystem
+from aog.systems.crafts.constants import ROLL_POWER
 from aog.systems.crafts.stun_rules import StunRules
 from aog.systems.crafts.throw_plan import THROW_RANGE, ThrowPlan, ThrowPlanner
 from aog.systems.fov_system import FovSystem
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
+from aog.world.line_of_fire import LineOfFire
 
 LOST_TURNS = 1
 
@@ -68,7 +71,16 @@ class ThrowAbility(BaseTwoStepAbility):
         if isinstance(plan, str):
             return TargetPreview(reason=plan)
         start = plan.thrown.position.point
-        return TargetPreview(path=(start, plan.landing), area=(tile,), valid=True)
+        bowled = tuple(m.position.point for m in self._bowled(world, player, plan, tile))
+        return TargetPreview(path=(start, plan.landing), area=(*bowled, tile), valid=True)
+
+    def _bowled(self, world: World, player: Entity, plan: ThrowPlan, tile: Point) -> list[Entity]:
+        """Everyone a Rolling Stone knocks down between the start and the landing."""
+        if plan.vault or not self._stats.modifiers.of(player).has(mk.ROLLING_STONE):
+            return []
+        path = LineOfFire.trace(world.game_map, plan.thrown.position.point, tile, THROW_RANGE)
+        met = (world.blocker_at(*step) for step in LineOfFire.until(path, tile))
+        return [m for m in met if m and not m.is_player and m not in (plan.thrown, plan.struck)]
 
     def activate_from(
         self,
@@ -88,7 +100,11 @@ class ThrowAbility(BaseTwoStepAbility):
             self._combat.player_attack(world, player, plan.thrown, events)
             return cost
         world.log(f"You throw the {plan.thrown.name}!")
+        bowled = self._bowled(world, player, plan, tile)
         self._combat.player_attack(world, player, plan.thrown, events)
+        for monster in bowled:
+            self._combat.player_attack(world, player, monster, events, multiplier=ROLL_POWER)
+            StunRules.stun(self._stats, monster, LOST_TURNS, events)
         if plan.thrown.alive:
             self._move(plan.thrown, plan.landing, events)
         if plan.struck is not None and plan.struck.alive:

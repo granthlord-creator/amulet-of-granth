@@ -1,6 +1,6 @@
 # Class progression
 
-How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar, the icons and the Warrior, the Rogue, the Berserker, the Paladin and the Elementalist up to level 20 are built. The other classes, and everything from level 25 on, are not.**
+How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar, the icons and the Warrior, the Rogue, the Berserker, the Paladin, the Monk and the Elementalist up to level 20 are built. The other classes, and everything from level 25 on, are not.**
 
 What each class can do at level 1 is in [CLASS_DESIGN.md](CLASS_DESIGN.md). This file adds what comes after, plus two new classes: the Elementalist and the Ranger.
 
@@ -369,6 +369,8 @@ Damage is in power, like spells (Spark has 5, Firebolt 10). No class ability cos
 - A thrown boss can't be thrown again for 5 turns.
 - **Pressure Point:** an enemy with no ally nearby hits you for half damage instead. Bosses do too.
 - **Hundred Palms:** extra effects such as fire or venom count once, not four times.
+- **Decided while building:** Empty Step works on heavy enemies and bosses too. Whoever takes the Monk's place is hit by the next blow *or* arrow, once, even if it is the attacker itself; a boss that would hit itself only misses. Spells still hit the Monk. The first of the Hundred Palms is a normal hit, the other three carry no element, venom or lightning, and Defense counts against each of them. Rolling Stone hits everyone between the enemy's old place and its new one, but not when you vault over a heavy enemy. A pressured enemy looks for allies within 5 tiles and in sight. Its kills count as the Monk's. Pressure Point itself deals no damage. Pressure Point and Stone Breaker weaken arrows and spells too. Crane Style's free move waits until you use it, but there is never more than one, and a blow stopped by a shield doesn't count. Abilities neither use it up nor become free.
+- **Tested:** a simple bot fought on the first Crypts floor for 350 actions at level 20, 12 runs for each set of choices, with good wraps (Runewoven +2). Hundred Palms with Stone Breaker ended with 26% to 38% of its health and died in 3 of 48 runs. Empty Step with Pressure Point and Crane Style ended with 33% to 36% and never died. The same with Tiger Style ended with 8% to 18% and died in 10 of 24 runs: throwing enemies about and hitting one in a row don't fit together. Crane Style ended with more health than Tiger Style in all four pairs, so watch it. Without fist damage on the wraps, a Monk at level 20 died in nearly every run.
 - **For later:** the Monk uses no weapon or body armour, so it finds far less useful loot than anyone else. Wraps and sandals need strong late versions. See [ITEM_DESIGN.md](ITEM_DESIGN.md).
 
 ## Alchemist: drink it, throw it, or distill it

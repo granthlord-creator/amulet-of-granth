@@ -193,13 +193,14 @@ Thorns hurt a monster that hits you, ignoring its Defense. The Minotaur's Headbu
 A monster's melee attack is checked in this order:
 
 ```
-1. Flowing Water (Monk): the first attack each turn is turned away
+1. Flowing Water (Monk): the first attack each turn is turned away, or two with Still Water. After an Empty Step, whoever took your place is hit
 2. Luck (Halfling 12%), then dodge %, then block % (from your shield, plus your class and perks)
 3. damage = attack + (0 to 2);  5% chance to crit: x2
 4. physical part:  x 50 / (50 + your Defense)
 5. elemental part: x (100 - resistance %)          (half of the blow, if the monster has an element)
 6. Brace: x 60% with a shield, x 80% without;  Holy Ground: x 75%;  Gargoyle's stillness: x 70%   (at least 1)
-7. your shield points absorb what is left
+7. Pressure Point: x 50%;  Stone Breaker: x 75%   (at least 1)
+8. your shield points absorb what is left
 ```
 
 Enemy arrows can't be dodged by chance, but **a shield can block them and Defense softens them**. Enemy spells ignore Defense, dodge and block, so step aside. Resistances, Brace, Holy Ground and shields still protect you. Fire resistance also weakens burning, and poison and bleeding resistance weaken spells that poison or bleed. Their damage is power x (100 + 8 x (Floor - 1))%.
@@ -405,7 +406,7 @@ Each level gives +2 max health and one point. You choose where it goes: Strength
 | 35 | 34,476 |
 | 40 | 49,018 |
 
-At levels 5, 10, 15 and 20 a Warrior, Rogue, Berserker, Paladin or Elementalist also picks one of two talents, listed under [Classes and abilities](#13-classes-and-abilities). The game waits until you choose. Other classes have no talents yet.
+At levels 5, 10, 15 and 20 a Warrior, Rogue, Berserker, Paladin, Monk or Elementalist also picks one of two talents, listed under [Classes and abilities](#13-classes-and-abilities). The game waits until you choose. Other classes have no talents yet.
 
 ### Perks
 
@@ -685,6 +686,13 @@ Bare fists, quick feet. Uses enemies against each other.
 - **Abilities:** Throw, Flowing Water
 - **Starts with:** Ragged Wraps, Ragged Sandals
 
+| Level | Choose one |
+|---|---|
+| 5 | **Empty Step** or **Hundred Palms** |
+| 10 | **Rolling Stone:** a thrown enemy knocks down everyone in its path for 50% damage, and they lose a turn. **Still Water:** Flowing Water turns back two attacks each turn |
+| 15 | **Pressure Point** or **Stone Breaker** |
+| 20 | **Crane Style:** once per turn, dodging a blow makes your next step or hit take no time. **Tiger Style:** each hit in a row on the same enemy deals 10% more, up to 50%. It resets when you hit someone else or go 2 turns without a hit |
+
 ### Alchemist
 
 Drinks brews, throws them or distills them.
@@ -777,6 +785,10 @@ Humans recharge 20% faster, Kunai included.
 | Shield of Faith | Paladin, level 15 | 20 | For 4 turns, arrows and spells can't enter your Holy Ground |
 | Throw | Monk | 6 | Choose an enemy next to you, then where it lands, up to 3 tiles away. If it lands on another enemy, both are hurt and lose a turn |
 | Flowing Water | Monk | 15 | For 3 turns, the first attack against you each turn hits another enemy or flies back |
+| Empty Step | Monk, level 5 | 10 | Swap places with an enemy up to 3 tiles away. The next blow or arrow aimed at you this turn hits it instead |
+| Hundred Palms | Monk, level 5 | 12 | Four hits on an enemy next to you for 60% damage each |
+| Pressure Point | Monk, level 15 | 15 | For 3 turns, an enemy attacks its nearest ally. Bosses and lone enemies deal half damage to you instead |
+| Stone Breaker | Monk, level 15 | 12 | 100% damage. For 5 turns the enemy has half Defense and deals 25% less damage |
 | Bomb | Alchemist | 10 | Hit a 3x3 group up to 7 tiles away; choose a potion from your bag to mix in |
 | Distill | Alchemist | 5 | Turn two other potions into a Potion of Healing |
 | Blood Curse | Blood Warlock | 3 | An enemy bleeds for 8 turns, and up to 3 cursed enemies share half of the damage you deal to one. When one dies, it pays back health you spent. Costs 5% health |
@@ -806,6 +818,9 @@ Humans recharge 20% faster, Kunai included.
 - **Shield of Faith (Paladin):** an archer who stands on the ground can still shoot you. It also stops the Queen's roses, flames, Grave Hands and Lifted Veil.
 - **Throw (Monk):** click the enemy you want to throw, then the place, up to 3 tiles from where it stands. With one enemy in reach the first click is skipped. If it lands on another enemy, both take a hit and lose a turn. Trolls, Ogres and bosses are too heavy: you vault over them and strike, with one click.
 - **Flowing Water (Monk):** the first attack each turn hits another enemy next to you, or the attacker itself. Arrows fly back to the archer. Bosses only miss.
+- **Empty Step (Monk):** nobody is too heavy for it. The quick key takes the nearest enemy that isn't next to you. Spells still hit you.
+- **Hundred Palms (Monk):** fire, venom and other extras only work with the first hit, and Defense counts against all four. Stone Breaker first makes it much stronger.
+- **Pressure Point (Monk):** the enemy looks for allies within 5 tiles that it can see. Enemies it kills give you experience. If it has nobody to attack, its blows, arrows and spells do half damage.
 - **Pouring (Alchemist):** press Bomb with a fitting potion in your bag, and a small list opens above the button. Choose a potion or a plain bomb, then aim. Mixing costs no extra turn, and the potion is only used up when the bomb flies. It changes that bomb and your next 2, and a new potion replaces the old one. You can also pour one from the bag, which takes a turn. Healing and Fortitude can only be drunk.
 
 | Potion | In a bomb |
