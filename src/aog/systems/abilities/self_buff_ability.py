@@ -23,6 +23,11 @@ from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.abilities.self_buff_spec import SelfBuffSpec
 from aog.systems.constants import BUFFS
+from aog.systems.crafts.blade_venom import BladeVenom
+from aog.systems.crafts.constants import BLADE_POISON_TURNS, POISONED_BLADE
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 
 
@@ -37,6 +42,14 @@ class SelfBuffAbility(BaseAbility):
         self.cooldown = spec.cooldown
         self.glyph = spec.glyph
         self.icon_color = spec.icon_color
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        if self._spec.buff == POISONED_BLADE:
+            power = BladeVenom.power(self._stats.derive(player))
+            return (FactText.lingering("Poison", power, BLADE_POISON_TURNS),)
+        return (FactText.duration(BUFFS[self._spec.buff].turns),)
 
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None

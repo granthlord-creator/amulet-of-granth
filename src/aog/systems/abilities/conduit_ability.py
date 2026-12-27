@@ -27,6 +27,9 @@ from aog.systems.elements.constants import (
     CONDUIT_RANGE,
     CONDUIT_TURNS,
 )
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 from aog.systems.zones.zone_system import ZoneSystem
 
@@ -38,8 +41,8 @@ class ConduitAbility(BaseGroundAbility):
     summary = "A crystal that casts for you."
     cooldown = 20
     description = (
-        "Conduit: a crystal up to 5 tiles away for 8 turns. Your Bolt and your spells come from "
-        "it when they can, and Elemental Burst also hits everyone next to it"
+        "A crystal that casts your Bolt and your spells when it can. Elemental Burst also hits "
+        "everyone next to it."
     )
     glyph = "CO"
     icon_color = CONDUIT_COLOR
@@ -48,6 +51,11 @@ class ConduitAbility(BaseGroundAbility):
     def __init__(self, stats: StatsSystem, zones: ZoneSystem) -> None:
         self._stats = stats
         self._zones = zones
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (FactText.duration(CONDUIT_TURNS),)
 
     def patch(self, world: World, player: Entity, tile: Point) -> tuple[Point, ...]:
         return (tile,)

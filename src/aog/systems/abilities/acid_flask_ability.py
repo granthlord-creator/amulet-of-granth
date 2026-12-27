@@ -20,8 +20,11 @@ from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.abilities.base_ground_ability import BaseGroundAbility
-from aog.systems.crafts.constants import ACID, ACID_COLOR, FLASK_RANGE
+from aog.systems.crafts.constants import ACID, ACID_COLOR, ACID_POWER, ACID_TURNS, FLASK_RANGE
 from aog.systems.crafts.flask_rules import FlaskRules
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 
 
@@ -31,10 +34,7 @@ class AcidFlaskAbility(BaseGroundAbility):
     display_name = "Acid Flask"
     summary = "A pool that burns and melts armour."
     cooldown = 15
-    description = (
-        "Acid Flask: a 3x3 pool of acid up to 7 tiles away for 4 turns. It burns enemies "
-        "each turn, and they have half Defense in it"
-    )
+    description = "The acid burns enemies and halves their Defense."
     glyph = "AF"
     icon_color = ACID_COLOR
     max_range = FLASK_RANGE
@@ -42,6 +42,15 @@ class AcidFlaskAbility(BaseGroundAbility):
     def __init__(self, stats: StatsSystem, flasks: FlaskRules) -> None:
         self._stats = stats
         self._flasks = flasks
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (
+            Fact("Damage", f"{self._flasks.power(player, ACID_POWER)} a turn", HARM),
+            FactText.duration(ACID_TURNS),
+            Fact("Area", FactText.square(1)),
+        )
 
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None

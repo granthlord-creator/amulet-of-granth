@@ -28,6 +28,9 @@ from aog.systems.elements.constants import (
     WALL_TURNS,
 )
 from aog.systems.elements.element_choice import ElementChoice
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 from aog.systems.zones.zone_system import ZoneSystem
 
@@ -38,10 +41,7 @@ class ElementalWallAbility(BaseGroundAbility):
     display_name = "Elemental Wall"
     summary = "A wall that hurts and marks."
     cooldown = 15
-    description = (
-        "Elemental Wall: a wall of your next element, 3 tiles wide and up to 5 tiles away, "
-        "for 5 turns. Each enemy step into it hurts and leaves a mark"
-    )
+    description = "A wall 3 tiles wide. Each enemy step into it hurts and leaves a mark."
     glyph = "EW"
     icon_color = (200, 160, 220)
     max_range = WALL_RANGE
@@ -50,14 +50,21 @@ class ElementalWallAbility(BaseGroundAbility):
         self._stats = stats
         self._zones = zones
 
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        damage = forecast.magic(world, player, self.power(player))
+        return (
+            Fact("Damage", f"{damage} a step", HARM),
+            Fact("Next element", self.element(player)),
+            FactText.duration(WALL_TURNS),
+        )
+
     def power(self, player: Entity) -> int:
         return self._stats.ability_damage(player, WALL_POWER)
 
     def element(self, player: Entity) -> str:
         return ElementChoice.next(player)
-
-    def note(self, player: Entity) -> str:
-        return f"Next: {self.element(player)}. Each step deals {self.power(player)}."
 
     def patch(self, world: World, player: Entity, tile: Point) -> tuple[Point, ...]:
         (x, y), (px, py) = tile, player.position.point

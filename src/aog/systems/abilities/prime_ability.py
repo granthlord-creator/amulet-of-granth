@@ -25,6 +25,9 @@ from aog.systems.abilities.base_ground_ability import BaseGroundAbility
 from aog.systems.elements.constants import ELEMENT_COLORS, PRIME_RANGE
 from aog.systems.elements.element_choice import ElementChoice
 from aog.systems.elements.element_marks import ElementMarks
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
 
@@ -34,10 +37,7 @@ class PrimeAbility(BaseGroundAbility):
     display_name = "Prime"
     summary = "Mark a whole group."
     cooldown = 10
-    description = (
-        "Prime: marks every enemy in a 3x3 area up to 7 tiles away with your next element, "
-        "without hurting them"
-    )
+    description = "Marks every enemy in the area. Deals no damage."
     glyph = "PR"
     icon_color = (200, 160, 220)
     max_range = PRIME_RANGE
@@ -45,11 +45,16 @@ class PrimeAbility(BaseGroundAbility):
     def __init__(self, stats: StatsSystem) -> None:
         self._stats = stats
 
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (
+            Fact("Next element", self.element(player)),
+            Fact("Area", FactText.square(1)),
+        )
+
     def element(self, player: Entity) -> str:
         return ElementChoice.next(player)
-
-    def note(self, player: Entity) -> str:
-        return f"Next: {self.element(player)}."
 
     def _marked(self, world: World, player: Entity, tile: Point) -> list[Entity]:
         area = self.patch(world, player, tile)

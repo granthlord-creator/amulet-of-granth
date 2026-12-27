@@ -31,6 +31,9 @@ from aog.systems.elements.constants import (
 )
 from aog.systems.elements.element_choice import ElementChoice
 from aog.systems.elements.element_forecast import ElementForecast
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
@@ -43,8 +46,8 @@ class ElementalBoltAbility(BaseTargetedAbility):
     display_name = "Elemental Bolt"
     summary = "A free bolt that switches elements."
     description = (
-        "Elemental Bolt: hits an enemy at range and ignores Defense. It grows with your level. "
-        "It switches to your other element each time it leaves a mark"
+        "Ignores Defense and grows with your level. Switches to your other element after each "
+        "mark."
     )
     glyph = "EB"
     icon_color = (200, 160, 220)
@@ -53,6 +56,17 @@ class ElementalBoltAbility(BaseTargetedAbility):
     def __init__(self, stats: StatsSystem, projectiles: ProjectileSystem) -> None:
         self._stats = stats
         self._projectiles = projectiles
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (
+            Fact("Damage", str(forecast.magic(world, player, self.power(player))), HARM),
+            Fact("Next element", self.element(player)),
+        )
+
+    def reach_text(self, player: Entity) -> str:
+        return FactText.tiles(self.reach(player))
 
     @staticmethod
     def _grown(player: Entity) -> tuple[int, int]:
@@ -69,10 +83,6 @@ class ElementalBoltAbility(BaseTargetedAbility):
 
     def element(self, player: Entity) -> str:
         return ElementChoice.next(player)
-
-    def note(self, player: Entity) -> str:
-        power, reach = self.power(player), self.reach(player)
-        return f"Next: {self.element(player)}. Hits for {power}, up to {reach} tiles away."
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         return None if any(world.spotted(m) for m in world.monsters()) else "No enemy in sight"

@@ -24,6 +24,9 @@ from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.constants import BUFFS
 from aog.systems.crafts.constants import FAITH, HOLY_COLOR
 from aog.systems.crafts.holy_ground_rules import HolyGroundRules
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 
 
@@ -32,12 +35,17 @@ class ShieldOfFaithAbility(BaseAbility):
     display_name = "Shield of Faith"
     summary = "No arrows or spells into Holy Ground."
     cooldown = 20
-    description = "Shield of Faith: for 4 turns, arrows and spells can't enter your Holy Ground"
+    description = "Arrows and spells can't enter your Holy Ground."
     glyph = "SF"
     icon_color = HOLY_COLOR
 
     def __init__(self, stats: StatsSystem) -> None:
         self._stats = stats
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (FactText.duration(BUFFS[FAITH].turns),)
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         return None if HolyGroundRules.of(world, player) else "You have no Holy Ground"

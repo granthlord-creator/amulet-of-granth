@@ -23,6 +23,8 @@ from aog.systems.abilities.ability_targeting import AbilityTargeting
 from aog.systems.abilities.base_melee_ability import BaseMeleeAbility
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.constants import SPLIT_POWER
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
 from aog.systems.stats_system import StatsSystem
 
 
@@ -31,13 +33,18 @@ class SkullsplitterAbility(BaseMeleeAbility):
     display_name = "Skullsplitter"
     summary = "A heavy hit that ignores Defense."
     cooldown = 10
-    description = "Skullsplitter: strike an enemy next to you for 175% damage, ignoring Defense"
+    description = "A heavy hit that ignores Defense."
     glyph = "SK"
     icon_color = (230, 90, 70)
 
     def __init__(self, combat: CombatSystem, stats: StatsSystem) -> None:
         self._combat = combat
         self._stats = stats
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (Fact("Damage", forecast.blow(world, player, SPLIT_POWER), HARM),)
 
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None

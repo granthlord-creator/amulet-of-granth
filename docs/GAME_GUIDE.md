@@ -1397,11 +1397,11 @@ The sizes are those of rings and belts, in the table further down. A Legendary w
 | Impatient | Melee weapon | Swings 20% faster | Waiting a turn halves your next hit |
 | Fussy | Staff, wand, orb | Spells of one random school, fixed for the item, are 25% stronger | All other spells are 25% weaker |
 | Clingy | Shield | Blocks 20% more often | You can't step away from an enemy next to you |
-| Heavy-hearted | Chainmail, plate | 50% more Defense | It weighs on you: -2 Speed |
+| Heavy-hearted | Chainmail, plate | 50% more Defense | -2 Speed |
 | Thin-skinned | Robe, Jerkin | +15% dodge | You take 20% more damage from hits |
 | Proud | Helmet | +12% crit chance | Potions heal you half as much |
 | Showy | Everything worn on the hands | Your crits deal 50% more | Your normal hits deal 20% less |
-| Nervous | Boots | +2 Speed while an enemy sees you | Monsters notice you sooner: -10 Stealth |
+| Nervous | Boots | +2 Speed while an enemy sees you | -10 Stealth |
 | Reckless | Ring | +20% damage | You take 15% more damage |
 | Dramatic | Cape | +15 Stealth | When one enemy notices you, everyone within 8 tiles does |
 | Greedy | Belt | Potions are 50% stronger | 1 in 4 uses up a second one |
@@ -1537,106 +1537,106 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 
 | Spell | Tier | Int | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|---|
-| Blood Lance | 1 | 8 | 8% health | 2 | 8 | 9 damage, heals 12% of damage | Hurl a lance of your own blood. It heals you for a little of the damage it deals. |
-| Blood Offering | 1 | 10 | 12% health | 12 | self | you: 15 mana | Bleed into the void and receive 15 mana in return. |
-| Sanguine Siphon | 1 | 9 | 5% health | 6 | 6 | 8 damage, heals 25% of damage | Tear the life out of an enemy and drink a quarter of it. |
-| Crimson Pact | 2 | 18 | 20% health | 25 | self | you: Blood-pacted 10t | Sacrifice a large share of your life for +40% damage for 10 turns. |
-| Exsanguinate | 2 | 16 | 14% health | 12 | self | 10 damage, heals 2 per target | Blood bursts from every enemy within 2 tiles, and you heal a little for each one hit. |
-| Hemorrhage | 2 | 15 | 7% health | 5 | 7 | blood 3 x6t, hex 6t | Open an enemy's veins: it bleeds every turn and takes 30% more damage. |
-| Blood Feast | 3 | 25 | 13% health | 16 | 7 | 12 damage, heals 12% of damage | A 3x3 area of enemies is wrung dry, healing you for a little of the damage. |
+| Blood Lance | 1 | 8 | 8% health | 2 | 8 | 9 damage, heals 12% of damage | A lance of your own blood that heals you a little. |
+| Blood Offering | 1 | 10 | 12% health | 12 | self | you: 15 mana | Turns your blood into mana. |
+| Sanguine Siphon | 1 | 9 | 5% health | 6 | 6 | 8 damage, heals 25% of damage | Tears the life out of an enemy and drinks it. |
+| Crimson Pact | 2 | 18 | 20% health | 25 | self | you: Blood-pacted 10t | Trades your blood for stronger blows and spells. |
+| Exsanguinate | 2 | 16 | 14% health | 12 | self | 10 damage, heals 2 per target | Blood bursts from every enemy around you and heals you. |
+| Hemorrhage | 2 | 15 | 7% health | 5 | 7 | blood 3 x6t, hex 6t | Opens an enemy's veins and makes it take more damage. |
+| Blood Feast | 3 | 25 | 13% health | 16 | 7 | 12 damage, heals 12% of damage | Wrings a group of enemies dry and heals you. |
 
 ### Poison
 
 | Spell | Tier | Int | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|---|
-| Fetid Hands | 1 | 11 | 12 mana | 10 | 7 | ground 4t, each turn: 3 damage, each turn: slowed 2t | A 3x3 area has hands crawl, slowing and damaging enemies for 4 turns. |
-| Venom Bolt | 1 | 8 | 9 mana | 1 | 8 | 3 damage, venom 3 x5t stacking | A dart of venom that poisons, stacking with every hit. |
-| Wither | 1 | 9 | 8 mana | 4 | 7 | rot 2 x10t, slowed 3t | An enemy rots for 10 turns and is slowed. |
-| Contagion | 2 | 15 | 18 mana | 9 | 7 | venom 4 x6t | Infect an enemy and everything next to it with a lingering plague. |
-| Miasma | 2 | 18 | 24 mana | 16 | 7 | ground 5t, each turn: venom 2 x3t stacking | A 5x5 toxic cloud lingers for 5 turns, poisoning all inside more each turn. |
-| Virulent Burst | 3 | 24 | 25 mana | 12 | 7 | 150% of remaining damage over time at once | Every lingering harm on an enemy erupts at once for 150% of what it would still deal. |
+| Fetid Hands | 1 | 11 | 12 mana | 10 | 7 | ground 4t, each turn: 3 damage, each turn: slowed 2t | Hands crawl from the ground, grabbing and hurting everyone in the area. |
+| Venom Bolt | 1 | 8 | 9 mana | 1 | 8 | 3 damage, venom 3 x5t stacking | A dart of venom that poisons more with every hit. |
+| Wither | 1 | 9 | 8 mana | 4 | 7 | rot 2 x10t, slowed 3t | An enemy rots and slows down. |
+| Contagion | 2 | 15 | 18 mana | 9 | 7 | venom 4 x6t | A lingering plague for an enemy and everything next to it. |
+| Miasma | 2 | 18 | 24 mana | 16 | 7 | ground 5t, each turn: venom 2 x3t stacking | A toxic cloud that poisons more every turn. |
+| Virulent Burst | 3 | 24 | 25 mana | 12 | 7 | 150% of remaining damage over time at once | All poison and burning on an enemy erupts at once. |
 
 ### Earth
 
 | Spell | Tier | Int | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|---|
-| Boulder | 1 | 10 | 11 mana | 6 | 7 | 18 damage, push 1 | Hurl a slow, heavy boulder that knocks its target back. |
-| Earthen Might | 1 | 9 | 9 mana | 20 | self | you: Earth-strong 15t | Draw strength from the ground: +4 Strength for 15 turns. |
-| Stone Ward | 1 | 9 | 9 mana | 20 | self | you: Stone-warded 15t | Stone plates cover you: +15 defense for 15 turns. |
-| Mountain Heart | 2 | 16 | 20 mana | 30 | self | you: Mountain-hearted 20t, you: shield 8 for 20t | The mountain guards you: +9 defense and a shield that absorbs at least 8 damage. |
-| Tremor | 2 | 16 | 18 mana | 12 | self | 5 damage, rooted 3t | The ground heaves: enemies within 2 tiles are hurt and rooted for 3 turns. |
-| Granite Form | 3 | 25 | 30 mana | 35 | self | you: Granite 10t | Become living granite: +30 defense and thorns, but -3 speed, for 10 turns. |
+| Boulder | 1 | 10 | 11 mana | 6 | 7 | 18 damage, push 1 | A slow, heavy boulder that knocks its target back. |
+| Earthen Might | 1 | 9 | 9 mana | 20 | self | you: Earth-strong 15t | Draws strength from the ground. |
+| Stone Ward | 1 | 9 | 9 mana | 20 | self | you: Stone-warded 15t | Stone plates cover you. |
+| Mountain Heart | 2 | 16 | 20 mana | 30 | self | you: Mountain-hearted 20t, you: shield 8 for 20t | The mountain guards you with armour and a shield. |
+| Tremor | 2 | 16 | 18 mana | 12 | self | 5 damage, rooted 3t | The ground heaves and roots everyone around you. |
+| Granite Form | 3 | 25 | 30 mana | 35 | self | you: Granite 10t | You become living granite, hard but slow. |
 
 ### Fire
 
 | Spell | Tier | Int | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|---|
-| Fire Arrow | 1 | 8 | 9 mana | 6 | 10 | 12 damage, burn 3 x3t | Fires a single fiery arrow to the target. It hits the first enemy it collides with. Needs a bow to fire. |
-| Firebolt | 1 | 9 | 8 mana | 4 | 8 | 10 damage, burn 2 x3t | A bolt of flame that sets its target burning. |
-| Conflagrate | 2 | 17 | 20 mana | 14 | 7 | 16 damage, burn 4 x4t | An enemy bursts into flames from beneath the ground. |
-| Fireball | 2 | 18 | 24 mana | 18 | 8 | 14 damage, burn 2 x3t | A slow ball of fire that explodes in a 3x3 blast where it lands. |
-| Pyre | 2 | 17 | 20 mana | 16 | 7 | ground 5t, each turn: 4 damage, each turn: burn 2 x2t | A 3x3 patch of ground burns for 5 turns. |
-| Inferno | 3 | 30 | 50 mana | 40 | 7 | 22 damage, burn 5 x5t | A 5x5 area erupts in an inferno that keeps burning. |
+| Fire Arrow | 1 | 8 | 9 mana | 6 | 10 | 12 damage, burn 3 x3t | A burning arrow from your bow that hits the first enemy in its way. |
+| Firebolt | 1 | 9 | 8 mana | 4 | 8 | 10 damage, burn 2 x3t | A bolt of flame that sets its target on fire. |
+| Conflagrate | 2 | 17 | 20 mana | 14 | 7 | 16 damage, burn 4 x4t | Flames burst from the ground under an enemy. |
+| Fireball | 2 | 18 | 24 mana | 18 | 8 | 14 damage, burn 2 x3t | A slow ball of fire that explodes where it lands. |
+| Pyre | 2 | 17 | 20 mana | 16 | 7 | ground 5t, each turn: 4 damage, each turn: burn 2 x2t | Sets a patch of ground on fire. |
+| Inferno | 3 | 30 | 50 mana | 40 | 7 | 22 damage, burn 5 x5t | A whole area erupts and keeps burning. |
 
 ### Lightning
 
 | Spell | Tier | Int | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|---|
-| Spark | 1 | 8 | 5 mana | 1 | 8 | 5 damage, jumps 1x, 4 damage, 80% each | A fast spark that jumps to one more enemy. |
-| Thunderclap | 1 | 12 | 12 mana | 10 | self | 7 damage, frozen 1t (30%), jumps 1x, 5 damage, 80% each | Shock every adjacent enemy, sometimes stunning it, and arc onward. |
-| Ball Lightning | 2 | 19 | 24 mana | 14 | 8 | 7 damage, jumps 1x, 5 damage, 80% each | A slow orb drifts through every enemy in its path, arcing from each. |
-| Chain Lightning | 2 | 17 | 20 mana | 8 | 7 | 11 damage, jumps 3x, 9 damage, 80% each | Lightning strikes an enemy and chains to 3 more nearby. |
-| Disintegrate | 2 | 20 | 28 mana | 16 | 10 | 20 damage | Fires a beam that hits every enemy in a line. |
-| Call Lightning | 3 | 26 | 38 mana | 18 | 8 | 20 damage, jumps 2x, 12 damage, 80% each | A thunderbolt falls from above and forks to 2 more enemies. |
+| Spark | 1 | 8 | 5 mana | 1 | 8 | 5 damage, jumps 1x, 4 damage, 80% each | A fast spark that jumps to another enemy. |
+| Thunderclap | 1 | 12 | 12 mana | 10 | self | 7 damage, frozen 1t (30%), jumps 1x, 5 damage, 80% each | Shocks everyone next to you, sometimes stuns them, and jumps on. |
+| Ball Lightning | 2 | 19 | 24 mana | 14 | 8 | 7 damage, jumps 1x, 5 damage, 80% each | A slow orb that drifts through every enemy in its way and shocks another beside each. |
+| Chain Lightning | 2 | 17 | 20 mana | 8 | 7 | 11 damage, jumps 3x, 9 damage, 80% each | Lightning that jumps from enemy to enemy. |
+| Disintegrate | 2 | 20 | 28 mana | 16 | 10 | 20 damage | A beam that hits every enemy in a line. |
+| Call Lightning | 3 | 26 | 38 mana | 18 | 8 | 20 damage, jumps 2x, 12 damage, 80% each | A thunderbolt from above that forks to more enemies. |
 
 ### Frost
 
 | Spell | Tier | Int | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|---|
 | Frost Bolt | 1 | 8 | 6 mana | 2 | 8 | 7 damage, slow 3t, 15% freeze | A shard of ice that slows and sometimes freezes. |
-| Rime Field | 1 | 11 | 12 mana | 12 | 7 | ground 5t, each turn: 2 damage, each turn: slow 2t, 15% freeze | A 3x3 field of rime chills and sometimes freezes those inside for 5 turns. |
-| Frost Nova | 2 | 16 | 20 mana | 14 | self | 5 damage, slow 3t, 40% freeze | Frost explodes from you, slowing everything within 2 tiles and often freezing it. |
-| Glacial Spike | 2 | 17 | 20 mana | 10 | 7 | 14 damage, slow 4t, 50% freeze | A spike of ice erupts under an enemy, freezing it half the time. |
-| Blizzard | 3 | 27 | 40 mana | 24 | 7 | ground 4t, each turn: 4 damage, each turn: slow 2t, 10% freeze | A 5x5 blizzard rages for 4 turns, chilling and sometimes freezing. |
-| Shatter | 3 | 24 | 20 mana | 8 | 7 | 11 damage (+150% if chilled) | Crack an enemy apart: +150% damage against slowed or frozen foes. |
+| Rime Field | 1 | 11 | 12 mana | 12 | 7 | ground 5t, each turn: 2 damage, each turn: slow 2t, 15% freeze | A field of ice that slows and sometimes freezes everyone in it. |
+| Frost Nova | 2 | 16 | 20 mana | 14 | self | 5 damage, slow 3t, 40% freeze | Frost explodes from you, slowing everyone around you and often freezing them. |
+| Glacial Spike | 2 | 17 | 20 mana | 10 | 7 | 14 damage, slow 4t, 50% freeze | A spike of ice erupts under an enemy and often freezes it. |
+| Blizzard | 3 | 27 | 40 mana | 24 | 7 | ground 4t, each turn: 4 damage, each turn: slow 2t, 10% freeze | A blizzard that slows and sometimes freezes everyone in it. |
+| Shatter | 3 | 24 | 20 mana | 8 | 7 | 11 damage (+150% if chilled) | Cracks an enemy apart, much harder when it is cold. |
 
 ### Wind
 
 | Spell | Tier | Int | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|---|
-| Gust | 1 | 8 | 6 mana | 3 | 8 | 4 damage, push 3 | A fast blast of wind that throws an enemy back 3 tiles. |
-| Tailwind | 1 | 9 | 9 mana | 20 | self | you: Hasted 12t | The wind at your back hastes you for 12 turns. |
+| Gust | 1 | 8 | 6 mana | 3 | 8 | 4 damage, push 3 | A fast blast of wind that throws an enemy back. |
+| Tailwind | 1 | 9 | 9 mana | 20 | self | you: Hasted 12t | The wind at your back makes you faster. |
 | Wind Step | 1 | 10 | 9 mana | 12 | 6 | you: teleport | Ride the wind to a free tile you can see. |
-| Cyclone | 2 | 15 | 16 mana | 10 | self | 5 damage, push 3 | A cyclone hurls every adjacent enemy 3 tiles away. |
-| Shifting Winds | 2 | 15 | 10 mana | 8 | 7 | swap, slowed 2t | Trade places with an enemy, leaving it dizzy and slowed. |
-| Vortex | 2 | 16 | 18 mana | 12 | 7 | 3 damage, pull 2 | A vortex drags enemies within 2 tiles toward its centre. |
-| Hurricane | 3 | 27 | 40 mana | 22 | 7 | 10 damage, push 3 | A hurricane batters a 5x5 area and flings everything outward. |
+| Cyclone | 2 | 15 | 16 mana | 10 | self | 5 damage, push 3 | Hurls everyone next to you away. |
+| Shifting Winds | 2 | 15 | 10 mana | 8 | 7 | swap, slowed 2t | Trade places with an enemy and slow it. |
+| Vortex | 2 | 16 | 18 mana | 12 | 7 | 3 damage, pull 2 | Drags enemies toward its centre. |
+| Hurricane | 3 | 27 | 40 mana | 22 | 7 | 10 damage, push 3 | Batters an area and flings everyone outward. |
 
 ### Two-school spells
 
 | Spell | Schools | Tier | Int | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|---|---|
-| Bloodstone Skin | Blood + Earth | 3 | 28 | 22% health | 30 | self | you: Bloodstone-skinned 12t | Pay in blood for +24 defense, thorns and 4% lifesteal for 12 turns. |
-| Crimson Storm | Blood + Lightning | 3 | 26 | 14% health | 12 | 7 | 12 damage, heals 1 per target, jumps 4x, 10 damage, 85% each, then heals 1 per target | Blood lightning chains through 4 enemies and heals you a little from each. |
-| Frozen Heart | Blood + Frost | 3 | 27 | 16% health | 18 | self | 10 damage, slow 3t, 60% freeze, heals 2 per target | Your blood turns to ice: enemies within 2 tiles freeze often, and each heals you a little. |
-| Glacier Shell | Frost + Earth | 3 | 26 | 30 mana | 26 | self | slow 4t, 50% freeze, you: Glacier-shelled 14t | Encase yourself in glacier ice: +24 defense, and adjacent enemies freeze often. |
-| Hellblood | Blood + Fire | 3 | 27 | 16% health | 20 | 7 | 20 damage, burn 5 x4t, heals 8% of damage | Your blood ignites inside an enemy: huge fire damage that heals you slightly. |
-| Magma Shell | Fire + Earth | 3 | 27 | 35 mana | 28 | self | burn 4 x4t, you: Magma-shelled 12t | Molten rock armours you (+18 defense, thorns) and burns adjacent enemies. |
-| Noxious Gust | Poison + Wind | 3 | 26 | 25 mana | 10 | 8 | 3 damage, push 2, venom 3 x5t stacking | A toxic wind blows through a line of enemies, pushing and poisoning them. |
-| Plague Blood | Blood + Poison | 3 | 26 | 11% health | 8 | 8 | 6 damage, venom 5 x6t stacking, heals 15% of damage | A bolt of tainted blood: heavy stacking poison, and it drinks a little for you. |
-| Plasma Storm | Fire + Lightning | 3 | 30 | 45 mana | 24 | 7 | 14 damage, burn 3 x3t, jumps 1x, 8 damage, 80% each | Plasma erupts in a 3x3 area, burning and arcing to more enemies. |
-| Polar Gale | Frost + Wind | 3 | 26 | 30 mana | 12 | 8 | 6 damage, push 2, slow 3t, 30% freeze | A freezing gale blows through a line of enemies, pushing and chilling them. |
-| Rime Rot | Poison + Frost | 3 | 26 | 30 mana | 14 | 7 | venom 3 x8t, slow 4t, 20% freeze | Freezing rot covers a 3x3 area: long poison and a chance to freeze. |
-| Sandstorm | Earth + Wind | 3 | 27 | 35 mana | 26 | self | 4 damage, push 2, slowed 3t, you: Hasted 10t, you: Stone-warded 10t | Whirling sand blinds and scatters enemies within 2 while it hastes and shields you. |
-| Sanguine Gale | Blood + Wind | 3 | 26 | 11% health | 10 | 8 | 12 damage, push 2, heals 20% of damage | A red wind tears through a line of enemies, throwing them back and draining them a little. |
-| Static Frost | Lightning + Frost | 3 | 27 | 33 mana | 12 | 7 | 10 damage, slow 2t, 25% freeze, jumps 3x, 8 damage, 80% each, then slow 2t, 25% freeze | Frozen lightning chains through 3 more enemies, chilling each. |
-| Tempest | Lightning + Wind | 3 | 28 | 40 mana | 22 | self | 6 damage, push 2, jumps 1x, 5 damage, 80% each, you: Hasted 8t | A storm bursts from you: enemies within 3 are shocked and blown away, and you are hasted. |
-| Thermal Shock | Fire + Frost | 3 | 27 | 35 mana | 16 | 7 | 12 damage (+100% if chilled), burn 3 x3t, slow 3t, 30% freeze | Fire and ice at once: double damage against chilled enemies, then chills. |
-| Thornrot Hide | Poison + Earth | 3 | 26 | 30 mana | 26 | self | venom 4 x5t, you: Thornrot-hided 12t | Grow a hide of rotten thorns: +9 defense and thorns, and adjacent enemies are poisoned. |
-| Thunder Ward | Lightning + Earth | 3 | 27 | 35 mana | 28 | self | 6 damage, jumps 1x, 5 damage, 80% each, you: Thunder-warded 12t | A lodestone ward: +15 defense and shocking thorns, and nearby enemies are struck. |
-| Toxic Pyre | Poison + Fire | 3 | 27 | 35 mana | 18 | 7 | ground 6t, each turn: burn 3 x2t, each turn: venom 3 x3t stacking | A 3x3 pyre of poisoned flame burns and poisons for 6 turns. |
-| Venom Arc | Poison + Lightning | 3 | 26 | 30 mana | 10 | 7 | 8 damage, venom 3 x5t, jumps 3x, 6 damage, 80% each, then venom 3 x5t | Poisoned lightning arcs through 3 more enemies, poisoning each. |
-| Wildfire | Fire + Wind | 3 | 27 | 35 mana | 16 | 8 | 9 damage, push 1, burn 3 x4t | Wind-driven flame rolls through a line of enemies, burning and pushing. |
+| Bloodstone Skin | Blood + Earth | 3 | 28 | 22% health | 30 | self | you: Bloodstone-skinned 12t | Your blood hardens into stone. |
+| Crimson Storm | Blood + Lightning | 3 | 26 | 14% health | 12 | 7 | 12 damage, heals 1 per target, jumps 4x, 10 damage, 85% each, then heals 1 per target | Blood lightning that jumps from enemy to enemy and heals you. |
+| Frozen Heart | Blood + Frost | 3 | 27 | 16% health | 18 | self | 10 damage, slow 3t, 60% freeze, heals 2 per target | Your blood turns to ice, freezes enemies around you and heals you. |
+| Glacier Shell | Frost + Earth | 3 | 26 | 30 mana | 26 | self | slow 4t, 50% freeze, you: Glacier-shelled 14t | Glacier ice covers you and often freezes everyone next to you. |
+| Hellblood | Blood + Fire | 3 | 27 | 16% health | 20 | 7 | 20 damage, burn 5 x4t, heals 8% of damage | Your blood ignites inside an enemy and heals you a little. |
+| Magma Shell | Fire + Earth | 3 | 27 | 35 mana | 28 | self | burn 4 x4t, you: Magma-shelled 12t | Molten rock covers you and burns everyone next to you. |
+| Noxious Gust | Poison + Wind | 3 | 26 | 25 mana | 10 | 8 | 3 damage, push 2, venom 3 x5t stacking | A toxic wind that pushes and poisons every enemy in a line. |
+| Plague Blood | Blood + Poison | 3 | 26 | 11% health | 8 | 8 | 6 damage, venom 5 x6t stacking, heals 15% of damage | A bolt of tainted blood that poisons more with every hit and heals you a little. |
+| Plasma Storm | Fire + Lightning | 3 | 30 | 45 mana | 24 | 7 | 14 damage, burn 3 x3t, jumps 1x, 8 damage, 80% each | Plasma that burns a group and jumps to one more enemy from each. |
+| Polar Gale | Frost + Wind | 3 | 26 | 30 mana | 12 | 8 | 6 damage, push 2, slow 3t, 30% freeze | A freezing gale that pushes and slows every enemy in a line. |
+| Rime Rot | Poison + Frost | 3 | 26 | 30 mana | 14 | 7 | venom 3 x8t, slow 4t, 20% freeze | Freezing rot that poisons a group for a long time. |
+| Sandstorm | Earth + Wind | 3 | 27 | 35 mana | 26 | self | 4 damage, push 2, slowed 3t, you: Hasted 10t, you: Stone-warded 10t | Whirling sand scatters and slows enemies while it shields and speeds you. |
+| Sanguine Gale | Blood + Wind | 3 | 26 | 11% health | 10 | 8 | 12 damage, push 2, heals 20% of damage | A red wind that throws back every enemy in a line and heals you. |
+| Static Frost | Lightning + Frost | 3 | 27 | 33 mana | 12 | 7 | 10 damage, slow 2t, 25% freeze, jumps 3x, 8 damage, 80% each, then slow 2t, 25% freeze | Frozen lightning that jumps from enemy to enemy and slows each. |
+| Tempest | Lightning + Wind | 3 | 28 | 40 mana | 22 | self | 6 damage, push 2, jumps 1x, 5 damage, 80% each, you: Hasted 8t | A storm bursts from you, blows enemies away and makes you faster. |
+| Thermal Shock | Fire + Frost | 3 | 27 | 35 mana | 16 | 7 | 12 damage (+100% if chilled), burn 3 x3t, slow 3t, 30% freeze | Fire, then ice. Hits cold enemies much harder. |
+| Thornrot Hide | Poison + Earth | 3 | 26 | 30 mana | 26 | self | venom 4 x5t, you: Thornrot-hided 12t | You grow a hide of rotten thorns and poison everyone next to you. |
+| Thunder Ward | Lightning + Earth | 3 | 27 | 35 mana | 28 | self | 6 damage, jumps 1x, 5 damage, 80% each, you: Thunder-warded 12t | A ward of charged stone that strikes the enemies around you. |
+| Toxic Pyre | Poison + Fire | 3 | 27 | 35 mana | 18 | 7 | ground 6t, each turn: burn 3 x2t, each turn: venom 3 x3t stacking | A pyre of poisoned flame that burns and poisons. |
+| Venom Arc | Poison + Lightning | 3 | 26 | 30 mana | 10 | 7 | 8 damage, venom 3 x5t, jumps 3x, 6 damage, 80% each, then venom 3 x5t | Poisoned lightning that jumps from enemy to enemy. |
+| Wildfire | Fire + Wind | 3 | 27 | 35 mana | 16 | 8 | 9 damage, push 1, burn 3 x4t | Wind-driven flame that burns and pushes every enemy in a line. |
 
 ## 18. Time magic
 

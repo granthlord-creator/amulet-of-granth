@@ -23,6 +23,9 @@ from aog.content import modifier_keys as mk
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.abilities.base_targeted_ability import BaseTargetedAbility
 from aog.systems.bosses.boss_rules import BossRules
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.ranged.constants import (
     BLIND_BOSS_TURNS,
     BLIND_TURNS,
@@ -39,15 +42,20 @@ class FalconAbility(BaseTargetedAbility):
     display_name = "Falcon"
     summary = "Blind an enemy in sight."
     cooldown = 15
-    description = (
-        "Falcon: your falcon blinds an enemy in sight for 3 turns, or a boss for 2. "
-        "It can't shoot, cast or find you, but it can still hit you if you stand next to it"
-    )
+    description = "The enemy can't shoot, cast or find you, but still hits you from the next tile."
     glyph = "FA"
     icon_color = (190, 160, 120)
 
     def __init__(self, stats: StatsSystem) -> None:
         self._stats = stats
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (FactText.duration(BLIND_TURNS, BLIND_BOSS_TURNS),)
+
+    def reach_text(self, player: Entity) -> str:
+        return "in sight"
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         return None if any(map(world.spotted, world.monsters())) else "No enemy in sight"

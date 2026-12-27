@@ -15,7 +15,13 @@ Description:
 
 from __future__ import annotations
 
+from aog.ecs.entity import Entity
+from aog.ecs.world import World
 from aog.systems.abilities.base_shot_ability import BaseShotAbility
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
+from aog.systems.ranged.constants import PIN_TURNS
 from aog.systems.ranged.trick_shot import TrickShot
 
 
@@ -24,10 +30,15 @@ class PinningShotAbility(BaseShotAbility):
     display_name = "Pinning Shot"
     summary = "Nail an enemy in place."
     cooldown = 12
-    description = (
-        "Pinning Shot: a normal shot that nails the enemy in place for 3 turns, or a boss for 1. "
-        "It can still attack what it reaches"
-    )
+    description = "Nails the enemy in place. It can still attack what it reaches."
     glyph = "PS"
     icon_color = (200, 170, 110)
     trick = TrickShot(key)
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (
+            *super().facts(world, player, forecast),
+            FactText.duration(PIN_TURNS - 1, 1),
+        )

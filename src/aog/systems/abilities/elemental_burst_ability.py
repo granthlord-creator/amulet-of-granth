@@ -34,6 +34,8 @@ from aog.systems.elements.constants import (
 )
 from aog.systems.elements.element_choice import ElementChoice
 from aog.systems.elements.element_strike import ElementStrike
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
 
 EFFECTS = {
     FIRE: "burns for 3 turns",
@@ -50,10 +52,7 @@ class ElementalBurstAbility(BaseAbility):
     display_name = "Elemental Burst"
     summary = "Hit everyone next to you."
     cooldown = 6
-    description = (
-        "Elemental Burst: hits every enemy next to you with your Bolt's next element. "
-        "It also burns, slows, shocks, roots or pushes them"
-    )
+    description = "Hits every enemy next to you with your next element."
     glyph = "EX"
     icon_color = (200, 160, 220)
 
@@ -61,15 +60,23 @@ class ElementalBurstAbility(BaseAbility):
         self._strike = strike
         self._effects = effects
 
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        element = self.element(player)
+        return (
+            Fact("Damage", str(forecast.magic(world, player, self.power(player))), HARM),
+            Fact("Next element", f"{element}, {EFFECTS[element]}"),
+        )
+
+    def reach_text(self, player: Entity) -> str:
+        return "1 tile"
+
     def power(self, player: Entity) -> int:
         return self._strike.stats.ability_damage(player, BURST_POWER)
 
     def element(self, player: Entity) -> str:
         return ElementChoice.next(player)
-
-    def note(self, player: Entity) -> str:
-        element = self.element(player)
-        return f"Next: {element}, which {EFFECTS[element]}. Hits for {self.power(player)}."
 
     @staticmethod
     def _centers(world: World, player: Entity) -> tuple[Point, ...]:

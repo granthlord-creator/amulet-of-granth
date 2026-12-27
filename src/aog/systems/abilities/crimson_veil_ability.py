@@ -21,6 +21,9 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.crafts.constants import VEIL_TURNS, VEIL_WARD_PCT
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.guard_rules import GuardRules
 
@@ -31,18 +34,23 @@ class CrimsonVeilAbility(BaseAbility):
     summary = "Spend blood on a shield."
     cooldown = 15
     hp_cost_pct = 10
-    description = "Crimson Veil: a shield absorbs 25% of your maximum health for 8 turns"
+    description = "Turns your blood into a shield."
     glyph = "CV"
     icon_color = (210, 40, 60)
 
     def __init__(self, stats: StatsSystem) -> None:
         self._stats = stats
 
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (
+            FactText.shield(self._ward(player)),
+            FactText.duration(VEIL_TURNS),
+        )
+
     def _ward(self, player: Entity) -> int:
         return max(1, self._stats.max_hp(player) * VEIL_WARD_PCT // 100)
-
-    def note(self, player: Entity) -> str:
-        return f"It would absorb {self._ward(player)}."
 
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None

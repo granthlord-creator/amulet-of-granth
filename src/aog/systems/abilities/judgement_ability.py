@@ -29,6 +29,8 @@ from aog.systems.crafts.constants import (
     JUDGEMENT_POWER,
     JUDGEMENT_RANGE,
 )
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
 from aog.world.line_of_fire import LineOfFire
@@ -39,10 +41,7 @@ class JudgementAbility(BaseTargetedAbility):
     display_name = "Judgement"
     summary = "Drag an enemy to you."
     cooldown = 10
-    description = (
-        "Judgement: a chain of light drags an enemy up to 6 tiles to you for 50% damage. "
-        "Trolls, Ogres and bosses move only 2 tiles"
-    )
+    description = "Drags an enemy to you. Trolls, Ogres and bosses move only 2 tiles."
     glyph = "JU"
     icon_color = HOLY_COLOR
     max_range = JUDGEMENT_RANGE
@@ -50,6 +49,11 @@ class JudgementAbility(BaseTargetedAbility):
     def __init__(self, combat: CombatSystem, stats: StatsSystem) -> None:
         self._combat = combat
         self._stats = stats
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (Fact("Damage", forecast.blow(world, player, JUDGEMENT_POWER), HARM),)
 
     def auto_tile(self, world: World, player: Entity) -> Point | None:
         foes = AbilityTargeting.visible_within(world, player, self.max_range)

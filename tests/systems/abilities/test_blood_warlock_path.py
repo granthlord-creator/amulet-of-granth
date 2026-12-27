@@ -179,12 +179,13 @@ def test_blood_harvest_leaves_no_heir(kit):
 
 def test_harvest_counts_at_most_half_a_life_of_debt(kit):
     world = warlock(kit)
-    player, harvest = world.player, kit.rules.abilities.get("blood_harvest")
+    player, abilities = world.player, kit.rules.abilities
+    harvest = abilities.get("blood_harvest")
     most = kit.rules.stats.max_hp(player) // 2
     player.craft.debt = most
-    note = harvest.note(player)
+    facts = abilities.facts(world, player, harvest)
     player.craft.debt = most * 2
-    assert harvest.note(player) == note
+    assert abilities.facts(world, player, harvest) == facts
 
 
 def test_blood_price_grows_with_the_debt(kit):

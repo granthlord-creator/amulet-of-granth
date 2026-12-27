@@ -22,8 +22,8 @@ SELF_BUFF_SPECS: tuple[SelfBuffSpec, ...] = (
         "rampage",
         "Rampage",
         "Double Fury, and kills give free moves.",
-        "Rampage: for 10 turns Fury counts double and every kill makes your next step or attack "
-        "free, but you have 9 less Defense and can't read scrolls. It recharges once it ends",
+        "Fury counts double, and every kill makes your next step or attack free. But you have "
+        "9 less Defense and can't read scrolls. It recharges once it ends.",
         "rampage",
         "You go on a rampage!",
         "RA",
@@ -34,8 +34,7 @@ SELF_BUFF_SPECS: tuple[SelfBuffSpec, ...] = (
         "poisoned_blade",
         "Poisoned Blade",
         "Next hit poisons; steps make it worse.",
-        "Poisoned Blade: your next melee hit poisons for 12 turns, "
-        "and the poison hurts again with every step the enemy takes",
+        "Your next melee hit poisons. The poison hurts again with every step the enemy takes.",
         "poisoned_blade",
         "You coat your blade in poison.",
         "PB",
@@ -46,8 +45,7 @@ SELF_BUFF_SPECS: tuple[SelfBuffSpec, ...] = (
         "flowing_water",
         "Flowing Water",
         "Turn attacks back for 3 turns.",
-        "Flowing Water: for 3 turns, the first attack against you each turn "
-        "hits another enemy or flies back",
+        "The first attack against you each turn hits another enemy or flies back.",
         "flowing_water",
         "You move like water.",
         "FW",

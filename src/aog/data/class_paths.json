@@ -7,13 +7,13 @@
           "key": "weapon_throw",
           "name": "Weapon Throw",
           "ability": true,
-          "desc": "Hurl your weapon up to 5 tiles for 150% damage and draw your other set at once. Walk over it to get it back."
+          "desc": "Hurls your weapon and draws your other set. Walk over the weapon to get it back."
         },
         {
           "key": "lunge",
           "name": "Lunge",
           "ability": true,
-          "desc": "Cross up to 3 tiles in a straight line and strike for 125% damage."
+          "desc": "Cross a straight line and strike."
         }
       ]
     },
@@ -42,7 +42,7 @@
           "mods": {
             "sunder": 1
           },
-          "desc": "Cleave and Shield Bash break armour: half Defense for 4 turns. Good against armoured enemies."
+          "desc": "Cleave and Shield Bash halve the enemy's Defense for 4 turns."
         }
       ]
     },
@@ -53,13 +53,13 @@
           "key": "execute",
           "name": "Execute",
           "ability": true,
-          "desc": "Strike an enemy below a third of its health for 250% damage. A kill makes your other abilities ready."
+          "desc": "Strikes an enemy below a third of its health. A kill makes your other abilities ready."
         },
         {
           "key": "disarm",
           "name": "Disarm",
           "ability": true,
-          "desc": "An enemy next to you deals half damage and can't shoot for 5 turns, or 2 turns if it is a boss."
+          "desc": "The enemy deals half damage and can't shoot."
         }
       ]
     },
@@ -86,7 +86,7 @@
           "mods": {
             "follow_up": 1
           },
-          "desc": "After a Switch, your first two hits deal 50% more damage instead of one."
+          "desc": "After a Switch, your first two hits deal 50% more damage."
         }
       ]
     }
@@ -99,13 +99,13 @@
           "key": "smoke_bomb",
           "name": "Smoke Bomb",
           "ability": true,
-          "desc": "A 3x3 cloud, up to 5 tiles away or on yourself, for 4 turns. Enemies in it or behind it lose track of you."
+          "desc": "Enemies in the cloud or behind it lose track of you. You can throw it at your own feet."
         },
         {
           "key": "caltrops",
           "name": "Caltrops",
           "ability": true,
-          "desc": "Spikes on a 3x3 area for 8 turns. Every enemy step onto them deals 50% damage and makes Poisoned Blade's poison hurt twice."
+          "desc": "Spikes that hurt with every step. Poisoned Blade's poison hurts twice for that step."
         }
       ]
     },
@@ -122,7 +122,7 @@
           "mods": {
             "coated_kunai": 1
           },
-          "desc": "Poisoned Blade also works on your next Kunai. Its poison ignores half of an enemy's poison resistance."
+          "desc": "Poisoned Blade also works on your next Kunai. Its poison ignores half of the enemy's poison resistance."
         },
         {
           "key": "cruel_venom",
@@ -133,7 +133,7 @@
           "mods": {
             "cruel_venom": 1
           },
-          "desc": "When an enemy dies with your poison in it, Poisoned Blade is ready again. The poison ignores half of an enemy's poison resistance."
+          "desc": "An enemy that dies with your poison in it readies Poisoned Blade. The poison ignores half of the enemy's poison resistance."
         }
       ]
     },
@@ -144,13 +144,13 @@
           "key": "shadowstep",
           "name": "Shadowstep",
           "ability": true,
-          "desc": "Appear behind an enemy up to 5 tiles away. This doesn't hide you."
+          "desc": "Appear behind an enemy. This doesn't hide you."
         },
         {
           "key": "decoy",
           "name": "Decoy",
           "ability": true,
-          "desc": "Put a dummy next to you. Enemies that are fighting you attack it for 4 turns, or 2 turns if it is a boss."
+          "desc": "Puts a dummy next to you, and the enemies fighting you attack it instead."
         }
       ]
     },
@@ -163,7 +163,7 @@
           "mods": {
             "silent": 3
           },
-          "desc": "Killing an enemy that hasn't noticed you hides you for 3 turns, so you can sneak up on the next one."
+          "desc": "Killing an enemy that hasn't noticed you hides you for 3 turns."
         },
         {
           "key": "spreading_venom",
@@ -174,7 +174,7 @@
           "mods": {
             "spreading_venom": 1
           },
-          "desc": "When an enemy dies with your poison in it, the poison jumps to the nearest enemy within 3 tiles. It jumps only once."
+          "desc": "When an enemy dies with your poison in it, the poison jumps once to the nearest enemy within 3 tiles."
         }
       ]
     }
@@ -187,13 +187,13 @@
           "key": "leap",
           "name": "Leap",
           "ability": true,
-          "desc": "Jump up to 4 tiles, even over enemies, and hit everyone next to where you land."
+          "desc": "Jump, even over enemies, and hit everyone next to where you land."
         },
         {
           "key": "skullsplitter",
           "name": "Skullsplitter",
           "ability": true,
-          "desc": "Strike an enemy next to you for 175% damage, ignoring Defense."
+          "desc": "A heavy hit that ignores Defense."
         }
       ]
     },
@@ -209,7 +209,7 @@
           "mods": {
             "red_mist": 1
           },
-          "desc": "Every kill during Rampage makes it last 1 turn longer, up to 15 turns in total."
+          "desc": "Every kill makes Rampage last 1 turn longer, up to 15 turns."
         },
         {
           "key": "come_and_die",
@@ -220,7 +220,7 @@
           "mods": {
             "come_and_die": 1
           },
-          "desc": "Enemies that answer Blood Call have half Defense as long as it lasts."
+          "desc": "Enemies that answer Blood Call have half Defense."
         }
       ]
     },
@@ -231,13 +231,13 @@
           "key": "rend",
           "name": "Rend",
           "ability": true,
-          "desc": "Strike for 50% damage, then the enemy bleeds for 25% each turn for 6 turns. It keeps the Fury you had when you struck."
+          "desc": "Tears a wound that bleeds. It keeps the Fury you have now."
         },
         {
           "key": "shrug_off",
           "name": "Shrug Off",
           "ability": true,
-          "desc": "Throw off stuns, slows, roots and poison, and ignore new ones for 3 turns."
+          "desc": "Throws off stuns, slows, roots and poison, and ignores new ones."
         }
       ]
     },
@@ -271,13 +271,13 @@
           "key": "judgement",
           "name": "Judgement",
           "ability": true,
-          "desc": "A chain of light drags an enemy up to 6 tiles to you for 50% damage. Trolls, Ogres and bosses move only 2 tiles."
+          "desc": "Drags an enemy to you. Trolls, Ogres and bosses move only 2 tiles."
         },
         {
           "key": "lay_on_hands",
           "name": "Lay on Hands",
           "ability": true,
-          "desc": "Heal 20% of your maximum health, or 40% on Holy Ground. Only a new floor brings it back."
+          "desc": "Heals you, twice as much on Holy Ground."
         }
       ]
     },
@@ -293,7 +293,7 @@
           "mods": {
             "wide_blessing": 1
           },
-          "desc": "Holy Ground covers 5x5 tiles instead of 3x3."
+          "desc": "Holy Ground covers 5x5 tiles."
         },
         {
           "key": "faithful_shield",
@@ -304,7 +304,7 @@
           "mods": {
             "faithful_shield": 1
           },
-          "desc": "Raising Aegis on your Holy Ground renews the ground to its full 8 turns."
+          "desc": "Raising Aegis on your Holy Ground renews its 8 turns."
         }
       ]
     },
@@ -315,13 +315,13 @@
           "key": "chains_of_light",
           "name": "Chains of Light",
           "ability": true,
-          "desc": "Enemies on Holy Ground can't leave it for 3 turns, or 1 for bosses."
+          "desc": "Enemies on Holy Ground can't leave it."
         },
         {
           "key": "shield_of_faith",
           "name": "Shield of Faith",
           "ability": true,
-          "desc": "For 4 turns, arrows and spells can't enter your Holy Ground."
+          "desc": "Arrows and spells can't enter your Holy Ground."
         }
       ]
     },
@@ -337,7 +337,7 @@
           "mods": {
             "crusade": 1
           },
-          "desc": "Holy Ground moves with you, but burns enemies for half."
+          "desc": "Holy Ground moves with you, but burns for half."
         },
         {
           "key": "sanctuary",
@@ -348,7 +348,7 @@
           "mods": {
             "sanctuary": 1
           },
-          "desc": "Holy Ground lasts until you leave it. It stops burning after 8 turns, and recharges once you have left."
+          "desc": "Holy Ground lasts until you leave it, but stops burning after 8 turns. It recharges once you have left."
         }
       ]
     }
@@ -361,13 +361,13 @@
           "key": "volley",
           "name": "Volley",
           "ability": true,
-          "desc": "Arrows rain on a 3x3 area and hit everyone in it for 75% damage."
+          "desc": "Arrows rain on a whole group."
         },
         {
           "key": "pinning_shot",
           "name": "Pinning Shot",
           "ability": true,
-          "desc": "A normal shot that nails the enemy in place for 3 turns, or a boss for 1."
+          "desc": "Nails the enemy in place. It can still attack what it reaches."
         }
       ]
     },
@@ -405,13 +405,13 @@
           "key": "ricochet",
           "name": "Ricochet",
           "ability": true,
-          "desc": "A normal shot that bounces to 2 more enemies within 3 tiles for half damage."
+          "desc": "The shot bounces to 2 more enemies within 3 tiles."
         },
         {
           "key": "driving_shot",
           "name": "Driving Shot",
           "ability": true,
-          "desc": "A normal shot that throws the enemy back 3 tiles. If it hits a wall or another enemy, it loses a turn."
+          "desc": "Throws the enemy back 3 tiles. If it hits something, it loses a turn. Trolls, Ogres and bosses are only slowed."
         }
       ]
     },
@@ -445,13 +445,13 @@
           "key": "empty_step",
           "name": "Empty Step",
           "ability": true,
-          "desc": "Swap places with an enemy up to 3 tiles away. The next blow or arrow aimed at you this turn hits it instead."
+          "desc": "Swap places with an enemy. The next blow or arrow aimed at you this turn hits it instead."
         },
         {
           "key": "hundred_palms",
           "name": "Hundred Palms",
           "ability": true,
-          "desc": "Four fast hits on an enemy next to you, each for 60% damage."
+          "desc": "Four fast hits on one enemy."
         }
       ]
     },
@@ -478,7 +478,7 @@
           "mods": {
             "still_water": 1
           },
-          "desc": "Flowing Water turns back two attacks each turn instead of one."
+          "desc": "Flowing Water turns back two attacks each turn."
         }
       ]
     },
@@ -489,13 +489,13 @@
           "key": "pressure_point",
           "name": "Pressure Point",
           "ability": true,
-          "desc": "For 3 turns, an enemy next to you attacks its nearest ally. Bosses and lone enemies hurt you half as much instead."
+          "desc": "The enemy attacks its nearest ally. Bosses and lone enemies hurt you half as much instead."
         },
         {
           "key": "stone_breaker",
           "name": "Stone Breaker",
           "ability": true,
-          "desc": "Hit an enemy next to you. For 5 turns it has half Defense and deals 25% less damage."
+          "desc": "Halves the Defense of an enemy and makes it deal 25% less damage."
         }
       ]
     },
@@ -529,13 +529,13 @@
           "key": "tar_flask",
           "name": "Tar Flask",
           "ability": true,
-          "desc": "Sticky tar on a 3x3 area for 5 turns. Steps in it take twice as long, and your next bomb sets it on fire."
+          "desc": "Every step in the tar takes twice as long. Your next bomb sets it on fire."
         },
         {
           "key": "mutagen",
           "name": "Mutagen",
           "ability": true,
-          "desc": "For 8 turns, each point of Intelligence gives you 5% more melee damage. Also a shield worth 20% of your health."
+          "desc": "Your Intelligence makes your melee hits harder, and a shield covers you."
         }
       ]
     },
@@ -551,7 +551,7 @@
           "mods": {
             "strong_mixture": 1
           },
-          "desc": "A potion in your bombs lasts for 5 bombs instead of 3."
+          "desc": "A potion lasts for 5 bombs instead of 3."
         },
         {
           "key": "fine_distilling",
@@ -573,13 +573,13 @@
           "key": "acid_flask",
           "name": "Acid Flask",
           "ability": true,
-          "desc": "A 3x3 pool of acid for 4 turns. It burns enemies and halves their Defense."
+          "desc": "The acid burns enemies and halves their Defense."
         },
         {
           "key": "field_brew",
           "name": "Field Brew",
           "ability": true,
-          "desc": "Brew one of three random potions."
+          "desc": "Brews one of three random potions."
         }
       ]
     },
@@ -595,7 +595,7 @@
           "mods": {
             "toxic_clouds": 1
           },
-          "desc": "Bombs with Poison, Sloth, Stoneskin or Purity in them leave a cloud of it for 3 turns."
+          "desc": "Bombs with Poison, Sloth, Stoneskin or Purity leave a cloud of it for 3 turns."
         },
         {
           "key": "long_brew",
@@ -616,13 +616,13 @@
           "key": "crimson_veil",
           "name": "Crimson Veil",
           "ability": true,
-          "desc": "Pay 10% health for a shield that absorbs 25% of your maximum health for 8 turns."
+          "desc": "Turns your blood into a shield."
         },
         {
           "key": "vein_rip",
           "name": "Vein Rip",
           "ability": true,
-          "desc": "A heavy hit on a cursed enemy up to 7 tiles away. It pays back some of the blood you owe."
+          "desc": "Hits a cursed enemy and pays back blood you owe."
         }
       ]
     },
@@ -638,7 +638,7 @@
           "mods": {
             "shared_curse": 1
           },
-          "desc": "Blood Curse also curses one enemy next to the target. The limit is still 3."
+          "desc": "Blood Curse also curses one enemy next to the target."
         },
         {
           "key": "heavy_curse",
@@ -649,7 +649,7 @@
           "mods": {
             "heavy_curse": 1
           },
-          "desc": "If only one enemy is cursed, it bleeds three times as much."
+          "desc": "A lone cursed enemy bleeds three times as much."
         }
       ]
     },
@@ -660,13 +660,13 @@
           "key": "blood_terror",
           "name": "Blood Terror",
           "ability": true,
-          "desc": "Pay 5% health. All your cursed enemies flee for 3 turns. They still bleed and share pain. Bosses ignore it."
+          "desc": "All cursed enemies flee, and cornered ones cower. Bosses ignore it."
         },
         {
           "key": "share_wounds",
           "name": "Share Wounds",
           "ability": true,
-          "desc": "Pay 5% health. For 4 turns, cursed enemies take half the damage meant for you."
+          "desc": "Cursed enemies take half of the damage meant for you, or a quarter of a boss's."
         }
       ]
     },
@@ -739,13 +739,13 @@
           "key": "elemental_wall",
           "name": "Elemental Wall",
           "ability": true,
-          "desc": "A wall of your next element, 3 tiles wide, for 5 turns. Each enemy step into it hurts and leaves a mark."
+          "desc": "A wall 3 tiles wide. Each enemy step into it hurts and leaves a mark."
         },
         {
           "key": "absorb",
           "name": "Absorb",
           "ability": true,
-          "desc": "For 5 turns, swallow the next enemy spell or arrow and gain a quarter of your maximum mana."
+          "desc": "The next enemy spell or arrow does nothing and gives you mana."
         }
       ]
     },
@@ -761,7 +761,7 @@
           "mods": {
             "forked_bolt": 1
           },
-          "desc": "Elemental Bolt also hits a second enemy up to 3 tiles from the first for half damage."
+          "desc": "Elemental Bolt also hits a second enemy within 3 tiles for half damage."
         },
         {
           "key": "quick_change",
@@ -783,13 +783,13 @@
           "key": "prime",
           "name": "Prime",
           "ability": true,
-          "desc": "Mark every enemy in a 3x3 area up to 7 tiles away with your next element. It deals no damage."
+          "desc": "Marks every enemy in the area. Deals no damage."
         },
         {
           "key": "conduit",
           "name": "Conduit",
           "ability": true,
-          "desc": "Place a crystal up to 5 tiles away for 8 turns. Your Bolt, your Burst and your spells come from it."
+          "desc": "A crystal that casts your Bolt and your spells when it can. Elemental Burst also hits everyone next to it."
         }
       ]
     },
@@ -813,7 +813,7 @@
           "mods": {
             "devotion": 25
           },
-          "desc": "Spells of your two elements cost a quarter less mana."
+          "desc": "Spells of your two elements cost 25% less mana."
         }
       ]
     },

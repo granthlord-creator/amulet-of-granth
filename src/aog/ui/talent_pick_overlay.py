@@ -19,16 +19,18 @@ import pygame
 
 from aog.content.talent_template import TalentTemplate
 from aog.ui.base_card_overlay import PADDING, BaseCardOverlay
+from aog.ui.facts.skill_lines import SkillLines
 from aog.ui.hud_state import HudState
 from aog.ui.theme.constants import BODY, BRASS_LIGHT, MUTED
 
 ICON_SCALE = 6
 ICON_Y, NAME_Y, KIND_Y, TEXT_Y, LINE = 58, 108, 134, 176, 24
+FACTS_GAP = 10
 
 
 class TalentPickOverlay(BaseCardOverlay):
     card_width = 360
-    card_height = 330
+    card_height = 430
     divider_y = 160
 
     def title(self, hud: HudState) -> str:
@@ -54,21 +56,26 @@ class TalentPickOverlay(BaseCardOverlay):
         screen.blit(icon, icon.get_rect(center=(rect.centerx, rect.y + ICON_Y)))
         name_color = BRASS_LIGHT if chosen else BODY
         text.draw(screen, talent.name, (rect.centerx, rect.y + NAME_Y), name_color, center=True)
+        ability = hud.rules.abilities.get(talent.key)
         kind = self.kind(hud, talent)
         text.draw(screen, kind, (rect.centerx, rect.y + KIND_Y), MUTED, center=True)
         for i, line in enumerate(text.wrap(talent.desc, rect.w - PADDING * 2)):
             place = (rect.centerx, rect.y + TEXT_Y + i * LINE)
             text.draw(screen, line, place, BODY, center=True)
+        if ability is None:
+            return
+        y = rect.y + TEXT_Y + (i + 1) * LINE + FACTS_GAP
+        for sentence, color in SkillLines.ability(hud.world, hud.rules, ability):
+            for line in text.wrap(sentence, rect.w - PADDING * 2):
+                text.draw(screen, line, (rect.centerx, y), color, center=True)
+                y += LINE
 
     @staticmethod
     def kind(hud: HudState, talent: TalentTemplate) -> str:
-        """The recharge of a new ability, or the abilities that an upgrade improves."""
+        """Whether this is a new ability, or which abilities an upgrade improves."""
         abilities = hud.rules.abilities
-        ability = abilities.get(talent.key)
-        if ability is not None and ability.once_per_floor:
-            return "Once per floor"
-        if ability is not None:
-            return f"Recharge: {abilities.pace(hud.world.player, ability)} turns"
+        if abilities.get(talent.key) is not None:
+            return "New ability"
         if not talent.mods:
             return "As the second element:"
         if not talent.upgrades:

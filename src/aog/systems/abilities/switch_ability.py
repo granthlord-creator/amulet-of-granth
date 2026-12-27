@@ -24,6 +24,8 @@ from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.crafts.constants import FOLLOW_UP_HITS, OPENING
 from aog.systems.crafts.weapon_sets import WeaponSets
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
 from aog.systems.stats_system import StatsSystem
 
 
@@ -32,7 +34,7 @@ class SwitchAbility(BaseAbility):
     display_name = "Switch"
     summary = "Swap weapon sets for free; next hit +50%."
     cooldown = 4
-    description = "Switch: change to your other weapons in no time; your next hit deals 50% more"
+    description = "Swaps to your other weapons in no time. Your next hit deals 50% more damage."
     glyph = "SW"
     icon_color = (235, 200, 120)
 
@@ -40,9 +42,11 @@ class SwitchAbility(BaseAbility):
         self._sets = sets
         self._stats = stats
 
-    def note(self, player: Entity) -> str:
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
         names = self._sets.names(player)
-        return f"Waiting: {names}." if names else "Your second set is empty. Fill it in the bag."
+        return (Fact("Other weapons", names),) if names else ()
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         return None if self._sets.names(player) else "Your second set is empty"

@@ -26,6 +26,9 @@ from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.constants import MONSTER_BUFFS
 from aog.systems.crafts.constants import SUNDERED
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 
 CALL_RANGE = 5
@@ -37,14 +40,20 @@ class BloodCallAbility(BaseAbility):
     display_name = "Blood Call"
     summary = "Enemies must fight you up close."
     cooldown = 20
-    description = (
-        "Blood Call: every enemy within 5 tiles must come and fight you up close for 4 turns"
-    )
+    description = "Every enemy nearby must come and fight you up close."
     glyph = "BC"
     icon_color = (240, 150, 60)
 
     def __init__(self, stats: StatsSystem) -> None:
         self._stats = stats
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (FactText.duration(MONSTER_BUFFS["goaded"].turns),)
+
+    def reach_text(self, player: Entity) -> str:
+        return FactText.tiles(CALL_RANGE)
 
     @staticmethod
     def _listeners(world: World, player: Entity) -> list[Entity]:

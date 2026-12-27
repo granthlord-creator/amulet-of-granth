@@ -24,6 +24,9 @@ from aog.systems.abilities.base_melee_ability import BaseMeleeAbility
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.constants import REND, REND_BLEED_PCT, REND_POWER, REND_TURNS
 from aog.systems.echo.echo_rules import EchoRules
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 
 
@@ -32,16 +35,22 @@ class RendAbility(BaseMeleeAbility):
     display_name = "Rend"
     summary = "A deep wound that grows with your Fury."
     cooldown = 12
-    description = (
-        "Rend: strike an enemy next to you for 50% damage, and it bleeds for 25% more each turn "
-        "for 6 turns. The bleeding keeps the Fury you have now"
-    )
+    description = "Tears a wound that bleeds. It keeps the Fury you have now."
     glyph = "RE"
     icon_color = (215, 50, 60)
 
     def __init__(self, combat: CombatSystem, stats: StatsSystem) -> None:
         self._combat = combat
         self._stats = stats
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        boost = forecast.boost(world, player, weapon=True)
+        return (
+            Fact("Damage", forecast.blow(world, player, REND_POWER), HARM),
+            FactText.lingering("Bleed", self._wound(player, boost), REND_TURNS),
+        )
 
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None
@@ -60,5 +69,9 @@ class RendAbility(BaseMeleeAbility):
         """Health lost each turn: a share of a normal hit before Defense."""
         stats = self._stats.derive(player)
         boost = self._combat.outgoing.boost(world, player, target, stats, weapon=True)
-        hit = (stats.phys_min + stats.phys_max) / 2 * boost.factor
+        return self._wound(player, boost.factor)
+
+    def _wound(self, player: Entity, factor: float) -> int:
+        stats = self._stats.derive(player)
+        hit = (stats.phys_min + stats.phys_max) / 2 * factor
         return EchoRules.dealt(player, max(1, round(hit * REND_BLEED_PCT / 100)))

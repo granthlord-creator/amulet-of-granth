@@ -25,6 +25,9 @@ from aog.systems.abilities.base_targeted_ability import BaseTargetedAbility
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.constants import MONSTER_BUFFS
 from aog.systems.crafts.constants import DISARM_BOSS_TURNS, DISARMED
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
 
@@ -34,15 +37,17 @@ class DisarmAbility(BaseTargetedAbility):
     display_name = "Disarm"
     summary = "An enemy deals half damage and can't shoot."
     cooldown = 12
-    description = (
-        "Disarm: an enemy next to you deals half damage and can't shoot for 5 turns, "
-        "or 2 turns if it is a boss"
-    )
+    description = "The enemy deals half damage and can't shoot."
     glyph = "DI"
     icon_color = (160, 190, 210)
 
     def __init__(self, stats: StatsSystem) -> None:
         self._stats = stats
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (FactText.duration(MONSTER_BUFFS[DISARMED].turns, DISARM_BOSS_TURNS),)
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         return None if AbilityTargeting.adjacent(world, player) else "No enemy in reach"

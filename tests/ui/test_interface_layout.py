@@ -20,7 +20,6 @@ from itertools import combinations, product
 import pygame
 
 from aog.components.spellbook_component import MAX_MEMORIZED
-from aog.effects.status_feedback import status_label
 from aog.input.key_binding import HOTBAR_KEYS
 from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from aog.rendering.font_book import FontBook
@@ -96,12 +95,10 @@ def test_every_status_is_named_for_the_player(kit):
     kinds = {effect.text("kind") for effect in effects if effect.type == "dot"} | {"poison_dot"}
     assert len(kinds) > 1 and kinds <= set(DOTS)
     assert set(BUFFS) <= set(BUFF_ICONS) and set(BUFF_ICONS.values()) <= set(ICON_SHAPES)
-    for status in kinds | set(BUFFS) | {"slowed", "frozen", "rooted", "hasted"}:
-        assert "_" not in status_label(status)[0]
     world = kit.world(1)
     world.player.status.dots["burn"] = [2, 3]
     chip = StatusChips.chips(HudState(world, kit.rules, 3, 3, False))[0]
-    assert chip.label == "Burning: -2 HP a turn" and chip.turns == 3
+    assert chip.label == "Burn: -2 HP a turn" and chip.turns == 3
 
 
 def test_source_columns_never_touch():

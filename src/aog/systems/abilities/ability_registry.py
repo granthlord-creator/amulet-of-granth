@@ -92,6 +92,8 @@ from aog.systems.elements.absorb_rules import AbsorbRules
 from aog.systems.elements.burst_effects import BurstEffects
 from aog.systems.elements.element_strike import ElementStrike
 from aog.systems.fov_system import FovSystem
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.ranged.ranged_system import RangedSystem
 from aog.systems.stats_system import StatsSystem
@@ -119,7 +121,7 @@ class AbilityRegistry:
         afflictions: AfflictionSystem,
         ranged: RangedSystem,
     ) -> None:
-        self._stats = stats
+        self._stats, self._forecast = stats, DamageForecast(stats)
         drills, flasks = WeaponDrills(stats), FlaskRules(stats, zones)
         abilities: list[BaseAbility] = [
             CleaveAbility(content, combat, stats, drills),
@@ -193,6 +195,10 @@ class AbilityRegistry:
     def pace(self, player: Entity, ability: BaseAbility) -> int:
         """Turns this hero needs before the ability is ready again."""
         return AbilityPace.turns(self._stats.modifiers.of(player), ability.cooldown)
+
+    def facts(self, world: World, player: Entity, ability: BaseAbility) -> tuple[Fact, ...]:
+        """The numbers of an ability in the hands of this hero."""
+        return ability.facts(world, player, self._forecast)
 
     def blood_cost(self, player: Entity, ability: BaseAbility) -> int:
         if not ability.hp_cost_pct:

@@ -23,6 +23,9 @@ from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.crafts.constants import SHARE_WOUNDS, SHARE_WOUNDS_TURNS
 from aog.systems.crafts.curse_rules import CurseRules
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 
 
@@ -32,15 +35,17 @@ class ShareWoundsAbility(BaseAbility):
     summary = "Cursed enemies take half your damage."
     cooldown = 20
     hp_cost_pct = 5
-    description = (
-        "Share Wounds: for 4 turns, cursed enemies take half of the damage meant for you, "
-        "or a quarter of a boss's"
-    )
+    description = "Cursed enemies take half of the damage meant for you, or a quarter of a boss's."
     glyph = "SW"
     icon_color = (220, 60, 90)
 
     def __init__(self, stats: StatsSystem) -> None:
         self._stats = stats
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (FactText.duration(SHARE_WOUNDS_TURNS),)
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         return None if CurseRules.cursed(world) else "Nobody is cursed"

@@ -27,6 +27,9 @@ from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.constants import ROLL_POWER
 from aog.systems.crafts.stun_rules import StunRules
 from aog.systems.crafts.throw_plan import THROW_RANGE, ThrowPlan, ThrowPlanner
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.fov_system import FovSystem
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
@@ -41,8 +44,7 @@ class ThrowAbility(BaseTwoStepAbility):
     summary = "Hurl an enemy up to 3 tiles away."
     cooldown = 6
     description = (
-        "Throw: choose an enemy next to you, then where it lands, up to 3 tiles away. "
-        "If it lands on another enemy, both are hurt and lose a turn"
+        "Throws an enemy next to you. If it lands on another, both are hurt and lose a turn."
     )
     glyph = "TH"
     icon_color = (240, 190, 110)
@@ -52,6 +54,14 @@ class ThrowAbility(BaseTwoStepAbility):
         self._combat = combat
         self._stats = stats
         self._fov = fov
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (Fact("Damage", forecast.blow(world, player), HARM),)
+
+    def reach_text(self, player: Entity) -> str:
+        return FactText.tiles(THROW_RANGE)
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         return None if AbilityTargeting.adjacent(world, player) else "No enemy in reach"

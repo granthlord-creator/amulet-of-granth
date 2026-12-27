@@ -25,8 +25,8 @@ from aog.ui.theme.constants import BODY
 from aog.world.tile_type import TileType
 
 STAIR_PROMPTS = {
-    TileType.STAIRS_DOWN: "Go down to the next floor",
-    TileType.STAIRS_UP: "Go back up",
+    TileType.STAIRS_DOWN: "Go down",
+    TileType.STAIRS_UP: "Go up",
 }
 
 

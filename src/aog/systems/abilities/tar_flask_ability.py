@@ -20,8 +20,18 @@ from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.abilities.base_ground_ability import BaseGroundAbility
-from aog.systems.crafts.constants import FLASK_RANGE, TAR, TAR_COLOR
+from aog.systems.crafts.constants import (
+    FLASK_RANGE,
+    TAR,
+    TAR_COLOR,
+    TAR_FIRE_POWER,
+    TAR_FIRE_TURNS,
+    TAR_TURNS,
+)
 from aog.systems.crafts.flask_rules import FlaskRules
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 
 
@@ -31,10 +41,7 @@ class TarFlaskAbility(BaseGroundAbility):
     display_name = "Tar Flask"
     summary = "Sticky tar that a bomb sets on fire."
     cooldown = 12
-    description = (
-        "Tar Flask: sticky tar on a 3x3 area up to 7 tiles away for 5 turns. Enemies need "
-        "twice as long for each step in it, and your next bomb sets it on fire"
-    )
+    description = "Every step in the tar takes twice as long. Your next bomb sets it on fire."
     glyph = "TF"
     icon_color = TAR_COLOR
     max_range = FLASK_RANGE
@@ -42,6 +49,16 @@ class TarFlaskAbility(BaseGroundAbility):
     def __init__(self, stats: StatsSystem, flasks: FlaskRules) -> None:
         self._stats = stats
         self._flasks = flasks
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        fire = self._flasks.power(player, TAR_FIRE_POWER)
+        return (
+            FactText.duration(TAR_TURNS),
+            Fact("On fire", f"{fire} a turn for {FactText.turns(TAR_FIRE_TURNS)}", HARM),
+            Fact("Area", FactText.square(1)),
+        )
 
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None

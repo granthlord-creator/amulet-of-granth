@@ -36,15 +36,20 @@ from aog.world.line_of_fire import LineOfFire
 
 class BladeVenom:
     @staticmethod
+    def power(stats: DerivedStats) -> int:
+        """What the poison does each turn, before the resistance of its victim."""
+        return DamageScaling.technique(stats.weapon, stats.dexterity, BLADE_POISON_SHARE)
+
+    @staticmethod
     def coat(
         player: Entity, target: Entity, stats: DerivedStats, events: list[BaseEvent]
     ) -> None:
         """A coated blade leaves a poison that hurts more the further its victim walks."""
         if player.status.buffs.pop(POISONED_BLADE, None) is None:
             return
-        power = DamageScaling.technique(stats.weapon, stats.dexterity, BLADE_POISON_SHARE)
         status = target.status
-        status.dots[BLADE_POISON] = [EchoRules.dealt(player, power), BLADE_POISON_TURNS]
+        power = EchoRules.dealt(player, BladeVenom.power(stats))
+        status.dots[BLADE_POISON] = [power, BLADE_POISON_TURNS]
         status.poison_trail, status.spiked = target.position.point, 0
         status.keen_venom = stats.mods.has(mk.COATED_KUNAI) or stats.mods.has(mk.CRUEL_VENOM)
         status.jumped_venom = False

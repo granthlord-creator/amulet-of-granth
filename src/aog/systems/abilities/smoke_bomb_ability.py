@@ -22,6 +22,9 @@ from aog.ecs.world import World
 from aog.events.fog_released_event import FogReleasedEvent
 from aog.systems.abilities.base_ground_ability import BaseGroundAbility
 from aog.systems.crafts.constants import SMOKE_TURNS, TOSS_RANGE
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.fov_system import FovSystem
 from aog.systems.stats_system import StatsSystem
 
@@ -32,8 +35,7 @@ class SmokeBombAbility(BaseGroundAbility):
     summary = "Make enemies lose track of you."
     cooldown = 20
     description = (
-        "Smoke Bomb: a 3x3 cloud up to 5 tiles away, or on yourself, for 4 turns. "
-        "Enemies in it, or behind it, lose track of you"
+        "Enemies in the cloud or behind it lose track of you. You can throw it at your own feet."
     )
     glyph = "SM"
     icon_color = (170, 170, 185)
@@ -42,6 +44,14 @@ class SmokeBombAbility(BaseGroundAbility):
     def __init__(self, stats: StatsSystem, fov: FovSystem) -> None:
         self._stats = stats
         self._fov = fov
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (
+            FactText.duration(SMOKE_TURNS),
+            Fact("Area", FactText.square(1)),
+        )
 
     def auto_tile(self, world: World, player: Entity) -> Point | None:
         return player.position.point

@@ -21,6 +21,7 @@ from aog.core.types import Color
 from aog.rendering.hero_pose import POSE_TIME, HeroPose
 
 FLASH_TIME = 0.16
+SHOCK_TIME = 0.7
 BONE_FLASH: Color = (255, 244, 224)
 
 
@@ -34,6 +35,7 @@ class EntityVisual:
     hue: Color = BONE_FLASH
     pose: HeroPose = HeroPose.STAND
     pose_left: float = 0.0
+    shock: float = 0.0
 
     def push(self, dx: float, dy: float, amount: float) -> None:
         self.ox += dx * amount
@@ -43,11 +45,16 @@ class EntityVisual:
         """Light up for a moment in the colour of whatever struck this creature."""
         self.flash, self.hue = FLASH_TIME, hue
 
+    def jolt(self) -> None:
+        """Lightning crawls over the body for a moment."""
+        self.shock = SHOCK_TIME
+
     def strike_pose(self, pose: HeroPose) -> None:
         self.pose, self.pose_left = pose, POSE_TIME
 
     def rest(self, dt: float) -> None:
         self.flash = max(0.0, self.flash - dt)
+        self.shock = max(0.0, self.shock - dt)
         self.pose_left = max(0.0, self.pose_left - dt)
         if not self.pose_left:
             self.pose = HeroPose.STAND

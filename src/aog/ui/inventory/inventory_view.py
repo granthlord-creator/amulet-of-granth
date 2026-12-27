@@ -19,6 +19,7 @@ import pygame
 
 from aog.rendering.item_icon_resolver import ItemIconResolver
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
+from aog.ui.facts.tome_lines import TomeLines
 from aog.ui.hud_state import HudState
 from aog.ui.inventory.constants import DIVIDERS_X, ICON_SIZE, PANEL
 from aog.ui.inventory.gear_comparison import GearComparison
@@ -114,7 +115,7 @@ class InventoryView:
         key = controller.item_at(hovered)
         if hovered is None or not key:
             return
-        lines = self._describer.lines(world, key)
+        lines = TomeLines.add(world, hud.rules, key, self._describer.lines(world, key))
         left = DIVIDERS_X[0] + TOOLTIP_GAP
         if hovered.is_bag:
             lines = PourHint.add(hud.rules, world.player, key, lines)

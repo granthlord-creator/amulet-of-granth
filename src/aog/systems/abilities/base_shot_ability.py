@@ -20,6 +20,9 @@ from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.abilities.base_targeted_ability import BaseTargetedAbility
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.ranged.ranged_system import RangedSystem
 from aog.systems.ranged.trick_shot import TrickShot
 from aog.systems.targeting.target_preview import TargetPreview
@@ -31,12 +34,30 @@ class BaseShotAbility(BaseTargetedAbility):
     def __init__(self, ranged: RangedSystem) -> None:
         self._ranged = ranged
 
-    def note(self, player: Entity) -> str:
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return self._damage(world, player, forecast)
+
+    def _damage(
+        self,
+        world: World,
+        player: Entity,
+        forecast: DamageForecast,
+        label: str = "Damage",
+        share: int = 100,
+    ) -> tuple[Fact, ...]:
+        """The damage of the shot, or nothing without a bow that is ready to shoot."""
         loadout = self._ranged.loadout(player)
         if not loadout.ready:
-            return "Needs a bow or crossbow with fitting ammunition."
-        power = self._ranged.shot_power(player, loadout) * self.trick.share // 100
-        return f"Hits for {max(1, power)} before the distance counts."
+            return ()
+        power = self._ranged.shot_power(player, loadout)
+        damage = forecast.missile(world, player, power, self.trick.share * share / 10000)
+        return (Fact(label, damage, HARM),)
+
+    def reach_text(self, player: Entity) -> str:
+        reach = self._ranged.reach(player)
+        return FactText.tiles(reach) if reach else ""
 
     def _targets(self, world: World, player: Entity) -> list[Entity]:
         """Every enemy that a shot can reach now, the nearest one first."""

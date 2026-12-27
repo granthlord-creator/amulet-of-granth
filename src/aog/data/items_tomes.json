@@ -10,7 +10,7 @@
    50
   ],
   "teaches": "blood_lance",
-  "desc": "Teaches Blood Lance: Hurl a lance of your own blood. It heals you for a little of the damage it deals."
+  "desc": "A lance of your own blood that heals you a little."
  },
  {
   "key": "tome_sanguine_siphon",
@@ -23,7 +23,7 @@
    50
   ],
   "teaches": "sanguine_siphon",
-  "desc": "Teaches Sanguine Siphon: Tear the life out of an enemy and drink a quarter of it."
+  "desc": "Tears the life out of an enemy and drinks it."
  },
  {
   "key": "tome_blood_offering",
@@ -36,7 +36,7 @@
    50
   ],
   "teaches": "blood_offering",
-  "desc": "Teaches Blood Offering: Bleed into the void and receive 15 mana in return."
+  "desc": "Turns your blood into mana."
  },
  {
   "key": "tome_hemorrhage",
@@ -49,7 +49,7 @@
    50
   ],
   "teaches": "hemorrhage",
-  "desc": "Teaches Hemorrhage: Open an enemy's veins: it bleeds every turn and takes 30% more damage."
+  "desc": "Opens an enemy's veins and makes it take more damage."
  },
  {
   "key": "tome_exsanguinate",
@@ -62,7 +62,7 @@
    50
   ],
   "teaches": "exsanguinate",
-  "desc": "Teaches Exsanguinate: Blood bursts from every enemy within 2 tiles, and you heal a little for each one hit."
+  "desc": "Blood bursts from every enemy around you and heals you."
  },
  {
   "key": "tome_crimson_pact",
@@ -75,7 +75,7 @@
    50
   ],
   "teaches": "crimson_pact",
-  "desc": "Teaches Crimson Pact: Sacrifice a large share of your life for +40% damage for 10 turns."
+  "desc": "Trades your blood for stronger blows and spells."
  },
  {
   "key": "tome_blood_feast",
@@ -88,7 +88,7 @@
    50
   ],
   "teaches": "blood_feast",
-  "desc": "Teaches Blood Feast: A 3x3 area of enemies is wrung dry, healing you for a little of the damage."
+  "desc": "Wrings a group of enemies dry and heals you."
  },
  {
   "key": "tome_venom_bolt",
@@ -101,7 +101,7 @@
    60
   ],
   "teaches": "venom_bolt",
-  "desc": "Teaches Venom Bolt: A dart of venom that poisons, stacking with every hit."
+  "desc": "A dart of venom that poisons more with every hit."
  },
  {
   "key": "tome_wither",
@@ -114,7 +114,7 @@
    60
   ],
   "teaches": "wither",
-  "desc": "Teaches Wither: An enemy rots for 10 turns and is slowed."
+  "desc": "An enemy rots and slows down."
  },
  {
   "key": "tome_fetid_hands",
@@ -127,7 +127,7 @@
    60
   ],
   "teaches": "fetid_hands",
-  "desc": "Teaches Fetid Hands: A 3x3 area has hands crawl, slowing and damaging enemies for 4 turns."
+  "desc": "Hands crawl from the ground, grabbing and hurting everyone in the area."
  },
  {
   "key": "tome_contagion",
@@ -140,7 +140,7 @@
    60
   ],
   "teaches": "contagion",
-  "desc": "Teaches Contagion: Infect an enemy and everything next to it with a lingering plague."
+  "desc": "A lingering plague for an enemy and everything next to it."
  },
  {
   "key": "tome_miasma",
@@ -153,7 +153,7 @@
    60
   ],
   "teaches": "miasma",
-  "desc": "Teaches Miasma: A 5x5 toxic cloud lingers for 5 turns, poisoning all inside more each turn."
+  "desc": "A toxic cloud that poisons more every turn."
  },
  {
   "key": "tome_virulent_burst",
@@ -166,7 +166,7 @@
    60
   ],
   "teaches": "virulent_burst",
-  "desc": "Teaches Virulent Burst: Every lingering harm on an enemy erupts at once for 150% of what it would still deal."
+  "desc": "All poison and burning on an enemy erupts at once."
  },
  {
   "key": "tome_stone_ward",
@@ -179,7 +179,7 @@
    80
   ],
   "teaches": "stone_ward",
-  "desc": "Teaches Stone Ward: Stone plates cover you: +5 defense for 15 turns."
+  "desc": "Stone plates cover you."
  },
  {
   "key": "tome_earthen_might",
@@ -192,7 +192,7 @@
    80
   ],
   "teaches": "earthen_might",
-  "desc": "Teaches Earthen Might: Draw strength from the ground: +4 Strength for 15 turns."
+  "desc": "Draws strength from the ground."
  },
  {
   "key": "tome_boulder",
@@ -205,7 +205,7 @@
    80
   ],
   "teaches": "boulder",
-  "desc": "Teaches Boulder: Hurl a slow, heavy boulder that knocks its target back."
+  "desc": "A slow, heavy boulder that knocks its target back."
  },
  {
   "key": "tome_tremor",
@@ -218,7 +218,7 @@
    80
   ],
   "teaches": "tremor",
-  "desc": "Teaches Tremor: The ground heaves: enemies within 2 tiles are hurt and rooted for 3 turns."
+  "desc": "The ground heaves and roots everyone around you."
  },
  {
   "key": "tome_mountain_heart",
@@ -231,7 +231,7 @@
    80
   ],
   "teaches": "mountain_heart",
-  "desc": "Teaches Mountain Heart: The mountain guards you: +3 defense and a shield that absorbs at least 8 damage."
+  "desc": "The mountain guards you with armour and a shield."
  },
  {
   "key": "tome_granite_form",
@@ -244,7 +244,7 @@
    80
   ],
   "teaches": "granite_form",
-  "desc": "Teaches Granite Form: Become living granite: +10 defense and thorns, but -3 speed, for 10 turns."
+  "desc": "You become living granite, hard but slow."
  },
  {
   "key": "tome_firebolt",
@@ -257,7 +257,7 @@
    40
   ],
   "teaches": "firebolt",
-  "desc": "Teaches Firebolt: A bolt of flame that sets its target burning."
+  "desc": "A bolt of flame that sets its target on fire."
  },
  {
   "key": "tome_fire_arrow",
@@ -270,7 +270,7 @@
    40
   ],
   "teaches": "fire_arrow",
-  "desc": "Teaches Fire Arrow: Fires a single fiery arrow to the target. It hits the first enemy it collides with. Needs a bow to fire."
+  "desc": "A burning arrow from your bow that hits the first enemy in its way."
  },
  {
   "key": "tome_conflagrate",
@@ -283,7 +283,7 @@
    40
   ],
   "teaches": "conflagrate",
-  "desc": "Teaches Conflagrate: An enemy bursts into flames from beneath the ground."
+  "desc": "Flames burst from the ground under an enemy."
  },
  {
   "key": "tome_pyre",
@@ -296,7 +296,7 @@
    40
   ],
   "teaches": "pyre",
-  "desc": "Teaches Pyre: A 3x3 patch of ground burns for 5 turns."
+  "desc": "Sets a patch of ground on fire."
  },
  {
   "key": "tome_fireball",
@@ -309,7 +309,7 @@
    40
   ],
   "teaches": "fireball",
-  "desc": "Teaches Fireball: A slow ball of fire that explodes in a 3x3 blast where it lands."
+  "desc": "A slow ball of fire that explodes where it lands."
  },
  {
   "key": "tome_inferno",
@@ -322,7 +322,7 @@
    40
   ],
   "teaches": "inferno",
-  "desc": "Teaches Inferno: A 5x5 area erupts in an inferno that keeps burning."
+  "desc": "A whole area erupts and keeps burning."
  },
  {
   "key": "tome_spark",
@@ -335,7 +335,7 @@
    120
   ],
   "teaches": "spark",
-  "desc": "Teaches Spark: A fast spark that jumps to one more enemy."
+  "desc": "A fast spark that jumps to another enemy."
  },
  {
   "key": "tome_thunderclap",
@@ -348,7 +348,7 @@
    120
   ],
   "teaches": "thunderclap",
-  "desc": "Teaches Thunderclap: Shock every adjacent enemy, sometimes stunning it, and arc onward."
+  "desc": "Shocks everyone next to you, sometimes stuns them, and jumps on."
  },
  {
   "key": "tome_chain_lightning",
@@ -361,7 +361,7 @@
    120
   ],
   "teaches": "chain_lightning",
-  "desc": "Teaches Chain Lightning: Lightning strikes an enemy and chains to 3 more nearby."
+  "desc": "Lightning that jumps from enemy to enemy."
  },
  {
   "key": "tome_ball_lightning",
@@ -374,7 +374,7 @@
    120
   ],
   "teaches": "ball_lightning",
-  "desc": "Teaches Ball Lightning: A slow orb drifts through every enemy in its path, arcing from each."
+  "desc": "A slow orb that drifts through every enemy in its way and shocks another beside each."
  },
  {
   "key": "tome_disintegrate",
@@ -387,7 +387,7 @@
    120
   ],
   "teaches": "disintegrate",
-  "desc": "Teaches Disintegrate: Fires a beam that hits every enemy in a line."
+  "desc": "A beam that hits every enemy in a line."
  },
  {
   "key": "tome_call_lightning",
@@ -400,7 +400,7 @@
    120
   ],
   "teaches": "call_lightning",
-  "desc": "Teaches Call Lightning: A thunderbolt falls from above and forks to 2 more enemies."
+  "desc": "A thunderbolt from above that forks to more enemies."
  },
  {
   "key": "tome_frost_bolt",
@@ -413,7 +413,7 @@
    255
   ],
   "teaches": "frost_bolt",
-  "desc": "Teaches Frost Bolt: A shard of ice that slows and sometimes freezes."
+  "desc": "A shard of ice that slows and sometimes freezes."
  },
  {
   "key": "tome_rime_field",
@@ -426,7 +426,7 @@
    255
   ],
   "teaches": "rime_field",
-  "desc": "Teaches Rime Field: A 3x3 field of rime chills and sometimes freezes those inside for 5 turns."
+  "desc": "A field of ice that slows and sometimes freezes everyone in it."
  },
  {
   "key": "tome_frost_nova",
@@ -439,7 +439,7 @@
    255
   ],
   "teaches": "frost_nova",
-  "desc": "Teaches Frost Nova: Frost explodes from you, slowing everything within 2 tiles and often freezing it."
+  "desc": "Frost explodes from you, slowing everyone around you and often freezing them."
  },
  {
   "key": "tome_glacial_spike",
@@ -452,7 +452,7 @@
    255
   ],
   "teaches": "glacial_spike",
-  "desc": "Teaches Glacial Spike: A spike of ice erupts under an enemy, freezing it half the time."
+  "desc": "A spike of ice erupts under an enemy and often freezes it."
  },
  {
   "key": "tome_shatter",
@@ -465,7 +465,7 @@
    255
   ],
   "teaches": "shatter",
-  "desc": "Teaches Shatter: Crack an enemy apart: +150% damage against slowed or frozen foes."
+  "desc": "Cracks an enemy apart, much harder when it is cold."
  },
  {
   "key": "tome_blizzard",
@@ -478,7 +478,7 @@
    255
   ],
   "teaches": "blizzard",
-  "desc": "Teaches Blizzard: A 5x5 blizzard rages for 4 turns, chilling and sometimes freezing."
+  "desc": "A blizzard that slows and sometimes freezes everyone in it."
  },
  {
   "key": "tome_gust",
@@ -491,7 +491,7 @@
    215
   ],
   "teaches": "gust",
-  "desc": "Teaches Gust: A fast blast of wind that throws an enemy back 3 tiles."
+  "desc": "A fast blast of wind that throws an enemy back."
  },
  {
   "key": "tome_tailwind",
@@ -504,7 +504,7 @@
    215
   ],
   "teaches": "tailwind",
-  "desc": "Teaches Tailwind: The wind at your back hastes you for 12 turns."
+  "desc": "The wind at your back makes you faster."
  },
  {
   "key": "tome_wind_step",
@@ -517,7 +517,7 @@
    215
   ],
   "teaches": "wind_step",
-  "desc": "Teaches Wind Step: Ride the wind to a free tile you can see."
+  "desc": "Ride the wind to a free tile you can see."
  },
  {
   "key": "tome_shifting_winds",
@@ -530,7 +530,7 @@
    215
   ],
   "teaches": "shifting_winds",
-  "desc": "Teaches Shifting Winds: Trade places with an enemy, leaving it dizzy and slowed."
+  "desc": "Trade places with an enemy and slow it."
  },
  {
   "key": "tome_vortex",
@@ -543,7 +543,7 @@
    215
   ],
   "teaches": "vortex",
-  "desc": "Teaches Vortex: A vortex drags enemies within 2 tiles toward its centre."
+  "desc": "Drags enemies toward its centre."
  },
  {
   "key": "tome_cyclone",
@@ -556,7 +556,7 @@
    215
   ],
   "teaches": "cyclone",
-  "desc": "Teaches Cyclone: A cyclone hurls every adjacent enemy 3 tiles away."
+  "desc": "Hurls everyone next to you away."
  },
  {
   "key": "tome_hurricane",
@@ -569,7 +569,7 @@
    215
   ],
   "teaches": "hurricane",
-  "desc": "Teaches Hurricane: A hurricane batters a 5x5 area and flings everything outward."
+  "desc": "Batters an area and flings everyone outward."
  },
  {
   "key": "tome_hellblood",
@@ -582,7 +582,7 @@
    45
   ],
   "teaches": "hellblood",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Hellblood: Your blood ignites inside an enemy: huge fire damage that heals you slightly."
+  "desc": "Your blood ignites inside an enemy and heals you a little."
  },
  {
   "key": "tome_plague_blood",
@@ -595,7 +595,7 @@
    55
   ],
   "teaches": "plague_blood",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Plague Blood: A bolt of tainted blood: heavy stacking poison, and it drinks a little for you."
+  "desc": "A bolt of tainted blood that poisons more with every hit and heals you a little."
  },
  {
   "key": "tome_frozen_heart",
@@ -608,7 +608,7 @@
    152
   ],
   "teaches": "frozen_heart",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Frozen Heart: Your blood turns to ice: enemies within 2 tiles freeze often, and each heals you a little."
+  "desc": "Your blood turns to ice, freezes enemies around you and heals you."
  },
  {
   "key": "tome_crimson_storm",
@@ -621,7 +621,7 @@
    85
   ],
   "teaches": "crimson_storm",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Crimson Storm: Blood lightning chains through 4 enemies and heals you a little from each."
+  "desc": "Blood lightning that jumps from enemy to enemy and heals you."
  },
  {
   "key": "tome_sanguine_gale",
@@ -634,7 +634,7 @@
    132
   ],
   "teaches": "sanguine_gale",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Sanguine Gale: A red wind tears through a line of enemies, throwing them back and draining them a little."
+  "desc": "A red wind that throws back every enemy in a line and heals you."
  },
  {
   "key": "tome_bloodstone_skin",
@@ -647,7 +647,7 @@
    65
   ],
   "teaches": "bloodstone_skin",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Bloodstone Skin: Pay in blood for +8 defense, thorns and 4% lifesteal for 12 turns."
+  "desc": "Your blood hardens into stone."
  },
  {
   "key": "tome_toxic_pyre",
@@ -660,7 +660,7 @@
    50
   ],
   "teaches": "toxic_pyre",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Toxic Pyre: A 3x3 pyre of poisoned flame burns and poisons for 6 turns."
+  "desc": "A pyre of poisoned flame that burns and poisons."
  },
  {
   "key": "tome_rime_rot",
@@ -673,7 +673,7 @@
    157
   ],
   "teaches": "rime_rot",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Rime Rot: Freezing rot covers a 3x3 area: long poison and a chance to freeze."
+  "desc": "Freezing rot that poisons a group for a long time."
  },
  {
   "key": "tome_venom_arc",
@@ -686,7 +686,7 @@
    90
   ],
   "teaches": "venom_arc",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Venom Arc: Poisoned lightning arcs through 3 more enemies, poisoning each."
+  "desc": "Poisoned lightning that jumps from enemy to enemy."
  },
  {
   "key": "tome_thornrot_hide",
@@ -699,7 +699,7 @@
    70
   ],
   "teaches": "thornrot_hide",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Thornrot Hide: Grow a hide of rotten thorns: +3 defense and thorns, and adjacent enemies are poisoned."
+  "desc": "You grow a hide of rotten thorns and poison everyone next to you."
  },
  {
   "key": "tome_noxious_gust",
@@ -712,7 +712,7 @@
    137
   ],
   "teaches": "noxious_gust",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Noxious Gust: A toxic wind blows through a line of enemies, pushing and poisoning them."
+  "desc": "A toxic wind that pushes and poisons every enemy in a line."
  },
  {
   "key": "tome_plasma_storm",
@@ -725,7 +725,7 @@
    80
   ],
   "teaches": "plasma_storm",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Plasma Storm: Plasma erupts in a 3x3 area, burning and arcing to more enemies."
+  "desc": "Plasma that burns a group and jumps to one more enemy from each."
  },
  {
   "key": "tome_thermal_shock",
@@ -738,7 +738,7 @@
    147
   ],
   "teaches": "thermal_shock",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Thermal Shock: Fire and ice at once: double damage against chilled enemies, then chills."
+  "desc": "Fire, then ice. Hits cold enemies much harder."
  },
  {
   "key": "tome_magma_shell",
@@ -751,7 +751,7 @@
    60
   ],
   "teaches": "magma_shell",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Magma Shell: Molten rock armours you (+6 defense, thorns) and burns adjacent enemies."
+  "desc": "Molten rock covers you and burns everyone next to you."
  },
  {
   "key": "tome_wildfire",
@@ -764,7 +764,7 @@
    127
   ],
   "teaches": "wildfire",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Wildfire: Wind-driven flame rolls through a line of enemies, burning and pushing."
+  "desc": "Wind-driven flame that burns and pushes every enemy in a line."
  },
  {
   "key": "tome_static_frost",
@@ -777,7 +777,7 @@
    187
   ],
   "teaches": "static_frost",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Static Frost: Frozen lightning chains through 3 more enemies, chilling each."
+  "desc": "Frozen lightning that jumps from enemy to enemy and slows each."
  },
  {
   "key": "tome_thunder_ward",
@@ -790,7 +790,7 @@
    100
   ],
   "teaches": "thunder_ward",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Thunder Ward: A lodestone ward: +5 defense and shocking thorns, and nearby enemies are struck."
+  "desc": "A ward of charged stone that strikes the enemies around you."
  },
  {
   "key": "tome_tempest",
@@ -803,7 +803,7 @@
    167
   ],
   "teaches": "tempest",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Tempest: A storm bursts from you: enemies within 3 are shocked and blown away, and you are hasted."
+  "desc": "A storm bursts from you, blows enemies away and makes you faster."
  },
  {
   "key": "tome_glacier_shell",
@@ -816,7 +816,7 @@
    167
   ],
   "teaches": "glacier_shell",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Glacier Shell: Encase yourself in glacier ice: +8 defense, and adjacent enemies freeze often."
+  "desc": "Glacier ice covers you and often freezes everyone next to you."
  },
  {
   "key": "tome_polar_gale",
@@ -829,7 +829,7 @@
    235
   ],
   "teaches": "polar_gale",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Polar Gale: A freezing gale blows through a line of enemies, pushing and chilling them."
+  "desc": "A freezing gale that pushes and slows every enemy in a line."
  },
  {
   "key": "tome_sandstorm",
@@ -842,6 +842,6 @@
    147
   ],
   "teaches": "sandstorm",
-  "desc": "Rare duo tome. Needs a known spell of each of its schools. Teaches Sandstorm: Whirling sand blinds and scatters enemies within 2 while it hastes and shields you."
+  "desc": "Whirling sand scatters and slows enemies while it shields and speeds you."
  }
 ]

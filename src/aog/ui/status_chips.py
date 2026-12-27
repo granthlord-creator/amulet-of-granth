@@ -33,11 +33,11 @@ from aog.ui.tooltip import Line
 
 POISON = (132, 220, 84)
 DOTS = {
-    "burn": ("flame", "Burning", (255, 140, 60)),
-    "poison_dot": ("skull", "Poisoned", POISON),
-    "venom": ("skull", "Envenomed", POISON),
-    "rot": ("skull", "Rotting", POISON),
-    "blood": ("drop", "Bleeding", LOSS),
+    "burn": ("flame", "Burn", (255, 140, 60)),
+    "poison_dot": ("skull", "Poison", POISON),
+    "venom": ("skull", "Venom", POISON),
+    "rot": ("skull", "Rot", POISON),
+    "blood": ("drop", "Bleed", LOSS),
 }
 UNKNOWN_DOT = ("drop", "Hurting", LOSS)
 BUFF_ICONS = {
@@ -97,8 +97,8 @@ HARMFUL = frozenset({"sloth", "rooted", "weakened", "impatient"})
 CHIP_HEIGHT = 30
 ABOUT_POISON = KEYWORDS["Poison"][1]
 ABOUT_BLEED = KEYWORDS["Bleed"][1]
-ABOUT_SHIELD = "Takes damage in your place until it breaks or runs out."
-ABOUT_DOT = "Hurts every turn until it wears off."
+ABOUT_SHIELD = "Takes damage in your place."
+ABOUT_DOT = "Hurts every turn."
 
 
 class StatusChips:
@@ -109,16 +109,16 @@ class StatusChips:
     @staticmethod
     def chips(hud: HudState) -> list[StatusChip]:
         player = hud.world.player
-        status = player.status
+        status, mods = player.status, hud.rules.modifiers.of(player)
         chips: list[StatusChip] = []
         if status.poison_turns:
-            label = f"Poisoned: -{status.poison} HP a turn"
+            label = f"Poison: -{status.poison} HP a turn"
             chips.append(StatusChip("drop", label, status.poison_turns, POISON, ABOUT_POISON))
         if status.ward:
             label = f"Shield: absorbs {status.ward}"
             chips.append(StatusChip("shield", label, status.ward_turns, TIME, ABOUT_SHIELD))
         if status.bleed_turns:
-            label = f"Bleeding: -{hud.rules.stats.bleed_damage(player)} HP a turn"
+            label = f"Bleed: -{hud.rules.stats.bleed_damage(player)} HP a turn"
             chips.append(StatusChip("drop", label, status.bleed_turns, LOSS, ABOUT_BLEED))
         for kind, (power, turns, *_) in sorted(status.dots.items()):
             icon, name, color = DOTS.get(kind, UNKNOWN_DOT)
@@ -128,7 +128,7 @@ class StatusChips:
                 continue  # Shown with its bonus by the chips below.
             color = LOSS if buff in HARMFUL else TIME
             icon = BUFF_ICONS.get(buff, "spark")
-            name, about = BUFFS[buff].display_name, BuffText.of(buff)
+            name, about = BUFFS[buff].display_name, BuffText.of(buff, mods)
             left = 0 if buff in WAITING_BUFFS else turns
             chips.append(StatusChip(icon, name, left, color, about))
         return chips + HabitChips.of(hud) + CraftChips.of(hud)

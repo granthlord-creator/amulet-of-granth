@@ -35,7 +35,7 @@ class DistillAbility(BaseRecipeAbility):
     display_name = "Distill"
     summary = "Turn two potions into one of Healing."
     cooldown = 5
-    description = "Distill: turn two other potions into a Potion of Healing"
+    description = "Turns two other potions into a Potion of Healing."
     glyph = "DI"
     icon_color = (230, 90, 120)
 
@@ -43,11 +43,6 @@ class DistillAbility(BaseRecipeAbility):
         self._content = content
         self._stats = stats
         self._stacks = ItemStacks(content)
-
-    def note(self, player: Entity) -> str:
-        if not self._stats.modifiers.of(player).has(mk.FINE_DISTILLING):
-            return ""
-        return "It can also make any potion you have already drunk."
 
     def recipes(self, world: World, player: Entity) -> tuple[str, ...]:
         assert player.craft is not None

@@ -103,14 +103,13 @@ class CombatFeedback:
         if defender.is_echo:
             color = CYAN
         if not event.damage:
-            label, color = "absorbed", CYAN
+            color = CYAN
         size = CRIT_TEXT if event.crit else HIT_TEXT
         fx.text(cx + fx.rng.uniform(-6, 6), cy - 14, label, color, size)
         if event.crit:
             fx.flash(cx, cy, CRIT_FLASH, 4.0, 0.22)
         if 0 < event.elemental < event.damage and not magic:
             fx.burst(cx, cy, PURPLE, 8, 140, dx, dy, size=2, life=0.4, style=MAGIC)
-            fx.text(cx + 18, cy - 30, f"+{event.elemental}", PURPLE, 22, 0.7)
         if defender.is_echo:
             return
         if attacker.is_player:
@@ -141,7 +140,7 @@ class CombatFeedback:
     def on_miss(self, event: AttackMissedEvent) -> None:
         defender = self._c.entity(event.defender)
         cx, cy = self._c.center(event.defender)
-        label, color = ("dodge!", CYAN) if defender.is_player else ("miss", GREY)
+        label, color = ("dodge", CYAN) if defender.is_player else ("miss", GREY)
         self._c.effects.text(cx, cy - 14, label, color, 26)
 
     def on_death(self, event: EntityDiedEvent) -> None:

@@ -67,10 +67,10 @@
     {"key": "impatient", "name": "Impatient", "on": ["melee"], "mods": {"impatient": 20}, "text": "Swings 20% faster", "difficult": true, "price": "Waiting a turn halves your next hit"},
     {"key": "fussy", "name": "Fussy", "on": ["magic"], "text": "{school} spells are 25% stronger", "difficult": true, "price": "All other spells are 25% weaker"},
     {"key": "clingy", "name": "Clingy", "on": ["shield"], "mods": {"block": 20, "clingy": 1}, "text": "Blocks 20% more often", "difficult": true, "price": "You can't step away from an enemy next to you"},
-    {"key": "heavy_hearted", "name": "Heavy-hearted", "on": ["heavy_armor"], "changes": {"defense_pct": 50, "spd": -2}, "text": "50% more Defense", "difficult": true, "price": "It weighs on you: -2 Speed"},
+    {"key": "heavy_hearted", "name": "Heavy-hearted", "on": ["heavy_armor"], "changes": {"defense_pct": 50, "spd": -2}, "text": "50% more Defense", "difficult": true, "price": "-2 Speed"},
     {"key": "thin_skinned", "name": "Thin-skinned", "bases": ["robe", "jerkin"], "mods": {"dodge": 15, "thin_skinned": 20}, "text": "+15% dodge", "difficult": true, "price": "You take 20% more damage from hits"},
     {"key": "proud", "name": "Proud", "on": ["helmet"], "mods": {"crit": 12, "proud": 50}, "text": "+12% crit chance", "difficult": true, "price": "Potions heal you half as much"},
     {"key": "showy", "name": "Showy", "on": ["gloves"], "mods": {"showy": 50}, "text": "Your crits deal 50% more", "difficult": true, "price": "Your normal hits deal 20% less"},
-    {"key": "nervous", "name": "Nervous", "on": ["boots"], "mods": {"nervous": 2, "stealth": -10}, "text": "+2 Speed while an enemy sees you", "difficult": true, "price": "Monsters notice you sooner: -10 Stealth"}
+    {"key": "nervous", "name": "Nervous", "on": ["boots"], "mods": {"nervous": 2, "stealth": -10}, "text": "+2 Speed while an enemy sees you", "difficult": true, "price": "-10 Stealth"}
   ]
 }

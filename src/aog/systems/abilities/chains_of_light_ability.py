@@ -23,6 +23,9 @@ from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.crafts.constants import CHAIN_BOSS_TURNS, CHAIN_TURNS, CHAINED, HOLY_COLOR
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.guard_rules import GuardRules
 
@@ -32,15 +35,18 @@ class ChainsOfLightAbility(BaseAbility):
     display_name = "Chains of Light"
     summary = "Enemies can't leave your Holy Ground."
     cooldown = 15
-    description = (
-        "Chains of Light: enemies on Holy Ground can't leave it for 3 turns, or 1 for bosses"
-    )
+    description = "Enemies on Holy Ground can't leave it."
     glyph = "CL"
     icon_color = HOLY_COLOR
 
     def __init__(self, stats: StatsSystem, afflictions: AfflictionSystem) -> None:
         self._stats = stats
         self._afflictions = afflictions
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (FactText.duration(CHAIN_TURNS, CHAIN_BOSS_TURNS),)
 
     @staticmethod
     def _caught(world: World) -> list[Entity]:

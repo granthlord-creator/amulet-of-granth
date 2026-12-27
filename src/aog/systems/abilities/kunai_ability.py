@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.components.craft_component import KUNAI_HELD
 from aog.core.base_event import BaseEvent
 from aog.core.types import Point
 from aog.ecs.entity import Entity
@@ -30,6 +31,9 @@ from aog.systems.crafts.constants import (
     KUNAI_SPEED,
 )
 from aog.systems.damage_scaling import DamageScaling
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
@@ -40,10 +44,7 @@ class KunaiAbility(BaseTargetedAbility):
     key = "kunai"
     display_name = "Kunai"
     summary = "Throw one of 3 knives that return."
-    description = (
-        "Kunai: throw one of three knives up to 5 tiles in half a turn. "
-        "An enemy that hasn't noticed you takes triple damage"
-    )
+    description = "Takes half a turn. Deals triple damage to an enemy that hasn't noticed you."
     glyph = "KU"
     icon_color = KUNAI_COLOR
     max_range = KUNAI_RANGE
@@ -52,17 +53,23 @@ class KunaiAbility(BaseTargetedAbility):
         self._stats = stats
         self._projectiles = projectiles
 
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        craft, mods = player.craft, self._stats.modifiers.of(player)
+        pace = AbilityPace.turns(mods, KUNAI_EVERY)
+        wait = f" ({craft.kunai_wait} left)" if craft is not None and craft.kunai_wait else ""
+        return (
+            Fact("Damage", forecast.missile(world, player, self.power(player), roll=0), HARM),
+            Fact("Knives", f"{KUNAI_HELD}, one returns every {FactText.turns(pace)}{wait}"),
+        )
+
     def power(self, player: Entity) -> int:
         stats = self._stats.derive(player)
         return DamageScaling.technique(stats.weapon, stats.dexterity, KUNAI_SHARE)
 
     def charges(self, player: Entity) -> int | None:
         return player.craft.kunai if player.craft is not None else 0
-
-    def note(self, player: Entity) -> str:
-        text = f"Hits for {self.power(player)}."
-        wait = player.craft.kunai_wait if player.craft is not None else 0
-        return f"{text} The next one returns in {wait} turns." if wait else text
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         return None if self.charges(player) else "No Kunai left"

@@ -15,13 +15,25 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
 from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.abilities.base_ability import BaseAbility
-from aog.systems.crafts.constants import HOLY_BURN_PCT, HOLY_COLOR, HOLY_TURNS, HOLY_ZONE
+from aog.systems.crafts.constants import (
+    HOLY_BURN_PCT,
+    HOLY_COLOR,
+    HOLY_FOE_MULT,
+    HOLY_RADIUS,
+    HOLY_TURNS,
+    HOLY_ZONE,
+    WIDE_RADIUS,
+)
 from aog.systems.crafts.holy_ground_rules import REACH, HolyGroundRules
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.oath_rules import OathRules
 from aog.systems.zones.zone_system import ZoneSystem
@@ -33,10 +45,7 @@ class HolyGroundAbility(BaseAbility):
     display_name = "Holy Ground"
     summary = "Bless 3x3 tiles: protects you, burns foes."
     cooldown = 20
-    description = (
-        "Holy Ground: bless the 3x3 tiles around you for 8 turns. "
-        "You take 25% less damage there, and enemies burn, the undead and cultists most of all"
-    )
+    description = "Blesses the ground around you. You take 25% less damage on it, and enemies burn."
     glyph = "HG"
     icon_color = HOLY_COLOR
 
@@ -45,8 +54,16 @@ class HolyGroundAbility(BaseAbility):
         self._zones = zones
         self._oath = oath
 
-    def note(self, player: Entity) -> str:
-        return f"Burns for {self._burn(player)} a turn."
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        burn = self._burn(player)
+        wide = self._stats.modifiers.of(player).has(mk.WIDE_BLESSING)
+        return (
+            Fact("Burn", f"{burn} a turn, {burn * HOLY_FOE_MULT} to undead and cultists", HARM),
+            FactText.duration(HOLY_TURNS),
+            Fact("Area", FactText.square(WIDE_RADIUS if wide else HOLY_RADIUS) + " around you"),
+        )
 
     def _burn(self, player: Entity) -> int:
         full = max(1, self._stats.max_hp(player) * HOLY_BURN_PCT // 100)

@@ -40,7 +40,7 @@ from aog.systems.ranged.ammo_payload import ARROW_PAYLOAD, BOLT_PAYLOAD, AmmoPay
 from aog.systems.ranged.ammo_recovery import AmmoRecovery
 from aog.systems.ranged.constants import VOLLEY_RADIUS
 from aog.systems.ranged.distance_rules import DistanceRules
-from aog.systems.ranged.ranged_aim import RangedAim
+from aog.systems.ranged.ranged_aim import DEFAULT_REACH, RangedAim
 from aog.systems.ranged.ranged_hit_resolver import RangedHitResolver
 from aog.systems.ranged.ranged_loadout import AMMO_SLOT, RangedLoadout
 from aog.systems.ranged.skirmish_rules import SkirmishRules
@@ -216,6 +216,14 @@ class RangedSystem:
         power = launcher.ranged_attack + plus + ammo.ranged_attack
         shot = DamageScaling.shot(power, stats.dexterity, launcher.launcher)
         return max(1, int(shot * PaceTraits.shot_factor(player, stats.mods)))
+
+    def reach(self, player: Entity) -> int:
+        """How many tiles the hero's launcher shoots, or zero without one."""
+        launcher = self.loadout(player).launcher
+        if launcher is None:
+            return 0
+        farther = self._stats.modifiers.of(player).get(mk.EAGLE_EYE)
+        return (launcher.reach or DEFAULT_REACH) + farther
 
     def damage_text(self, player: Entity) -> str:
         """The damage of one shot for the interface, or nothing without a loaded launcher."""

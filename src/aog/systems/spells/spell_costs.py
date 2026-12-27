@@ -64,7 +64,7 @@ class SpellCosts:
     def label(self, caster: Entity, template: SpellTemplate) -> str:
         if self.blood_cost(caster, template):
             return f"{self.blood_cost(caster, template)} HP"
-        return f"{self.mana_cost(caster, template)} mana" if template.mana else "free"
+        return f"{self.mana_cost(caster, template)} Mana" if template.mana else "free"
 
     def problem(self, caster: Entity, template: SpellTemplate) -> str | None:
         if not caster.is_player:

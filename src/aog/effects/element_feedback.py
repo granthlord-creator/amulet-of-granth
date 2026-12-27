@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module makes every reaction look and read differently.
-    A word floats over the enemy, and a picture shows what the second element did.
+    A picture and a spray of sparks show what the second element did.
     Elemental Burst also looks like the element it used.
 
 Description:
@@ -19,26 +19,18 @@ from aog.core.event_bus import EventBus
 from aog.effects.color_math import dimmed
 from aog.effects.constants import FLASH_SHARE
 from aog.effects.feedback_context import FeedbackContext
+from aog.effects.particle_styles import SCHOOL_STYLES
 from aog.effects.vfx import Anchor
 from aog.events.element_burst_event import ElementBurstEvent
 from aog.events.element_reacted_event import ElementReactedEvent
 from aog.systems.elements.constants import (
-    EARTH,
     ELEMENT_COLORS,
     FIRE,
-    FROST,
     LIGHTNING,
-    WIND,
 )
 
-WORDS = {
-    FIRE: "EXPLOSION!",
-    FROST: "FREEZE!",
-    LIGHTNING: "LIGHTNING!",
-    EARTH: "ROOTS!",
-    WIND: "SPREAD!",
-}
 BLAST_SHAKE = 0.35
+REACTION_SPARKS = 22
 
 
 class ElementFeedback:
@@ -66,9 +58,10 @@ class ElementFeedback:
         c, color, center = self._c, ELEMENT_COLORS[element], spots[0]
         if not any(c.seen(spot.tile) for spot in spots):
             return
-        c.effects.text(center.x, center.y - 44, WORDS[element], color, 26, 1.1)
         c.effects.flash(center.x, center.y, dimmed(color, FLASH_SHARE), 5.0, 0.5)
         for spot in spots:
             c.stage.strike(f"react_{element}", spot, {})
+            style = SCHOOL_STYLES[element]
+            c.effects.burst(spot.x, spot.y, color, REACTION_SPARKS, 190, life=0.6, style=style)
         if element == FIRE:
             c.impact.at_least_shake(BLAST_SHAKE)

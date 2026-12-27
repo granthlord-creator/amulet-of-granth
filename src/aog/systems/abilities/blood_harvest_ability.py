@@ -25,6 +25,8 @@ from aog.systems.crafts.blood_debt import BloodDebt
 from aog.systems.crafts.constants import BLOOD_CURSE, HARVEST_DEBT_CAP_PCT, HARVEST_POWERS
 from aog.systems.crafts.curse_heirs import TURNS
 from aog.systems.crafts.curse_rules import CurseRules
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
 from aog.systems.stats_system import StatsSystem
 
 
@@ -34,16 +36,21 @@ class BloodHarvestAbility(BaseAbility):
     display_name = "Blood Harvest"
     summary = "End all curses in one burst of blood."
     cooldown = 8
-    description = (
-        "Blood Harvest: end all curses; each cursed enemy takes a hit plus all the health "
-        "you owe. The more enemies are cursed, the harder it hits"
-    )
+    description = "Ends all curses. Each cursed enemy takes a hit plus the health you owe."
     glyph = "HA"
     icon_color = (235, 60, 60)
 
     def __init__(self, combat: CombatSystem, stats: StatsSystem) -> None:
         self._combat = combat
         self._stats = stats
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        one, two, three = (
+            forecast.magic(world, player, self._power(player, count)) for count in (1, 2, 3)
+        )
+        return (Fact("Damage", f"{one}, {two} or {three} with 1, 2 or 3 cursed", HARM),)
 
     def _power(self, player: Entity, cursed: int) -> int:
         """Damage to each cursed enemy, which grows with how many there are."""
@@ -54,10 +61,6 @@ class BloodHarvestAbility(BaseAbility):
         """The part of the debt that counts, at most half of the hero's maximum health."""
         most = self._stats.max_hp(player) * HARVEST_DEBT_CAP_PCT // 100
         return min(BloodDebt.owed(player), most)
-
-    def note(self, player: Entity) -> str:
-        one, two, three = (self._power(player, count) for count in (1, 2, 3))
-        return f"Hits each for {one}, {two} or {three} with 1, 2 or 3 cursed."
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         return None if CurseRules.cursed(world) else "Nobody is cursed"

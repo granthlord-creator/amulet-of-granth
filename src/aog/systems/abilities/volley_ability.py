@@ -20,6 +20,9 @@ from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.abilities.base_shot_ability import BaseShotAbility
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.ranged.constants import VOLLEY_RADIUS, VOLLEY_SHARE
 from aog.systems.ranged.trick_shot import TrickShot
 from aog.systems.targeting.target_preview import TargetPreview
@@ -31,10 +34,18 @@ class VolleyAbility(BaseShotAbility):
     display_name = "Volley"
     summary = "Arrows rain on a 3x3 group."
     cooldown = 10
-    description = "Volley: arrows rain on a 3x3 area and hit everyone in it for 75% damage"
+    description = "Arrows rain on a whole group."
     glyph = "VO"
     icon_color = (170, 200, 120)
     trick = TrickShot(key, VOLLEY_SHARE)
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (
+            *super().facts(world, player, forecast),
+            Fact("Area", FactText.square(VOLLEY_RADIUS)),
+        )
 
     def preview(self, world: World, player: Entity, tile: Point) -> TargetPreview:
         look = super().preview(world, player, tile)

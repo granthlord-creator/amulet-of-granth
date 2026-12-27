@@ -23,6 +23,9 @@ from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.constants import BUFFS
 from aog.systems.crafts.shrug_off import SHRUG_OFF, ShrugOff
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 
 
@@ -31,14 +34,17 @@ class ShrugOffAbility(BaseAbility):
     display_name = "Shrug Off"
     summary = "Lose slows, roots and poison."
     cooldown = 20
-    description = (
-        "Shrug Off: throw off stuns, slows, roots and poison, and ignore new ones for 3 turns"
-    )
+    description = "Throws off stuns, slows, roots and poison, and ignores new ones."
     glyph = "SO"
     icon_color = (240, 184, 144)
 
     def __init__(self, stats: StatsSystem) -> None:
         self._stats = stats
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (FactText.duration(BUFFS[SHRUG_OFF].turns),)
 
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None

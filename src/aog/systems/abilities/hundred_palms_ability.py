@@ -23,6 +23,8 @@ from aog.systems.abilities.ability_targeting import AbilityTargeting
 from aog.systems.abilities.base_melee_ability import BaseMeleeAbility
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.constants import PALM_HITS, PALM_POWER
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
 from aog.systems.stats_system import StatsSystem
 
 
@@ -31,13 +33,18 @@ class HundredPalmsAbility(BaseMeleeAbility):
     display_name = "Hundred Palms"
     summary = "Four fast hits on one enemy."
     cooldown = 12
-    description = "Hundred Palms: hit an enemy next to you four times for 60% damage each"
+    description = "Four fast hits on one enemy."
     glyph = "HP"
     icon_color = (240, 184, 144)
 
     def __init__(self, combat: CombatSystem, stats: StatsSystem) -> None:
         self._combat = combat
         self._stats = stats
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (Fact("Damage", f"{PALM_HITS} x {forecast.blow(world, player, PALM_POWER)}", HARM),)
 
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None

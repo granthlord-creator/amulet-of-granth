@@ -25,6 +25,8 @@ from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.constants import OPENING
 from aog.systems.crafts.weapon_drills import WeaponDrills
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.gear_profile import GearProfile
 
@@ -36,7 +38,7 @@ class CleaveAbility(BaseAbility):
     display_name = "Cleave"
     summary = "Hit every enemy next to you."
     cooldown = 5
-    description = "Cleave: hit every enemy next to you, for 125% with a two-handed weapon"
+    description = "Hits every enemy next to you, 25% harder with a two-handed weapon."
     glyph = "CL"
 
     def __init__(
@@ -50,6 +52,16 @@ class CleaveAbility(BaseAbility):
         self._combat = combat
         self._stats = stats
         self._drills = drills
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        two_handed = GearProfile.of(player, self._content).two_handed
+        strength = TWO_HAND_CLEAVE if two_handed else 1.0
+        return (Fact("Damage", forecast.blow(world, player, strength), HARM),)
+
+    def reach_text(self, player: Entity) -> str:
+        return "1 tile"
 
     def variant(self, player: Entity) -> str:
         return "shield_bash" if GearProfile.of(player, self._content).shield else self.key

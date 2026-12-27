@@ -25,11 +25,13 @@ from aog.effects.particle_styles import (
     DRIFT_STYLES,
     EMBER,
     EMBER_MOTE,
+    GORE,
     MAGIC,
     SHARD,
     SMOKE,
 )
 from aog.effects.projectile_glow import shines
+from aog.rendering.ailments import Ailments
 from aog.rendering.camera import Camera
 from aog.rendering.constants import TILE
 from aog.rendering.lighting.light_fixture import FixtureKind, LightFixture
@@ -151,9 +153,12 @@ class AmbientEmitter:
             if "burn" in status.dots:
                 for _ in range(self._count(BODY_RATE, dt)):
                     self._puff(cx, cy + 4, EMBER, 10, 0.6, 4, 16)
-            if status.poison > 0 or "venom" in status.dots:
+            if Ailments.poisoned(entity):
                 for _ in range(self._count(BODY_RATE / 3, dt)):
                     self._puff(cx, cy, BUBBLE, 9, 0.8, 2, 8)
+            if Ailments.bleeding(entity):
+                for _ in range(self._count(BODY_RATE / 4, dt)):
+                    self._puff(cx, cy + 4, GORE, 8, 0.45, 2, 10)
             if status.buffs.get("frozen", 0) > 0:
                 for _ in range(self._count(BODY_RATE / 3, dt)):
                     self._puff(cx, cy - 6, SHARD, 12, 0.5, 2, 6)

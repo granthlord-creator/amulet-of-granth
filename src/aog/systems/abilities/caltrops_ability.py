@@ -28,6 +28,9 @@ from aog.systems.crafts.constants import (
     TOSS_RANGE,
 )
 from aog.systems.echo.echo_rules import EchoRules
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 from aog.systems.zones.zone_system import ZoneSystem
 
@@ -38,8 +41,7 @@ class CaltropsAbility(BaseGroundAbility):
     summary = "Spikes that hurt with every step."
     cooldown = 12
     description = (
-        "Caltrops: spikes on a 3x3 area up to 5 tiles away for 8 turns. Each enemy step onto "
-        "them deals 50% damage, and Poisoned Blade's poison hurts twice for that step"
+        "Spikes that hurt with every step. Poisoned Blade's poison hurts twice for that step."
     )
     glyph = "CA"
     icon_color = CALTROPS_COLOR
@@ -49,13 +51,19 @@ class CaltropsAbility(BaseGroundAbility):
         self._stats = stats
         self._zones = zones
 
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (
+            Fact("Damage", f"{self.power(player)} a step", HARM),
+            FactText.duration(CALTROPS_TURNS),
+            Fact("Area", FactText.square(1)),
+        )
+
     def power(self, player: Entity) -> int:
         """Half of the hero's average hit, before the enemy's Defense."""
         normal = self._stats.derive(player).phys_min + 1
         return max(1, EchoRules.dealt(player, normal * CALTROPS_PCT // 100))
-
-    def note(self, player: Entity) -> str:
-        return f"Each step deals {self.power(player)}."
 
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None

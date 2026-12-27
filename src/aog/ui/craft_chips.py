@@ -40,31 +40,32 @@ class CraftChips:
             return chips
         fury = FuryRules.pct(hud.world, player, hud.rules.stats.derive(player))
         if fury:
-            about = f"Your missing health makes you hit harder, up to +{FURY_CAP}%."
+            about = f"The less health, the more damage, up to +{FURY_CAP}%."
             chips.append(StatusChip("flame", f"Fury: +{fury}% damage", 0, FURY_COLOR, about))
         for _, _, key, _ in craft.thrown:
             label = f"Hurled: {hud.rules.content.item(key).name}"
-            about = "It lies on the floor. Walk over it to take it back."
+            about = "Walk over it to take it back."
             chips.append(StatusChip("sword", label, 0, BRASS_LIGHT, about))
         chips += CraftChips._holy_ground(hud)
         tiger = TigerStyle.pct(hud.world, player, hud.rules.modifiers.of(player))
         if tiger:
-            about = "Your next hit on the same enemy deals this much more damage."
-            chips.append(StatusChip("sword", f"Tiger Style: +{tiger}%", 0, FURY_COLOR, about))
+            about = "For your next hit on the same enemy."
+            label = f"Tiger Style: +{tiger}% damage"
+            chips.append(StatusChip("sword", label, 0, FURY_COLOR, about))
         mutated = MutagenRules.pct(player, hud.rules.stats.derive(player))
         if mutated:
-            about = "Your Intelligence makes your melee hits this much harder."
+            about = "Comes from your Intelligence."
             label = f"Mutagen: +{mutated}% melee"
             chips.append(StatusChip("sword", label, player.status.buffs[MUTAGEN], TIME, about))
         price = BloodPrice.pct(player, hud.rules.stats)
         if price:
-            about = "The blood you owe makes your spells hit this much harder."
+            about = "Comes from the health you owe."
             label = f"Blood Price: +{price}% spells"
             chips.append(StatusChip("drop", label, 0, FURY_COLOR, about))
         if craft.aegis_up:
             power = HolyRetribution.power(craft.aegis_taken, hud.rules.stats.max_hp(player))
             label = f"Holy Retribution: {power}"
-            about = "Your Aegis strikes back with this much damage when it ends."
+            about = "The damage it strikes back with at its end."
             chips.append(StatusChip("star", label, 0, HOLY_COLOR, about))
         brew = hud.rules.brews.loaded(player)
         if brew:
@@ -80,7 +81,7 @@ class CraftChips:
         world, player = hud.world, hud.world.player
         if not GuardRules.on_holy_ground(world, player):
             return []
-        about = f"You take {HOLY_GROUND_GUARD_PCT}% less damage while you stand here."
+        about = f"You take {HOLY_GROUND_GUARD_PCT}% less damage here."
         zone = HolyGroundRules.of(world, player)
         turns = 0 if zone is None or zone.data.get(LASTING) else zone.turns_left
         return [StatusChip("star", "On Holy Ground", turns, HOLY_COLOR, about)]

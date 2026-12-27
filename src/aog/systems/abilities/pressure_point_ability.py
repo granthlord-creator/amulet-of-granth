@@ -23,6 +23,9 @@ from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.abilities.ability_targeting import AbilityTargeting
 from aog.systems.abilities.base_melee_ability import BaseMeleeAbility
 from aog.systems.crafts.constants import PRESSURE_TURNS, PRESSURED
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 
 
@@ -32,14 +35,19 @@ class PressurePointAbility(BaseMeleeAbility):
     summary = "An enemy attacks its own allies."
     cooldown = 15
     description = (
-        "Pressure Point: for 3 turns, an enemy next to you attacks its nearest ally. "
-        "Bosses, and enemies with no ally nearby, hurt you half as much instead"
+        "The enemy attacks its nearest ally. Bosses and lone enemies hurt you half as much "
+        "instead."
     )
     glyph = "PP"
     icon_color = (230, 90, 70)
 
     def __init__(self, stats: StatsSystem) -> None:
         self._stats = stats
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (FactText.duration(PRESSURE_TURNS),)
 
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None

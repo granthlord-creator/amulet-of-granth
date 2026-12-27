@@ -33,8 +33,8 @@ class EmptyStepAbility(BaseTargetedAbility):
     summary = "Swap places with an enemy."
     cooldown = 10
     description = (
-        "Empty Step: swap places with an enemy up to 3 tiles away. "
-        "The next blow or arrow aimed at you this turn hits it instead"
+        "Swap places with an enemy. The next blow or arrow aimed at you this turn hits it "
+        "instead."
     )
     glyph = "ES"
     icon_color = (176, 150, 240)

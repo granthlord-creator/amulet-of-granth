@@ -263,7 +263,7 @@
     "style": "scroll",
     "color": [220, 200, 150],
     "weight": 4,
-    "desc": "Your main weapon gains +1 damage, or an orb +2% spell power (up to +5)."
+    "desc": "+1 damage for your main weapon, or +2% spell power for an orb, up to +5."
   },
   {
     "key": "scroll_enchant_armor",
@@ -272,7 +272,7 @@
     "style": "scroll",
     "color": [220, 200, 150],
     "weight": 4,
-    "desc": "Your body armor gains +3 Defense (at most 5 times)."
+    "desc": "+3 Defense for your body armour, up to 5 times."
   },
   {
     "key": "scroll_enchantment",
@@ -282,7 +282,7 @@
     "color": [220, 200, 150],
     "min_floor": 2,
     "weight": 1,
-    "desc": "Awakens a plain melee weapon with a random element: Fire, Frost, Venom or Storm."
+    "desc": "Gives a plain melee weapon Fire, Frost, Venom or Storm."
   },
   {
     "key": "scroll_fear",
@@ -291,7 +291,7 @@
     "style": "scroll",
     "color": [220, 200, 150],
     "weight": 4,
-    "desc": "Every enemy you can see runs from you for 6 turns."
+    "desc": "Every enemy in sight flees from you for 6 turns."
   },
   {
     "key": "scroll_poison",
@@ -300,7 +300,7 @@
     "style": "scroll",
     "color": [220, 200, 150],
     "weight": 5,
-    "desc": "Poisons every enemy within 2 tiles of you for 6 turns. It is stronger the deeper you are."
+    "desc": "Poisons every enemy within 2 tiles of you, more on deeper floors."
   },
   {
     "key": "scroll_transfer",
@@ -311,7 +311,7 @@
     "familiar": true,
     "min_floor": 5,
     "weight": 1,
-    "desc": "Destroys an Awakened weapon, shield or piece of armour and moves its trait onto a plain one."
+    "desc": "Destroys an Awakened weapon, shield or armour and moves its trait onto a plain one."
   },
   {
     "key": "scroll_acquirement",
@@ -321,7 +321,7 @@
     "color": [220, 200, 150],
     "familiar": true,
     "weight": 0,
-    "desc": "Offers an Awakened weapon, an Awakened piece of armour or shield, and an Awakened trinket. Choose one."
+    "desc": "Choose an Awakened weapon, armour or trinket."
   },
   {
     "key": "scroll_noise",
@@ -331,7 +331,7 @@
     "style": "scroll",
     "color": [220, 200, 150],
     "weight": 7,
-    "desc": "A deafening shriek. Every monster on the floor comes looking for you."
+    "desc": "Every monster on the floor comes looking for you."
   },
   {
     "key": "scroll_fog",
@@ -340,7 +340,7 @@
     "style": "scroll",
     "color": [220, 200, 150],
     "weight": 7,
-    "desc": "Thick fog fills the 3x3 area around you for 12 turns. Nothing sees in or out."
+    "desc": "Fog around you that nothing sees through. 3x3 tiles, 12 turns."
   },
   {
     "key": "scroll_identify",
@@ -349,7 +349,7 @@
     "style": "scroll",
     "color": [220, 200, 150],
     "weight": 12,
-    "desc": "Choose an unknown scroll or potion in your bag and learn what it is."
+    "desc": "Tells you what a scroll or potion in your bag is."
   },
   {
     "key": "scroll_teleport",
@@ -358,7 +358,7 @@
     "style": "scroll",
     "color": [220, 200, 150],
     "weight": 7,
-    "desc": "Teleports you to a random spot on this floor."
+    "desc": "Teleports you to a random place on this floor."
   },
   {
     "key": "scroll_blink",
@@ -367,7 +367,7 @@
     "style": "scroll",
     "color": [220, 200, 150],
     "weight": 3,
-    "desc": "Teleport to any spot you can see. Click where to go."
+    "desc": "Teleports you to any place you can see."
   },
   {
     "key": "potion_healing",
@@ -376,7 +376,7 @@
     "style": "potion",
     "color": [230, 60, 60],
     "weight": 12,
-    "desc": "Heals half your max HP and cures poison."
+    "desc": "Heals half your health and cures poison."
   },
   {
     "key": "potion_purity",
@@ -385,7 +385,7 @@
     "style": "potion",
     "color": [230, 60, 60],
     "weight": 7,
-    "desc": "Cures poison and bleeding and heals a little."
+    "desc": "Heals a fifth of your health and cures poison and bleeding."
   },
   {
     "key": "potion_haste",
@@ -422,7 +422,7 @@
     "color": [230, 60, 60],
     "min_floor": 3,
     "weight": 2,
-    "desc": "Permanently +1 Vitality."
+    "desc": "+1 Vitality for good."
   },
   {
     "key": "potion_poison",
@@ -432,7 +432,7 @@
     "style": "potion",
     "color": [230, 60, 60],
     "weight": 5,
-    "desc": "Bad! Poisons you (2 damage per turn for 5 turns)."
+    "desc": "Poisons you: 2 a turn for 5 turns."
   },
   {
     "key": "potion_sloth",
@@ -442,6 +442,6 @@
     "style": "potion",
     "color": [230, 60, 60],
     "weight": 4,
-    "desc": "Bad! -4 Speed for 10 turns."
+    "desc": "-4 Speed for 10 turns."
   }
 ]

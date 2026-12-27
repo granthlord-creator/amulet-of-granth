@@ -32,10 +32,10 @@ class HabitChips:
         left = Magazine.left(world, player, mods)
         if left is not None:
             label = f"Bolts ready: {left}" if left else "Empty: reload"
-            about = "Reloading takes a turn. It also happens after 2 turns without a shot."
+            about = "Reloading takes a turn. 2 turns without a shot also do it."
             chips.append(StatusChip("bow", label, 0, BRASS_LIGHT if left else LOSS, about))
         focus = FocusHabit.pct(player, mods)
         if focus:
-            about = "Your next magic is this much stronger. Walking breaks it."
+            about = "For your next spell or ability. Walking breaks it."
             chips.append(StatusChip("star", f"Focused: +{focus}% magic", 0, TIME, about))
         return chips

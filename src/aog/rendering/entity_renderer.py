@@ -23,6 +23,7 @@ import pygame
 from aog.content.constants import SLEEPING
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
+from aog.rendering.ailments import Ailments, CoatRenderer
 from aog.rendering.constants import RED, TILE
 from aog.rendering.entity_visual import FLASH_TIME, EntityVisual
 from aog.rendering.hero_pose import HeroPose
@@ -41,6 +42,7 @@ class EntityRenderer:
     def __init__(self, atlas: SpriteAtlas, stats: StatsSystem) -> None:
         self._atlas = atlas
         self._stats = stats
+        self._coats = CoatRenderer()
 
     def sprites_for(
         self, world: World, entity: Entity, pose: HeroPose = HeroPose.STAND
@@ -69,7 +71,8 @@ class EntityRenderer:
     ) -> tuple[float, float]:
         """Where the creature's tile is on the screen, with its little idle bounce."""
         asleep = entity.monster is not None and entity.monster.pastime.kind == SLEEPING
-        bob = 0.0 if asleep else math.sin(clock * 4 + entity.eid) * 1.2
+        still = asleep or Ailments.is_still(entity)
+        bob = 0.0 if still else math.sin(clock * 4 + entity.eid) * 1.2
         x = visual.px * TILE + offset[0] + visual.ox
         return x, visual.py * TILE + offset[1] + visual.oy + bob
 
@@ -104,6 +107,7 @@ class EntityRenderer:
             pygame.draw.ellipse(screen, (0, 0, 0), (px + 6, py + TILE - 7, TILE - 12, 6))
             corner = self.corner(entity, visual, sprite, offset, clock)
             screen.blit(sprite, corner)
+            self._coats.draw(screen, Ailments.coat(entity), sprite, white, corner, clock)
             if visual.flash > 0:
                 screen.blit(self._flinch(white, visual), corner)
 

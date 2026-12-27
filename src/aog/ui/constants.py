@@ -18,6 +18,7 @@ from __future__ import annotations
 import pygame
 
 from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
+from aog.systems.constants import REGEN_LIMIT_PCT
 from aog.ui.theme.constants import SAND, SOURCE_COLORS, TIME
 
 TIME_TOOLS: tuple[tuple[str, str], ...] = (
@@ -33,12 +34,17 @@ TOOL_LOOKS: dict[str, tuple[str, tuple[int, int, int]]] = {
     "bag": ("bag", SAND),
     "spells": ("book", SOURCE_COLORS["magic"]),
 }
-HOTBAR_HINTS: dict[str, tuple[str, str]] = {
-    "rewind": ("Rewind", "Takes back one turn for 1 Sand. Hold the key to keep going."),
-    "peek": ("Peek", "Shows one turn ahead for each Sand you hold. Free."),
-    "rest": ("Rest", "Spends 1 Sand to recover all your health and mana."),
-    "bag": ("Character and bag", "Your gear and where your stats come from."),
-    "spells": ("Spellbook", "Choose which spells sit on this bar."),
+# Name, what it does and what it costs.
+HOTBAR_HINTS: dict[str, tuple[str, str, str]] = {
+    "rewind": ("Rewind", "Takes back one turn. Hold the key to keep going.", "1 Sand"),
+    "peek": ("Peek", "Shows one turn ahead for each Sand you hold.", ""),
+    "rest": (
+        "Rest",
+        f"Restores all health and mana. Without it you only heal to {REGEN_LIMIT_PCT}%.",
+        "1 Sand",
+    ),
+    "bag": ("Character and bag", "Your gear and stats.", ""),
+    "spells": ("Spellbook", "Choose the spells on this bar.", ""),
 }
 HOTBAR_SIZE = 56
 HOTBAR_GAP = 8

@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.content.constants import STAT_NAMES
 from aog.systems.constants import (
     BUFF_BONUSES,
@@ -26,6 +27,7 @@ from aog.systems.constants import (
     SLOTH_SPEED,
     STONESKIN_DEFENSE,
 )
+from aog.systems.traits.modifiers import Modifiers
 
 TEXTS: dict[str, str] = {
     "haste": f"+{HASTE_SPEED} Speed.",
@@ -34,8 +36,8 @@ TEXTS: dict[str, str] = {
     "might": f"+{MIGHT_DAMAGE} weapon damage.",
     "stoneskin": f"+{STONESKIN_DEFENSE} Defense.",
     "rampage": (
-        f"Fury counts double, and a kill makes your next step or attack free, "
-        f"but -{RAMPAGE_DEFENSE} Defense. You can't read scrolls or heal over time."
+        f"Fury counts double and kills make your next action free. -{RAMPAGE_DEFENSE} Defense, "
+        "no scrolls, no healing over time."
     ),
     "shrug_off": "Slows, stuns, roots and poison don't work on you.",
     "shield_of_faith": "Arrows and spells can't enter your Holy Ground.",
@@ -48,7 +50,7 @@ TEXTS: dict[str, str] = {
     "crane_step": "Your next step or hit takes no time.",
     "free_move": "Your next step or attack takes no time.",
     "opening_blow": (
-        f"Your next hit deals {OPENING_BLOW_PCT}% more, or your next two with Follow-Up."
+        f"Your next hit deals {OPENING_BLOW_PCT}% more. With Follow-Up, the next two."
     ),
     "flowing_water": "The first attack each turn turns back on your enemies.",
     "keen_moment": "Your next hit is a crit.",
@@ -65,8 +67,8 @@ TEXTS: dict[str, str] = {
     "ringing": "Your next hit deals 40% more.",
     "focus": "Your next magic is stronger. Walking breaks it.",
     "studious": "Your next spell costs less.",
-    "impatient": "You waited, so your next hit deals half damage.",
-    "hidden": "Enemies can't notice you. It ends when you hit something.",
+    "impatient": "Your next hit deals half damage.",
+    "hidden": "Enemies can't notice you until you hit something.",
     "brace": f"You take {GUARD_BUFFS['brace']}% less damage.",
     "brace_firm": (
         f"You take {GUARD_BUFFS['brace_firm']}% less damage, "
@@ -74,15 +76,26 @@ TEXTS: dict[str, str] = {
     ),
     "ambush": "Your next hit counts as a backstab.",
     "poisoned_blade": (
-        "Your next melee hit poisons. "
-        "The poison hurts again with every step the enemy takes."
+        "Your next melee hit poisons. It hurts more with every step the enemy takes."
     ),
+}
+
+
+# Effects of worn traits, as strong as the trait that started them.
+SCALED: dict[str, tuple[str, str]] = {
+    "vengeful": (mk.VENGEFUL, "Your next blow or shot deals {}% more damage."),
+    "dug_in": (mk.BRACED, "The next melee hit deals {}% less damage."),
+    "steady_aim": (mk.STEADY, "Your next shot deals {}% more damage."),
+    "studious": (mk.STUDIOUS, "Your next spell costs {}% less."),
 }
 
 
 class BuffText:
     @staticmethod
-    def of(buff: str) -> str:
+    def of(buff: str, mods: Modifiers | None = None) -> str:
+        trait, text = SCALED.get(buff, ("", ""))
+        if mods is not None and trait and mods.has(trait):
+            return text.format(mods.get(trait))
         bonus = BUFF_BONUSES.get(buff)
         if bonus is None:
             return TEXTS.get(buff, "")

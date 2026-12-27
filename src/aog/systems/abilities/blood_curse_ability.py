@@ -25,9 +25,13 @@ from aog.systems.crafts.constants import (
     CURSE_BLEED,
     CURSE_LIMIT,
     CURSE_RANGE,
+    CURSE_TURNS,
     REFUND_PCT,
 )
 from aog.systems.crafts.curse_rules import CurseRules
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
 
@@ -40,8 +44,8 @@ class BloodCurseAbility(BaseTargetedAbility):
     cooldown = 3
     hp_cost_pct = 5
     description = (
-        "Blood Curse: an enemy bleeds for 8 turns, and up to 3 cursed enemies share half of the "
-        "damage you deal to one. When one dies, it pays back health you spent"
+        "The enemy bleeds, and all cursed enemies share half of the damage you deal to one. When "
+        "one dies, it pays back health you spent."
     )
     glyph = "CU"
     icon_color = (190, 40, 80)
@@ -49,6 +53,15 @@ class BloodCurseAbility(BaseTargetedAbility):
 
     def __init__(self, stats: StatsSystem) -> None:
         self._stats = stats
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        power = self._stats.ability_damage(player, CURSE_BLEED)
+        return (
+            FactText.lingering("Bleed", power, CURSE_TURNS),
+            Fact("Limit", f"{CURSE_LIMIT} enemies"),
+        )
 
     def auto_tile(self, world: World, player: Entity) -> Point | None:
         """The nearest enemy that isn't cursed yet, else the nearest one."""

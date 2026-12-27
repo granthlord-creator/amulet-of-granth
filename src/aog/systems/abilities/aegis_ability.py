@@ -22,6 +22,9 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.crafts.holy_ground_rules import HolyGroundRules
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.guard_rules import GuardRules
 
@@ -35,8 +38,7 @@ class AegisAbility(BaseAbility):
     summary = "Absorb damage, then strike back with it."
     cooldown = 25
     description = (
-        "Aegis: a shield absorbs damage worth 30% of your health for 8 turns. "
-        "When it ends, all the pain you took strikes the enemies next to you"
+        "A shield of light. When it ends, all the damage it saw strikes the enemies around you."
     )
     glyph = "AE"
     icon_color = (255, 230, 140)
@@ -44,10 +46,21 @@ class AegisAbility(BaseAbility):
     def __init__(self, stats: StatsSystem) -> None:
         self._stats = stats
 
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (
+            FactText.shield(self._ward(player)),
+            FactText.duration(AEGIS_TURNS),
+        )
+
+    def _ward(self, player: Entity) -> int:
+        return max(1, self._stats.max_hp(player) * AEGIS_PCT // 100)
+
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None
     ) -> int:
-        amount = max(1, self._stats.max_hp(player) * AEGIS_PCT // 100)
+        amount = self._ward(player)
         GuardRules.raise_ward(player, amount, AEGIS_TURNS, events)
         if player.craft is not None:
             player.craft.aegis_up, player.craft.aegis_taken = True, 0

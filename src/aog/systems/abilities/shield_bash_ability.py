@@ -25,6 +25,9 @@ from aog.systems.abilities.base_targeted_ability import BaseTargetedAbility
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.stun_rules import StunRules
 from aog.systems.crafts.weapon_drills import WeaponDrills
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
 
@@ -36,7 +39,7 @@ class ShieldBashAbility(BaseTargetedAbility):
     display_name = "Shield Bash"
     summary = "Hit, push back and stun one enemy."
     cooldown = 5
-    description = "Shield Bash: hit an enemy next to you, push it back and stun it"
+    description = "Pushes an enemy back and stuns it."
     glyph = "SB"
     icon_color = (190, 200, 225)
 
@@ -44,6 +47,14 @@ class ShieldBashAbility(BaseTargetedAbility):
         self._combat = combat
         self._stats = stats
         self._drills = drills
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (
+            Fact("Damage", forecast.blow(world, player), HARM),
+            Fact("Stun", FactText.turns(STUN_TURNS)),
+        )
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         return None if AbilityTargeting.adjacent(world, player) else "No enemy in reach"

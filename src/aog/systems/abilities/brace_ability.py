@@ -22,7 +22,10 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.abilities.base_ability import BaseAbility
-from aog.systems.constants import BUFFS
+from aog.systems.constants import BUFFS, GUARD_BUFFS
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HELP, Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.gear_profile import GearProfile
 
@@ -33,8 +36,8 @@ class BraceAbility(BaseAbility):
     summary = "Take less damage for 5 turns."
     cooldown = 20
     description = (
-        "Brace: for 5 turns take 40% less damage with a shield, "
-        "or 20% less and stand too firm to be pushed or stunned"
+        "You take less damage. With a shield it stops more, without one nothing can push or stun "
+        "you."
     )
     glyph = "BR"
     icon_color = (190, 190, 210)
@@ -42,6 +45,15 @@ class BraceAbility(BaseAbility):
     def __init__(self, content: ContentRegistry, stats: StatsSystem) -> None:
         self._content = content
         self._stats = stats
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        buff = self.guard(self._content, player)
+        return (
+            Fact("Damage taken", f"-{GUARD_BUFFS[buff]}%", HELP),
+            FactText.duration(BUFFS[buff].turns),
+        )
 
     @staticmethod
     def guard(content: ContentRegistry, player: Entity) -> str:

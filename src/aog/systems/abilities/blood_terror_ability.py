@@ -24,6 +24,9 @@ from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.crafts.constants import TERRIFIED, TERROR_CHAMPION_TURNS, TERROR_TURNS
 from aog.systems.crafts.curse_rules import CurseRules
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.noise_system import NoiseSystem
 from aog.systems.stats_system import StatsSystem
 
@@ -34,15 +37,17 @@ class BloodTerrorAbility(BaseAbility):
     summary = "Your cursed enemies flee."
     cooldown = 20
     hp_cost_pct = 5
-    description = (
-        "Blood Terror: all your cursed enemies flee from you for 3 turns, or 1 for Champions. "
-        "Cornered ones cower. Bosses ignore it"
-    )
+    description = "All cursed enemies flee, and cornered ones cower. Bosses ignore it."
     glyph = "BT"
     icon_color = (150, 70, 190)
 
     def __init__(self, stats: StatsSystem) -> None:
         self._stats = stats
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (FactText.duration(TERROR_TURNS, TERROR_CHAMPION_TURNS, "Champions"),)
 
     @staticmethod
     def _victims(world: World) -> list[Entity]:

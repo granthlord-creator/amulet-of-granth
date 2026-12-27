@@ -64,8 +64,8 @@ class GearComparison:
         now, then = compared
         slot = rules.preview.slot_for(player, key)
         worn = player.equipment.get(slot)
-        instead = f" instead of {rules.naming.name(world, worn)}" if worn else ""
-        lines: list[Line] = [(f"If worn as {SLOT_NAMES[slot].lower()}{instead}:", BRASS_LIGHT)]
+        instead = f", replacing {rules.naming.name(world, worn)}" if worn else ""
+        lines: list[Line] = [(f"As {SLOT_NAMES[slot].lower()}{instead}:", BRASS_LIGHT)]
         for field, label, unit, lower_is_better in MEASURES:
             change = getattr(then, field) - getattr(now, field)
             if change:
@@ -82,5 +82,5 @@ class GearComparison:
             change = shots[1] - shots[0]
             lines.append((f"  Shot damage {change:+d}", GAIN if change > 0 else LOSS))
         if len(lines) == 1:
-            lines.append(("  No change to your main numbers", MUTED))
+            lines.append(("  Nothing changes", MUTED))
         return lines

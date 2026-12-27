@@ -18,8 +18,9 @@ from __future__ import annotations
 import pygame
 
 from aog.components.spellbook_component import MAX_MEMORIZED
-from aog.content.spell_template import SpellTemplate
+from aog.rendering.constants import SCREEN_WIDTH
 from aog.systems.spells.constants import SCHOOL_NAMES
+from aog.ui.hotbar_hints import HotbarHints
 from aog.ui.hud_state import HudState
 from aog.ui.keywords import ExplainedTooltip
 from aog.ui.spellbook.spellbook_layout import PANEL, SpellbookLayout, SpellbookRow
@@ -27,8 +28,8 @@ from aog.ui.theme import UiTheme
 from aog.ui.theme.close_button import CloseButton
 from aog.ui.theme.constants import BODY, BRASS_LIGHT, GLASS_LIFT, LOSS, MANA_TEXT, MUTED
 
-DETAIL_Y = PANEL.bottom - 96
-WRAP = PANEL.w - 60
+HINT_Y = PANEL.bottom - 48
+TOOLTIP_GAP = 6
 NAME_X = 34
 HINT = "Click a spell to put it on the hotbar or take it off."
 EMPTY = "You know no spells yet. Read spell tomes to learn them."
@@ -37,7 +38,7 @@ EMPTY = "You know no spells yet. Read spell tomes to learn them."
 class SpellbookView:
     def __init__(self, theme: UiTheme) -> None:
         self._theme = theme
-        self._words = ExplainedTooltip(theme)
+        self._tooltip = ExplainedTooltip(theme)
         self._layout = SpellbookLayout()
         self.rows: list[SpellbookRow] = []
 
@@ -68,13 +69,12 @@ class SpellbookView:
         hovered = self.spell_at(mouse)
         for row in self.rows:
             self._row(screen, hud, row, row.spell_key == hovered, row.spell_key in book.memorized)
-        self._theme.frames.divider(screen, PANEL.x + 20, DETAIL_Y - 12, PANEL.w - 40)
-        if hovered is not None:
-            self._details(screen, hud, spells[hovered])
-            place = next(row.rect for row in self.rows if row.spell_key == hovered)
-            self._words.explain(screen, place, [(spells[hovered].desc, BODY)])
-        elif self.rows:
-            text.draw(screen, HINT, (PANEL.centerx, DETAIL_Y + 28), MUTED, center=True)
+        self._theme.frames.divider(screen, PANEL.x + 20, HINT_Y - 24, PANEL.w - 40)
+        if self.rows:
+            text.draw(screen, HINT, (PANEL.centerx, HINT_Y), MUTED, center=True)
+        for row in self.rows:
+            if hovered is not None and row.spell_key == hovered:
+                self._explain(screen, hud, row)
 
     def _row(
         self, screen: pygame.Surface, hud: HudState, row: SpellbookRow, hover: bool, ready: bool
@@ -95,22 +95,15 @@ class SpellbookView:
             price, color = str(costs.mana_cost(player, template) or ""), MANA_TEXT
         text.draw(screen, price, (row.rect.right - 4, y + 7), color, right=True)
 
-    def _details(self, screen: pygame.Surface, hud: HudState, template: SpellTemplate) -> None:
-        text, x = self._theme.text, PANEL.x + 30
-        schools = " and ".join(SCHOOL_NAMES[s] for s in template.schools)
-        kind = "missile" if template.is_projectile else "instant"
-        pierce = ", pierces" if template.pierce else ""
-        width = text.draw(screen, template.name, (x, DETAIL_Y), template.color)
-        about = f"{schools}, {kind}, {template.shape.replace('_', ' ')}{pierce}"
-        text.draw(screen, about, (x + width + 20, DETAIL_Y), MUTED)
-        cost = hud.rules.spells.cost_label(hud.world.player, template.key)
-        facts = [f"Costs {cost}", f"Every {max(1, template.cooldown)} turns"]
-        if not template.is_self_cast:
-            facts.append(f"Range {template.range}")
-        color = LOSS if template.hp_cost else MANA_TEXT
-        used = text.draw(screen, "   ".join(facts), (x, DETAIL_Y + 22), color)
-        failure, player = hud.rules.spells.failure, hud.world.player
-        color = LOSS if failure.chance(player, template) else MUTED
-        text.draw(screen, failure.label(player, template), (x + used + 20, DETAIL_Y + 22), color)
-        for i, line in enumerate(text.wrap(template.desc, WRAP)[:2]):
-            text.draw(screen, line, (x, DETAIL_Y + 44 + i * 22), BODY)
+    def _explain(self, screen: pygame.Surface, hud: HudState, row: SpellbookRow) -> None:
+        """The hotbar's tooltip beside the spell, on the side that has room for it."""
+        template = hud.rules.content.spells[row.spell_key]
+        lines = HotbarHints.lines(hud, row.spell_key)
+        if template.is_duo:
+            schools = " and ".join(SCHOOL_NAMES[school] for school in template.schools)
+            lines.insert(1, (schools, MUTED))
+        width = self._tooltip.size(lines)[0]
+        left = row.rect.right + TOOLTIP_GAP
+        if left + width > SCREEN_WIDTH - TOOLTIP_GAP:
+            left = row.rect.x - TOOLTIP_GAP - width
+        self._tooltip.draw(screen, lines, (left, row.rect.y))

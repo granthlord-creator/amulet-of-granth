@@ -21,6 +21,8 @@ from aog.core.base_event import BaseEvent
 from aog.core.types import Color, Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
 
 DEFAULT_ICON_COLOR: Color = (200, 190, 220)
 
@@ -50,8 +52,14 @@ class BaseAbility(ABC):
         """The element the ability would use now, or an empty text when it has none."""
         return ""
 
-    def note(self, player: Entity) -> str:
-        """An extra line for the explanation, about the hero's situation right now."""
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        """Damage, duration and every other number of the ability for this hero right now."""
+        return ()
+
+    def reach_text(self, player: Entity) -> str:
+        """How far the ability reaches, or an empty text when it only works on the hero."""
         return ""
 
     def unavailable(self, world: World, player: Entity) -> str | None:

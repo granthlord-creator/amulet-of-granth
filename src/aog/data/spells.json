@@ -7,7 +7,7 @@
   ],
   "delivery": "projectile",
   "shape": "single",
-  "desc": "Hurl a lance of your own blood. It heals you for a little of the damage it deals.",
+  "desc": "A lance of your own blood that heals you a little.",
   "glyph": "BL",
   "tier": 1,
   "color": [
@@ -39,7 +39,7 @@
   ],
   "delivery": "instant",
   "shape": "single",
-  "desc": "Tear the life out of an enemy and drink a quarter of it.",
+  "desc": "Tears the life out of an enemy and drinks it.",
   "glyph": "SS",
   "tier": 1,
   "color": [
@@ -69,7 +69,7 @@
   ],
   "delivery": "instant",
   "shape": "self",
-  "desc": "Bleed into the void and receive 15 mana in return.",
+  "desc": "Turns your blood into mana.",
   "glyph": "BO",
   "tier": 1,
   "color": [
@@ -94,7 +94,7 @@
   ],
   "delivery": "instant",
   "shape": "single",
-  "desc": "Open an enemy's veins: it bleeds every turn and takes 30% more damage.",
+  "desc": "Opens an enemy's veins and makes it take more damage.",
   "glyph": "HM",
   "tier": 2,
   "color": [
@@ -128,7 +128,7 @@
   ],
   "delivery": "instant",
   "shape": "self_area",
-  "desc": "Blood bursts from every enemy within 2 tiles, and you heal a little for each one hit.",
+  "desc": "Blood bursts from every enemy around you and heals you.",
   "glyph": "EX",
   "tier": 2,
   "color": [
@@ -158,7 +158,7 @@
   ],
   "delivery": "instant",
   "shape": "self",
-  "desc": "Sacrifice a large share of your life for +40% damage for 10 turns.",
+  "desc": "Trades your blood for stronger blows and spells.",
   "glyph": "CP",
   "tier": 2,
   "color": [
@@ -184,7 +184,7 @@
   ],
   "delivery": "instant",
   "shape": "area",
-  "desc": "A 3x3 area of enemies is wrung dry, healing you for a little of the damage.",
+  "desc": "Wrings a group of enemies dry and heals you.",
   "glyph": "BF",
   "tier": 3,
   "color": [
@@ -215,7 +215,7 @@
   ],
   "delivery": "projectile",
   "shape": "single",
-  "desc": "A dart of venom that poisons, stacking with every hit.",
+  "desc": "A dart of venom that poisons more with every hit.",
   "glyph": "VB",
   "tier": 1,
   "color": [
@@ -250,7 +250,7 @@
   ],
   "delivery": "instant",
   "shape": "single",
-  "desc": "An enemy rots for 10 turns and is slowed.",
+  "desc": "An enemy rots and slows down.",
   "glyph": "WI",
   "tier": 1,
   "color": [
@@ -284,7 +284,7 @@
   ],
   "delivery": "instant",
   "shape": "area",
-  "desc": "A 3x3 area has hands crawl, slowing and damaging enemies for 4 turns.",
+  "desc": "Hands crawl from the ground, grabbing and hurting everyone in the area.",
   "glyph": "FH",
   "tier": 1,
   "color": [
@@ -323,7 +323,7 @@
   ],
   "delivery": "instant",
   "shape": "area",
-  "desc": "Infect an enemy and everything next to it with a lingering plague.",
+  "desc": "A lingering plague for an enemy and everything next to it.",
   "glyph": "CG",
   "tier": 2,
   "color": [
@@ -352,7 +352,7 @@
   ],
   "delivery": "instant",
   "shape": "area",
-  "desc": "A 5x5 toxic cloud lingers for 5 turns, poisoning all inside more each turn.",
+  "desc": "A toxic cloud that poisons more every turn.",
   "glyph": "MI",
   "tier": 2,
   "color": [
@@ -388,7 +388,7 @@
   ],
   "delivery": "instant",
   "shape": "single",
-  "desc": "Every lingering harm on an enemy erupts at once for 150% of what it would still deal.",
+  "desc": "All poison and burning on an enemy erupts at once.",
   "glyph": "VR",
   "tier": 3,
   "color": [
@@ -414,7 +414,7 @@
   ],
   "delivery": "instant",
   "shape": "self",
-  "desc": "Stone plates cover you: +15 defense for 15 turns.",
+  "desc": "Stone plates cover you.",
   "glyph": "SW",
   "tier": 1,
   "color": [
@@ -440,7 +440,7 @@
   ],
   "delivery": "instant",
   "shape": "self",
-  "desc": "Draw strength from the ground: +4 Strength for 15 turns.",
+  "desc": "Draws strength from the ground.",
   "glyph": "EM",
   "tier": 1,
   "color": [
@@ -466,7 +466,7 @@
   ],
   "delivery": "projectile",
   "shape": "single",
-  "desc": "Hurl a slow, heavy boulder that knocks its target back.",
+  "desc": "A slow, heavy boulder that knocks its target back.",
   "glyph": "BD",
   "tier": 1,
   "color": [
@@ -499,7 +499,7 @@
   ],
   "delivery": "instant",
   "shape": "self_area",
-  "desc": "The ground heaves: enemies within 2 tiles are hurt and rooted for 3 turns.",
+  "desc": "The ground heaves and roots everyone around you.",
   "glyph": "TR",
   "tier": 2,
   "color": [
@@ -531,7 +531,7 @@
   ],
   "delivery": "instant",
   "shape": "self",
-  "desc": "The mountain guards you: +9 defense and a shield that absorbs at least 8 damage.",
+  "desc": "The mountain guards you with armour and a shield.",
   "glyph": "MH",
   "tier": 2,
   "color": [
@@ -562,7 +562,7 @@
   ],
   "delivery": "instant",
   "shape": "self",
-  "desc": "Become living granite: +30 defense and thorns, but -3 speed, for 10 turns.",
+  "desc": "You become living granite, hard but slow.",
   "glyph": "GF",
   "tier": 3,
   "color": [
@@ -588,7 +588,7 @@
   ],
   "delivery": "projectile",
   "shape": "single",
-  "desc": "A bolt of flame that sets its target burning.",
+  "desc": "A bolt of flame that sets its target on fire.",
   "glyph": "FB",
   "tier": 1,
   "color": [
@@ -622,7 +622,7 @@
   ],
   "delivery": "projectile",
   "shape": "single",
-  "desc": "Fires a single fiery arrow to the target. It hits the first enemy it collides with. Needs a bow to fire.",
+  "desc": "A burning arrow from your bow that hits the first enemy in its way.",
   "glyph": "FA",
   "tier": 1,
   "color": [
@@ -657,7 +657,7 @@
   ],
   "delivery": "instant",
   "shape": "single",
-  "desc": "An enemy bursts into flames from beneath the ground.",
+  "desc": "Flames burst from the ground under an enemy.",
   "glyph": "CF",
   "tier": 2,
   "color": [
@@ -689,7 +689,7 @@
   ],
   "delivery": "instant",
   "shape": "area",
-  "desc": "A 3x3 patch of ground burns for 5 turns.",
+  "desc": "Sets a patch of ground on fire.",
   "glyph": "PY",
   "tier": 2,
   "color": [
@@ -728,7 +728,7 @@
   ],
   "delivery": "projectile",
   "shape": "single",
-  "desc": "A slow ball of fire that explodes in a 3x3 blast where it lands.",
+  "desc": "A slow ball of fire that explodes where it lands.",
   "glyph": "FI",
   "tier": 2,
   "color": [
@@ -763,7 +763,7 @@
   ],
   "delivery": "instant",
   "shape": "area",
-  "desc": "A 5x5 area erupts in an inferno that keeps burning.",
+  "desc": "A whole area erupts and keeps burning.",
   "glyph": "IN",
   "tier": 3,
   "color": [
@@ -796,7 +796,7 @@
   ],
   "delivery": "projectile",
   "shape": "single",
-  "desc": "A fast spark that jumps to one more enemy.",
+  "desc": "A fast spark that jumps to another enemy.",
   "glyph": "SP",
   "tier": 1,
   "color": [
@@ -831,7 +831,7 @@
   ],
   "delivery": "instant",
   "shape": "self_area",
-  "desc": "Shock every adjacent enemy, sometimes stunning it, and arc onward.",
+  "desc": "Shocks everyone next to you, sometimes stuns them, and jumps on.",
   "glyph": "TC",
   "tier": 1,
   "color": [
@@ -870,7 +870,7 @@
   ],
   "delivery": "instant",
   "shape": "single",
-  "desc": "Lightning strikes an enemy and chains to 3 more nearby.",
+  "desc": "Lightning that jumps from enemy to enemy.",
   "glyph": "CL",
   "tier": 2,
   "color": [
@@ -903,7 +903,7 @@
   ],
   "delivery": "projectile",
   "shape": "single",
-  "desc": "A slow orb drifts through every enemy in its path, arcing from each.",
+  "desc": "A slow orb that drifts through every enemy in its way and shocks another beside each.",
   "glyph": "BA",
   "tier": 2,
   "color": [
@@ -939,7 +939,7 @@
   ],
   "delivery": "projectile",
   "shape": "line",
-  "desc": "Fires a beam that hits every enemy in a line.",
+  "desc": "A beam that hits every enemy in a line.",
   "glyph": "DI",
   "tier": 2,
   "color": [
@@ -968,7 +968,7 @@
   ],
   "delivery": "instant",
   "shape": "single",
-  "desc": "A thunderbolt falls from above and forks to 2 more enemies.",
+  "desc": "A thunderbolt from above that forks to more enemies.",
   "glyph": "CA",
   "tier": 3,
   "color": [
@@ -1035,7 +1035,7 @@
   ],
   "delivery": "instant",
   "shape": "area",
-  "desc": "A 3x3 field of rime chills and sometimes freezes those inside for 5 turns.",
+  "desc": "A field of ice that slows and sometimes freezes everyone in it.",
   "glyph": "RF",
   "tier": 1,
   "color": [
@@ -1074,7 +1074,7 @@
   ],
   "delivery": "instant",
   "shape": "self_area",
-  "desc": "Frost explodes from you, slowing everything within 2 tiles and often freezing it.",
+  "desc": "Frost explodes from you, slowing everyone around you and often freezing them.",
   "glyph": "FN",
   "tier": 2,
   "color": [
@@ -1106,7 +1106,7 @@
   ],
   "delivery": "instant",
   "shape": "single",
-  "desc": "A spike of ice erupts under an enemy, freezing it half the time.",
+  "desc": "A spike of ice erupts under an enemy and often freezes it.",
   "glyph": "GS",
   "tier": 2,
   "color": [
@@ -1138,7 +1138,7 @@
   ],
   "delivery": "instant",
   "shape": "single",
-  "desc": "Crack an enemy apart: +150% damage against slowed or frozen foes.",
+  "desc": "Cracks an enemy apart, much harder when it is cold.",
   "glyph": "SH",
   "tier": 3,
   "color": [
@@ -1165,7 +1165,7 @@
   ],
   "delivery": "instant",
   "shape": "area",
-  "desc": "A 5x5 blizzard rages for 4 turns, chilling and sometimes freezing.",
+  "desc": "A blizzard that slows and sometimes freezes everyone in it.",
   "glyph": "BZ",
   "tier": 3,
   "color": [
@@ -1204,7 +1204,7 @@
   ],
   "delivery": "projectile",
   "shape": "single",
-  "desc": "A fast blast of wind that throws an enemy back 3 tiles.",
+  "desc": "A fast blast of wind that throws an enemy back.",
   "glyph": "GU",
   "tier": 1,
   "color": [
@@ -1237,7 +1237,7 @@
   ],
   "delivery": "instant",
   "shape": "self",
-  "desc": "The wind at your back hastes you for 12 turns.",
+  "desc": "The wind at your back makes you faster.",
   "glyph": "TW",
   "tier": 1,
   "color": [
@@ -1288,7 +1288,7 @@
   ],
   "delivery": "instant",
   "shape": "single",
-  "desc": "Trade places with an enemy, leaving it dizzy and slowed.",
+  "desc": "Trade places with an enemy and slow it.",
   "glyph": "SF",
   "tier": 2,
   "color": [
@@ -1319,7 +1319,7 @@
   ],
   "delivery": "instant",
   "shape": "area",
-  "desc": "A vortex drags enemies within 2 tiles toward its centre.",
+  "desc": "Drags enemies toward its centre.",
   "glyph": "VX",
   "tier": 2,
   "color": [
@@ -1351,7 +1351,7 @@
   ],
   "delivery": "instant",
   "shape": "self_area",
-  "desc": "A cyclone hurls every adjacent enemy 3 tiles away.",
+  "desc": "Hurls everyone next to you away.",
   "glyph": "CY",
   "tier": 2,
   "color": [
@@ -1382,7 +1382,7 @@
   ],
   "delivery": "instant",
   "shape": "area",
-  "desc": "A hurricane batters a 5x5 area and flings everything outward.",
+  "desc": "Batters an area and flings everyone outward.",
   "glyph": "HU",
   "tier": 3,
   "color": [
@@ -1415,7 +1415,7 @@
   ],
   "delivery": "instant",
   "shape": "single",
-  "desc": "Your blood ignites inside an enemy: huge fire damage that heals you slightly.",
+  "desc": "Your blood ignites inside an enemy and heals you a little.",
   "glyph": "HB",
   "tier": 3,
   "color": [
@@ -1452,7 +1452,7 @@
   ],
   "delivery": "projectile",
   "shape": "single",
-  "desc": "A bolt of tainted blood: heavy stacking poison, and it drinks a little for you.",
+  "desc": "A bolt of tainted blood that poisons more with every hit and heals you a little.",
   "glyph": "PB",
   "tier": 3,
   "color": [
@@ -1492,7 +1492,7 @@
   ],
   "delivery": "instant",
   "shape": "self_area",
-  "desc": "Your blood turns to ice: enemies within 2 tiles freeze often, and each heals you a little.",
+  "desc": "Your blood turns to ice, freezes enemies around you and heals you.",
   "glyph": "FZ",
   "tier": 3,
   "color": [
@@ -1529,7 +1529,7 @@
   ],
   "delivery": "instant",
   "shape": "single",
-  "desc": "Blood lightning chains through 4 enemies and heals you a little from each.",
+  "desc": "Blood lightning that jumps from enemy to enemy and heals you.",
   "glyph": "CS",
   "tier": 3,
   "color": [
@@ -1573,7 +1573,7 @@
   ],
   "delivery": "projectile",
   "shape": "line",
-  "desc": "A red wind tears through a line of enemies, throwing them back and draining them a little.",
+  "desc": "A red wind that throws back every enemy in a line and heals you.",
   "glyph": "SG",
   "tier": 3,
   "color": [
@@ -1612,7 +1612,7 @@
   ],
   "delivery": "instant",
   "shape": "self",
-  "desc": "Pay in blood for +24 defense, thorns and 4% lifesteal for 12 turns.",
+  "desc": "Your blood hardens into stone.",
   "glyph": "BS",
   "tier": 3,
   "color": [
@@ -1639,7 +1639,7 @@
   ],
   "delivery": "instant",
   "shape": "area",
-  "desc": "A 3x3 pyre of poisoned flame burns and poisons for 6 turns.",
+  "desc": "A pyre of poisoned flame that burns and poisons.",
   "glyph": "TP",
   "tier": 3,
   "color": [
@@ -1682,7 +1682,7 @@
   ],
   "delivery": "instant",
   "shape": "area",
-  "desc": "Freezing rot covers a 3x3 area: long poison and a chance to freeze.",
+  "desc": "Freezing rot that poisons a group for a long time.",
   "glyph": "RR",
   "tier": 3,
   "color": [
@@ -1718,7 +1718,7 @@
   ],
   "delivery": "instant",
   "shape": "single",
-  "desc": "Poisoned lightning arcs through 3 more enemies, poisoning each.",
+  "desc": "Poisoned lightning that jumps from enemy to enemy.",
   "glyph": "VA",
   "tier": 3,
   "color": [
@@ -1766,7 +1766,7 @@
   ],
   "delivery": "instant",
   "shape": "self_area",
-  "desc": "Grow a hide of rotten thorns: +9 defense and thorns, and adjacent enemies are poisoned.",
+  "desc": "You grow a hide of rotten thorns and poison everyone next to you.",
   "glyph": "TH",
   "tier": 3,
   "color": [
@@ -1802,7 +1802,7 @@
   ],
   "delivery": "projectile",
   "shape": "line",
-  "desc": "A toxic wind blows through a line of enemies, pushing and poisoning them.",
+  "desc": "A toxic wind that pushes and poisons every enemy in a line.",
   "glyph": "NG",
   "tier": 3,
   "color": [
@@ -1844,7 +1844,7 @@
   ],
   "delivery": "instant",
   "shape": "area",
-  "desc": "Plasma erupts in a 3x3 area, burning and arcing to more enemies.",
+  "desc": "Plasma that burns a group and jumps to one more enemy from each.",
   "glyph": "PS",
   "tier": 3,
   "color": [
@@ -1885,7 +1885,7 @@
   ],
   "delivery": "instant",
   "shape": "single",
-  "desc": "Fire and ice at once: double damage against chilled enemies, then chills.",
+  "desc": "Fire, then ice. Hits cold enemies much harder.",
   "glyph": "TS",
   "tier": 3,
   "color": [
@@ -1925,7 +1925,7 @@
   ],
   "delivery": "instant",
   "shape": "self_area",
-  "desc": "Molten rock armours you (+18 defense, thorns) and burns adjacent enemies.",
+  "desc": "Molten rock covers you and burns everyone next to you.",
   "glyph": "MS",
   "tier": 3,
   "color": [
@@ -1961,7 +1961,7 @@
   ],
   "delivery": "projectile",
   "shape": "line",
-  "desc": "Wind-driven flame rolls through a line of enemies, burning and pushing.",
+  "desc": "Wind-driven flame that burns and pushes every enemy in a line.",
   "glyph": "WF",
   "tier": 3,
   "color": [
@@ -2002,7 +2002,7 @@
   ],
   "delivery": "instant",
   "shape": "single",
-  "desc": "Frozen lightning chains through 3 more enemies, chilling each.",
+  "desc": "Frozen lightning that jumps from enemy to enemy and slows each.",
   "glyph": "SR",
   "tier": 3,
   "color": [
@@ -2050,7 +2050,7 @@
   ],
   "delivery": "instant",
   "shape": "self_area",
-  "desc": "A lodestone ward: +15 defense and shocking thorns, and nearby enemies are struck.",
+  "desc": "A ward of charged stone that strikes the enemies around you.",
   "glyph": "TD",
   "tier": 3,
   "color": [
@@ -2091,7 +2091,7 @@
   ],
   "delivery": "instant",
   "shape": "self_area",
-  "desc": "A storm bursts from you: enemies within 3 are shocked and blown away, and you are hasted.",
+  "desc": "A storm bursts from you, blows enemies away and makes you faster.",
   "glyph": "TM",
   "tier": 3,
   "color": [
@@ -2137,7 +2137,7 @@
   ],
   "delivery": "instant",
   "shape": "self_area",
-  "desc": "Encase yourself in glacier ice: +24 defense, and adjacent enemies freeze often.",
+  "desc": "Glacier ice covers you and often freezes everyone next to you.",
   "glyph": "GL",
   "tier": 3,
   "color": [
@@ -2173,7 +2173,7 @@
   ],
   "delivery": "projectile",
   "shape": "line",
-  "desc": "A freezing gale blows through a line of enemies, pushing and chilling them.",
+  "desc": "A freezing gale that pushes and slows every enemy in a line.",
   "glyph": "PG",
   "tier": 3,
   "color": [
@@ -2214,7 +2214,7 @@
   ],
   "delivery": "instant",
   "shape": "self_area",
-  "desc": "Whirling sand blinds and scatters enemies within 2 while it hastes and shields you.",
+  "desc": "Whirling sand scatters and slows enemies while it shields and speeds you.",
   "glyph": "SA",
   "tier": 3,
   "color": [

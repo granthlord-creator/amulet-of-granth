@@ -23,7 +23,7 @@ from aog.systems.constants import LEVEL_UP_PERKS, PERK_EVERY_LEVELS
 from aog.ui.hud_state import HudState
 from aog.ui.inventory.constants import BAG_ORIGIN, BAG_WIDTH
 from aog.ui.theme import UiTheme
-from aog.ui.theme.constants import BODY, BRASS_LIGHT, FAINT, LOSS, SOURCE_COLORS
+from aog.ui.theme.constants import BODY, BRASS_LIGHT, FAINT, LOSS, MUTED, SOURCE_COLORS
 from aog.ui.tooltip import Line
 
 LINE = 22
@@ -48,7 +48,7 @@ class PerkListPanel:
     def hint(cls, hud: HudState, key: str) -> list[Line]:
         perk = hud.rules.content.perks[key]
         kind = "Mutation" if perk.mutation else "Combo perk" if perk.is_combo else "Perk"
-        return [(f"{perk.name} ({kind})", cls.color(perk)), (f"{perk.desc}.", BODY)]
+        return [(perk.name, cls.color(perk)), (kind, MUTED), (f"{perk.desc}.", BODY)]
 
     def draw(self, screen: pygame.Surface, hud: HudState, top: int, bottom: int) -> None:
         text, left = self._theme.text, BAG_ORIGIN[0]

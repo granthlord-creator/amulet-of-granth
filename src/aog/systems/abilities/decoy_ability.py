@@ -22,7 +22,10 @@ from aog.ecs.world import World
 from aog.systems.abilities.ability_targeting import AbilityTargeting
 from aog.systems.abilities.base_targeted_ability import BaseTargetedAbility
 from aog.systems.constants import SIGHT_RADIUS
-from aog.systems.crafts.constants import DECOY, DECOY_COLOR, DECOY_TURNS
+from aog.systems.crafts.constants import DECOY, DECOY_BOSS_TURNS, DECOY_COLOR, DECOY_TURNS
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
 from aog.systems.zones.zone_system import ZoneSystem
@@ -34,10 +37,7 @@ class DecoyAbility(BaseTargetedAbility):
     display_name = "Decoy"
     summary = "A dummy that enemies attack."
     cooldown = 20
-    description = (
-        "Decoy: put a dummy next to you. Enemies that are fighting you attack it for 4 turns, "
-        "or 2 turns if it is a boss"
-    )
+    description = "Puts a dummy next to you, and the enemies fighting you attack it instead."
     glyph = "DC"
     icon_color = DECOY_COLOR
     max_range = 1
@@ -45,6 +45,11 @@ class DecoyAbility(BaseTargetedAbility):
     def __init__(self, stats: StatsSystem, zones: ZoneSystem) -> None:
         self._stats = stats
         self._zones = zones
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (FactText.duration(DECOY_TURNS, DECOY_BOSS_TURNS),)
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         return None if self._free(world, player) else "No room for it"

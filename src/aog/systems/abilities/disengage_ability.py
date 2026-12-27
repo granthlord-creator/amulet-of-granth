@@ -44,9 +44,7 @@ class DisengageAbility(BaseShotAbility):
     display_name = "Disengage"
     summary = "Shoot an enemy next to you and leap back."
     cooldown = 8
-    description = (
-        "Disengage: shoot an enemy next to you for half damage, then leap back up to 3 tiles"
-    )
+    description = "Shoots an enemy next to you, then leaps back up to 3 tiles."
     glyph = "DI"
     icon_color = (150, 190, 170)
     trick = TrickShot(key, DISENGAGE_SHARE, flat=True)
@@ -55,6 +53,9 @@ class DisengageAbility(BaseShotAbility):
         super().__init__(ranged)
         self._stats = stats
         self._fov = fov
+
+    def reach_text(self, player: Entity) -> str:
+        return "1 tile"
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         if "rooted" in player.status.buffs:

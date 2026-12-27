@@ -24,6 +24,8 @@ from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.blood_debt import BloodDebt
 from aog.systems.crafts.constants import CURSE_RANGE, VEIN_POWER, VEIN_REFUND_PCT
 from aog.systems.crafts.curse_rules import CurseRules
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, HELP, Fact
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
 
@@ -34,10 +36,7 @@ class VeinRipAbility(BaseTargetedAbility):
     display_name = "Vein Rip"
     summary = "Hit a cursed enemy and win back blood."
     cooldown = 8
-    description = (
-        "Vein Rip: a heavy hit on a cursed enemy up to 7 tiles away. "
-        "It pays back blood you owe, up to 5% of your maximum health"
-    )
+    description = "Hits a cursed enemy and pays back blood you owe."
     glyph = "VR"
     icon_color = (230, 50, 60)
     max_range = CURSE_RANGE
@@ -46,8 +45,15 @@ class VeinRipAbility(BaseTargetedAbility):
         self._combat = combat
         self._stats = stats
 
-    def note(self, player: Entity) -> str:
-        return f"Hits for {self._stats.ability_damage(player, VEIN_POWER)}."
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        power = self._stats.ability_damage(player, VEIN_POWER)
+        most = max(1, self._stats.max_hp(player) * VEIN_REFUND_PCT // 100)
+        return (
+            Fact("Damage", str(forecast.magic(world, player, power)), HARM),
+            Fact("Paid back", f"up to {most} HP", HELP),
+        )
 
     def _targets(self, world: World, player: Entity) -> list[Entity]:
         return [

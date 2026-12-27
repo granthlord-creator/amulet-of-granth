@@ -32,10 +32,15 @@ class PoisonCloudEffect(BaseItemEffect):
     def __init__(self, afflictions: AfflictionSystem) -> None:
         self._afflictions = afflictions
 
+    @staticmethod
+    def power(world: World) -> int:
+        """Damage a turn; deeper floors make it stronger."""
+        return POISON_SCROLL_DAMAGE + world.floor // POISON_SCROLL_FLOORS
+
     def apply(
         self, world: World, player: Entity, target: tuple[int, ...], events: list[BaseEvent]
     ) -> None:
-        power = POISON_SCROLL_DAMAGE + world.floor // POISON_SCROLL_FLOORS
+        power = self.power(world)
         caught = [
             m
             for m in world.monsters()

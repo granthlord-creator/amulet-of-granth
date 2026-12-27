@@ -1,5 +1,15 @@
 # Changelog
 
+## After version 0.3
+
+### Tooltips and effects
+
+- **Tooltips speak in numbers.** Every spell and ability now shows its damage, range, area, duration, cost and cooldown for your hero. Requirements only show when you don't meet them.
+- **Fewer words, more colour.** Drawbacks are red instead of being called difficult, and good news is green. Tomes, talent cards and the spellbook show the same text as the hotbar.
+- **You can see what is wrong with an enemy.** Frozen enemies stand in ice, rooted ones are held by roots, stunned ones see stars and petrified ones turn grey. Burning, poison, bleeding, shocks and slows show on the body, and small signs stand for the rest. The floating words are gone.
+- **Point at an enemy** to read every effect on it with the turns it has left.
+- Many tomes named outdated numbers. They now always match their spell.
+
 ## Version 0.3 (27 December 2026)
 
 ### Classes

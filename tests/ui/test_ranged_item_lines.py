@@ -45,12 +45,12 @@ def test_ammo_shows_its_count(kit):
 
 def test_launcher_shows_volley_and_range(kit):
     lines = texts(kit, TWIN_BOW)
-    assert any("Volley" in line for line in lines)
+    assert any("at once" in line for line in lines)
     assert any("Range" in line for line in lines)
-    assert any("two-handed" in line for line in lines)
+    assert any("wo-handed" in line for line in lines)
 
 
 def test_melee_weapon_lines_are_unchanged(kit):
     lines = texts(kit, "iron_greatsword")
-    assert "Two-handed: uses both hands" in lines
+    assert "Two-handed weapon" in lines
     assert not any("Range" in line for line in lines)

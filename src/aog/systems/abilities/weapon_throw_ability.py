@@ -25,6 +25,8 @@ from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.constants import THROW_POWER, THROW_RANGE
 from aog.systems.crafts.thrown_weapons import ThrownWeapons
 from aog.systems.crafts.weapon_sets import WeaponSets
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
 from aog.world.line_of_fire import LineOfFire
@@ -35,10 +37,7 @@ class WeaponThrowAbility(BaseTargetedAbility):
     display_name = "Weapon Throw"
     summary = "Hurl your weapon and draw the other set."
     cooldown = 8
-    description = (
-        "Weapon Throw: hurl your weapon up to 5 tiles for 150% damage and draw your other set "
-        "at once. Walk over the weapon to get it back"
-    )
+    description = "Hurls your weapon and draws your other set. Walk over the weapon to get it back."
     glyph = "WT"
     icon_color = (210, 170, 120)
     max_range = THROW_RANGE
@@ -50,6 +49,11 @@ class WeaponThrowAbility(BaseTargetedAbility):
         self._stats = stats
         self._sets = sets
         self._thrown = thrown
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (Fact("Damage", forecast.blow(world, player, THROW_POWER), HARM),)
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         assert player.equipment is not None

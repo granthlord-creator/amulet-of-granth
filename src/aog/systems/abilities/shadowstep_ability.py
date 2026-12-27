@@ -33,7 +33,7 @@ class ShadowstepAbility(BaseTargetedAbility):
     display_name = "Shadowstep"
     summary = "Appear behind an enemy."
     cooldown = 10
-    description = "Shadowstep: appear behind an enemy up to 5 tiles away. This doesn't hide you"
+    description = "Appear behind an enemy. This doesn't hide you."
     glyph = "SS"
     icon_color = (150, 100, 210)
     max_range = SHADOWSTEP_RANGE

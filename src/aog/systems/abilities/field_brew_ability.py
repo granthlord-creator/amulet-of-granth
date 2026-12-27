@@ -33,10 +33,7 @@ class FieldBrewAbility(BaseRecipeAbility):
     display_name = "Field Brew"
     summary = "Brew 1 of 3 potions, once per floor."
     once_per_floor = True
-    description = (
-        "Field Brew: brew one of three random potions. "
-        "Once per floor, and only a new floor brings it back"
-    )
+    description = "Brews one of three random potions."
     glyph = "FB"
     icon_color = (110, 210, 120)
 

@@ -39,7 +39,6 @@ class TimeFeedback:
     def on_echo(self, event: EchoAppearedEvent) -> None:
         cx, cy = self._c.center(event.eid)
         self._c.effects.radial(cx, cy, CYAN, 20, 28, 110, 0.35, inward=True)
-        self._c.effects.text(cx, cy - 30, "ECHO", CYAN, 24, 0.9)
 
     def on_echo_faded(self, event: EchoFadedEvent) -> None:
         cx, cy = self._c.center(event.eid)

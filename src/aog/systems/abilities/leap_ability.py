@@ -24,6 +24,8 @@ from aog.systems.abilities.ability_targeting import AbilityTargeting
 from aog.systems.abilities.base_ground_ability import BaseGroundAbility
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.constants import LEAP_RANGE
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
 from aog.systems.fov_system import FovSystem
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
@@ -35,9 +37,7 @@ class LeapAbility(BaseGroundAbility):
     display_name = "Leap"
     summary = "Jump over enemies and hurt all around you."
     cooldown = 10
-    description = (
-        "Leap: jump up to 4 tiles, even over enemies, and hit everyone next to where you land"
-    )
+    description = "Jump, even over enemies, and hit everyone next to where you land."
     glyph = "LE"
     icon_color = (235, 140, 70)
     max_range = LEAP_RANGE
@@ -46,6 +46,11 @@ class LeapAbility(BaseGroundAbility):
         self._combat = combat
         self._stats = stats
         self._fov = fov
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (Fact("Damage", forecast.blow(world, player), HARM),)
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         return "You can't move" if "rooted" in player.status.buffs else None

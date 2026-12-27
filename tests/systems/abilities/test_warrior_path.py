@@ -18,6 +18,7 @@ from __future__ import annotations
 import pytest
 
 from aog.systems.combat_system import CombatSystem
+from aog.systems.traits.incoming_hit_rules import IncomingHitRules
 
 
 def warrior(kit, *talents: str, seed: int = 7, race: str = "human"):
@@ -248,8 +249,8 @@ def test_a_blocked_blow_is_answered_too(kit, blows, monkeypatch):
     world = warrior(kit, "zwerchhau")
     target = foe(kit, world, 1)
     world.player.status.buffs["brace"] = 5
-    monkeypatch.setattr(kit.rules.combat._incoming, "avoid", lambda *a: None)
-    monkeypatch.setattr(kit.rules.combat._incoming, "blocks", lambda *a: True)
+    monkeypatch.setattr(IncomingHitRules, "avoid", staticmethod(lambda *a: None))
+    monkeypatch.setattr(IncomingHitRules, "blocks", staticmethod(lambda *a: True))
     kit.rules.combat.monster_attack(world, target, world.player, [])
     assert blows == [1.0]
 
@@ -267,8 +268,8 @@ def test_zwerchhau_replaces_the_headbutt(kit, monkeypatch):
         real(*args, headbutt=headbutt)
 
     monkeypatch.setattr(kit.rules.combat._retaliation, "answer", spy)
-    monkeypatch.setattr(kit.rules.combat._incoming, "avoid", lambda *a: None)
-    monkeypatch.setattr(kit.rules.combat._incoming, "blocks", lambda *a: False)
+    monkeypatch.setattr(IncomingHitRules, "avoid", staticmethod(lambda *a: None))
+    monkeypatch.setattr(IncomingHitRules, "blocks", staticmethod(lambda *a: False))
     player.status.buffs["brace"] = 5
     for _ in range(2):
         kit.rules.combat.monster_attack(world, target, player, [])

@@ -24,6 +24,9 @@ from aog.systems.abilities.ability_targeting import AbilityTargeting
 from aog.systems.abilities.base_melee_ability import BaseMeleeAbility
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.constants import NUMBED, STONE_BREAK_TURNS, SUNDERED
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 
 
@@ -32,16 +35,21 @@ class StoneBreakerAbility(BaseMeleeAbility):
     display_name = "Stone Breaker"
     summary = "Ruin armour and weaken an enemy."
     cooldown = 12
-    description = (
-        "Stone Breaker: hit an enemy next to you. For 5 turns it has half Defense "
-        "and deals 25% less damage"
-    )
+    description = "Halves the Defense of an enemy and makes it deal 25% less damage."
     glyph = "ST"
     icon_color = (190, 200, 225)
 
     def __init__(self, combat: CombatSystem, stats: StatsSystem) -> None:
         self._combat = combat
         self._stats = stats
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (
+            Fact("Damage", forecast.blow(world, player), HARM),
+            FactText.duration(STONE_BREAK_TURNS),
+        )
 
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None

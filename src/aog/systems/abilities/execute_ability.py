@@ -23,6 +23,8 @@ from aog.systems.abilities.ability_targeting import AbilityTargeting
 from aog.systems.abilities.base_targeted_ability import BaseTargetedAbility
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.constants import EXECUTE_POWER, EXECUTE_SHARE
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
 
@@ -33,8 +35,7 @@ class ExecuteAbility(BaseTargetedAbility):
     summary = "Finish an enemy below a third of its health."
     cooldown = 10
     description = (
-        "Execute: strike an enemy below a third of its health for 250% damage. "
-        "A kill makes your other abilities ready"
+        "Strikes an enemy below a third of its health. A kill makes your other abilities ready."
     )
     glyph = "EX"
     icon_color = (225, 80, 70)
@@ -42,6 +43,11 @@ class ExecuteAbility(BaseTargetedAbility):
     def __init__(self, combat: CombatSystem, stats: StatsSystem) -> None:
         self._combat = combat
         self._stats = stats
+
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (Fact("Damage", forecast.blow(world, player, EXECUTE_POWER), HARM),)
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         return None if self._weak(world, player) else "Nobody in reach is below a third of health"

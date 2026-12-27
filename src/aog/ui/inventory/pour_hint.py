@@ -31,6 +31,6 @@ class PourHint:
         does = brews.describe(player, ItemKey.base_of(key))
         return [
             *lines[:-1],
-            (f"In your next {brews.bombs(player)} bombs: {does}.", SAND),
-            ("Click to drink it or pour it into bombs.", TIME),
+            (f"In your next {brews.bombs(player)} bombs: {does}", SAND),
+            ("Click to drink or pour.", TIME),
         ]

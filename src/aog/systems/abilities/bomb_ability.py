@@ -26,6 +26,9 @@ from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.brew_rules import BrewRules
 from aog.systems.crafts.constants import BOMB_POWER, BOMB_RANGE
 from aog.systems.crafts.flask_rules import FlaskRules
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HARM, Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
 from aog.world.blast_area import BlastArea
@@ -41,10 +44,7 @@ class BombAbility(BaseTargetedAbility):
     display_name = "Bomb"
     summary = "Hit a 3x3 group from afar."
     cooldown = 10
-    description = (
-        "Bomb: hit a 3x3 group up to 7 tiles away. "
-        "Choose a potion from your bag to mix in"
-    )
+    description = "Explodes where it lands. You can mix in a potion from your bag."
     glyph = "BO"
     icon_color = (150, 230, 90)
     max_range = BOMB_RANGE
@@ -63,14 +63,22 @@ class BombAbility(BaseTargetedAbility):
         self._brews = brews
         self._flasks = flasks
 
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        brew = self._brews.loaded(player)
+        damage = forecast.magic(world, player, self._damage(player, brew))
+        facts = [Fact("Damage", str(damage), HARM)]
+        if brew:
+            facts.append(Fact(self._content.item(brew).name, self._brews.describe(player, brew)))
+        return (*facts, Fact("Area", FactText.square(BLAST_RADIUS)))
+
+    def _damage(self, player: Entity, brew: str) -> int:
+        power = self._stats.ability_damage(player, BOMB_POWER + self._brews.bonus(player))
+        return self._brews.strengthen(brew, power)
+
     def charges(self, player: Entity) -> int | None:
         return player.craft.brew_bombs or None if player.craft is not None else None
-
-    def note(self, player: Entity) -> str:
-        brew = self._brews.loaded(player)
-        if not brew:
-            return ""
-        return f"{self._content.item(brew).name} inside: {self._brews.describe(player, brew)}."
 
     @staticmethod
     def _blast(world: World, tile: Point) -> tuple[Point, ...]:
@@ -93,8 +101,7 @@ class BombAbility(BaseTargetedAbility):
     ) -> int:
         assert tile is not None
         brew = self._brews.loaded(player)
-        damage = self._stats.ability_damage(player, BOMB_POWER + self._brews.bonus(player))
-        damage = self._brews.strengthen(brew, damage)
+        damage = self._damage(player, brew)
         self._brews.spend(player)
         color = self._content.item(brew).color if brew else self.icon_color
         events.append(BombExplodedEvent(*tile, BLAST_RADIUS, color))

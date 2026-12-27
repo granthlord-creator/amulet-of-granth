@@ -24,6 +24,9 @@ from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.constants import BUFFS
 from aog.systems.elements.absorb_rules import AbsorbRules
 from aog.systems.elements.constants import ABSORB
+from aog.systems.facts.damage_forecast import DamageForecast
+from aog.systems.facts.fact import HELP, Fact
+from aog.systems.facts.fact_text import FactText
 from aog.systems.stats_system import StatsSystem
 
 
@@ -32,10 +35,7 @@ class AbsorbAbility(BaseAbility):
     display_name = "Absorb"
     summary = "Swallow a spell or an arrow."
     cooldown = 15
-    description = (
-        "Absorb: for 5 turns, the next enemy spell or arrow that would hit you does nothing "
-        "and gives you a quarter of your maximum mana"
-    )
+    description = "The next enemy spell or arrow does nothing and gives you mana."
     glyph = "AB"
     icon_color = (197, 138, 255)
 
@@ -43,8 +43,13 @@ class AbsorbAbility(BaseAbility):
         self._stats = stats
         self._rules = rules
 
-    def note(self, player: Entity) -> str:
-        return f"Gives {self._rules.gain(player)} mana."
+    def facts(
+        self, world: World, player: Entity, forecast: DamageForecast
+    ) -> tuple[Fact, ...]:
+        return (
+            Fact("Mana", f"+{self._rules.gain(player)}", HELP),
+            FactText.duration(BUFFS[ABSORB].turns),
+        )
 
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None

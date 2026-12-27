@@ -19,6 +19,7 @@ from functools import lru_cache
 
 import pygame
 
+from aog.rendering.pixel_sign import PixelSign
 from aog.systems.elements.constants import EARTH, ELEMENT_COLORS, FIRE, FROST, LIGHTNING, WIND
 
 GLYPHS: dict[str, tuple[str, ...]] = {
@@ -28,9 +29,6 @@ GLYPHS: dict[str, tuple[str, ...]] = {
     EARTH: ("...#...", "..###..", "..###..", ".##.##.", ".##.###", "###.###", "#######"),
     WIND: (".###...", "....#..", "#####..", ".......", "######.", "......#", "...###."),
 }
-DOTS = 7
-SCALE = 2
-EDGE = (16, 12, 24)
 
 
 class ElementGlyphs:
@@ -38,13 +36,4 @@ class ElementGlyphs:
     @lru_cache(maxsize=None)
     def of(element: str) -> pygame.Surface:
         """The sign of an element on a clear background."""
-        dots = pygame.Surface((DOTS + 2, DOTS + 2), pygame.SRCALPHA)
-        cells = ((x, y, c) for y, row in enumerate(GLYPHS[element]) for x, c in enumerate(row))
-        spots = [(x + 1, y + 1) for x, y, c in cells if c == "#"]
-        for x, y in spots:
-            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                dots.set_at((x + dx, y + dy), EDGE)
-        for spot in spots:
-            dots.set_at(spot, ELEMENT_COLORS[element])
-        side = (DOTS + 2) * SCALE
-        return pygame.transform.scale(dots, (side, side))
+        return PixelSign.paint(GLYPHS[element], ELEMENT_COLORS[element])

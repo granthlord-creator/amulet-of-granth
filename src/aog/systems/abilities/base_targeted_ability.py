@@ -22,12 +22,16 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.abilities.ability_targeting import AbilityTargeting
 from aog.systems.abilities.base_ability import BaseAbility
+from aog.systems.facts.fact_text import FactText
 from aog.systems.targeting.target_preview import TargetPreview
 
 
 class BaseTargetedAbility(BaseAbility):
     targeted = True
     max_range: int = 1
+
+    def reach_text(self, player: Entity) -> str:
+        return FactText.tiles(self.max_range)
 
     @abstractmethod
     def preview(self, world: World, player: Entity, tile: Point) -> TargetPreview:

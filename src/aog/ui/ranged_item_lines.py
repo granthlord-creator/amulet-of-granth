@@ -19,8 +19,12 @@ from aog.content.constants import AMMO_NAMES, LAUNCHER_NAMES
 from aog.content.content_registry import ContentRegistry
 from aog.content.item_template import ItemTemplate
 from aog.core.item_key import ItemKey
+from aog.systems.constants import MONSTER_BLEED_DAMAGE
 from aog.systems.item_stacks import ItemStacks
+from aog.systems.ranged.ammo_effects import FREEZE_TURNS
 from aog.ui.theme.constants import BODY as WHITE
+from aog.ui.theme.constants import GAIN as STAT_GAIN
+from aog.ui.theme.constants import LOSS as STAT_LOSS
 from aog.ui.theme.constants import MUTED as GREY
 from aog.ui.theme.constants import SAND as GOLD
 from aog.ui.theme.constants import SOURCE_COLORS
@@ -29,15 +33,15 @@ from aog.ui.tooltip import Line
 
 PURPLE = SOURCE_COLORS["magic"]
 
-DEX_TEXT = {"bow": "Dexterity / 3", "crossbow": "Dexterity / 5"}
-EFFECT_TEXT = {
-    "bleed": "Bleed: wounds keep bleeding ({power} stack)",
-    "burn": "Burn: sets the target on fire, {power} damage for {turns} turns",
-    "poison": "Poison: {power} damage a turn for {turns} turns, stacks",
-    "frost": "Frost: slows for {turns} turns, {power}% chance to freeze",
-    "blast": "Blast: explodes for {power} damage around where it lands",
-    "drain": "Drain: heals you for {power}% of the damage dealt",
+EFFECT_TEXT: dict[str, tuple[str, ...]] = {
+    "bleed": (f"Bleed: {MONSTER_BLEED_DAMAGE} a turn for each stack, {{power}} per hit",),
+    "burn": ("Burn: {power} a turn for {turns} turns",),
+    "poison": ("Poison: {power} a turn for {turns} turns, stacks",),
+    "frost": ("Slow: {turns} turns", f"Freeze: {{power}}% chance, {FREEZE_TURNS} turns"),
+    "blast": ("Blast: {power} damage, 3x3",),
+    "drain": ("Heal: {power}% of the damage",),
 }
+PIERCING = "Goes through every enemy in a line"
 
 
 class RangedItemLines:
@@ -50,8 +54,8 @@ class RangedItemLines:
 
     def kind_label(self, item: ItemTemplate) -> str:
         if item.is_ammo:
-            return f"Ammunition for {LAUNCHER_NAMES.get(item.launcher, 'Bow').lower()}s (ammo slot)"
-        return f"{LAUNCHER_NAMES.get(item.launcher, 'Bow')} (two-handed, needs ammunition)"
+            return f"Ammunition for {LAUNCHER_NAMES.get(item.launcher, 'Bow').lower()}s"
+        return f"Two-handed {LAUNCHER_NAMES.get(item.launcher, 'Bow').lower()}"
 
     def lines(self, key: str, item: ItemTemplate) -> list[Line]:
         return self._launcher(key, item) if item.is_launcher else self._ammo(key, item)
@@ -60,45 +64,39 @@ class RangedItemLines:
     def _launcher(key: str, item: ItemTemplate) -> list[Line]:
         plus = ItemKey.parse(key).plus
         lines: list[Line] = [
-            (
-                f"Shot damage {item.ranged_attack + plus} + ammo + {DEX_TEXT[item.launcher]}"
-                + (f" (+{plus} enchanted)" if plus else ""),
-                WHITE,
-            ),
-            (f"Draw time {item.attack_time}% ({RangedItemLines._pace(item)})", WHITE),
-            (f"Range {item.reach} tiles, missile speed {item.velocity}", WHITE),
+            (f"Damage: {item.ranged_attack + plus}", WHITE),
+            RangedItemLines.pace("Draw time", item),
+            (f"Range: {item.reach} tiles", WHITE),
         ]
         if item.shots > 1:
             ammo = AMMO_NAMES.get(item.launcher, "arrows")
-            lines.append((f"Volley: looses {item.shots} {ammo} per shot", GOLD))
+            lines.append((f"Shoots {item.shots} {ammo} at once", GOLD))
         if item.pierce:
-            lines.append(("Piercing: missiles fly through every foe in a line", GOLD))
+            lines.append((PIERCING, GOLD))
         if item.armor_pierce:
-            lines.append((f"Ignores {item.armor_pierce}% of armour", CYAN))
-        lines.append((f"Melee bash {item.attack} when a foe is adjacent", GREY))
+            lines.append((f"Ignores {item.armor_pierce}% of Defense", CYAN))
+        lines.append((f"Melee damage: {item.attack}", GREY))
         return lines
 
     def _ammo(self, key: str, item: ItemTemplate) -> list[Line]:
-        lines: list[Line] = [(f"{self.stacks.count(key)} left in this stack", WHITE)]
+        lines: list[Line] = []
         if item.ranged_attack:
-            lines.append((f"+{item.ranged_attack} shot damage", WHITE))
+            lines.append((f"Damage: +{item.ranged_attack}", WHITE))
         if item.ammo_effect in EFFECT_TEXT:
-            text = EFFECT_TEXT[item.ammo_effect].format(
-                power=item.effect_power, turns=item.effect_turns or 3
-            )
-            lines.append((text, PURPLE))
+            for text in EFFECT_TEXT[item.ammo_effect]:
+                filled = text.format(power=item.effect_power, turns=item.effect_turns or 3)
+                lines.append((filled, PURPLE))
         if item.pierce:
-            lines.append(("Piercing: flies through every foe in a line", GOLD))
+            lines.append((PIERCING, GOLD))
         if item.armor_pierce:
-            lines.append((f"Ignores {item.armor_pierce}% of armour", CYAN))
-        recover = (
-            f"{item.recover}% chance to recover after a shot" if item.recover else "Lost when shot"
-        )
+            lines.append((f"Ignores {item.armor_pierce}% of Defense", CYAN))
+        recover = f"{item.recover}% can be picked up again" if item.recover else "Lost when shot"
         lines.append((recover, GREY))
         return lines
 
     @staticmethod
-    def _pace(item: ItemTemplate) -> str:
-        if item.attack_time < 100:
-            return "fast"
-        return "slow" if item.attack_time > 100 else "normal"
+    def pace(label: str, item: ItemTemplate) -> Line:
+        """How long an attack takes; green is faster than usual and red is slower."""
+        time = item.attack_time
+        color = STAT_GAIN if time < 100 else STAT_LOSS if time > 100 else WHITE
+        return f"{label}: {time}%", color

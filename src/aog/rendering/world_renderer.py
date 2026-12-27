@@ -20,6 +20,7 @@ import pygame
 from aog.ecs.world import World
 from aog.effects.vfx.constants import GROUND, OVER
 from aog.effects.vfx.effect_book import EffectBook
+from aog.rendering.ailments import AilmentRenderer
 from aog.rendering.awareness_marker_renderer import AwarenessMarkerRenderer
 from aog.rendering.element_mark_renderer import ElementMarkRenderer
 from aog.rendering.brazier_renderer import BrazierRenderer
@@ -86,6 +87,7 @@ class WorldRenderer:
         self._projectiles = ProjectileRenderer(frames, EffectBook.shared())
         self._threats = ThreatRenderer(stats)
         self._awareness = AwarenessMarkerRenderer()
+        self._ailments = AilmentRenderer()
         self._elements = ElementMarkRenderer()
         self._sprites = LightSpriteBook()
         self._atlas = atlas
@@ -146,6 +148,7 @@ class WorldRenderer:
         self._marks.draw(screen, world, offset, clock)
         self._court.draw_barrier(screen, world, visuals, offset, clock)
         self._champions.draw(screen, world, visuals, offset, clock)
+        self._ailments.draw(screen, world, visuals, offset, clock)
         self._entities.draw_bars(screen, world, visuals, offset, clock)
         ShieldRenderer.draw(screen, world, visuals, offset)
         self._awareness.draw(screen, world, visuals, offset)
