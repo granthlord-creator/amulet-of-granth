@@ -1,0 +1,827 @@
+{
+  "warrior": [
+    {
+      "level": 5,
+      "options": [
+        {
+          "key": "weapon_throw",
+          "name": "Weapon Throw",
+          "ability": true,
+          "desc": "Hurl your weapon up to 5 tiles for 150% damage and draw your other set at once. Walk over it to get it back."
+        },
+        {
+          "key": "lunge",
+          "name": "Lunge",
+          "ability": true,
+          "desc": "Cross up to 3 tiles in a straight line and strike for 125% damage."
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "options": [
+        {
+          "key": "rhythm",
+          "name": "Rhythm",
+          "upgrades": [
+            "cleave",
+            "shield_bash"
+          ],
+          "mods": {
+            "rhythm": 1
+          },
+          "desc": "Cleave and Shield Bash make Switch ready again."
+        },
+        {
+          "key": "sunder",
+          "name": "Sunder",
+          "upgrades": [
+            "cleave",
+            "shield_bash"
+          ],
+          "mods": {
+            "sunder": 1
+          },
+          "desc": "Cleave and Shield Bash break armour: half Defense for 4 turns. Good against armoured enemies."
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "options": [
+        {
+          "key": "execute",
+          "name": "Execute",
+          "ability": true,
+          "desc": "Strike an enemy below a third of its health for 250% damage. A kill makes your other abilities ready."
+        },
+        {
+          "key": "disarm",
+          "name": "Disarm",
+          "ability": true,
+          "desc": "An enemy next to you deals half damage and can't shoot for 5 turns, or 2 turns if it is a boss."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "options": [
+        {
+          "key": "zwerchhau",
+          "name": "Zwerchhau",
+          "upgrades": [
+            "brace"
+          ],
+          "mods": {
+            "zwerchhau": 1
+          },
+          "desc": "For the first 4 turns of Brace, you hit back every enemy that hits you in melee, even when you block. Once per enemy each turn."
+        },
+        {
+          "key": "follow_up",
+          "name": "Follow-Up",
+          "upgrades": [
+            "switch"
+          ],
+          "mods": {
+            "follow_up": 1
+          },
+          "desc": "After a Switch, your first two hits deal 50% more damage instead of one."
+        }
+      ]
+    }
+  ],
+  "rogue": [
+    {
+      "level": 5,
+      "options": [
+        {
+          "key": "smoke_bomb",
+          "name": "Smoke Bomb",
+          "ability": true,
+          "desc": "A 3x3 cloud, up to 5 tiles away or on yourself, for 4 turns. Enemies in it or behind it lose track of you."
+        },
+        {
+          "key": "caltrops",
+          "name": "Caltrops",
+          "ability": true,
+          "desc": "Spikes on a 3x3 area for 8 turns. Every enemy step onto them deals 50% damage and makes Poisoned Blade's poison hurt twice."
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "options": [
+        {
+          "key": "coated_kunai",
+          "name": "Coated Kunai",
+          "upgrades": [
+            "poisoned_blade",
+            "kunai"
+          ],
+          "mods": {
+            "coated_kunai": 1
+          },
+          "desc": "Poisoned Blade also works on your next Kunai. Its poison ignores half of an enemy's poison resistance."
+        },
+        {
+          "key": "cruel_venom",
+          "name": "Cruel Venom",
+          "upgrades": [
+            "poisoned_blade"
+          ],
+          "mods": {
+            "cruel_venom": 1
+          },
+          "desc": "When an enemy dies with your poison in it, Poisoned Blade is ready again. The poison ignores half of an enemy's poison resistance."
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "options": [
+        {
+          "key": "shadowstep",
+          "name": "Shadowstep",
+          "ability": true,
+          "desc": "Appear behind an enemy up to 5 tiles away. This doesn't hide you."
+        },
+        {
+          "key": "decoy",
+          "name": "Decoy",
+          "ability": true,
+          "desc": "Put a dummy next to you. Enemies that are fighting you attack it for 4 turns, or 2 turns if it is a boss."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "options": [
+        {
+          "key": "unseen",
+          "name": "Unseen",
+          "mods": {
+            "silent": 3
+          },
+          "desc": "Killing an enemy that hasn't noticed you hides you for 3 turns, so you can sneak up on the next one."
+        },
+        {
+          "key": "spreading_venom",
+          "name": "Spreading Venom",
+          "upgrades": [
+            "poisoned_blade"
+          ],
+          "mods": {
+            "spreading_venom": 1
+          },
+          "desc": "When an enemy dies with your poison in it, the poison jumps to the nearest enemy within 3 tiles. It jumps only once."
+        }
+      ]
+    }
+  ],
+  "berserker": [
+    {
+      "level": 5,
+      "options": [
+        {
+          "key": "leap",
+          "name": "Leap",
+          "ability": true,
+          "desc": "Jump up to 4 tiles, even over enemies, and hit everyone next to where you land."
+        },
+        {
+          "key": "skullsplitter",
+          "name": "Skullsplitter",
+          "ability": true,
+          "desc": "Strike an enemy next to you for 175% damage, ignoring Defense."
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "options": [
+        {
+          "key": "red_mist",
+          "name": "Red Mist",
+          "upgrades": [
+            "rampage"
+          ],
+          "mods": {
+            "red_mist": 1
+          },
+          "desc": "Every kill during Rampage makes it last 1 turn longer, up to 15 turns in total."
+        },
+        {
+          "key": "come_and_die",
+          "name": "Come and Die",
+          "upgrades": [
+            "blood_call"
+          ],
+          "mods": {
+            "come_and_die": 1
+          },
+          "desc": "Enemies that answer Blood Call have half Defense as long as it lasts."
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "options": [
+        {
+          "key": "rend",
+          "name": "Rend",
+          "ability": true,
+          "desc": "Strike for 50% damage, then the enemy bleeds for 25% each turn for 6 turns. It keeps the Fury you had when you struck."
+        },
+        {
+          "key": "shrug_off",
+          "name": "Shrug Off",
+          "ability": true,
+          "desc": "Throw off stuns, slows, roots and poison, and ignore new ones for 3 turns."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "options": [
+        {
+          "key": "old_wounds",
+          "name": "Old Wounds",
+          "mods": {
+            "old_wounds": 1
+          },
+          "desc": "Fury counts your lowest health from the last 10 turns, so healing doesn't calm you at once."
+        },
+        {
+          "key": "grudge",
+          "name": "Grudge",
+          "mods": {
+            "grudge": 1
+          },
+          "desc": "Fury is 50% stronger while exactly one enemy is next to you."
+        }
+      ]
+    }
+  ],
+  "paladin": [
+    {
+      "level": 5,
+      "options": [
+        {
+          "key": "judgement",
+          "name": "Judgement",
+          "ability": true,
+          "desc": "A chain of light drags an enemy up to 6 tiles to you for 50% damage. Trolls, Ogres and bosses move only 2 tiles."
+        },
+        {
+          "key": "lay_on_hands",
+          "name": "Lay on Hands",
+          "ability": true,
+          "desc": "Heal 20% of your maximum health, or 40% on Holy Ground. Only a new floor brings it back."
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "options": [
+        {
+          "key": "wide_blessing",
+          "name": "Wide Blessing",
+          "upgrades": [
+            "holy_ground"
+          ],
+          "mods": {
+            "wide_blessing": 1
+          },
+          "desc": "Holy Ground covers 5x5 tiles instead of 3x3."
+        },
+        {
+          "key": "faithful_shield",
+          "name": "Faithful Shield",
+          "upgrades": [
+            "aegis"
+          ],
+          "mods": {
+            "faithful_shield": 1
+          },
+          "desc": "Raising Aegis on your Holy Ground renews the ground to its full 8 turns."
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "options": [
+        {
+          "key": "chains_of_light",
+          "name": "Chains of Light",
+          "ability": true,
+          "desc": "Enemies on Holy Ground can't leave it for 3 turns, or 1 for bosses."
+        },
+        {
+          "key": "shield_of_faith",
+          "name": "Shield of Faith",
+          "ability": true,
+          "desc": "For 4 turns, arrows and spells can't enter your Holy Ground."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "options": [
+        {
+          "key": "crusade",
+          "name": "Crusade",
+          "upgrades": [
+            "holy_ground"
+          ],
+          "mods": {
+            "crusade": 1
+          },
+          "desc": "Holy Ground moves with you, but burns enemies for half."
+        },
+        {
+          "key": "sanctuary",
+          "name": "Sanctuary",
+          "upgrades": [
+            "holy_ground"
+          ],
+          "mods": {
+            "sanctuary": 1
+          },
+          "desc": "Holy Ground lasts until you leave it. It stops burning after 8 turns, and recharges once you have left."
+        }
+      ]
+    }
+  ],
+  "ranger": [
+    {
+      "level": 5,
+      "options": [
+        {
+          "key": "volley",
+          "name": "Volley",
+          "ability": true,
+          "desc": "Arrows rain on a 3x3 area and hit everyone in it for 75% damage."
+        },
+        {
+          "key": "pinning_shot",
+          "name": "Pinning Shot",
+          "ability": true,
+          "desc": "A normal shot that nails the enemy in place for 3 turns, or a boss for 1."
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "options": [
+        {
+          "key": "keen_falcon",
+          "name": "Keen Falcon",
+          "upgrades": [
+            "falcon"
+          ],
+          "mods": {
+            "keen_falcon": 1
+          },
+          "desc": "Your next shot at the falcon's target is a sure crit."
+        },
+        {
+          "key": "light_feet",
+          "name": "Light Feet",
+          "upgrades": [
+            "disengage"
+          ],
+          "mods": {
+            "light_feet": 1
+          },
+          "desc": "Disengage also gives you +5 Speed for 3 turns."
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "options": [
+        {
+          "key": "ricochet",
+          "name": "Ricochet",
+          "ability": true,
+          "desc": "A normal shot that bounces to 2 more enemies within 3 tiles for half damage."
+        },
+        {
+          "key": "driving_shot",
+          "name": "Driving Shot",
+          "ability": true,
+          "desc": "A normal shot that throws the enemy back 3 tiles. If it hits a wall or another enemy, it loses a turn."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "options": [
+        {
+          "key": "eagle_eye",
+          "name": "Eagle Eye",
+          "mods": {
+            "eagle_eye": 3
+          },
+          "desc": "You see and shoot 3 tiles farther. Enemies don't notice you from that far away."
+        },
+        {
+          "key": "skirmisher",
+          "name": "Skirmisher",
+          "mods": {
+            "skirmisher": 1
+          },
+          "desc": "Your first shot after moving takes half the time, once every 3 turns."
+        }
+      ]
+    }
+  ],
+  "monk": [
+    {
+      "level": 5,
+      "options": [
+        {
+          "key": "empty_step",
+          "name": "Empty Step",
+          "ability": true,
+          "desc": "Swap places with an enemy up to 3 tiles away. The next blow or arrow aimed at you this turn hits it instead."
+        },
+        {
+          "key": "hundred_palms",
+          "name": "Hundred Palms",
+          "ability": true,
+          "desc": "Four fast hits on an enemy next to you, each for 60% damage."
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "options": [
+        {
+          "key": "rolling_stone",
+          "name": "Rolling Stone",
+          "upgrades": [
+            "throw"
+          ],
+          "mods": {
+            "rolling_stone": 1
+          },
+          "desc": "A thrown enemy knocks down everyone in its path for 50% damage. They lose a turn."
+        },
+        {
+          "key": "still_water",
+          "name": "Still Water",
+          "upgrades": [
+            "flowing_water"
+          ],
+          "mods": {
+            "still_water": 1
+          },
+          "desc": "Flowing Water turns back two attacks each turn instead of one."
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "options": [
+        {
+          "key": "pressure_point",
+          "name": "Pressure Point",
+          "ability": true,
+          "desc": "For 3 turns, an enemy next to you attacks its nearest ally. Bosses and lone enemies hurt you half as much instead."
+        },
+        {
+          "key": "stone_breaker",
+          "name": "Stone Breaker",
+          "ability": true,
+          "desc": "Hit an enemy next to you. For 5 turns it has half Defense and deals 25% less damage."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "options": [
+        {
+          "key": "crane_style",
+          "name": "Crane Style",
+          "mods": {
+            "crane_style": 1
+          },
+          "desc": "Once per turn, dodging a blow makes your next step or hit take no time."
+        },
+        {
+          "key": "tiger_style",
+          "name": "Tiger Style",
+          "mods": {
+            "tiger_style": 1
+          },
+          "desc": "Each hit in a row on the same enemy deals 10% more damage, up to 50%."
+        }
+      ]
+    }
+  ],
+  "alchemist": [
+    {
+      "level": 5,
+      "options": [
+        {
+          "key": "tar_flask",
+          "name": "Tar Flask",
+          "ability": true,
+          "desc": "Sticky tar on a 3x3 area for 5 turns. Steps in it take twice as long, and your next bomb sets it on fire."
+        },
+        {
+          "key": "mutagen",
+          "name": "Mutagen",
+          "ability": true,
+          "desc": "For 8 turns, each point of Intelligence gives you 5% more melee damage. Also a shield worth 20% of your health."
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "options": [
+        {
+          "key": "strong_mixture",
+          "name": "Strong Mixture",
+          "upgrades": [
+            "bomb"
+          ],
+          "mods": {
+            "strong_mixture": 1
+          },
+          "desc": "A potion in your bombs lasts for 5 bombs instead of 3."
+        },
+        {
+          "key": "fine_distilling",
+          "name": "Fine Distilling",
+          "upgrades": [
+            "distill"
+          ],
+          "mods": {
+            "fine_distilling": 1
+          },
+          "desc": "Distill can make any potion you have already drunk, except Fortitude."
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "options": [
+        {
+          "key": "acid_flask",
+          "name": "Acid Flask",
+          "ability": true,
+          "desc": "A 3x3 pool of acid for 4 turns. It burns enemies and halves their Defense."
+        },
+        {
+          "key": "field_brew",
+          "name": "Field Brew",
+          "ability": true,
+          "desc": "Brew one of three random potions."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "options": [
+        {
+          "key": "toxic_clouds",
+          "name": "Toxic Clouds",
+          "upgrades": [
+            "bomb"
+          ],
+          "mods": {
+            "toxic_clouds": 1
+          },
+          "desc": "Bombs with Poison, Sloth, Stoneskin or Purity in them leave a cloud of it for 3 turns."
+        },
+        {
+          "key": "long_brew",
+          "name": "Long Brew",
+          "mods": {
+            "long_brew": 1
+          },
+          "desc": "Might and Stoneskin last three times as long when you drink them, and Haste twice. Only one works at a time."
+        }
+      ]
+    }
+  ],
+  "blood_warlock": [
+    {
+      "level": 5,
+      "options": [
+        {
+          "key": "crimson_veil",
+          "name": "Crimson Veil",
+          "ability": true,
+          "desc": "Pay 10% health for a shield that absorbs 25% of your maximum health for 8 turns."
+        },
+        {
+          "key": "vein_rip",
+          "name": "Vein Rip",
+          "ability": true,
+          "desc": "A heavy hit on a cursed enemy up to 7 tiles away. It pays back some of the blood you owe."
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "options": [
+        {
+          "key": "shared_curse",
+          "name": "Shared Curse",
+          "upgrades": [
+            "blood_curse"
+          ],
+          "mods": {
+            "shared_curse": 1
+          },
+          "desc": "Blood Curse also curses one enemy next to the target. The limit is still 3."
+        },
+        {
+          "key": "heavy_curse",
+          "name": "Heavy Curse",
+          "upgrades": [
+            "blood_curse"
+          ],
+          "mods": {
+            "heavy_curse": 1
+          },
+          "desc": "If only one enemy is cursed, it bleeds three times as much."
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "options": [
+        {
+          "key": "blood_terror",
+          "name": "Blood Terror",
+          "ability": true,
+          "desc": "Pay 5% health. All your cursed enemies flee for 3 turns. They still bleed and share pain. Bosses ignore it."
+        },
+        {
+          "key": "share_wounds",
+          "name": "Share Wounds",
+          "ability": true,
+          "desc": "Pay 5% health. For 4 turns, cursed enemies take half the damage meant for you."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "options": [
+        {
+          "key": "inheritance",
+          "name": "Inheritance",
+          "upgrades": [
+            "blood_curse"
+          ],
+          "mods": {
+            "inheritance": 1
+          },
+          "desc": "When a cursed enemy dies, its curse moves to the nearest enemy within 5 tiles."
+        },
+        {
+          "key": "blood_price",
+          "name": "Blood Price",
+          "mods": {
+            "blood_price": 1
+          },
+          "desc": "Your spells hit 2% harder for each 1% of your health that you owe, up to 50%."
+        }
+      ]
+    }
+  ],
+  "elementalist": [
+    {
+      "level": 1,
+      "title": "Choose your first element",
+      "options": [
+        {
+          "key": "element_fire",
+          "name": "Fire",
+          "desc": "The enemy explodes and hurts everyone next to it. Elemental Burst burns."
+        },
+        {
+          "key": "element_frost",
+          "name": "Frost",
+          "desc": "The enemy freezes for a turn. Elemental Burst slows."
+        },
+        {
+          "key": "element_lightning",
+          "name": "Lightning",
+          "desc": "Lightning jumps to another enemy. Elemental Burst costs enemies half a turn."
+        },
+        {
+          "key": "element_earth",
+          "name": "Earth",
+          "desc": "The enemy is rooted for 2 turns. Elemental Burst roots."
+        },
+        {
+          "key": "element_wind",
+          "name": "Wind",
+          "desc": "The mark spreads to everyone next to the enemy. Elemental Burst pushes away."
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "title": "Choose your second element",
+      "picks": 2
+    },
+    {
+      "level": 5,
+      "options": [
+        {
+          "key": "elemental_wall",
+          "name": "Elemental Wall",
+          "ability": true,
+          "desc": "A wall of your next element, 3 tiles wide, for 5 turns. Each enemy step into it hurts and leaves a mark."
+        },
+        {
+          "key": "absorb",
+          "name": "Absorb",
+          "ability": true,
+          "desc": "For 5 turns, swallow the next enemy spell or arrow and gain a quarter of your maximum mana."
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "options": [
+        {
+          "key": "forked_bolt",
+          "name": "Forked Bolt",
+          "upgrades": [
+            "elemental_bolt"
+          ],
+          "mods": {
+            "forked_bolt": 1
+          },
+          "desc": "Elemental Bolt also hits a second enemy up to 3 tiles from the first for half damage."
+        },
+        {
+          "key": "quick_change",
+          "name": "Quick Change",
+          "upgrades": [
+            "elemental_burst"
+          ],
+          "mods": {
+            "quick_change": 1
+          },
+          "desc": "Every reaction makes Elemental Burst ready again."
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "options": [
+        {
+          "key": "prime",
+          "name": "Prime",
+          "ability": true,
+          "desc": "Mark every enemy in a 3x3 area up to 7 tiles away with your next element. It deals no damage."
+        },
+        {
+          "key": "conduit",
+          "name": "Conduit",
+          "ability": true,
+          "desc": "Place a crystal up to 5 tiles away for 8 turns. Your Bolt, your Burst and your spells come from it."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "options": [
+        {
+          "key": "third_element",
+          "name": "Third Element",
+          "upgrades": [
+            "elemental_bolt"
+          ],
+          "mods": {
+            "third_element": 1
+          },
+          "desc": "Choose one more element. Your Bolt takes turns between all three."
+        },
+        {
+          "key": "devotion",
+          "name": "Devotion",
+          "mods": {
+            "devotion": 25
+          },
+          "desc": "Spells of your two elements cost a quarter less mana."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "title": "Choose your third element",
+      "picks": 3,
+      "needs": "third_element"
+    }
+  ]
+}

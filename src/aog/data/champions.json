@@ -1,0 +1,32 @@
+{
+  "health_pct": 130,
+  "hardy_health_pct": 170,
+  "xp_mult": 3,
+  "first_floor": 2,
+  "first_chance": 0.5,
+  "pack_chance": 0.5,
+  "modifier_count": 1,
+  "brutal_floors": [2, 5, 8],
+  "armored_floors": [3, 5, 8],
+  "never": ["hunter", "deathadder", "slime"],
+  "modifiers": [
+    {"key": "brutal", "name": "Brutal", "min_floor": 2, "desc": "Its attacks deal more damage."},
+    {"key": "hardy", "name": "Hardy", "min_floor": 2, "desc": "It has much more health.", "clashes": ["vampiric", "timeworn"], "barred": ["troll"]},
+    {"key": "swift", "name": "Swift", "min_floor": 2, "desc": "It moves and attacks 20% faster.", "clashes": ["frenzied"]},
+    {"key": "watchful", "name": "Watchful", "min_floor": 2, "desc": "It notices you much sooner."},
+    {"key": "armored", "name": "Armored", "min_floor": 3, "desc": "Its extra Defense softens every weapon hit."},
+    {"key": "precise", "name": "Precise", "min_floor": 3, "desc": "You dodge its attacks half as often.", "melee_only": true},
+    {"key": "warded", "name": "Warded", "min_floor": 4, "desc": "Spells and abilities deal 30% less damage to it."},
+    {"key": "unshaken", "name": "Unshaken", "min_floor": 4, "desc": "Stuns, freezes, slows and fear last half as long."}
+  ],
+  "powers": [
+    {"key": "volatile", "name": "Volatile", "min_floor": 1, "desc": "Bursts two turns after death. Step away or be Weakened.", "weight": 1},
+    {"key": "vampiric", "name": "Vampiric", "min_floor": 1, "desc": "Heals when it hurts you. Bleeding stops that.", "melee_only": true, "barred": ["troll"]},
+    {"key": "frenzied", "name": "Frenzied", "min_floor": 3, "desc": "Gets faster every turn until it hurts you.", "melee_only": true},
+    {"key": "shielding", "name": "Shielding", "min_floor": 3, "desc": "Friends near it take half damage. It does not.", "needs_pack": true},
+    {"key": "bonded", "name": "Bonded", "min_floor": 3, "desc": "Friends near it take half of the damage you deal to it.", "needs_pack": true},
+    {"key": "sandthief", "name": "Sandthief", "min_floor": 5, "desc": "Steals a Sand of Time when it hurts you. Kill it to get them back."},
+    {"key": "echoing", "name": "Echoing", "min_floor": 8, "desc": "Its blows strike the same tile again. Keep moving.", "melee_only": true},
+    {"key": "timeworn", "name": "Timeworn", "min_floor": 8, "desc": "Rewinds its own death once. Be ready to kill it twice.", "barred": ["troll", "bone_knight"]}
+  ]
+}

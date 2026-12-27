@@ -1,0 +1,116 @@
+# Changelog
+
+## Version 0.3 (27 December 2026)
+
+### Classes
+
+- **A new class: the Elementalist.** Pick two of five elements at the start. Your elemental hits leave a mark, and a different element makes it react: explode, freeze, jump, root or spread. It learns Elemental Wall or Absorb, Forked Bolt or Quick Change, Prime or Conduit, Third Element or Devotion.
+- **A new class: the Ranger.** Shots deal more damage the farther they fly, and less right next to you. A falcon blinds enemies, and Disengage leaps out of trouble. Learns Volley or Pinning Shot, Keen Falcon or Light Feet, Ricochet or Driving Shot, Eagle Eye or Skirmisher. Low on arrows, a Ranger makes up to 10 on each new floor.
+- **The Warrior grows.** At levels 5, 10, 15 and 20 you choose one of two: Weapon Throw or Lunge, Rhythm or Sunder, Execute or Disarm, Zwerchhau or Follow-Up.
+- **The Rogue grows too:** Smoke Bomb or Caltrops, Coated Kunai or Cruel Venom, Shadowstep or Decoy, Unseen or Spreading Venom.
+- **The Berserker grows too:** Leap or Skullsplitter, Red Mist or Come and Die, Rend or Shrug Off, Old Wounds or Grudge.
+- **The Paladin grows too:** Judgement or Lay on Hands, Wide Blessing or Faithful Shield, Chains of Light or Shield of Faith, Crusade or Sanctuary.
+- **The Monk grows too:** Empty Step or Hundred Palms, Rolling Stone or Still Water, Pressure Point or Stone Breaker, Crane Style or Tiger Style.
+- **The Alchemist grows too:** Tar Flask or Mutagen, Strong Mixture or Fine Distilling, Acid Flask or Field Brew, Toxic Clouds or Long Brew.
+- **The Blood Warlock grows too:** Crimson Veil or Vein Rip, Shared Curse or Heavy Curse, Blood Terror or Share Wounds, Inheritance or Blood Price.
+- **The level cap is 40,** and levels past 22 no longer take an enormous amount of experience.
+
+### Weapons and items
+
+- **Every weapon fights its own way.** Daggers punish enemies that look away, swords answer a dodge or block with a free hit, maces break armour, warhammers push enemies into walls and each other. Bows and crossbows differ too.
+- **Enchanting to +3 makes that habit stronger.**
+- **New weapon: the Spear.** It strikes from a tile away and hits the enemy behind your target.
+- **Staves, wands and orbs.** A staff rewards standing still, a wand mixing spells, and an orb killing with magic. Elementalists and Blood Warlocks now start with their own.
+- **Monk fists change with what you wear on your hands.**
+- **38 new traits.** 17 belong to one kind of weapon, and 13 are difficult: clearly stronger, but with a price.
+- **More to find.** More Awakened items, rings with a strong resistance and a weakness, flawed Legendaries, and fewer outdated plain pieces.
+- **Scroll of Transfer,** from floor 5: destroy an Awakened item to move its trait onto a plain one.
+- **Axes swing wide.** Normal attacks also hit the enemies beside your target, for 30% with an Axe and 50% with a Greataxe. A Greatsword is quicker against a single enemy.
+- **Bows and crossbows are slower.** The quickest bow now takes a full turn, and crossbows take longer still.
+- The Repeating Crossbow holds 3 bolts and shoots faster, but has to be reloaded.
+- The Ashen Tome no longer drops.
+
+### Dungeon and Crypts
+
+- **39 story rooms.** Some floors now hide hand-made rooms, from a gap in the wall to a full throne hall. Their monsters and loot are placed by hand. Look around, and listen in the Dungeon.
+- **The halls are lived in.** Crates, beds, campfires and tables in the Dungeon, and urns, shrouds and prayer chairs in the Crypts.
+- **More ways round.** Extra passages now open where a wall hides a long detour, so far fewer floors have a single way to the stairs.
+- **Exploring pays.** Loose loot lies more often off the direct way to the stairs.
+
+### Enemies
+
+- **Charges can't be dodged any more.** From 2 or 3 tiles away an Orc Reaver runs into you at once, from any angle. Only a blocked way, or stopping it with a root or the like, helps.
+- **Goblin Shieldbearers charge too,** and guard their friends in between.
+- **Goblin Shamans throw Spirit Bolts** and keep their distance, also when they are alone.
+- **Enemies get wary.** The first backstab on an enemy still deals triple damage, but later ones on the same enemy deal double.
+- While you or an enemy stand in fog, that enemy can't notice you.
+
+### Balance
+
+- Blood Harvest counts at most half of your maximum health as debt, and blood that is paid back never heals you above full health.
+- An enemy that was turned to stone can't be turned again for 4 turns, and Stoneskin bombs only slow bosses.
+- Holy Ground burns the undead and cultists twice as hard as others, not three times. Breaking your oath now also ends a Holy Ground that is already there.
+- Holy Retribution never deals more than your maximum health.
+- Fury shows its bonus above the health bar, and it never goes past +180%. Rampage starts to recharge when it ends.
+
+### Screen and controls
+
+- **A new hotbar.** Abilities are on 1 to 8 and spells on Shift and 1 to 8, in a row of their own. Learning something no longer moves the other keys.
+- **Every ability and spell has its own picture,** on the hotbar, in the spellbook and on the character screen.
+- Closed places on the hotbar show the level that opens them. Hover one to see what you can choose.
+- An ability with an upgrade has a small gold mark.
+- The damage shown at the top right is that of your bow or crossbow while you hold a loaded one.
+- Rewind, Peek and Rest are now under the clock, and the bag and spellbook under the minimap.
+- The Shoot button is gone. Space aims your bow, or click a distant enemy.
+- A new setting puts spells on the plain number keys.
+- The Elf perk Eagle Eye is now called Elven Eyes.
+
+Saves from earlier versions do not load.
+
+## Version 0.25 (26 December 2026)
+
+### New
+
+- **The Crypts.** Ten gothic floors below Old Grumhold, with tombs, chapels and royal graves.
+- **The dead leave their bodies behind.** A Bone Priest's bell can wake them, so break the bodies or stop the priest.
+- **New enemies:** Skeleton Archers, Bone Priests, Ghouls, Undead Wolves, Crypt Guardians, Grave Robbers, and raised orcs and trolls. Frost Wraiths walk through walls.
+- **Queen Ossaria,** the boss of the Crypts. Beating her wins the run.
+- **Ranks for gear.** Rings, amulets, capes and belts are Magic, Awakened or Legendary. Weapons, shields and armour can have ranks and traits too.
+- **Three new scrolls:** Fear, Poison and Acquirement.
+- **Explore the Crypts** in the title menu starts you right after Grumhold with one of three ready-made heroes.
+
+### Look and sound
+
+- New art for heroes, gear, monsters, dungeon tiles, and every ability and spell.
+- 59 sounds are now real recordings.
+- Blood takes the colour of whoever bleeds, stays on the floor, and disappears when you rewind.
+
+### Combat
+
+- Archers and casters are clumsy up close. They lose their next action when you reach them, then strike half as often for half damage.
+- Walls stop every area attack, both yours and theirs.
+- You choose the target of every ability, except the Monk's deflect.
+- The Alchemist chooses a potion before throwing a bomb.
+- Poison on you is halved, and only two doses add up. Some monsters resist poison, the undead most of all.
+- Blood Curse is weaker. Blood Harvest starts lower and grows with every cursed enemy.
+
+### Spells
+
+- No class starts with a spell.
+- Spells cost more mana, and each has its own Intelligence requirement. Every missing point adds 10% chance to fail.
+- Heavy gear spoils casting unless you have the Strength for it.
+- Strong tomes are very rare early on, but never impossible.
+- Seven spells were rebalanced, and Blood Bolt is gone.
+
+### Items
+
+- Scrolls and potions stack, and they are rarer.
+- Belts and capes give 3 Defense at most. Rings and amulets give none.
+- Every floor has a tiny chance to drop gear made of far better materials.
+
+### Fixed
+
+- Dodged and blocked arrows no longer draw blood.
+- Blood no longer shows on walls.
+
+Saves from earlier versions do not load.

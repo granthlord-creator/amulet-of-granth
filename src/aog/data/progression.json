@@ -1,0 +1,9 @@
+{
+  "max_level": 40,
+  "hp_per_level": 2,
+  "normal_speed": 10,
+  "xp_base": 9,
+  "xp_exponent": 1.6,
+  "inventory_size": 30,
+  "max_enchant": 5
+}

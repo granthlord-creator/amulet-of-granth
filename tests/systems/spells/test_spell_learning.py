@@ -1,0 +1,83 @@
+"""
+Classes or Structs:
+    None
+
+Purpose:
+    This module tests how spells are learned and placed on the hotbar.
+    Tomes teach spells, duo tomes need both schools, and mastering two schools unlocks their duo.
+    The memorize command must change the hotbar as a free, replayable action.
+
+Description:
+    Tests give tomes through real pick-up commands and read them with the use command record.
+    A refused tome must stay in the bag, which proves nothing was consumed.
+    Class starting spells are read straight from a fresh world.
+"""
+
+from __future__ import annotations
+
+from aog.components.spellbook_component import MAX_MEMORIZED
+
+
+def book(timeline):
+    return timeline.world.player.spellbook
+
+
+def read(kit, timeline, key: str):
+    kit.give(timeline, key)
+    index = timeline.world.player.inventory.cells.index(key)
+    return kit.step(timeline, "use", index), index
+
+
+def test_tome_teaches_its_spell(kit):
+    tl = kit.timeline(6)
+    events, index = read(kit, tl, "tome_firebolt")
+    assert events is not None
+    assert book(tl).knows("firebolt") and "firebolt" in book(tl).memorized
+    assert tl.world.player.inventory.cells[index] is None
+
+
+def test_duo_tome_needs_both_schools_and_is_not_consumed(kit):
+    tl = kit.timeline(6)
+    events, index = read(kit, tl, "tome_thermal_shock")
+    assert events is None
+    assert tl.world.player.inventory.cells[index] == "tome_thermal_shock"
+    read(kit, tl, "tome_firebolt")
+    read(kit, tl, "tome_frost_bolt")
+    events = kit.step(tl, "use", index)
+    assert events is not None and book(tl).knows("thermal_shock")
+
+
+def test_no_duo_is_ever_learned_for_free(kit):
+    tl = kit.timeline(6)
+    tomes = ("tome_firebolt", "tome_conflagrate", "tome_frost_bolt", "tome_glacial_spike")
+    for key in tomes:
+        read(kit, tl, key)
+    assert len(book(tl).known) == len(tomes)
+
+
+def test_memorize_command_toggles_the_hotbar(kit):
+    tl = kit.timeline(6)
+    read(kit, tl, "tome_firebolt")
+    time = tl.world.time
+    assert kit.step(tl, "memorize", "firebolt") is not None
+    assert "firebolt" not in book(tl).memorized
+    assert kit.step(tl, "memorize", "firebolt") is not None
+    assert "firebolt" in book(tl).memorized
+    assert tl.world.time == time
+    assert kit.step(tl, "memorize", "inferno") is None
+
+
+def test_full_hotbar_refuses_memorizing(kit):
+    tl = kit.timeline(6)
+    spellbook = book(tl)
+    for key in kit.rules.spells.keys[: MAX_MEMORIZED + 1]:
+        spellbook.learn(key)
+    extra = kit.rules.spells.keys[MAX_MEMORIZED]
+    assert extra not in spellbook.memorized
+    assert kit.step(tl, "memorize", extra) is None
+
+
+def test_nobody_starts_with_a_spell(kit):
+    for klass in kit.content.classes:
+        for race in kit.content.races:
+            assert book(kit.timeline(1, klass, race)).known == [], (klass, race)

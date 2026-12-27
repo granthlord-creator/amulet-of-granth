@@ -1,0 +1,19 @@
+# Things to add
+
+Features we agreed the game should get, but have not started.
+
+- **Class progression.** Ultimates, upgrades and Limit Breaks from level 25 to 40. All nine classes are built up to level 20. See [CLASS_PROGRESSION.md](CLASS_PROGRESSION.md).
+- **Crimson Veil, after the playtest.** The Blood Warlock's Crimson Veil is much weaker than Vein Rip in tests. One idea, not tested: spells cost no blood while the shield holds. Kemal wants to playtest first.
+- **Quivers and Bolts.** Kemal's idea, for later: add "Quivers" and "Bolts" for bows and crossbows. Not designed yet. Plain and special bolts already exist as crossbow ammunition, so first decide what the new ones are.
+- **Name your hero.** Heroes have no name today. Ask for one when a new run starts.
+- **Your dead hero's weapon comes back.** A monster in a later run can carry the weapon of a hero who died, such as "Steel Axe of Kemal". Needs hero names first, and a record of dead heroes that outlives the save.
+- **Granth's lost belongings.** Four uniques hidden across the main branches. Granth notices when you wear them in the final fight: "Is that my stick?"
+  - *Granth's Walking Stick* (staff): after a rewind, your next spell is free.
+  - *Granth's Slippers* (sandals): unaware enemies never notice you walking past, until you attack.
+  - *Granth's Reading Glasses* (helmet): you always see what each enemy will do next.
+  - *Granth's Other Glove* (gloves): does nothing. With a second one, everything.
+- **The Nemesis.** The monster that killed you comes back promoted in a later run: it keeps your weapon, gains a power and remembers you, such as "Grik, Slayer of Kemal". Each kill promotes it again. Beat it to take your weapon back. Needs hero names and the dead hero's weapon.
+- **Named enemies with better gear.** Rare special enemies with their own names. They can appear in a run and hold an item of a higher material than the floor normally gives.
+- **Portals.** They can bring in enemies from far deeper, who drop better gear than the floor normally gives.
+- **Gods.** Kemal will add a God system after the race and class rework. Paladins will get boosted effects from their god. The rest is not designed yet.
+- **Mixed schools.** Kemal's idea: schools such as Holy, Demonic, Melee, Ranged and Subtlety that can be mixed. The Paladin's old Smite is saved for this, perhaps as Holy + Melee. (Shadowstep is no longer saved for this: it is the Rogue's level 15 choice.) The rest is not designed yet.

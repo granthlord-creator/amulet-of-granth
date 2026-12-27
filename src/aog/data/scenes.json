@@ -1,0 +1,828 @@
+[
+  {
+    "key": "the_hiding_place",
+    "branch": "dungeon",
+    "floors": [1, 14],
+    "rows": [
+      "#####",
+      "#$!b#",
+      "##.K#",
+      "##+##"
+    ]
+  },
+  {
+    "key": "the_counting_room",
+    "branch": "dungeon",
+    "floors": [2, 14],
+    "rows": [
+      "#####",
+      "#$!$#",
+      "#!1!#",
+      "#K.K#",
+      "##+##"
+    ],
+    "cast": {
+      "1": {"kind": "goblin_pickpocket", "pastime": "working", "look": "n"}
+    }
+  },
+  {
+    "key": "the_toll",
+    "branch": "dungeon",
+    "floors": [2, 10],
+    "rows": [
+      "#####",
+      "#$.$#",
+      "#.2.#",
+      "#K1K#",
+      "##.##",
+      "##.##",
+      "##+##"
+    ],
+    "cast": {
+      "1": {"kind": "goblin_shieldbearer", "pastime": "arguing"},
+      "2": {"kind": "goblin", "pastime": "arguing"}
+    },
+    "lines": [
+      "The toll is one finger.",
+      "We agreed on gold.",
+      "What if they have no gold?",
+      "Then they have ten fingers."
+    ]
+  },
+  {
+    "key": "the_card_game",
+    "branch": "dungeon",
+    "floors": [1, 9],
+    "rows": [
+      "#######",
+      "#R.1.K#",
+      "#.2t$x#",
+      "#..cb.#",
+      "####+##"
+    ],
+    "cast": {
+      "1": {"kind": "goblin", "pastime": "arguing"},
+      "2": {"kind": "goblin", "pastime": "arguing"}
+    },
+    "lines": [
+      "You're cheating.",
+      "Grub said that too.",
+      "Where is Grub?",
+      "He folded."
+    ]
+  },
+  {
+    "key": "dinner_guest",
+    "branch": "dungeon",
+    "floors": [5, 14],
+    "rows": [
+      "#######",
+      "#D!Dw.#",
+      "#..1..#",
+      "#.bQ..#",
+      "#..cb2#",
+      "#o....#",
+      "###+###"
+    ],
+    "cast": {
+      "1": {"kind": "bog_witch", "pastime": "working", "look": "s"},
+      "2": {"kind": "cave_bat", "pastime": "sleeping"}
+    }
+  },
+  {
+    "key": "the_last_oath",
+    "branch": "dungeon",
+    "floors": [9, 14],
+    "rows": [
+      "#######",
+      "#.iSi.#",
+      "#.rgr.#",
+      "#..*..#",
+      "#..1..#",
+      "#b...b#",
+      "#.bxb.#",
+      "###+###"
+    ],
+    "cast": {
+      "1": {"kind": "bone_knight", "pastime": "guarding"}
+    }
+  },
+  {
+    "key": "drum_practice",
+    "branch": "dungeon",
+    "floors": [5, 14],
+    "rows": [
+      "###############",
+      "#v12v##########",
+      "#vvvv##.....###",
+      "#v.!v##.###.###",
+      "###.###.###.###",
+      "###.....###.###",
+      "###########.###",
+      "###########+###"
+    ],
+    "cast": {
+      "1": {"kind": "orc_drummer", "pastime": "arguing"},
+      "2": {"kind": "orc", "pastime": "arguing"}
+    },
+    "lines": [
+      "They gave me my own room.",
+      "Did they say why?",
+      "So nobody would disturb me.",
+      "Yes. That was it."
+    ]
+  },
+  {
+    "key": "the_slime_vat",
+    "branch": "dungeon",
+    "floors": [4, 12],
+    "rows": [
+      "#########",
+      "##R...R##",
+      "#R.2.2.R#",
+      "#..b$...#",
+      "#.2.1.2.#",
+      "#...*b..#",
+      "#R.b..!R#",
+      "##R...R##",
+      "####+####"
+    ],
+    "cast": {
+      "1": {"kind": "slime", "pastime": "sleeping"},
+      "2": {"kind": "small_slime", "pastime": "sleeping"}
+    }
+  },
+  {
+    "key": "four_bedrolls",
+    "branch": "dungeon",
+    "floors": [1, 8],
+    "rows": [
+      "#############",
+      "####.....####",
+      "##..1..s..m##",
+      "#..b.F...b..#",
+      "#....2..$..##",
+      "##.......x.##",
+      "###..!..x..##",
+      "######..x####",
+      "#######+#####"
+    ],
+    "cast": {
+      "1": {"kind": "rat", "pastime": "working", "look": "n", "ground": "b"},
+      "2": {"kind": "rat", "pastime": "working", "look": "n", "ground": "b"}
+    }
+  },
+  {
+    "key": "the_armoury",
+    "branch": "dungeon",
+    "floors": [11, 14],
+    "rows": [
+      "#############",
+      "#W*W.W$W.W$W#",
+      "#...........#",
+      "#.1...1...1.#",
+      "#...........#",
+      "#W.W.o.o.W.W#",
+      "######+######"
+    ],
+    "cast": {
+      "1": {"kind": "bone_knight", "pastime": "guarding"}
+    }
+  },
+  {
+    "key": "the_tea_party",
+    "branch": "dungeon",
+    "floors": [11, 14],
+    "rows": [
+      "###########",
+      "###.o.o.###",
+      "##.cttc..##",
+      "#..b.1.b..#",
+      "#D.......B#",
+      "##.*...!.##",
+      "###.....###",
+      "#####+#####"
+    ],
+    "cast": {
+      "1": {"kind": "ogre", "pastime": "sleeping"}
+    }
+  },
+  {
+    "key": "the_trolls_larder",
+    "branch": "dungeon",
+    "floors": [8, 14],
+    "rows": [
+      "#############",
+      "###RR..b.####",
+      "##R..b...$###",
+      "#..b..1...b.#",
+      "#.b......b..#",
+      "##...*..K..##",
+      "###.b..!..###",
+      "#####...#####",
+      "######+######"
+    ],
+    "cast": {
+      "1": {"kind": "troll", "pastime": "sleeping"}
+    }
+  },
+  {
+    "key": "the_hunter_is_out",
+    "branch": "dungeon",
+    "floors": [5, 14],
+    "rows": [
+      "##############",
+      "#W.b.b.W######",
+      "#......###...#",
+      "#..F...W#.B..#",
+      "#.1..1.......#",
+      "#....1.##..$K#",
+      "#.!....##.*.K#",
+      "#......#######",
+      "####+#########"
+    ],
+    "cast": {
+      "1": {"kind": "dog", "pastime": "sleeping"}
+    }
+  },
+  {
+    "key": "the_barricade",
+    "branch": "dungeon",
+    "floors": [6, 13],
+    "rows": [
+      "###############",
+      "#B.b.B#R..b..K#",
+      "#..x..#..2..3.#",
+      "#.1......x....#",
+      "#$....#...b.!.#",
+      "#K..!.#.......#",
+      "#######KKK.KKK#",
+      "#######..4....#",
+      "###########+###"
+    ],
+    "cast": {
+      "1": {"kind": "goblin", "pastime": "working", "look": "n"},
+      "2": {"kind": "goblin", "pastime": "working", "look": "n"},
+      "3": {"kind": "goblin_archer", "pastime": "working", "look": "n"},
+      "4": {"kind": "goblin_shieldbearer", "pastime": "guarding"}
+    }
+  },
+  {
+    "key": "bomb_school",
+    "branch": "dungeon",
+    "floors": [4, 12],
+    "rows": [
+      "#############",
+      "#K.E..1..E.K#",
+      "#.....2.....#",
+      "#...........#",
+      "#.c3.cE.c3.c#",
+      "#...........#",
+      "#.c..E..c3.E#",
+      "#R.!..4..!.R#",
+      "######+######"
+    ],
+    "cast": {
+      "1": {"kind": "goblin_bomber", "pastime": "arguing"},
+      "2": {"kind": "goblin", "pastime": "arguing"},
+      "3": {"kind": "goblin", "pastime": "working", "look": "n"},
+      "4": {"kind": "goblin", "pastime": "sleeping"}
+    },
+    "lines": [
+      "Light it. Count to five. Throw.",
+      "What comes after three?",
+      "Snik asked that.",
+      "Where is Snik?"
+    ]
+  },
+  {
+    "key": "geralds_funeral",
+    "branch": "dungeon",
+    "floors": [3, 7],
+    "rows": [
+      "#############",
+      "#K...ogo...K#",
+      "#....r!r....#",
+      "#.....12....#",
+      "#.3.3.v.3.3.#",
+      "#.....v.....#",
+      "#..3..v.....#",
+      "#...........#",
+      "######+######"
+    ],
+    "cast": {
+      "1": {"kind": "goblin", "pastime": "arguing"},
+      "2": {"kind": "goblin", "pastime": "arguing"},
+      "3": {"kind": "goblin", "pastime": "working", "look": "n"}
+    },
+    "lines": [
+      "He was a good rat.",
+      "You ate him.",
+      "We all ate him.",
+      "He was a good rat."
+    ]
+  },
+  {
+    "key": "the_cell_block",
+    "branch": "dungeon",
+    "floors": [5, 14],
+    "rows": [
+      "#################",
+      "#b.b#...#3..#E.E#",
+      "#.b.#.3.#..3#...#",
+      "#J.J#JJ.#J.J#J.J#",
+      "#...............#",
+      "+..1.........2.K#",
+      "#...............#",
+      "#J.J#J.J#J.J#J.J#",
+      "#.$.#4.4#b..#...#",
+      "#.b.#.4.#..!#x.s#",
+      "#################"
+    ],
+    "cast": {
+      "1": {"kind": "skeleton", "pastime": "patrolling"},
+      "2": {"kind": "skeleton", "pastime": "patrolling"},
+      "3": {"kind": "small_slime", "pastime": "sleeping"},
+      "4": {"kind": "rat", "pastime": "sleeping"}
+    }
+  },
+  {
+    "key": "the_library",
+    "branch": "dungeon",
+    "floors": [5, 14],
+    "rows": [
+      "###################",
+      "#DDD.DDDDD.DDDDDDD#",
+      "#.................#",
+      "#.DDD.DDDD.DDDD.D.#",
+      "#........2........#",
+      "#D.DDDD.DDD.DDDDD.#",
+      "#......1..........#",
+      "#.DDD.DDDD.DDDD.D.#",
+      "#...2.........2...#",
+      "#D.DDDD.DDD.DDDDD.#",
+      "#!......tc.......*#",
+      "#.o..b..........!.#",
+      "#########+#########"
+    ],
+    "cast": {
+      "1": {"kind": "bog_witch", "pastime": "patrolling"},
+      "2": {"kind": "cave_bat", "pastime": "sleeping"}
+    }
+  },
+  {
+    "key": "two_camps",
+    "branch": "dungeon",
+    "floors": [7, 14],
+    "rows": [
+      "###################",
+      "#F..K....x....R..F#",
+      "#......2.x.3......#",
+      "#..2.....x.....3..#",
+      "#....2..14....3...#",
+      "#........*........#",
+      "#..s.....x.....s..#",
+      "#.s......x...3..s.#",
+      "#!.......x.......!#",
+      "#########+#########"
+    ],
+    "cast": {
+      "1": {"kind": "orc", "pastime": "arguing"},
+      "4": {"kind": "goblin", "pastime": "arguing", "ground": "x"},
+      "2": {"kind": "orc", "pastime": "guarding"},
+      "3": {"kind": "goblin_archer", "pastime": "guarding"}
+    },
+    "lines": [
+      "This is our side.",
+      "I'm on our side.",
+      "Your foot isn't.",
+      "It's a very small foot."
+    ]
+  },
+  {
+    "key": "the_rat_court",
+    "branch": "dungeon",
+    "floors": [4, 10],
+    "rows": [
+      "#################",
+      "#####..KcK..#####",
+      "####...$2$...####",
+      "##....1..1.....##",
+      "#...1.......1...#",
+      "#.b....1.1....b.#",
+      "#...1..b....1...#",
+      "##.....1.1.....##",
+      "###..!.....m..###",
+      "#####...1...#####",
+      "#######...#######",
+      "########+########"
+    ],
+    "cast": {
+      "1": {"kind": "rat", "pastime": "working", "look": "n"},
+      "2": {"kind": "rat", "pastime": "guarding", "leader": true}
+    }
+  },
+  {
+    "key": "fight_night",
+    "branch": "dungeon",
+    "floors": [8, 14],
+    "rows": [
+      "#################",
+      "####.3..3..3.####",
+      "###...........###",
+      "##..JJJJ.JJJJ..##",
+      "#3..J.......J..4#",
+      "#...J..x....J...#",
+      "#.....x12.......#",
+      "#3..J...x...J..3#",
+      "#...J.......J...#",
+      "##..JJJJ.JJJJ..##",
+      "###.....*.....###",
+      "####.4.....3.####",
+      "########+########"
+    ],
+    "cast": {
+      "1": {"kind": "orc", "pastime": "arguing"},
+      "2": {"kind": "orc", "pastime": "arguing"},
+      "3": {"kind": "goblin", "pastime": "working", "look": "centre"},
+      "4": {"kind": "goblin_archer", "pastime": "working", "look": "centre"}
+    },
+    "lines": [
+      "You lost a tooth.",
+      "You swallowed it.",
+      "The rules allow that.",
+      "There are rules?"
+    ]
+  },
+  {
+    "key": "the_wedding",
+    "branch": "dungeon",
+    "floors": [9, 14],
+    "rows": [
+      "#################",
+      "#.r.i..iAi..i.r.#",
+      "#.......1.......#",
+      "#......r23......#",
+      "#.......v.......#",
+      "#.hhh...v...hhh.#",
+      "#..4.4..v..5.4..#",
+      "#.hhh...v...hhh.#",
+      "#..5....v....4..#",
+      "#.hhh...v...hhh.#",
+      "#.......v.......#",
+      "#$!....6v6....!$#",
+      "########+########"
+    ],
+    "cast": {
+      "1": {"kind": "goblin_shaman", "pastime": "arguing"},
+      "2": {"kind": "orc", "pastime": "arguing"},
+      "3": {"kind": "goblin", "pastime": "working", "look": "n", "ground": "r"},
+      "4": {"kind": "goblin", "pastime": "working", "look": "n"},
+      "5": {"kind": "goblin_archer", "pastime": "working", "look": "n"},
+      "6": {"kind": "orc", "pastime": "guarding"}
+    },
+    "lines": [
+      "Do you take this goblin?",
+      "Which one?",
+      "The one holding your axe.",
+      "...I do."
+    ]
+  },
+  {
+    "key": "the_warbands_feast",
+    "branch": "dungeon",
+    "floors": [10, 14],
+    "rows": [
+      "#############################",
+      "####..K.R.W.WK*KW.W.R.K..####",
+      "###...........1...........###",
+      "##..F...................F..##",
+      "#....2..3...........3..2....#",
+      "#..cTTTTTTTc.....cTTTTTTTc..#",
+      "#....3.................3....#",
+      "#............FFF............#",
+      "#....4..2....FFF....2..4....#",
+      "#..cTTTTTTTc.....cTTTTTTTc..#",
+      "#...........................#",
+      "#.s.s........5.5........s.s.#",
+      "##.s......2.......2......s.##",
+      "###..R.R.............R.R..###",
+      "####!.$K.............K$.!####",
+      "############.....############",
+      "##############+##############"
+    ],
+    "cast": {
+      "1": {"kind": "orc_drummer", "pastime": "guarding"},
+      "2": {"kind": "orc", "pastime": "working", "look": "centre"},
+      "3": {"kind": "goblin", "pastime": "working", "look": "centre"},
+      "4": {"kind": "goblin_archer", "pastime": "working", "look": "centre"},
+      "5": {"kind": "goblin_shaman", "pastime": "guarding"}
+    },
+    "weight": 0.5
+  },
+  {
+    "key": "the_small_bed",
+    "branch": "crypts",
+    "floors": [4, 9],
+    "rows": [
+      "#####",
+      "#kCo#",
+      "#r.r#",
+      "#..!#",
+      "##+##"
+    ]
+  },
+  {
+    "key": "the_spare",
+    "branch": "crypts",
+    "floors": [1, 9],
+    "rows": [
+      "#####",
+      "#oCo#",
+      "#...#",
+      "#K..#",
+      "##+##"
+    ],
+    "coffin_items": 1
+  },
+  {
+    "key": "good_dog",
+    "branch": "crypts",
+    "floors": [4, 9],
+    "rows": [
+      "#####",
+      "#rgr#",
+      "#.1.#",
+      "#$.o#",
+      "##+##"
+    ],
+    "cast": {
+      "1": {"kind": "undead_wolf", "pastime": "sleeping"}
+    }
+  },
+  {
+    "key": "the_servants",
+    "branch": "crypts",
+    "floors": [1, 9],
+    "rows": [
+      "#####",
+      "##!##",
+      "##1##",
+      "##1##",
+      "##1##",
+      "##1##",
+      "##1##",
+      "##+##"
+    ],
+    "cast": {
+      "1": {"kind": "skeleton", "pastime": "guarding"}
+    }
+  },
+  {
+    "key": "the_vigil",
+    "branch": "crypts",
+    "floors": [4, 9],
+    "rows": [
+      "#######",
+      "##ooo##",
+      "#o.*.o#",
+      "#o.1.o#",
+      "#o...o#",
+      "##o.o##",
+      "###+###"
+    ],
+    "cast": {
+      "1": {"kind": "frost_wraith", "pastime": "guarding"}
+    }
+  },
+  {
+    "key": "night_shift",
+    "branch": "crypts",
+    "floors": [1, 9],
+    "rows": [
+      "########",
+      "#gO.gOL#",
+      "#.1..1$#",
+      "#.bK..$#",
+      "#...!K.#",
+      "####+###"
+    ],
+    "cast": {
+      "1": {"kind": "grave_robber", "pastime": "working", "look": "n"}
+    }
+  },
+  {
+    "key": "the_ninth_grave",
+    "branch": "crypts",
+    "floors": [1, 6],
+    "rows": [
+      "###########",
+      "#g.g.g.g.g#",
+      "#r.r.r.r.r#",
+      "#.........#",
+      "#g.g.g...O#",
+      "#r.r.r.!bL#",
+      "#.........#",
+      "#####+#####"
+    ]
+  },
+  {
+    "key": "the_guest_of_honour",
+    "branch": "crypts",
+    "floors": [1, 9],
+    "rows": [
+      "#############",
+      "#..i..G..i..#",
+      "#..r..$..r..#",
+      "#...........#",
+      "#.HHhH.HHHH.#",
+      "#.HhHH.HHhH.#",
+      "#.hHHH.HHHh.#",
+      "#.HHhh.hHHH.#",
+      "#...........#",
+      "######+######"
+    ]
+  },
+  {
+    "key": "the_partners_camp",
+    "branch": "crypts",
+    "floors": [1, 9],
+    "rows": [
+      "#############",
+      "###K...K#####",
+      "##.1.C..K.###",
+      "#..C.L..1..K#",
+      "#.$..C.....##",
+      "##..1...$.###",
+      "##!..K.1..###",
+      "####....#####",
+      "#####+#######"
+    ],
+    "cast": {
+      "1": {"kind": "grave_robber", "pastime": "working", "look": "centre"}
+    }
+  },
+  {
+    "key": "the_royal_treasury",
+    "branch": "crypts",
+    "floors": [7, 9],
+    "rows": [
+      "#############",
+      "####*i.i*####",
+      "####.....####",
+      "####..1..####",
+      "#.o.......o.#",
+      "#...S...S...#",
+      "#.1.......1.#",
+      "#...S...S...#",
+      "####.....####",
+      "####$...$####",
+      "######+######"
+    ],
+    "cast": {
+      "1": {"kind": "crypt_guardian", "pastime": "guarding"}
+    }
+  },
+  {
+    "key": "the_sculptor",
+    "branch": "crypts",
+    "floors": [4, 9],
+    "rows": [
+      "#################",
+      "#U..U..U..U..U..#",
+      "#...............#",
+      "#..r.........r..#",
+      "#.......b1......#",
+      "#.L...........*.#",
+      "######.....######",
+      "######K...K######",
+      "######!...t######",
+      "########+########"
+    ],
+    "cast": {
+      "1": {"kind": "frost_wraith", "pastime": "guarding"}
+    }
+  },
+  {
+    "key": "the_wrong_way_round",
+    "branch": "crypts",
+    "floors": [7, 9],
+    "rows": [
+      "###############",
+      "#####.....#####",
+      "###..i...i..###",
+      "##.....1.....##",
+      "##...........##",
+      "#...2.rrr.2...#",
+      "#.....rXr.....#",
+      "#...2.rrr.2...#",
+      "##...........##",
+      "##..3..1..3..##",
+      "###..i...i..###",
+      "#####.*!*.#####",
+      "#######+#######"
+    ],
+    "cast": {
+      "1": {"kind": "bone_knight", "pastime": "working", "look": "centre"},
+      "2": {"kind": "skeleton_archer", "pastime": "working", "look": "centre"},
+      "3": {"kind": "skeleton", "pastime": "working", "look": "centre"}
+    }
+  },
+  {
+    "key": "overbooked",
+    "branch": "crypts",
+    "floors": [2, 9],
+    "rows": [
+      "#################",
+      "#C.C.C.C.C.C.C.C#",
+      "#...............#",
+      "#C.G.C.C.C.C.G.C#",
+      "#...............#",
+      "#C.C.C.G.C.C.C.C#",
+      "#...............#",
+      "#C.C.C.C.C.G.C.C#",
+      "#..........b....#",
+      "########+########"
+    ],
+    "coffin_items": 3
+  },
+  {
+    "key": "choir_practice",
+    "branch": "crypts",
+    "floors": [4, 6],
+    "rows": [
+      "#####################",
+      "##U..o.i.iAi.i.o..U##",
+      "##........1........##",
+      "#...................#",
+      "#.o...............o.#",
+      "#.HHHHHHH...HHHHHHH.#",
+      "#...2...2...2...2...#",
+      "#.HHhHHHH...HHHHhHH.#",
+      "#..2...2.....2...2..#",
+      "#.HHHHhHH...HHhHHHH.#",
+      "#...................#",
+      "##S....*.....*....S##",
+      "##########+##########"
+    ],
+    "cast": {
+      "1": {"kind": "bone_priest", "pastime": "working", "look": "n"},
+      "2": {"kind": "skeleton", "pastime": "working", "look": "n"}
+    }
+  },
+  {
+    "key": "the_procession",
+    "branch": "crypts",
+    "floors": [3, 9],
+    "rows": [
+      "#################################",
+      "#o..o..o..o..o..o..o..o..o..o..o#",
+      "#.........2...2...3....3........#",
+      "+..r..r.....G.....r..1..r.....$*#",
+      "#.........2...2...3....3......!.#",
+      "#o..o..o..o..o..o..o..o..o..o..o#",
+      "#################################"
+    ],
+    "cast": {
+      "1": {"kind": "bone_priest", "pastime": "guarding"},
+      "2": {"kind": "skeleton", "pastime": "guarding"},
+      "3": {"kind": "skeleton_archer", "pastime": "guarding"}
+    }
+  },
+  {
+    "key": "the_pretender",
+    "branch": "crypts",
+    "floors": [7, 9],
+    "rows": [
+      "###############################",
+      "##########..i..Y..i..##########",
+      "#####.####.S..v1v..S.####.#####",
+      "#*.$#.###.....vvv.....###.#$.*#",
+      "#...#..#...4..vvv..4...#..#...#",
+      "#.5.#.....S...vvv...S.....#.5.#",
+      "##.##.........vvv.........##.##",
+      "#.........2...vvv...2.........#",
+      "#..S....S.....vvv.....S....S..#",
+      "#.............vvv.............#",
+      "#..3......5...vvv...5......3..#",
+      "#..S....S.....vvv.....S....S..#",
+      "#.............vvv.............#",
+      "#..3...b..2...vvv...2..b...3..#",
+      "#..S....S..b..vvv..b..S....S..#",
+      "#.....b.......vvv.......b.....#",
+      "##...........bvvvb...........##",
+      "###..b.....b..vvv..b.....b..###",
+      "#####...S....ovvvo....S...#####",
+      "############..vvv..############",
+      "###############+###############"
+    ],
+    "cast": {
+      "1": {"kind": "crypt_guardian", "pastime": "guarding", "ground": "v"},
+      "2": {"kind": "bone_knight", "pastime": "guarding"},
+      "3": {"kind": "skeleton_archer", "pastime": "guarding"},
+      "4": {"kind": "bone_priest", "pastime": "guarding"},
+      "5": {"kind": "skeleton", "pastime": "guarding"}
+    },
+    "weight": 0.5
+  }
+]
