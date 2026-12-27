@@ -1,10 +1,12 @@
 # Class progression
 
-How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar, the icons and the Warrior, the Rogue, the Berserker, the Paladin, the Monk and the Elementalist up to level 20 are built. The other classes, and everything from level 25 on, are not.**
+How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar, the icons and the Warrior, the Rogue, the Berserker, the Paladin, the Monk, the Alchemist and the Elementalist up to level 20 are built. The other classes, and everything from level 25 on, are not.**
 
 What each class can do at level 1 is in [CLASS_DESIGN.md](CLASS_DESIGN.md). This file adds what comes after, plus two new classes: the Elementalist and the Ranger.
 
 All numbers are first guesses and need testing in fights.
+
+**Luck is part of the game.** A run with bad loot may end, and that is fine. Classes don't get safe gear to make up for it. They get choices and tricks that help a clever player through a bad run.
 
 ## The problem
 
@@ -371,7 +373,7 @@ Damage is in power, like spells (Spark has 5, Firebolt 10). No class ability cos
 - **Hundred Palms:** extra effects such as fire or venom count once, not four times.
 - **Decided while building:** Empty Step works on heavy enemies and bosses too. Whoever takes the Monk's place is hit by the next blow *or* arrow, once, even if it is the attacker itself; a boss that would hit itself only misses. Spells still hit the Monk. The first of the Hundred Palms is a normal hit, the other three carry no element, venom or lightning, and Defense counts against each of them. Rolling Stone hits everyone between the enemy's old place and its new one, but not when you vault over a heavy enemy. A pressured enemy looks for allies within 5 tiles and in sight. Its kills count as the Monk's. Pressure Point itself deals no damage. Pressure Point and Stone Breaker weaken arrows and spells too. Crane Style's free move waits until you use it, but there is never more than one, and a blow stopped by a shield doesn't count. Abilities neither use it up nor become free.
 - **Tested:** a simple bot fought on the first Crypts floor for 350 actions at level 20, 12 runs for each set of choices, with good wraps (Runewoven +2). Hundred Palms with Stone Breaker ended with 26% to 38% of its health and died in 3 of 48 runs. Empty Step with Pressure Point and Crane Style ended with 33% to 36% and never died. The same with Tiger Style ended with 8% to 18% and died in 10 of 24 runs: throwing enemies about and hitting one in a row don't fit together. Crane Style ended with more health than Tiger Style in all four pairs, so watch it. Without fist damage on the wraps, a Monk at level 20 died in nearly every run.
-- **For later:** the Monk uses no weapon or body armour, so it finds far less useful loot than anyone else. Wraps and sandals need strong late versions. See [ITEM_DESIGN.md](ITEM_DESIGN.md).
+- **Loot:** the Monk uses no weapon or body armour, so it finds far less useful loot than anyone else. Kemal decided to keep that risk: a Monk without good wraps may lose the run.
 
 ## Alchemist: drink it, throw it, or distill it
 
@@ -409,6 +411,9 @@ Bombs and flasks are in power, like spells. A normal Bomb has 8 and recharges in
 - **Field Brew** comes back only on a new floor. **Midas Touch** leaves a potion once per floor, and doesn't work on bosses or Champions.
 - **Long Brew:** Haste lasts twice as long instead of three times.
 - After being turned to stone, an enemy is immune to it for 4 turns. Bosses are only slowed.
+
+- **Decided while building:** enemies in tar can still fight and shoot; each step simply takes twice as long, for bosses too. Burning tar stays sticky. Every bomb that touches the tar with its edge sets the whole pool on fire. Your own pools and clouds never hurt you. Might and Haste change the bomb itself, so they leave no cloud. Fine Distilling opens a list, and never uses up a Potion of Healing. The three potions of Field Brew are fixed for each floor, so rewinding doesn't change them. Long Brew counts for Might, Stoneskin and Haste, and drinking one of them ends the last one. Mutagen helps melee hits only, not arrows.
+- **Tested:** a simple bot with bombs, Fireball and Frost Bolt fought on the first Crypts floor for 350 actions at level 20, 12 runs for each set of choices. Without any choices it ended with 28% of its health and died 5 times. The other five sets ended with 30% to 49% and died 1 to 4 times. Mutagen, Fine Distilling, Field Brew and Long Brew together were hardly better than nothing (31%, 4 deaths), but the bot only ever distilled Healing. Without spells it died in every run, so an Alchemist in the Crypts needs spells or a good weapon.
 
 **Rejected:** a bomb with every potion in it, a homunculus (a pet), Sticky Bomb (a slower Bomb), and an ultimate with free bombs and exploding fists.
 

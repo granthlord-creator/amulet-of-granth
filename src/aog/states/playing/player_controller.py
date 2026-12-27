@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from aog.ai.auto_attack_strategy import AutoAttackStrategy
 from aog.commands.base_command import BaseCommand
+from aog.commands.make_potion_command import MakePotionCommand
 from aog.commands.move_command import MoveCommand
 from aog.commands.pick_up_command import PickUpCommand
 from aog.commands.rest_command import RestCommand
@@ -127,7 +128,9 @@ class PlayerController:
                 self.release_keys()
                 self._begin_ability(slot_id)
             else:
-                self.act(UseAbilityCommand(slot_id))
+                self.brew_options = BrewPickerPanel.recipes(self.world, self.rules, slot_id)
+                if not self.brew_options:
+                    self.act(UseAbilityCommand(slot_id))
         elif slot_id == "rewind":
             self.rewind()
         elif slot_id == "rest":
@@ -152,6 +155,10 @@ class PlayerController:
         if not 0 <= row < len(self.brew_options):
             return
         option, self.brew_options = self.brew_options[row], ()
+        if option.ability != BOMB_KEY:
+            if not self.act(MakePotionCommand(option.ability, option.icon)):
+                self.flash("Your bag is full", GREY)
+            return
         label = f"Bomb with {option.name}" if option.bag_index is not None else option.name
         self.aim.begin_ability(BOMB_KEY, option.bag_index, label)
 

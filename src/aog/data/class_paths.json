@@ -437,6 +437,93 @@
       ]
     }
   ],
+  "alchemist": [
+    {
+      "level": 5,
+      "options": [
+        {
+          "key": "tar_flask",
+          "name": "Tar Flask",
+          "ability": true,
+          "desc": "Sticky tar on a 3x3 area for 5 turns. Steps in it take twice as long, and your next bomb sets it on fire."
+        },
+        {
+          "key": "mutagen",
+          "name": "Mutagen",
+          "ability": true,
+          "desc": "For 8 turns, each point of Intelligence gives you 5% more melee damage. Also a shield worth 20% of your health."
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "options": [
+        {
+          "key": "strong_mixture",
+          "name": "Strong Mixture",
+          "upgrades": [
+            "bomb"
+          ],
+          "mods": {
+            "strong_mixture": 1
+          },
+          "desc": "A potion in your bombs lasts for 5 bombs instead of 3."
+        },
+        {
+          "key": "fine_distilling",
+          "name": "Fine Distilling",
+          "upgrades": [
+            "distill"
+          ],
+          "mods": {
+            "fine_distilling": 1
+          },
+          "desc": "Distill can make any potion you have already drunk, except Fortitude."
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "options": [
+        {
+          "key": "acid_flask",
+          "name": "Acid Flask",
+          "ability": true,
+          "desc": "A 3x3 pool of acid for 4 turns. It burns enemies and halves their Defense."
+        },
+        {
+          "key": "field_brew",
+          "name": "Field Brew",
+          "ability": true,
+          "desc": "Brew one of three random potions."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "options": [
+        {
+          "key": "toxic_clouds",
+          "name": "Toxic Clouds",
+          "upgrades": [
+            "bomb"
+          ],
+          "mods": {
+            "toxic_clouds": 1
+          },
+          "desc": "Bombs with Poison, Sloth, Stoneskin or Purity in them leave a cloud of it for 3 turns."
+        },
+        {
+          "key": "long_brew",
+          "name": "Long Brew",
+          "mods": {
+            "long_brew": 1
+          },
+          "desc": "Might and Stoneskin last three times as long when you drink them, and Haste twice. Only one works at a time."
+        }
+      ]
+    }
+  ],
   "elementalist": [
     {
       "level": 1,

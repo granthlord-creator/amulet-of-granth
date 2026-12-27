@@ -21,6 +21,7 @@ from aog.ecs.base_system import BaseSystem
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.item_used_event import ItemUsedEvent
+from aog.systems.crafts.potion_memory import PotionMemory
 from aog.systems.item_effects.item_effect_registry import ItemEffectRegistry
 from aog.systems.item_stacks import ItemStacks
 from aog.systems.traits.consumable_rules import ConsumableRules
@@ -85,5 +86,6 @@ class ItemUseSystem(BaseSystem):
             self._effects.get(effect_key).apply(world, player, target, events)
         if drinking:
             self._potions.after(player, events)
+            PotionMemory.taste(player, key)
         self._rules.after_use(world, player, key)
         return True

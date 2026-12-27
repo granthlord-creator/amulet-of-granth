@@ -2184,6 +2184,58 @@
    ".R..R..R...",
    "R..R..R...."
   ],
+  "strong_mixture": [
+   "...www.....",
+   "...W.W.....",
+   "..WRRRW....",
+   ".WRRRRRW...",
+   ".WRWRRRW...",
+   ".WRRRRRW...",
+   "..WWWWW....",
+   "......s..s.",
+   ".s..s.s..s.",
+   "sssssssssss",
+   "sssssssssss"
+  ],
+  "fine_distilling": [
+   ".....Y.....",
+   "....YYY....",
+   "..YYYYYYY..",
+   "....YYY....",
+   ".....Y.....",
+   "...........",
+   "..WW...WW..",
+   ".WCCW.WPPW.",
+   "WCCCCWPPPPW",
+   "WCCCCWPPPPW",
+   ".WWWW.WWWW."
+  ],
+  "toxic_clouds": [
+   "...GGG.....",
+   "..GgGGGGG..",
+   ".GGGGGGgGG.",
+   "GGgGGGGGGGG",
+   ".GGGGGgGGG.",
+   "...GG.GG...",
+   "...........",
+   "....sss....",
+   "...sWsss...",
+   "...sssss...",
+   "....sss...."
+  ],
+  "long_brew": [
+   "YYYYYYY....",
+   ".Y...Y.www.",
+   ".YRRRY.W.W.",
+   "..YRY..W.W.",
+   "...Y..WRRRW",
+   "..YRY.WRRRW",
+   ".Y.R.YWRRRW",
+   ".YRRRYWRWRW",
+   "YYYYYYYWWW.",
+   "...........",
+   "..........."
+  ],
   "red_mist": [
    "YYYYYYYYYYY",
    ".RRRRRRRRR.",

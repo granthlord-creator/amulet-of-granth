@@ -24,7 +24,8 @@ from aog.events.bomb_exploded_event import BombExplodedEvent
 from aog.systems.abilities.base_targeted_ability import BaseTargetedAbility
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.brew_rules import BrewRules
-from aog.systems.crafts.constants import BOMB_POWER, BOMB_RANGE, BREWS
+from aog.systems.crafts.constants import BOMB_POWER, BOMB_RANGE
+from aog.systems.crafts.flask_rules import FlaskRules
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
 from aog.world.blast_area import BlastArea
@@ -53,11 +54,13 @@ class BombAbility(BaseTargetedAbility):
         combat: CombatSystem,
         stats: StatsSystem,
         brews: BrewRules,
+        flasks: FlaskRules,
     ) -> None:
         self._content = content
         self._combat = combat
         self._stats = stats
         self._brews = brews
+        self._flasks = flasks
 
     def charges(self, player: Entity) -> int | None:
         return player.craft.brew_bombs or None if player.craft is not None else None
@@ -66,7 +69,7 @@ class BombAbility(BaseTargetedAbility):
         brew = self._brews.loaded(player)
         if not brew:
             return ""
-        return f"{self._content.item(brew).name} inside: {BREWS[brew]}."
+        return f"{self._content.item(brew).name} inside: {self._brews.describe(player, brew)}."
 
     @staticmethod
     def _blast(world: World, tile: Point) -> tuple[Point, ...]:
@@ -100,5 +103,8 @@ class BombAbility(BaseTargetedAbility):
         for monster in sorted(caught, key=lambda m: m.eid):
             if monster.alive:
                 self._combat.spell_hit(world, player, monster, damage, events)
-                self._brews.splash(player, monster, brew, events)
+                self._brews.splash(monster, brew, self._brews.poison_power(player), events)
+        self._flasks.ignite(world, player, area, events)
+        if self._brews.leaves_cloud(player, brew):
+            self._flasks.cloud(world, player, tile, area, brew, self._brews, events)
         return 0 if brew == FREE_THROW else self._stats.attack_time(player)

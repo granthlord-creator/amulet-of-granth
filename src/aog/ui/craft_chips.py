@@ -16,15 +16,16 @@ Description:
 from __future__ import annotations
 
 from aog.systems.constants import HOLY_GROUND_GUARD_PCT
-from aog.systems.crafts.constants import BREWS, FURY_CAP, HOLY_COLOR
+from aog.systems.crafts.constants import FURY_CAP, HOLY_COLOR, MUTAGEN
 from aog.systems.crafts.fury import FuryRules
 from aog.systems.crafts.holy_ground_rules import LASTING, HolyGroundRules
 from aog.systems.crafts.holy_retribution import HolyRetribution
+from aog.systems.crafts.mutagen_rules import MutagenRules
 from aog.systems.crafts.tiger_style import TigerStyle
 from aog.systems.traits.guard_rules import GuardRules
 from aog.ui.hud_state import HudState
 from aog.ui.status_chip import StatusChip
-from aog.ui.theme.constants import BRASS_LIGHT
+from aog.ui.theme.constants import BRASS_LIGHT, TIME
 
 FURY_COLOR = (255, 120, 80)
 
@@ -49,6 +50,11 @@ class CraftChips:
         if tiger:
             about = "Your next hit on the same enemy deals this much more damage."
             chips.append(StatusChip("sword", f"Tiger Style: +{tiger}%", 0, FURY_COLOR, about))
+        mutated = MutagenRules.pct(player, hud.rules.stats.derive(player))
+        if mutated:
+            about = "Your Intelligence makes your melee hits this much harder."
+            label = f"Mutagen: +{mutated}% melee"
+            chips.append(StatusChip("sword", label, player.status.buffs[MUTAGEN], TIME, about))
         if craft.aegis_up:
             power = HolyRetribution.power(craft.aegis_taken, hud.rules.stats.max_hp(player))
             label = f"Holy Retribution: {power}"
@@ -58,7 +64,7 @@ class CraftChips:
         if brew:
             name = hud.rules.content.item(brew).name.removeprefix("Potion of ")
             label = f"{name} in {craft.brew_bombs} bomb{'s' if craft.brew_bombs > 1 else ''}"
-            about = f"{BREWS[brew].capitalize()}."
+            about = f"{hud.rules.brews.describe(player, brew).capitalize()}."
             chips.append(StatusChip("flask", label, 0, BRASS_LIGHT, about))
         return chips
 

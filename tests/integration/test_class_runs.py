@@ -40,9 +40,11 @@ HEAL = ("lay_on_hands", "faithful_shield", "shield_of_faith", "sanctuary")
 HOLY = ("holy_ground", "aegis", "lay_on_hands", "chains_of_light", "shield_of_faith")
 SHOVE = ("empty_step", "rolling_stone", "pressure_point", "crane_style")
 FISTS = ("hundred_palms", "still_water", "stone_breaker", "tiger_style")
+BOMBER = ("tar_flask", "strong_mixture", "acid_flask", "toxic_clouds")
+BRUTE = ("mutagen", "fine_distilling", "field_brew", "long_brew")
 SELF = ("rampage", "blood_call", "shrug_off")
 UNAIMED = (*SELF, "brace", "switch", "cleave", "poisoned_blade", "elemental_burst")
-UNAIMED += ("absorb", "flowing_water", *HOLY)
+UNAIMED += ("absorb", "flowing_water", "mutagen", "distill", "field_brew", *HOLY)
 FIRST = ("weapon_throw", "rhythm", "execute", "zwerchhau")
 SECOND = ("lunge", "sunder", "disarm", "follow_up")
 SWORD, SPARE = "rusty_sword", "rusty_greatsword"
@@ -121,6 +123,8 @@ class ClassBot:
         ("paladin", HEAL),
         ("monk", SHOVE),
         ("monk", FISTS),
+        ("alchemist", BOMBER),
+        ("alchemist", BRUTE),
         ("elementalist", WALLS),
         ("elementalist", CRYSTAL),
     ],

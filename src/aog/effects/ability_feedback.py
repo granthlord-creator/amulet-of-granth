@@ -63,6 +63,10 @@ POSES = {
     **dict.fromkeys((BOLT, BURST, WALL, ABSORB, PRIME, CONDUIT), HeroPose.CAST),
     "smoke_bomb": HeroPose.THROW,
     "caltrops": HeroPose.THROW,
+    "tar_flask": HeroPose.THROW,
+    "acid_flask": HeroPose.THROW,
+    "field_brew": HeroPose.CAST,
+    "mutagen": HeroPose.CAST,
 }
 # What flies in an arc, and how high compared with a bomb.
 LOBBED = {BOMB: 1.0, WEAPON_THROW: 0.25}

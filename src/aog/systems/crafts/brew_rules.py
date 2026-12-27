@@ -21,6 +21,7 @@ from aog.core.item_key import ItemKey
 from aog.ecs.entity import Entity
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.afflictions.affliction_system import AfflictionSystem
+from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.crafts.constants import (
     BREW_BOMBS,
@@ -29,6 +30,11 @@ from aog.systems.crafts.constants import (
     BREW_POISON_TURNS,
     BREW_TURNS,
     BREWS,
+    CLOUDS,
+    STONE_BOSS_TURNS,
+    STONE_PROOF,
+    STONE_PROOF_TURNS,
+    STRONG_BREW_BOMBS,
 )
 from aog.systems.crafts.stun_rules import StunRules
 from aog.systems.stats_system import StatsSystem
@@ -48,7 +54,22 @@ class BrewRules:
     def pour(self, player: Entity, key: str) -> None:
         """Load the next bombs with a potion; an older mix is lost."""
         assert player.craft is not None
-        player.craft.brew, player.craft.brew_bombs = key, BREW_BOMBS
+        player.craft.brew, player.craft.brew_bombs = key, self.bombs(player)
+
+    def bombs(self, player: Entity) -> int:
+        """How many bombs one potion changes."""
+        strong = self._stats.modifiers.of(player).has(mk.STRONG_MIXTURE)
+        return STRONG_BREW_BOMBS if strong else BREW_BOMBS
+
+    def leaves_cloud(self, player: Entity, brew: str) -> bool:
+        return brew in CLOUDS and self._stats.modifiers.of(player).has(mk.TOXIC_CLOUDS)
+
+    def describe(self, player: Entity, brew: str) -> str:
+        """What a potion does in this hero's bombs."""
+        return BREWS[brew] + (", and leaves a cloud" if self.leaves_cloud(player, brew) else "")
+
+    def poison_power(self, player: Entity) -> int:
+        return self._stats.ability_damage(player, BREW_POISON)
 
     @staticmethod
     def loaded(player: Entity) -> str:
@@ -69,22 +90,29 @@ class BrewRules:
         return damage * BREW_MIGHT_PCT // 100 if brew == "potion_might" else damage
 
     def splash(
-        self, player: Entity, target: Entity, brew: str, events: list[BaseEvent]
+        self, target: Entity, brew: str, poison: int, events: list[BaseEvent]
     ) -> None:
-        """Let the potion work on an enemy that survived the blast."""
+        """Let the potion work on an enemy; a second dose only renews the first one."""
         if not brew or not target.alive:
             return
         if brew == "potion_poison":
-            power = self._stats.ability_damage(player, BREW_POISON)
-            self._afflictions.apply_dot(target, "venom", power, BREW_POISON_TURNS, events)
+            self._afflictions.apply_dot(target, "venom", poison, BREW_POISON_TURNS, events)
         elif brew == "potion_sloth":
             self._afflictions.apply_condition(target, "slowed", BREW_TURNS, events)
         elif brew == "potion_stoneskin":
-            StunRules.stun(self._stats, target, 1, events, "petrified")
+            self._petrify(target, events)
         elif brew == "potion_purity":
             turns = ChampionRules.control(target, BREW_TURNS)
             target.status.buffs["melted"] = turns
             events.append(StatusAppliedEvent(target.eid, "melted", turns))
+
+    def _petrify(self, target: Entity, events: list[BaseEvent]) -> None:
+        """Stone holds an enemy for a turn, but not again right afterwards; it slows a boss."""
+        if BossRules.is_boss(target):
+            self._afflictions.apply_condition(target, "slowed", STONE_BOSS_TURNS, events)
+        elif STONE_PROOF not in target.status.buffs:
+            target.status.buffs[STONE_PROOF] = STONE_PROOF_TURNS
+            StunRules.stun(self._stats, target, 1, events, "petrified")
 
     def bonus(self, player: Entity) -> int:
         return self._stats.modifiers.of(player).get(mk.BOMB_BONUS)

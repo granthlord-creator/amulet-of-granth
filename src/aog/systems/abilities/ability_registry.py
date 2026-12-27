@@ -22,6 +22,7 @@ from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.abilities.absorb_ability import AbsorbAbility
+from aog.systems.abilities.acid_flask_ability import AcidFlaskAbility
 from aog.systems.abilities.aegis_ability import AegisAbility
 from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.abilities.base_targeted_ability import BaseTargetedAbility
@@ -43,6 +44,7 @@ from aog.systems.abilities.elemental_burst_ability import ElementalBurstAbility
 from aog.systems.abilities.elemental_wall_ability import ElementalWallAbility
 from aog.systems.abilities.empty_step_ability import EmptyStepAbility
 from aog.systems.abilities.execute_ability import ExecuteAbility
+from aog.systems.abilities.field_brew_ability import FieldBrewAbility
 from aog.systems.abilities.holy_ground_ability import HolyGroundAbility
 from aog.systems.abilities.hundred_palms_ability import HundredPalmsAbility
 from aog.systems.abilities.judgement_ability import JudgementAbility
@@ -50,6 +52,7 @@ from aog.systems.abilities.kunai_ability import KunaiAbility
 from aog.systems.abilities.lay_on_hands_ability import LayOnHandsAbility
 from aog.systems.abilities.leap_ability import LeapAbility
 from aog.systems.abilities.lunge_ability import LungeAbility
+from aog.systems.abilities.mutagen_ability import MutagenAbility
 from aog.systems.abilities.pressure_point_ability import PressurePointAbility
 from aog.systems.abilities.prime_ability import PrimeAbility
 from aog.systems.abilities.rend_ability import RendAbility
@@ -63,6 +66,7 @@ from aog.systems.abilities.skullsplitter_ability import SkullsplitterAbility
 from aog.systems.abilities.smoke_bomb_ability import SmokeBombAbility
 from aog.systems.abilities.stone_breaker_ability import StoneBreakerAbility
 from aog.systems.abilities.switch_ability import SwitchAbility
+from aog.systems.abilities.tar_flask_ability import TarFlaskAbility
 from aog.systems.abilities.throw_ability import ThrowAbility
 from aog.systems.abilities.weapon_throw_ability import WeaponThrowAbility
 from aog.systems.afflictions.affliction_system import AfflictionSystem
@@ -70,6 +74,7 @@ from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.ability_pace import AbilityPace
 from aog.systems.crafts.blood_debt import BloodDebt
 from aog.systems.crafts.brew_rules import BrewRules
+from aog.systems.crafts.flask_rules import FlaskRules
 from aog.systems.crafts.thrown_weapons import ThrownWeapons
 from aog.systems.crafts.weapon_drills import WeaponDrills
 from aog.systems.crafts.weapon_sets import WeaponSets
@@ -103,7 +108,7 @@ class AbilityRegistry:
         afflictions: AfflictionSystem,
     ) -> None:
         self._stats = stats
-        drills = WeaponDrills(stats)
+        drills, flasks = WeaponDrills(stats), FlaskRules(stats, zones)
         abilities: list[BaseAbility] = [
             CleaveAbility(content, combat, stats, drills),
             ShieldBashAbility(combat, stats, drills),
@@ -134,8 +139,12 @@ class AbilityRegistry:
             HundredPalmsAbility(combat, stats),
             PressurePointAbility(stats),
             StoneBreakerAbility(combat, stats),
-            BombAbility(content, combat, stats, brews),
+            BombAbility(content, combat, stats, brews, flasks),
             DistillAbility(content, stats),
+            TarFlaskAbility(stats, flasks),
+            MutagenAbility(stats),
+            AcidFlaskAbility(stats, flasks),
+            FieldBrewAbility(content, stats),
             BloodCurseAbility(stats),
             BloodHarvestAbility(combat, stats),
             ElementalBoltAbility(stats, projectiles),

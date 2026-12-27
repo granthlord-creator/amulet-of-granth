@@ -17,7 +17,6 @@ from __future__ import annotations
 
 from aog.core.item_key import ItemKey
 from aog.ecs.entity import Entity
-from aog.systems.crafts.constants import BREW_BOMBS, BREWS
 from aog.systems.game_rules import GameRules
 from aog.ui.theme.constants import SAND, TIME
 from aog.ui.tooltip import Line
@@ -26,10 +25,12 @@ from aog.ui.tooltip import Line
 class PourHint:
     @staticmethod
     def add(rules: GameRules, player: Entity, key: str, lines: list[Line]) -> list[Line]:
-        if not rules.brews.can_pour(player, key):
+        brews = rules.brews
+        if not brews.can_pour(player, key):
             return lines
+        does = brews.describe(player, ItemKey.base_of(key))
         return [
             *lines[:-1],
-            (f"In your next {BREW_BOMBS} bombs: {BREWS[ItemKey.base_of(key)]}.", SAND),
+            (f"In your next {brews.bombs(player)} bombs: {does}.", SAND),
             ("Click to drink it or pour it into bombs.", TIME),
         ]

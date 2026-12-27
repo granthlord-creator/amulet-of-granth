@@ -406,7 +406,7 @@ Each level gives +2 max health and one point. You choose where it goes: Strength
 | 35 | 34,476 |
 | 40 | 49,018 |
 
-At levels 5, 10, 15 and 20 a Warrior, Rogue, Berserker, Paladin, Monk or Elementalist also picks one of two talents, listed under [Classes and abilities](#13-classes-and-abilities). The game waits until you choose. Other classes have no talents yet.
+At levels 5, 10, 15 and 20 a Warrior, Rogue, Berserker, Paladin, Monk, Alchemist or Elementalist also picks one of two talents, listed under [Classes and abilities](#13-classes-and-abilities). The game waits until you choose. Other classes have no talents yet.
 
 ### Perks
 
@@ -705,6 +705,13 @@ Drinks brews, throws them or distills them.
 - **Abilities:** Bomb, Distill
 - **Starts with:** Rusty Dagger, Ragged Robe, Potion of Healing, Potion of Poison, Potion of Might
 
+| Level | Choose one |
+|---|---|
+| 5 | **Tar Flask** or **Mutagen** |
+| 10 | **Strong Mixture:** a potion in your bombs lasts for 5 bombs instead of 3. **Fine Distilling:** Distill can make any potion you have already drunk, except Fortitude |
+| 15 | **Acid Flask** or **Field Brew** |
+| 20 | **Toxic Clouds:** bombs with Poison, Sloth, Stoneskin or Purity in them leave a cloud of it for 3 turns. **Long Brew:** Might and Stoneskin last three times as long when you drink them, and Haste twice, but only one works at a time |
+
 ### Blood Warlock
 
 Borrows power from their own blood.
@@ -791,6 +798,10 @@ Humans recharge 20% faster, Kunai included.
 | Stone Breaker | Monk, level 15 | 12 | 100% damage. For 5 turns the enemy has half Defense and deals 25% less damage |
 | Bomb | Alchemist | 10 | Hit a 3x3 group up to 7 tiles away; choose a potion from your bag to mix in |
 | Distill | Alchemist | 5 | Turn two other potions into a Potion of Healing |
+| Tar Flask | Alchemist, level 5 | 12 | Sticky tar on a 3x3 area up to 7 tiles away for 5 turns. Steps in it take enemies twice as long. A bomb sets it on fire: 3 power a turn for 3 turns |
+| Mutagen | Alchemist, level 5 | 25 | For 8 turns, +5% melee damage for each point of Intelligence, and a shield worth 20% of your maximum health |
+| Acid Flask | Alchemist, level 15 | 15 | A 3x3 pool up to 7 tiles away for 4 turns. 3 power a turn, and enemies in it have half Defense |
+| Field Brew | Alchemist, level 15 | once per floor | Brew 1 of 3 random potions |
 | Blood Curse | Blood Warlock | 3 | An enemy bleeds for 8 turns, and up to 3 cursed enemies share half of the damage you deal to one. When one dies, it pays back health you spent. Costs 5% health |
 | Blood Harvest | Blood Warlock | 8 | End all curses; each cursed enemy takes a hit plus all the health you owe. The more enemies are cursed, the harder it hits |
 | Elemental Bolt | Elementalist | none | 2 power up to 4 tiles away, ignores Defense. 5 tiles from level 5, 3 power and 6 tiles from level 10, 7 tiles from level 15. Switches to your other element each time it leaves a mark |
@@ -828,10 +839,13 @@ Humans recharge 20% faster, Kunai included.
 | Poison | Poisons the group for 5 turns |
 | Sloth | Slows the group for 5 turns |
 | Might | 50% more damage |
-| Stoneskin | Turns the group to stone for 1 turn |
+| Stoneskin | Turns the group to stone for 1 turn, but not again for 4 turns. Bosses are only slowed |
 | Haste | Throwing takes no time |
 | Purity | Melts armour for 5 turns |
 
+- **Tar Flask (Alchemist):** enemies in the tar can still fight and shoot. The edge of a blast is enough to set the whole pool on fire, and burning tar is still sticky.
+- **Toxic Clouds (Alchemist):** the cloud also works on enemies who walk in later. It renews the potion's effect but never adds a second dose.
+- **Distill and Field Brew (Alchemist):** when there is more than one potion to make, a small list opens above the button. Distill never uses up a Potion of Healing. Field Brew offers the same three potions until you use it, and only a new floor brings it back.
 - **Blood magic (Blood Warlock):** you have no mana. A spell that costs mana for others costs you 0.7% health for each point. A price can never kill you.
 - **Blood owed:** health you spend is remembered for 10 turns (the dark part of your health bar). When a cursed enemy dies, it pays back up to 10% of your maximum health from that debt.
 - **Blood Curse:** a red drop marks cursed enemies. Up to 3 share half of the damage you deal to one of them.

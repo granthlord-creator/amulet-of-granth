@@ -1,7 +1,7 @@
 """
 Classes or Structs:
-    BrewOption: Frozen dataclass with one choice of the picker: a plain bomb or a potion.
-    BrewPickerPanel: The small list above the Bomb button where a potion is chosen.
+    BrewOption: Frozen dataclass with one choice of the picker: a bomb, or a potion to make.
+    BrewPickerPanel: The small list above a button where a potion is chosen.
 
 Purpose:
     This module puts the Alchemist's potions right where the bomb is thrown.
@@ -11,7 +11,7 @@ Purpose:
 Description:
     BrewPickerPanel turns BrewRules and the bag into BrewOption values and lays them out in rows.
     It is drawn above the hotbar slot by PlayingView and hit-tested by BrewPickMode.
-    Potions of the same kind share one row, which uses up the first of them.
+    Distill and Field Brew use the same list for the potions they can make.
 """
 
 from __future__ import annotations
@@ -24,17 +24,22 @@ from aog.core.item_key import ItemKey
 from aog.ecs.world import World
 from aog.rendering.constants import SCREEN_WIDTH
 from aog.rendering.item_icon_resolver import ItemIconResolver
+from aog.systems.abilities.base_recipe_ability import BaseRecipeAbility
 from aog.systems.crafts.brew_rules import BOMB_KEY
-from aog.systems.crafts.constants import BREWS
 from aog.systems.game_rules import GameRules
 from aog.ui.hotbar import Hotbar
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import BODY, BRASS_LIGHT, GLASS_EDGE, MUTED
 
-WIDTH, ROW, PAD, RISE = 400, 40, 10, 16
+WIDTH, ROW, PAD, RISE = 500, 40, 10, 16
 TITLE_HEIGHT = 26
 LEFT_EDGE = 354  # stays clear of the health panel
 ICON = 32
+QUESTIONS = {
+    BOMB_KEY: "What goes in the bomb?",
+    "distill": "What do you distill?",
+    "field_brew": "What do you brew?",
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,6 +49,7 @@ class BrewOption:
     icon: str = ""
     count: int = 0
     bag_index: int | None = None
+    ability: str = BOMB_KEY
 
 
 class BrewPickerPanel:
@@ -71,14 +77,27 @@ class BrewPickerPanel:
         if loaded:
             left = player.craft.brew_bombs
             name = content.item(loaded).name.removeprefix("Potion of ")
-            first = BrewOption(f"{name} bomb, {left} left", BREWS[loaded], loaded)
+            effect = rules.brews.describe(player, loaded)
+            first = BrewOption(f"{name} bomb, {left} left", effect, loaded)
         return first, *(
-            BrewOption(content.item(key).name, BREWS[key], key, count, index)
+            BrewOption(
+                content.item(key).name, rules.brews.describe(player, key), key, count, index
+            )
             for key, (index, count) in found.items()
         )
 
-    def _rows(self, count: int) -> tuple[pygame.Rect, tuple[pygame.Rect, ...]]:
-        slot = next((s.rect for s in self._hotbar.slots if s.slot_id == BOMB_KEY), None)
+    @staticmethod
+    def recipes(world: World, rules: GameRules, key: str) -> tuple[BrewOption, ...]:
+        """The potions that an ability can make; empty when there is nothing to choose."""
+        ability, player = rules.abilities.get(key), world.player
+        found = ability.recipes(world, player) if isinstance(ability, BaseRecipeAbility) else ()
+        if len(found) < 2:
+            return ()
+        items = [rules.content.item(potion) for potion in found]
+        return tuple(BrewOption(i.name, i.desc, i.key, ability=key) for i in items)
+
+    def _rows(self, count: int, key: str) -> tuple[pygame.Rect, tuple[pygame.Rect, ...]]:
+        slot = next((s.rect for s in self._hotbar.slots if s.slot_id == key), None)
         center = slot.centerx if slot is not None else SCREEN_WIDTH // 2
         height = TITLE_HEIGHT + count * ROW + PAD * 2
         left = max(LEFT_EDGE, min(SCREEN_WIDTH - WIDTH - PAD, center - WIDTH // 2))
@@ -90,7 +109,7 @@ class BrewPickerPanel:
         )
 
     def hit(self, options: tuple[BrewOption, ...], pos: tuple[int, int]) -> int | None:
-        _, rows = self._rows(len(options))
+        _, rows = self._rows(len(options), options[0].ability)
         return next((i for i, row in enumerate(rows) if row.collidepoint(pos)), None)
 
     def draw(
@@ -100,10 +119,11 @@ class BrewPickerPanel:
         options: tuple[BrewOption, ...],
         mouse: tuple[int, int],
     ) -> None:
-        plate, rows = self._rows(len(options))
+        key = options[0].ability
+        plate, rows = self._rows(len(options), key)
         frames, text = self._theme.frames, self._theme.text
         frames.window(screen, plate)
-        text.draw(screen, "What goes in the bomb?", (plate.x + PAD + 4, plate.y + PAD), BRASS_LIGHT)
+        text.draw(screen, QUESTIONS[key], (plate.x + PAD + 4, plate.y + PAD), BRASS_LIGHT)
         for i, (row, option) in enumerate(zip(rows, options)):
             hover = bool(row.collidepoint(mouse))
             frames.slot(screen, row, BRASS_LIGHT if hover else GLASS_EDGE, hover)

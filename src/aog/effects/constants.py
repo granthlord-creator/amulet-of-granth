@@ -57,6 +57,8 @@ ABILITY_GLOWS = {
     "blood_curse": (200, 30, 50),
     "blood_harvest": (200, 30, 50),
     "flowing_water": (110, 190, 235),
+    "mutagen": (120, 200, 110),
+    "field_brew": (110, 210, 120),
     "empty_step": (176, 150, 240),
     "hundred_palms": (240, 184, 144),
     "poisoned_blade": (120, 220, 90),

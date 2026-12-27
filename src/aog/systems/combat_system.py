@@ -46,6 +46,7 @@ from aog.systems.crafts.crane_style import CraneStyle
 from aog.systems.crafts.curse_rules import CurseRules
 from aog.systems.crafts.flowing_water import FlowingWater
 from aog.systems.crafts.foe_strength import FoeStrength
+from aog.systems.crafts.mutagen_rules import MutagenRules
 from aog.systems.crafts.rampage import RampageRules
 from aog.systems.crafts.shrug_off import ShrugOff
 from aog.systems.crafts.tiger_style import TigerStyle
@@ -119,6 +120,7 @@ class CombatSystem(BaseSystem):
     ) -> None:
         rng, stats = world.rng, self._stats.derive(player)
         boost = self.outgoing.boost(world, player, target, stats, weapon=True)
+        multiplier *= MutagenRules.factor(player, stats)
         crit = OutgoingDamageRules.is_crit(rng, player, stats)
         raw = (stats.phys_min + rng.randint(0, 2)) * multiplier * boost.factor
         phys = DefenseRules.hit(int(raw), 0 if pierce else self._stats.defense(target))

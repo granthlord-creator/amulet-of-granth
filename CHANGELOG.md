@@ -7,6 +7,8 @@
 - **The Berserker grows too:** Leap or Skullsplitter, Red Mist or Come and Die, Rend or Shrug Off, Old Wounds or Grudge.
 - **The Paladin grows too:** Judgement or Lay on Hands, Wide Blessing or Faithful Shield, Chains of Light or Shield of Faith, Crusade or Sanctuary.
 - **The Monk grows too:** Empty Step or Hundred Palms, Rolling Stone or Still Water, Pressure Point or Stone Breaker, Crane Style or Tiger Style.
+- **The Alchemist grows too:** Tar Flask or Mutagen, Strong Mixture or Fine Distilling, Acid Flask or Field Brew, Toxic Clouds or Long Brew.
+- An enemy that was turned to stone can't be turned again for 4 turns, and Stoneskin bombs only slow bosses.
 - Holy Ground burns the undead and cultists twice as hard as others, not three times. Breaking your oath now also ends a Holy Ground that is already there.
 - Holy Retribution never deals more than your maximum health.
 - Fury shows its bonus above the health bar, and it never goes past +180%. Rampage starts to recharge when it ends.
@@ -15,7 +17,7 @@
 - While you or an enemy stand in fog, that enemy can't notice you.
 - Closed places on the hotbar show the level that opens them. Hover one to see what you can choose.
 - An ability with an upgrade has a small gold mark.
-- Warriors, Rogues, Berserkers, Paladins and Monks in running games get every choice they missed.
+- Warriors, Rogues, Berserkers, Paladins, Monks and Alchemists in running games get every choice they missed.
 - **The level cap is 40,** and levels past 22 no longer take an enormous amount of experience.
 - **A new hotbar.** Abilities are on 1 to 8 and spells on Shift and 1 to 8, in a row of their own. Learning something no longer moves the other keys.
 - **Every ability and spell has its own picture,** on the hotbar, in the spellbook and on the character screen.

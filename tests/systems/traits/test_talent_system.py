@@ -36,7 +36,7 @@ def test_missed_picks_come_one_after_the_other(kit):
 
 
 def test_other_classes_have_nothing_to_pick_yet(kit):
-    timeline = kit.timeline(3, "alchemist")
+    timeline = kit.timeline(3, "blood_warlock")
     timeline.world.player.progression.level = 30
     assert not timeline.world.choice_waiting
     assert not any(

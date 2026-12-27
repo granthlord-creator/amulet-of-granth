@@ -290,6 +290,53 @@
    {"name": "victim_over", "frames": 16, "size": [51, 51], "offset": [-25, -25], "anchor": "victim", "layer": "over"}
   ],
   "links": []},
+ "tar_flask": {"hit": 0.0,
+  "tracks": [
+   {"name": "hold_ground", "frames": 16, "size": [48, 48], "offset": [-24, -24], "anchor": "zone", "layer": "ground", "loop": true}
+  ],
+  "links": []},
+ "burning_tar": {"hit": 0.0,
+  "tracks": [
+   {"name": "hold_ground", "frames": 12, "size": [48, 48], "offset": [-24, -24], "anchor": "zone", "layer": "ground", "loop": true},
+   {"name": "hold_over", "frames": 12, "size": [48, 60], "offset": [-24, -30], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []},
+ "acid_flask": {"hit": 0.0,
+  "tracks": [
+   {"name": "hold_ground", "frames": 16, "size": [48, 48], "offset": [-24, -24], "anchor": "zone", "layer": "ground", "loop": true},
+   {"name": "hold_over", "frames": 16, "size": [48, 60], "offset": [-24, -30], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []},
+ "cloud_poison": {"hit": 0.0,
+  "tracks": [
+   {"name": "hold_over", "frames": 16, "size": [52, 52], "offset": [-26, -26], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []},
+ "cloud_sloth": {"hit": 0.0,
+  "tracks": [
+   {"name": "hold_over", "frames": 16, "size": [52, 52], "offset": [-26, -26], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []},
+ "cloud_stone": {"hit": 0.0,
+  "tracks": [
+   {"name": "hold_over", "frames": 16, "size": [52, 52], "offset": [-26, -26], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []},
+ "cloud_purity": {"hit": 0.0,
+  "tracks": [
+   {"name": "hold_over", "frames": 16, "size": [52, 52], "offset": [-26, -26], "anchor": "zone", "layer": "over", "loop": true}
+  ],
+  "links": []},
+ "mutagen": {"hit": 0.0,
+  "tracks": [
+   {"name": "caster_over", "frames": 18, "size": [51, 55], "offset": [-25, -27], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []},
+ "field_brew": {"hit": 0.0,
+  "tracks": [
+   {"name": "caster_over", "frames": 30, "size": [31, 91], "offset": [-15, -45], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []},
  "weapon_throw": {
   "tracks": [
    {"name": "flight_over", "frames": 8, "size": [17, 17], "offset": [-8, -8], "anchor": "flight", "layer": "over", "loop": true}

@@ -77,7 +77,8 @@ DECOY_TURNS = 4
 DECOY_BOSS_TURNS = 2
 DECOY_COLOR = (222, 184, 96)
 # Things that simply lie on the floor: they neither shine nor give off magic.
-PLAIN_ZONES = frozenset({CALTROPS, DECOY})
+TAR = "tar_flask"
+PLAIN_ZONES = frozenset({CALTROPS, DECOY, TAR})
 
 BLADE_POISON = "blade_poison"
 BLADE_POISON_TURNS = 12
@@ -129,6 +130,40 @@ BREW_POISON = 3
 BREW_POISON_TURNS = 5
 BREW_TURNS = 5
 BREW_MIGHT_PCT = 150
+STRONG_BREW_BOMBS = 5
+STONE_PROOF = "stone_proof"
+STONE_PROOF_TURNS = 5
+STONE_BOSS_TURNS = 2
+CLOUD = "toxic_cloud"
+CLOUD_TURNS = 3
+# Might and Haste change the bomb itself, so they leave no cloud.
+CLOUDS = {
+    "potion_poison": ("cloud_poison", (120, 200, 80)),
+    "potion_sloth": ("cloud_sloth", (150, 130, 190)),
+    "potion_stoneskin": ("cloud_stone", (190, 190, 200)),
+    "potion_purity": ("cloud_purity", (150, 225, 235)),
+}
+FLASK_RANGE = 7
+TAR_TURNS = 5
+TAR_COLOR = (78, 66, 84)
+BURNING_TAR = "burning_tar"
+TAR_FIRE_POWER = 3
+TAR_FIRE_TURNS = 3
+TAR_FIRE_COLOR = (255, 150, 60)
+ACID = "acid_flask"
+ACID_POWER = 3
+ACID_TURNS = 4
+ACID_COLOR = (170, 230, 60)
+MUTAGEN = "mutagen"
+MUTAGEN_TURNS = 8
+MUTAGEN_PCT_PER_INT = 5
+MUTAGEN_WARD_PCT = 20
+FIELD_BREW = "field_brew"
+FIELD_BREW_CHOICES = 3
+HEALING = "potion_healing"
+# Its bonus never ends, so nobody may brew it.
+NEVER_BREWED = frozenset({"potion_fortitude"})
+LONG_BREW_FACTOR, LONG_HASTE_FACTOR = 3, 2
 BREWS: dict[str, str] = {
     "potion_poison": f"poisons the group for {BREW_POISON_TURNS} turns",
     "potion_sloth": f"slows the group for {BREW_TURNS} turns",

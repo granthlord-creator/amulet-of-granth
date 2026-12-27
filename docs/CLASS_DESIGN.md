@@ -4,7 +4,7 @@ Being designed with Kemal since 2026-12-24. **Built** on branch `fixed-monsters`
 
 Every class should have something that no other class can get.
 
-**After level 1:** how each class grows, and the new Elementalist and Ranger, are in [CLASS_PROGRESSION.md](CLASS_PROGRESSION.md) (approved 2026-12-26; the Warrior, the Rogue, the Berserker, the Paladin, the Monk and the Elementalist are built up to level 20).
+**After level 1:** how each class grows, and the new Elementalist and Ranger, are in [CLASS_PROGRESSION.md](CLASS_PROGRESSION.md) (approved 2026-12-26; the Warrior, the Rogue, the Berserker, the Paladin, the Monk, the Alchemist and the Elementalist are built up to level 20).
 
 **Few buttons at the start:** two abilities per class at level 1, because some classes also cast spells and more is too much to think about. The Warrior's Switch is allowed on top: it isn't a third skill, it changes what the other two do.
 

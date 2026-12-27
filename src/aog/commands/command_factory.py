@@ -29,6 +29,7 @@ from aog.commands.drop_from_bag_command import DropFromBagCommand
 from aog.commands.drop_worn_item_command import DropWornItemCommand
 from aog.commands.equip_command import EquipCommand
 from aog.commands.fire_ranged_command import FireRangedCommand
+from aog.commands.make_potion_command import MakePotionCommand
 from aog.commands.memorize_spell_command import MemorizeSpellCommand
 from aog.commands.move_command import MoveCommand
 from aog.commands.move_in_bag_command import MoveInBagCommand
@@ -56,6 +57,7 @@ COMMANDS: dict[str, type[BaseCommand]] = {
     "descend": TakeStairsCommand,
     "ability": UseAbilityCommand,
     "throw_brew": ThrowBrewCommand,
+    "make": MakePotionCommand,
     "equip": EquipCommand,
     "unequip": UnequipCommand,
     "drop_slot": DropWornItemCommand,

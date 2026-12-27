@@ -18,6 +18,7 @@ from __future__ import annotations
 import pygame
 
 from aog.systems.constants import BUFFS, WAITING_BUFFS
+from aog.systems.crafts.constants import MUTAGEN
 from aog.ui.constants import VITALS_PLATE
 from aog.ui.craft_chips import CraftChips
 from aog.ui.hud_state import HudState
@@ -51,6 +52,7 @@ BUFF_ICONS = {
     "shield_of_faith": "star",
     "free_move": "boot",
     "crane_step": "boot",
+    "mutagen": "sword",
     "opening_blow": "sword",
     "flowing_water": "wind",
     "keen_moment": "star",
@@ -107,6 +109,8 @@ class StatusChips:
             icon, name, color = DOTS.get(kind, UNKNOWN_DOT)
             chips.append(StatusChip(icon, f"{name}: -{power} HP a turn", turns, color, ABOUT_DOT))
         for buff, turns in sorted(status.buffs.items()):
+            if buff == MUTAGEN:
+                continue  # CraftChips shows it with its bonus.
             color = LOSS if buff in HARMFUL else TIME
             icon = BUFF_ICONS.get(buff, "spark")
             name, about = BUFFS[buff].display_name, BuffText.of(buff)

@@ -35,6 +35,7 @@ AFTER_BLOW = 0.3
 CALLS = {"bark": ("GRRR...", "WOOF!"), "howl": ("GRRR...", "AWOOO!")}
 TICK_COLORS = {"poison": POISON_COLOR, "thorns": THORNS_COLOR, "blood": BLEED_COLOR}
 TICK_COLORS |= {"holy": GOLD, "blade_poison": POISON_COLOR, "venom": POISON_COLOR}
+TICK_COLORS |= {"acid": (170, 230, 60)}
 STATUS_LABELS = {
     "poison": ("POISONED", POISON_COLOR),
     "bleed": ("BLEEDING", BLEED_COLOR),
@@ -51,6 +52,7 @@ STATUS_LABELS = {
     "rampage": ("RAMPAGE!", RED),
     "shrug_off": ("SHRUGGED OFF!", GOLD),
     "goaded": ("GOADED!", RED),
+    "mutagen": ("MUTATED!", GREEN),
     "pressured": ("TURNED!", PURPLE),
     "chained": ("CHAINED!", GOLD),
     "shield_of_faith": ("SHIELD OF FAITH!", GOLD),

@@ -19,7 +19,6 @@ from aog.commands.base_command import BaseCommand, Record
 from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
 from aog.events.item_used_event import ItemUsedEvent
-from aog.systems.crafts.constants import BREW_BOMBS
 from aog.systems.game_rules import GameRules
 
 
@@ -43,5 +42,5 @@ class PourPotionCommand(BaseCommand):
         rules.brews.pour(player, key)
         events.append(ItemUsedEvent(player.eid, key))
         name = rules.content.item(key).name
-        world.log(f"You pour the {name} into your next {BREW_BOMBS} bombs.")
+        world.log(f"You pour the {name} into your next {rules.brews.bombs(player)} bombs.")
         return rules.stats.move_time(player)

@@ -21,6 +21,7 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.constants import BUFFS
+from aog.systems.crafts.potion_memory import PotionMemory
 from aog.systems.crafts.shrug_off import ShrugOff
 from aog.systems.item_effects.base_item_effect import BaseItemEffect
 from aog.systems.traits.modifier_system import ModifierSystem
@@ -42,7 +43,9 @@ class TimedBuffEffect(BaseItemEffect):
             return
         turns = spec.turns
         if self._buff not in HARMFUL_BUFFS:
-            turns = int(turns * self._modifiers.of(player).pct(mk.POTION_POWER))
+            mods = self._modifiers.of(player)
+            turns = int(turns * mods.pct(mk.POTION_POWER))
+            turns = PotionMemory.stretch(world, player, mods, self._buff, turns)
         player.status.buffs[self._buff] = turns
         events.append(StatusAppliedEvent(player.eid, self._buff, turns))
         world.log(f"{spec.display_name} for {turns} turns.")

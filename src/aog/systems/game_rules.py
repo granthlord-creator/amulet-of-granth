@@ -51,6 +51,8 @@ from aog.systems.crafts.floor_traps import FloorTraps
 from aog.systems.crafts.holy_ground_effect import HolyGroundEffect
 from aog.systems.crafts.holy_retribution import HolyRetribution
 from aog.systems.crafts.kunai_payload import KunaiPayload
+from aog.systems.crafts.pool_effects import AcidPoolEffect, TarFireEffect, ToxicCloudEffect
+from aog.systems.crafts.sticky_tar import StickyTar
 from aog.systems.crafts.thrown_weapons import ThrownWeapons
 from aog.systems.crafts.weapon_sets import WeaponSets
 from aog.systems.death_system import DeathSystem
@@ -193,6 +195,8 @@ class GameRules:
         sets = WeaponSets(content, stats, equipment, gear_rules)
         thrown = ThrownWeapons(content, sets, loot)
         brews = BrewRules(stats, afflictions)
+        for pool in (TarFireEffect(death), AcidPoolEffect(death), ToxicCloudEffect(brews)):
+            zones.effects.register(pool)
         abilities = AbilityRegistry(
             content,
             combat,
@@ -236,7 +240,7 @@ class GameRules:
                 pastimes,
                 HolyRetribution(combat, stats),
                 court,
-                FloorTraps(Caltrops(stats, death), ElementWall(strike)),
+                FloorTraps(Caltrops(stats, death), ElementWall(strike), StickyTar(stats)),
             ),
             equipment=equipment,
             floors=FloorSystem(content, dungeon, fov),

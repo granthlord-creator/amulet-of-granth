@@ -35,6 +35,8 @@ class CraftComponent:
     debt_turns: int = 0
     brew: str = ""
     brew_bombs: int = 0
+    tasted: list[str] = field(default_factory=list)
+    long_brew: str = ""
     aegis_up: bool = False
     aegis_taken: int = 0
     aegis_blast: int = 0

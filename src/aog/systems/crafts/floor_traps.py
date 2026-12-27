@@ -20,12 +20,13 @@ from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.crafts.caltrops import Caltrops
+from aog.systems.crafts.sticky_tar import StickyTar
 from aog.systems.elements.element_wall import ElementWall
 
 
 class FloorTraps:
-    def __init__(self, caltrops: Caltrops, wall: ElementWall) -> None:
-        self._traps = (caltrops, wall)
+    def __init__(self, caltrops: Caltrops, wall: ElementWall, tar: StickyTar) -> None:
+        self._traps = (caltrops, wall, tar)
 
     def crossed(
         self, world: World, monster: Entity, start: Point, events: list[BaseEvent]
