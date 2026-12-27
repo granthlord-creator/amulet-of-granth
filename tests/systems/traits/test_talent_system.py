@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     These tests make sure that nobody misses a pick or gets one twice.
     A hero from an older save must be offered every missed step, lowest level first.
-    Classes that have no path yet must keep playing as before.
+    Classes without a path must keep playing as before.
 
 Description:
     Levels are set by hand, so no test has to fight for experience.
@@ -15,6 +15,10 @@ Description:
 
 from __future__ import annotations
 
+import dataclasses
+
+from aog.persistence.timeline_serializer import TimelineSerializer
+from aog.systems.game_rules import GameRules
 from aog.ui.closed_place import ClosedPlace
 from aog.ui.theme.power_icon_book import PowerIconBook
 
@@ -35,12 +39,13 @@ def test_missed_picks_come_one_after_the_other(kit):
     assert timeline.world.player.progression.talents == ["lunge", "sunder", "execute"]
 
 
-def test_other_classes_have_nothing_to_pick_yet(kit):
-    timeline = kit.timeline(3, "blood_warlock")
+def test_a_class_without_a_path_has_nothing_to_pick(kit):
+    rules = GameRules.build(dataclasses.replace(kit.content, paths={}))
+    timeline = TimelineSerializer(rules).new_timeline(3, "warrior")
     timeline.world.player.progression.level = 30
     assert not timeline.world.choice_waiting
     assert not any(
-        ClosedPlace.level(slot) for slot in ClosedPlace.bar(kit.rules, timeline.world.player)
+        ClosedPlace.level(slot) for slot in ClosedPlace.bar(rules, timeline.world.player)
     )
 
 

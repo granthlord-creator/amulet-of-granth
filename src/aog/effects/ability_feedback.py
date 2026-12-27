@@ -37,6 +37,7 @@ from aog.systems.crafts.constants import (
     DISARMED,
     PRESSURED,
     RETRIBUTION,
+    TERRIFIED,
 )
 from aog.systems.elements.constants import ABSORB, ABSORBED, BOLT, BURST, CONDUIT, WALL
 
@@ -67,6 +68,9 @@ POSES = {
     "acid_flask": HeroPose.THROW,
     "field_brew": HeroPose.CAST,
     "mutagen": HeroPose.CAST,
+    **dict.fromkeys(
+        ("crimson_veil", "vein_rip", "blood_terror", "share_wounds"), HeroPose.CAST
+    ),
 }
 # What flies in an arc, and how high compared with a bomb.
 LOBBED = {BOMB: 1.0, WEAPON_THROW: 0.25}
@@ -80,6 +84,7 @@ STATUS_ART = {
     GOADED: "blood_call",
     CHAINED: CHAINED,
     PRESSURED: PRESSURED,
+    TERRIFIED: "blood_terror",
 }
 TICK_ART = {"holy": "holy_ground"}
 

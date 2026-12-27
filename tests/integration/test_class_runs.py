@@ -42,9 +42,12 @@ SHOVE = ("empty_step", "rolling_stone", "pressure_point", "crane_style")
 FISTS = ("hundred_palms", "still_water", "stone_breaker", "tiger_style")
 BOMBER = ("tar_flask", "strong_mixture", "acid_flask", "toxic_clouds")
 BRUTE = ("mutagen", "fine_distilling", "field_brew", "long_brew")
+CROWD = ("crimson_veil", "shared_curse", "blood_terror", "inheritance")
+DUELLIST = ("vein_rip", "heavy_curse", "share_wounds", "blood_price")
 SELF = ("rampage", "blood_call", "shrug_off")
 UNAIMED = (*SELF, "brace", "switch", "cleave", "poisoned_blade", "elemental_burst")
 UNAIMED += ("absorb", "flowing_water", "mutagen", "distill", "field_brew", *HOLY)
+UNAIMED += ("crimson_veil", "blood_terror", "share_wounds", "blood_harvest")
 FIRST = ("weapon_throw", "rhythm", "execute", "zwerchhau")
 SECOND = ("lunge", "sunder", "disarm", "follow_up")
 SWORD, SPARE = "rusty_sword", "rusty_greatsword"
@@ -125,6 +128,8 @@ class ClassBot:
         ("monk", FISTS),
         ("alchemist", BOMBER),
         ("alchemist", BRUTE),
+        ("blood_warlock", CROWD),
+        ("blood_warlock", DUELLIST),
         ("elementalist", WALLS),
         ("elementalist", CRYSTAL),
     ],

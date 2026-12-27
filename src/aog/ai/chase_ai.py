@@ -28,6 +28,7 @@ from aog.ecs.world import World
 from aog.events.entity_moved_event import EntityMovedEvent
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.combat_system import CombatSystem
+from aog.systems.crafts.constants import TERRIFIED
 from aog.systems.crafts.light_chains import LightChains
 from aog.systems.constants import ELUSIVE_TURNS
 
@@ -43,6 +44,8 @@ class ChaseAi(BaseMonsterAi):
         position, awareness = monster.position, monster.awareness
         if "fear" in monster.status.buffs and self._flee.try_flee(world, monster, events):
             return
+        if TERRIFIED in monster.status.buffs:
+            return  # Nowhere to run, so it cowers.
         if position.distance_to(player.position) <= 1:
             strength = CloseQuarters.blow_pct(world, monster)
             if strength:

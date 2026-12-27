@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
 from aog.core.types import Point
 from aog.ecs.entity import Entity
@@ -69,7 +70,25 @@ class BloodCurseAbility(BaseTargetedAbility):
             return TargetPreview(reason="Too far away")
         if not CurseRules.is_cursed(target) and len(CurseRules.cursed(world)) >= CURSE_LIMIT:
             return TargetPreview(reason="Three enemies are cursed already")
-        return TargetPreview(area=(tile,), valid=True, color=self.icon_color)
+        other = self._neighbour(world, player, target)
+        area = (tile,) if other is None else (tile, other.position.point)
+        return TargetPreview(area=area, valid=True, color=self.icon_color)
+
+    def _neighbour(self, world: World, player: Entity, target: Entity) -> Entity | None:
+        """The enemy beside the target that a Shared Curse also takes, if there is room."""
+        if not self._stats.modifiers.of(player).has(mk.SHARED_CURSE):
+            return None
+        taken = {m.eid for m in CurseRules.cursed(world)} | {target.eid}
+        if len(taken) >= CURSE_LIMIT:
+            return None
+        beside = [
+            m
+            for m in world.monsters()
+            if m.eid not in taken
+            and m.position.distance_to(target.position) <= 1
+            and world.spotted(m)
+        ]
+        return min(beside, key=lambda m: m.eid, default=None)
 
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None
@@ -79,7 +98,8 @@ class BloodCurseAbility(BaseTargetedAbility):
         assert target is not None
         power = self._stats.ability_damage(player, CURSE_BLEED)
         repays = max(1, self._stats.max_hp(player) * REFUND_PCT // 100)
-        CurseRules.lay(target, power, repays, events)
-        target.awareness.notice(player.position.point)
+        for cursed in filter(None, (target, self._neighbour(world, player, target))):
+            CurseRules.lay(cursed, power, repays, events)
+            cursed.awareness.notice(player.position.point)
         world.log(f"You curse the {target.name}'s blood.")
         return self._stats.move_time(player)

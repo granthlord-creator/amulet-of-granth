@@ -31,6 +31,7 @@ from aog.systems.champions.champion_endings import ChampionEndings
 from aog.systems.constants import MONSTER_CONSUMABLE_CHANCE, MONSTER_DROP_CHANCE
 from aog.systems.crafts.blade_venom import BladeVenom
 from aog.systems.crafts.blood_debt import BloodDebt
+from aog.systems.crafts.curse_heirs import CurseHeirs
 from aog.systems.experience_system import ExperienceSystem
 from aog.systems.gear_traits.kill_traits import KillTraits
 from aog.systems.loot_system import LootSystem
@@ -58,7 +59,8 @@ class DeathSystem(BaseSystem):
         self._modifiers = modifiers
         self._endings = endings
         self._bones = bones
-        self._kills = KillTraits(StatsSystem(content, modifiers))
+        self._stats = StatsSystem(content, modifiers)
+        self._kills = KillTraits(self._stats)
 
     def kill(self, world: World, victim: Entity, events: list[BaseEvent]) -> None:
         if victim.is_echo:
@@ -85,7 +87,8 @@ class DeathSystem(BaseSystem):
             world.log("You have fallen...")
             return
         RemainsRules.leave(world, victim)
-        BloodDebt.repay(world, victim, events)
+        BloodDebt.repay(world, victim, self._stats.max_hp(world.hero), events)
+        CurseHeirs.pass_on(world, victim, self._modifiers.of(world.hero), events)
         BladeVenom.reap(world, victim, self._modifiers.of(world.hero), events)
         stand_in, world.stand_in = world.stand_in, None
         try:

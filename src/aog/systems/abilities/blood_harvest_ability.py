@@ -22,7 +22,8 @@ from aog.ecs.world import World
 from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.blood_debt import BloodDebt
-from aog.systems.crafts.constants import BLOOD_CURSE, HARVEST_POWERS
+from aog.systems.crafts.constants import BLOOD_CURSE, HARVEST_DEBT_CAP_PCT, HARVEST_POWERS
+from aog.systems.crafts.curse_heirs import TURNS
 from aog.systems.crafts.curse_rules import CurseRules
 from aog.systems.stats_system import StatsSystem
 
@@ -46,7 +47,12 @@ class BloodHarvestAbility(BaseAbility):
     def _power(self, player: Entity, cursed: int) -> int:
         """Damage to each cursed enemy, which grows with how many there are."""
         base = HARVEST_POWERS[min(cursed, len(HARVEST_POWERS)) - 1]
-        return self._stats.ability_damage(player, base) + BloodDebt.owed(player)
+        return self._stats.ability_damage(player, base) + self._debt(player)
+
+    def _debt(self, player: Entity) -> int:
+        """The part of the debt that counts, at most half of the hero's maximum health."""
+        most = self._stats.max_hp(player) * HARVEST_DEBT_CAP_PCT // 100
+        return min(BloodDebt.owed(player), most)
 
     def note(self, player: Entity) -> str:
         one, two, three = (self._power(player, count) for count in (1, 2, 3))
@@ -61,6 +67,8 @@ class BloodHarvestAbility(BaseAbility):
         cursed = CurseRules.cursed(world)
         power = self._power(player, len(cursed))
         world.log("You call the cursed blood home!")
+        for monster in cursed:
+            monster.status.dots[BLOOD_CURSE][TURNS] = 0  # An ended curse has no heir.
         for monster in cursed:
             if monster.alive:
                 self._combat.spell_hit(world, player, monster, power, events, shared=False)

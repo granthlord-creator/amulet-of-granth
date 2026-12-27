@@ -56,6 +56,7 @@ CRAFT_LINES = {
     "numbed": "Its arms are numb: 25% less damage",
     "melted": "Its armour has melted",
     "sundered": "Its armour is broken: half Defense",
+    "terrified": "Terrified: it runs, or cowers in a corner",
     "stone_proof": "Can't be turned to stone again for now",
     "disarmed": "Disarmed: half damage, and it can't shoot",
 }

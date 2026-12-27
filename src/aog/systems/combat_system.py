@@ -48,6 +48,7 @@ from aog.systems.crafts.flowing_water import FlowingWater
 from aog.systems.crafts.foe_strength import FoeStrength
 from aog.systems.crafts.mutagen_rules import MutagenRules
 from aog.systems.crafts.rampage import RampageRules
+from aog.systems.crafts.shared_wounds import SharedWounds
 from aog.systems.crafts.shrug_off import ShrugOff
 from aog.systems.crafts.tiger_style import TigerStyle
 from aog.systems.crafts.zwerchhau import Zwerchhau
@@ -82,6 +83,7 @@ class CombatSystem(BaseSystem):
         self._incoming = IncomingHitRules()
         self._retaliation = Retaliation(death)
         self.curses = CurseRules(death)
+        self._wounds = SharedWounds(death)
         self.flow = FlowingWater(stats, death)
         self.shield = ShieldTraits(self, stats)
         self._counter = Zwerchhau(stats, self.player_attack)
@@ -242,6 +244,7 @@ class CombatSystem(BaseSystem):
         damage = self._incoming.blow(damage, template.element, stats)
         damage = ArmourTraits.wary(world, player, monster, damage, stats.mods)
         damage = GuardTraits.soften(world, player, damage, stats, melee=True)
+        damage, passed = SharedWounds.split(world, player, monster, damage)
         damage = GuardRules.soften(world, player, damage)
         player.health.hp -= damage
         events.append(AttackHitEvent(monster.eid, player.eid, damage, crit, 0))
@@ -255,6 +258,7 @@ class CombatSystem(BaseSystem):
         self._retaliation.answer(world, monster, player, stats, events, headbutt=not countered)
         if player.health.hp <= 0:
             self._death.kill(world, player, events)
+        self._wounds.settle(world, passed, events)
 
     def _afflict_player(
         self,

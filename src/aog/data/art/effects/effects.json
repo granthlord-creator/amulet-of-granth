@@ -337,6 +337,28 @@
    {"name": "caster_over", "frames": 30, "size": [31, 91], "offset": [-15, -45], "anchor": "caster", "layer": "over"}
   ],
   "links": []},
+ "crimson_veil": {"hit": 0.0,
+  "tracks": [
+   {"name": "caster_over", "frames": 20, "size": [45, 71], "offset": [-22, -35], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []},
+ "vein_rip": {"hit": 0.0,
+  "tracks": [
+   {"name": "victim_over", "frames": 16, "size": [47, 47], "offset": [-23, -23], "anchor": "victim", "layer": "over"}
+  ],
+  "links": [{"kind": "fluid", "start": 0.2, "width": 1.8, "bend": -11, "seed": 0, "palette": [[255, 148, 132], [206, 34, 48], [136, 16, 40], [76, 8, 30]], "from": "victim", "to": "caster", "tail": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.08, 0.17, 0.25, 0.33, 0.42, 0.5, 0.58, 0.67, 0.75, 0.83, 0.92, 1, 1, 1], "head": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "who": "each"}]},
+ "blood_terror": {"hit": 0.0,
+  "tracks": [
+   {"name": "victim_over", "frames": 20, "size": [53, 59], "offset": [-26, -29], "anchor": "victim", "layer": "over"}
+  ],
+  "links": []},
+ "share_wounds": {"hit": 0.0,
+  "tracks": [
+   {"name": "caster_over", "frames": 14, "size": [47, 41], "offset": [-23, -20], "anchor": "caster", "layer": "over"},
+   {"name": "aura_ground", "frames": 30, "size": [35, 31], "offset": [-17, -15], "anchor": "aura", "layer": "ground", "loop": true},
+   {"name": "aura_over", "frames": 30, "size": [35, 31], "offset": [-17, -15], "anchor": "aura", "layer": "over", "loop": true}
+  ],
+  "links": []},
  "weapon_throw": {
   "tracks": [
    {"name": "flight_over", "frames": 8, "size": [17, 17], "offset": [-8, -8], "anchor": "flight", "layer": "over", "loop": true}

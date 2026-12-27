@@ -24,6 +24,7 @@ from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.champions.champion_rules import ChampionRules
 from aog.systems.champions.constants import WARDED_PCT
 from aog.systems.combat_system import CombatSystem
+from aog.systems.crafts.blood_price import BloodPrice
 from aog.systems.defense_rules import DefenseRules
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.fov_system import FovSystem
@@ -73,6 +74,7 @@ class SpellHarm:
             return 0
         loud = ctx.template.style != ARROW_STYLE
         if caster.is_player and not victim.is_player:
+            amount = BloodPrice.raised(caster, self.stats, amount)
             dealt = self.combat.spell_hit(world, caster, victim, amount, ctx.events, loud)
             spell = f"{EchoRules.owner(caster)} {ctx.template.name}"
             world.log(f"{spell} hits the {victim.name} for {dealt}.", heard=True)

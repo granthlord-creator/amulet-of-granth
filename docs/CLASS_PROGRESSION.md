@@ -1,6 +1,6 @@
 # Class progression
 
-How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar, the icons and the Warrior, the Rogue, the Berserker, the Paladin, the Monk, the Alchemist and the Elementalist up to level 20 are built. The other classes, and everything from level 25 on, are not.**
+How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar, the icons and the Warrior, the Rogue, the Berserker, the Paladin, the Monk, the Alchemist, the Blood Warlock and the Elementalist up to level 20 are built. The other classes, and everything from level 25 on, are not.**
 
 What each class can do at level 1 is in [CLASS_DESIGN.md](CLASS_DESIGN.md). This file adds what comes after, plus two new classes: the Elementalist and the Ranger.
 
@@ -413,7 +413,7 @@ Bombs and flasks are in power, like spells. A normal Bomb has 8 and recharges in
 - After being turned to stone, an enemy is immune to it for 4 turns. Bosses are only slowed.
 
 - **Decided while building:** enemies in tar can still fight and shoot; each step simply takes twice as long, for bosses too. Burning tar stays sticky. Every bomb that touches the tar with its edge sets the whole pool on fire. Your own pools and clouds never hurt you. Might and Haste change the bomb itself, so they leave no cloud. Fine Distilling opens a list, and never uses up a Potion of Healing. The three potions of Field Brew are fixed for each floor, so rewinding doesn't change them. Long Brew counts for Might, Stoneskin and Haste, and drinking one of them ends the last one. Mutagen helps melee hits only, not arrows.
-- **Tested:** a simple bot with bombs, Fireball and Frost Bolt fought on the first Crypts floor for 350 actions at level 20, 12 runs for each set of choices. Without any choices it ended with 28% of its health and died 5 times. The other five sets ended with 30% to 49% and died 1 to 4 times. Mutagen, Fine Distilling, Field Brew and Long Brew together were hardly better than nothing (31%, 4 deaths), but the bot only ever distilled Healing. Without spells it died in every run, so an Alchemist in the Crypts needs spells or a good weapon.
+- **Tested:** a simple bot with bombs, Fireball and Frost Bolt fought on the first Crypts floor for 350 actions at level 20, 12 runs for each set of choices. It survived every run, with 59% to 67% of its health left, even without any choices. So this test doesn't show which choices are better. (An earlier version of the bot forgot to drink stacked potions, and its results were wrong.)
 
 **Rejected:** a bomb with every potion in it, a homunculus (a pet), Sticky Bomb (a slower Bomb), and an ultimate with free bombs and exploding fists.
 
@@ -455,6 +455,9 @@ Damage is in power, like spells. Costs are a share of max health.
 - Debt only ever returns blood you *spent*. Wounds from enemies still don't heal.
 - **Blood Terror:** bosses ignore it, Champions flee for 1 turn, and the same enemy can't be terrified again for 6 turns. An enemy with nowhere to run cowers and doesn't attack. A fleeing enemy can wake others.
 - **Bosses:** Heartstopper slows them, and Share Wounds passes on only a quarter of the damage.
+
+- **Decided while building:** Share Wounds splits blows, arrows and spells, but not poison or bleeding. The enemy who hits you takes its part too if it is cursed. Curses that Blood Harvest ends are never inherited. Blood Price helps spells, not abilities, and the price of a spell already counts for that spell. Vein Rip ignores Defense like a spell. Blood that is paid back never heals above full health.
+- **Tested:** the same kind of bot as for the Alchemist, 12 runs for each set of choices. All sets with Vein Rip survived every run with 57% to 67% health left. Both sets with Crimson Veil died in 9 of 12 runs, and without any choices it died in 10. A bigger or cheaper shield (up to 50%, or a cost of 5%) hardly changed that, and neither did a shield that hurts the attacker. The Warlock lacks a strong hit against one enemy, and only Vein Rip gives it one. The bot plays badly: it never rests or runs away. **Still open:** what to do about Crimson Veil.
 
 **Rejected:** a blood golem (a pet), a blood teleport (Shadowstep again), unlimited curses, and Red Strings, which dragged cursed enemies together for no benefit.
 

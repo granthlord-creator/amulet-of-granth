@@ -36,16 +36,24 @@ class BloodDebt:
         return player.craft.debt if player.craft is not None else 0
 
     @staticmethod
-    def repay(world: World, victim: Entity, events: list[BaseEvent]) -> None:
+    def refund(player: Entity, most: int, max_hp: int, events: list[BaseEvent]) -> int:
+        """Pay back some of the debt as health; returns how much."""
+        if player.craft is None or not player.alive:
+            return 0
+        amount = min(most, player.craft.debt, max_hp - player.health.hp)
+        if amount <= 0:
+            return 0
+        player.craft.debt -= amount
+        player.health.hp += amount
+        events.append(EntityHealedEvent(player.eid, amount))
+        return amount
+
+    @classmethod
+    def repay(cls, world: World, victim: Entity, max_hp: int, events: list[BaseEvent]) -> None:
         """A cursed enemy died, so the hero gets some of the paid health back."""
         curse, player = victim.status.dots.get(BLOOD_CURSE), world.hero
-        if curse is None or player.craft is None or not player.alive:
-            return
-        amount = min(curse[REPAYS], player.craft.debt)
-        if amount > 0:
-            player.craft.debt -= amount
-            player.health.hp += amount
-            events.append(EntityHealedEvent(player.eid, amount))
+        amount = cls.refund(player, curse[REPAYS], max_hp, events) if curse is not None else 0
+        if amount:
             world.log(f"The {victim.name} pays back {amount} of your blood.")
 
     @staticmethod

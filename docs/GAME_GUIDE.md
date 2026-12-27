@@ -406,7 +406,7 @@ Each level gives +2 max health and one point. You choose where it goes: Strength
 | 35 | 34,476 |
 | 40 | 49,018 |
 
-At levels 5, 10, 15 and 20 a Warrior, Rogue, Berserker, Paladin, Monk, Alchemist or Elementalist also picks one of two talents, listed under [Classes and abilities](#13-classes-and-abilities). The game waits until you choose. Other classes have no talents yet.
+At levels 5, 10, 15 and 20 a Warrior, Rogue, Berserker, Paladin, Monk, Alchemist, Blood Warlock or Elementalist also picks one of two talents, listed under [Classes and abilities](#13-classes-and-abilities). The game waits until you choose. Other classes have no talents yet.
 
 ### Perks
 
@@ -724,6 +724,13 @@ Borrows power from their own blood.
 - **Abilities:** Blood Curse, Blood Harvest
 - **Starts with:** Rusty Dagger, Ragged Robe
 
+| Level | Choose one |
+|---|---|
+| 5 | **Crimson Veil** or **Vein Rip** |
+| 10 | **Shared Curse:** Blood Curse also curses one enemy next to the target, up to the limit of 3. **Heavy Curse:** if only one enemy is cursed, it bleeds three times as much |
+| 15 | **Blood Terror** or **Share Wounds** |
+| 20 | **Inheritance:** when a cursed enemy dies, the rest of its curse moves to the nearest enemy within 5 tiles. **Blood Price:** your spells hit 2% harder for each 1% of your maximum health that you owe, up to 50% |
+
 ### Elementalist
 
 Picks two elements and makes them react.
@@ -804,6 +811,10 @@ Humans recharge 20% faster, Kunai included.
 | Field Brew | Alchemist, level 15 | once per floor | Brew 1 of 3 random potions |
 | Blood Curse | Blood Warlock | 3 | An enemy bleeds for 8 turns, and up to 3 cursed enemies share half of the damage you deal to one. When one dies, it pays back health you spent. Costs 5% health |
 | Blood Harvest | Blood Warlock | 8 | End all curses; each cursed enemy takes a hit plus all the health you owe. The more enemies are cursed, the harder it hits |
+| Crimson Veil | Blood Warlock, level 5 | 15 | A shield worth 25% of your maximum health for 8 turns. Costs 10% health |
+| Vein Rip | Blood Warlock, level 5 | 8 | A hit of power 12 on a cursed enemy up to 7 tiles away. Pays back up to 5% of your maximum health from what you owe |
+| Blood Terror | Blood Warlock, level 15 | 20 | All your cursed enemies flee for 3 turns, Champions for 1. Bosses ignore it. Costs 5% health |
+| Share Wounds | Blood Warlock, level 15 | 20 | For 4 turns, cursed enemies take half of the damage meant for you, or a quarter of a boss's. Costs 5% health |
 | Elemental Bolt | Elementalist | none | 2 power up to 4 tiles away, ignores Defense. 5 tiles from level 5, 3 power and 6 tiles from level 10, 7 tiles from level 15. Switches to your other element each time it leaves a mark |
 | Elemental Burst | Elementalist | 6 | 5 power to every enemy next to you, plus an effect of the element |
 | Elemental Wall | Elementalist, level 5 | 15 | A wall 3 tiles wide, up to 5 tiles away, for 5 turns. Every enemy step into it deals 4 power and leaves a mark |
@@ -849,7 +860,9 @@ Humans recharge 20% faster, Kunai included.
 - **Blood magic (Blood Warlock):** you have no mana. A spell that costs mana for others costs you 0.7% health for each point. A price can never kill you.
 - **Blood owed:** health you spend is remembered for 10 turns (the dark part of your health bar). When a cursed enemy dies, it pays back up to 10% of your maximum health from that debt.
 - **Blood Curse:** a red drop marks cursed enemies. Up to 3 share half of the damage you deal to one of them.
-- **Blood Harvest:** hits every cursed enemy for power 5, 7 or 9 with 1, 2 or 3 cursed, plus all the blood you owe, then the curses end.
+- **Blood Harvest:** hits every cursed enemy for power 5, 7 or 9 with 1, 2 or 3 cursed, plus the blood you owe (at most half of your maximum health), then the curses end.
+- **Blood Terror:** cursed enemies keep bleeding and sharing pain as they run. One with nowhere to run cowers and doesn't attack. Their screams can wake others.
+- **Share Wounds:** the cursed enemies split the damage between them. Poison and bleeding are not shared.
 
 ## 14. Monsters
 

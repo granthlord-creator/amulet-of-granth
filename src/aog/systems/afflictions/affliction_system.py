@@ -24,9 +24,10 @@ from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.afflictions.poison_rules import PoisonRules
 from aog.systems.champions.champion_rules import ChampionRules
-from aog.systems.crafts.constants import BLADE_POISON, REND
+from aog.systems.crafts.constants import BLADE_POISON, BLOOD_CURSE, HEAVY_CURSE_MULT, REND
 from aog.systems.crafts.foe_strength import FoeStrength
 from aog.systems.crafts.rampage import RampageRules
+from aog.systems.crafts.shared_wounds import SharedWounds
 from aog.systems.crafts.shrug_off import ShrugOff
 from aog.systems.death_system import DeathSystem
 from aog.systems.gear_traits.armour_traits import ArmourTraits
@@ -52,6 +53,7 @@ class AfflictionSystem:
     def __init__(self, death: DeathSystem, stats: StatsSystem) -> None:
         self._stats = stats
         self._death = death
+        self._wounds = SharedWounds(death)
 
     @staticmethod
     def apply_dot(
@@ -126,16 +128,19 @@ class AfflictionSystem:
         """Deal raw spell damage to any creature, killing it when its health runs out."""
         if not target.alive or amount <= 0:
             return 0
+        passed = 0
         if target.is_player:
             worn = self._stats.derive(target)
             amount = FoeStrength.soften(attacker, amount)
             amount = ArmourTraits.wary(world, target, attacker, amount, worn.mods)
             amount = GuardTraits.soften(world, target, amount, worn, melee=False)
+            amount, passed = SharedWounds.split(world, target, attacker, amount)
             amount = GuardRules.soften(world, target, amount)
         target.health.hp -= amount
         events.append(AttackHitEvent(attacker.eid, target.eid, amount, False, amount))
         if target.health.hp <= 0:
             self._death.kill(world, target, events)
+        self._wounds.settle(world, passed, events)
         return amount
 
     def tick_dots(self, world: World, target: Entity, events: list[BaseEvent]) -> None:
@@ -150,6 +155,8 @@ class AfflictionSystem:
             if kind == BLADE_POISON:
                 power *= 1 + self._steps_taken(target) + target.status.spiked
                 target.status.spiked = 0
+            if kind == BLOOD_CURSE and self._weighs_alone(world):
+                power *= HEAVY_CURSE_MULT
             power = PoisonRules.felt(target, kind, power)
             target.health.hp -= power
             events.append(DamageTickedEvent(target.eid, power, kind))
@@ -160,6 +167,12 @@ class AfflictionSystem:
                     RampageRules.feed(world.hero, self._stats.modifiers.of(world.hero))
             if entry[TURNS] <= 0:
                 dots.pop(kind, None)
+
+    def _weighs_alone(self, world: World) -> bool:
+        """Whether a Heavy Curse is the only one, which makes it bleed much more."""
+        if not self._stats.modifiers.of(world.hero).has(mk.HEAVY_CURSE):
+            return False
+        return sum(BLOOD_CURSE in m.status.dots for m in world.monsters()) == 1
 
     @staticmethod
     def _steps_taken(target: Entity) -> int:

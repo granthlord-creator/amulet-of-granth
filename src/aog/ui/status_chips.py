@@ -53,6 +53,7 @@ BUFF_ICONS = {
     "free_move": "boot",
     "crane_step": "boot",
     "mutagen": "sword",
+    "share_wounds": "drop",
     "opening_blow": "sword",
     "flowing_water": "wind",
     "keen_moment": "star",

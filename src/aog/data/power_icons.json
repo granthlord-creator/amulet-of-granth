@@ -2236,6 +2236,58 @@
    "...........",
    "..........."
   ],
+  "shared_curse": [
+   "...........",
+   ".eee...eee.",
+   "eReRe.eReRe",
+   "eeeee.eeeee",
+   ".eee...eee.",
+   "..e.....e..",
+   "..R.....R..",
+   "..RR...RR..",
+   "...RR.RR...",
+   "....RRR....",
+   ".....R....."
+  ],
+  "heavy_curse": [
+   "...eeeee...",
+   "..eReeeRe..",
+   "..eReeeRe..",
+   "..eeeeeee..",
+   "...eeeee...",
+   "...e.e.e...",
+   ".....R.....",
+   "....RRR....",
+   "...RRRRR...",
+   "...RWRRR...",
+   "....RRR...."
+  ],
+  "inheritance": [
+   ".www.......",
+   "wkwkw......",
+   "wwwww..RR..",
+   ".www....RR.",
+   ".w.w.RRRRRR",
+   "........RR.",
+   ".......RR..",
+   "......eee..",
+   ".....eReRe.",
+   ".....eeeee.",
+   "......eee.."
+  ],
+  "blood_price": [
+   "....Y......",
+   "....Y......",
+   "YYYYYYYYY..",
+   "R...Y...W..",
+   "R...Y...W..",
+   "RRR.Y..WWW.",
+   "RRR.Y..WWW.",
+   ".R..Y...W..",
+   "....Y......",
+   "...YYY.....",
+   "..YYYYY...."
+  ],
   "red_mist": [
    "YYYYYYYYYYY",
    ".RRRRRRRRR.",

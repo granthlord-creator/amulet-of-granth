@@ -524,6 +524,93 @@
       ]
     }
   ],
+  "blood_warlock": [
+    {
+      "level": 5,
+      "options": [
+        {
+          "key": "crimson_veil",
+          "name": "Crimson Veil",
+          "ability": true,
+          "desc": "Pay 10% health for a shield that absorbs 25% of your maximum health for 8 turns."
+        },
+        {
+          "key": "vein_rip",
+          "name": "Vein Rip",
+          "ability": true,
+          "desc": "A heavy hit on a cursed enemy up to 7 tiles away. It pays back some of the blood you owe."
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "options": [
+        {
+          "key": "shared_curse",
+          "name": "Shared Curse",
+          "upgrades": [
+            "blood_curse"
+          ],
+          "mods": {
+            "shared_curse": 1
+          },
+          "desc": "Blood Curse also curses one enemy next to the target. The limit is still 3."
+        },
+        {
+          "key": "heavy_curse",
+          "name": "Heavy Curse",
+          "upgrades": [
+            "blood_curse"
+          ],
+          "mods": {
+            "heavy_curse": 1
+          },
+          "desc": "If only one enemy is cursed, it bleeds three times as much."
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "options": [
+        {
+          "key": "blood_terror",
+          "name": "Blood Terror",
+          "ability": true,
+          "desc": "Pay 5% health. All your cursed enemies flee for 3 turns. They still bleed and share pain. Bosses ignore it."
+        },
+        {
+          "key": "share_wounds",
+          "name": "Share Wounds",
+          "ability": true,
+          "desc": "Pay 5% health. For 4 turns, cursed enemies take half the damage meant for you."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "options": [
+        {
+          "key": "inheritance",
+          "name": "Inheritance",
+          "upgrades": [
+            "blood_curse"
+          ],
+          "mods": {
+            "inheritance": 1
+          },
+          "desc": "When a cursed enemy dies, its curse moves to the nearest enemy within 5 tiles."
+        },
+        {
+          "key": "blood_price",
+          "name": "Blood Price",
+          "mods": {
+            "blood_price": 1
+          },
+          "desc": "Your spells hit 2% harder for each 1% of your health that you owe, up to 50%."
+        }
+      ]
+    }
+  ],
   "elementalist": [
     {
       "level": 1,

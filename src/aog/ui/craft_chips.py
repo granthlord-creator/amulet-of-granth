@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 from aog.systems.constants import HOLY_GROUND_GUARD_PCT
+from aog.systems.crafts.blood_price import BloodPrice
 from aog.systems.crafts.constants import FURY_CAP, HOLY_COLOR, MUTAGEN
 from aog.systems.crafts.fury import FuryRules
 from aog.systems.crafts.holy_ground_rules import LASTING, HolyGroundRules
@@ -55,6 +56,11 @@ class CraftChips:
             about = "Your Intelligence makes your melee hits this much harder."
             label = f"Mutagen: +{mutated}% melee"
             chips.append(StatusChip("sword", label, player.status.buffs[MUTAGEN], TIME, about))
+        price = BloodPrice.pct(player, hud.rules.stats)
+        if price:
+            about = "The blood you owe makes your spells hit this much harder."
+            label = f"Blood Price: +{price}% spells"
+            chips.append(StatusChip("drop", label, 0, FURY_COLOR, about))
         if craft.aegis_up:
             power = HolyRetribution.power(craft.aegis_taken, hud.rules.stats.max_hp(player))
             label = f"Holy Retribution: {power}"

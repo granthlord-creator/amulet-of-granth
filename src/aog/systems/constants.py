@@ -92,6 +92,7 @@ BUFFS: dict[str, BuffSpec] = {
     "rampage": BuffSpec("Rampaging", 10),
     "shrug_off": BuffSpec("Shrugging it all off", 3),
     "shield_of_faith": BuffSpec("Shielded by faith", 4),
+    "share_wounds": BuffSpec("Sharing your wounds", 4),
     "mutagen": BuffSpec("Mutated", 8),
     "crane_step": BuffSpec("Light as a crane", 1),
     "free_move": BuffSpec("Unstoppable", 1),
@@ -151,6 +152,7 @@ BUFF_BONUSES: dict[str, BuffBonus] = {
 }
 MONSTER_BUFFS: dict[str, BuffSpec] = {
     "fear": BuffSpec("Afraid", 5),
+    "terrified": BuffSpec("Terrified", 3),
     "hex": BuffSpec("Hexed", 8),
     "slowed": BuffSpec("Slowed", 4),
     "frozen": BuffSpec("Frozen", 2),
