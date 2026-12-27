@@ -38,6 +38,7 @@ SETS = {
     "rogue": ("kunai", "poisoned_blade"),
     "berserker": ("rampage", "blood_call"),
     "paladin": ("holy_ground", "aegis"),
+        "ranger": ("falcon", "disengage"),
     "monk": ("throw", "flowing_water"),
     "alchemist": ("bomb", "distill"),
     "blood_warlock": ("blood_curse", "blood_harvest"),
@@ -86,6 +87,8 @@ def test_targeted_abilities_can_aim_for_you(kit):
     for klass, key in (
         ("rogue", "kunai"),
         ("monk", "throw"),
+        ("ranger", "falcon"),
+        ("ranger", "disengage"),
         ("alchemist", "bomb"),
         ("blood_warlock", "blood_curse"),
     ):
@@ -109,4 +112,5 @@ def test_every_class_replays_and_rewinds_its_abilities(kit):
         text = kit.serializer.to_record(timeline).to_json()
         loaded = kit.serializer.restore(SaveRecord.from_json(text))
         assert WorldFingerprint.of(loaded.world) == WorldFingerprint.of(timeline.world), klass
-        assert used or klass in ("monk", "alchemist", "blood_warlock", "elementalist"), klass
+        aimed = ("monk", "ranger", "alchemist", "blood_warlock", "elementalist")
+        assert used or klass in aimed, klass

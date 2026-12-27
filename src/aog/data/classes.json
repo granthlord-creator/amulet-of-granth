@@ -49,6 +49,22 @@
     "cons": ["Poison breaks the oath: no Holy Ground on that floor", "No Demonic weapons or lifesteal gear", "25% of bow and crossbow shots miss", "Loud: -10 Stealth"]
   },
   {
+    "key": "ranger",
+    "name": "Ranger",
+    "blurb": "Deadly from afar, in trouble up close.",
+    "stats": {"str": 5, "vit": 7, "dex": 11, "int": 3, "spd": 10},
+    "gear": {"hand1": "cracked_shortbow", "ammo": "arrows", "armor": "worn_jerkin"},
+    "bag": ["rusty_dagger"],
+    "tunic": [92, 126, 60],
+    "abilities": ["falcon", "disengage"],
+    "mods": {"long_shot": 10, "close_shot": 40, "fletcher": 10, "weak_melee": 25},
+    "pros": [
+      "Shots deal 10% more for each tile past 3, up to 50%",
+      "Low on arrows? Makes up to 10 on each new floor"
+    ],
+    "cons": ["Shots at enemies next to you do 40% less", "Melee weapons do 25% less damage"]
+  },
+  {
     "key": "monk",
     "name": "Monk",
     "blurb": "Bare fists, quick feet. Uses enemies against each other.",

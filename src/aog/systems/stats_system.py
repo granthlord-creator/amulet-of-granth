@@ -133,6 +133,7 @@ class StatsSystem(BaseSystem):
             phys = DamageScaling.finesse(weapon, dex)
         else:
             phys = traits.two_hand_damage(DamageScaling.melee(weapon, strength))
+        phys = traits.weak_arm(phys)
         hp_per_level = self._content.progression.hp_per_level
         base_hp = BASE_HP + traits.health_from(vit) + hp_per_level * (player.progression.level - 1)
         max_health = max(1, traits.max_hp(base_hp + max_hp))

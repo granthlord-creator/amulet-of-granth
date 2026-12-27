@@ -359,6 +359,36 @@
    {"name": "aura_over", "frames": 30, "size": [35, 31], "offset": [-17, -15], "anchor": "aura", "layer": "over", "loop": true}
   ],
   "links": []},
+ "falcon": {"hit": 0.0,
+  "tracks": [
+   {"name": "victim_over", "frames": 34, "size": [67, 95], "offset": [-33, -47], "anchor": "victim", "layer": "over"}
+  ],
+  "links": []},
+ "volley": {"hit": 0.22,
+  "tracks": [
+   {"name": "target_over", "frames": 30, "size": [59, 95], "offset": [-29, -47], "anchor": "target", "layer": "over"}
+  ],
+  "links": []},
+ "pinning_shot": {"hit": 0.0,
+  "tracks": [
+   {"name": "victim_over", "frames": 26, "size": [41, 41], "offset": [-20, -20], "anchor": "victim", "layer": "over"}
+  ],
+  "links": []},
+ "driving_shot": {"hit": 0.0,
+  "tracks": [
+   {"name": "victim_over", "frames": 14, "size": [47, 43], "offset": [-23, -21], "anchor": "victim", "layer": "over"}
+  ],
+  "links": []},
+ "ricochet": {"hit": 0.0,
+  "tracks": [
+   {"name": "victim_over", "frames": 10, "size": [33, 33], "offset": [-16, -16], "anchor": "victim", "layer": "over"}
+  ],
+  "links": []},
+ "disengage": {"hit": 0.0,
+  "tracks": [
+   {"name": "caster_ground", "frames": 14, "size": [45, 31], "offset": [-22, -15], "anchor": "caster", "layer": "ground"}
+  ],
+  "links": []},
  "weapon_throw": {
   "tracks": [
    {"name": "flight_over", "frames": 8, "size": [17, 17], "offset": [-8, -8], "anchor": "flight", "layer": "over", "loop": true}

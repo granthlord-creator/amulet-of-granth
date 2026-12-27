@@ -22,7 +22,7 @@
   {"key": "quick_study", "name": "Quick Study", "desc": "+15% experience", "tags": ["any"], "mods": {"xp_pct": 15}},
 
   {"key": "versatile", "name": "Versatile", "desc": "+1 to every attribute", "tags": ["human"], "stats": {"str": 1, "vit": 1, "dex": 1, "int": 1}},
-  {"key": "eagle_eye", "name": "Eagle Eye", "desc": "+6% crit, recognise 25% more items", "tags": ["high_elf"], "mods": {"crit": 6, "id_on_pickup": 25}},
+  {"key": "eagle_eye", "name": "Elven Eyes", "desc": "+6% crit, recognise 25% more items", "tags": ["high_elf"], "mods": {"crit": 6, "id_on_pickup": 25}},
   {"key": "mountain_heart", "name": "Mountain Heart", "desc": "+20% health, poison immunity", "tags": ["dwarf"], "mods": {"max_hp_pct": 20, "resist_venom": 50}},
   {"key": "blood_frenzy", "name": "Blood Frenzy", "desc": "Crits deal another +50% damage", "tags": ["orc"], "mods": {"crit_damage_pct": 50}},
   {"key": "lucky_charm", "name": "Lucky Charm", "desc": "Another 8% of hits on you miss", "tags": ["halfling"], "mods": {"luck": 8}},
@@ -37,6 +37,7 @@
   {"key": "unstoppable", "name": "Unstoppable", "desc": "Fury grows 50% faster", "tags": ["berserker"], "mods": {"fury": 50}},
   {"key": "zealot", "name": "Zealot", "desc": "+25% more damage to undead and cultists", "tags": ["paladin"], "mods": {"holy_bane": 25}},
   {"key": "iron_fist", "name": "Iron Fist", "desc": "Fists hit 3 harder", "tags": ["monk"], "mods": {"martial_arts": 3}},
+  {"key": "sharpshooter", "name": "Sharpshooter", "desc": "Long shots deal another 3% for each tile past 3", "tags": ["ranger"], "mods": {"long_shot": 3}},
   {"key": "potent_brews", "name": "Potent Brews", "desc": "Potions 25% stronger, bombs hit 3 harder", "tags": ["alchemist"], "mods": {"potion_power": 25, "bomb_bonus": 3}},
   {"key": "crimson_pact", "name": "Crimson Pact", "desc": "Spells cost 30% less blood, +2% lifesteal", "tags": ["blood_warlock"], "mods": {"blood_cost_pct": -30, "lifesteal": 2}},
 

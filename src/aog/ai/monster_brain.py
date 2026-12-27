@@ -34,6 +34,7 @@ from aog.ai.behaviours.splitter_behaviour import SplitterBehaviour
 from aog.ai.behaviours.thief_behaviour import ThiefBehaviour
 from aog.ai.behaviours.toller_behaviour import TollerBehaviour
 from aog.ai.behaviours.troll_king_behaviour import TrollKingBehaviour
+from aog.ai.blind_ai import BlindAi
 from aog.ai.chase_ai import ChaseAi
 from aog.ai.close_quarters import CloseQuarters
 from aog.ai.decoyed_ai import DecoyedAi
@@ -67,6 +68,7 @@ from aog.systems.combat_system import CombatSystem
 from aog.systems.court.queen_attacks import QueenAttacks
 from aog.systems.crafts.constants import CHAINED
 from aog.systems.projectiles.projectile_system import ProjectileSystem
+from aog.systems.ranged.constants import BLINDED
 from aog.systems.remains.remains_rules import RemainsRules
 from aog.systems.zones.zone_system import ZoneSystem
 
@@ -86,6 +88,7 @@ class MonsterBrain(BaseMonsterAi):
     ) -> None:
         self._chase = ChaseAi(combat, caster)
         self._turned = TurnedAi(combat)
+        self._blind = BlindAi(combat)
         self._behaviours: dict[str, BaseBehaviour] = {
             SHOOTER: ShooterBehaviour(caster),
             COWARD: CowardBehaviour(),
@@ -122,6 +125,9 @@ class MonsterBrain(BaseMonsterAi):
     def _decide(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:
         assert monster.monster is not None
         buffs = monster.status.buffs
+        if BLINDED in buffs and "fear" not in buffs:
+            self._blind.act(world, monster, events)
+            return
         if "fear" in buffs:
             monster.monster.brain.interrupt()
         elif not HELD & buffs.keys():

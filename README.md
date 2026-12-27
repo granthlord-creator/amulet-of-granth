@@ -42,7 +42,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 | Help | F1 | |
 | Pause menu (settings, help, save and leave) | Esc | |
 
-**Races and classes.** Start a New Game and build a hero from any of 10 races (Human, Elf, Dwarf, Orc, Halfling, Minotaur, Vampire, Ashborn, Gargoyle, Chronari) and 8 classes (Warrior, Rogue, Berserker, Paladin, Monk, Alchemist, Blood Warlock, Elementalist). Each has real strengths and real drawbacks. Your race gives passive powers, and your class gives two abilities that nobody else has, on keys 1 and 2 (the Warrior's weapon switch is on 3). Some abilities are aimed like spells: click a target or press Space.
+**Races and classes.** Start a New Game and build a hero from any of 10 races (Human, Elf, Dwarf, Orc, Halfling, Minotaur, Vampire, Ashborn, Gargoyle, Chronari) and 9 classes (Warrior, Rogue, Berserker, Paladin, Monk, Ranger, Alchemist, Blood Warlock, Elementalist). Each has real strengths and real drawbacks. Your race gives passive powers, and your class gives two abilities that nobody else has, on keys 1 and 2 (the Warrior's weapon switch is on 3). Some abilities are aimed like spells: click a target or press Space.
 
 **Growing.** Each level you choose which stat to raise. Perks are switched off for now and will come from bosses later. Ashborn grow a demonic mutation every 5 levels.
 
@@ -66,7 +66,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Sight and shots.** You see about 8 tiles. Enemy arrows and spells hang in the air for one action before they fly: red tiles are hit next turn, orange ones later, so step aside. The minimap shows explored ground, stairs you have found and enemies in sight.
 
-**Levels.** Killing monsters gives experience. Each level gives you +2 Max HP and +1 to a stat you choose: Strength, Vitality, Dexterity or Intelligence. The cap is level 40. At levels 5, 10, 15 and 20 a Warrior, Rogue, Berserker, Paladin, Monk, Alchemist, Blood Warlock or Elementalist also chooses one of two new abilities or upgrades; other classes will follow.
+**Levels.** Killing monsters gives experience. Each level gives you +2 Max HP and +1 to a stat you choose: Strength, Vitality, Dexterity or Intelligence. The cap is level 40. At levels 5, 10, 15 and 20 you also choose one of two new abilities or upgrades for your class.
 
 **Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). The watch in the top left steps once per turn and runs backwards when you rewind; while you peek it shows extra hands for the turns ahead. Rewinding one turn (R) costs one Sand, and Sands refill the first time you reach each floor. Some rare late-game items give you more. After a rewind, your next action releases an *Echo*: a ghost of you that repeats the turns you erased at half strength, and that enemies may attack. Peeking is free: hold Tab and ghostly outlines show where each monster will be, one turn ahead for each Sand you hold.
 
@@ -90,7 +90,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 ## What's in this prototype
 
-- 10 races and 8 classes with Strength, Vitality, Dexterity and Intelligence, raised by your own choice on every level.
+- 10 races and 9 classes with Strength, Vitality, Dexterity and Intelligence, raised by your own choice on every level.
 - 65 spells from tomes in seven schools, and bows and crossbows with many kinds of ammunition.
 - 12 gear slots (helmet, amulet, cape, armour, gloves, belt, boots, two rings, two hands, ammo) and 29 kinds of weapons, shields and armour in rising materials, from rusty to steel in the Dungeon. Jewellery, belts and capes add lifesteal, thorns, regeneration and more. Gear shows on your character, and enchanted gear glows.
 - 11 scrolls and 8 potions, unidentified until you use or identify them.

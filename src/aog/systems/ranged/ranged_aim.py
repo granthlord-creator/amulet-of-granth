@@ -27,7 +27,7 @@ DEFAULT_REACH = 8
 class RangedAim:
     @staticmethod
     def check(
-        world: World, player: Entity, loadout: RangedLoadout, tile: Point
+        world: World, player: Entity, loadout: RangedLoadout, tile: Point, farther: int = 0
     ) -> tuple[tuple[Point, ...], str | None]:
         """The flight path and None when the shot is possible, else an empty path and a reason."""
         problem = loadout.problem
@@ -38,7 +38,7 @@ class RangedAim:
             return (), "Aim at another tile"
         if not world.game_map.in_bounds(*tile) or not world.is_visible(*tile):
             return (), "You can't see there"
-        reach = loadout.launcher.reach or DEFAULT_REACH
+        reach = (loadout.launcher.reach or DEFAULT_REACH) + farther
         distance = max(abs(tile[0] - start[0]), abs(tile[1] - start[1]))
         if distance > reach:
             return (), f"Out of range ({distance}/{reach} tiles)"

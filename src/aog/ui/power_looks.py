@@ -25,6 +25,7 @@ CLASS_TINTS: dict[str, Color] = {
     "berserker": (160, 74, 24),
     "paladin": (143, 122, 53),
     "monk": (176, 112, 42),
+    "ranger": (104, 122, 40),
     "alchemist": (60, 111, 106),
     "blood_warlock": (110, 16, 48),
     "elementalist": (74, 78, 160),

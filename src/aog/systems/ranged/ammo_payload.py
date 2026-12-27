@@ -26,6 +26,7 @@ from aog.systems.projectiles.base_projectile_payload import BaseProjectilePayloa
 from aog.systems.ranged.ammo_effects import AmmoEffects
 from aog.systems.ranged.ammo_recovery import AmmoRecovery
 from aog.systems.ranged.ranged_hit_resolver import RangedHitResolver
+from aog.systems.ranged.trick_shot import TrickHandler
 
 ARROW_PAYLOAD = "ammo_arrow"
 BOLT_PAYLOAD = "ammo_bolt"
@@ -39,17 +40,22 @@ class AmmoPayload(BaseProjectilePayload):
         resolver: RangedHitResolver,
         effects: AmmoEffects,
         recovery: AmmoRecovery,
+        tricks: dict[str, TrickHandler],
     ) -> None:
         self.key = key
         self._content = content
         self._resolver = resolver
         self._effects = effects
         self._recovery = recovery
+        self._tricks = tricks
 
     def on_hit(
         self, world: World, projectile: Projectile, target: Entity, events: list[BaseEvent]
     ) -> None:
-        self._resolver.strike(world, projectile, target, events)
+        if self._resolver.strike(world, projectile, target, events):
+            trick = self._tricks.get(str(projectile.data.get("trick", "")))
+            if trick is not None and projectile.hit_eids == [target.eid]:
+                trick(world, projectile, target, events)
 
     def on_end(
         self, world: World, projectile: Projectile, point: Point, events: list[BaseEvent]

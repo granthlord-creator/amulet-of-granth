@@ -41,10 +41,11 @@ class CharacterSummaryPanel:
 
     @staticmethod
     def cells(hud: HudState) -> list[tuple[str, str, Color]]:
-        d = hud.rules.stats.derive(hud.world.player)
+        player = hud.world.player
+        d, shot = hud.rules.stats.derive(player), hud.rules.ranged.damage_text(player)
         extra = f" +{d.elemental}" if d.elemental else ""
         return [
-            ("sword", f"{d.phys_min}-{d.phys_max}{extra}", BODY),
+            ("bow", shot, BODY) if shot else ("sword", f"{d.phys_min}-{d.phys_max}{extra}", BODY),
             ("star", f"{d.crit}%", SAND),
             ("clock", f"{d.attack_time}%", MUTED),
             ("shield", str(d.defense), TIME),

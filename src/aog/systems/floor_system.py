@@ -25,13 +25,17 @@ from aog.factories.dungeon_factory import DungeonFactory
 from aog.systems.bones.bone_rules import BoneRules
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.fov_system import FovSystem
+from aog.systems.ranged.fletcher import Fletcher
 
 
 class FloorSystem(BaseSystem):
-    def __init__(self, content: ContentRegistry, dungeon: DungeonFactory, fov: FovSystem) -> None:
+    def __init__(
+        self, content: ContentRegistry, dungeon: DungeonFactory, fov: FovSystem, fletcher: Fletcher
+    ) -> None:
         super().__init__(content)
         self._dungeon = dungeon
         self._fov = fov
+        self._fletcher = fletcher
 
     def enter(self, world: World, number: int, arriving_from_below: bool = False) -> bool:
         """Leave the current floor and enter floor `number`; True on a first visit."""
@@ -75,5 +79,7 @@ class FloorSystem(BaseSystem):
             world.floor_counters.clear()
         place = self._content.place_name(number)
         world.log(f"{place}: {target.name}." if first else f"You return to {place}.")
+        if first:
+            self._fletcher.work(world)
         self._fov.update(world)
         return first

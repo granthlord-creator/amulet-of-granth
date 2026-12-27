@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **The Warrior grows.** At levels 5, 10, 15 and 20 you choose one of two: Weapon Throw or Lunge, Rhythm or Sunder, Execute or Disarm, Zwerchhau or Follow-Up. Other classes will follow.
+- **The Warrior grows.** At levels 5, 10, 15 and 20 you choose one of two: Weapon Throw or Lunge, Rhythm or Sunder, Execute or Disarm, Zwerchhau or Follow-Up.
 - **The Rogue grows too:** Smoke Bomb or Caltrops, Coated Kunai or Cruel Venom, Shadowstep or Decoy, Unseen or Spreading Venom.
 - **The Berserker grows too:** Leap or Skullsplitter, Red Mist or Come and Die, Rend or Shrug Off, Old Wounds or Grudge.
 - **The Paladin grows too:** Judgement or Lay on Hands, Wide Blessing or Faithful Shield, Chains of Light or Shield of Faith, Crusade or Sanctuary.
@@ -15,6 +15,9 @@
 - Holy Retribution never deals more than your maximum health.
 - Fury shows its bonus above the health bar, and it never goes past +180%. Rampage starts to recharge when it ends.
 - **A new class: the Elementalist.** Pick two of five elements at the start. Your elemental hits leave a mark, and a different element makes it react: explode, freeze, jump, root or spread. It learns Elemental Wall or Absorb, Forked Bolt or Quick Change, Prime or Conduit, Third Element or Devotion.
+- **A new class: the Ranger.** Shots deal more damage the farther they fly, and less right next to you. A falcon blinds enemies, and Disengage leaps out of trouble. Learns Volley or Pinning Shot, Keen Falcon or Light Feet, Ricochet or Driving Shot, Eagle Eye or Skirmisher. Low on arrows, a Ranger makes up to 10 on each new floor.
+- The damage shown at the top right is that of your bow or crossbow while you hold a loaded one.
+- The Elf perk Eagle Eye is now called Elven Eyes.
 - **Enemies get wary.** The first backstab on an enemy still deals triple damage, but later ones on the same enemy deal double.
 - While you or an enemy stand in fog, that enemy can't notice you.
 - Closed places on the hotbar show the level that opens them. Hover one to see what you can choose.

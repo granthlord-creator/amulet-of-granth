@@ -54,4 +54,5 @@ def test_starting_gear_is_plain_and_of_the_weakest_material(kit):
     for template in kit.content.classes.values():
         for key in template.gear.values():
             assert not any(getattr(items[key], name, None) for name in PLAIN), key
-            assert items[key].tier == 1, key
+            plain = 0 if items[key].kind == "ammo" else 1
+            assert items[key].tier == plain, key

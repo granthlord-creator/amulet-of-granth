@@ -18,6 +18,7 @@ from __future__ import annotations
 from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.core.base_event import BaseEvent
+from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.projectile import Projectile
 from aog.ecs.world import World
@@ -26,6 +27,8 @@ from aog.systems.combat_system import CombatSystem
 from aog.systems.death_system import DeathSystem
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.ranged.ammo_effects import AmmoEffects
+from aog.systems.ranged.constants import FALCON_MARK
+from aog.systems.ranged.distance_rules import DistanceRules
 from aog.systems.ranged.missile_strike import MissileStrike
 from aog.systems.stats_system import StatsSystem
 
@@ -45,9 +48,15 @@ class RangedHitResolver:
         self._effects = effects
 
     def strike(
-        self, world: World, projectile: Projectile, target: Entity, events: list[BaseEvent]
+        self,
+        world: World,
+        projectile: Projectile,
+        target: Entity,
+        events: list[BaseEvent],
+        share: int = 100,
+        measured: Point | None = None,
     ) -> int:
-        """Hurt the target with the projectile's shot and return the damage dealt."""
+        """Hurt the target and return the damage; the distance may be measured to another tile."""
         player = world.actor(projectile.owner_eid) or world.player
         if not world.hero.alive or not target.alive:
             return 0
@@ -58,10 +67,15 @@ class RangedHitResolver:
             world.log(f"{EchoRules.owner(player)} shot goes wide of the {target.name}.")
             return 0
         ammo = self._content.item(str(projectile.data.get("ammo", "arrows")))
-        power = projectile.power + rng.randint(0, 2)
+        power = (projectile.power + rng.randint(0, 2)) * share / 100
+        power *= int(projectile.data.get("share", 100)) / 100
+        if not projectile.data.get("flat"):
+            mods, end = self._combat.traits(player), measured or target.position.point
+            power *= DistanceRules.pct(mods, projectile.origin, end) / 100
+        sure = target.status.buffs.pop(FALCON_MARK, 0) > 0
         pierce = min(100, max(0, int(projectile.data.get("ap", 0))))
         missile = "bolt" if ammo.launcher == "crossbow" else "arrow"
-        damage = self._missiles.hit(world, player, target, power, pierce, missile, events)
+        damage = self._missiles.hit(world, player, target, power, pierce, missile, events, sure)
         self._effects.on_hit(world, player, target, ammo, damage, events)
         self._missiles.finish(world, player, target, events)
         return damage

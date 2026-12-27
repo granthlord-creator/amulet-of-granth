@@ -168,7 +168,7 @@ class WorldFingerprint:
             status.ward,
             status.ward_turns,
             e.health.leech,
-            e.awareness.last_seen,
+            (e.awareness.last_seen, e.awareness.blind_goal),
             e.awareness.suspicion,
             e.awareness.lost_turns,
             status.poison_trail,

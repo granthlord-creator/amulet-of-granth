@@ -40,12 +40,15 @@ from aog.systems.abilities.conduit_ability import ConduitAbility
 from aog.systems.abilities.crimson_veil_ability import CrimsonVeilAbility
 from aog.systems.abilities.decoy_ability import DecoyAbility
 from aog.systems.abilities.disarm_ability import DisarmAbility
+from aog.systems.abilities.disengage_ability import DisengageAbility
 from aog.systems.abilities.distill_ability import DistillAbility
+from aog.systems.abilities.driving_shot_ability import DrivingShotAbility
 from aog.systems.abilities.elemental_bolt_ability import ElementalBoltAbility
 from aog.systems.abilities.elemental_burst_ability import ElementalBurstAbility
 from aog.systems.abilities.elemental_wall_ability import ElementalWallAbility
 from aog.systems.abilities.empty_step_ability import EmptyStepAbility
 from aog.systems.abilities.execute_ability import ExecuteAbility
+from aog.systems.abilities.falcon_ability import FalconAbility
 from aog.systems.abilities.field_brew_ability import FieldBrewAbility
 from aog.systems.abilities.holy_ground_ability import HolyGroundAbility
 from aog.systems.abilities.hundred_palms_ability import HundredPalmsAbility
@@ -55,9 +58,11 @@ from aog.systems.abilities.lay_on_hands_ability import LayOnHandsAbility
 from aog.systems.abilities.leap_ability import LeapAbility
 from aog.systems.abilities.lunge_ability import LungeAbility
 from aog.systems.abilities.mutagen_ability import MutagenAbility
+from aog.systems.abilities.pinning_shot_ability import PinningShotAbility
 from aog.systems.abilities.pressure_point_ability import PressurePointAbility
 from aog.systems.abilities.prime_ability import PrimeAbility
 from aog.systems.abilities.rend_ability import RendAbility
+from aog.systems.abilities.ricochet_ability import RicochetAbility
 from aog.systems.abilities.self_buff_ability import SelfBuffAbility
 from aog.systems.abilities.self_buff_specs import SELF_BUFF_SPECS
 from aog.systems.abilities.shadowstep_ability import ShadowstepAbility
@@ -72,6 +77,7 @@ from aog.systems.abilities.switch_ability import SwitchAbility
 from aog.systems.abilities.tar_flask_ability import TarFlaskAbility
 from aog.systems.abilities.throw_ability import ThrowAbility
 from aog.systems.abilities.vein_rip_ability import VeinRipAbility
+from aog.systems.abilities.volley_ability import VolleyAbility
 from aog.systems.abilities.weapon_throw_ability import WeaponThrowAbility
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.combat_system import CombatSystem
@@ -87,6 +93,7 @@ from aog.systems.elements.burst_effects import BurstEffects
 from aog.systems.elements.element_strike import ElementStrike
 from aog.systems.fov_system import FovSystem
 from aog.systems.projectiles.projectile_system import ProjectileSystem
+from aog.systems.ranged.ranged_system import RangedSystem
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
 from aog.systems.traits.oath_rules import OathRules
@@ -110,6 +117,7 @@ class AbilityRegistry:
         bursts: BurstEffects,
         absorb: AbsorbRules,
         afflictions: AfflictionSystem,
+        ranged: RangedSystem,
     ) -> None:
         self._stats = stats
         drills, flasks = WeaponDrills(stats), FlaskRules(stats, zones)
@@ -155,6 +163,12 @@ class AbilityRegistry:
             VeinRipAbility(combat, stats),
             BloodTerrorAbility(stats),
             ShareWoundsAbility(stats),
+            FalconAbility(stats),
+            DisengageAbility(ranged, stats, fov),
+            VolleyAbility(ranged),
+            PinningShotAbility(ranged),
+            RicochetAbility(ranged),
+            DrivingShotAbility(ranged),
             ElementalBoltAbility(stats, projectiles),
             ElementalBurstAbility(strike, bursts),
             ElementalWallAbility(stats, zones),

@@ -353,6 +353,90 @@
       ]
     }
   ],
+  "ranger": [
+    {
+      "level": 5,
+      "options": [
+        {
+          "key": "volley",
+          "name": "Volley",
+          "ability": true,
+          "desc": "Arrows rain on a 3x3 area and hit everyone in it for 75% damage."
+        },
+        {
+          "key": "pinning_shot",
+          "name": "Pinning Shot",
+          "ability": true,
+          "desc": "A normal shot that nails the enemy in place for 3 turns, or a boss for 1."
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "options": [
+        {
+          "key": "keen_falcon",
+          "name": "Keen Falcon",
+          "upgrades": [
+            "falcon"
+          ],
+          "mods": {
+            "keen_falcon": 1
+          },
+          "desc": "Your next shot at the falcon's target is a sure crit."
+        },
+        {
+          "key": "light_feet",
+          "name": "Light Feet",
+          "upgrades": [
+            "disengage"
+          ],
+          "mods": {
+            "light_feet": 1
+          },
+          "desc": "Disengage also gives you +5 Speed for 3 turns."
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "options": [
+        {
+          "key": "ricochet",
+          "name": "Ricochet",
+          "ability": true,
+          "desc": "A normal shot that bounces to 2 more enemies within 3 tiles for half damage."
+        },
+        {
+          "key": "driving_shot",
+          "name": "Driving Shot",
+          "ability": true,
+          "desc": "A normal shot that throws the enemy back 3 tiles. If it hits a wall or another enemy, it loses a turn."
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "options": [
+        {
+          "key": "eagle_eye",
+          "name": "Eagle Eye",
+          "mods": {
+            "eagle_eye": 3
+          },
+          "desc": "You see and shoot 3 tiles farther. Enemies don't notice you from that far away."
+        },
+        {
+          "key": "skirmisher",
+          "name": "Skirmisher",
+          "mods": {
+            "skirmisher": 1
+          },
+          "desc": "Your first shot after moving takes half the time, once every 3 turns."
+        }
+      ]
+    }
+  ],
   "monk": [
     {
       "level": 5,

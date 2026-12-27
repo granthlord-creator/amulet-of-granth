@@ -112,12 +112,18 @@ class CombatStatSources:
         if d.finesse:
             raised = DamageScaling.finesse(weapon, d.dexterity) - weapon
             label = f"{STAT_NAMES['dex']} {d.dexterity}"
-            return [*sources, StatSource(ATTRIBUTE, label, raised)]
+            sources.append(StatSource(ATTRIBUTE, label, raised))
+            return self._cut(player, sources, mk.WEAK_MELEE)
         raised = DamageScaling.melee(weapon, d.strength) - weapon
         sources.append(StatSource(ATTRIBUTE, f"{STAT_NAMES['str']} {d.strength}", raised))
         if not GearProfile.of(player, self._content).two_handed:
-            return sources
-        for key in (mk.TWO_HAND_PENALTY, mk.TWO_HAND_CLUMSY):
+            return self._cut(player, sources, mk.WEAK_MELEE)
+        keys = (mk.TWO_HAND_PENALTY, mk.TWO_HAND_CLUMSY, mk.WEAK_MELEE)
+        return self._cut(player, sources, *keys)
+
+    def _cut(self, player: Entity, sources: list[StatSource], *keys: str) -> list[StatSource]:
+        """Add what each of these weaknesses takes away from everything before it."""
+        for key in keys:
             plain = sum(source.amount for source in sources)
             sources += self._traits.steps(
                 player, key, lambda pct, top=plain: max(1, top * max(0, 100 - pct) // 100)

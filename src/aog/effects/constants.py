@@ -57,6 +57,8 @@ ABILITY_GLOWS = {
     "blood_curse": (200, 30, 50),
     "blood_harvest": (200, 30, 50),
     "flowing_water": (110, 190, 235),
+    "falcon": (190, 160, 120),
+    "disengage": (150, 190, 170),
     "crimson_veil": (210, 40, 60),
     "vein_rip": (230, 50, 60),
     "blood_terror": (150, 70, 190),

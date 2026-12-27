@@ -58,6 +58,11 @@ class TraitStatRules:
             phys = phys * max(0, 100 - self._mods.get(key)) // 100
         return max(1, phys)
 
+    def weak_arm(self, phys: int) -> int:
+        """Melee damage of a hero who only ever trained with the bow."""
+        weak = self._mods.get(mk.WEAK_MELEE)
+        return max(1, phys * max(0, 100 - weak) // 100) if weak else phys
+
     def health_from(self, vitality: int) -> int:
         """Health from Vitality; frail heroes get only three quarters of it."""
         if self._mods.has(mk.FRAIL):

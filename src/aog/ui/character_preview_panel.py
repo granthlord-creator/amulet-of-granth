@@ -149,11 +149,12 @@ class CharacterPreviewPanel:
     ) -> None:
         hero, rules = self.hero(choice), self._assets.rules
         d, text = rules.stats.derive(hero), self._theme.text
-        extra = f" +{d.elemental}" if d.elemental else ""
+        extra, shot = f" +{d.elemental}" if d.elemental else "", rules.ranged.damage_text(hero)
+        blow = ("sword", BODY, f"{d.phys_min}-{d.phys_max}{extra} damage")
         results: tuple[tuple[str, Color, str], ...] = (
             ("heart", LOSS, f"{d.max_hp} health"),
             ("gem", MANA_TEXT, f"{rules.stats.max_mana(hero)} mana"),
-            ("sword", BODY, f"{d.phys_min}-{d.phys_max}{extra} damage"),
+            ("bow", BODY, f"{shot} damage") if shot else blow,
             ("shield", TIME, f"{d.defense} defense"),
             ("star", SAND, f"{d.crit}% crit"),
             ("boot", BRASS_LIGHT, f"{d.dodge}% dodge"),

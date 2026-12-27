@@ -27,6 +27,7 @@ class AwarenessComponent:
     suspicion: int = 0
     lost_turns: int = 0
     wary: bool = False
+    blind_goal: Point | None = None
 
     def notice(self, point: Point) -> None:
         self.aware = True

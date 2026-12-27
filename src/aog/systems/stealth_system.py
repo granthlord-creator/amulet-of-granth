@@ -33,6 +33,7 @@ from aog.systems.constants import (
     SUSPICION_GAIN_PCT,
     SUSPICION_LOSS,
 )
+from aog.systems.ranged.constants import BLINDED
 from aog.systems.stats_system import StatsSystem
 
 
@@ -48,6 +49,10 @@ class StealthSystem(BaseSystem):
             return 0.0
         if player.position.point in world.fog.tiles or position.point in world.fog.tiles:
             return 0.0
+        if BLINDED in monster.status.buffs:
+            return 0.0
+        if position.distance_to(player.position) > SIGHT_RADIUS:
+            return 0.0  # Only an Eagle Eye sees this far.
         if self._looks_away(player, monster):
             return 0.0
         perception = self._perception(monster)

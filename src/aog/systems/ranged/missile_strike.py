@@ -38,15 +38,16 @@ class MissileStrike:
         world: World,
         player: Entity,
         target: Entity,
-        power: int,
+        power: float,
         pierce: int,
         missile: str,
         events: list[BaseEvent],
+        sure: bool = False,
     ) -> int:
         """Hurt the target and return the damage; the caller settles a death with finish."""
         stats, outgoing = self._stats.derive(player), self._combat.outgoing
         boost = outgoing.boost(world, player, target, stats, weapon=True)
-        crit = outgoing.is_crit(world.rng, player, stats)
+        crit = outgoing.is_crit(world.rng, player, stats) or sure
         armour = self._stats.defense(target) * (100 - pierce) // 100
         damage = DefenseRules.hit(int(power * boost.factor), armour)
         if crit:

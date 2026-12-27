@@ -24,6 +24,7 @@ from aog.commands.undo_snapshot_protocol import UndoSnapshotProtocol
 from aog.ecs.world import World
 from aog.systems.game_rules import GameRules
 from aog.systems.gear_traits.pace_traits import PaceTraits
+from aog.systems.ranged.skirmish_rules import SkirmishRules
 
 Record = list[str | int]
 
@@ -51,7 +52,9 @@ class BaseCommand(ABC):
         if self.takes_time:
             self._change_pace(world)
             moved = world.player.position.point != start
-            PaceTraits.settle(world.player, rules.modifiers.of(world.player), moved)
+            mods = rules.modifiers.of(world.player)
+            PaceTraits.settle(world.player, mods, moved)
+            SkirmishRules.settle(world.player, mods, moved)
         if self.takes_time and self.advances_world:
             rules.time.advance(world, cost, events)
             self._finish(world, rules)

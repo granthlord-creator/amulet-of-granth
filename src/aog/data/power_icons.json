@@ -2288,6 +2288,58 @@
    "...YYY.....",
    "..YYYYY...."
   ],
+  "keen_falcon": [
+   ".....RRR...",
+   "...RR...RR.",
+   "..R..WWW..R",
+   "..R.WWkWY.R",
+   ".R..WWWWYYR",
+   "..R.WWWW..R",
+   "..RWwWW...R",
+   "..WwRR..RR.",
+   ".Ww...RRR..",
+   "Ww.........",
+   "W.........."
+  ],
+  "light_feet": [
+   "...........",
+   "W....bbb...",
+   "WW...bbb...",
+   "WWW..bbb...",
+   ".WWW.bbb...",
+   "WWWWWbbb...",
+   ".WWWWbbbb..",
+   "...WWbbbbbb",
+   ".....bbbbbb",
+   "C.CC.yyyyyy",
+   "..........."
+  ],
+  "eagle_eye": [
+   "...........",
+   "...YYYYY...",
+   ".YY.....YY.",
+   "Y..WWWWW..Y",
+   "Y.WWYkYWW.Y",
+   "Y.WWkkkWW.Y",
+   "Y.WWYkYWW.Y",
+   "Y..WWWWW..Y",
+   ".YY.....YY.",
+   "...YYYYY...",
+   "..........."
+  ],
+  "skirmisher": [
+   ".......WWW.",
+   "........WW.",
+   ".......b.W.",
+   "......b....",
+   ".y...b.....",
+   ".yyyb......",
+   "..yy....C..",
+   "..y.y..CC..",
+   "......CCCCC",
+   ".......CC..",
+   "........C.."
+  ],
   "red_mist": [
    "YYYYYYYYYYY",
    ".RRRRRRRRR.",

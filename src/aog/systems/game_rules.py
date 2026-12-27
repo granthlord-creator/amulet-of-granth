@@ -52,6 +52,7 @@ from aog.systems.crafts.holy_ground_effect import HolyGroundEffect
 from aog.systems.crafts.holy_retribution import HolyRetribution
 from aog.systems.crafts.kunai_payload import KunaiPayload
 from aog.systems.crafts.pool_effects import AcidPoolEffect, TarFireEffect, ToxicCloudEffect
+from aog.systems.crafts.shot_tricks import ShotTricks
 from aog.systems.crafts.sticky_tar import StickyTar
 from aog.systems.crafts.thrown_weapons import ThrownWeapons
 from aog.systems.crafts.weapon_sets import WeaponSets
@@ -82,6 +83,7 @@ from aog.systems.mana.mana_system import ManaSystem
 from aog.systems.pastime_system import PastimeSystem
 from aog.systems.projectiles.payload_registry import PayloadRegistry
 from aog.systems.projectiles.projectile_system import ProjectileSystem
+from aog.systems.ranged.fletcher import Fletcher
 from aog.systems.ranged.missile_strike import MissileStrike
 from aog.systems.ranged.ranged_system import RangedSystem
 from aog.systems.rest_system import RestSystem
@@ -148,7 +150,7 @@ class GameRules:
     @classmethod
     def build(cls, content: ContentRegistry) -> GameRules:
         modifiers = ModifierSystem(content)
-        stats, fov = StatsSystem(content, modifiers), FovSystem()
+        stats, fov = StatsSystem(content, modifiers), FovSystem(modifiers)
         gear_rules = EquipmentRules(content, modifiers)
         perks = PerkSystem(content, modifiers, stats, gear_rules)
         naming = ItemNamingSystem(content)
@@ -184,6 +186,7 @@ class GameRules:
             content, combat, stats, fov, projectiles, zones, afflictions, reactions, mana
         )
         ranged = RangedSystem(content, combat, stats, projectiles, afflictions, death)
+        ranged.tricks.update(ShotTricks(stats, afflictions, ranged.resolver).handlers)
         levels = LevelGenerator(content)
         populator = FloorPopulator(content, monsters, loot_factory)
         dungeon = DungeonFactory(content, levels, populator, PastimeAssigner(content))
@@ -212,6 +215,7 @@ class GameRules:
             BurstEffects(stats, afflictions, control),
             AbsorbRules(mana),
             afflictions,
+            ranged,
         )
         echoes = EchoSystem(stats, fov, EchoPerformer(combat, abilities, spells, ranged))
         gifts = GiftRoller(content, loot_factory)
@@ -243,7 +247,7 @@ class GameRules:
                 FloorTraps(Caltrops(stats, death), ElementWall(strike), StickyTar(stats)),
             ),
             equipment=equipment,
-            floors=FloorSystem(content, dungeon, fov),
+            floors=FloorSystem(content, dungeon, fov, Fletcher(content, modifiers)),
             items=ItemUseSystem(
                 content, effects, ConsumableRules(content, modifiers), PotionTraits(stats)
             ),

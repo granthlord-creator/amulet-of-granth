@@ -155,6 +155,7 @@ Elemental damage ignores Defense and isn't raised by step 4.
 | Berserker | 3 | 12 | (3 + 1) x 136% = 5 | 5 to 7 | 5 to 6 |
 | Paladin | 4 | 8 | (4 + 1) x 124% = 6 | 6 to 8 | 5 to 7 |
 | Monk | 3 | 10 Dex | 3 x 115% = 3 | 3 to 5 | 3 to 5 |
+| Ranger, one shot | 3 | 11 Dex | 3 x 133% = 3 | 3 to 5 | 3 to 5 |
 | Alchemist | 2 | 7 Dex | 2 x 110% = 2 | 2 to 4 | 2 to 4 |
 | Blood Warlock | 2 | 5 Dex | 2 x 107% = 2 | 2 to 4 | 2 to 4 |
 | Elementalist | 2 | 6 Dex | 2 x 109% = 2 | 2 to 4 | 2 to 4 |
@@ -310,6 +311,7 @@ A crit on a backstab adds only 25% damage, for everyone. Bonuses to crit damage 
 | Burning and spell effects | Power each turn; the strongest one counts unless it stacks | The same |
 | Slowed, frozen or rooted | -4 Speed | Slowed: -40% speed. Frozen: can't act. Rooted: can't move |
 | Afraid | – | Runs away for 5 turns |
+| Blinded | – | Can't shoot, cast or find you, but still hits you if you stand next to it |
 | Hexed | – | Takes 30% more damage |
 
 **Your buffs:**
@@ -375,6 +377,7 @@ crit   = damage x 200%        (backstab: 125%)
 
 - Backstab, Fury, holy damage and lifesteal all work. Your gear's elemental damage does not.
 - Range is limited by the weapon's reach and by your sight of about 8 tiles.
+- A Ranger's shots deal 10% more for each tile past 3, up to 50%, and 40% less at an enemy next to them.
 - Shots can miss if the target walks out of the way.
 - Exploding ammo hits a 3x3 area for a fixed amount.
 
@@ -406,7 +409,7 @@ Each level gives +2 max health and one point. You choose where it goes: Strength
 | 35 | 34,476 |
 | 40 | 49,018 |
 
-At levels 5, 10, 15 and 20 a Warrior, Rogue, Berserker, Paladin, Monk, Alchemist, Blood Warlock or Elementalist also picks one of two talents, listed under [Classes and abilities](#13-classes-and-abilities). The game waits until you choose. Other classes have no talents yet.
+At levels 5, 10, 15 and 20 every class also picks one of two talents, listed under [Classes and abilities](#13-classes-and-abilities). The game waits until you choose.
 
 ### Perks
 
@@ -436,7 +439,7 @@ At levels 5, 10, 15 and 20 a Warrior, Rogue, Berserker, Paladin, Monk, Alchemist
 | Storm Ward | Take 35% less lightning damage | Anyone |
 | Quick Study | +15% experience | Anyone |
 | Versatile | +1 to every attribute | Human |
-| Eagle Eye | +6% crit, recognise 25% more items | Elf |
+| Elven Eyes | +6% crit, recognise 25% more items | Elf |
 | Mountain Heart | +20% health, poison immunity | Dwarf |
 | Blood Frenzy | Crits deal another +50% damage | Orc |
 | Lucky Charm | Another 8% of hits on you miss | Halfling |
@@ -450,6 +453,7 @@ At levels 5, 10, 15 and 20 a Warrior, Rogue, Berserker, Paladin, Monk, Alchemist
 | Unstoppable | Fury grows 50% faster | Berserker |
 | Zealot | +25% more damage to undead and cultists | Paladin |
 | Iron Fist | Fists hit 3 harder | Monk |
+| Sharpshooter | Long shots deal another 3% for each tile past 3 | Ranger |
 | Potent Brews | Potions 25% stronger, bombs hit 3 harder | Alchemist |
 | Crimson Pact | Spells cost 30% less blood, +2% lifesteal | Blood Warlock |
 | Blood Moon | spells cost half, +3% lifesteal | Vampire + Blood Warlock |
@@ -587,6 +591,7 @@ A class is what you do. Every class has two abilities that no other class can ge
 | Berserker | 12 | 9 | 5 | 0 | 10 | 28 | 6 | 4 | 1 |
 | Paladin | 8 | 9 | 3 | 5 | 10 | 28 | 21 | 6 | -1 |
 | Monk | 6 | 7 | 10 | 3 | 11 | 24 | 17 | 4 | 15 |
+| Ranger | 5 | 7 | 11 | 3 | 10 | 24 | 15 | 4 | 17 |
 | Alchemist | 4 | 6 | 7 | 9 | 10 | 19 | 33 | 2 | -3 |
 | Blood Warlock | 5 | 6 | 5 | 10 | 10 | 19 | 0 | 2 | 10 |
 | Elementalist | 4 | 6 | 6 | 10 | 10 | 19 | 36 | 2 | 6 |
@@ -675,6 +680,24 @@ Holy warrior who makes a stand on blessed ground.
 | 10 | **Wide Blessing:** Holy Ground covers 5x5 tiles. **Faithful Shield:** raising Aegis on your Holy Ground renews the ground to its full 8 turns |
 | 15 | **Chains of Light** or **Shield of Faith** |
 | 20 | **Crusade:** Holy Ground moves with you, but burns for half. **Sanctuary:** Holy Ground lasts until you leave it. It stops burning after 8 turns and starts to recharge when you leave |
+
+### Ranger
+
+Deadly from afar, in trouble up close.
+
+- Long shot: shots deal 10% more for each tile past 3, up to 50% at 8 tiles
+- Fletcher: with fewer than 20 arrows, you make up to 10 plain ones the first time you reach a floor. With a crossbow you make bolts
+- *Drawback:* shots at an enemy next to you deal 40% less
+- *Drawback:* melee weapons deal 25% less damage
+- **Abilities:** Falcon, Disengage
+- **Starts with:** Cracked Shortbow, 30 arrows, Worn Jerkin, Rusty Dagger (in the bag)
+
+| Level | Choose one |
+|---|---|
+| 5 | **Volley** or **Pinning Shot** |
+| 10 | **Keen Falcon:** your next shot at the falcon's target is a sure crit. **Light Feet:** Disengage also gives you +5 Speed for 3 turns |
+| 15 | **Ricochet** or **Driving Shot** |
+| 20 | **Eagle Eye:** you see and shoot 3 tiles farther, and enemies don't notice you from that far away. **Skirmisher:** your first shot after moving takes half the time, once every 3 turns |
 
 ### Monk
 
@@ -803,6 +826,12 @@ Humans recharge 20% faster, Kunai included.
 | Hundred Palms | Monk, level 5 | 12 | Four hits on an enemy next to you for 60% damage each |
 | Pressure Point | Monk, level 15 | 15 | For 3 turns, an enemy attacks its nearest ally. Bosses and lone enemies deal half damage to you instead |
 | Stone Breaker | Monk, level 15 | 12 | 100% damage. For 5 turns the enemy has half Defense and deals 25% less damage |
+| Falcon | Ranger | 15 | Blinds an enemy in sight for 3 turns, or a boss for 2. It can't shoot, cast or find you |
+| Disengage | Ranger | 8 | Shoot an enemy next to you for 50% damage, then leap back up to 3 tiles |
+| Volley | Ranger, level 5 | 10 | Arrows rain on a 3x3 area for 75% damage |
+| Pinning Shot | Ranger, level 5 | 12 | 100% damage, and the enemy can't move for 3 turns, or a boss for 1 |
+| Ricochet | Ranger, level 15 | 8 | 100% damage, then 50% to 2 more enemies within 3 tiles |
+| Driving Shot | Ranger, level 15 | 10 | 100% damage, and the enemy flies back 3 tiles. If it hits a wall or another enemy, it loses a turn |
 | Bomb | Alchemist | 10 | Hit a 3x3 group up to 7 tiles away; choose a potion from your bag to mix in |
 | Distill | Alchemist | 5 | Turn two other potions into a Potion of Healing |
 | Tar Flask | Alchemist, level 5 | 12 | Sticky tar on a 3x3 area up to 7 tiles away for 5 turns. Steps in it take enemies twice as long. A bomb sets it on fire: 3 power a turn for 3 turns |
@@ -843,6 +872,11 @@ Humans recharge 20% faster, Kunai included.
 - **Empty Step (Monk):** nobody is too heavy for it. The quick key takes the nearest enemy that isn't next to you. Spells still hit you.
 - **Hundred Palms (Monk):** fire, venom and other extras only work with the first hit, and Defense counts against all four. Stone Breaker first makes it much stronger.
 - **Pressure Point (Monk):** the enemy looks for allies within 5 tiles that it can see. Enemies it kills give you experience. If it has nobody to attack, its blows, arrows and spells do half damage.
+- **Shooting abilities (Ranger):** they need a bow or crossbow and use one arrow or bolt each. Range, walls and the distance bonus are the same as for a normal shot, and the aiming hint shows the bonus.
+- **Falcon (Ranger):** the falcon can't be attacked. A blinded enemy goes to where it last saw you, so walk away. If you stand next to it, it can still hit you.
+- **Disengage (Ranger):** the preview shows where you will land. It doesn't work while you can't move, or without room.
+- **Volley (Ranger):** the arrows come from above, so enemies in front don't protect the others.
+- **Driving Shot (Ranger):** Trolls, Ogres and bosses are too heavy. They are slowed instead.
 - **Pouring (Alchemist):** press Bomb with a fitting potion in your bag, and a small list opens above the button. Choose a potion or a plain bomb, then aim. Mixing costs no extra turn, and the potion is only used up when the bomb flies. It changes that bomb and your next 2, and a new potion replaces the old one. You can also pour one from the bag, which takes a turn. Healing and Fortitude can only be drunk.
 
 | Potion | In a bomb |

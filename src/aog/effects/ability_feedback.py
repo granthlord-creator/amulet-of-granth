@@ -40,10 +40,11 @@ from aog.systems.crafts.constants import (
     TERRIFIED,
 )
 from aog.systems.elements.constants import ABSORB, ABSORBED, BOLT, BURST, CONDUIT, WALL
+from aog.systems.ranged.constants import BLINDED
 
 PRIME = "prime"
 # Drawn on the tile that was aimed at instead of on the hero.
-ON_TILE = frozenset({PRIME, "leap"})
+ON_TILE = frozenset({PRIME, "leap", "volley"})
 BOMB, KUNAI, BACKSTAB = "bomb", "kunai", "backstab"
 WEAPON_THROW = "weapon_throw"
 POSES = {
@@ -68,6 +69,7 @@ POSES = {
     "acid_flask": HeroPose.THROW,
     "field_brew": HeroPose.CAST,
     "mutagen": HeroPose.CAST,
+    "falcon": HeroPose.CAST,
     **dict.fromkeys(
         ("crimson_veil", "vein_rip", "blood_terror", "share_wounds"), HeroPose.CAST
     ),
@@ -85,6 +87,7 @@ STATUS_ART = {
     CHAINED: CHAINED,
     PRESSURED: PRESSURED,
     TERRIFIED: "blood_terror",
+    BLINDED: "falcon",
 }
 TICK_ART = {"holy": "holy_ground"}
 

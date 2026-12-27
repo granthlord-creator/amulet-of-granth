@@ -92,6 +92,9 @@ BUFFS: dict[str, BuffSpec] = {
     "rampage": BuffSpec("Rampaging", 10),
     "shrug_off": BuffSpec("Shrugging it all off", 3),
     "shield_of_faith": BuffSpec("Shielded by faith", 4),
+    "light_feet": BuffSpec("Light-footed", 3),
+    "skirmish": BuffSpec("Ready for a quick shot", 1),
+    "skirmish_rest": BuffSpec("Catching your breath", 3),
     "share_wounds": BuffSpec("Sharing your wounds", 4),
     "mutagen": BuffSpec("Mutated", 8),
     "crane_step": BuffSpec("Light as a crane", 1),
@@ -135,9 +138,11 @@ WAITING_BUFFS: frozenset[str] = frozenset(
         "dug_in",
         "springing",
         "steady_aim",
+        "skirmish",
     }
 )
 BUFF_BONUSES: dict[str, BuffBonus] = {
+    "light_feet": BuffBonus(stats={"spd": 5}),
     "stone_ward": BuffBonus(defense=15),
     "earthen_might": BuffBonus(stats={"str": 4}),
     "mountain_heart": BuffBonus(defense=9),
@@ -153,6 +158,8 @@ BUFF_BONUSES: dict[str, BuffBonus] = {
 MONSTER_BUFFS: dict[str, BuffSpec] = {
     "fear": BuffSpec("Afraid", 5),
     "terrified": BuffSpec("Terrified", 3),
+    "blinded": BuffSpec("Blinded", 3),
+    "falcon_mark": BuffSpec("Marked by the falcon", 10),
     "hex": BuffSpec("Hexed", 8),
     "slowed": BuffSpec("Slowed", 4),
     "frozen": BuffSpec("Frozen", 2),

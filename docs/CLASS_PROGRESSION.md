@@ -1,6 +1,6 @@
 # Class progression
 
-How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar, the icons and the Warrior, the Rogue, the Berserker, the Paladin, the Monk, the Alchemist, the Blood Warlock and the Elementalist up to level 20 are built. The other classes, and everything from level 25 on, are not.**
+How every class grows from level 1 to 40. Designed with Kemal on 2026-12-26, one class at a time. All nine classes are **approved**. **The hotbar, the icons and all nine classes up to level 20 are built. Everything from level 25 on is not.**
 
 What each class can do at level 1 is in [CLASS_DESIGN.md](CLASS_DESIGN.md). This file adds what comes after, plus two new classes: the Elementalist and the Ranger.
 
@@ -332,6 +332,9 @@ Damage is in power, like spells (Spark has 5, Firebolt 10). No class ability cos
 - **Skirmisher** works at most once every 3 turns.
 - **Heartseeker** can't crit, and nothing else multiplies it. Nailed Down slows bosses instead of stunning them.
 - With abilities that hit many times, the special effect of an arrow counts once per enemy.
+- **Decided while building:** Fletcher works below 20 arrows (special ones count) and never fills up past 20; with a crossbow it makes bolts. The falcon needs only sight, no bow and no clear line. A blinded enemy walks to where it last saw you and can still hit you if you stand next to it. A Keen Falcon's mark waits up to 10 turns for the next shot. Disengage chooses the landing by itself, far from the enemy and not beside another one, and the preview shows it. It isn't possible while rooted or without room. Volley comes from above, so nobody stands in the way. Pinning Shot, Ricochet and Driving Shot do nothing extra if the arrow misses. A bounce keeps the distance bonus of the first hit. Enemies don't notice an Eagle Eye from the extra 3 tiles. A Skirmisher's abilities get the quick shot too, and it is lost if you do something else after moving.
+- **Starts with a Shortbow, not a Hunting Bow.** On the early floors a bot with a Hunting Bow lost only 0.3 health per kill, against 1.3 to 2.4 for other classes. With a Shortbow it was 1.0.
+- **Tested:** a simple bot fought on the first Crypts floor for 350 actions at level 20, 12 runs for each set of choices, with a Yew Hunting Bow +1. All four sets survived every run, with 66% to 78% of their health left. Without any choices it ended with 57% and died once. The sets with Volley and Eagle Eye did best. That is a little more than the other classes, so watch the Ranger in the playtest.
 
 **Rejected:** Overwatch (you already shoot everything you see).
 
@@ -457,7 +460,7 @@ Damage is in power, like spells. Costs are a share of max health.
 - **Bosses:** Heartstopper slows them, and Share Wounds passes on only a quarter of the damage.
 
 - **Decided while building:** Share Wounds splits blows, arrows and spells, but not poison or bleeding. The enemy who hits you takes its part too if it is cursed. Curses that Blood Harvest ends are never inherited. Blood Price helps spells, not abilities, and the price of a spell already counts for that spell. Vein Rip ignores Defense like a spell. Blood that is paid back never heals above full health.
-- **Tested:** the same kind of bot as for the Alchemist, 12 runs for each set of choices. All sets with Vein Rip survived every run with 57% to 67% health left. Both sets with Crimson Veil died in 9 of 12 runs, and without any choices it died in 10. A bigger or cheaper shield (up to 50%, or a cost of 5%) hardly changed that, and neither did a shield that hurts the attacker. The Warlock lacks a strong hit against one enemy, and only Vein Rip gives it one. The bot plays badly: it never rests or runs away. **Still open:** what to do about Crimson Veil.
+- **Tested:** the same kind of bot as for the Alchemist, 12 runs for each set of choices. All sets with Vein Rip survived every run with 57% to 67% health left. Both sets with Crimson Veil died in 9 of 12 runs, and without any choices it died in 10. A bigger or cheaper shield (up to 50%, or a cost of 5%) hardly changed that, and neither did a shield that hurts the attacker. The Warlock lacks a strong hit against one enemy, and only Vein Rip gives it one. The bot plays badly: it never rests or runs away. **Crimson Veil waits for the playtest.** One idea, not tested: spells cost no blood while the shield holds.
 
 **Rejected:** a blood golem (a pet), a blood teleport (Shadowstep again), unlimited curses, and Red Strings, which dragged cursed enemies together for no benefit.
 
