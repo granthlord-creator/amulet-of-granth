@@ -65,6 +65,7 @@ from aog.ecs.world import World
 from aog.factories.monster_factory import MonsterFactory
 from aog.systems.bones.bone_rules import BoneRules
 from aog.systems.charges.charge_rules import ChargeRules
+from aog.systems.cold_wave.cold_wave_caster import ColdWaveCaster
 from aog.systems.combat_system import CombatSystem
 from aog.systems.court.queen_attacks import QueenAttacks
 from aog.systems.crafts.constants import CHAINED
@@ -105,7 +106,7 @@ class MonsterBrain(BaseMonsterAi):
             MENDER: MenderBehaviour(),
             CHARGER: ChargerBehaviour(charges),
             SLAMMER: SlammerBehaviour(zones),
-            TOLLER: TollerBehaviour(RemainsRules(monsters)),
+            TOLLER: TollerBehaviour(RemainsRules(monsters), ColdWaveCaster(zones)),
             FEEDER: FeederBehaviour(),
             PHASER: PhaserBehaviour(),
             QUEEN: QueenBehaviour(QueenAttacks(zones, projectiles)),

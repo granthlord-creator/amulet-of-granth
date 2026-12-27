@@ -40,6 +40,14 @@
     {
       "name": "Pale Pink",
       "color": [240, 160, 190]
+    },
+    {
+      "name": "Shimmering Teal",
+      "color": [40, 190, 180]
+    },
+    {
+      "name": "Swirling Silver",
+      "color": [175, 185, 205]
     }
   ],
   "seal_colors": [

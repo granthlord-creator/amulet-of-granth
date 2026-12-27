@@ -34,7 +34,7 @@
 
   {"key": "shield_master", "name": "Shield Master", "desc": "Block 15% more often with a shield", "tags": ["warrior", "paladin"], "mods": {"block": 15}},
   {"key": "assassin", "name": "Assassin", "desc": "Backstabs deal 4x instead of 3x", "tags": ["rogue"], "mods": {"backstab": 100}},
-  {"key": "unstoppable", "name": "Unstoppable", "desc": "Fury grows 50% faster", "tags": ["berserker"], "mods": {"fury": 50}},
+  {"key": "unstoppable", "name": "Unstoppable", "desc": "Fury grows 50% faster", "tags": ["berserker"], "mods": {"fury": 25}},
   {"key": "zealot", "name": "Zealot", "desc": "+25% more damage to undead and cultists", "tags": ["paladin"], "mods": {"holy_bane": 25}},
   {"key": "iron_fist", "name": "Iron Fist", "desc": "Fists hit 3 harder", "tags": ["monk"], "mods": {"martial_arts": 3}},
   {"key": "sharpshooter", "name": "Sharpshooter", "desc": "Long shots deal another 3% for each tile past 3", "tags": ["ranger"], "mods": {"long_shot": 3}},

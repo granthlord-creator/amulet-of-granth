@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 from aog.persistence.save_record import SaveRecord
+from aog.systems.spells.constants import MONSTER_COOLDOWN_PREFIX
 from aog.timeline.world_fingerprint import WorldFingerprint
 
 
@@ -99,3 +100,14 @@ def test_casters_spawn_on_early_floors(kit):
         kinds |= {m.monster.kind for m in world.monsters()}
         kinds |= {m.monster.kind for f in world.floors.values() for m in f.monsters}
     assert {"goblin_archer", "bog_witch"} <= kinds
+
+
+def test_monsters_keep_their_own_pace_with_shared_spells(kit):
+    for template in kit.content.spells.values():
+        assert template.monster_cooldown <= template.cooldown, template.key
+    world, caller = field_with(kit, "storm_caller")
+    world.player.health.hp, waits = 900, []
+    for _ in range(12):
+        kit.perform(world, "wait")
+        waits.append(caller.status.buffs.get(MONSTER_COOLDOWN_PREFIX + "spark", 0))
+    assert 0 < max(waits) <= kit.content.spells["spark"].monster_cooldown + 1

@@ -123,6 +123,7 @@ class StatsSystem(BaseSystem):
             defense, thorns = defense + bonus.defense, thorns + bonus.thorns
             lifesteal, regen = lifesteal + bonus.lifesteal, regen + bonus.regen
             damage_pct += bonus.damage_pct
+            spell_power += bonus.spell_power
         weapons.sort(key=lambda w: w[0], reverse=True)
         weapon = (weapons[0][0] + sum(w[0] // 2 for w in weapons[1:])) if weapons else 1
         attack_time = max((w[1] for w in weapons), default=100)

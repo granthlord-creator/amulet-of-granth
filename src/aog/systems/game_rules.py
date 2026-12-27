@@ -41,6 +41,7 @@ from aog.systems.champions.champion_hits import ChampionHits
 from aog.systems.champions.echo_zone_effect import EchoZoneEffect
 from aog.systems.charges.charge_rules import ChargeRules
 from aog.systems.coffins.coffin_system import CoffinSystem
+from aog.systems.cold_wave.cold_wave_effect import ColdWaveEffect
 from aog.systems.combat_system import CombatSystem
 from aog.systems.court.court_system import CourtSystem
 from aog.systems.court.hands_effect import HandsEffect
@@ -177,6 +178,7 @@ class GameRules:
         zones.effects.register(BombZoneEffect(stats, afflictions))
         zones.effects.register(SlamZoneEffect(stats, afflictions))
         zones.effects.register(RiseZoneEffect())
+        zones.effects.register(ColdWaveEffect(stats, afflictions))
         for landing in (SweepEffect, HandsEffect, VeilEffect):
             zones.effects.register(landing(stats, afflictions))
         zones.effects.register(HolyGroundEffect(combat.outgoing, death))

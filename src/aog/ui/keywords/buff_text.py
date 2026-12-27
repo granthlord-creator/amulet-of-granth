@@ -102,6 +102,7 @@ class BuffText:
         parts = [f"{value:+d} {STAT_NAMES[stat]}" for stat, value in bonus.stats.items()]
         for value, unit in (
             (bonus.damage_pct, "% damage"),
+            (bonus.spell_power, "% spell power"),
             (bonus.defense, " Defense"),
             (bonus.thorns, " thorns"),
             (bonus.lifesteal, "% lifesteal"),

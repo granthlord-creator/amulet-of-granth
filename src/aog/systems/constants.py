@@ -42,9 +42,9 @@ MONSTER_DROP_CHANCE = 0.065
 BASE_MANA = 6
 MANA_PER_INT = 3
 MANA_PER_LEVEL = 2
-MANA_REGEN_BASE = 25
-MANA_REGEN_PER_INT = 5
-MANA_REGEN_PER_LEVEL = 2
+MANA_REGEN_BASE = 6
+MANA_REGEN_PER_INT = 1
+MANA_REGEN_LEVELS = 2
 MONSTER_CONSUMABLE_CHANCE = 0.105
 
 FIRE_ELEMENTAL_BONUS = 3
@@ -86,6 +86,7 @@ BUFFS: dict[str, BuffSpec] = {
     "rooted": BuffSpec("Rooted", 2),
     "might": BuffSpec("Mighty", 20),
     "stoneskin": BuffSpec("Stoneskin", 20),
+    "arcane": BuffSpec("Full of magic", 20),
     "hidden": BuffSpec("Hidden", 6),
     "brace": BuffSpec("Braced", 5),
     "ambush": BuffSpec("Ready to ambush", 3),
@@ -165,6 +166,7 @@ BUFF_BONUSES: dict[str, BuffBonus] = {
     "light_feet": BuffBonus(stats={"spd": 5}),
     "nervous": BuffBonus(stats={"spd": 2}),
     "tipsy": BuffBonus(damage_pct=25),
+    "arcane": BuffBonus(spell_power=30),
     "stone_ward": BuffBonus(defense=15),
     "earthen_might": BuffBonus(stats={"str": 4}),
     "mountain_heart": BuffBonus(defense=9),

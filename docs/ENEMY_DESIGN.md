@@ -80,7 +80,7 @@ Every behaviour except Ambusher is in the game. **Decided:** the Deathadder no l
 | **Crypts** | Skeleton Archer | Shooter | |
 | | Ghoul | Feeder | Sleeps in coffins with a crooked lid, eats bodies |
 | | Frost Wraith | Phaser | Comes through walls, hits hard, dies fast |
-| | Bone Priest | Toller | Its bell raises each body once |
+| | Bone Priest | Toller | Its bell raises each body once. Otherwise it sends out spiralling waves of cold |
 | | Undead Wolf | Rusher, Caller | Howls. Decided: replaces the Rime Wolf |
 | | Crypt Guardian | Protector | Slow and very tough |
 | | Grave Robber | Thief | Carries what it already stole |

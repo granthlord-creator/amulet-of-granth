@@ -26,3 +26,4 @@ class BuffBonus:
     lifesteal: int = 0
     regen: int = 0
     damage_pct: int = 0
+    spell_power: int = 0

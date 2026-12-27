@@ -28,14 +28,16 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.monster_tolled_event import MonsterTolledEvent
 from aog.events.status_applied_event import StatusAppliedEvent
+from aog.systems.cold_wave.cold_wave_caster import ColdWaveCaster
 from aog.systems.noise_system import NoiseSystem
 from aog.systems.remains.remains_rules import RemainsRules
 from aog.world.line_of_fire import LineOfFire
 
 
 class TollerBehaviour(BaseBehaviour):
-    def __init__(self, remains: RemainsRules) -> None:
+    def __init__(self, remains: RemainsRules, cold: ColdWaveCaster) -> None:
         self._remains = remains
+        self._cold = cold
 
     def try_act(self, world: World, monster: Entity, events: list[BaseEvent]) -> bool:
         assert monster.monster is not None
@@ -53,6 +55,8 @@ class TollerBehaviour(BaseBehaviour):
             brain.ringing = True
             events.append(StatusAppliedEvent(monster.eid, "bell_raised", 0))
             world.log(f"The {monster.name} raises its bell!", heard=True)
+            return True
+        if self._cold.try_cast(world, monster, events):
             return True
         if RetreatStep.try_step(world, monster, events):
             return True

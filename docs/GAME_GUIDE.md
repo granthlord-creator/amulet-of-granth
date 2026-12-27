@@ -59,7 +59,7 @@ These are the default keys. Esc > Settings > Change keys puts any of them somewh
 
 Click an explored spot on the minimap or the large map to walk there. Every automatic walk stops when a new enemy comes into view.
 
-The **Sort** button in the bag groups gear, potions, scrolls and tomes, and takes no time. Point at gear on the floor to compare it with what you wear. Rest the mouse on a description to have words like Bleed or Backstab explained.
+The **Sort** button in the bag groups gear, potions, scrolls and tomes, and takes no time. **Shift-click** an item to drop it, with its whole stack, or drag it onto **Drop**. Point at an item in the bag and press **Delete**, or drag it onto **Destroy**, to get rid of it for good. Special and enchanted gear asks for a second click first. All of this is free, except for dropping something you wear. Point at gear on the floor to compare it with what you wear. Rest the mouse on a description to have words like Bleed or Backstab explained.
 
 The settings also hold three volumes, the animation speed, the lighting, screen shake and large text. Lighting can be Full, Steady (no flicker or flashes) or Off (the plain picture, which is also the fastest). During a run they offer **auto-pickup** for potions, scrolls, tomes, ammunition and gear. Picking up still costs its normal turn, so it waits while an enemy is in view, and it skips things you dropped yourself.
 
@@ -84,13 +84,13 @@ attack time = move time x weapon swing %   (a 150% weapon at Speed 10 takes 1.5 
 | Strength | +3% melee damage, and +1 weapon damage per 8 points |
 | Vitality | +2 max health |
 | Dexterity | +1% crit, +1.5% dodge, +1 stealth, +3% bow damage (+2% crossbow) |
-| Intelligence | +5% spell and ability damage, +3 max mana, faster mana, fewer failed spells |
+| Intelligence | +5% spell and ability damage, +3 max mana, slightly faster mana, fewer failed spells |
 | Speed | Shorter moves and attacks |
 
 ```
 max health = (10 + 2 x Vitality + 2 x (Level - 1) + gear) x (100% + health bonuses)
 max mana   = 6 + 3 x Intelligence + 2 x (Level - 1)
-mana/turn  = (25 + 5 x Intelligence + 2 x Level) / 100
+mana/turn  = (6 + Intelligence + Level / 2) / 100
 crit %     = 5 + Dexterity + bonuses                         (max 50)
 dodge %    = 1.5 x Dexterity (this part max 40) + bonuses
 regen      = 1 health every 20 / (1 + regeneration) turns    (fastest: every 4)
@@ -124,7 +124,7 @@ Elemental damage ignores Defense and isn't raised by step 4.
 | Boost | Multiplier |
 |---|---|
 | Damage bonuses | 1 + sum of: Blood Pact 40%, Heavy Hands perk 10% |
-| Fury (Berserker) | 1 + percent of health missing (at 60% missing: x1.6). Rampage counts it double, Grudge adds half again, and the bonus stops at x2.8 |
+| Fury (Berserker) | 1 + half the percent of health missing (at 60% missing: x1.3). Rampage counts it double, Grudge adds half again, and the bonus stops at x1.9 |
 | Backstab (Rogue) | x3 on an unaware enemy, also with Kunai and arrows. Each backstab perk adds 1 more |
 | Weapon habit | See Weapon habits in section 16 |
 | Holy (Paladin) | x1.25 against undead and cultists (x1.5 with Zealot) |
@@ -273,7 +273,7 @@ First-turn chance at 1 / 4 / 8 tiles, and how often you reach the monster unseen
 | The Hunter | 95 | 81% / 60% / 31% | 0% | 99% / 73% / 38% | 0% | 54% / 40% / 21% | 0% |
 | Rime Wolf | 90 | 76% / 56% / 30% | 0% | 94% / 69% / 36% | 0% | 51% / 38% / 20% | 0% |
 | Skeleton Archer | 22 | 9 to 11 | 6 | 9 | 65 | 15 | – | undead | casts Bone Arrow (75% a turn within 7 tiles) |
-| Bone Priest | 26 | 4 to 6 | 6 | 9 | 60 | 18 | – | undead | rings a handbell |
+| Bone Priest | 26 | 4 to 6 | 6 | 9 | 60 | 18 | – | undead | rings a handbell, sends out waves of cold |
 | Ghoul | 46 | 10 to 12 | 6 | 10 | 60 | 24 | – | undead | sleeps in coffins, eats bodies |
 | Undead Wolf | 20 | 7 to 9 | 0 | 13 | 85 | 9 | – | undead, beast | howls |
 | Frost Wraith | 24 | 15 to 17 | 0 | 10 | 80 | 20 | Frost | undead | walks through walls |
@@ -362,6 +362,7 @@ needed Intelligence: tier 1 = 8 to 12, tier 2 = 15 to 20, tier 3 = 24 to 30 (eac
 | | | Helm, Gauntlets, Greaves | 10 each | Tower Shield | 22 |
 
 - Cloth has no burden. Example: Plate with Helm, Gauntlets and Greaves is 70. With 15 Strength, 40% is left. Extra Intelligence does not help.
+- Monsters that know the same spells use their own, shorter cooldowns.
 - A failed cast costs the turn and the mana or blood, but the spell has no cooldown.
 - Blood spells cost a percentage of max health and can't be cast if they would kill you.
 - Read a tome to learn a spell. Eight fit on the hotbar, on Shift and 1 to 8.
@@ -648,7 +649,7 @@ Coated Kunai and Cruel Venom also make the poison ignore half of an enemy's pois
 
 The closer to death, the harder the blows.
 
-- Fury: +1% damage for every 1% of health missing
+- Fury: +0.5% damage for every 1% of health missing
 - *Drawback:* Cannot use shields
 - *Drawback:* 25% of bow and crossbow shots miss
 - *Drawback:* Loud: -10 Stealth
@@ -747,7 +748,7 @@ Borrows power from their own blood.
 - *Drawback:* Frail: a quarter less health from Vitality
 - *Drawback:* Can't use Heavenly weapons
 - **Abilities:** Blood Curse, Blood Harvest
-- **Starts with:** Rusty Dagger, Ragged Robe
+- **Starts with:** Cracked Wand, Ragged Robe
 
 | Level | Choose one |
 |---|---|
@@ -765,7 +766,7 @@ Picks two elements and makes them react.
 - *Drawback:* Frail: a quarter less health from Vitality
 - *Drawback:* Can't learn blood or poison spells
 - **Abilities:** Elemental Bolt, Elemental Burst
-- **Starts with:** Rusty Dagger, Ragged Robe
+- **Starts with:** Cracked Staff, Ragged Robe, Potion of Mana
 
 **Two elements.** The run begins with a choice of two of the five elements. The abilities use them in turns: the next one is shown on their buttons. They move on to the next element after leaving a mark, but not after a reaction.
 
@@ -812,7 +813,7 @@ Humans recharge 20% faster, Kunai included.
 | Decoy | Rogue, level 15 | 20 | Put a dummy next to you. Enemies that are fighting you attack it for 4 turns, or 2 turns if it is a boss |
 | Rampage | Berserker | 30 | For 10 turns Fury counts double and every kill makes your next step or attack free, but you have 9 less Defense and can't read scrolls. It starts to recharge when it ends |
 | Blood Call | Berserker | 20 | Every enemy within 5 tiles must come and fight you up close for 4 turns |
-| Leap | Berserker, level 5 | 10 | Jump up to 4 tiles, even over enemies, and hit everyone next to where you land |
+| Leap | Berserker, level 5 | 10 | Jump up to 4 tiles, even over enemies, and hit everyone next to where you land for 60% damage |
 | Skullsplitter | Berserker, level 5 | 10 | Hit an enemy next to you for 175% damage, ignoring Defense |
 | Rend | Berserker, level 15 | 12 | 50% damage, then the enemy bleeds for 25% of a normal hit each turn for 6 turns. It keeps the Fury you had when you struck |
 | Shrug Off | Berserker, level 15 | 20 | Lose stuns, slows, roots and poison, and ignore new ones for 3 turns |
@@ -955,7 +956,7 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don
 | **Charger** | Orc Reaver, Goblin Shieldbearer | From 2 or 3 tiles away it runs into you at once, for 125% of its attack. There is no warning, and you can't dodge, block or step aside. It needs a free way to you, in any direction. Once every 6 turns |
 | **Slammer** | Ogre | Next to you, it marks the 8 tiles around itself and hits them a turn later for 150% of its attack. You can't dodge or block it, only step back. Once every 5 turns |
 
-| **Toller** | Bone Priest | If it sees a body within 8 tiles, it raises its bell for one action and then rings. Every body it can see stands up. It can ring again after 5 turns |
+| **Toller** | Bone Priest | If it sees a body within 8 tiles, it raises its bell for one action and then rings. Every body it can see stands up. It can ring again after 5 turns. With nobody to wake, it breathes out **waves of cold** when you are 2 to 7 tiles away: a spiral turns outward from where it stood, one tile a turn and up to 6 tiles far, for 12 turns. The marked tiles are hit next turn, for 150% of its attack as frost damage and 3 turns of slowness. Stand between the arms, or step through them towards the priest. The waves end when it dies, and it can cast again after 18 turns |
 | **Feeder** | Ghoul | At 60% health or less it goes to a body within 5 tiles and eats it, which heals 40% of its full health and destroys the body |
 | **Phaser** | Frost Wraith | Walks through walls and furniture when the way around is longer. It never strikes from inside a wall |
 
@@ -1520,6 +1521,8 @@ For drain, the number is the percent of damage healed. For frost, it is the chan
 | Scroll of Blink | 1 | 3 | Teleport to any spot you can see. Click where to go. |
 | Potion of Healing | 1 | 12 | Heals half your max HP and cures poison. |
 | Potion of Purity | 1 | 7 | Cures poison and bleeding and heals a little. |
+| Potion of Mana | 1 | 9 | Restores half your mana. Heals a Blood Warlock for a quarter instead. Everyone knows it from the start. |
+| Potion of Magic | 1 | 6 | +30% spell power for 20 turns. It also helps abilities that grow with Intelligence. |
 | Potion of Haste | 1 | 6 | +5 Speed for 15 turns. |
 | Potion of Might | 1 | 6 | +3 weapon damage for 20 turns. |
 | Potion of Stoneskin | 1 | 6 | +12 Defense for 20 turns. |
@@ -1537,80 +1540,80 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 
 | Spell | Tier | Int | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|---|
-| Blood Lance | 1 | 8 | 8% health | 2 | 8 | 9 damage, heals 12% of damage | A lance of your own blood that heals you a little. |
-| Blood Offering | 1 | 10 | 12% health | 12 | self | you: 15 mana | Turns your blood into mana. |
-| Sanguine Siphon | 1 | 9 | 5% health | 6 | 6 | 8 damage, heals 25% of damage | Tears the life out of an enemy and drinks it. |
-| Crimson Pact | 2 | 18 | 20% health | 25 | self | you: Blood-pacted 10t | Trades your blood for stronger blows and spells. |
-| Exsanguinate | 2 | 16 | 14% health | 12 | self | 10 damage, heals 2 per target | Blood bursts from every enemy around you and heals you. |
-| Hemorrhage | 2 | 15 | 7% health | 5 | 7 | blood 3 x6t, hex 6t | Opens an enemy's veins and makes it take more damage. |
-| Blood Feast | 3 | 25 | 13% health | 16 | 7 | 12 damage, heals 12% of damage | Wrings a group of enemies dry and heals you. |
+| Blood Lance | 1 | 8 | 8% health | 6 | 8 | 9 damage, heals 12% of damage | A lance of your own blood that heals you a little. |
+| Blood Offering | 1 | 10 | 12% health | 20 | self | you: 15 mana | Turns your blood into mana. |
+| Sanguine Siphon | 1 | 9 | 5% health | 10 | 6 | 8 damage, heals 25% of damage | Tears the life out of an enemy and drinks it. |
+| Crimson Pact | 2 | 18 | 20% health | 30 | self | you: Blood-pacted 10t | Trades your blood for stronger blows and spells. |
+| Exsanguinate | 2 | 16 | 14% health | 16 | self | 10 damage, heals 2 per target | Blood bursts from every enemy around you and heals you. |
+| Hemorrhage | 2 | 15 | 7% health | 9 | 7 | blood 3 x6t, hex 6t | Opens an enemy's veins and makes it take more damage. |
+| Blood Feast | 3 | 25 | 13% health | 20 | 7 | 12 damage, heals 12% of damage | Wrings a group of enemies dry and heals you. |
 
 ### Poison
 
 | Spell | Tier | Int | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|---|
-| Fetid Hands | 1 | 11 | 12 mana | 10 | 7 | ground 4t, each turn: 3 damage, each turn: slowed 2t | Hands crawl from the ground, grabbing and hurting everyone in the area. |
-| Venom Bolt | 1 | 8 | 9 mana | 1 | 8 | 3 damage, venom 3 x5t stacking | A dart of venom that poisons more with every hit. |
-| Wither | 1 | 9 | 8 mana | 4 | 7 | rot 2 x10t, slowed 3t | An enemy rots and slows down. |
-| Contagion | 2 | 15 | 18 mana | 9 | 7 | venom 4 x6t | A lingering plague for an enemy and everything next to it. |
-| Miasma | 2 | 18 | 24 mana | 16 | 7 | ground 5t, each turn: venom 2 x3t stacking | A toxic cloud that poisons more every turn. |
-| Virulent Burst | 3 | 24 | 25 mana | 12 | 7 | 150% of remaining damage over time at once | All poison and burning on an enemy erupts at once. |
+| Fetid Hands | 1 | 11 | 12 mana | 14 | 7 | ground 4t, each turn: 3 damage, each turn: slowed 2t | Hands crawl from the ground, grabbing and hurting everyone in the area. |
+| Venom Bolt | 1 | 8 | 9 mana | 5 | 8 | 3 damage, venom 3 x5t stacking | A dart of venom that poisons more with every hit. |
+| Wither | 1 | 9 | 8 mana | 8 | 7 | rot 2 x10t, slowed 3t | An enemy rots and slows down. |
+| Contagion | 2 | 15 | 18 mana | 14 | 7 | venom 4 x6t | A lingering plague for an enemy and everything next to it. |
+| Miasma | 2 | 18 | 24 mana | 20 | 7 | ground 5t, each turn: venom 2 x3t stacking | A toxic cloud that poisons more every turn. |
+| Virulent Burst | 3 | 24 | 25 mana | 16 | 7 | 150% of remaining damage over time at once | All poison and burning on an enemy erupts at once. |
 
 ### Earth
 
 | Spell | Tier | Int | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|---|
-| Boulder | 1 | 10 | 11 mana | 6 | 7 | 18 damage, push 1 | A slow, heavy boulder that knocks its target back. |
-| Earthen Might | 1 | 9 | 9 mana | 20 | self | you: Earth-strong 15t | Draws strength from the ground. |
-| Stone Ward | 1 | 9 | 9 mana | 20 | self | you: Stone-warded 15t | Stone plates cover you. |
-| Mountain Heart | 2 | 16 | 20 mana | 30 | self | you: Mountain-hearted 20t, you: shield 8 for 20t | The mountain guards you with armour and a shield. |
-| Tremor | 2 | 16 | 18 mana | 12 | self | 5 damage, rooted 3t | The ground heaves and roots everyone around you. |
-| Granite Form | 3 | 25 | 30 mana | 35 | self | you: Granite 10t | You become living granite, hard but slow. |
+| Boulder | 1 | 10 | 11 mana | 10 | 7 | 18 damage, push 1 | A slow, heavy boulder that knocks its target back. |
+| Earthen Might | 1 | 9 | 9 mana | 25 | self | you: Earth-strong 15t | Draws strength from the ground. |
+| Stone Ward | 1 | 9 | 9 mana | 25 | self | you: Stone-warded 15t | Stone plates cover you. |
+| Mountain Heart | 2 | 16 | 20 mana | 35 | self | you: Mountain-hearted 20t, you: shield 8 for 20t | The mountain guards you with armour and a shield. |
+| Tremor | 2 | 16 | 18 mana | 16 | self | 5 damage, rooted 3t | The ground heaves and roots everyone around you. |
+| Granite Form | 3 | 25 | 30 mana | 40 | self | you: Granite 10t | You become living granite, hard but slow. |
 
 ### Fire
 
 | Spell | Tier | Int | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|---|
-| Fire Arrow | 1 | 8 | 9 mana | 6 | 10 | 12 damage, burn 3 x3t | A burning arrow from your bow that hits the first enemy in its way. |
-| Firebolt | 1 | 9 | 8 mana | 4 | 8 | 10 damage, burn 2 x3t | A bolt of flame that sets its target on fire. |
-| Conflagrate | 2 | 17 | 20 mana | 14 | 7 | 16 damage, burn 4 x4t | Flames burst from the ground under an enemy. |
-| Fireball | 2 | 18 | 24 mana | 18 | 8 | 14 damage, burn 2 x3t | A slow ball of fire that explodes where it lands. |
-| Pyre | 2 | 17 | 20 mana | 16 | 7 | ground 5t, each turn: 4 damage, each turn: burn 2 x2t | Sets a patch of ground on fire. |
-| Inferno | 3 | 30 | 50 mana | 40 | 7 | 22 damage, burn 5 x5t | A whole area erupts and keeps burning. |
+| Fire Arrow | 1 | 8 | 9 mana | 9 | 10 | 12 damage, burn 3 x3t | A burning arrow from your bow that hits the first enemy in its way. |
+| Firebolt | 1 | 9 | 8 mana | 6 | 8 | 10 damage, burn 2 x3t | A bolt of flame that sets its target on fire. |
+| Conflagrate | 2 | 17 | 20 mana | 18 | 7 | 16 damage, burn 4 x4t | Flames burst from the ground under an enemy. |
+| Fireball | 2 | 18 | 24 mana | 22 | 8 | 14 damage, burn 2 x3t | A slow ball of fire that explodes where it lands. |
+| Pyre | 2 | 17 | 20 mana | 20 | 7 | ground 5t, each turn: 4 damage, each turn: burn 2 x2t | Sets a patch of ground on fire. |
+| Inferno | 3 | 30 | 50 mana | 45 | 7 | 22 damage, burn 5 x5t | A whole area erupts and keeps burning. |
 
 ### Lightning
 
 | Spell | Tier | Int | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|---|
-| Spark | 1 | 8 | 5 mana | 1 | 8 | 5 damage, jumps 1x, 4 damage, 80% each | A fast spark that jumps to another enemy. |
-| Thunderclap | 1 | 12 | 12 mana | 10 | self | 7 damage, frozen 1t (30%), jumps 1x, 5 damage, 80% each | Shocks everyone next to you, sometimes stuns them, and jumps on. |
-| Ball Lightning | 2 | 19 | 24 mana | 14 | 8 | 7 damage, jumps 1x, 5 damage, 80% each | A slow orb that drifts through every enemy in its way and shocks another beside each. |
-| Chain Lightning | 2 | 17 | 20 mana | 8 | 7 | 11 damage, jumps 3x, 9 damage, 80% each | Lightning that jumps from enemy to enemy. |
-| Disintegrate | 2 | 20 | 28 mana | 16 | 10 | 20 damage | A beam that hits every enemy in a line. |
-| Call Lightning | 3 | 26 | 38 mana | 18 | 8 | 20 damage, jumps 2x, 12 damage, 80% each | A thunderbolt from above that forks to more enemies. |
+| Spark | 1 | 8 | 5 mana | 4 | 8 | 5 damage, jumps 1x, 4 damage, 80% each | A fast spark that jumps to another enemy. |
+| Thunderclap | 1 | 12 | 12 mana | 14 | self | 7 damage, frozen 1t (30%), jumps 1x, 5 damage, 80% each | Shocks everyone next to you, sometimes stuns them, and jumps on. |
+| Ball Lightning | 2 | 19 | 24 mana | 18 | 8 | 7 damage, jumps 1x, 5 damage, 80% each | A slow orb that drifts through every enemy in its way and shocks another beside each. |
+| Chain Lightning | 2 | 17 | 20 mana | 14 | 7 | 11 damage, jumps 3x, 9 damage, 80% each | Lightning that jumps from enemy to enemy. |
+| Disintegrate | 2 | 20 | 28 mana | 20 | 10 | 20 damage | A beam that hits every enemy in a line. |
+| Call Lightning | 3 | 26 | 38 mana | 24 | 8 | 20 damage, jumps 2x, 12 damage, 80% each | A thunderbolt from above that forks to more enemies. |
 
 ### Frost
 
 | Spell | Tier | Int | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|---|
-| Frost Bolt | 1 | 8 | 6 mana | 2 | 8 | 7 damage, slow 3t, 15% freeze | A shard of ice that slows and sometimes freezes. |
-| Rime Field | 1 | 11 | 12 mana | 12 | 7 | ground 5t, each turn: 2 damage, each turn: slow 2t, 15% freeze | A field of ice that slows and sometimes freezes everyone in it. |
-| Frost Nova | 2 | 16 | 20 mana | 14 | self | 5 damage, slow 3t, 40% freeze | Frost explodes from you, slowing everyone around you and often freezing them. |
-| Glacial Spike | 2 | 17 | 20 mana | 10 | 7 | 14 damage, slow 4t, 50% freeze | A spike of ice erupts under an enemy and often freezes it. |
-| Blizzard | 3 | 27 | 40 mana | 24 | 7 | ground 4t, each turn: 4 damage, each turn: slow 2t, 10% freeze | A blizzard that slows and sometimes freezes everyone in it. |
-| Shatter | 3 | 24 | 20 mana | 8 | 7 | 11 damage (+150% if chilled) | Cracks an enemy apart, much harder when it is cold. |
+| Frost Bolt | 1 | 8 | 6 mana | 5 | 8 | 7 damage, slow 3t, 15% freeze | A shard of ice that slows and sometimes freezes. |
+| Rime Field | 1 | 11 | 12 mana | 16 | 7 | ground 5t, each turn: 2 damage, each turn: slow 2t, 15% freeze | A field of ice that slows and sometimes freezes everyone in it. |
+| Frost Nova | 2 | 16 | 20 mana | 18 | self | 5 damage, slow 3t, 40% freeze | Frost explodes from you, slowing everyone around you and often freezing them. |
+| Glacial Spike | 2 | 17 | 20 mana | 14 | 7 | 14 damage, slow 4t, 50% freeze | A spike of ice erupts under an enemy and often freezes it. |
+| Blizzard | 3 | 27 | 40 mana | 28 | 7 | ground 4t, each turn: 4 damage, each turn: slow 2t, 10% freeze | A blizzard that slows and sometimes freezes everyone in it. |
+| Shatter | 3 | 24 | 20 mana | 12 | 7 | 11 damage (+150% if chilled) | Cracks an enemy apart, much harder when it is cold. |
 
 ### Wind
 
 | Spell | Tier | Int | Cost | Cooldown | Range | Effects | Description |
 |---|---|---|---|---|---|---|---|
-| Gust | 1 | 8 | 6 mana | 3 | 8 | 4 damage, push 3 | A fast blast of wind that throws an enemy back. |
-| Tailwind | 1 | 9 | 9 mana | 20 | self | you: Hasted 12t | The wind at your back makes you faster. |
-| Wind Step | 1 | 10 | 9 mana | 12 | 6 | you: teleport | Ride the wind to a free tile you can see. |
-| Cyclone | 2 | 15 | 16 mana | 10 | self | 5 damage, push 3 | Hurls everyone next to you away. |
-| Shifting Winds | 2 | 15 | 10 mana | 8 | 7 | swap, slowed 2t | Trade places with an enemy and slow it. |
-| Vortex | 2 | 16 | 18 mana | 12 | 7 | 3 damage, pull 2 | Drags enemies toward its centre. |
-| Hurricane | 3 | 27 | 40 mana | 22 | 7 | 10 damage, push 3 | Batters an area and flings everyone outward. |
+| Gust | 1 | 8 | 6 mana | 7 | 8 | 4 damage, push 3 | A fast blast of wind that throws an enemy back. |
+| Tailwind | 1 | 9 | 9 mana | 25 | self | you: Hasted 12t | The wind at your back makes you faster. |
+| Wind Step | 1 | 10 | 9 mana | 16 | 6 | you: teleport | Ride the wind to a free tile you can see. |
+| Cyclone | 2 | 15 | 16 mana | 14 | self | 5 damage, push 3 | Hurls everyone next to you away. |
+| Shifting Winds | 2 | 15 | 10 mana | 12 | 7 | swap, slowed 2t | Trade places with an enemy and slow it. |
+| Vortex | 2 | 16 | 18 mana | 16 | 7 | 3 damage, pull 2 | Drags enemies toward its centre. |
+| Hurricane | 3 | 27 | 40 mana | 26 | 7 | 10 damage, push 3 | Batters an area and flings everyone outward. |
 
 ### Two-school spells
 

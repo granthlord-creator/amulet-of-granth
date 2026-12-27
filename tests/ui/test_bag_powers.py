@@ -28,6 +28,7 @@ from aog.settings.game_settings import GameSettings
 from aog.states.playing.auto_pilot import AutoPilot
 from aog.states.playing.game_session import GameSession
 from aog.states.playing.player_controller import PlayerController
+from aog.ui.inventory.constants import DESTROY_ZONE, DROP_ZONE
 from aog.ui.inventory.inventory_controller import InventoryController
 from aog.ui.inventory.inventory_layout import InventoryLayout
 from aog.ui.inventory.pour_menu import POUR, PourMenu
@@ -88,3 +89,42 @@ def test_no_click_drinks_a_potion_by_accident(kit):
     controller.handle_event(right, 1000)
     assert controller.menu_for == index
     assert session.world.player.inventory.cells[index] == "potion_poison"
+
+
+def test_shift_click_drops_the_whole_stack(kit, monkeypatch):
+    session, controller = bag(kit, "warrior")
+    index = kit.put(session.world, "potion_might*3")
+    monkeypatch.setattr(pygame.key, "get_mods", lambda: pygame.KMOD_LSHIFT)
+    mouse(controller, pygame.MOUSEBUTTONDOWN, InventoryLayout.bag_rect(index).center, 1000)
+    assert session.world.player.inventory.cells[index] is None
+    assert "potion_might*3" in session.world.floor_items.values()
+
+
+def test_junk_goes_at_once_and_good_gear_asks_first(kit):
+    session, controller = bag(kit, "warrior")
+    cells, floor = session.world.player.inventory.cells, dict(session.world.floor_items)
+    junk, good = kit.put(session.world, "iron_dagger"), kit.put(session.world, "iron_sword+1")
+    drag(controller, InventoryLayout.bag_rect(junk).center, DESTROY_ZONE.center)
+    assert cells[junk] is None and controller.guard.waiting is None
+    drag(controller, InventoryLayout.bag_rect(good).center, DESTROY_ZONE.center)
+    assert cells[good] and controller.guard.waiting == good
+    mouse(controller, pygame.MOUSEBUTTONDOWN, DROP_ZONE.center, 5000)
+    assert cells[good] and controller.guard.waiting is None
+    mouse(controller, pygame.MOUSEBUTTONDOWN, DESTROY_ZONE.center, 6000)
+    assert cells[good]
+    drag(controller, InventoryLayout.bag_rect(good).center, DESTROY_ZONE.center)
+    mouse(controller, pygame.MOUSEBUTTONDOWN, DESTROY_ZONE.center, 9000)
+    assert cells[good] is None and session.world.floor_items == floor
+
+
+def test_delete_destroys_what_the_mouse_points_at_but_nothing_worn(kit):
+    session, controller = bag(kit, "warrior")
+    player = session.world.player
+    index = kit.put(session.world, "scroll_fog*2")
+    press = pygame.event.Event(pygame.KEYDOWN, {"key": pygame.K_DELETE})
+    mouse(controller, pygame.MOUSEMOTION, InventoryLayout.slot_rect("hand1").center, 1000)
+    controller.handle_event(press, 1010)
+    assert player.equipment.slots["hand1"]
+    mouse(controller, pygame.MOUSEMOTION, InventoryLayout.bag_rect(index).center, 1100)
+    controller.handle_event(press, 1110)
+    assert player.inventory.cells[index] is None

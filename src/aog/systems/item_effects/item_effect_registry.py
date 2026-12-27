@@ -31,6 +31,7 @@ from aog.systems.item_effects.fog_effect import FogEffect
 from aog.systems.item_effects.fortitude_effect import FortitudeEffect
 from aog.systems.item_effects.healing_effect import HealingEffect
 from aog.systems.item_effects.identify_effect import IdentifyEffect
+from aog.systems.item_effects.mana_effect import ManaEffect
 from aog.systems.item_effects.noise_effect import NoiseEffect
 from aog.systems.item_effects.poison_cloud_effect import PoisonCloudEffect
 from aog.systems.item_effects.poison_potion_effect import PoisonPotionEffect
@@ -71,6 +72,8 @@ class ItemEffectRegistry:
             "scroll_teleport": TeleportEffect(fov),
             "scroll_blink": BlinkEffect(fov),
             "potion_healing": HealingEffect(stats),
+            "potion_mana": ManaEffect(stats),
+            "potion_magic": TimedBuffEffect("arcane", stats.modifiers),
             "potion_purity": PurityEffect(stats),
             "potion_haste": TimedBuffEffect("haste", stats.modifiers),
             "potion_might": TimedBuffEffect("might", stats.modifiers),

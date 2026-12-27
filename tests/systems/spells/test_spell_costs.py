@@ -46,7 +46,9 @@ def test_mana_regenerates_every_turn(kit):
     mana = kit.rules.mana
     world.player.mana.current = 0
     world.player.mana.maximum = mana.max_mana(world.player)
-    for _ in range(5):
+    per_turn = mana.regen_per_turn(world.player)
+    assert per_turn > 0
+    for _ in range(3 * 100 // per_turn + 1):
         kit.perform(world, "wait")
     assert mana.current(world.player) >= 3
 
@@ -95,3 +97,8 @@ def test_fire_arrow_needs_a_bow(kit):
         assert hunter.health.hp < hunter.health.base_max_hp
     finally:
         del items["test_bow"], items["test_xbow"]
+
+
+def test_a_fresh_elementalist_waits_long_for_mana(kit):
+    world = kit.world(4, "elementalist")
+    assert 14 <= kit.rules.mana.regen_per_turn(world.player) <= 19

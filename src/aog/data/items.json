@@ -388,6 +388,25 @@
     "desc": "Heals a fifth of your health and cures poison and bleeding."
   },
   {
+    "key": "potion_mana",
+    "name": "Potion of Mana",
+    "kind": "potion",
+    "style": "potion",
+    "color": [70, 130, 255],
+    "weight": 9,
+    "familiar": true,
+    "desc": "Restores half your mana. Heals a Blood Warlock for a quarter instead."
+  },
+  {
+    "key": "potion_magic",
+    "name": "Potion of Magic",
+    "kind": "potion",
+    "style": "potion",
+    "color": [170, 90, 240],
+    "weight": 6,
+    "desc": "+30% spell power for 20 turns."
+  },
+  {
     "key": "potion_haste",
     "name": "Potion of Haste",
     "kind": "potion",

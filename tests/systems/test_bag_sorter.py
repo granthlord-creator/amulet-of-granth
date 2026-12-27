@@ -45,6 +45,7 @@ def test_sorting_groups_kinds_and_merges_arrows(kit):
 def test_unknown_items_are_sorted_by_the_name_the_player_sees(kit):
     world = kit.world(1)
     potions = [key for key, item in kit.content.items.items() if item.kind == "potion"]
+    world.identification.known.clear()
     world.identification.learn(potions[0])
     fill(world, *reversed(potions))
     kit.perform(world, "sort_bag")

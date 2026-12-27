@@ -24,10 +24,11 @@ from aog.rendering.constants import TILE
 from aog.systems.bombs.constants import BOMB_ZONE
 from aog.systems.bosses.constants import SLAM_ZONE
 from aog.systems.champions.constants import BURST_ZONE, ECHO_ZONE
+from aog.systems.cold_wave.constants import COLD_ZONE
 from aog.systems.court.constants import HANDS_ZONE, SWEEP_ZONE
 
 MARKED = frozenset(
-    {BOMB_ZONE, BURST_ZONE, ECHO_ZONE, SLAM_ZONE, SWEEP_ZONE, HANDS_ZONE}
+    {BOMB_ZONE, BURST_ZONE, ECHO_ZONE, SLAM_ZONE, SWEEP_ZONE, HANDS_ZONE, COLD_ZONE}
 )
 PULSE = 7.0
 
@@ -43,7 +44,7 @@ class DangerMarkRenderer:
         for zone in world.zones:
             if zone.effect_key not in MARKED:
                 continue
-            last = zone.turns_left <= 1
+            last = zone.turns_left <= 1 or zone.effect_key == COLD_ZONE
             self._fill.fill((*zone.color, int((35 if last else 20) + 30 * beat)))
             for x, y in zone.tiles:
                 if world.is_visible(x, y):

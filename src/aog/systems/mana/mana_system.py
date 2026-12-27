@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
-from aog.systems.constants import MANA_REGEN_BASE, MANA_REGEN_PER_INT, MANA_REGEN_PER_LEVEL
+from aog.systems.constants import MANA_REGEN_BASE, MANA_REGEN_LEVELS, MANA_REGEN_PER_INT
 from aog.systems.stats_system import StatsSystem
 
 PROGRESS_PER_POINT = 100
@@ -44,7 +44,7 @@ class ManaSystem:
             return 0
         intelligence = self._stats.derive(player).intelligence
         level = player.progression.level
-        return MANA_REGEN_BASE + MANA_REGEN_PER_INT * intelligence + MANA_REGEN_PER_LEVEL * level
+        return MANA_REGEN_BASE + MANA_REGEN_PER_INT * intelligence + level // MANA_REGEN_LEVELS
 
     def sync(self, player: Entity) -> None:
         mana = player.mana

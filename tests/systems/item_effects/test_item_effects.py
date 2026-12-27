@@ -91,3 +91,31 @@ def test_potion_buffs_expire(kit):
     for _ in range(30):
         kit.perform(world, "wait")
     assert kit.rules.stats.derive(world.player).speed == speed
+
+
+def test_a_mana_potion_restores_half_and_is_not_wasted(kit):
+    world = kit.world(4, "elementalist")
+    player, mana = world.player, kit.rules.mana
+    index = player.inventory.cells.index("potion_mana")
+    assert kit.rules.naming.is_known(world, "potion_mana")
+    assert kit.perform(world, "use", index) is None
+    mana.sync(player)
+    player.mana.current = 0
+    assert kit.perform(world, "use", index) is not None
+    half = mana.max_mana(player) // 2
+    assert half <= mana.current(player) <= half + 1
+
+
+def test_a_mana_potion_heals_a_blood_warlock(kit):
+    world = kit.world(4, "blood_warlock")
+    player = world.player
+    player.health.hp = 1
+    assert kit.perform(world, "use", kit.put(world, "potion_mana")) is not None
+    assert player.health.hp >= 1 + kit.rules.stats.max_hp(player) // 4
+
+
+def test_a_magic_potion_raises_spell_power(kit):
+    world = kit.world(4, "warrior")
+    before = kit.rules.stats.ability_pct(world.player)
+    kit.perform(world, "use", kit.put(world, "potion_magic"))
+    assert kit.rules.stats.ability_pct(world.player) == before + 30

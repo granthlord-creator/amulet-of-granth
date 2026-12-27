@@ -32,8 +32,8 @@
     "gear": {"hand1": "rusty_axe", "armor": "worn_jerkin"},
     "tunic": [150, 90, 40],
     "abilities": ["rampage", "blood_call"],
-    "mods": {"fury": 100, "no_shield": 1, "inaccurate": 25, "stealth": -10},
-    "pros": ["Fury: +1% damage for every 1% of health missing"],
+    "mods": {"fury": 50, "no_shield": 1, "inaccurate": 25, "stealth": -10},
+    "pros": ["Fury: +0.5% damage for every 1% of health missing"],
     "cons": ["Cannot use shields", "25% of bow and crossbow shots miss", "Loud: -10 Stealth"]
   },
   {
@@ -107,6 +107,7 @@
     "blurb": "Picks two elements and makes them react.",
     "stats": {"str": 4, "vit": 6, "dex": 6, "int": 10, "spd": 10},
     "gear": {"hand1": "cracked_staff", "armor": "ragged_robe"},
+    "bag": ["potion_mana"],
     "tunic": [70, 74, 168],
     "abilities": ["elemental_bolt", "elemental_burst"],
     "mods": {"element_marks": 1, "frail": 1, "no_dark_spells": 1},

@@ -594,7 +594,7 @@
     "behaviours": ["toller"],
     "pastimes": ["guarding", "patrolling"],
     "blood": [230, 225, 200],
-    "desc": "Its bell wakes every body it can see. Stop it before it rings."
+    "desc": "Its bell wakes the dead. When there is nobody to wake, it sends out waves of cold."
   },
   {
     "key": "ghoul",

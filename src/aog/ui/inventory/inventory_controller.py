@@ -4,12 +4,12 @@ Classes or Structs:
 
 Purpose:
     This module turns clicks, double-clicks, right-clicks and drags into inventory actions.
-    It also runs the Scroll of Identify picking mode, where you click the item to identify.
+    Shift-click drops an item, and the Delete key destroys the one under the mouse.
     It tells the playing state when the screen should close.
 
 Description:
     InventoryController is a small State machine over press, drag and pick-target modes.
-    Gear moves go to InventoryCommandPlanner, and on_grab is told which item the mouse took hold of.
+    Gear moves go to InventoryCommandPlanner, and DestroyGuard asks before good gear is lost.
     Everything runs on the main thread and only sends commands, never changes the world directly.
 """
 
@@ -27,6 +27,7 @@ from aog.rendering.constants import GREY
 from aog.systems.item_cells import ItemCells
 from aog.ui.inventory.cell_ref import CellRef
 from aog.ui.inventory.constants import (
+    DESTROY_ZONE,
     DOUBLE_CLICK_MS,
     DRAG_THRESHOLD,
     DROP_ZONE,
@@ -34,6 +35,7 @@ from aog.ui.inventory.constants import (
     SORT_BUTTON,
     SPARE_HANDS,
 )
+from aog.ui.inventory.destroy_guard import DestroyGuard
 from aog.ui.inventory.inventory_command_planner import InventoryCommandPlanner
 from aog.ui.inventory.inventory_host_protocol import InventoryHostProtocol
 from aog.ui.inventory.inventory_layout import InventoryLayout
@@ -55,11 +57,12 @@ class InventoryController:
         self._host = host
         self.layout = layout
         self.planner = InventoryCommandPlanner(host)
+        self.guard = DestroyGuard(host, self.planner)
         self.pick_for: int | None = None
         self.picked: tuple[int, ...] = ()
         self.menu_for: int | None = None
         self.press: CellRef | None = None
-        self.press_pos = (0, 0)
+        self.press_pos = self._pointer = (0, 0)
         self.dragging = False
         self._last_click: tuple[CellRef | None, int] = (None, 0)
 
@@ -71,16 +74,20 @@ class InventoryController:
 
     def handle_event(self, event: pygame.event.Event, now_ms: int) -> bool:
         """Returns False when the screen should close."""
+        if event.type == pygame.MOUSEMOTION:
+            self._pointer = event.pos
         if self.pick_for is not None:
             self._handle_pick(event)
             return True
-        if self._handle_menu(event):
+        if self._handle_menu(event) or self.guard.handle(event):
             return True
         if event.type == pygame.KEYDOWN and (
             event.key == pygame.K_ESCAPE or self._keys.triggers("bag", event.key)
         ):
             return False
-        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_DELETE:
+            self._destroy_pointed()
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:
             ref = self.layout.hit(event.pos)
             if ref and self.item_at(ref):
                 self.double_click(ref)
@@ -99,12 +106,20 @@ class InventoryController:
             if self.dragging:
                 self.dragging = False
                 self._last_click = (None, 0)
+                if DESTROY_ZONE.collidepoint(event.pos):
+                    self.guard.request(source)
+                    return True
                 thrown = DROP_ZONE.collidepoint(event.pos) or not PANEL.collidepoint(event.pos)
                 self.planner.drop(source, self.layout.hit(event.pos), bool(thrown))
             else:
                 self._last_click = (source, now_ms)
                 self._open_menu(source)
         return True
+
+    def _destroy_pointed(self) -> None:
+        ref = self.layout.hit(self._pointer)
+        if ref and self.item_at(ref) and not self.dragging:
+            self.guard.request(ref)
 
     def _open_menu(self, ref: CellRef) -> None:
         """Any click on a potion lets an Alchemist choose between drinking and pouring."""
@@ -139,6 +154,10 @@ class InventoryController:
         ref = self.layout.hit(pos)
         key = self.item_at(ref)
         if not ref or not key:
+            return
+        if pygame.key.get_mods() & pygame.KMOD_SHIFT:
+            self._last_click = (None, 0)
+            self.planner.drop(ref, None, True)
             return
         last_ref, last_time = self._last_click
         if last_ref == ref and now_ms - last_time < DOUBLE_CLICK_MS:

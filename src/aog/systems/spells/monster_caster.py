@@ -53,7 +53,8 @@ class MonsterCaster:
             return False
         spell = ready[0]
         spell.cast(world, monster, player.position.point, events)
-        monster.status.buffs[MONSTER_COOLDOWN_PREFIX + spell.key] = spell.cooldown + 1
+        rest = spell.template.monster_cooldown or spell.cooldown
+        monster.status.buffs[MONSTER_COOLDOWN_PREFIX + spell.key] = rest + 1
         return True
 
     def _ready(self, world: World, monster: Entity, spell: DataSpell) -> bool:

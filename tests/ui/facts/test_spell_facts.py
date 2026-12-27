@@ -103,7 +103,7 @@ def test_frost_bolt_reads_like_the_example(kit):
         "Slow: 3 turns",
         "Freeze: 15% chance, 2 turns",
         "Cost: 6 Mana",
-        "Cooldown: 2 turns",
+        "Cooldown: 5 turns",
         "Range: 8 tiles",
     ]
 

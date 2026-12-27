@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module lets the player discard bag items without spending time.
-    The item lands on the nearest free floor tile.
+    The item, or its whole stack, lands on the nearest free floor tile.
     If no tile is free the command is invalid and the item stays in the bag.
 
 Description:
@@ -42,10 +42,9 @@ class DropFromBagCommand(BaseCommand):
         held = inventory.cells[self.bag_index]
         if held is None:
             return None
-        key, rest = rules.ranged.stacks.split(held)
-        if not rules.loot.leave(world, player.position.point, key):
+        if not rules.loot.leave(world, player.position.point, held):
             return None
-        world.log(f"You drop the {rules.naming.name(world, key)}.")
-        inventory.cells[self.bag_index] = rest
-        events += [InventoryChangedEvent(), ItemDroppedEvent(player.eid, key)]
+        world.log(f"You drop the {rules.naming.name(world, held)}.")
+        inventory.cells[self.bag_index] = None
+        events += [InventoryChangedEvent(), ItemDroppedEvent(player.eid, held)]
         return 0

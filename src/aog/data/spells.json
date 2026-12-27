@@ -16,7 +16,8 @@
    50
   ],
   "intelligence": 8, "hp_cost": 8,
-  "cooldown": 2,
+  "cooldown": 6,
+  "monster_cooldown": 2,
   "range": 8,
   "speed": 5,
   "style": "bolt",
@@ -48,7 +49,8 @@
    50
   ],
   "intelligence": 9, "hp_cost": 5,
-  "cooldown": 6,
+  "cooldown": 10,
+  "monster_cooldown": 6,
   "range": 6,
   "effects": [
    {
@@ -78,7 +80,7 @@
    50
   ],
   "intelligence": 10, "hp_cost": 12,
-  "cooldown": 12,
+  "cooldown": 20,
   "self_effects": [
    {
     "type": "restore_mana",
@@ -103,7 +105,7 @@
    50
   ],
   "intelligence": 15, "hp_cost": 7,
-  "cooldown": 5,
+  "cooldown": 9,
   "range": 7,
   "effects": [
    {
@@ -137,7 +139,8 @@
    50
   ],
   "intelligence": 16, "hp_cost": 14,
-  "cooldown": 12,
+  "cooldown": 16,
+  "monster_cooldown": 12,
   "radius": 2,
   "effects": [
    {
@@ -167,7 +170,7 @@
    50
   ],
   "intelligence": 18, "hp_cost": 20,
-  "cooldown": 25,
+  "cooldown": 30,
   "self_effects": [
    {
     "type": "buff",
@@ -193,7 +196,7 @@
    50
   ],
   "intelligence": 25, "hp_cost": 13,
-  "cooldown": 16,
+  "cooldown": 20,
   "range": 7,
   "radius": 1,
   "effects": [
@@ -224,7 +227,8 @@
    60
   ],
   "intelligence": 8, "mana": 9,
-  "cooldown": 1,
+  "cooldown": 5,
+  "monster_cooldown": 1,
   "range": 8,
   "speed": 4,
   "style": "bolt",
@@ -259,7 +263,7 @@
    60
   ],
   "intelligence": 9, "mana": 8,
-  "cooldown": 4,
+  "cooldown": 8,
   "range": 7,
   "effects": [
    {
@@ -293,7 +297,8 @@
    60
   ],
   "intelligence": 11, "mana": 12,
-  "cooldown": 10,
+  "cooldown": 14,
+  "monster_cooldown": 10,
   "range": 7,
   "radius": 1,
   "ground": [
@@ -332,7 +337,7 @@
    60
   ],
   "intelligence": 15, "mana": 18,
-  "cooldown": 9,
+  "cooldown": 14,
   "range": 7,
   "radius": 1,
   "effects": [
@@ -361,7 +366,7 @@
    60
   ],
   "intelligence": 18, "mana": 24,
-  "cooldown": 16,
+  "cooldown": 20,
   "range": 7,
   "radius": 2,
   "ground": [
@@ -397,7 +402,7 @@
    60
   ],
   "intelligence": 24, "mana": 25,
-  "cooldown": 12,
+  "cooldown": 16,
   "range": 7,
   "effects": [
    {
@@ -423,7 +428,7 @@
    80
   ],
   "intelligence": 9, "mana": 9,
-  "cooldown": 20,
+  "cooldown": 25,
   "self_effects": [
    {
     "type": "buff",
@@ -449,7 +454,7 @@
    80
   ],
   "intelligence": 9, "mana": 9,
-  "cooldown": 20,
+  "cooldown": 25,
   "self_effects": [
    {
     "type": "buff",
@@ -475,7 +480,7 @@
    80
   ],
   "intelligence": 10, "mana": 11,
-  "cooldown": 6,
+  "cooldown": 10,
   "range": 7,
   "speed": 2,
   "style": "orb",
@@ -508,7 +513,7 @@
    80
   ],
   "intelligence": 16, "mana": 18,
-  "cooldown": 12,
+  "cooldown": 16,
   "radius": 2,
   "effects": [
    {
@@ -540,7 +545,7 @@
    80
   ],
   "intelligence": 16, "mana": 20,
-  "cooldown": 30,
+  "cooldown": 35,
   "self_effects": [
    {
     "type": "buff",
@@ -571,7 +576,7 @@
    80
   ],
   "intelligence": 25, "mana": 30,
-  "cooldown": 35,
+  "cooldown": 40,
   "self_effects": [
    {
     "type": "buff",
@@ -597,7 +602,8 @@
    40
   ],
   "intelligence": 9, "mana": 8,
-  "cooldown": 4,
+  "cooldown": 6,
+  "monster_cooldown": 4,
   "range": 8,
   "speed": 4,
   "style": "orb",
@@ -631,7 +637,7 @@
    40
   ],
   "intelligence": 8, "mana": 9,
-  "cooldown": 6,
+  "cooldown": 9,
   "range": 10,
   "speed": 6,
   "style": "arrow",
@@ -666,7 +672,7 @@
    40
   ],
   "intelligence": 17, "mana": 20,
-  "cooldown": 14,
+  "cooldown": 18,
   "range": 7,
   "effects": [
    {
@@ -698,7 +704,7 @@
    40
   ],
   "intelligence": 17, "mana": 20,
-  "cooldown": 16,
+  "cooldown": 20,
   "range": 7,
   "radius": 1,
   "ground": [
@@ -737,7 +743,8 @@
    40
   ],
   "intelligence": 18, "mana": 24,
-  "cooldown": 18,
+  "cooldown": 22,
+  "monster_cooldown": 18,
   "range": 8,
   "speed": 3,
   "style": "orb",
@@ -772,7 +779,7 @@
    40
   ],
   "intelligence": 30, "mana": 50,
-  "cooldown": 40,
+  "cooldown": 45,
   "range": 7,
   "radius": 2,
   "effects": [
@@ -805,7 +812,8 @@
    120
   ],
   "intelligence": 8, "mana": 5,
-  "cooldown": 1,
+  "cooldown": 4,
+  "monster_cooldown": 1,
   "range": 8,
   "speed": 8,
   "style": "bolt",
@@ -840,7 +848,7 @@
    120
   ],
   "intelligence": 12, "mana": 12,
-  "cooldown": 10,
+  "cooldown": 14,
   "radius": 1,
   "effects": [
    {
@@ -879,7 +887,8 @@
    120
   ],
   "intelligence": 17, "mana": 20,
-  "cooldown": 8,
+  "cooldown": 14,
+  "monster_cooldown": 8,
   "range": 7,
   "effects": [
    {
@@ -912,7 +921,7 @@
    120
   ],
   "intelligence": 19, "mana": 24,
-  "cooldown": 14,
+  "cooldown": 18,
   "range": 8,
   "speed": 2,
   "style": "orb",
@@ -948,7 +957,7 @@
    120
   ],
   "intelligence": 20, "mana": 28,
-  "cooldown": 16,
+  "cooldown": 20,
   "range": 10,
   "speed": 12,
   "style": "beam",
@@ -977,7 +986,7 @@
    120
   ],
   "intelligence": 26, "mana": 38,
-  "cooldown": 18,
+  "cooldown": 24,
   "range": 8,
   "effects": [
    {
@@ -1010,7 +1019,8 @@
    255
   ],
   "intelligence": 8, "mana": 6,
-  "cooldown": 2,
+  "cooldown": 5,
+  "monster_cooldown": 2,
   "range": 8,
   "speed": 4,
   "style": "bolt",
@@ -1044,7 +1054,7 @@
    255
   ],
   "intelligence": 11, "mana": 12,
-  "cooldown": 12,
+  "cooldown": 16,
   "range": 7,
   "radius": 1,
   "ground": [
@@ -1083,7 +1093,8 @@
    255
   ],
   "intelligence": 16, "mana": 20,
-  "cooldown": 14,
+  "cooldown": 18,
+  "monster_cooldown": 14,
   "radius": 2,
   "effects": [
    {
@@ -1115,7 +1126,7 @@
    255
   ],
   "intelligence": 17, "mana": 20,
-  "cooldown": 10,
+  "cooldown": 14,
   "range": 7,
   "effects": [
    {
@@ -1147,7 +1158,7 @@
    255
   ],
   "intelligence": 24, "mana": 20,
-  "cooldown": 8,
+  "cooldown": 12,
   "range": 7,
   "effects": [
    {
@@ -1174,7 +1185,7 @@
    255
   ],
   "intelligence": 27, "mana": 40,
-  "cooldown": 24,
+  "cooldown": 28,
   "range": 7,
   "radius": 2,
   "ground": [
@@ -1213,7 +1224,7 @@
    215
   ],
   "intelligence": 8, "mana": 6,
-  "cooldown": 3,
+  "cooldown": 7,
   "range": 8,
   "speed": 7,
   "style": "bolt",
@@ -1246,7 +1257,7 @@
    215
   ],
   "intelligence": 9, "mana": 9,
-  "cooldown": 20,
+  "cooldown": 25,
   "self_effects": [
    {
     "type": "buff",
@@ -1272,7 +1283,7 @@
    215
   ],
   "intelligence": 10, "mana": 9,
-  "cooldown": 12,
+  "cooldown": 16,
   "range": 6,
   "self_effects": [
    {
@@ -1297,7 +1308,7 @@
    215
   ],
   "intelligence": 15, "mana": 10,
-  "cooldown": 8,
+  "cooldown": 12,
   "range": 7,
   "effects": [
    {
@@ -1328,7 +1339,7 @@
    215
   ],
   "intelligence": 16, "mana": 18,
-  "cooldown": 12,
+  "cooldown": 16,
   "range": 7,
   "radius": 2,
   "effects": [
@@ -1360,7 +1371,7 @@
    215
   ],
   "intelligence": 15, "mana": 16,
-  "cooldown": 10,
+  "cooldown": 14,
   "radius": 1,
   "effects": [
    {
@@ -1391,7 +1402,7 @@
    215
   ],
   "intelligence": 27, "mana": 40,
-  "cooldown": 22,
+  "cooldown": 26,
   "range": 7,
   "radius": 2,
   "effects": [

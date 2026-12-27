@@ -211,27 +211,27 @@ Damage is in power, like spells (Spark has 5, Firebolt 10). No class ability cos
 | 10 | **Red Mist:** kills make Rampage last longer, up to 15 turns | **Come and Die:** enemies answering Blood Call arrive with broken armour |
 | 15 | **Rend:** a deep bleed that grows with your Fury | **Shrug Off:** throw off stuns, slows, roots and poison, and ignore new ones for 3 turns |
 | 20 | **Old Wounds:** Fury counts your *lowest* health from the last 10 turns, so healing doesn't calm you at once | **Grudge:** Fury is 50% stronger while only one enemy is next to you |
-| 25 | **Bloodbath:** for 6 turns, Fury is +130%, whatever your health is | |
+| 25 | **Bloodbath:** for 6 turns, Fury is +65%, whatever your health is | |
 | 28 | **Carnage:** hit everyone next to you. If anyone dies, hit again, up to 3 times | **Hunt:** choose an enemy in sight. Until it dies, or for 8 turns, you run faster towards it and nothing can slow you |
 | 31 | **Limit Break:** nothing ignores Blood Call. Bosses answer it for 2 turns | |
 | 34 | **Drenched:** kills during Bloodbath give a free move, as in Rampage | **Last Breath:** when Bloodbath ends, you recover a quarter of your missing health |
 
 | Ability | Recharge | Numbers |
 |---|---|---|
-| Leap | 10 | 4 tiles, 100% damage to everyone next to where you land |
+| Leap | 10 | 4 tiles, 60% damage to everyone next to where you land |
 | Skullsplitter | 10 | 175% damage, ignores Defense |
 | Red Mist | - | Each kill adds 1 turn to Rampage, up to 15 in total |
 | Come and Die | - | Half Defense for 4 turns, as long as Blood Call lasts |
 | Rend | 12 | 50% damage at once, then 25% a turn for 6 turns. Uses the Fury you had when you struck |
 | Shrug Off | 20 | 3 turns |
-| Bloodbath | 60 | 6 turns at +130% Fury |
+| Bloodbath | 60 | 6 turns at +65% Fury |
 | Carnage | 15 | 100% damage to everyone next to you, up to 3 times |
 | Hunt | 20 | Steps towards your prey take half the time |
 
 - Fury multiplies all of these, so they are lower than the Warrior's.
 - **Bloodbath** first acted as if you were at 10% health. That added almost nothing for a Berserker who was already badly hurt, so it is a fixed +130% now. With Rampage it still stops at the cap.
-- **Test first:** Skullsplitter against Queen Ossaria. At +180% Fury it deals 490% of a normal hit.
-- **Fury has one hard cap: +180% damage.** Rampage already gives that at 10% health, so the highest bonus stays the same as today.
+- **Test first:** Skullsplitter against Queen Ossaria. At +90% Fury it deals about 330% of a normal hit.
+- **Fury has one hard cap: +90% damage.** Rampage already gives that at 10% health. It was +180% until play tests showed that it was too much.
 - A kill gives one free action, even if Carnage kills five enemies at once.
 - Rampage only starts to recharge when it ends.
 - **Decided while building:** Leap needs a free tile and can't pass walls, but it works without a target. Rend's bleeding ignores Defense, and a kill by it counts for Rampage. Shrug Off doesn't stop fire, bleeding or pushes. Come and Die doesn't reach bosses, because they ignore Blood Call. Grudge doesn't count bone piles.

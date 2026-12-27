@@ -55,11 +55,11 @@ def test_fury_doubles_in_a_rampage_and_has_a_cap(kit):
     world = berserker(kit)
     assert fury(kit, world) == 0
     wound(kit, world, 50)
-    assert fury(kit, world) == 50
+    assert fury(kit, world) == 25
     world.player.status.buffs["rampage"] = 5
-    assert fury(kit, world) == 100
+    assert fury(kit, world) == 50
     world.player.health.hp = 1
-    assert fury(kit, world) == 180
+    assert fury(kit, world) == 90
 
 
 def test_rampage_recharges_only_after_it_ends(kit):
@@ -151,7 +151,7 @@ def test_rend_keeps_the_fury_of_the_blow(kit):
     ability.activate(world, player, [], angry.position.point)
     wound(kit, world, 100)
     weak, strong = calm.status.dots["rend"][0], angry.status.dots["rend"][0]
-    assert strong == pytest.approx(weak * 1.8, abs=1)
+    assert strong == pytest.approx(weak * 1.4, abs=1)
     before = lost(angry)
     for _ in range(8):
         kit.perform(world, "wait")
@@ -187,7 +187,7 @@ def test_shrug_off_frees_and_protects(kit):
 
 
 def test_old_wounds_keep_burning_after_healing(kit):
-    for talents, expected in (((), 0), (("old_wounds",), 60)):
+    for talents, expected in (((), 0), (("old_wounds",), 30)):
         world = berserker(kit, *talents)
         kit.perform(world, "wait")
         wound(kit, world, 40)
@@ -202,9 +202,9 @@ def test_old_wounds_keep_burning_after_healing(kit):
 def test_grudge_needs_exactly_one_enemy(kit):
     world = berserker(kit, "grudge")
     wound(kit, world, 50)
-    assert fury(kit, world) == 50
+    assert fury(kit, world) == 25
     foe(kit, world, 1)
     foe(kit, world, 3)
-    assert fury(kit, world) == 75
+    assert fury(kit, world) == 37
     foe(kit, world, -1)
-    assert fury(kit, world) == 50
+    assert fury(kit, world) == 25

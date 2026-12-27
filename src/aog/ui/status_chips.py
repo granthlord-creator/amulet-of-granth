@@ -45,6 +45,7 @@ BUFF_ICONS = {
     "sloth": "down",
     "rooted": "down",
     "might": "sword",
+    "arcane": "star",
     "stoneskin": "shield",
     "brace": "shield",
     "brace_firm": "shield",

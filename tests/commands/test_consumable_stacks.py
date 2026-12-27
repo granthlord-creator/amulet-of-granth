@@ -44,14 +44,22 @@ def test_spell_tomes_do_not_stack(kit):
     assert cells[:2] == ["tome_spark", "tome_spark"]
 
 
-def test_using_and_dropping_take_one(kit):
+def test_using_takes_one_and_dropping_takes_all(kit):
     world, cells = hero(kit, "potion_haste*3", "scroll_fog*2")
     assert kit.perform(world, "use", 0) is not None
     assert cells[0] == "potion_haste*2" and world.identification.knows("potion_haste")
     assert kit.perform(world, "drop_inv", 0) is not None
-    assert cells[0] == "potion_haste" and "potion_haste" in world.floor_items.values()
+    assert cells[0] is None and "potion_haste*2" in world.floor_items.values()
     assert kit.perform(world, "use", 1) is not None and cells[1] == "scroll_fog"
     assert kit.perform(world, "use", 1) is not None and cells[1] is None
+
+
+def test_destroying_removes_the_stack_without_a_trace(kit):
+    world, cells = hero(kit, "potion_haste*3")
+    floor, turn = dict(world.floor_items), world.turn
+    assert kit.perform(world, "destroy_inv", 0) is not None
+    assert cells[0] is None and world.floor_items == floor and world.turn == turn
+    assert kit.perform(world, "destroy_inv", 0) is None
 
 
 def test_moving_and_sorting_merge_stacks(kit):

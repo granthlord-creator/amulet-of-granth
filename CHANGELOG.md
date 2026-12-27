@@ -2,6 +2,21 @@
 
 ## After version 0.3
 
+### Balance
+
+- **Mana matters now.** It comes back almost five times slower. Resting still refills it.
+- **New: Potion of Mana** restores half your mana, or heals a Blood Warlock. Elementalists start with one. **New: Potion of Magic** gives 30% more spell power for 20 turns.
+- **Longer cooldowns for every single-school spell.** The cheap bolts wait 4 to 6 turns instead of 1 to 4, and most others 4 to 6 turns longer. Monsters keep their old pace.
+- **Fury is half as strong:** +0.5% damage for each 1% of missing health, 90% at most.
+- **Leap** hits for 60% damage.
+- **Bone Priests send out waves of cold** when there is nobody to wake. The waves spiral outward, hurt and slow. The marked tiles show where they go next.
+
+### The bag
+
+- **Shift-click drops an item** with its whole stack. The Delete key destroys the one under the mouse.
+- **Two fields at the bottom: Drop and Destroy.** Special and enchanted gear asks before it is gone.
+- Saved runs from before this update can't be continued.
+
 ### Tooltips and effects
 
 - **Tooltips speak in numbers.** Every spell and ability now shows its damage, range, area, duration, cost and cooldown for your hero. Requirements only show when you don't meet them.

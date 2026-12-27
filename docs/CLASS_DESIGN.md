@@ -106,18 +106,18 @@ The Warrior changes weapons, the Paladin chooses where the fight happens. Two bu
 
 ### Berserker: Rampage
 
-The Warrior changes weapons, the Paladin holds a spot, the Berserker never stops. Both abilities work with Fury (+1% damage per 1% of missing health), which stays. The numbers are first guesses to test in fights.
+The Warrior changes weapons, the Paladin holds a spot, the Berserker never stops. Both abilities work with Fury (+1% damage per 1% of missing health; halved to 0.5% after play tests), which stays. The numbers are first guesses to test in fights.
 
 | Button | Ability | What it does | Recharge |
 |---|---|---|---|
 | 1 | **Rampage** (replaces Rage) | For 10 turns, Fury counts double, and every kill makes your next step or attack free. -9 Defense, no scrolls and no healing over time while it lasts | 30, counted from its end |
 | 2 | **Blood Call** (replaces War Cry) | Every enemy within 5 tiles must come and fight you up close for 4 turns. Archers put down their bows. Bosses ignore it, Champions shake it off sooner | 20 |
 
-| Damage at | Fury alone | Old Rage | Rampage |
-|---|---|---|---|
-| Full health | 100% | 150% | 100% |
-| Half health | 150% | 225% | 200% |
-| 20% health | 180% | 270% | 260% |
+| Damage at | Fury alone | Rampage |
+|---|---|---|
+| Full health | 100% | 100% |
+| Half health | 125% | 150% |
+| 20% health | 140% | 180% |
 
 - **Weak spot:** one big enemy, because without kills there are no free moves.
 - **Rejected:** not dying for a few turns (too close to the Orc) and paying health for damage (too close to the Blood Warlock).

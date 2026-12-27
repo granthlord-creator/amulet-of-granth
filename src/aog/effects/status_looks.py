@@ -78,7 +78,7 @@ STATUS_LOOKS: dict[str, StatusLook] = {
     **dict.fromkeys(("rooted", "grasped", "petrified", "collapsed", "risen"), RUBBLE),
     **dict.fromkeys(("haste", "hasted", "light_feet", "flowing_water", "fleeing"), WIND),
     **dict.fromkeys(("hex", "terrified", "fear", "weakened", "pressured", "ambush"), CURSE),
-    **dict.fromkeys(("absorb", "absorbed"), CURSE),
+    **dict.fromkeys(("absorb", "absorbed", "arcane"), CURSE),
     **dict.fromkeys(("chained", "shield_of_faith", "faith_held", "retribution"), BLESSING),
     **dict.fromkeys(("blinded", "shrug_off", "keen_moment"), BLESSING),
     **dict.fromkeys(("stoneskin", "brace", "brace_firm", "shielded", "sheltered"), METAL),

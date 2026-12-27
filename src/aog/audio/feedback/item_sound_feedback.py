@@ -22,6 +22,7 @@ from aog.content.item_template import ItemTemplate
 from aog.core.event_bus import EventBus
 from aog.events.element_proc_triggered_event import ElementProcTriggeredEvent
 from aog.events.gear_enchanted_event import GearEnchantedEvent
+from aog.events.item_destroyed_event import ItemDestroyedEvent
 from aog.events.item_dropped_event import ItemDroppedEvent
 from aog.events.item_equipped_event import ItemEquippedEvent
 from aog.events.item_identified_event import ItemIdentifiedEvent
@@ -34,6 +35,7 @@ from aog.events.loot_dropped_event import LootDroppedEvent
 POUCH_VOLUME = 0.45
 GRAB_VOLUME = 0.6
 PLACE_VOLUME = 0.55
+BREAK_VOLUME = 0.7
 
 
 class ItemSoundFeedback:
@@ -43,6 +45,7 @@ class ItemSoundFeedback:
         self.subscriptions = [
             bus.subscribe(ItemPickedUpEvent, self.on_pickup),
             bus.subscribe(ItemDroppedEvent, self.on_drop),
+            bus.subscribe(ItemDestroyedEvent, self.on_destroy),
             bus.subscribe(ItemMovedEvent, self.on_move),
             bus.subscribe(ItemEquippedEvent, self.on_equip),
             bus.subscribe(ItemUnequippedEvent, self.on_unequip),
@@ -66,6 +69,10 @@ class ItemSoundFeedback:
 
     def on_drop(self, event: ItemDroppedEvent) -> None:
         self._c.play(self._selector.drop(self._item(event.item_key)))
+
+    def on_destroy(self, event: ItemDestroyedEvent) -> None:
+        self._c.play(self._selector.drop(self._item(event.item_key)))
+        self._c.play(SoundCue.DEATH_BONES, BREAK_VOLUME)
 
     def on_move(self, event: ItemMovedEvent) -> None:
         self._c.play(self._selector.drop(self._item(event.item_key)), PLACE_VOLUME)

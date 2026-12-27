@@ -8,8 +8,8 @@ Purpose:
     Adding a spell is therefore a new entry in spells json rather than a new class.
 
 Description:
-    SpellTemplate is a frozen slotted dataclass loaded by SpellContentLoader.
-    Delivery is instant or projectile, and shape says what the aimed tile means for the spell.
+    SpellTemplate is a frozen slotted dataclass whose shape says what the aimed tile means.
+    A monster_cooldown of zero means that monsters wait as long as the hero does.
     Effects hit each victim, ground steps act once on the aimed area and self steps on the caster.
 """
 
@@ -41,6 +41,7 @@ class SpellTemplate:
     mana: int = 0
     hp_cost: int = 0
     cooldown: int = 0
+    monster_cooldown: int = 0
     speed: int = 4
     pierce: bool = False
     burst: int = 0

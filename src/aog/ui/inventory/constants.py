@@ -48,8 +48,9 @@ DOUBLE_CLICK_MS = 350
 DRAG_THRESHOLD = 5
 ICON_SIZE = 48
 SORT_BUTTON = pygame.Rect(BAG_ORIGIN[0], 40, 72, 30)
-DROP_ZONE = pygame.Rect(BAG_ORIGIN[0], 616, BAG_WIDTH, 60)
+DROP_ZONE = pygame.Rect(BAG_ORIGIN[0], 616, 174, 60)
+DESTROY_ZONE = pygame.Rect(BAG_ORIGIN[0] + 182, 616, 174, 60)
 HELP_LINES = (
     "Double- or right-click: wear or use.",
-    "Drag: move it, or drop it below.",
+    "Shift-click: drop. Delete key: destroy.",
 )

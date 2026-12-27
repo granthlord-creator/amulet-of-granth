@@ -23,7 +23,7 @@ from aog.events.entity_moved_event import EntityMovedEvent
 from aog.systems.abilities.ability_targeting import AbilityTargeting
 from aog.systems.abilities.base_ground_ability import BaseGroundAbility
 from aog.systems.combat_system import CombatSystem
-from aog.systems.crafts.constants import LEAP_RANGE
+from aog.systems.crafts.constants import LEAP_POWER, LEAP_RANGE
 from aog.systems.facts.damage_forecast import DamageForecast
 from aog.systems.facts.fact import HARM, Fact
 from aog.systems.fov_system import FovSystem
@@ -50,7 +50,7 @@ class LeapAbility(BaseGroundAbility):
     def facts(
         self, world: World, player: Entity, forecast: DamageForecast
     ) -> tuple[Fact, ...]:
-        return (Fact("Damage", forecast.blow(world, player), HARM),)
+        return (Fact("Damage", forecast.blow(world, player, LEAP_POWER), HARM),)
 
     def unavailable(self, world: World, player: Entity) -> str | None:
         return "You can't move" if "rooted" in player.status.buffs else None
@@ -92,5 +92,7 @@ class LeapAbility(BaseGroundAbility):
         world.log("You leap into the fight!")
         for monster in [m for m in world.monsters() if self._reaches(tile, m)]:
             if monster.alive:
-                self._combat.player_attack(world, player, monster, events)
+                self._combat.player_attack(
+                    world, player, monster, events, multiplier=LEAP_POWER
+                )
         return self._stats.attack_time(player)
