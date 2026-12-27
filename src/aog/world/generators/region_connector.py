@@ -1,11 +1,11 @@
 """
 Classes or Structs:
-    RegionConnector: Joins separate areas of a floor with varied passages and loops.
+    RegionConnector: Joins separate areas of a floor with varied passages.
 
 Purpose:
     This module makes sure every part of a mixed floor can be reached.
     Passages differ in shape, so walking between areas does not always feel the same.
-    A few extra links create loops, which give the player a way around or out of a fight.
+    Loops are not its concern, because the LoopDigger adds them once the floor is whole.
 
 Description:
     RegionConnector labels the open areas and links the smallest to its nearest neighbour.
@@ -32,8 +32,8 @@ WANDER = 0.35
 
 
 class RegionConnector:
-    def connect(self, game_map: GameMap, rng: random.Random, loops: int) -> None:
-        """Link every sizeable area, then add extra links between random places."""
+    def connect(self, game_map: GameMap, rng: random.Random) -> None:
+        """Link every sizeable area to the rest."""
         for _ in range(MAX_LINKS):
             labels, sizes = ComponentLabeler.label(game_map.tiles == TileType.FLOOR)
             areas = [i for i, size in enumerate(sizes) if size >= MIN_AREA]
@@ -43,14 +43,6 @@ class RegionConnector:
             others = np.isin(labels, [i for i in areas if i != smallest])
             start, end = self._nearest(rng, labels == smallest, others)
             self.link(game_map, rng, start, end)
-        floor = np.argwhere(game_map.tiles == TileType.FLOOR)
-        for _ in range(loops):
-            a = floor[rng.randrange(len(floor))]
-            gaps = np.abs(floor - a).max(axis=1)
-            near = floor[(gaps >= 8) & (gaps <= 20)]
-            if len(near):
-                b = near[rng.randrange(len(near))]
-                self.link(game_map, rng, (int(a[0]), int(a[1])), (int(b[0]), int(b[1])))
 
     @staticmethod
     def _nearest(

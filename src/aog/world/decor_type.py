@@ -28,3 +28,6 @@ class DecorType(IntEnum):
     CANDLES = 6
     ROSES = 7
     CLOTH = 8
+    BLOOD = 9
+    BEDROLL = 10
+    COBWEB = 11

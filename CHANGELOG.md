@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **39 story rooms.** Some floors now hide hand-made rooms, from a gap in the wall to a full throne hall. Their monsters and loot are placed by hand. Look around, and listen in the Dungeon.
+- **The halls are lived in.** Crates, beds, campfires and tables in the Dungeon, and urns, shrouds and prayer chairs in the Crypts.
+- **More ways round.** Extra passages now open where a wall hides a long detour, so far fewer floors have a single way to the stairs.
+- **Exploring pays.** Loose loot lies more often off the direct way to the stairs.
+- Saved games from earlier versions can't be continued.
 - **The Warrior grows.** At levels 5, 10, 15 and 20 you choose one of two: Weapon Throw or Lunge, Rhythm or Sunder, Execute or Disarm, Zwerchhau or Follow-Up.
 - **The Rogue grows too:** Smoke Bomb or Caltrops, Coated Kunai or Cruel Venom, Shadowstep or Decoy, Unseen or Spreading Venom.
 - **The Berserker grows too:** Leap or Skullsplitter, Red Mist or Come and Die, Rend or Shrug Off, Old Wounds or Grudge.
@@ -22,7 +27,6 @@
 - While you or an enemy stand in fog, that enemy can't notice you.
 - Closed places on the hotbar show the level that opens them. Hover one to see what you can choose.
 - An ability with an upgrade has a small gold mark.
-- Warriors, Rogues, Berserkers, Paladins, Monks, Alchemists and Blood Warlocks in running games get every choice they missed.
 - **The level cap is 40,** and levels past 22 no longer take an enormous amount of experience.
 - **A new hotbar.** Abilities are on 1 to 8 and spells on Shift and 1 to 8, in a row of their own. Learning something no longer moves the other keys.
 - **Every ability and spell has its own picture,** on the hotbar, in the spellbook and on the character screen.

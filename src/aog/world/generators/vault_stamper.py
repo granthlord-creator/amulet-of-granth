@@ -22,37 +22,10 @@ import numpy as np
 from aog.content.biome_template import BiomeTemplate
 from aog.content.content_registry import ContentRegistry
 from aog.world.constants import VAULT_PLACEMENT_ATTEMPTS
-from aog.world.decor_type import DecorType
 from aog.world.game_map import GameMap
-from aog.world.prop_type import PropType
+from aog.world.generators.set_piece_legend import SetPieceLegend
 from aog.world.tile_type import TileType
 
-CELL_TILES = {"#": TileType.WALL, "P": TileType.OBSTACLE}
-CELL_DECOR = {
-    "b": DecorType.BONES,
-    "a": DecorType.ASH,
-    "m": DecorType.MOSS,
-    "o": DecorType.CANDLES,
-    "r": DecorType.ROSES,
-    "v": DecorType.CLOTH,
-}
-CELL_PROPS = {
-    "C": PropType.COFFIN,
-    "G": PropType.COFFIN,
-    "X": PropType.CHAINED_COFFIN,
-    "h": PropType.PEW,
-    "H": PropType.PEW_MOURNER,
-    "T": PropType.FEAST_TABLE,
-    "c": PropType.CHAIR,
-    "g": PropType.GRAVESTONE,
-    "O": PropType.OPEN_GRAVE,
-    "S": PropType.STATUE,
-    "U": PropType.UNFINISHED_STATUE,
-    "k": PropType.HOUND_TOMB,
-    "A": PropType.ALTAR,
-    "i": PropType.CANDELABRUM,
-    "L": PropType.LANTERN,
-}
 LAIR, GUEST = "G", "N"
 
 
@@ -86,15 +59,14 @@ class VaultStamper:
         for _ in range(VAULT_PLACEMENT_ATTEMPTS):
             x = rng.randint(2, game_map.width - vw - 3)
             y = rng.randint(2, game_map.height - vh - 3)
-            if not np.all(game_map.tiles[x - 1 : x + vw + 1, y - 1 : y + vh + 1] == TileType.FLOOR):
+            room = slice(x - 1, x + vw + 1), slice(y - 1, y + vh + 1)
+            if not np.all((game_map.tiles[room] == TileType.FLOOR) & ~game_map.reserved[room]):
                 continue
             waiting = list(guests)
             for j, row in enumerate(rows):
                 for i, cell in enumerate(row):
                     tx, ty = x + i, y + j
-                    game_map.tiles[tx, ty] = CELL_TILES.get(cell, TileType.FLOOR)
-                    if cell in CELL_PROPS:
-                        game_map.put_prop((tx, ty), CELL_PROPS[cell])
+                    SetPieceLegend.put(game_map, (tx, ty), cell)
                     if cell == LAIR:
                         game_map.lair_spots.append((tx, ty))
                     elif cell == GUEST and waiting:
@@ -103,7 +75,5 @@ class VaultStamper:
                         game_map.loot_spots.append((tx, ty))
                     elif cell == "M":
                         game_map.monster_spots.append((tx, ty))
-                    elif cell in CELL_DECOR:
-                        game_map.decor[tx, ty] = CELL_DECOR[cell]
             return True
         return False

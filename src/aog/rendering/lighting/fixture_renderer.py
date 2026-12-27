@@ -95,6 +95,9 @@ class FixtureRenderer:
             elif fixture.kind is FixtureKind.CANDLES:
                 strength = flicker(clock, fixture.phase, TORCH_FLICKER if moving else 0.0)
                 self._halo(screen, x + 16, y + 15, EMBER_HALO, CANDLE_COLOR, strength * 0.5)
+            elif fixture.kind is FixtureKind.CAMPFIRE:
+                strength = flicker(clock, fixture.phase, TORCH_FLICKER if moving else 0.0)
+                self._halo(screen, x + 16, y + 14, TORCH_HALO, CANDLE_COLOR, strength * 0.8)
             elif fixture.kind is FixtureKind.EMBERS:
                 amount = EMBER_FLICKER if moving else 0.0
                 strength = flicker(clock * 0.5, fixture.phase, amount)

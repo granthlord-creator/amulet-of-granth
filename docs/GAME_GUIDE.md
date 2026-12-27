@@ -1139,11 +1139,11 @@ The Crypts below have their own table at the end of this section.
 
 The last five never appear on floors 1 to 4.
 
-- **Monster count:** the number in the table, times 0.9 to 1.15 by floor size. Special monsters and guards of set-piece rooms count towards it.
+- **Monster count:** the number in the table, times 0.9 to 1.15 by floor size. Special monsters and guards of set-piece rooms count towards it. When a story room brings many monsters, the rest of the floor still gets at least half of its number.
 - **Variety:** each monster already on the floor makes its kind less likely to be drawn again.
 - **Packs:** a dog pack is 3 dogs. A goblin patrol is a Shieldbearer and 2 archers. A shaman band is a Shaman, 2 goblins and a Shieldbearer. A goblin mob is 5 goblins, or 6 in a large one, which gets more likely below floor 8. An orc warband is a Drummer with 2 orcs, or 3 in a large one, which gets more likely below floor 7.
-- **Placement:** monsters start at least 12 steps from where you arrive.
-- **On the ground:** 2 pieces of gear and 3 consumables per floor, plus a 60% chance for each treasure spot in set-piece rooms.
+- **Placement:** monsters start at least 10 steps from where you arrive, and members of a group at least 6. You never arrive within 10 steps of the door of a story room.
+- **On the ground:** 2 pieces of gear and 3 consumables per floor, plus a 60% chance for each treasure spot in set-piece rooms. Loose loot favours places far off the direct way to the stairs and avoids corridors.
 - **From monsters:** 6.5% chance of gear, otherwise 10.5% chance of a consumable.
 - **Spell tomes:** consumables are potions, scrolls and tomes. How many of them are tomes depends on the floor and on the spell's tier. Within a tier every spell is equally likely.
 
@@ -1159,7 +1159,17 @@ Tier 3 and two-school spells are meant for later branches. Until then they stay 
 - **Fixed find:** Chronomancer's Hourglass on floor 8.
 - **Gear chance:** weapons, shields and armour follow the material table in section 16. Of the rest, 70% are rings, amulets, capes and belts. Ammunition and the Ashen Tome are weighted by rarity x (1 + the item's first floor).
 
-**Level styles:** more than half of all floors are mosaics of several regions: caves, chambers, pillar halls, ruins, cells, rings and small maze courts. The rest use a classic layout with 2 to 4 patches of other terrain. Every floor also gets 2 to 5 extra links, so there is usually more than one way round.
+**Level styles:** more than half of all floors are mosaics of several regions: caves, chambers, pillar halls, ruins, cells, rings and small maze courts. The rest use a classic layout with 2 to 4 patches of other terrain. Extra links are dug only where a wall hides a long way round: up to 12 straight ones that save more than 20 steps, and up to 2 bent ones that save more than 34. Most floors have a second way to the stairs.
+
+**Story rooms:** 39 hand-made rooms, 23 for the Dungeon and 16 for the Crypts, from a gap in the wall to a throne hall.
+
+- Each has one door, so it is always a dead end. Its monsters and its loot are always the same in kind and place.
+- About a quarter of the floors have none. The rest have one, or sometimes two. None comes twice in a run, and the two largest are half as likely as the others. A second room must fit in half of the floor's monster number.
+- Its gear is extra. Its potions and scrolls count towards the floor's 3, and only what goes past 3 is extra. A ranked piece is never plain.
+- Monsters that watch something can't see behind their backs, like any busy monster.
+- One room has the floor's Champion in it. Then there is no other on that floor.
+
+**Everyday things:** 7 to 11 small groups and 10 to 16 single things stand along the walls, as far as there is room. The Dungeon has crates, beds, campfires and tables. The Crypts have urns, shrouds, prayer chairs and embalming tables. They block your way but never close a passage. Only bookshelves and linen shelves block your sight. Bedrolls, blood and cobwebs lie flat.
 
 **Music:** it grows darker in four stages as you near a biome's last floor. In the Dungeon the stages are floors 1-5, 6-10, 11-14 and 15. The Crypts have three slow organ pieces: floors 1-3, 4-9 and 10.
 

@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     RegionPruner labels open regions with an eight-way flood fill and keeps the biggest.
-    Obstacles that no longer touch the kept region become plain wall.
+    Obstacles that no longer touch the kept region become plain wall, except in hand-made rooms.
     Vault loot and monster spots that fell outside are dropped from the map's lists.
 """
 
@@ -30,7 +30,7 @@ class RegionPruner:
         labels, sizes = ComponentLabeler.label(open_tiles)
         best = max(range(len(sizes)), key=lambda label: sizes[label])
         game_map.tiles[(labels != best) & open_tiles] = TileType.WALL
-        for x, y in zip(*np.nonzero(np.isin(game_map.tiles, STANDING))):
+        for x, y in zip(*np.nonzero(np.isin(game_map.tiles, STANDING) & ~game_map.reserved)):
             if not np.any(labels[max(0, x - 1) : x + 2, max(0, y - 1) : y + 2] == best):
                 game_map.tiles[x, y] = TileType.WALL
         floor = TileType.FLOOR

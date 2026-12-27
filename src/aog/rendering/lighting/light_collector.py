@@ -29,6 +29,8 @@ from aog.rendering.constants import TILE
 from aog.rendering.lighting.constants import (
     BURNING_LIGHT,
     BURNING_REACH,
+    CAMPFIRE_LIGHT,
+    CAMPFIRE_REACH,
     CANDLE_FLICKER,
     CANDLE_LIGHT,
     CANDLE_REACH,
@@ -72,6 +74,7 @@ FIXTURES: dict[FixtureKind, tuple[int, Color, float]] = {
     FixtureKind.STAIRS_UP: (STAIRS_REACH, STAIRS_UP_LIGHT, 0.0),
     FixtureKind.CRYSTAL: (CRYSTAL_REACH, CRYSTAL_LIGHT, 0.0),
     FixtureKind.CANDLES: (CANDLE_REACH, CANDLE_LIGHT, CANDLE_FLICKER),
+    FixtureKind.CAMPFIRE: (CAMPFIRE_REACH, CAMPFIRE_LIGHT, TORCH_FLICKER),
 }
 
 

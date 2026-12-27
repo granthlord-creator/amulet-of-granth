@@ -25,6 +25,7 @@ from aog.content.champion_book import ChampionBook
 from aog.content.class_path import NO_PATH, ClassPath
 from aog.content.element_template import ElementTemplate
 from aog.content.floor_spec import FloorSpec
+from aog.content.furnishing_template import FurnishingTemplate
 from aog.content.gear_catalog import GearCatalog
 from aog.content.item_template import ItemTemplate
 from aog.content.monster_template import MonsterTemplate
@@ -33,6 +34,7 @@ from aog.content.player_class_template import PlayerClassTemplate
 from aog.content.progression_rules import ProgressionRules
 from aog.content.race_template import RaceTemplate
 from aog.content.ranked_gear_forge import RankedGearForge
+from aog.content.scene_template import SceneTemplate
 from aog.content.special_spawns import SpecialTable
 from aog.content.spell_template import SpellTemplate
 from aog.content.trinket_forge import TrinketForge
@@ -68,6 +70,8 @@ class ContentRegistry:
     arguments: tuple[ArgumentScript, ...] = field(default=())
     branches: dict[str, str] = field(default_factory=dict)
     paths: dict[str, ClassPath] = field(default_factory=dict)
+    scenes: dict[str, SceneTemplate] = field(default_factory=dict)
+    furnishings: dict[str, FurnishingTemplate] = field(default_factory=dict)
 
     def __deepcopy__(self, memo: dict[int, Any]) -> ContentRegistry:
         return self

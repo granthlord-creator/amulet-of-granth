@@ -55,6 +55,7 @@ def test_a_hurled_weapon_comes_back_when_walked_over(kit, blows):
     player, target = world.player, foe(kit, world, 4)
     gear, spot = player.equipment, target.position.point
     sword, shield = gear.slots["hand1"], gear.slots["hand2"]
+    world.floor_items.clear()
     assert kit.perform(world, "ability", "weapon_throw", *spot) is not None
     assert blows == [1.5] and target.health.hp < 500
     assert gear.slots["hand1"] == "rusty_greatsword" and gear.spare == {"hand2": shield}
@@ -97,6 +98,7 @@ def test_the_stairs_bring_a_hurled_weapon_along(kit):
     world = warrior(kit, "weapon_throw")
     player, target = world.player, foe(kit, world, 3)
     sword = player.equipment.slots["hand1"]
+    world.floor_items.clear()
     kit.perform(world, "ability", "weapon_throw", *target.position.point)
     kit.rules.floors.enter(world, 2)
     kit.clear_monsters(world)

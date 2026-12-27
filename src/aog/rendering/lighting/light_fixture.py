@@ -30,6 +30,7 @@ class FixtureKind(Enum):
     CRYSTAL = "crystal"
     WINDOW = "window"
     CANDLES = "candles"
+    CAMPFIRE = "campfire"
 
 
 ON_WALLS = frozenset({FixtureKind.TORCH, FixtureKind.WINDOW})

@@ -64,7 +64,7 @@ class PastimeAssigner:
     def _open_ground(floor_state: FloorState) -> np.ndarray:
         """Tiles a busy monster may use: away from the arrival point and off the stairs."""
         game_map = floor_state.game_map
-        ground = game_map.walkable & (game_map.distances_from(*game_map.start) >= NEAR_DISTANCE)
+        ground = game_map.common & (game_map.distances_from(*game_map.start) >= NEAR_DISTANCE)
         for stairs in (game_map.stairs_down, game_map.stairs_up):
             if stairs is not None:
                 ground[stairs] = False

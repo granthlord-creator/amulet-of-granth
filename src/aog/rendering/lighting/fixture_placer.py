@@ -25,7 +25,7 @@ from aog.rendering.lighting.constants import TORCH_SPACING
 from aog.rendering.lighting.light_fixture import FixtureKind, LightFixture
 from aog.world.decor_type import DecorType
 from aog.world.game_map import GameMap
-from aog.world.prop_type import BURNING_PROPS
+from aog.world.prop_type import BURNING_PROPS, PropType
 from aog.world.tile_type import TileType
 
 BURNING = sorted(BURNING_PROPS)
@@ -49,6 +49,8 @@ class FixturePlacer:
         burning = (game_map.decor == DecorType.CANDLES) & (game_map.tiles == TileType.FLOOR)
         burning |= np.isin(game_map.prop, BURNING) & (game_map.tiles == TileType.FURNITURE)
         fixtures += [LightFixture(FixtureKind.CANDLES, *p) for p in cls._points(burning)]
+        campfires = (game_map.prop == PropType.CAMPFIRE) & (game_map.tiles == TileType.FURNITURE)
+        fixtures += [LightFixture(FixtureKind.CAMPFIRE, *p) for p in cls._points(campfires)]
         scorched = (game_map.decor == DecorType.SCORCH) & (game_map.tiles == TileType.FLOOR)
         fixtures += [LightFixture(FixtureKind.EMBERS, *p) for p in cls._points(scorched)]
         for tile, kind in (

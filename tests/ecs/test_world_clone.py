@@ -40,9 +40,10 @@ def changeable(value, found: dict[int, object]) -> dict[int, object]:
 
 
 def test_clone_shares_nothing_that_can_change(kit):
-    timeline = kit.timeline(4, "blood_warlock", "vampire")
+    timeline = kit.timeline(1, "blood_warlock", "vampire")
     kit.play(timeline, 40)
     world = timeline.world
+    assert world.hero.alive, "pick a seed on which the hero survives"
     twin = world.clone()
     assert WorldFingerprint.of(twin) == WorldFingerprint.of(world)
     assert not changeable(world, {}).keys() & changeable(twin, {}).keys()

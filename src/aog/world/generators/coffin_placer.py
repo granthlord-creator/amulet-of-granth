@@ -50,7 +50,7 @@ class CoffinPlacer:
         tiles = game_map.tiles
         kept = {*game_map.loot_spots, *game_map.monster_spots}
         kept |= {point for point, _ in game_map.guest_spots}
-        floor = tiles == TileType.FLOOR
+        floor = (tiles == TileType.FLOOR) & ~game_map.reserved
         found: list[Point] = []
         for x, y in np.argwhere(floor).tolist():
             if not (2 <= x < game_map.width - 2 and 2 <= y < game_map.height - 2):

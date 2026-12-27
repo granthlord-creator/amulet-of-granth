@@ -35,10 +35,15 @@ class FeatureScatterer:
         inner = tiles[2 : game_map.width - 2, 2 : game_map.height - 2]
         for x, y in (np.argwhere(inner == TileType.FLOOR) + 2).tolist():
             if (
-                rng.random() < density
+                not game_map.reserved[x, y]
+                and rng.random() < density
                 and (x, y) not in reserved
                 and np.all(tiles[x - 1 : x + 2, y - 1 : y + 2] == TileType.FLOOR)
             ):
                 tiles[x, y] = TileType.OBSTACLE
-            elif game_map.decor[x, y] == DecorType.NONE and rng.random() < biome.decor_density:
+            elif (
+                game_map.decor[x, y] == DecorType.NONE
+                and not game_map.reserved[x, y]
+                and rng.random() < biome.decor_density
+            ):
                 game_map.decor[x, y] = rng.choice(biome.decor)

@@ -4,13 +4,13 @@ Classes or Structs:
 
 Purpose:
     This module runs the whole terrain pipeline for a floor.
-    It picks a layout, stamps vaults, removes cut-off parts, scatters features and places stairs.
+    It picks a layout, builds scenes and vaults, digs loops, furnishes the halls and places stairs.
     Being pure and seeded, it can run on a worker thread and always gives the same map.
 
 Description:
     LevelGenerator is a Template Method over the pipeline steps, each held by a small collaborator.
     The layout is a Strategy chosen by weight from the biome table for this floor.
-    It retries a layout up to twenty times when the open area comes out too small.
+    It retries when the open area is too small, and a few times when a planned scene did not fit.
 """
 
 from __future__ import annotations
@@ -20,6 +20,7 @@ import random
 import numpy as np
 
 from aog.content.content_registry import ContentRegistry
+from aog.content.scene_template import SceneTemplate
 from aog.world.constants import (
     FIXED_LAYOUTS,
     GENERATION_ATTEMPTS,
@@ -27,6 +28,7 @@ from aog.world.constants import (
     MAP_WIDTH,
     MIN_FLOOR_TILES,
     OPEN_LAYOUTS,
+    SCENE_ATTEMPTS,
     TILE_VARIANTS,
     UNBLENDED_LAYOUTS,
 )
@@ -35,9 +37,12 @@ from aog.world.generators.coffin_placer import CoffinPlacer
 from aog.world.generators.corner_opener import CornerOpener
 from aog.world.generators.feature_blender import FeatureBlender
 from aog.world.generators.feature_scatterer import FeatureScatterer
+from aog.world.generators.furnisher import Furnisher
 from aog.world.generators.layout_registry import LayoutRegistry
+from aog.world.generators.loop_digger import LoopDigger
 from aog.world.generators.region_connector import RegionConnector
 from aog.world.generators.region_pruner import RegionPruner
+from aog.world.generators.scene_placer import ScenePlacer
 from aog.world.generators.stair_placer import StairPlacer
 from aog.world.generators.vault_stamper import VaultStamper
 from aog.world.tile_type import TileType
@@ -51,10 +56,13 @@ class LevelGenerator:
         self._layouts = layouts or LayoutRegistry()
         self._blender = FeatureBlender()
         self._connector = RegionConnector()
+        self._scenes = ScenePlacer()
+        self._loops = LoopDigger()
         self._vaults = VaultStamper(content)
         self._pruner = RegionPruner()
         self._corners = CornerOpener()
         self._coffins = CoffinPlacer()
+        self._furnisher = Furnisher()
         self._scatterer = FeatureScatterer()
         self._stairs = StairPlacer()
 
@@ -72,10 +80,11 @@ class LevelGenerator:
         width: int = MAP_WIDTH,
         height: int = MAP_HEIGHT,
         layout: str | None = None,
+        scenes: tuple[SceneTemplate, ...] = (),
     ) -> GameMap:
         biome = self._content.biomes[biome_index]
         game_map = GameMap(width, height)
-        for _ in range(GENERATION_ATTEMPTS):
+        for attempt in range(GENERATION_ATTEMPTS):
             game_map = GameMap(width, height)
             game_map.biome[:] = biome_index
             game_map.layout = layout or self._pick_layout(rng, biome_index, floor)
@@ -83,15 +92,23 @@ class LevelGenerator:
             if game_map.layout not in UNBLENDED_LAYOUTS:
                 self._blender.blend(game_map, rng, biome.regions)
             if game_map.layout not in FIXED_LAYOUTS:
-                self._connector.connect(game_map, rng, loops=rng.randint(2, 5))
+                self._connector.connect(game_map, rng)
+                for scene in sorted(scenes, key=lambda s: -s.width * s.height):
+                    self._scenes.place(game_map, rng, scene)
+                self._loops.dig(game_map, rng)
                 self._vaults.stamp(game_map, rng, biome, floor)
             self._pruner.prune(game_map)
             self._corners.open(game_map)
-            if np.count_nonzero(game_map.tiles == TileType.FLOOR) >= MIN_FLOOR_TILES:
+            complete = len(game_map.scenes) == len(scenes) or attempt >= SCENE_ATTEMPTS
+            open_tiles = np.count_nonzero(game_map.tiles == TileType.FLOOR)
+            if open_tiles >= MIN_FLOOR_TILES and complete:
                 break
         fixed = game_map.layout in FIXED_LAYOUTS
         if not fixed:
             self._coffins.place(game_map, rng, biome.coffins)
+            furnishing = self._content.furnishings.get(biome.key)
+            if furnishing is not None:
+                self._furnisher.furnish(game_map, rng, furnishing, floor)
         density = self._obstacle_density(game_map.layout, 0.0 if fixed else biome.obstacle_density)
         self._scatterer.scatter(game_map, rng, biome, density)
         self._stairs.place(game_map, rng, up, down)

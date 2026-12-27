@@ -19,6 +19,7 @@ MAP_WIDTH = 72
 MAP_HEIGHT = 46
 MIN_FLOOR_TILES = 350
 GENERATION_ATTEMPTS = 20
+SCENE_ATTEMPTS = 6
 VAULT_PLACEMENT_ATTEMPTS = 60
 OPEN_LAYOUTS: frozenset[str] = frozenset({"caves", "hall", "city", "cross"})
 UNBLENDED_LAYOUTS: frozenset[str] = frozenset(

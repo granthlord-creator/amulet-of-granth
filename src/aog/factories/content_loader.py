@@ -39,6 +39,7 @@ from aog.factories.character_content_loader import CharacterContentLoader
 from aog.factories.class_path_loader import ClassPathLoader
 from aog.factories.gear_forge import GearForge
 from aog.factories.gear_rank_loader import GearRankLoader
+from aog.factories.scene_content_loader import SceneContentLoader
 from aog.factories.spell_content_loader import SpellContentLoader
 from aog.factories.trinket_loader import TrinketLoader
 
@@ -81,6 +82,11 @@ class ContentLoader:
         }
         floors_data = self._read("floors.json")
         characters = CharacterContentLoader()
+        scenes = self._read("scenes.json")
+        arguments = tuple(
+            ArgumentScript(tuple(r["lines"]), tuple(r["kinds"]))
+            for r in self._read("arguments.json")
+        )
         registry = ContentRegistry(
             classes=characters.classes(self._read("classes.json")),
             races=characters.races(self._read("races.json")),
@@ -120,10 +126,9 @@ class ContentLoader:
             champions=ChampionContentLoader.book(self._read("champions.json")),
             consumable_keys=tuple(k for k, it in items.items() if it.consumable),
             spells=SpellContentLoader().spells(self._read("spells.json")),
-            arguments=tuple(
-                ArgumentScript(tuple(r["lines"]), tuple(r["kinds"]))
-                for r in self._read("arguments.json")
-            ),
+            arguments=arguments + SceneContentLoader.scripts(scenes),
+            scenes=SceneContentLoader.scenes(scenes, len(arguments)),
+            furnishings=SceneContentLoader.furnishings(self._read("furnishings.json")),
             branches=dict(floors_data["branches"]),
             paths=ClassPathLoader.paths(self._read("class_paths.json")),
         )

@@ -25,6 +25,7 @@ from aog.factories.gift_roller import GiftRoller
 from aog.factories.loot_factory import LootFactory
 from aog.factories.monster_factory import MonsterFactory
 from aog.factories.pastime_assigner import PastimeAssigner
+from aog.factories.scene_director import SceneDirector
 from aog.systems.abilities.ability_registry import AbilityRegistry
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.bag_sorter import BagSorter
@@ -189,7 +190,8 @@ class GameRules:
         ranged.tricks.update(ShotTricks(stats, afflictions, ranged.resolver).handlers)
         levels = LevelGenerator(content)
         populator = FloorPopulator(content, monsters, loot_factory)
-        dungeon = DungeonFactory(content, levels, populator, PastimeAssigner(content))
+        director = SceneDirector(content, monsters, loot_factory)
+        dungeon = DungeonFactory(content, levels, populator, PastimeAssigner(content), director)
         equipment = EquipmentSystem(content, stats)
         stealth = StealthSystem(content, stats)
         ai = MonsterBrain(combat, spells, zones, monsters, projectiles)

@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     CornerOpener labels the areas that are joined side by side, without diagonal steps.
-    Wherever two different areas touch at a corner, it opens one of the two walls between them.
+    Where two areas touch at a corner, it opens a wall between them, if possible outside scenes.
     It uses no random numbers, and gaps inside one area stay as they are.
 """
 
@@ -25,11 +25,11 @@ from aog.world.tile_type import TileType
 class CornerOpener:
     def open(self, game_map: GameMap) -> None:
         """Open gaps until every pair of touching areas has a passage that can be seen."""
-        while self._open_one_gap(game_map.tiles):
+        while self._open_one_gap(game_map.tiles, game_map.reserved):
             pass
 
     @staticmethod
-    def _open_one_gap(tiles: np.ndarray) -> bool:
+    def _open_one_gap(tiles: np.ndarray, reserved: np.ndarray) -> bool:
         labels, sizes = ComponentLabeler.label(tiles == TileType.FLOOR, corners=False)
         if len(sizes) <= 2:
             return False
@@ -40,7 +40,8 @@ class CornerOpener:
             if len(gaps):
                 x, y = (int(v) for v in gaps[0])
                 spots = [(x + dx, y + dy) for dx, dy in between]
-                wall = next((p for p in spots if tiles[p] == TileType.WALL), spots[0])
+                spots.sort(key=lambda p: (bool(reserved[p]), tiles[p] != TileType.WALL))
+                wall = spots[0]
                 tiles[wall] = TileType.FLOOR
                 return True
         return False

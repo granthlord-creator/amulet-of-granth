@@ -10,7 +10,7 @@ Purpose:
 Description:
     ArgumentScript is a frozen slotted dataclass filled from arguments json.
     The two monsters take turns, starting with the one that has the lower id.
-    An empty kinds tuple means that anyone who can talk may use the script.
+    An empty kinds tuple suits every talker, but staged lines belong to one hand-made room.
 """
 
 from __future__ import annotations
@@ -22,6 +22,9 @@ from dataclasses import dataclass, field
 class ArgumentScript:
     lines: tuple[str, ...]
     kinds: tuple[str, ...] = field(default=())
+    staged: bool = False
 
     def suits(self, *kinds: str) -> bool:
+        if self.staged:
+            return False
         return not self.kinds or all(kind in self.kinds for kind in kinds)

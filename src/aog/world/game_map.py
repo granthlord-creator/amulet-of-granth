@@ -8,7 +8,7 @@ Purpose:
     Because it never changes after generation, every world snapshot can share it.
 
 Description:
-    GameMap holds numpy arrays indexed by x then y, plus stair, start and vault spot positions.
+    GameMap holds numpy arrays indexed by x then y, plus stairs, vault spots and staged scenes.
     The finalize method rebuilds the walkable and transparent masks from the TileRegistry.
     Its deepcopy hook returns itself, which keeps rewind snapshots small and fast.
 """
@@ -21,6 +21,7 @@ import numpy as np
 import tcod
 
 from aog.core.types import Point
+from aog.world.placed_scene import PlacedScene
 from aog.world.prop_type import TALL_PROPS, PropType
 from aog.world.tile_registry import TileRegistry
 from aog.world.tile_type import TileType
@@ -46,6 +47,8 @@ class GameMap:
         self.monster_spots: list[Point] = []
         self.guest_spots: list[tuple[Point, str]] = []
         self.lair_spots: list[Point] = []
+        self.reserved = np.zeros((width, height), dtype=bool)
+        self.scenes: list[PlacedScene] = []
         self.walkable = np.zeros((width, height), dtype=bool)
         self.transparent = np.zeros((width, height), dtype=bool)
 
@@ -73,6 +76,11 @@ class GameMap:
         """Stand an object on a tile; tall ones also block the view."""
         self.tiles[point] = TileType.OBSTACLE if prop in TALL_PROPS else TileType.FURNITURE
         self.prop[point] = prop
+
+    @property
+    def common(self) -> np.ndarray:
+        """Walkable ground outside the hand-made rooms."""
+        return self.walkable & ~self.reserved
 
     def tile_at(self, x: int, y: int) -> TileType:
         return TileType(int(self.tiles[x, y]))

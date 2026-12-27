@@ -1,0 +1,50 @@
+{
+  "dungeon": {
+    "groups": [
+      {"rows": ["KKR", "K.."]},
+      {"rows": ["sK", "o."]},
+      {"rows": ["B.B", "..K"]},
+      {"rows": ["ctc", "..b"]},
+      {"rows": ["sFs", ".b."]},
+      {"rows": ["WcR"]},
+      {"rows": ["DDc", ".o."]},
+      {"rows": ["DQw", "..b"], "min_floor": 5},
+      {"rows": ["wJ", "m."]}
+    ],
+    "loose": "KKRRoobwsc",
+    "group_count": [7, 11],
+    "loose_count": [10, 16]
+  },
+  "crypt_tombs": {
+    "groups": [
+      {"rows": ["qKL"]},
+      {"rows": ["ueu", ".r."]},
+      {"rows": ["cL", "ro"]},
+      {"rows": ["yl"]}
+    ],
+    "loose": "uuKqLr",
+    "group_count": [7, 11],
+    "loose_count": [10, 16]
+  },
+  "crypt_chapels": {
+    "groups": [
+      {"rows": ["ici", ".o."]},
+      {"rows": ["llu"]},
+      {"rows": ["yu"]},
+      {"rows": ["cu", "ro"]}
+    ],
+    "loose": "uuylci",
+    "group_count": [7, 11],
+    "loose_count": [10, 16]
+  },
+  "crypt_royal": {
+    "groups": [
+      {"rows": ["uzl", "..v"]},
+      {"rows": ["iei", "r.r"]},
+      {"rows": ["llu"]}
+    ],
+    "loose": "uuiel",
+    "group_count": [7, 11],
+    "loose_count": [10, 16]
+  }
+}

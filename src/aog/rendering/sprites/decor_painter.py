@@ -3,7 +3,7 @@ Classes or Structs:
     DecorPainter: Paints the translucent cosmetic overlays for floor decor.
 
 Purpose:
-    This module draws ash, bones, cracks, moss and scorch marks on floor tiles.
+    This module draws ash, bones, cracks, moss, blood and scorch marks on floor tiles.
     Decor gives every branch its own mood, such as mossy or burned.
     It has no effect on play.
 
@@ -21,11 +21,19 @@ import pygame
 
 from aog.rendering.constants import TILE
 from aog.rendering.sprites.crypt_decor_painter import CryptDecorPainter
+from aog.rendering.sprites.household_painter import HouseholdPainter
 from aog.world.decor_type import DecorType
+
+HOUSEHOLD = (DecorType.BLOOD, DecorType.BEDROLL, DecorType.COBWEB)
 
 
 class DecorPainter:
+    def __init__(self) -> None:
+        self._household = HouseholdPainter()
+
     def paint(self, kind: int, variant: int) -> pygame.Surface | None:
+        if kind in HOUSEHOLD:
+            return self._household.paint(DecorType(kind).name.lower())
         rng = random.Random(kind * 10 + variant)
         s = pygame.Surface((TILE, TILE), pygame.SRCALPHA)
         if kind == DecorType.ASH:
