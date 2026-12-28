@@ -101,6 +101,7 @@ from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
 from aog.systems.traits.oath_rules import OathRules
 from aog.systems.zones.zone_system import ZoneSystem
+from aog.systems.wound_rules import WoundRules
 
 
 class AbilityRegistry:
@@ -309,5 +310,6 @@ class AbilityRegistry:
         world.cooldowns[ability.key] = self.pace(player, ability)
         cost = self.blood_cost(player, ability)
         player.health.hp -= cost
+        WoundRules.note(world, player, cost, player, ability.display_name, "blood")
         BloodDebt.owe(player, cost)
         return cost

@@ -49,7 +49,9 @@ class ColdWaveEffect(BaseZoneEffect):
         power = IncomingHitRules.resist_element(raw, "frost", self._stats.derive(victim))
         if power <= 0:
             return
-        dealt = self._afflictions.harm(world, priest, victim, power, events)
+        dealt = self._afflictions.harm(
+            world, priest, victim, power, events, "Wave of cold", "frost"
+        )
         world.log(f"A wave of cold hits {EchoRules.victim(victim)} for {dealt}.", heard=True)
         self._afflictions.apply_condition(victim, "slowed", WAVE_SLOW, events)
 

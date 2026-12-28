@@ -29,6 +29,13 @@
 - Rewinding the stairs no longer earns the Sands of a floor twice.
 - The Chronari and the Chronomancer's Hourglass are gone for now.
 
+### Death screen
+
+- **The death screen tells you what happened.** It shows who killed you, with a portrait, what the last blow did and how much health you had.
+- **Below it are the last hits:** the turn, who hit you, with what, the damage type, the damage and the health you had left. Poison, fire and bleeding name whoever caused them.
+- It also shows your level, floor, turn, kills and the Sands you had left.
+- **Shift+Enter starts again with the same hero** in a new dungeon: same name, race, class and difficulty. It works after a victory too.
+
 ### Naming heroes
 
 - **Heroes can have a name.** Type one in the box at the top left when you create a hero, or leave it empty. The name shows during play, in the character window and on the end screens, and it is saved with the run.

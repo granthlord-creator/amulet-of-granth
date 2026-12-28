@@ -21,6 +21,7 @@ from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.spells.effects.base_spell_effect import BaseSpellEffect
 from aog.systems.spells.spell_context import SpellContext
 from aog.systems.spells.spell_harm import SpellHarm
+from aog.systems.wound_rules import WoundRules
 
 
 class DotEffect(BaseSpellEffect):
@@ -36,6 +37,7 @@ class DotEffect(BaseSpellEffect):
         kind = spec.text("kind", "burn")
         power = EchoRules.dealt(ctx.caster, ctx.scaled(spec.num("power")))
         power = self._harm.lingering(target, kind, power)
+        WoundRules.infect(ctx.world, target, kind, ctx.caster)
         self._harm.afflictions.apply_dot(
             target, kind, power, turns, ctx.events, bool(spec.num("stack"))
         )

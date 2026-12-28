@@ -24,6 +24,7 @@ class InputAction(Enum):
     HELP = auto()
     SAVE = auto()
     CONFIRM = auto()
+    RESTART = auto()
     OPEN_BAG = auto()
     OPEN_SPELLBOOK = auto()
     OPEN_MAP = auto()

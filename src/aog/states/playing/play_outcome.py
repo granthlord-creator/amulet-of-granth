@@ -22,3 +22,4 @@ class PlayOutcome(Enum):
     QUIT = auto()
     FINISHED = auto()
     TITLE = auto()
+    RESTART = auto()

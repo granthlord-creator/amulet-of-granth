@@ -26,6 +26,7 @@ from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.systems.crafts.brew_rules import BrewRules
 from aog.systems.crafts.constants import ACID, BURNING_TAR, CLOUD, SUNDERED
 from aog.systems.death_system import DeathSystem
+from aog.systems.wound_rules import WoundRules
 from aog.systems.zones.base_zone_effect import BaseZoneEffect
 
 LINGER = 2
@@ -33,6 +34,7 @@ LINGER = 2
 
 class BasePoolEffect(BaseZoneEffect):
     harm: str = ""
+    name: str = ""
 
     def __init__(self, death: DeathSystem) -> None:
         self._death = death
@@ -45,6 +47,7 @@ class BasePoolEffect(BaseZoneEffect):
             damage = min(damage, health.hp - health.gate)
         health.hp -= damage
         owner = world.actor(zone.owner_eid) or world.hero
+        WoundRules.note(world, victim, damage, owner, self.name, self.harm)
         victim.awareness.notice(owner.position.point)
         events.append(DamageTickedEvent(victim.eid, damage, self.harm))
         if health.hp <= 0:
@@ -54,11 +57,13 @@ class BasePoolEffect(BaseZoneEffect):
 class TarFireEffect(BasePoolEffect):
     key = BURNING_TAR
     harm = "burn"
+    name = "Burning tar"
 
 
 class AcidPoolEffect(BasePoolEffect):
     key = ACID
     harm = "acid"
+    name = "Acid"
 
     def on_tick(
         self, world: World, zone: GroundZone, victim: Entity, events: list[BaseEvent]

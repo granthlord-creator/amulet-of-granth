@@ -44,6 +44,7 @@ from aog.systems.spells.spell_context import SpellContext
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.incoming_hit_rules import IncomingHitRules
 from aog.systems.trinkets.guard_traits import GuardTraits
+from aog.systems.wound_rules import PHYSICAL, WoundRules
 
 
 class SpellHarm:
@@ -101,13 +102,22 @@ class SpellHarm:
             if amount <= 0:
                 world.log(f"{spell} does not hurt {who}.", heard=True)
                 return 0
-            dealt = self.afflictions.harm(world, caster, victim, amount, ctx.events)
+            name, kind = ctx.template.name, self._damage_kind(ctx.template)
+            dealt = self.afflictions.harm(
+                world, caster, victim, amount, ctx.events, name, kind
+            )
             world.log(f"{spell} hits {who} for {dealt}.", heard=True)
             self.combat.champion_hits.on_hurt(world, caster, victim, dealt, ctx.events)
             if loud:
                 NoiseSystem.ring(world, victim.position.point, ctx.events)
         ctx.dealt += dealt
         return dealt
+
+    @staticmethod
+    def _damage_kind(template: SpellTemplate) -> str:
+        """The damage type of a monster's spell; arrows of the wind school are plain arrows."""
+        plain = not template.schools or template.schools[0] == "wind"
+        return PHYSICAL if plain and template.style == ARROW_STYLE else template.schools[0]
 
     def _harvest(self, ctx: SpellContext, victim: Entity) -> None:
         """What an orb and the traits of magic gear make of a spell that hit."""

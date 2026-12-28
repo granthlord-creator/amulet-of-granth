@@ -50,6 +50,7 @@ from aog.systems.spells.spell_zone_effect import SpellZoneEffect
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
 from aog.systems.zones.zone_system import ZoneSystem
+from aog.systems.wound_rules import WoundRules
 
 
 class SpellRegistry:
@@ -176,6 +177,7 @@ class SpellRegistry:
     def _pay(self, world: World, player: Entity, template: SpellTemplate) -> None:
         blood = self.costs.pay(player, template)
         if blood:
+            WoundRules.note(world, player, blood, player, template.name, "blood")
             world.log(f"You pay {blood} blood.")
 
     def try_cast(self, world: World, monster: Entity, events: list[BaseEvent]) -> bool:

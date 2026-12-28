@@ -92,6 +92,8 @@ class FieldMode(BasePlayMode):
             c.session.banner.show("Game saved", SAVED_BANNER_TIME)
         elif action is InputAction.CONFIRM:
             return PlayOutcome.FINISHED
+        elif action is InputAction.RESTART:
+            return PlayOutcome.RESTART
         elif action is InputAction.OPEN_BAG:
             c.release_keys()
             c.inventory_open = True

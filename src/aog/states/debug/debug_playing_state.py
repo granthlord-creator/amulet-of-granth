@@ -95,7 +95,12 @@ class DebugPlayingState(PlayingState):
 
     def finish(self, outcome: PlayOutcome) -> None:
         self.close_window()
-        self._machine.change(self._states.title())
+        if outcome is not PlayOutcome.RESTART:
+            self._machine.change(self._states.title())
+        elif self._tools:
+            self._machine.change(self._states.debug_loading(self.session.timeline.choice))
+        else:
+            self._machine.change(self._states.crypt_heroes())
 
     def handle_event(self, event: pygame.event.Event) -> None:
         if event.type == pygame.QUIT:

@@ -154,3 +154,12 @@ def test_quit_event_quits_without_saving(arena_state):
     state.handle_event(pygame.event.Event(pygame.QUIT))
     state._services.runner.shutdown(wait=True)
     assert not machine.running and save_path.read_bytes() == SAVE_BYTES
+
+
+@pytest.mark.parametrize("tools, screen", [(True, "debug_loading"), (False, "crypt_heroes")])
+def test_restarting_stays_among_the_unsaved_runs(arena_state, tools, screen):
+    state, _, states, _, _, save_path = arena_state
+    state._tools = tools
+    state.finish(PlayOutcome.RESTART)
+    state._services.runner.shutdown(wait=True)
+    assert states.asked == [screen] and save_path.read_bytes() == SAVE_BYTES

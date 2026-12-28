@@ -139,3 +139,21 @@ def test_the_warning_names_the_hero(kit):
     elf = CharacterChoice("monk", "high_elf")
     hero = SaveSummary(elf, 14, 18)
     assert NewGameWarning.describe(hero, kit.content) == "Elf Monk, level 14, Crypts 3"
+
+
+def test_the_same_hero_starts_again_in_a_new_dungeon(machine, play):  # noqa: F811
+    old = play.session.timeline
+    old.choice = CharacterChoice("monk", "orc", sands_revive=True, name="Grumbold")
+    again = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, mod=pygame.KMOD_LSHIFT)
+    play.handle_event(again)
+    assert play._leaving is None  # nothing happens to a hero who still lives
+    old.world.hero.alive = False
+    play.handle_event(again)
+    while machine.current is play:
+        play.update(0.01)
+        machine.apply_pending()
+    fresh = advance(machine, PlayingState)
+    assert fresh.session.timeline.choice == old.choice
+    assert fresh.session.timeline.seed != old.seed and fresh.session.world.turn == 0
+    fresh._services.runner.shutdown(wait=True)
+    assert fresh._services.saves.summary().choice == old.choice

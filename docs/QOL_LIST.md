@@ -1,6 +1,6 @@
 # Quality of life list
 
-Items marked **Done** are in the game (15 of 22). Kemal paused this work on 23 December 2026, and the rest can wait: 8, 10, 13, 16, 17, 20, 21, and melee and ranged together.
+Items marked **Done** are in the game (17 of 22). Kemal paused this work on 23 December 2026, and the rest can wait: 8, 13, 17, 20, 21, and melee and ranged together.
 
 - **Agreed** means Kemal said yes.
 - **Brainstorm later** means Kemal wants it, but the design is still open.
@@ -20,13 +20,13 @@ Items marked **Done** are in the game (15 of 22). Kemal paused this work on 23 D
 7. **Done.** **Sort bag.** One button groups gear, potions, scrolls and tomes.
 8. **Message history.** Scroll back through older log lines.
 9. **Done.** **Name of a used potion or scroll.** A floating text shows what it was, then fades. It must be easy to notice without getting in the way. A small plate with the item's picture appears above the hero for 2.4 seconds, also over the open bag.
-10. **Death recap.** The last few turns, what killed you, and how much Sand you had left.
+10. **Done.** **Death recap.** The last few turns, what killed you, and how much Sand you had left.
 11. **Done.** **Settings screen.** Various options, starting with separate volume for music, effects and buttons.
 12. **Done.** **Auto-pickup rules.** Choose what is picked up by walking over it, such as potions, scrolls and ammunition. The option is changed from inside a run, not from the main menu. All rules start switched off. Nothing is picked up while an enemy is in view, because picking up costs a turn.
 13. **Cycle targets.** A key steps through targets while aiming.
 14. **Done.** **Key rebinding.** Change any key.
 15. **Done.** **Animation speed.** Normal, fast or instant, plus a switch for screen shake.
-16. **Quick restart.** Start again with the same race and class from the death screen.
+16. **Done.** **Quick restart.** Start again with the same race and class from the death screen.
 17. **Risky action check.** Ask first before an action that would kill you, such as a blood spell at low health.
 18. **Done.** **Keyword tooltips.** Words like Bleed or Thorns explain themselves when the mouse rests on a tooltip for a moment. Effect labels above the health bar explain themselves at once.
 19. **Done.** **Autosave.** Save on every new floor, with a small icon.
