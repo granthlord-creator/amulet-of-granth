@@ -59,9 +59,11 @@ These are the default keys. Esc > Settings > Change keys puts any of them somewh
 
 Click an explored spot on the minimap or the large map to walk there. Every automatic walk stops when a new enemy comes into view.
 
+A small blue diamond on the bag button means that you carry something new. The same sign marks the item in the bag, until you point at it or close the bag.
+
 The **Sort** button in the bag groups gear, potions, scrolls and tomes, and takes no time. **Shift-click** an item to drop it, with its whole stack, or drag it onto **Drop**. Point at an item in the bag and press **Delete**, or drag it onto **Destroy**, to get rid of it for good. Special and enchanted gear asks for a second click first. All of this is free, except for dropping something you wear. Point at gear on the floor to compare it with what you wear. Rest the mouse on a description to have words like Bleed or Backstab explained.
 
-The settings also hold three volumes, the animation speed, the lighting, screen shake and large text. Lighting can be Full, Steady (no flicker or flashes) or Off (the plain picture, which is also the fastest). During a run they offer **auto-pickup** for potions, scrolls, tomes, ammunition and gear. Picking up still costs its normal turn, so it waits while an enemy is in view, and it skips things you dropped yourself.
+The settings also hold three volumes, the animation speed, the pace of auto-explore and of click-to-walk (Slow, Normal, Fast or Instant), the lighting, screen shake and large text. Lighting can be Full, Steady (no flicker or flashes) or Off (the plain picture, which is also the fastest). During a run they offer **auto-pickup** for potions, scrolls, tomes, ammunition and gear. Picking up still costs its normal turn, so it waits while an enemy is in view, and it skips things you dropped yourself.
 
 ## 3. Turns and speed
 

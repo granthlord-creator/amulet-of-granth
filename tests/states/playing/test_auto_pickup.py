@@ -26,6 +26,7 @@ from aog.effects.impact_tracker import ImpactTracker
 from aog.settings.animation_speed import AnimationSpeed
 from aog.settings.game_settings import GameSettings
 from aog.settings.pickup_group import PickupGroup
+from aog.settings.travel_speed import TravelSpeed
 from aog.states.playing.auto_pickup import AutoPickup
 from aog.states.playing.auto_pilot import AutoPilot
 from aog.states.playing.game_session import GameSession
@@ -72,18 +73,23 @@ def test_nothing_is_picked_up_near_enemies_or_after_dropping_it(kit):
     assert (x + 1, y) in session.world.floor_items
 
 
-def test_animation_speed_never_changes_the_game(kit):
-    results = []
-    for speed in AnimationSpeed:
-        settings = GameSettings(animation=speed, pickup=set(PickupGroup))
+def test_speeds_never_change_the_game(kit):
+    results, times = [], []
+    for speed in TravelSpeed:
+        look = AnimationSpeed.INSTANT if speed is TravelSpeed.SLOW else AnimationSpeed.NORMAL
+        settings = GameSettings(
+            animation=look, explore_speed=speed, pickup=set(PickupGroup)
+        )
         session = session_for(kit, 3, settings)
         pilot = AutoPilot(session, AutoExploreStrategy())
         pilot.toggle_explore()
-        for _ in range(4000):
+        for frame in range(40_000):
             if not pilot.exploring:
                 break
             pilot.update(0.02)
         assert not pilot.exploring
+        times.append(frame)
         world = session.world
         results.append((world.turn, world.player.position.point, world.player.inventory.cells))
-    assert results[0][0] > 3 and results[0] == results[1] == results[2]
+    assert results[0][0] > 3 and all(result == results[0] for result in results)
+    assert times == sorted(times, reverse=True) and times[0] > times[-1]

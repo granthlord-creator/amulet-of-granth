@@ -12,6 +12,9 @@
 - **The Warrior's hidden skill shows** when you create a hero: Shield Bash with a shield, Cleave without one.
 - **Comparing gear is shorter.** Only the numbers that change are listed.
 - **Jealous, Boastful and Patient weapons count in every damage number.** A Jealous weapon also tells you which item switches its bonus off.
+- **The skill bar no longer hides enemies.** Your hero stands a little higher on the screen, and a button turns see-through while an enemy is behind it.
+- **You choose the pace.** Auto-explore and click-to-walk each have their own speed in the settings: Slow, Normal, Fast or Instant. The animation speed no longer changes them.
+- **New items carry a sign** in the bag and on the bag button, until you have looked at them.
 
 ### Sound
 

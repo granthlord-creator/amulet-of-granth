@@ -23,6 +23,7 @@ from aog.ui.closed_place import ClosedPlace
 from aog.ui.constants import TOOL_LOOKS
 from aog.ui.hotbar_layout import HotbarSlot
 from aog.ui.hud_state import HudState
+from aog.ui.new_item_sign import NewItemSign
 from aog.ui.power_looks import PowerLooks
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import (
@@ -66,6 +67,8 @@ class HotbarSlotPainter:
         self._theme.frames.slot(screen, rect, border, hover)
         if slot.tool:
             self._draw_tool(screen, slot, usable)
+            if slot_id == "bag" and hud.new_items:
+                NewItemSign.draw(screen, rect)
         else:
             self._draw_power(screen, hud, slot, usable, hover)
         if footer is not None:

@@ -111,6 +111,20 @@ def test_opening_the_bag_releases_a_held_peek(machine):
     assert state.controller.inventory_open and not state.controller.peek_active
 
 
+def test_closing_the_bag_ends_the_news(machine):
+    state = advance(machine, PlayingState)
+    screen = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
+    world = state.session.world
+    world.floor_items[world.player.position.point] = "potion_haste"
+    press(state, pygame.K_g)
+    assert state.inventory.marks.waiting
+    state.draw(screen)
+    press(state, pygame.K_i)
+    state.draw(screen)
+    press(state, pygame.K_i)
+    assert not state.controller.inventory_open and not state.inventory.marks.waiting
+
+
 def test_a_level_up_waits_for_a_stat_to_be_chosen(machine):
     pygame.init()
     state = advance(machine, PlayingState)

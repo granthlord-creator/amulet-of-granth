@@ -39,6 +39,7 @@ from aog.ui.inventory.destroy_guard import DestroyGuard
 from aog.ui.inventory.inventory_command_planner import InventoryCommandPlanner
 from aog.ui.inventory.inventory_host_protocol import InventoryHostProtocol
 from aog.ui.inventory.inventory_layout import InventoryLayout
+from aog.ui.inventory.new_item_marks import NewItemMarks
 from aog.ui.inventory.pour_menu import DRINK, POUR, PourMenu
 
 
@@ -50,7 +51,9 @@ class InventoryController:
         on_grab: Callable[[str], None] = lambda key: None,
         on_button: Callable[[], None] = lambda: None,
         keys: KeyBindings | None = None,
+        marks: NewItemMarks | None = None,
     ) -> None:
+        self.marks = marks
         self._keys = keys or KeyBindings()
         self._on_grab = on_grab
         self._on_button = on_button
@@ -76,6 +79,8 @@ class InventoryController:
         """Returns False when the screen should close."""
         if event.type == pygame.MOUSEMOTION:
             self._pointer = event.pos
+            if self.marks is not None:
+                self.marks.see(self.item_at(self.layout.hit(event.pos)))
         if self.pick_for is not None:
             self._handle_pick(event)
             return True

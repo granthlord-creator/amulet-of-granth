@@ -72,7 +72,8 @@ class InventoryBagPanel:
             choice = controller.is_choice(CellRef.bag(index))
             hover = bool(rect.collidepoint(mouse))
             mark = TIME if choice else LOSS if controller.guard.waiting == index else None
-            self._cells.paint(screen, world, hud.rules, rect, key, hidden, mark, hover)
+            fresh = controller.marks is not None and controller.marks.is_new(key)
+            self._cells.paint(screen, world, hud.rules, rect, key, hidden, mark, hover, fresh)
         y = BAG_ORIGIN[1] + BAG_ROWS * (CELL + CELL_GAP) + 14
         for sentence in self._pick_lines(hud, controller) if picking else HELP_LINES:
             for line in text.wrap(sentence, BAG_WIDTH):

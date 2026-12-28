@@ -23,6 +23,7 @@ from aog.rendering.effects_renderer import EffectsRenderer
 from aog.rendering.entity_renderer import EntityRenderer
 from aog.rendering.floor_item_renderer import FloorItemRenderer
 from aog.rendering.map_surface_builder import MapSurfaceBuilder
+from aog.rendering.monster_places import MonsterPlaces
 from aog.rendering.peek_renderer import PeekRenderer
 from aog.rendering.scene import Scene
 from aog.rendering.screen_overlay_renderer import ScreenOverlayRenderer
@@ -117,6 +118,7 @@ class PlayingView:
         controller: PlayerController,
         preview: FuturePreview | None,
         clock: float,
+        new_items: bool = False,
     ) -> HudState:
         timeline, aim = session.timeline, controller.targeting
         return HudState(
@@ -138,6 +140,7 @@ class PlayingView:
             preview=preview,
             rewinding=session.impact.rewind_fx > 0,
             clock=clock,
+            new_items=new_items,
         )
 
     @staticmethod
@@ -211,8 +214,10 @@ class PlayingView:
         self._overlay.draw(screen, session.impact)
         senses, revision = controller.travel.senses_items, session.timeline.revision
         self.minimap.draw(screen, world, session.explored, revision, senses)
-        hud = self.hud_state(session, controller, preview, clock)
-        self._draw_interface(screen, hud, controller, inventory, mouse)
+        news = inventory.marks is not None and inventory.marks.waiting
+        hud = self.hud_state(session, controller, preview, clock, news)
+        bodies = MonsterPlaces.on_screen(world, session.visuals, offset)
+        self._draw_interface(screen, hud, controller, inventory, mouse, bodies)
         free = not covered and not on_panel and self._hotbar.slot_at(mouse) is None
         if free and world.player.alive and not world.won:
             # Drawn over the panels, so a long description is never cut off.
@@ -250,12 +255,13 @@ class PlayingView:
         controller: PlayerController,
         inventory: InventoryController,
         mouse: tuple[int, int],
+        bodies: list[pygame.Rect],
     ) -> None:
         self._turns.draw(screen, hud)
         self._summary.draw(screen, hud)
         self._hud.draw(screen, hud)
         self._log.draw(screen, hud.world)
-        self._hotbar.draw(screen, hud, mouse)
+        self._hotbar.draw(screen, hud, mouse, bodies)
         self._prompt.draw(screen, hud, self._hotbar.top)
         self._boss_bar.draw(screen, hud)
         self._notices.draw(screen, hud)

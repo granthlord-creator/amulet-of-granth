@@ -43,6 +43,7 @@ class HudState:
     rewinding: bool = False
     clock: float = 0.0
     sands_revive: bool = False
+    new_items: bool = False
 
     @property
     def peek_turns(self) -> int:

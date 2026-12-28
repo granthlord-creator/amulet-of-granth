@@ -84,6 +84,7 @@ from aog.ui.constants import HUD_PLATES, MINIMAP_PLATE
 from aog.ui.hotbar import Hotbar
 from aog.ui.inventory.inventory_controller import InventoryController
 from aog.ui.inventory.inventory_layout import InventoryLayout
+from aog.ui.inventory.new_item_marks import NewItemMarks
 from aog.ui.item_pick_overlay import ItemPickOverlay
 from aog.ui.pause_menu import PauseMenu
 from aog.ui.perk_pick_overlay import PerkPickOverlay
@@ -139,6 +140,8 @@ class PlayingState(BaseGameState):
         voices = [kind(bus, sounds) for kind in SOUND_FEEDBACK]
         self._feedback += voices
         item_voice = next(v for v in voices if isinstance(v, ItemSoundFeedback))
+        self._marks = NewItemMarks(bus, lambda: self.session.world.player.inventory.cells)
+        self._feedback.append(self._marks)
         pickup = AutoPickup(self.session, settings)
         self.session.arrival_listeners.append(pickup.on_arrival)
         self._music = MusicDirector(services.audio, FloorMusicSelector(timeline.rules.content))
@@ -152,6 +155,7 @@ class PlayingState(BaseGameState):
             item_voice.on_grab,
             services.sounds.press,
             settings.keys,
+            self._marks,
         )
         self.hotbar = Hotbar(services.theme)
         peek = PeekService(services.runner, FutureSimulator(timeline.rules))
@@ -290,6 +294,8 @@ class PlayingState(BaseGameState):
         event = CloseButton.as_escape(event, before.window)
         outcome = before.handle_event(event)
         self._screens.react(event, before, self.mode, count)
+        if before is self._bag and self.mode is not self._bag:
+            self._marks.clear()
         if outcome is not None:
             self.finish(outcome)
 
