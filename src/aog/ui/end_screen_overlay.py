@@ -70,7 +70,7 @@ class EndScreenOverlay:
         world = hud.world
         self._theme.frames.dim(screen, (30, 22, 6, 160))
         self._window(screen, "Victory", BRASS_LIGHT, hud)
-        text, y = self._theme.text, WINDOW.y + 300
+        text, y = self._theme.text, WINDOW.y + 314
         name = hud.hero.full_name(hud.rules.content)
         text.draw(screen, name, (CENTER_X, y - 28), BRASS_LIGHT, center=True)
         line = f"conquered all {hud.rules.content.last_floor} floors."
