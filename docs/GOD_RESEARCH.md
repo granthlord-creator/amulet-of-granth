@@ -4,7 +4,7 @@ Written on 2026-12-28. Nothing here is built.
 
 **Decided by Kemal earlier:** the game gets **nine gods**, destroyed idols foreshadow them, and Paladins get boosted effects from their god (see [TO_ADD.md](TO_ADD.md)). Everything in sections 3 to 7, including every god and name, is a *proposal*, and every number is a first guess.
 
-**How sure this is:** the facts about DCSS, POWDER, SLASH'EM and Omega come from reading their source code. SLASH'EM is built on NetHack 3.4.3 and stands in for it here. The facts about ADOM, ToME 2, Desktop Dungeons and Caves of Qud come from search summaries of wikis and forums, because the pages themselves could not be opened. Treat those as less certain.
+**How sure this is:** the facts about DCSS, POWDER, SLASH'EM and Omega come from reading their source code. SLASH'EM is built on NetHack 3.4.3 and stands in for it here. The facts about ADOM come from a detailed fan guidebook. The facts about ToME 2, Desktop Dungeons and Caves of Qud come from search summaries of wikis and forums, because the pages themselves could not be opened. Treat those as less certain.
 
 ## 1. How the others do it
 
@@ -35,9 +35,13 @@ Your god is fixed by your class and alignment. You mostly notice them when you a
 
 ### ADOM: a god is a long project
 
-- Piety comes mostly from **sacrifices** on altars, including live monsters lured onto them.
-- Enough piety earns a **pre-crowning** gift. Later comes **crowning**, with an artifact.
-- **Weak side:** players stand next to an altar and sacrifice whatever walks in, because waiting pays.
+- Piety comes mostly from **sacrifices** on altars: gold, items and live monsters lured onto them.
+- **Prayer** needs no altar and fixes your most urgent problem first, from low health down to missing mana.
+- **Each repeat costs more.** The second prayer of the same kind costs 3 times as much, the third 6 times. So prayer never becomes a routine.
+- **Crowning** needs 30,000 piety and an extreme alignment. You get an immunity, a permanent blessing and an artifact chosen for your race and class. Other artifact gifts can come before and after it.
+- **Gods are rivals.** What one gains or loses, the other two feel the opposite way, at a thirtieth.
+- **Paladins depend on their god.** Their class powers only work while the god is "very pleased" with them.
+- **Weak side:** piety shrinks by 1% every 220 actions, so players collect a huge hoard and sacrifice it all at once. And an angry god can turn everything you wear to dust.
 
 ### POWDER: all gods watch you
 
@@ -91,7 +95,7 @@ The most unusual one, and small enough for us to learn from. Choosing a god is c
 1. **You find altars.** The *Hall of Faded Altars* lies on Dungeon 2, 3 or 4 and holds three altars, picked by the seed. After that, one single altar about every 5 floors. Nobody is forced to join.
 2. **You read everything first.** The altar shows what the god likes, the vow and all three gifts. Nothing is hidden, unlike in NetHack.
 3. **Deeds earn Favour.** Each god likes two things, and both run out: monsters don't come back, items are used up, and a floor is new only once.
-4. **Favour fills three ranks**, and a rank is never lost by using a gift. (From POWDER: standing and spending are two numbers.)
+4. **Favour fills three ranks**, and a rank is never lost by using a gift. (From POWDER: standing and spending are two numbers.) Using the Miracle again on the same floor costs twice as much each time. (From ADOM: repeats get dearer.)
 
 | Rank | Reached about | You get |
 |---|---|---|
@@ -299,8 +303,9 @@ Veshka is missing because she refuses Paladins.
 ## 7. What we should not copy
 
 - **Hidden numbers.** NetHack's prayer counter is a wiki question, not a decision.
-- **Standing at an altar for piety**, as in ADOM.
-- **Piety that fades.** It turns faith into a chore.
+- **Hoarding offerings for an altar**, as in ADOM. Gorrum takes gear, so his Favour needs a limit for each altar.
+- **Piety that fades**, as in DCSS and ADOM. It turns faith into a chore.
+- **A Paladin whose powers fail without a happy god**, as in ADOM. Ours should gain from a god, not depend on one.
 - **Punishments that ruin the run**, as in Omega.
 - **26 gods.** Nine that play differently are worth more.
 
@@ -319,7 +324,7 @@ Veshka is missing because she refuses Paladins.
 - SLASH'EM 0.0.7E7F3, source: `pray.c`, `u_init.c`. On NetHack: [Pray](https://www.nethackwiki.com/wiki/Pray), [Altar](https://nethackwiki.com/wiki/Altar)
 - POWDER 118, source: `piety.cpp`, `source.txt`
 - Omega 0.90, source: `priest.c`
-- ADOM, by search summary: [Altars](https://ancardia.fandom.com/wiki/Altars), [Piety](https://ancardia.fandom.com/wiki/Piety), [Improved Guidebook](https://lukems.github.io/Single-file-Improved-Adom-Guidebook/)
+- ADOM: [Improved Guidebook](https://lukems.github.io/Single-file-Improved-Adom-Guidebook/), sections 0.2.2 to 0.2.5
 - ToME 2, by search summary: [god spoiler](https://forums.te4.org/viewtopic.php?f=10&t=42507)
 - Desktop Dungeons, by search summary: [Gods](https://qcfdesign.com/wiki/DesktopDungeons/index.php?title=Gods)
 - Caves of Qud, by search summary: [Sultan shrine](https://wiki.cavesofqud.com/wiki/Sultan_shrine)
