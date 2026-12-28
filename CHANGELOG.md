@@ -5,6 +5,7 @@
 ### Naming heroes
 
 - **Heroes can have a name.** Type one in the box at the top left when you create a hero, or leave it empty. The name shows during play, in the character window and on the end screens, and it is saved with the run.
+- **Every race and class has its own title.** Grumbold the orc warrior is now Grumbold the Warchief. A hero without a name goes by the title alone. There are 90 to find.
 
 ### Saving
 

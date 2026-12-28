@@ -18,6 +18,8 @@ Every rule, formula and number in the game, taken from the current code and data
 
 You can name your hero while creating them, with up to 14 letters. Click the box at the top left or press Tab until it lights up. The name is optional and changes nothing in the game.
 
+Every race and class together have their own title, so an orc warrior called Grumbold becomes Grumbold the Warchief. Without a name, the hero is simply The Warchief. The titles are in `src/aog/data/titles.json`.
+
 ### Difficulty
 
 You choose this next to your race and class. It is saved with the run and can't be changed later.

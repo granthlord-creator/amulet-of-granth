@@ -95,7 +95,7 @@ class CharacterPreviewPanel:
         tight = len(powers) > POWER_ROWS
         step = TIGHT_POWER_ROW if tight else POWER_ROW
         x, y = rect.x + TEXT_X, rect.y + (TIGHT_POWERS_TOP if tight else POWERS_TOP) - 34
-        self._theme.text.draw(screen, choice.introduce(content), (x, y), BRASS_LIGHT, 34)
+        self._theme.text.draw(screen, choice.full_name(content), (x, y), BRASS_LIGHT, 34)
         y += 34
         for number, key, description in powers:
             self._theme.keys.draw(screen, str(number), (x, y))

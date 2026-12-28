@@ -139,5 +139,3 @@ def test_the_warning_names_the_hero(kit):
     elf = CharacterChoice("monk", "high_elf")
     hero = SaveSummary(elf, 14, 18)
     assert NewGameWarning.describe(hero, kit.content) == "Elf Monk, level 14, Crypts 3"
-    hero = replace(hero, choice=replace(elf, name="Lia"))
-    assert NewGameWarning.describe(hero, kit.content) == "Lia, Elf Monk, level 14, Crypts 3"

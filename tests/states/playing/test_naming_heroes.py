@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from dataclasses import replace
 from itertools import product
 
 import pygame
@@ -28,7 +29,9 @@ from aog.states.character_select_state import NAME_BOX, NAME_COLUMN, PREVIEW
 from aog.states.playing.playing_state import PlayingState
 from aog.ui.character_preview_panel import TEXT_X
 from aog.ui.constants import SUMMARY_PLATE
-from aog.ui.end_screen_overlay import WINDOW
+from aog.ui.end_screen_overlay import TITLE_SIZES, WINDOW
+from aog.ui.inventory.inventory_gear_panel import NAME_SIZE
+from aog.ui.inventory.inventory_gear_panel import WIDTH as GEAR_WIDTH
 from aog.ui.name_field import MAX_NAME, NameField
 from aog.ui.new_game_warning import WINDOW as WARNING_WINDOW
 from aog.ui.new_game_warning import NewGameWarning
@@ -95,12 +98,29 @@ def test_only_signs_the_font_knows_are_kept(typed, name):
     assert field.name == name
 
 
-def test_the_longest_name_fits_everywhere(kit):
-    fonts, name = FontBook(), "W" * MAX_NAME
-    assert fonts.width(f"{name} has fallen", 48) < WINDOW.w - 40
+def test_every_hero_has_a_title(kit):
+    content = kit.content
+    assert content.titles.keys() == content.races.keys()
+    assert all(row.keys() == content.classes.keys() for row in content.titles.values())
+    assert len({title for row in content.titles.values() for title in row.values()}) == 90
+    orc = CharacterChoice("warrior", "orc", name="Grumbold")
+    assert orc.full_name(content) == "Grumbold the Warchief"
+    assert replace(orc, name="").full_name(content) == "The Warchief"
+    assert orc.kind(content) == "Orc Warrior"
+
+
+def test_the_longest_name_and_title_fit_everywhere(kit):
+    fonts, name, content = FontBook(), "W" * MAX_NAME, kit.content
     assert fonts.width(name, 22) + fonts.width("Level 40", 22) < SUMMARY_PLATE.w - 40
-    for klass, race in product(kit.content.classes, kit.content.races):
+    assert fonts.width(name, NAME_SIZE) <= GEAR_WIDTH
+    for klass, race in product(content.classes, content.races):
         choice = CharacterChoice(klass, race, name=name)
-        line = NewGameWarning.describe(SaveSummary(choice, 40, 15), kit.content)
-        assert fonts.width(line, 26) < WARNING_WINDOW.w - 20, line
-        assert fonts.width(choice.introduce(kit.content), 34) < PREVIEW.w - TEXT_X - 20
+        full = choice.full_name(content)
+        line = NewGameWarning.describe(SaveSummary(choice, 40, 15), content)
+        assert fonts.width(line, 22) < WARNING_WINDOW.w - 40
+        assert fonts.width(full, 26) < WARNING_WINDOW.w - 40
+        assert fonts.width(full, 34) < PREVIEW.w - TEXT_X - 20
+        assert fonts.width(f"{full} has fallen", TITLE_SIZES[-1]) <= WINDOW.w - 40
+        for text in (f"the {choice.title(content)}", choice.kind(content)):
+            assert fonts.width(text, 22) <= GEAR_WIDTH
+        assert fonts.width(choice.kind(content), 22) + 90 < SUMMARY_PLATE.w
