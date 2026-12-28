@@ -195,6 +195,7 @@ class PlayingState(BaseGameState):
         self._map = MapMode(self.controller, settings.keys)
         self._settings = SettingsMode(self.controller, self.settings)
         self._leaving: TaskHandle[bool] | None = None
+        self._restarting = False
         self._blink = BlinkMode(self.controller, self.session.camera, settings.keys)
         self._look = LookMode(self.controller, settings.keys)
         self._perks = CardPickMode(
@@ -356,12 +357,19 @@ class PlayingState(BaseGameState):
         self._saver.autosave()
 
     def finish(self, outcome: PlayOutcome) -> None:
-        keep = outcome is not PlayOutcome.FINISHED and self.session.world.player.alive
+        over = outcome in (PlayOutcome.FINISHED, PlayOutcome.RESTART)
+        keep = not over and self.session.world.player.alive
         job = self._saver.save() if keep else self._saver.delete()
         if outcome is PlayOutcome.QUIT:
             self._machine.quit()
         else:
-            self._leaving = job
+            self._leaving, self._restarting = job, outcome is PlayOutcome.RESTART
+
+    def _next_state(self) -> BaseGameState:
+        """The title, or a new dungeon for the same hero; its seed is always a fresh one."""
+        if self._restarting:
+            return self._states.new_game(None, self.session.timeline.choice)
+        return self._states.title()
 
     def update(self, dt: float) -> None:
         self.clock += dt
@@ -371,7 +379,7 @@ class PlayingState(BaseGameState):
                 return
             saved, self._leaving = self._leaving.result(), None
             if saved:
-                self._machine.change(self._states.title())
+                self._machine.change(self._next_state())
                 return
             self._saver.warn()
         self._saver.update(dt)

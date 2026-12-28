@@ -21,12 +21,12 @@ from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 from aog.ui.death_screen import DeathScreen
 from aog.ui.hud_state import HudState
-from aog.ui.key_line import KeyLine
+from aog.ui.key_line import AGAIN, TITLE, KeyLine
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import BODY, BRASS_LIGHT, SAND
 
 CENTER_X = SCREEN_WIDTH // 2
-WINDOW = pygame.Rect(CENTER_X - 300, SCREEN_HEIGHT // 2 - 230, 600, 440)
+WINDOW = pygame.Rect(CENTER_X - 300, SCREEN_HEIGHT // 2 - 240, 600, 476)
 GLASS_SIZE = (33, 44)
 GLASS_SCALE = 4
 SAND_CYCLE = 4.0
@@ -65,4 +65,5 @@ class EndScreenOverlay:
         text.draw(screen, line, (CENTER_X, y), BODY, center=True)
         facts = f"{world.kills} kills in {world.turn} turns"
         text.draw(screen, facts, (CENTER_X, y + 28), SAND, center=True)
-        KeyLine.draw(self._theme, screen, "Enter", "Begin again", CENTER_X, y + 70)
+        KeyLine.draw(self._theme, screen, "Enter", AGAIN, CENTER_X, y + 64, shifted=True)
+        KeyLine.draw(self._theme, screen, "Enter", TITLE, CENTER_X, y + 98)

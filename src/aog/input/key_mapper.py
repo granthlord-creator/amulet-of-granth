@@ -50,7 +50,8 @@ class KeyMapper:
         if key == pygame.K_s and mod & pygame.KMOD_CTRL:
             return MappedKey(InputAction.SAVE)
         if run_over and key in CONFIRM_KEYS:
-            return MappedKey(InputAction.CONFIRM)
+            again = mod & pygame.KMOD_SHIFT
+            return MappedKey(InputAction.RESTART if again else InputAction.CONFIRM)
         if key == pygame.K_PERIOD and mod & pygame.KMOD_SHIFT:
             return MappedKey(InputAction.STAIRS)
         binding = self.bindings.find(key, mod)

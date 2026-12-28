@@ -50,6 +50,7 @@ Auto-explore and automatic pickup ignore items you dropped yourself, until you p
 | . or numpad 5 | Wait one turn |
 | T | Rest: spend 1 Sand for full health and mana |
 | G or , | Pick up |
+| Shift+Enter | On the death or victory screen: same hero, new dungeon |
 | Enter | Take the stairs, or walk to the stairs down once you have seen them |
 | 1 2 3 | Class abilities |
 | 4 to 0 | Spells and shooting |

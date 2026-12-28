@@ -21,15 +21,23 @@ from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import BODY
 
 GAP = 10
+AGAIN = "Same hero, new dungeon"
+TITLE = "Back to the title"
 TEXT_SIZE = 22
 
 
 class KeyLine:
     @staticmethod
     def draw(
-        theme: UiTheme, screen: pygame.Surface, key: str, label: str, middle: int, y: int
+        theme: UiTheme,
+        screen: pygame.Surface,
+        key: str,
+        label: str,
+        middle: int,
+        y: int,
+        shifted: bool = False,
     ) -> None:
-        width = theme.keys.width(key) + GAP + theme.text.fonts.width(label, TEXT_SIZE)
+        width = theme.keys.width(key, shifted) + GAP + theme.text.fonts.width(label, TEXT_SIZE)
         x = middle - width // 2
-        used = theme.keys.draw(screen, key, (x, y))
+        used = theme.keys.draw(screen, key, (x, y), shifted)
         theme.text.draw(screen, label, (x + used + GAP, y + 5), BODY)

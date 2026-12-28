@@ -23,12 +23,12 @@ from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.facts.death_report import DeathReport
 from aog.ui.hud_state import HudState
-from aog.ui.key_line import KeyLine
+from aog.ui.key_line import AGAIN, TITLE, KeyLine
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import BODY, BRASS_LIGHT, FAINT, LOSS, MANA_TEXT, MUTED, SAND, TIME
 
 CENTER_X = SCREEN_WIDTH // 2
-WINDOW = pygame.Rect(CENTER_X - 400, 70, 800, 580)
+WINDOW = pygame.Rect(CENTER_X - 400, 70, 800, 594)
 TITLE_SIZES = (48, 34, 26)
 KILLER_SIZES = (34, 26)
 PORTRAIT = 96
@@ -140,11 +140,13 @@ class DeathScreen:
             plural = "s" * (hud.revive_turns != 1)
             sands = f"Spend all your Sands to go back {hud.revive_turns} turn{plural}."
             theme.text.draw(screen, sands, (CENTER_X, y), TIME, center=True)
-            KeyLine.draw(theme, screen, "rewind", "Take back your death", CENTER_X, y + 30)
-            KeyLine.draw(theme, screen, "Enter", "Accept your fate", CENTER_X, y + 64)
+            KeyLine.draw(theme, screen, "rewind", "Take back your death", CENTER_X, y + 26)
+            KeyLine.draw(theme, screen, "Enter", "Accept your fate", CENTER_X, y + 56)
+            KeyLine.draw(theme, screen, "Enter", AGAIN, CENTER_X, y + 86, shifted=True)
             return
         boss = BossRules.opponent(hud.world)
         reason = "Your Sands are spent. " if hud.sands_revive else ""
         reason = reason if boss is None else f"{boss.name} has won. "
         theme.text.draw(screen, f"{reason}Death is final.", (CENTER_X, y), SAND, center=True)
-        KeyLine.draw(theme, screen, "Enter", "Begin again", CENTER_X, y + 44)
+        KeyLine.draw(theme, screen, "Enter", AGAIN, CENTER_X, y + 38, shifted=True)
+        KeyLine.draw(theme, screen, "Enter", TITLE, CENTER_X, y + 72)

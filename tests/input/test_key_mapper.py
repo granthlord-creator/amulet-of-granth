@@ -90,3 +90,9 @@ def test_new_actions_get_a_key_with_an_older_settings_file():
     bindings.load(old)
     assert bindings.main("weapon") == pygame.K_f and bindings.main("look") == pygame.K_x
     assert bindings.of("peek") == (pygame.K_TAB,)
+
+
+def test_shift_with_enter_restarts_only_when_the_run_is_over():
+    keys, shift = KeyMapper(), pygame.KMOD_LSHIFT
+    assert keys.map(pygame.K_RETURN, shift, True).action is InputAction.RESTART
+    assert keys.map(pygame.K_RETURN, shift, False).action is not InputAction.RESTART
