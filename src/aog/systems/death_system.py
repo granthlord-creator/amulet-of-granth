@@ -74,6 +74,7 @@ class DeathSystem(BaseSystem):
             return
         if victim.is_player and world.debug is not None and world.debug.god_mode:
             victim.health.hp = max(1, victim.health.hp)
+            world.wounds.survive(1)
             return
         if victim.is_player and self._refuses_to_die(world, victim):
             return
@@ -131,6 +132,7 @@ class DeathSystem(BaseSystem):
             return False
         world.floor_counters[RELENTLESS_COUNTER] = used + 1
         player.health.hp = 1
+        world.wounds.survive(1)
         world.log("You refuse to die! (Relentless)")
         return True
 

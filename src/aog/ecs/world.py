@@ -36,6 +36,7 @@ from aog.ecs.identification_book import IdentificationBook
 from aog.ecs.message_log import MessageLog
 from aog.ecs.projectile import Projectile
 from aog.ecs.state_copier import StateCopier
+from aog.ecs.wound_book import WoundBook
 from aog.world.game_map import GameMap
 
 
@@ -59,6 +60,7 @@ class World:
         self.item_offers: list[tuple[str, ...]] = []
         self.stat_points = 0
         self.messages = MessageLog()
+        self.wounds = WoundBook()
         self.identification = IdentificationBook()
         self.fog = FogField()
         self.entities: list[Entity] = [player]

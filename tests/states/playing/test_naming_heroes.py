@@ -29,7 +29,7 @@ from aog.states.character_select_state import NAME_BOX, NAME_COLUMN, PREVIEW
 from aog.states.playing.playing_state import PlayingState
 from aog.ui.character_preview_panel import TEXT_X
 from aog.ui.constants import SUMMARY_PLATE
-from aog.ui.end_screen_overlay import TITLE_SIZES, WINDOW
+from aog.ui.death_screen import TITLE_SIZES, WINDOW
 from aog.ui.inventory.inventory_gear_panel import NAME_SIZE
 from aog.ui.inventory.inventory_gear_panel import WIDTH as GEAR_WIDTH
 from aog.ui.name_field import MAX_NAME, NameField

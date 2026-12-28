@@ -109,7 +109,7 @@ class PlayingView:
         self._boss_bar = BossBarPanel(theme)
         self._notices = NoticeStack(theme)
         self._prompt = ContextPrompt(theme)
-        self._end = EndScreenOverlay(theme)
+        self._end = EndScreenOverlay(theme, assets.atlas)
         self._help = HelpOverlay(theme)
         self._inventory = InventoryView(
             theme, assets.atlas, assets.icons, tooltip, assets.describer

@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 from aog.content.content_registry import ContentRegistry
+from aog.content.monster_template import MonsterTemplate
 from aog.core.base_event import BaseEvent
 from aog.ecs.base_system import BaseSystem
 from aog.ecs.entity import Entity
@@ -70,6 +71,7 @@ from aog.systems.traits.modifiers import Modifiers
 from aog.systems.traits.outgoing_damage_rules import OutgoingDamageRules
 from aog.systems.trinkets.attack_traits import AttackTraits
 from aog.systems.trinkets.guard_traits import GuardTraits
+from aog.systems.wound_rules import WoundRules
 
 
 class CombatSystem(BaseSystem):
@@ -283,12 +285,13 @@ class CombatSystem(BaseSystem):
         damage, passed = SharedWounds.split(world, player, monster, damage)
         damage = GuardRules.soften(world, player, damage)
         player.health.hp -= damage
+        WoundRules.note(world, player, damage, monster, kind=template.element, crit=crit)
         events.append(AttackHitEvent(monster.eid, player.eid, damage, crit, 0))
         NoiseSystem.ring(world, player.position.point, events)
         if damage:
             blow = f"The {monster.name} hits {EchoRules.victim(player)} for {damage}"
             world.log(f"{blow}{' (CRIT!)' if crit else ''}.", heard=True)
-            self._afflict_player(world, player, stats, template.poison, template.bleed, events)
+            self._afflict_player(world, player, stats, template, monster, events)
         self.champion_hits.on_hurt(world, monster, player, damage, events)
         countered = self._counter.answer(world, monster, player, events)
         self._retaliation.answer(world, monster, player, stats, events, headbutt=not countered)
@@ -301,21 +304,23 @@ class CombatSystem(BaseSystem):
         world: World,
         player: Entity,
         stats: DerivedStats,
-        poison: int,
-        bleed: int,
+        template: MonsterTemplate,
+        monster: Entity,
         events: list[BaseEvent],
     ) -> None:
         status = player.status
-        poison = self._incoming.poison_stacks(poison, player, stats)
-        bleed = self._incoming.bleed_stacks(bleed, stats)
+        poison = self._incoming.poison_stacks(template.poison, player, stats)
+        bleed = self._incoming.bleed_stacks(template.bleed, stats)
         if poison and not ShrugOff.ignores(player, "poison"):
             status.poison = PoisonRules.stack(status.poison, poison)
             status.poison_turns = POISON_TURNS
+            WoundRules.infect(world, player, "poison", monster)
             events.append(StatusAppliedEvent(player.eid, "poison", status.poison))
             world.log(f"You are poisoned! ({status.poison} per turn)")
         if bleed:
             status.bleed = min(BLEED_MAX_STACKS, status.bleed + bleed)
             status.bleed_turns = BLEED_TURNS
+            WoundRules.infect(world, player, "bleed", monster)
             events.append(StatusAppliedEvent(player.eid, "bleed", status.bleed))
             world.log(f"You are bleeding! ({self._stats.bleed_damage(player)} per turn)")
 

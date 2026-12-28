@@ -28,6 +28,7 @@ from aog.systems.crafts.shield_of_faith import ShieldOfFaith
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.noise_system import NoiseSystem
 from aog.systems.stats_system import StatsSystem
+from aog.systems.wound_rules import PHYSICAL
 from aog.systems.zones.base_zone_effect import BaseZoneEffect
 
 
@@ -61,7 +62,10 @@ class BaseQueenEffect(BaseZoneEffect):
             ):
                 continue
             power = self._power(queen, zone, victim)
-            dealt = self._afflictions.harm(world, queen, victim, power, events)
+            kind = "magic" if self.magic else PHYSICAL
+            dealt = self._afflictions.harm(
+                world, queen, victim, power, events, self.title, kind
+            )
             whom = EchoRules.victim(victim)
             world.log(f"{queen.name}'s {self.title} hits {whom} for {dealt}.", heard=True)
             self._after(victim, events)

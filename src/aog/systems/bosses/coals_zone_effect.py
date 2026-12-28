@@ -28,6 +28,7 @@ from aog.systems.bosses.constants import (
 )
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.incoming_hit_rules import IncomingHitRules
+from aog.systems.wound_rules import WoundRules
 from aog.systems.zones.base_zone_effect import BaseZoneEffect
 
 
@@ -48,4 +49,5 @@ class CoalsZoneEffect(BaseZoneEffect):
             )
         else:
             victim.status.buffs["scorched"] = CHARRED_TURNS
+        WoundRules.infect(world, victim, "burn", world.actor(zone.owner_eid))
         self._afflictions.apply_dot(victim, "burn", power, BURN_TURNS, events)

@@ -35,6 +35,7 @@ from aog.systems.gear_traits.setup_traits import SetupTraits
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.guard_rules import GuardRules
 from aog.systems.trinkets.guard_traits import GuardTraits
+from aog.systems.wound_rules import ATTACK, PHYSICAL, WoundRules
 
 POWER = 0
 TURNS = 1
@@ -124,7 +125,14 @@ class AfflictionSystem:
         return bool(CHILL_KEYS & set(target.status.buffs))
 
     def harm(
-        self, world: World, attacker: Entity, target: Entity, amount: int, events: list[BaseEvent]
+        self,
+        world: World,
+        attacker: Entity,
+        target: Entity,
+        amount: int,
+        events: list[BaseEvent],
+        cause: str = ATTACK,
+        kind: str = PHYSICAL,
     ) -> int:
         """Deal raw spell damage to any creature, killing it when its health runs out."""
         if not target.alive or amount <= 0:
@@ -139,6 +147,7 @@ class AfflictionSystem:
             amount, passed = SharedWounds.split(world, target, attacker, amount)
             amount = GuardRules.soften(world, target, amount)
         target.health.hp -= amount
+        WoundRules.note(world, target, amount, attacker, cause, kind)
         events.append(AttackHitEvent(attacker.eid, target.eid, amount, False, amount))
         if target.health.hp <= 0:
             self._death.kill(world, target, events)
@@ -161,6 +170,7 @@ class AfflictionSystem:
                 power *= HEAVY_CURSE_MULT
             power = PoisonRules.felt(target, kind, power)
             target.health.hp -= power
+            WoundRules.tick(world, target, power, kind)
             events.append(DamageTickedEvent(target.eid, power, kind))
             entry[TURNS] -= 1
             if target.health.hp <= 0 and not target.is_player:

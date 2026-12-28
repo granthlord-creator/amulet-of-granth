@@ -58,6 +58,8 @@ class WorldFingerprint:
             tuple(sorted(world.braziers)),
             tuple(sorted(world.coffins.items())),
             tuple(sorted(world.left_behind)),
+            tuple(world.wounds.wounds),
+            tuple(sorted(world.wounds.carriers.items())),
             WorldFingerprint._echo(world),
         )
 

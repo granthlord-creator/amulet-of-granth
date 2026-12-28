@@ -23,6 +23,7 @@ from aog.systems.afflictions.poison_rules import PoisonRules
 from aog.systems.constants import POISON_POTION_DAMAGE, POISON_TURNS
 from aog.systems.crafts.shrug_off import ShrugOff
 from aog.systems.item_effects.base_item_effect import BaseItemEffect
+from aog.systems.wound_rules import WoundRules
 
 
 class PoisonPotionEffect(BaseItemEffect):
@@ -34,5 +35,6 @@ class PoisonPotionEffect(BaseItemEffect):
             return
         player.status.poison = PoisonRules.stack(player.status.poison, POISON_POTION_DAMAGE)
         player.status.poison_turns = POISON_TURNS
+        WoundRules.infect(world, player, "poison", player)
         events.append(StatusAppliedEvent(player.eid, "poison", player.status.poison))
         world.log("Ugh! It was poison.")
