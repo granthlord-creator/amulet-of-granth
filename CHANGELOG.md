@@ -1,6 +1,6 @@
 # Changelog
 
-## After version 0.3
+## Version 0.31 (28 December 2026)
 
 ### Balance
 
