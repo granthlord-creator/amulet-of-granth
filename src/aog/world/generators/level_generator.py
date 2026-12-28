@@ -106,7 +106,7 @@ class LevelGenerator:
         fixed = game_map.layout in FIXED_LAYOUTS
         if not fixed:
             self._coffins.place(game_map, rng, biome.coffins)
-            furnishing = self._content.furnishings.get(biome.key)
+            furnishing = self._content.furnishing_of(biome)
             if furnishing is not None:
                 self._furnisher.furnish(game_map, rng, furnishing, floor)
         density = self._obstacle_density(game_map.layout, 0.0 if fixed else biome.obstacle_density)

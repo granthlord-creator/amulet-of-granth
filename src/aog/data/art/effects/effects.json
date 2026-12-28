@@ -890,6 +890,13 @@
   ],
   "links": []
  },
+ "orc_net": {"hit": 0, 
+  "tracks": [
+   {"name": "flight_over", "frames": 8, "size": [13, 13], "offset": [-9, -6], "anchor": "flight", "layer": "over", "loop": true},
+   {"name": "target_over", "frames": 28, "size": [29, 24], "offset": [-14, -14], "anchor": "target", "layer": "over"}
+  ],
+  "links": []
+ },
  "hellblood": {"hit": 0.15, 
   "tracks": [
    {"name": "target_ground", "frames": 33, "size": [68, 58], "offset": [-38, -18], "anchor": "target", "layer": "ground", "start": 0.3},

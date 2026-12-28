@@ -31,6 +31,9 @@ QUEEN = "queen"
 FLUTTER, SPLITTER, BOMBER, MENDER = "flutter", "splitter", "bomber", "mender"
 CHARGER, SLAMMER, RISER = "charger", "slammer", "riser"
 TOLLER, FEEDER, PHASER = "toller", "feeder", "phaser"
+NETTER, WEAVER, MOURNER = "netter", "weaver", "mourner"
+COLLECTOR, TWIN = "collector", "twin"
+GRAVE_TWIN = "grave_twin"
 BEHAVIOURS: frozenset[str] = frozenset(
     {
         SHOOTER,
@@ -51,6 +54,11 @@ BEHAVIOURS: frozenset[str] = frozenset(
         TOLLER,
         FEEDER,
         PHASER,
+        NETTER,
+        WEAVER,
+        MOURNER,
+        COLLECTOR,
+        TWIN,
     }
 )
 

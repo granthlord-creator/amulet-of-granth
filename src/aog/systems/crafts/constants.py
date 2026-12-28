@@ -21,7 +21,7 @@ DISARMED = "disarmed"
 DISARM_BOSS_TURNS = 2
 DISARM_BLOW_PCT = 50
 # What a disarmed enemy can't use, because it needs its weapon for it.
-WEAPON_SPELLS = frozenset({"goblin_arrow", "bone_arrow", "orc_chain"})
+WEAPON_SPELLS = frozenset({"goblin_arrow", "bone_arrow", "orc_chain", "orc_net"})
 OPENING = "opening_blow"
 FOLLOW_UP_HITS = 2
 # Zwerchhau works while Brace has at least this many of its 5 turns left.
@@ -79,7 +79,8 @@ DECOY_BOSS_TURNS = 2
 DECOY_COLOR = (222, 184, 96)
 # Things that simply lie on the floor: they neither shine nor give off magic.
 TAR = "tar_flask"
-PLAIN_ZONES = frozenset({CALTROPS, DECOY, TAR})
+WEB = "web"
+PLAIN_ZONES = frozenset({CALTROPS, DECOY, TAR, WEB})
 
 BLADE_POISON = "blade_poison"
 BLADE_POISON_TURNS = 12

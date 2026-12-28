@@ -12,7 +12,7 @@ Description:
     BiomeTemplate is a frozen slotted dataclass loaded from biomes json.
     Each LayoutChoice gives a generator name, a weight and the first and last floor it may appear
     on.
-    The layout_names table names each layout, and the branch joins the stages of one long area.
+    The layout_names table names each layout, and base is the biome whose furniture it borrows.
 """
 
 from __future__ import annotations
@@ -52,6 +52,9 @@ class BiomeTemplate:
     restless: bool = False
     coffins: tuple[int, int] = (0, 0)
     wall_style: str = "brick"
+    floor_style: str = "flags"
+    accent: Color = (150, 150, 150)
+    base: str = ""
 
     def layouts_for_floor(self, floor: int) -> list[LayoutChoice]:
         return [c for c in self.layouts if c.min_floor <= floor <= c.max_floor]

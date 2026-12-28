@@ -1,0 +1,154 @@
+[
+  {
+    "key": "goblin_market",
+    "branch": "dungeon",
+    "floors": [2, 11],
+    "monsters": [
+      {"key": "goblin", "weight": 5},
+      {"key": "goblin_archer", "weight": 3},
+      {"key": "goblin_bomber", "weight": 2, "min_floor": 3},
+      {"key": "goblin_shieldbearer", "weight": 2, "min_floor": 3},
+      {"key": "goblin_shaman", "weight": 2, "min_floor": 4}
+    ],
+    "packs": [
+      {"key": "goblin_patrol"},
+      {"key": "market_brawl", "min_floor": 3},
+      {"key": "shaman_band", "min_floor": 4},
+      {"key": "goblin_mob", "min_floor": 6},
+      {"key": "goblin_pickpocket"}
+    ],
+    "area": [
+      {"key": "goblin_patrol"},
+      {"key": "market_brawl", "min_floor": 3},
+      {"key": "shaman_band", "min_floor": 5}
+    ]
+  },
+  {
+    "key": "slime_floor",
+    "branch": "dungeon",
+    "floors": [3, 10],
+    "monsters": [
+      {"key": "slime", "weight": 6},
+      {"key": "small_slime", "weight": 3},
+      {"key": "bog_witch", "weight": 1, "min_floor": 5}
+    ],
+    "packs": [
+      {"key": "slime_pool"}
+    ],
+    "area": [
+      {"key": "slime_pool"}
+    ]
+  },
+  {
+    "key": "spider_nest",
+    "branch": "dungeon",
+    "floors": [4, 12],
+    "monsters": [
+      {"key": "cave_spider", "weight": 5},
+      {"key": "cave_bat", "weight": 3}
+    ],
+    "packs": [
+      {"key": "spider_brood", "min_floor": 5}
+    ],
+    "area": [
+      {"key": "spider_brood"}
+    ]
+  },
+  {
+    "key": "old_halls",
+    "branch": "dungeon",
+    "floors": [5, 14],
+    "monsters": [
+      {"key": "skeleton", "weight": 6},
+      {"key": "bone_knight", "weight": 2, "min_floor": 9}
+    ],
+    "packs": [
+      {"key": "skeleton_band"},
+      {"key": "hall_watch", "min_floor": 9}
+    ],
+    "area": [
+      {"key": "skeleton_band"},
+      {"key": "hall_watch", "min_floor": 9}
+    ]
+  },
+  {
+    "key": "orc_camp",
+    "branch": "dungeon",
+    "floors": [6, 14],
+    "monsters": [
+      {"key": "orc", "weight": 5},
+      {"key": "netter_ambush", "weight": 1},
+      {"key": "orc_chainman", "weight": 1},
+      {"key": "orc_reaver", "weight": 2, "min_floor": 8},
+      {"key": "dog", "weight": 1}
+    ],
+    "packs": [
+      {"key": "netter_ambush"},
+      {"key": "orc_warband"},
+      {"key": "netter_raid", "min_floor": 9}
+    ],
+    "area": [
+      {"key": "netter_ambush"},
+      {"key": "netter_raid", "min_floor": 9}
+    ]
+  },
+  {
+    "key": "plague_crypt",
+    "branch": "crypts",
+    "floors": [1, 9],
+    "monsters": [
+      {"key": "ghoul", "weight": 5},
+      {"key": "skeleton", "weight": 3},
+      {"key": "bone_priest", "weight": 1},
+      {"key": "frost_wraith", "weight": 2, "min_floor": 4}
+    ],
+    "packs": [
+      {"key": "undead_wolf_pack", "min_floor": 2},
+      {"key": "funeral"}
+    ],
+    "area": [
+      {"key": "sick_ward"}
+    ]
+  },
+  {
+    "key": "bone_crypt",
+    "branch": "crypts",
+    "floors": [1, 9],
+    "monsters": [
+      {"key": "skeleton", "weight": 5},
+      {"key": "skeleton_archer", "weight": 3},
+      {"key": "bone_collector", "weight": 2},
+      {"key": "bone_knight", "weight": 2, "min_floor": 3}
+    ],
+    "packs": [
+      {"key": "collector_feast"},
+      {"key": "bone_guard"},
+      {"key": "skeleton_band"}
+    ],
+    "area": [
+      {"key": "collector_feast"}
+    ]
+  },
+  {
+    "key": "royal_graves",
+    "branch": "crypts",
+    "floors": [1, 9],
+    "monsters": [
+      {"key": "skeleton", "weight": 4},
+      {"key": "skeleton_archer", "weight": 2},
+      {"key": "grave_twins", "weight": 1},
+      {"key": "wake", "weight": 1},
+      {"key": "undead_wolf", "weight": 1},
+      {"key": "crypt_guardian", "weight": 1, "min_floor": 6}
+    ],
+    "packs": [
+      {"key": "royal_wake"},
+      {"key": "grave_twins"},
+      {"key": "undead_wolf_pack", "min_floor": 3}
+    ],
+    "area": [
+      {"key": "royal_wake"},
+      {"key": "wake"}
+    ]
+  }
+]

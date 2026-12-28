@@ -22,6 +22,7 @@ import numpy as np
 import pygame
 
 from aog.rendering.constants import DEEP_WALL, TILE
+from aog.rendering.sprites.border_painter import BorderPainter
 from aog.rendering.sprites.contact_shadow_painter import ContactShadowPainter
 from aog.rendering.sprites.floor_painter import FloorPainter
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
@@ -29,6 +30,7 @@ from aog.world.game_map import GameMap
 from aog.world.prop_type import PropType
 from aog.world.tile_type import TileType
 
+WALL_LOOKS = 4
 STANDING = (TileType.OBSTACLE, TileType.FURNITURE)
 Painter = Callable[[int, Any], pygame.Surface]
 
@@ -54,6 +56,7 @@ class MapSurfaceBuilder:
                 surface.blit(cache[key], (x * TILE, y * TILE))
                 kind, variant = int(game_map.tiles[x, y]), int(game_map.variant[x, y])
                 self._blit_decor(surface, cache, int(game_map.decor[x, y]), kind, variant, x, y)
+        BorderPainter.paint(surface, game_map, self._atlas.tiles)
         self._shadows.paint(surface, game_map.tiles)
         self._paint_props(surface, game_map)
         return surface
@@ -69,7 +72,7 @@ class MapSurfaceBuilder:
             if not np.any(near != TileType.WALL):
                 return None
             if self._is_open(game_map, x, y + 1):
-                return tiles.wall_face, biome, (x + y) % 2
+                return tiles.wall_face, biome, (x + y) % WALL_LOOKS
             sides = (("n", 0, -1), ("e", 1, 0), ("w", -1, 0))
             is_open = self._is_open
             opened = "".join(s for s, dx, dy in sides if is_open(game_map, x + dx, y + dy))

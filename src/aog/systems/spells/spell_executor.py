@@ -30,6 +30,8 @@ from aog.systems.elements.element_reactions import ElementReactions
 from aog.systems.spells.constants import SCHOOL_ELEMENTS
 from aog.systems.spells.effects.spell_effect_registry import SpellEffectRegistry
 from aog.systems.spells.spell_context import SpellContext
+from aog.systems.webs.constants import FIRE_SCHOOL
+from aog.systems.webs.web_rules import WebRules
 
 AFTER_DEATH_STEPS = frozenset({"drain", "heal_caster"})
 
@@ -75,6 +77,8 @@ class SpellExecutor:
             ctx.world, ctx.origin, ctx.caster, victim, name, ctx.events
         ) or self._absorb.swallow(ctx.world, ctx.caster, victim, name, ctx.events):
             return
+        if FIRE_SCHOOL in ctx.template.schools:
+            WebRules.burn(ctx.world, (victim.position.point,))
         ctx.events.append(SpellStruckEvent(ctx.caster.eid, ctx.template.key, victim.eid))
         schools = ctx.template.schools
         element = next((SCHOOL_ELEMENTS[s] for s in schools if s in SCHOOL_ELEMENTS), "")
@@ -99,6 +103,8 @@ class SpellExecutor:
             self.effects.get(step.type).apply(ctx, target, step)
 
     def on_ground(self, ctx: SpellContext) -> None:
+        if FIRE_SCHOOL in ctx.template.schools:
+            WebRules.burn(ctx.world, ctx.area)
         for step in ctx.template.ground:
             self.effects.get(step.type).apply(ctx, ctx.caster, step)
 

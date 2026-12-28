@@ -20,11 +20,14 @@ from aog.ai.behaviours.base_behaviour import BaseBehaviour
 from aog.ai.behaviours.bomber_behaviour import BomberBehaviour
 from aog.ai.behaviours.caller_behaviour import CallerBehaviour
 from aog.ai.behaviours.charger_behaviour import ChargerBehaviour
+from aog.ai.behaviours.collector_behaviour import CollectorBehaviour
 from aog.ai.behaviours.coward_behaviour import CowardBehaviour
 from aog.ai.behaviours.feeder_behaviour import FeederBehaviour
 from aog.ai.behaviours.flutter_behaviour import FlutterBehaviour
 from aog.ai.behaviours.helper_behaviour import HelperBehaviour
 from aog.ai.behaviours.mender_behaviour import MenderBehaviour
+from aog.ai.behaviours.mourner_behaviour import MournerBehaviour
+from aog.ai.behaviours.netter_behaviour import NetterBehaviour
 from aog.ai.behaviours.phaser_behaviour import PhaserBehaviour
 from aog.ai.behaviours.protector_behaviour import ProtectorBehaviour
 from aog.ai.behaviours.queen_behaviour import QueenBehaviour
@@ -34,6 +37,7 @@ from aog.ai.behaviours.splitter_behaviour import SplitterBehaviour
 from aog.ai.behaviours.thief_behaviour import ThiefBehaviour
 from aog.ai.behaviours.toller_behaviour import TollerBehaviour
 from aog.ai.behaviours.troll_king_behaviour import TrollKingBehaviour
+from aog.ai.behaviours.weaver_behaviour import WeaverBehaviour
 from aog.ai.blind_ai import BlindAi
 from aog.ai.chase_ai import ChaseAi
 from aog.ai.close_quarters import CloseQuarters
@@ -44,11 +48,14 @@ from aog.content.constants import (
     BOMBER,
     CALLER,
     CHARGER,
+    COLLECTOR,
     COWARD,
     FEEDER,
     FLUTTER,
     HELPER,
     MENDER,
+    MOURNER,
+    NETTER,
     PHASER,
     PROTECTOR,
     QUEEN,
@@ -58,6 +65,7 @@ from aog.content.constants import (
     THIEF,
     TOLLER,
     TROLL_KING,
+    WEAVER,
 )
 from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
@@ -72,11 +80,12 @@ from aog.systems.crafts.constants import CHAINED
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.ranged.constants import BLINDED
 from aog.systems.remains.remains_rules import RemainsRules
+from aog.systems.webs.web_rules import WebRules
 from aog.systems.zones.zone_system import ZoneSystem
 
 HELD = frozenset({"rooted", "goaded"})
 # A chained monster has no use for these, because they lead it away.
-WANDERING = frozenset({CHARGER, COWARD, FEEDER, PHASER, PROTECTOR, THIEF})
+WANDERING = frozenset({CHARGER, COLLECTOR, COWARD, FEEDER, PHASER, PROTECTOR, THIEF})
 
 
 class MonsterBrain(BaseMonsterAi):
@@ -109,6 +118,10 @@ class MonsterBrain(BaseMonsterAi):
             TOLLER: TollerBehaviour(RemainsRules(monsters), ColdWaveCaster(zones)),
             FEEDER: FeederBehaviour(),
             PHASER: PhaserBehaviour(),
+            NETTER: NetterBehaviour(caster),
+            WEAVER: WeaverBehaviour(WebRules(zones)),
+            MOURNER: MournerBehaviour(),
+            COLLECTOR: CollectorBehaviour(),
             QUEEN: QueenBehaviour(QueenAttacks(zones, projectiles)),
         }
 

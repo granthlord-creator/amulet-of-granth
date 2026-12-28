@@ -42,6 +42,7 @@ SIGNS: dict[str, str] = {
     "weakened": "weak",
     "hasted": "fast",
     "drummed": "fast",
+    "mourned": "anger",
     SPIRIT_WARD: "guard",
 }
 MAX_SIGNS = 3

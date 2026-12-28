@@ -20,6 +20,7 @@ import pygame
 from aog.ecs.world import World
 from aog.rendering.constants import TILE
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
+from aog.systems.twins.twin_rules import TwinRules
 
 
 class RemainsRenderer:
@@ -27,11 +28,12 @@ class RemainsRenderer:
     def draw(
         screen: pygame.Surface, world: World, atlas: SpriteAtlas, offset: tuple[int, int]
     ) -> None:
-        for body in world.remains():
+        fallen = [e for e in world.entities[1:] if TwinRules.is_down(e)]
+        for body in (*world.remains(), *fallen):
             assert body.monster is not None
             x, y = body.position.point
             if not world.visible[x, y]:
                 continue
-            art = atlas.monster(f"body_{body.monster.remains}")[0]
+            art = atlas.monster(f"body_{body.monster.remains or body.monster.kind}")[0]
             left = x * TILE + offset[0] - (art.get_width() - TILE) // 2
             screen.blit(art, (left, y * TILE + offset[1] - (art.get_height() - TILE) - 3))

@@ -31,3 +31,4 @@ class DecorType(IntEnum):
     BLOOD = 9
     BEDROLL = 10
     COBWEB = 11
+    SLIME = 12

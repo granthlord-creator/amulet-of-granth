@@ -33,6 +33,7 @@ class MonsterComponent:
     boss: bool = False
     remains: str = ""
     raised: bool = False
+    fallen: bool = False
     summoned: bool = False
     court: CourtComponent | None = None
     poison_resist: int = 0

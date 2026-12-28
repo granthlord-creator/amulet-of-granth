@@ -252,6 +252,8 @@ class CombatSystem(BaseSystem):
         strength: int = 100,
     ) -> None:
         assert monster.monster is not None
+        if not monster.combat.base_attack:
+            return  # A Mourner never lifts a hand.
         rng, stats = world.rng, self._stats.derive(player)
         if self.flow.turn_blow(world, monster, player, events):
             return

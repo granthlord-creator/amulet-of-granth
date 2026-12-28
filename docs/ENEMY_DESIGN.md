@@ -245,7 +245,7 @@ So floor 14 is now about half as dangerous as before, mostly because packs, arch
 
 ## 9. Themed floors and five new enemies
 
-Not in the game yet. **Decided** by Kemal on 2026-12-28, except the numbers and floor ranges, which are *proposals* to test.
+**In the game** since 2026-12-28. Decided by Kemal, except the numbers and floor ranges, which are *first drafts* to test in play.
 
 ### How often
 
@@ -259,9 +259,9 @@ Not in the game yet. **Decided** by Kemal on 2026-12-28, except the numbers and 
 
 | Branch | Theme | Floors | Who lives there |
 |---|---|---|---|
-| **Dungeon** | Goblin market | 2-14 | Goblins of every kind. Hostile, with stalls and crates. No trading |
-| | Slime floor | 3-14 | Slimes. The ground does not slow you, because that belongs to the Giant Slug |
-| | Spider nest | 4-14 | **Cave Spiders**, Cave Bats |
+| **Dungeon** | Goblin market | 2-11 | Goblins of every kind. Hostile, with stalls and crates. No trading |
+| | Slime floor | 3-10 | Slimes. The ground does not slow you, because that belongs to the Giant Slug |
+| | Spider nest | 4-12 | **Cave Spiders**, Cave Bats |
 | | Old halls | 5-14 | Skeletons, later Bone Knights |
 | | Orc war camp | 6-14 | **Orc Netters** and other orcs |
 | **Crypts** | Plague crypt | 1-9 | Ghouls and other existing undead |
@@ -274,9 +274,9 @@ They appear only in their themed floors and areas, not on normal floors.
 
 | Enemy | Health | Attack | Defense | Speed | XP | What it does |
 |---|---|---|---|---|---|---|
-| **Orc Netter** | 22 | 5 | 10 | 9 | 18 | Throws a net up to 5 tiles that roots you for 2 turns, then needs 6 turns. Keeps his distance, never fights alone and never shares a group with a Chainman |
+| **Orc Netter** | 22 | 5 | 10 | 9 | 18 | Throws a net up to 5 tiles that roots you for 2 turns, then needs 6 turns. Keeps his distance while friends are near, fights when alone and never shares a group with a Chainman |
 | **Cave Spider** | 17 | 6 | 5 | 12 | 14 | Webs corridors. Webs slow you and burn away. No poison |
-| **Mourner** | 24 | none | 0 | 11 | 20 | The undead within 5 tiles deal 25% more damage. She never attacks and flees when you come close |
+| **Mourner** | 24 | none | 0 | 9 | 20 | The undead within 5 tiles deal 25% more damage. She never attacks and flees when you come close |
 | **Bone Collector** | 43 | 11 | 12 | 8 | 40 | Eats bodies even when healthy. Each one gives 25% more health and 2 attack for good, up to 3 times |
 | **Grave Twins** | 34 each | 10 | 18 | 9 | 20 each | If one falls, the other revives it after 3 turns with half its health, every time. Bring down both to end it. The fallen body can't be broken |
 
