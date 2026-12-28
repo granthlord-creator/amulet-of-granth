@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from aog.content.character_choice import CharacterChoice
 from aog.ecs.world import World
 from aog.systems.game_rules import GameRules
 from aog.timeline.future_preview import FuturePreview
@@ -42,12 +43,19 @@ class HudState:
     preview: FuturePreview | None = None
     rewinding: bool = False
     clock: float = 0.0
+    hero_name: str = ""
     sands_revive: bool = False
     grains: int = 0
     boss_sand_spent: bool = False
     revive_turns: int = 0
     new_items: bool = False
     looking: bool = False
+
+    @property
+    def hero(self) -> CharacterChoice:
+        """Name, race and class of the hero, for the panels that introduce them."""
+        progress = self.world.hero.progression
+        return CharacterChoice(progress.class_key, progress.race_key, name=self.hero_name)
 
     @property
     def peek_turns(self) -> int:

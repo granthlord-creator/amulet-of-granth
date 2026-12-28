@@ -15,9 +15,12 @@ Description:
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 import pytest
 
+from aog.content.character_choice import CharacterChoice
 from aog.persistence.exploration_codec import ExplorationCodec
 from aog.persistence.save_record import SaveRecord
 from aog.persistence.save_repository import SaveRepository
@@ -67,8 +70,19 @@ def test_an_older_job_never_undoes_a_newer_one(tmp_path, kit):
 def test_the_summary_names_the_hero(tmp_path, kit):
     repository = SaveRepository(tmp_path / "save.json")
     assert repository.summary() is None
-    repository.write(kit.serializer.to_record(kit.timeline(4, "monk", "orc")))
-    assert repository.summary() == SaveSummary("orc", "monk", 1, 1)
+    choice = CharacterChoice("monk", "orc", name="Grumbold")
+    timeline = kit.serializer.new_timeline(4, choice)
+    repository.write(kit.serializer.to_record(timeline))
+    assert repository.summary() == SaveSummary(choice, 1, 1)
+
+
+def test_a_name_comes_back_and_changes_nothing_else(kit):
+    named = kit.serializer.new_timeline(4, CharacterChoice("monk", "orc", name="Grumbold"))
+    record = SaveRecord.from_json(kit.serializer.to_record(named).to_json())
+    for saved in (record, replace(record, checkpoint=None)):
+        assert kit.serializer.restore(saved).choice == named.choice
+    plain = kit.timeline(4, "monk", "orc")
+    assert WorldFingerprint.of(plain.world) == WorldFingerprint.of(named.world)
 
 
 def test_the_explored_map_survives(kit):

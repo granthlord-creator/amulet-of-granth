@@ -23,6 +23,7 @@ import pygame
 import pytest
 from test_screen_modes import advance, machine, press  # noqa: F401
 
+from aog.content.character_choice import CharacterChoice
 from aog.persistence.save_summary import SaveSummary
 from aog.states.character_select_state import CharacterSelectState
 from aog.states.playing.play_outcome import PlayOutcome
@@ -135,5 +136,6 @@ def test_a_new_game_starts_at_once_without_a_save(machine, play):  # noqa: F811
 
 
 def test_the_warning_names_the_hero(kit):
-    hero = SaveSummary("high_elf", "monk", 14, 18)
+    elf = CharacterChoice("monk", "high_elf")
+    hero = SaveSummary(elf, 14, 18)
     assert NewGameWarning.describe(hero, kit.content) == "Elf Monk, level 14, Crypts 3"

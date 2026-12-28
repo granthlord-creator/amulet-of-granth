@@ -38,6 +38,7 @@ class SaveRecord:
     grains: int = 0
     boss_sand_spent: bool = False
     paid_floors: tuple[int, ...] = ()
+    hero_name: str = ""
     level: int = 1
     floor: int = 1
     fingerprint: str = ""
@@ -58,6 +59,7 @@ class SaveRecord:
                 "grains": self.grains,
                 "boss_sand": self.boss_sand_spent,
                 "paid_floors": self.paid_floors,
+                "name": self.hero_name,
                 "level": self.level,
                 "floor": self.floor,
                 "fingerprint": self.fingerprint,
@@ -87,6 +89,7 @@ class SaveRecord:
             grains=int(data.get("grains", 0)),
             boss_sand_spent=bool(data.get("boss_sand", False)),
             paid_floors=tuple(int(floor) for floor in data.get("paid_floors", ())),
+            hero_name=str(data.get("name", "")),
             level=int(data.get("level", 1)),
             floor=int(data.get("floor", 1)),
             fingerprint=str(data.get("fingerprint", "")),

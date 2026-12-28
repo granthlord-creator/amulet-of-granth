@@ -12,6 +12,11 @@
 - Rewinding the stairs no longer earns the Sands of a floor twice.
 - The Chronari and the Chronomancer's Hourglass are gone for now.
 
+### Naming heroes
+
+- **Heroes can have a name.** Type one in the box at the top left when you create a hero, or leave it empty. The name shows during play, in the character window and on the end screens, and it is saved with the run.
+- **Every race and class has its own title.** Grumbold the orc warrior is now Grumbold the Warchief. A hero without a name goes by the title alone. There are 81 to find.
+
 ### Saving
 
 - **Long runs open in a moment.** Continue used to replay everything you had ever done, up to half a minute late in the Crypts. Now it takes less than a second. Rewinding still works right after loading.

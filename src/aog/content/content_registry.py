@@ -72,6 +72,7 @@ class ContentRegistry:
     paths: dict[str, ClassPath] = field(default_factory=dict)
     scenes: dict[str, SceneTemplate] = field(default_factory=dict)
     furnishings: dict[str, FurnishingTemplate] = field(default_factory=dict)
+    titles: dict[str, dict[str, str]] = field(default_factory=dict)
 
     def __deepcopy__(self, memo: dict[int, Any]) -> ContentRegistry:
         return self

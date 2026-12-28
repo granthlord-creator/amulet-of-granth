@@ -22,6 +22,7 @@ import os
 import threading
 from pathlib import Path
 
+from aog.content.character_choice import CharacterChoice
 from aog.persistence.save_record import SAVE_VERSION, SaveRecord
 from aog.persistence.save_summary import SaveSummary
 
@@ -90,7 +91,10 @@ class SaveRepository:
         record = self.read()
         if record is None:
             return None
-        return SaveSummary(record.race_key, record.class_key, record.level, record.floor)
+        choice = CharacterChoice(
+            record.class_key, record.race_key, record.sands_revive, record.hero_name
+        )
+        return SaveSummary(choice, record.level, record.floor)
 
     def has_valid_save(self) -> bool:
         return self.summary() is not None

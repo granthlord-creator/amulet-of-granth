@@ -90,6 +90,7 @@ class ContentLoader:
         registry = ContentRegistry(
             classes=characters.classes(self._read("classes.json")),
             races=characters.races(self._read("races.json")),
+            titles=self._read("titles.json"),
             perks=characters.perks(self._read("perks.json")),
             monsters={
                 r["key"]: MonsterTemplate(**_with_tags(_with_colors(r)))

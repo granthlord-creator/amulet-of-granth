@@ -25,6 +25,22 @@ Its own perk, from `src/aog/data/perks.json`:
 {"key": "temporal_echo", "name": "Temporal Echo", "desc": "+1 Sand, peek one more turn", "tags": ["chronari"], "mods": {"sand": 1, "peek_bonus": 1}}
 ```
 
+Its titles for each class, from `src/aog/data/titles.json`:
+
+```json
+  "chronari": {
+    "warrior": "Veteran of Tomorrow",
+    "rogue": "Second Thief",
+    "berserker": "Endless Rage",
+    "paladin": "Hourkeeper",
+    "ranger": "Foreseer",
+    "monk": "Timeless",
+    "alchemist": "Hourbrewer",
+    "blood_warlock": "Borrowed Blood",
+    "elementalist": "Sandshaper"
+  }
+```
+
 ## Chronomancer's Hourglass (amulet)
 
 From `src/aog/data/items.json`. It always lay on floor 8, through `"fixed_loot": {"chrono_hourglass": 8}` in `src/aog/data/floors.json`.

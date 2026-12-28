@@ -27,7 +27,7 @@ from aog.ui.theme.close_button import CloseButton
 from aog.ui.theme.constants import BODY, BRASS_LIGHT, MUTED
 
 KEEP, REPLACE = "Keep my run", "Start a new hero"
-WINDOW = pygame.Rect(SCREEN_WIDTH // 2 - 290, 196, 580, 312)
+WINDOW = pygame.Rect(SCREEN_WIDTH // 2 - 310, 190, 620, 326)
 
 
 class NewGameWarning:
@@ -59,9 +59,8 @@ class NewGameWarning:
 
     @staticmethod
     def describe(summary: SaveSummary, content: ContentRegistry) -> str:
-        race = content.races[summary.race_key].name
-        hero = f"{race} {content.classes[summary.class_key].name}"
-        return f"{hero}, level {summary.level}, {content.place_name(summary.floor)}"
+        kind = summary.choice.kind(content)
+        return f"{kind}, level {summary.level}, {content.place_name(summary.floor)}"
 
     def draw(self, screen: pygame.Surface, content: ContentRegistry, clock: float) -> None:
         if self._summary is None:
@@ -73,9 +72,11 @@ class NewGameWarning:
         theme.headings.draw(screen, "A hero is still waiting", x, WINDOW.y + 24, 34)
         theme.frames.divider(screen, WINDOW.x + 40, WINDOW.y + 74, WINDOW.w - 80)
         hero = self.describe(self._summary, content)
-        theme.text.draw(screen, hero, (x, WINDOW.y + 96), BRASS_LIGHT, 26, center=True)
+        name = self._summary.choice.full_name(content)
+        theme.text.draw(screen, name, (x, WINDOW.y + 92), BRASS_LIGHT, 26, center=True)
+        theme.text.draw(screen, hero, (x, WINDOW.y + 118), BODY, center=True)
         loss = "Starting anew would end this run for good."
-        theme.text.draw(screen, loss, (x, WINDOW.y + 134), BODY, center=True)
-        self.menu.draw(screen, x, WINDOW.y + 172, clock)
+        theme.text.draw(screen, loss, (x, WINDOW.y + 150), MUTED, center=True)
+        self.menu.draw(screen, x, WINDOW.y + 186, clock)
         note = "The old run stays until the new one begins."
-        theme.text.draw(screen, note, (x, WINDOW.y + 268), MUTED, center=True)
+        theme.text.draw(screen, note, (x, WINDOW.y + 282), MUTED, center=True)

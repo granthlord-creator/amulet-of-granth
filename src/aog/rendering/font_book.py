@@ -34,5 +34,9 @@ class FontBook:
             self._fonts[scale] = PixelFont(scale)
         return self._fonts[scale]
 
+    def fitting(self, text: str, sizes: tuple[int, ...], width: int) -> int:
+        """The first size at which the text fits, or the last one when none does."""
+        return next((size for size in sizes if self.width(text, size) <= width), sizes[-1])
+
     def width(self, text: str, size: int) -> int:
         return self.get(size).size(text)[0]

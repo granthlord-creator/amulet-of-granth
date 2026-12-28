@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import pygame
 
-from aog.content.character_choice import CharacterChoice
 from aog.core.types import Color
 from aog.systems.gear_traits.setup_traits import SetupTraits
 from aog.ui.constants import SUMMARY_PLATE
@@ -68,7 +67,7 @@ class CharacterSummaryPanel:
         plate, text = SUMMARY_PLATE, self._theme.text
         progress = hud.world.player.progression
         self._theme.frames.plate(screen, plate)
-        title = CharacterChoice(progress.class_key, progress.race_key).title(hud.rules.content)
+        title = hud.hero_name or hud.hero.kind(hud.rules.content)
         text.draw(screen, title, (plate.x + 14, plate.y + 12), BRASS_LIGHT)
         level = f"Level {progress.level}"
         text.draw(screen, level, (plate.right - 14, plate.y + 12), BODY, right=True)
