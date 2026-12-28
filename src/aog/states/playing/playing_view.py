@@ -27,6 +27,7 @@ from aog.rendering.map_surface_builder import MapSurfaceBuilder
 from aog.rendering.monster_places import MonsterPlaces
 from aog.rendering.peek_renderer import PeekRenderer
 from aog.rendering.scene import Scene
+from aog.rendering.sand_swirl_renderer import SandSwirlRenderer
 from aog.rendering.screen_overlay_renderer import ScreenOverlayRenderer
 from aog.rendering.target_preview_renderer import TargetPreviewRenderer
 from aog.rendering.world_renderer import WorldRenderer
@@ -92,6 +93,7 @@ class PlayingView:
         )
         self._peek_ghosts = PeekRenderer(assets.atlas, theme.text)
         self._overlay = ScreenOverlayRenderer(services.cosmetic_rng)
+        self._swirl = SandSwirlRenderer()
         self._aim = TargetPreviewRenderer(theme.text)
         tooltip = self._tooltip = ExplainedTooltip(theme)
         self._labels = ItemLabelLayer(theme, assets.describer)
@@ -130,6 +132,9 @@ class PlayingView:
             can_rewind=timeline.can_rewind(),
             hero_name=timeline.choice.name,
             sands_revive=timeline.choice.sands_revive,
+            grains=timeline.grains,
+            boss_sand_spent=timeline.boss_sand_spent,
+            revive_turns=timeline.revive_turns,
             exploring=controller.autopilot.exploring,
             blinking=controller.blink_for is not None,
             looking=controller.looking,
@@ -217,6 +222,9 @@ class PlayingView:
         status = None if covered else self._hud.chips.hint_at(mouse)
         on_panel = status or any(plate.collidepoint(mouse) for plate in HUD_PLATES)
         self._overlay.draw(screen, session.impact)
+        x, y = world.player.position.point
+        hero = (x * TILE + offset[0] + TILE // 2, y * TILE + offset[1] + TILE // 2)
+        self._swirl.draw(screen, session.timeline.grains, hero, clock)
         senses, revision = controller.travel.senses_items, session.timeline.revision
         self.minimap.draw(screen, world, session.explored, revision, senses)
         news = inventory.marks is not None and inventory.marks.waiting

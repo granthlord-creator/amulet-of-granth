@@ -78,7 +78,8 @@ def test_death_is_final_by_default(kit):
 
 def test_a_merciful_run_trades_every_sand_for_one_death(kit):
     timeline, prints = fallen(kit, True)
-    assert timeline.rewind()
+    timeline.sand = 1
+    assert timeline.revive_turns == 3 and timeline.rewind()
     assert timeline.world.player.alive and timeline.sand == 0
     assert WorldFingerprint.of(timeline.world) == prints[3]
     timeline.world.player.alive = False

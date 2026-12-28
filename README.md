@@ -40,13 +40,13 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 | Shoot a bow or crossbow | Space | Click a distant enemy |
 | Aim a spell or shot | Space for the nearest target, or movement keys and Enter; Tab for the next one, Esc to cancel | Click the target, right-click to cancel |
 | Spellbook (choose the spells on the hotbar) | M | Click the book under the minimap |
-| **Rewind time** one turn (hold to keep going) | R | Click the button under the clock |
+| **Rewind time** up to 3 turns per Sand, one per press | R | Click the button under the clock |
 | **Foresee** the future | Hold Tab | Click the button under the clock to toggle |
 | Save | Ctrl+S | |
 | Help | F1 | |
 | Pause menu (settings, help, save and leave) | Esc | |
 
-**Races and classes.** Start a New Game and build a hero from any of 10 races (Human, Elf, Dwarf, Orc, Halfling, Minotaur, Vampire, Ashborn, Gargoyle, Chronari) and 9 classes (Warrior, Rogue, Berserker, Paladin, Monk, Ranger, Alchemist, Blood Warlock, Elementalist). Each has real strengths and real drawbacks. Your race gives passive powers, and your class gives two abilities that nobody else has, on keys 1 and 2 (the Warrior's weapon switch is on 3). Some abilities are aimed like spells: click a target or press Space.
+**Races and classes.** Start a New Game and build a hero from any of 9 races (Human, Elf, Dwarf, Orc, Halfling, Minotaur, Vampire, Ashborn, Gargoyle) and 9 classes (Warrior, Rogue, Berserker, Paladin, Monk, Ranger, Alchemist, Blood Warlock, Elementalist). Each has real strengths and real drawbacks. Your race gives passive powers, and your class gives two abilities that nobody else has, on keys 1 and 2 (the Warrior's weapon switch is on 3). Some abilities are aimed like spells: click a target or press Space.
 
 **Growing.** Each level you choose which stat to raise. Perks are switched off for now and will come from bosses later. Ashborn grow a demonic mutation every 5 levels.
 
@@ -74,7 +74,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Levels.** Killing monsters gives experience. Each level gives you +2 Max HP and +1 to a stat you choose: Strength, Vitality, Dexterity or Intelligence. The cap is level 40. At levels 5, 10, 15 and 20 you also choose one of two new abilities or upgrades for your class.
 
-**Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). The watch in the top left steps once per turn and runs backwards when you rewind; while you foresee it shows extra hands for the turns ahead. Rewinding one turn (R) costs one Sand, and Sands refill the first time you reach each floor. Some rare late-game items give you more. After a rewind, your next action releases an *Echo*: a ghost of you that repeats the turns you erased at half strength, and that enemies may attack. Peeking is free: hold Tab and ghostly outlines show where each monster will be, one turn ahead for each Sand you hold.
+**Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). The watch in the top left steps once per turn and runs backwards when you rewind; while you foresee it shows extra hands for the turns ahead. One Sand takes back up to 3 turns, one per press of R, while sand swirls around the screen. Each new floor gives 2 Sands, and a boss fight allows only one. Some rare late-game items give you more. After a rewind, your next action releases an *Echo*: a ghost of you that repeats the turns you erased at half strength, and that enemies may attack. Foreseeing is free: hold Tab and ghostly outlines show where each monster will be, for the next 3 turns.
 
 **The Dungeon.** Fight down 15 floors, with a few more monsters and new kinds as you go. Rats and goblins come first, then skeletons and orcs, and at last charging Reavers, Bone Knights and Ogres. Monsters never grow with depth, so the ones that scared you early fall quickly later. Special monsters follow no schedule, so no two runs are alike. Old Grumhold, the Troll King, waits on floor 15. Use his braziers: he heals unless he burns. The stairs behind him lead on. Most floors mix several styles, such as a cave that opens into a pillared hall or a court with a small maze inside. Floors stay exactly as you left them, so you can go back up.
 
@@ -92,11 +92,11 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **It's meant to be hard.** You have little health, and good armor makes a real difference. Items are scarce.
 
-**Death is permanent.** The game saves by itself on every floor and when you leave, and dying deletes the save. If you start a run as **Merciful**, you can press **R** after falling to spend all your Sands and go back that many turns. Boss fights are always final.
+**Death is permanent.** The game saves by itself on every floor and when you leave, and dying deletes the save. If you start a run as **Merciful**, you can press **R** after falling to spend all your Sands and go back 3 turns for each. Boss fights are always final.
 
 ## What's in this prototype
 
-- 10 races and 9 classes with Strength, Vitality, Dexterity and Intelligence, raised by your own choice on every level.
+- 9 races and 9 classes with Strength, Vitality, Dexterity and Intelligence, raised by your own choice on every level.
 - 65 spells from tomes in seven schools, and bows and crossbows with many kinds of ammunition.
 - 12 gear slots (helmet, amulet, cape, armour, gloves, belt, boots, two rings, two hands, ammo) and 33 kinds of weapons, shields and armour in rising materials, from rusty to steel in the Dungeon. Jewellery, belts and capes add lifesteal, thorns, regeneration and more. Gear shows on your character, and enchanted gear glows.
 - 12 scrolls and 10 potions, unidentified until you use or identify them.
@@ -106,7 +106,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 - A Speed stat and weapon swing speeds, with an energy-based turn system.
 - Poison and bleeding, the Deathadder, The Hunter and hunting dogs.
 - Limited sight, stealth, a minimap and warnings for incoming shots.
-- Random loot (better deeper down, sometimes dropped by monsters) plus a fixed unique, the Chronomancer's Hourglass on floor 8. Rings, amulets, capes and belts are always Magic, Awakened or Legendary, and their tables live in `src/aog/data/trinkets.json`. Weapons, shields and armour are mostly plain, and the odds and traits of the rest live in `src/aog/data/gear_ranks.json`.
+- Random loot (better deeper down, sometimes dropped by monsters). Rings, amulets, capes and belts are always Magic, Awakened or Legendary, and their tables live in `src/aog/data/trinkets.json`. Weapons, shields and armour are mostly plain, and the odds and traits of the rest live in `src/aog/data/gear_ranks.json`.
 - Lighting: torches with wall shadows, glowing spells, drifting dust and soft edges of sight, with a steady mode and an off switch
 - Hit feedback: freeze-frames, screen shake, white flashes, knockback, blood and spark particles, pop-up damage numbers and crits.
 
@@ -158,7 +158,7 @@ The simulation is **deterministic**. All randomness comes from one seeded RNG in
 
 - A run is just `seed + list of actions`, and the save file stores both. It also holds a checkpoint: the world as it was at the oldest turn you can still rewind to. Loading starts there and replays only the turns after it. If the checkpoint doesn't fit or gives a different world, the whole run is replayed instead.
 - The timeline keeps a memento before every turn. **Rewind** restores them. Sand lives outside the world, so rewinding can't refund itself. Free actions (sorting the bag) are recorded for replay but don't get a memento, so one rewind always steps back one whole turn.
-- **Peek** clones the world on a worker thread and simulates "wait" once per Sand held. Because it's deterministic, the preview is exactly what will happen, including dice rolls.
+- **Peek** clones the world on a worker thread and simulates "wait" for 3 turns. Because it's deterministic, the preview is exactly what will happen, including dice rolls.
 
 The tests check these guarantees: replay equals the original, rewind restores the exact state, peek matches the real future (also when computed in the background), and every floor tile is reachable.
 

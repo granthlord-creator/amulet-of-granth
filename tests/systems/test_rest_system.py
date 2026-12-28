@@ -66,7 +66,7 @@ def test_rewinding_a_rest_returns_its_sand(kit, tired):
     kit.step(tired, "rest")
     kit.step(tired, "wait")
     assert tired.rewind(1) and tired.sand == sand - 2
-    assert tired.rewind(1) and tired.sand == sand - 2
+    assert tired.rewind(1) and tired.sand == sand - 1
     assert tired.world.player.health.hp == 4
 
 

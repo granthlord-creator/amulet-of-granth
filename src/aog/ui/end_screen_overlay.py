@@ -54,8 +54,8 @@ class EndScreenOverlay:
         self._window(screen, title, LOSS, hud, broken=not hud.can_rewind)
         text, y = self._theme.text, WINDOW.y + 300
         if hud.can_rewind:
-            plural = "s" * (hud.sand != 1)
-            sands = f"Spend all your Sands to go back {hud.sand} turn{plural}."
+            plural = "s" * (hud.revive_turns != 1)
+            sands = f"Spend all your Sands to go back {hud.revive_turns} turn{plural}."
             text.draw(screen, sands, (CENTER_X, y), TIME, center=True)
             self._key_line(screen, "rewind", "Take back your death", y + 40)
             self._key_line(screen, "Enter", "Accept your fate", y + 76)

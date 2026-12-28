@@ -45,6 +45,9 @@ class HudState:
     clock: float = 0.0
     hero_name: str = ""
     sands_revive: bool = False
+    grains: int = 0
+    boss_sand_spent: bool = False
+    revive_turns: int = 0
     new_items: bool = False
     looking: bool = False
 

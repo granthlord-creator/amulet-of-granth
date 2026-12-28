@@ -382,7 +382,8 @@ class PlayingState(BaseGameState):
         session.notice.update(dt)
         if controller.rewind_held:
             controller.rewind_timer -= dt
-            if controller.rewind_timer <= 0:
+            # Holding the key never breaks another Sand; that takes a new press.
+            if controller.rewind_timer <= 0 and session.timeline.grains:
                 controller.rewind()
                 controller.rewind_timer = REWIND_REPEAT
         if session.impact.consume_hitstop(dt * session.settings.animation.rate):

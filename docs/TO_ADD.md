@@ -2,6 +2,9 @@
 
 Features we agreed the game should get, but have not started.
 
+- **Tune the first boss.** Once the class Echoes and their level-up rewards are in, make Grumhold match how strong heroes have become.
+- **Class Echoes.** Approved, not built. Their level-up rewards are still a proposal. See [SANDS_DESIGN.md](SANDS_DESIGN.md).
+- **Chronari and the Chronomancer's Hourglass.** Taken out for now. Both need a new design for the new Sands. See [SHELVED.md](SHELVED.md).
 - **Class progression.** Ultimates, upgrades and Limit Breaks from level 25 to 40. All nine classes are built up to level 20. See [CLASS_PROGRESSION.md](CLASS_PROGRESSION.md).
 - **Crimson Veil, after the playtest.** The Blood Warlock's Crimson Veil is much weaker than Vein Rip in tests. One idea, not tested: spells cost no blood while the shield holds. Kemal wants to playtest first.
 - **Quivers and Bolts.** Kemal's idea, for later: add "Quivers" and "Bolts" for bows and crossbows. Not designed yet. Plain and special bolts already exist as crossbow ammunition, so first decide what the new ones are.

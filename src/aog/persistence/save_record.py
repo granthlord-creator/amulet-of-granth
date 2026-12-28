@@ -22,7 +22,7 @@ from aog.content.character_choice import DEFAULT_RACE
 from aog.persistence.exploration_codec import ExploredRow
 from aog.persistence.world_codec import SavedCheckpoint
 
-SAVE_VERSION = 40
+SAVE_VERSION = 41
 
 
 @dataclass(frozen=True, slots=True)
@@ -35,6 +35,9 @@ class SaveRecord:
     rewinds: int = 0
     version: int = SAVE_VERSION
     sands_revive: bool = False
+    grains: int = 0
+    boss_sand_spent: bool = False
+    paid_floors: tuple[int, ...] = ()
     hero_name: str = ""
     level: int = 1
     floor: int = 1
@@ -53,6 +56,9 @@ class SaveRecord:
                 "race": self.race_key,
                 "rewinds": self.rewinds,
                 "revive": self.sands_revive,
+                "grains": self.grains,
+                "boss_sand": self.boss_sand_spent,
+                "paid_floors": self.paid_floors,
                 "name": self.hero_name,
                 "level": self.level,
                 "floor": self.floor,
@@ -80,6 +86,9 @@ class SaveRecord:
             str(data.get("race", DEFAULT_RACE)),
             int(data.get("rewinds", 0)),
             sands_revive=bool(data.get("revive", False)),
+            grains=int(data.get("grains", 0)),
+            boss_sand_spent=bool(data.get("boss_sand", False)),
+            paid_floors=tuple(int(floor) for floor in data.get("paid_floors", ())),
             hero_name=str(data.get("name", "")),
             level=int(data.get("level", 1)),
             floor=int(data.get("floor", 1)),

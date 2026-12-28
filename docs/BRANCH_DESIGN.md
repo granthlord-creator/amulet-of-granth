@@ -37,7 +37,7 @@ Granth's Lair 5
 - Side branches are short and packed with treasure and enemies. No branch is longer than 15 floors.
 - Main line bosses give a perk. Side bosses don't.
 - Side bosses give a lot of experience and a choice of 1 of 3 unique items.
-- There is no rewinding in boss fights for now. The time mechanic will be rebuilt later.
+- A boss fight allows one Sand of rewinding, since the Sands rework. See [SANDS_DESIGN.md](SANDS_DESIGN.md).
 - You win by beating Granth and taking the Amulet.
 
 *Proposals*

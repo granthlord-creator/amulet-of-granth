@@ -38,7 +38,7 @@ ACTIONS: tuple[tuple[tuple[str, ...], str], ...] = (
     (("stairs",), "Take the stairs, or walk to the stairs down"),
     (("slot_1", "slot_2", "slot_3"), "Abilities of your class"),
     (("Shift", "slot_1", "...", "slot_8"), "Spells (Settings can swap the rows)"),
-    (("rewind",), "Rewind one turn (hold for more)"),
+    (("rewind",), "Rewind: 1 Sand for up to 3 turns"),
     (("peek",), "Hold to foresee the future"),
     (("bag",), "Character and bag"),
     (("drink", "read"), "Drink a potion, read a scroll or tome"),
@@ -49,8 +49,8 @@ ACTIONS: tuple[tuple[tuple[str, ...], str], ...] = (
     (("Esc",), "Pause, settings and saving"),
 )
 RULES = (
-    ("sand", TIME, "A rewind or a rest costs 1 Sand. Waiting heals to half. New floors refill."),
-    ("eye", TIME, "Foresee is free. It shows what waiting brings, one turn per Sand you hold."),
+    ("sand", TIME, "1 Sand rewinds up to 3 turns or buys a rest. Each new floor gives 2."),
+    ("eye", TIME, "Foresee is free. It shows what waiting brings, 3 turns ahead."),
     ("star", SAND, "Aiming: click or use the movement keys. Tab: next, Space: shoot, Esc: cancel."),
     ("book", SAND, "Read tomes to learn spells. Every level lets you raise one stat."),
     ("boot", SAND, "Mouse: click the floor or map to walk. Rest it on things to learn more."),

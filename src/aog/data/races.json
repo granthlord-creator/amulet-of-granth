@@ -88,15 +88,5 @@
     "mods": {"stone_stance": 1, "stone_skin": 1, "resist_venom": 100, "bleed_resist": 100, "max_hp_pct": -20, "resist_frost": -30},
     "pros": ["Stone skin: armour that grows with your level", "Immune to poison and bleeding", "Still as stone: wait a turn to take 30% less damage until you act"],
     "cons": ["-1 Speed and 20% less health", "Frost cracks stone: 30% more frost damage"]
-  },
-  {
-    "key": "chronari",
-    "name": "Chronari",
-    "blurb": "Born outside of time. Rewinds more, lives less.",
-    "skin": [170, 200, 230],
-    "stats": {"str": -2, "int": 2, "dex": 1},
-    "mods": {"rewind_haste": 3, "sand": 2, "peek_bonus": 1, "free_rewind_every": 4, "sand_refill_penalty": 1, "max_hp_pct": -20},
-    "pros": ["+2 Sands of Time", "Foresees one turn further", "Every 4th rewind is free", "Hasted for 3 turns after every rewind"],
-    "cons": ["20% less health and -2 Strength", "Unmoored: Sands refill one short on each new floor"]
   }
 ]

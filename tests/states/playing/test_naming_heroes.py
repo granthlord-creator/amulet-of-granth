@@ -102,7 +102,8 @@ def test_every_hero_has_a_title(kit):
     content = kit.content
     assert content.titles.keys() == content.races.keys()
     assert all(row.keys() == content.classes.keys() for row in content.titles.values())
-    assert len({title for row in content.titles.values() for title in row.values()}) == 90
+    titles = {title for row in content.titles.values() for title in row.values()}
+    assert len(titles) == len(content.races) * len(content.classes)
     orc = CharacterChoice("warrior", "orc", name="Grumbold")
     assert orc.full_name(content) == "Grumbold the Warchief"
     assert replace(orc, name="").full_name(content) == "The Warchief"

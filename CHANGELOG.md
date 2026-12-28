@@ -16,10 +16,20 @@
 - **Bone Collector:** eats bodies and grows with each one. Break them first.
 - **Grave Twins:** if one falls, the other calls it back after 3 turns. Bring both down together.
 
+### Sands of Time
+
+- **One Sand now takes back up to 3 turns.** Press R once per turn. Sand swirls around the screen, and glowing grains above your hero count the turns left. A used one crumbles into the storm. Your next action ends it.
+- **Each new floor gives 2 Sands** instead of refilling them all.
+- **You can rewind in boss fights,** with one Sand per fight and never to before it began.
+- **Foresee always shows 3 turns,** even without Sands. Bosses still hide the future.
+- **Merciful heroes go back 3 turns** for each Sand.
+- Rewinding the stairs no longer earns the Sands of a floor twice.
+- The Chronari and the Chronomancer's Hourglass are gone for now.
+
 ### Naming heroes
 
 - **Heroes can have a name.** Type one in the box at the top left when you create a hero, or leave it empty. The name shows during play, in the character window and on the end screens, and it is saved with the run.
-- **Every race and class has its own title.** Grumbold the orc warrior is now Grumbold the Warchief. A hero without a name goes by the title alone. There are 90 to find.
+- **Every race and class has its own title.** Grumbold the orc warrior is now Grumbold the Warchief. A hero without a name goes by the title alone. There are 81 to find.
 
 ### Saving
 

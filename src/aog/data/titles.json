@@ -97,16 +97,5 @@
     "alchemist": "Acid Drinker",
     "blood_warlock": "Bleeding Stone",
     "elementalist": "Stormspire"
-  },
-  "chronari": {
-    "warrior": "Veteran of Tomorrow",
-    "rogue": "Second Thief",
-    "berserker": "Endless Rage",
-    "paladin": "Hourkeeper",
-    "ranger": "Foreseer",
-    "monk": "Timeless",
-    "alchemist": "Hourbrewer",
-    "blood_warlock": "Borrowed Blood",
-    "elementalist": "Sandshaper"
   }
 }
