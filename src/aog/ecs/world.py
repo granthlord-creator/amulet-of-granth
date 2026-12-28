@@ -74,6 +74,7 @@ class World:
         self.visible = np.zeros((1, 1), dtype=bool)
         self.debug: DebugFlags | None = None
         self.echo: EchoState | None = None
+        self.echo_aim: Point | None = None
         self.stand_in: Entity | None = None
 
     @property

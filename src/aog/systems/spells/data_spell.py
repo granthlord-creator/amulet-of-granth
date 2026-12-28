@@ -24,6 +24,7 @@ from aog.events.spell_released_event import SpellReleasedEvent
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.spells.base_spell import BaseSpell
 from aog.systems.spells.constants import MISSILE_PAYLOAD
+from aog.systems.spells.spell_aim import SpellAim
 from aog.systems.spells.spell_executor import SpellExecutor
 from aog.systems.spells.spell_harm import SpellHarm
 from aog.systems.spells.spell_targeting import SpellTargeting
@@ -62,14 +63,32 @@ class DataSpell(BaseSpell):
         return self._targeting.preview(world, caster, self.template, tile)
 
     def cast(self, world: World, caster: Entity, tile: Point, events: list[BaseEvent]) -> int:
+        self._announce(world, caster)
+        self.release(world, caster, tile, events)
+        return self._harm.stats.move_time(caster)
+
+    def best_tile(self, world: World, caster: Entity) -> Point | None:
+        return SpellAim.best(world, caster, self.template, self._targeting)
+
+    def release(
+        self,
+        world: World,
+        caster: Entity,
+        tile: Point,
+        events: list[BaseEvent],
+        blessed: Entity | None = None,
+        strength: int = 100,
+        mark: str = "",
+    ) -> None:
+        """Let the spell happen; its shields may go to somebody else, and it may leave marks."""
         t = self.template
         origin = self._targeting.origin(world, caster, t, tile)
         if t.is_self_cast:
             tile = origin
         scale = self._harm.scale(caster) * self._harm.taste(caster, self.template) // 100
+        scale = scale * strength // 100
         area = self._targeting.area(world, caster, t, tile)
         ctx = self._executor.context(world, caster, t, scale, tile, events, area, origin)
-        self._announce(world, caster)
         if t.is_projectile:
             self._projectiles.launch(
                 world,
@@ -82,7 +101,7 @@ class DataSpell(BaseSpell):
                 pierce=t.pierce,
                 color=t.color,
                 style=t.style,
-                data={"spell": t.key},
+                data={"spell": t.key, "mark": mark} if mark else {"spell": t.key},
                 origin=origin,
             )
         else:
@@ -91,8 +110,10 @@ class DataSpell(BaseSpell):
                 if victim.alive and victim.eid not in ctx.hits:
                     self._executor.strike(ctx, victim)
             self._executor.on_ground(ctx)
+            if mark:
+                self._executor.leave_marks(ctx, mark)
+        ctx.caster = blessed or caster
         self._executor.on_self(ctx)
-        return self._harm.stats.move_time(caster)
 
     def _announce(self, world: World, caster: Entity) -> None:
         if caster.is_player:

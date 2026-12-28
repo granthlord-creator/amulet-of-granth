@@ -57,6 +57,9 @@ EFFECTS: dict[str, str] = {
     "chained": "Can't leave the Holy Ground",
     "pressured": "Attacks its friends, or hurts you half as much",
     "numbed": "Deals 25% less damage",
+    "doomed": "Your Echo will kill it",
+    "dead_man": "Deals half damage",
+    "marked_later": "Your shots always deal full distance damage",
 }
 WARNINGS: dict[str, str] = {
     "hasted": "Hasted",

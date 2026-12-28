@@ -19,6 +19,7 @@ from aog.audio.feedback.sound_context import SoundContext
 from aog.audio.sound_cue import SoundCue
 from aog.core.event_bus import EventBus
 from aog.events.bomb_exploded_event import BombExplodedEvent
+from aog.events.echo_burst_event import EchoBurstEvent
 from aog.events.projectile_impacted_event import ProjectileImpactedEvent
 from aog.events.projectile_launched_event import ProjectileLaunchedEvent
 from aog.events.zone_created_event import ZoneCreatedEvent
@@ -38,6 +39,7 @@ class ProjectileSoundFeedback:
             bus.subscribe(ProjectileImpactedEvent, self.on_impact),
             bus.subscribe(ZoneCreatedEvent, self.on_zone),
             bus.subscribe(BombExplodedEvent, self.on_bomb),
+            bus.subscribe(EchoBurstEvent, self.on_bomb),
         ]
 
     def on_launch(self, event: ProjectileLaunchedEvent) -> None:
@@ -47,7 +49,7 @@ class ProjectileSoundFeedback:
         if event.target_eid < 0:
             self._c.play_at_tile(SoundCue.DODGE, event.x, event.y, WALL_VOLUME)
 
-    def on_bomb(self, event: BombExplodedEvent) -> None:
+    def on_bomb(self, event: BombExplodedEvent | EchoBurstEvent) -> None:
         self._c.play_at_tile(SoundCue.HIT_BLUNT, event.x, event.y)
         self._c.play_at_tile(SoundCue.CRIT_GORE, event.x, event.y, BOMB_VOLUME)
 

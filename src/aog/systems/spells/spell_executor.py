@@ -26,6 +26,7 @@ from aog.events.spell_struck_event import SpellStruckEvent
 from aog.systems.crafts.shield_of_faith import ShieldOfFaith
 from aog.systems.elements.absorb_rules import AbsorbRules
 from aog.systems.elements.constants import ELEMENTS
+from aog.systems.elements.element_marks import ElementMarks
 from aog.systems.elements.element_reactions import ElementReactions
 from aog.systems.spells.constants import SCHOOL_ELEMENTS
 from aog.systems.spells.effects.spell_effect_registry import SpellEffectRegistry
@@ -92,6 +93,13 @@ class SpellExecutor:
         for school in ctx.template.schools:
             if school in ELEMENTS:
                 self._reactions.touch(ctx.world, ctx.caster, victim, school, ctx.events)
+
+    @staticmethod
+    def leave_marks(ctx: SpellContext, element: str) -> None:
+        """Leave a mark on everyone the spell has hit, after all reactions are over."""
+        for monster in ctx.world.monsters():
+            if monster.eid in ctx.hits:
+                ElementMarks.put(monster, element)
 
     def run_steps(
         self, ctx: SpellContext, target: Entity, steps: tuple[SpellEffectSpec, ...]

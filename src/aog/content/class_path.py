@@ -29,6 +29,7 @@ class PathStep:
     title: str = ""
     picks: int = 1
     needs: str = ""
+    echo: bool = False
 
     @property
     def teaches_ability(self) -> bool:

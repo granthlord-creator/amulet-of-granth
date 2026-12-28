@@ -50,10 +50,12 @@ from aog.systems.court.sweep_effect import SweepEffect
 from aog.systems.court.veil_effect import VeilEffect
 from aog.systems.crafts.brew_rules import BrewRules
 from aog.systems.crafts.caltrops import Caltrops
+from aog.systems.crafts.flask_rules import FlaskRules
 from aog.systems.crafts.floor_traps import FloorTraps
 from aog.systems.crafts.holy_ground_effect import HolyGroundEffect
 from aog.systems.crafts.holy_retribution import HolyRetribution
 from aog.systems.crafts.kunai_payload import KunaiPayload
+from aog.systems.crafts.light_bridge_effect import LightBridgeEffect
 from aog.systems.crafts.pool_effects import AcidPoolEffect, TarFireEffect, ToxicCloudEffect
 from aog.systems.crafts.shot_tricks import ShotTricks
 from aog.systems.crafts.sticky_tar import StickyTar
@@ -61,7 +63,11 @@ from aog.systems.crafts.thrown_weapons import ThrownWeapons
 from aog.systems.crafts.weapon_sets import WeaponSets
 from aog.systems.death_system import DeathSystem
 from aog.systems.echo.echo_performer import EchoPerformer
+from aog.systems.echo.echo_replayer import EchoReplayer
+from aog.systems.echo.echo_steps import EchoSteps
 from aog.systems.echo.echo_system import EchoSystem
+from aog.systems.echo.kinds.echo_toolkit import EchoToolkit
+from aog.systems.echo.kinds.tomorrow_shots import TomorrowShots
 from aog.systems.elements.absorb_rules import AbsorbRules
 from aog.systems.elements.burst_effects import BurstEffects
 from aog.systems.elements.conduit_zone_effect import ConduitZoneEffect
@@ -192,6 +198,7 @@ class GameRules:
         for landing in (SweepEffect, HandsEffect, VeilEffect):
             zones.effects.register(landing(stats, afflictions))
         zones.effects.register(HolyGroundEffect(combat.outgoing, death))
+        zones.effects.register(LightBridgeEffect(combat.outgoing, death))
         projectiles.payloads.register(KunaiPayload(MissileStrike(combat, stats, death), stats))
         control = ElementControl(afflictions)
         reactions = ElementReactions(combat, stats, control)
@@ -241,7 +248,26 @@ class GameRules:
             afflictions,
             ranged,
         )
-        echoes = EchoSystem(stats, fov, EchoPerformer(combat, abilities, spells, ranged))
+        performer = EchoPerformer(combat, abilities, spells, ranged)
+        TomorrowShots(stats, afflictions, ranged.resolver)
+        echoes = EchoSystem(
+            EchoToolkit(
+                stats,
+                fov,
+                combat,
+                death,
+                afflictions,
+                zones,
+                abilities,
+                spells,
+                ranged,
+                brews,
+                FlaskRules(stats, zones),
+                performer,
+                EchoReplayer(stats, fov, performer),
+                EchoSteps(combat, stats, fov),
+            )
+        )
         gifts = GiftRoller(content, loot_factory)
         effects = ItemEffectRegistry(
             content, stats, fov, naming, equipment, afflictions, gifts, gear_rules

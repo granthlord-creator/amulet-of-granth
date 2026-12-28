@@ -20,7 +20,7 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.constants import GUARD_BUFFS, HOLY_GROUND_GUARD_PCT
-from aog.systems.crafts.constants import BROKEN_REACH, HOLY_ZONE
+from aog.systems.crafts.constants import BROKEN_REACH, HOLY_GROUNDS
 
 WARD = "ward"
 
@@ -34,7 +34,7 @@ class GuardRules:
     @staticmethod
     def on_holy_ground(world: World, player: Entity) -> bool:
         point = player.position.point
-        return any(z.effect_key == HOLY_ZONE and z.covers(point) for z in world.zones)
+        return any(z.effect_key in HOLY_GROUNDS and z.covers(point) for z in world.zones)
 
     @classmethod
     def soften(cls, world: World, player: Entity, damage: int) -> int:

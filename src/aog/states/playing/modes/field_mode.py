@@ -21,7 +21,6 @@ import pygame
 
 from aog.commands.move_command import MoveCommand
 from aog.commands.wait_command import WaitCommand
-from aog.input.constants import REWIND_HOLD_DELAY
 from aog.input.input_action import InputAction
 from aog.input.key_mapper import KeyMapper, MappedKey
 from aog.states.playing.modes.base_play_mode import BasePlayMode
@@ -72,7 +71,7 @@ class FieldMode(BasePlayMode):
             return self._on_key(self._keys.map(event.key, event.mod, run_over))
         if event.type == pygame.KEYUP:
             if held is InputAction.REWIND:
-                c.rewind_held = False
+                c.hold_rewind(False)
             elif held is InputAction.PEEK:
                 c.peek_held = False
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
@@ -104,8 +103,7 @@ class FieldMode(BasePlayMode):
         elif action is InputAction.STAIRS:
             c.use_stairs()
         elif action is InputAction.REWIND:
-            c.rewind()
-            c.rewind_held, c.rewind_timer = True, REWIND_HOLD_DELAY
+            c.hold_rewind(True)
         elif action is InputAction.PEEK:
             c.peek_held = True
         else:

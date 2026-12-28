@@ -23,18 +23,19 @@ import pygame
 from aog.content.constants import SLEEPING
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
+from aog.effects.echo_palette import palette_of
 from aog.rendering.ailments import Ailments, CoatRenderer, WoundRenderer
 from aog.rendering.constants import RED, TILE
 from aog.rendering.entity_visual import FLASH_TIME, EntityVisual
 from aog.rendering.hero_pose import HeroPose
+from aog.rendering.sprites.flask_sprite import FlaskSprite
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 from aog.rendering.visual_tracker import VisualTracker
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.stats_system import StatsSystem
 
 HEALTH_BACK = (40, 0, 0)
-ECHO_TINT = (90, 170, 230, 190)
-ECHO_GLOW = (30, 85, 130, 0)
+ECHO_TINT_FLOOR, ECHO_ALPHA, ECHO_GLOW_SHARE = 96, 205, 0.3
 FLINCH_ALPHA = 215
 
 
@@ -47,22 +48,27 @@ class EntityRenderer:
     def sprites_for(
         self, world: World, entity: Entity, pose: HeroPose = HeroPose.STAND
     ) -> tuple[pygame.Surface, pygame.Surface]:
+        if entity.is_echo and world.echo is not None and world.echo.recipe:
+            return FlaskSprite.pictures(tuple(world.echo.recipe))
         if entity.is_player:
             progression = entity.progression
             tunic = world.content.classes[progression.class_key].tunic
             skin = world.content.races[progression.race_key].skin
             sprites = self._atlas.player(dict(entity.equipment.slots), tunic, skin, pose)
-            return self._ghostly(sprites) if entity.is_echo else sprites
+            return self._ghostly(sprites, progression.class_key) if entity.is_echo else sprites
         return self._atlas.monster(entity.monster.kind)
 
     @staticmethod
     def _ghostly(
-        sprites: tuple[pygame.Surface, pygame.Surface],
+        sprites: tuple[pygame.Surface, pygame.Surface], class_key: str
     ) -> tuple[pygame.Surface, pygame.Surface]:
-        """The player's sprite as pale, see-through light."""
+        """The player's sprite as see-through sand in the color of the class."""
         ghost = sprites[0].convert_alpha()
-        ghost.fill(ECHO_TINT, special_flags=pygame.BLEND_RGBA_MULT)
-        ghost.fill(ECHO_GLOW, special_flags=pygame.BLEND_RGBA_ADD)
+        look = palette_of(class_key)
+        tint = [max(ECHO_TINT_FLOOR, channel) for channel in look.color]
+        glow = [int(channel * ECHO_GLOW_SHARE) for channel in look.shine]
+        ghost.fill((*tint, ECHO_ALPHA), special_flags=pygame.BLEND_RGBA_MULT)
+        ghost.fill((*glow, 0), special_flags=pygame.BLEND_RGBA_ADD)
         return ghost, sprites[1]
 
     @staticmethod

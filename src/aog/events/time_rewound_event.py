@@ -26,3 +26,4 @@ class TimeRewoundEvent(BaseEvent):
     floor: int
     revived: tuple[int, ...]
     echo_turns: int = 0
+    promise: str = ""

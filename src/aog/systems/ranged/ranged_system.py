@@ -44,6 +44,7 @@ from aog.systems.ranged.distance_rules import DistanceRules
 from aog.systems.ranged.ranged_aim import DEFAULT_REACH, RangedAim
 from aog.systems.ranged.ranged_hit_resolver import RangedHitResolver
 from aog.systems.ranged.ranged_loadout import AMMO_SLOT, RangedLoadout
+from aog.systems.ranged.seeking_flight import SEEKING_SPEED, SeekingFlight
 from aog.systems.ranged.skirmish_rules import SkirmishRules
 from aog.systems.ranged.trick_shot import TrickHandler, TrickShot
 from aog.systems.stats_system import StatsSystem
@@ -122,10 +123,14 @@ class RangedSystem:
         tile: Point,
         events: list[BaseEvent],
         trick: TrickShot | None = None,
+        follows: bool = False,
     ) -> int | None:
         """Shoot at tile and return the time cost, or None when the shot is not possible."""
         loadout = self.loadout(player)
         path, reason = self._check(world, player, loadout, tile)
+        if follows and reason is not None and loadout.problem is None:
+            path = SeekingFlight.path(world, player.position.point, tile)
+            reason = None if path else reason
         launcher, ammo, ammo_key = loadout.launcher, loadout.ammo, loadout.ammo_key
         if reason is not None or launcher is None or ammo is None or ammo_key is None:
             return None
@@ -145,7 +150,7 @@ class RangedSystem:
                 player,
                 payload,
                 path,
-                launcher.velocity or ammo.velocity or 6,
+                SEEKING_SPEED if follows else launcher.velocity or ammo.velocity or 6,
                 events,
                 power=power,
                 pierce=through or second > 0,

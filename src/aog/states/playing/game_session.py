@@ -159,7 +159,10 @@ class GameSession:
         self.sync()
         self.stage.turn = len(self.timeline.history)
         turns = self.timeline.echo_turns
-        self.bus.publish(TimeRewoundEvent(floor_changed, self.world.floor, revived, turns))
+        promise = self.rules.echoes.kind_of(self.world).promise(self.world, turns)
+        self.bus.publish(
+            TimeRewoundEvent(floor_changed, self.world.floor, revived, turns, promise)
+        )
         return True
 
     def flash(self, text: str, color: Color) -> None:

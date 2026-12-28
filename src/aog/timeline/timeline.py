@@ -139,10 +139,12 @@ class Timeline:
         """How many turns the Echo waiting for the player's next action would replay."""
         return len(EchoRecorder.playable(self._recording))
 
-    def _release_echo(self, world: World) -> None:
+    def _release_echo(self, world: World) -> bool:
+        """Let the waiting Echo loose; False when none is waiting."""
         turns = EchoRecorder.playable(self._recording)
         if turns:
             self._rules.echoes.summon(world, turns)
+        return bool(turns)
 
     def step(self, command: BaseCommand, replaying: bool = False) -> list[BaseEvent] | None:
         """Run a command; a replayed save skips the price, because it stores the Sands itself."""
@@ -156,12 +158,12 @@ class Timeline:
                 self.revision += 1
             return events
         was_fighting = BossRules.fighting(self.world)
-        old_echo = self.world.echo
         memento = WorldMemento.capture(self.world, len(self.journal), self._recording)
-        self._release_echo(self.world)
+        released = self._release_echo(self.world)
         events = command.execute(self.world, self._rules)
         if events is None:
-            self.world.echo = old_echo
+            if released:
+                self.world = memento.snapshot.clone()
             return None
         self._recording, self.grains = (), 0
         command.remember(memento)
@@ -250,7 +252,7 @@ class Timeline:
             command = self._undoable.pop()
             self._mementos.pop()
             before = command.undo()
-            turn = EchoRecorder.record(command, before, self.world.time)
+            turn = EchoRecorder.record(command, before, self.world)
             self._recording = (turn, *self._recording)
             self.world = before
             self._quicken(before)

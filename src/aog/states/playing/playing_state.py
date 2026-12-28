@@ -36,6 +36,7 @@ from aog.concurrency.task_handle import TaskHandle
 from aog.content.constants import LEVEL_UP_STATS
 from aog.ecs.world import World
 from aog.effects.ability_feedback import AbilityFeedback
+from aog.effects.echo_feedback import EchoFeedback
 from aog.effects.element_feedback import ElementFeedback
 from aog.effects.ambient_emitter import AmbientEmitter
 from aog.effects.combat_feedback import CombatFeedback
@@ -139,6 +140,7 @@ class PlayingState(BaseGameState):
                 ItemFeedback,
                 MagicFeedback,
                 TimeFeedback,
+                EchoFeedback,
                 ProjectileFeedback,
                 SpellFeedback,
                 AbilityFeedback,
@@ -222,6 +224,7 @@ class PlayingState(BaseGameState):
             self.click_hotbar,
             self.controller.use_number,
             settings.keys,
+            self.controller.hold_rewind,
         )
         self._screens = ScreenSounds(
             services.sounds,

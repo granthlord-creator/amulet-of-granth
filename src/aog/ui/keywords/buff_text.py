@@ -74,6 +74,7 @@ TEXTS: dict[str, str] = {
         f"You take {GUARD_BUFFS['brace_firm']}% less damage, "
         "and nothing can push, pull or stun you."
     ),
+    "erased_wounds": "Fury still counts the wounds that you rewound.",
     "ambush": "Your next hit counts as a backstab.",
     "poisoned_blade": (
         "Your next melee hit poisons. It hurts more with every step the enemy takes."

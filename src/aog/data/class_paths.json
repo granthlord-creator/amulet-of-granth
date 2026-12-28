@@ -18,6 +18,28 @@
       ]
     },
     {
+      "level": 8,
+      "echo": true,
+      "options": [
+        {
+          "key": "dead_man_walking",
+          "name": "Dead Man Walking",
+          "mods": {
+            "dead_man_walking": 1
+          },
+          "desc": "A doomed enemy deals half damage until your Echo reaches it."
+        },
+        {
+          "key": "swift_fate",
+          "name": "Swift Fate",
+          "mods": {
+            "swift_fate": 1
+          },
+          "desc": "Your Echo kills the doomed enemy on its first turn."
+        }
+      ]
+    },
+    {
       "level": 10,
       "options": [
         {
@@ -60,6 +82,28 @@
           "name": "Disarm",
           "ability": true,
           "desc": "The enemy deals half damage and can't shoot."
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "echo": true,
+      "options": [
+        {
+          "key": "two_graves",
+          "name": "Two Graves",
+          "mods": {
+            "two_graves": 1
+          },
+          "desc": "The two toughest enemies killed in the erased turns are doomed."
+        },
+        {
+          "key": "stand_in",
+          "name": "Stand-In",
+          "mods": {
+            "stand_in": 1
+          },
+          "desc": "After its kill, your Echo fights on for 3 turns."
         }
       ]
     },
@@ -110,6 +154,28 @@
       ]
     },
     {
+      "level": 8,
+      "echo": true,
+      "options": [
+        {
+          "key": "loud_mouth",
+          "name": "Loud Mouth",
+          "mods": {
+            "loud_mouth": 1
+          },
+          "desc": "Enemies that never saw you follow your Echo too."
+        },
+        {
+          "key": "loaded_sleeves",
+          "name": "Loaded Sleeves",
+          "mods": {
+            "loaded_sleeves": 1
+          },
+          "desc": "Your Echo throws a Kunai at one of its chasers every turn."
+        }
+      ]
+    },
+    {
       "level": 10,
       "options": [
         {
@@ -155,6 +221,28 @@
       ]
     },
     {
+      "level": 18,
+      "echo": true,
+      "options": [
+        {
+          "key": "long_con",
+          "name": "Long Con",
+          "mods": {
+            "long_con": 1
+          },
+          "desc": "You stay hidden as long as your Echo lives, or until you attack."
+        },
+        {
+          "key": "last_laugh",
+          "name": "Last Laugh",
+          "mods": {
+            "last_laugh": 1
+          },
+          "desc": "When your Echo falls, everyone who has hit it is poisoned."
+        }
+      ]
+    },
+    {
       "level": 20,
       "options": [
         {
@@ -194,6 +282,28 @@
           "name": "Skullsplitter",
           "ability": true,
           "desc": "A heavy hit that ignores Defense."
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "echo": true,
+      "options": [
+        {
+          "key": "still_bleeding",
+          "name": "Still Bleeding",
+          "mods": {
+            "still_bleeding": 1
+          },
+          "desc": "Fury counts the erased wounds for 8 turns instead of 5."
+        },
+        {
+          "key": "shared_rage",
+          "name": "Shared Rage",
+          "mods": {
+            "shared_rage": 1
+          },
+          "desc": "Your Echo hits at full strength."
         }
       ]
     },
@@ -242,6 +352,28 @@
       ]
     },
     {
+      "level": 18,
+      "echo": true,
+      "options": [
+        {
+          "key": "every_scar",
+          "name": "Every Scar",
+          "mods": {
+            "every_scar": 1
+          },
+          "desc": "All damage you took in the erased turns counts, even what you healed."
+        },
+        {
+          "key": "roar_through_time",
+          "name": "Roar Through Time",
+          "mods": {
+            "roar_through_time": 1
+          },
+          "desc": "When the rewind ends, everyone next to you is thrown back 2 tiles and loses a turn."
+        }
+      ]
+    },
+    {
       "level": 20,
       "options": [
         {
@@ -278,6 +410,28 @@
           "name": "Lay on Hands",
           "ability": true,
           "desc": "Heals you, twice as much on Holy Ground."
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "echo": true,
+      "options": [
+        {
+          "key": "wide_bridge",
+          "name": "Wide Bridge",
+          "mods": {
+            "wide_bridge": 1
+          },
+          "desc": "The beam is 3 tiles wide."
+        },
+        {
+          "key": "pillar",
+          "name": "Pillar",
+          "mods": {
+            "pillar": 1
+          },
+          "desc": "When your Echo has repeated everything, it stands for 3 more turns."
         }
       ]
     },
@@ -322,6 +476,26 @@
           "name": "Shield of Faith",
           "ability": true,
           "desc": "Arrows and spells can't enter your Holy Ground."
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "echo": true,
+      "options": [
+        {
+          "key": "toll",
+          "name": "Toll",
+          "mods": {
+            "toll": 1
+          },
+          "desc": "Enemies can't cross the beam."
+        },
+        {
+          "key": "crossing",
+          "name": "Crossing",
+          "ability": true,
+          "desc": "Dash along the beam to your Echo and strike everyone on the way. Once per Echo."
         }
       ]
     },
@@ -372,6 +546,28 @@
       ]
     },
     {
+      "level": 8,
+      "echo": true,
+      "options": [
+        {
+          "key": "split_arrows",
+          "name": "Split Arrows",
+          "mods": {
+            "split_arrows": 1
+          },
+          "desc": "Each of your Echo's shots also hits one enemy next to its target for half the damage."
+        },
+        {
+          "key": "barbed_arrows",
+          "name": "Barbed Arrows",
+          "mods": {
+            "barbed_arrows": 1
+          },
+          "desc": "Your Echo's shots pin their target to the floor for 1 turn."
+        }
+      ]
+    },
+    {
       "level": 10,
       "options": [
         {
@@ -416,6 +612,28 @@
       ]
     },
     {
+      "level": 18,
+      "echo": true,
+      "options": [
+        {
+          "key": "second_volley",
+          "name": "Second Volley",
+          "mods": {
+            "second_volley": 1
+          },
+          "desc": "Your Echo fires every shot twice."
+        },
+        {
+          "key": "marked_for_later",
+          "name": "Marked for Later",
+          "mods": {
+            "marked_for_later": 1
+          },
+          "desc": "For 3 turns, your own shots at enemies your Echo has hit deal full distance damage."
+        }
+      ]
+    },
+    {
       "level": 20,
       "options": [
         {
@@ -452,6 +670,28 @@
           "name": "Hundred Palms",
           "ability": true,
           "desc": "Four fast hits on one enemy."
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "echo": true,
+      "options": [
+        {
+          "key": "fourth_shadow",
+          "name": "Fourth Shadow",
+          "mods": {
+            "fourth_shadow": 1
+          },
+          "desc": "One more copy of you strikes."
+        },
+        {
+          "key": "open_palm",
+          "name": "Open Palm",
+          "mods": {
+            "open_palm": 1
+          },
+          "desc": "You choose the place where the enemies are kicked to."
         }
       ]
     },
@@ -500,6 +740,28 @@
       ]
     },
     {
+      "level": 18,
+      "echo": true,
+      "options": [
+        {
+          "key": "collapse",
+          "name": "Collapse",
+          "mods": {
+            "collapse": 1
+          },
+          "desc": "The crash also hurts every enemy next to it."
+        },
+        {
+          "key": "last_shadow",
+          "name": "Last Shadow",
+          "mods": {
+            "last_shadow": 1
+          },
+          "desc": "One of the copies stays for 3 turns and fights."
+        }
+      ]
+    },
+    {
       "level": 20,
       "options": [
         {
@@ -536,6 +798,28 @@
           "name": "Mutagen",
           "ability": true,
           "desc": "Your Intelligence makes your melee hits harder, and a shield covers you."
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "echo": true,
+      "options": [
+        {
+          "key": "double_dose",
+          "name": "Double Dose",
+          "mods": {
+            "double_dose": 1
+          },
+          "desc": "The last ingredient of your flask counts twice."
+        },
+        {
+          "key": "dripping_flask",
+          "name": "Dripping Flask",
+          "mods": {
+            "dripping_flask": 1
+          },
+          "desc": "Your flask leaves a trail of its first ingredient on the floor."
         }
       ]
     },
@@ -584,6 +868,28 @@
       ]
     },
     {
+      "level": 18,
+      "echo": true,
+      "options": [
+        {
+          "key": "grand_recipe",
+          "name": "Grand Recipe",
+          "mods": {
+            "grand_recipe": 1
+          },
+          "desc": "Three different ingredients double the damage of your flask."
+        },
+        {
+          "key": "pure_batch",
+          "name": "Pure Batch",
+          "mods": {
+            "pure_batch": 1
+          },
+          "desc": "With three equal ingredients, your flask bursts twice."
+        }
+      ]
+    },
+    {
       "level": 20,
       "options": [
         {
@@ -623,6 +929,28 @@
           "name": "Vein Rip",
           "ability": true,
           "desc": "Hits a cursed enemy and pays back blood you owe."
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "echo": true,
+      "options": [
+        {
+          "key": "red_rain",
+          "name": "Blood Rain",
+          "mods": {
+            "red_rain": 1
+          },
+          "desc": "Your Echo's burst reaches 3 tiles instead of 2."
+        },
+        {
+          "key": "open_veins",
+          "name": "Open Veins",
+          "mods": {
+            "open_veins": 1
+          },
+          "desc": "Enemies that survive the burst are cursed."
         }
       ]
     },
@@ -667,6 +995,28 @@
           "name": "Share Wounds",
           "ability": true,
           "desc": "Cursed enemies take half of the damage meant for you, or a quarter of a boss's."
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "echo": true,
+      "options": [
+        {
+          "key": "feast",
+          "name": "Feast",
+          "mods": {
+            "feast": 1
+          },
+          "desc": "The burst heals you for all the damage it deals."
+        },
+        {
+          "key": "blood_twin",
+          "name": "Blood Twin",
+          "mods": {
+            "blood_twin": 1
+          },
+          "desc": "The burst also sets off Blood Harvest, but your curses stay."
         }
       ]
     },
@@ -750,6 +1100,28 @@
       ]
     },
     {
+      "level": 8,
+      "echo": true,
+      "options": [
+        {
+          "key": "primer",
+          "name": "Primer",
+          "mods": {
+            "primer": 1
+          },
+          "desc": "The fusion spell marks everyone it hits with your first element."
+        },
+        {
+          "key": "quick_fusion",
+          "name": "Quick Fusion",
+          "mods": {
+            "quick_fusion": 1
+          },
+          "desc": "Your Echo casts the fusion spell on its first turn."
+        }
+      ]
+    },
+    {
       "level": 10,
       "options": [
         {
@@ -790,6 +1162,28 @@
           "name": "Conduit",
           "ability": true,
           "desc": "A crystal that casts your Bolt and your spells when it can. Elemental Burst also hits everyone next to it."
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "echo": true,
+      "options": [
+        {
+          "key": "twice_fused",
+          "name": "Twice Fused",
+          "mods": {
+            "twice_fused": 1
+          },
+          "desc": "Your Echo casts the fusion spell again a turn later."
+        },
+        {
+          "key": "true_fusion",
+          "name": "True Fusion",
+          "mods": {
+            "true_fusion": 1
+          },
+          "desc": "Your Echo casts the fusion spell at full strength."
         }
       ]
     },

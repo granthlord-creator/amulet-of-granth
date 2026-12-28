@@ -19,6 +19,7 @@ import math
 from collections.abc import Callable
 
 from aog.core.types import Color
+from aog.effects.vfx.afterimage import Afterimage
 from aog.effects.vfx.anchor import Anchor
 from aog.effects.vfx.constants import (
     CASTER,
@@ -50,6 +51,7 @@ class EffectStage:
         self.flights: dict[int, Flight] = {}
         self.stains: list[Stain] = []
         self.fallen: list[FallenFigure] = []
+        self.afterimages: list[Afterimage] = []
         self._visuals = visuals
         self._waiting: list[tuple[float, int, Callable[[], None]]] = []
 
@@ -59,6 +61,7 @@ class EffectStage:
         self.links.clear()
         self.flights.clear()
         self.fallen.clear()
+        self.afterimages.clear()
         self._waiting.clear()
         self.notes = HitNotes()
 
@@ -182,6 +185,9 @@ class EffectStage:
         for figure in self.fallen:
             figure.age += dt
         self.fallen = [figure for figure in self.fallen if not figure.done]
+        for image in self.afterimages:
+            image.age += dt
+        self.afterimages = [image for image in self.afterimages if not image.done]
 
     def _run_due(self, dt: float) -> None:
         """Run what has waited long enough, as part of the turn that asked for it."""

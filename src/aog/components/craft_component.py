@@ -51,6 +51,7 @@ class CraftComponent:
     countered: list[int] = field(default_factory=list)
     element_turn: int = 0
     mist: int = 0
+    erased_health: int = 0
     wounds: list[int] = field(default_factory=list)
     thrown: list[ThrownWeapon] = field(default_factory=list)
 

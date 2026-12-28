@@ -23,6 +23,7 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.effects.ability_feedback import AbilityFeedback
 from aog.effects.combat_feedback import CombatFeedback
+from aog.effects.echo_feedback import EchoFeedback
 from aog.effects.effects_layer import EffectsLayer
 from aog.effects.element_style_book import ElementStyleBook
 from aog.effects.feedback_context import FeedbackContext
@@ -43,6 +44,7 @@ OBSERVERS = (
     CryptFeedback,
     MagicFeedback,
     TimeFeedback,
+    EchoFeedback,
     ProjectileFeedback,
     SpellFeedback,
     AbilityFeedback,

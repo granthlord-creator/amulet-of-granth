@@ -44,6 +44,7 @@ class Entity:
     awareness: AwarenessComponent = field(default_factory=AwarenessComponent)
     alive: bool = True
     is_echo: bool = False
+    echo_pct: int = 50
     monster: MonsterComponent | None = None
     progression: ProgressionComponent | None = None
     equipment: EquipmentComponent | None = None

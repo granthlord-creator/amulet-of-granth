@@ -25,6 +25,7 @@ from aog.events.damage_ticked_event import DamageTickedEvent
 from aog.events.entity_moved_event import EntityMovedEvent
 from aog.systems.abilities.ability_registry import AbilityRegistry
 from aog.systems.combat_system import CombatSystem
+from aog.systems.echo.constants import TOMORROW
 from aog.systems.ranged.ranged_system import RangedSystem
 from aog.systems.spells.spell_registry import SpellRegistry
 
@@ -87,4 +88,5 @@ class EchoPerformer:
         self._spells.cast(world, world.player, turn.key, turn.tile, events)
 
     def _shot(self, world: World, turn: EchoTurn, events: list[BaseEvent]) -> None:
-        self._ranged.fire(world, world.player, turn.tile, events)
+        follows = TOMORROW in world.player.status.buffs
+        self._ranged.fire(world, world.player, turn.tile, events, follows=follows)

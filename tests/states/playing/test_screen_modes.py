@@ -223,7 +223,7 @@ def test_a_level_up_waits_for_a_talent_to_be_chosen(machine):
     if not state.session.world.content.path(progression.class_key).steps:
         progression.class_key = "warrior"
     progression.level = 10
-    for key, pressed in (("lunge", pygame.K_2), ("rhythm", pygame.K_1)):
+    for key, pressed in (("lunge", pygame.K_2), ("swift_fate", pygame.K_2), ("rhythm", pygame.K_1)):
         state.draw(screen)
         press(state, pygame.K_PERIOD)
         assert state.session.world.turn == 0

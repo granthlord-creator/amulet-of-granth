@@ -70,6 +70,7 @@ BUFF_ICONS = {
     "steady_aim": "bow",
     "hidden": "cloak",
     "ambush": "cloak",
+    "erased_wounds": "drop",
     "poisoned_blade": "sword",
     "absorb": "star",
     "stone_ward": "mountain",

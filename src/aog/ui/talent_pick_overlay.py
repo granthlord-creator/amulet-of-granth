@@ -39,6 +39,8 @@ class TalentPickOverlay(BaseCardOverlay):
             return ""
         if step.title:
             return step.title
+        if step.echo:
+            return f"Level {step.level}: choose an upgrade for your Echo"
         what = "a new ability" if step.teaches_ability else "an upgrade"
         return f"Level {step.level}: choose {what}"
 
@@ -57,7 +59,7 @@ class TalentPickOverlay(BaseCardOverlay):
         name_color = BRASS_LIGHT if chosen else BODY
         text.draw(screen, talent.name, (rect.centerx, rect.y + NAME_Y), name_color, center=True)
         ability = hud.rules.abilities.get(talent.key)
-        kind = self.kind(hud, talent)
+        kind = "Improves your Echo" if step.echo else self.kind(hud, talent)
         text.draw(screen, kind, (rect.centerx, rect.y + KIND_Y), MUTED, center=True)
         for i, line in enumerate(text.wrap(talent.desc, rect.w - PADDING * 2)):
             place = (rect.centerx, rect.y + TEXT_Y + i * LINE)

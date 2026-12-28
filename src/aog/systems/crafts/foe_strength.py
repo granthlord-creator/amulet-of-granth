@@ -23,6 +23,7 @@ from aog.systems.crafts.constants import (
     PRESSURE_BLOW_PCT,
     PRESSURED,
 )
+from aog.systems.echo.constants import DEAD_MAN, DEAD_MAN_BLOW_PCT
 
 
 class FoeStrength:
@@ -36,6 +37,8 @@ class FoeStrength:
             amount = amount * PRESSURE_BLOW_PCT // 100
         if NUMBED in buffs:
             amount = amount * NUMBED_BLOW_PCT // 100
+        if DEAD_MAN in buffs:
+            amount = amount * DEAD_MAN_BLOW_PCT // 100
         if "mourned" in buffs:
             amount = amount * GRIEF_BLOW_PCT // 100
         return max(1, amount)

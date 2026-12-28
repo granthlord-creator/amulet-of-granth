@@ -18,6 +18,9 @@
 
 ### Sands of Time
 
+- **Every class has its own Echo.** The Warrior's finishes an enemy you had already killed. The Rogue's leads the hunters away. The Berserker keeps the anger of erased wounds. A beam of light joins the Paladin and the Echo. The Monk's splits into copies that kick enemies into each other. The Ranger's arrows always find their target. The Alchemist's is a living flask, mixed from your erased turns. The Blood Warlock's bursts and heals. The Elementalist's casts the fusion of both elements.
+- **New choices at levels 8 and 18** make your Echo stronger, each 1 of 2. That is 36 upgrades in all.
+- **Echoes are golden sand** mixed with the colors of their class, such as steel for the Warrior and blood for the Blood Warlock.
 - **One Sand now takes back up to 3 turns.** Press R once per turn. Sand swirls around the screen, and glowing grains above your hero count the turns left. A used one crumbles into the storm. Your next action ends it.
 - **Each new floor gives 2 Sands** instead of refilling them all.
 - **You can rewind in boss fights,** with one Sand per fight and never to before it began.

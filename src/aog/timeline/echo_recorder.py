@@ -19,7 +19,7 @@ from itertools import takewhile
 
 from aog.commands.base_command import BaseCommand
 from aog.commands.use_ability_command import UseAbilityCommand
-from aog.ecs.echo_turn import EchoMove, EchoTurn
+from aog.ecs.echo_turn import NOBODY, EchoMove, EchoTurn
 from aog.ecs.state_copier import StateCopier
 from aog.ecs.world import World
 from aog.systems.crafts.brew_rules import BOMB_KEY
@@ -29,19 +29,36 @@ LEAVING_TAGS = frozenset({"stairs", "descend"})
 
 class EchoRecorder:
     @classmethod
-    def record(cls, command: BaseCommand, before: World, ended: int) -> EchoTurn:
-        """Describe the turn that began in the world `before` and was over at time `ended`."""
+    def record(cls, command: BaseCommand, before: World, after: World) -> EchoTurn:
+        """Describe the turn that led from the world `before` to the world `after`."""
         move, tile, key = cls._describe(command, before)
         return EchoTurn(
             move=move,
             actor=StateCopier.copy(before.player),
-            cost=ended - before.time,
+            cost=after.time - before.time,
             tile=tile,
             key=key,
             cooldowns=dict(before.cooldowns),
             counters=dict(before.floor_counters),
             source=command.source if isinstance(command, UseAbilityCommand) else None,
+            target=cls._aimed_at(before, tile),
+            slain=cls._slain(before, after),
+            health=after.hero.health.hp,
+            pain=max(0, before.hero.health.hp - after.hero.health.hp),
         )
+
+    @staticmethod
+    def _aimed_at(before: World, tile: tuple[int, int]) -> int:
+        foe = before.blocker_at(*tile)
+        return foe.eid if foe is not None and not foe.is_player else NOBODY
+
+    @staticmethod
+    def _slain(before: World, after: World) -> tuple[int, ...]:
+        """The enemies that died in this turn."""
+        if before.floor != after.floor:
+            return ()
+        left = {monster.eid for monster in after.monsters()}
+        return tuple(m.eid for m in before.monsters() if m.eid not in left)
 
     @staticmethod
     def playable(turns: tuple[EchoTurn, ...]) -> tuple[EchoTurn, ...]:

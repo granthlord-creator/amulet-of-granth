@@ -21,6 +21,7 @@ from aog.commands.base_command import BaseCommand
 from aog.commands.cast_spell_command import CastSpellCommand
 from aog.commands.fire_ranged_command import FireRangedCommand
 from aog.commands.move_command import MoveCommand
+from aog.commands.send_echo_command import SendEchoCommand
 from aog.commands.throw_brew_command import ThrowBrewCommand
 from aog.commands.use_ability_command import UseAbilityCommand
 from aog.core.types import Point
@@ -30,6 +31,7 @@ from aog.states.playing.game_session import GameSession
 from aog.states.playing.map_cursor import MapCursor
 from aog.states.playing.target_request import (
     ABILITY_TARGET,
+    ECHO_TARGET,
     FIRE_TARGET,
     SPELL_TARGET,
     STRIKE_TARGET,
@@ -43,6 +45,7 @@ from aog.systems.targeting.target_preview import TargetPreview
 from aog.systems.targeting.targeting_provider_protocol import TargetingProviderProtocol
 
 AUTO_AIM_RANGE = 30
+ECHO_HINT = "click a tile, or let it choose with Esc"
 
 
 class AimController:
@@ -99,6 +102,8 @@ class AimController:
             return rules.abilities
         if kind == STRIKE_TARGET:
             return rules.reach
+        if kind == ECHO_TARGET:
+            return rules.echoes
         return rules.ranged if kind == FIRE_TARGET else rules.spells
 
     def _command(self, request: TargetRequest, tile: Point) -> BaseCommand:
@@ -108,6 +113,8 @@ class AimController:
             return UseAbilityCommand(request.key, *tile, *(request.source or ()))
         if request.kind == FIRE_TARGET:
             return FireRangedCommand(*tile)
+        if request.kind == ECHO_TARGET:
+            return SendEchoCommand(*tile)
         if request.kind == STRIKE_TARGET:
             world = self._s.world
             return MoveCommand(*self._s.rules.reach.step(world.player, tile))
@@ -125,6 +132,18 @@ class AimController:
     def begin_strike(self) -> None:
         """Let the player choose among several enemies that the weapon reaches."""
         self.request = TargetRequest(STRIKE_TARGET, STRIKE_TARGET, "Strike")
+
+    def begin_echo(self, turns: int) -> None:
+        """After a rewind, ask where the Echo should go, if it is one that takes orders."""
+        self.request = None
+        kind, world = self._s.rules.echoes.kind_of(self._s.world), self._s.world
+        label = kind.question(world) if turns and world.player.alive else ""
+        if label:
+            self.request = TargetRequest(ECHO_TARGET, ECHO_TARGET, label, hint=ECHO_HINT)
+
+    @property
+    def sends_echo(self) -> bool:
+        return self.request is not None and self.request.kind == ECHO_TARGET
 
     def foes(self) -> list[Entity]:
         """Everyone worth aiming at, the nearest first."""
@@ -173,6 +192,9 @@ class AimController:
     def confirm_nearest(self) -> None:
         """Aim at the nearest visible enemy, the keyboard shortcut while targeting."""
         world = self._s.world
+        if self.sends_echo:
+            self.cancel()  # The Echo chooses the best place itself.
+            return
         if self.request is not None and self.request.kind == ABILITY_TARGET:
             request = self.request
             tile = self._s.rules.abilities.auto_tile(

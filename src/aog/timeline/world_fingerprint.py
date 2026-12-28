@@ -58,7 +58,7 @@ class WorldFingerprint:
             tuple(sorted(world.braziers)),
             tuple(sorted(world.coffins.items())),
             tuple(sorted(world.left_behind)),
-            WorldFingerprint._echo(world),
+            (world.echo_aim, WorldFingerprint._echo(world)),
         )
 
     @staticmethod
@@ -66,7 +66,12 @@ class WorldFingerprint:
         echo = world.echo
         if echo is None:
             return ()
-        return len(echo.turns), echo.next_turn, echo.wait, WorldFingerprint._entity(echo.body)
+        return (
+            (len(echo.turns), echo.next_turn, echo.wait, echo.kind, echo.started, echo.left),
+            (echo.aim, tuple(echo.foes), tuple(echo.hitters), tuple(echo.recipe), echo.brew),
+            (echo.spent, echo.over, echo.encore, echo.body.echo_pct),
+            WorldFingerprint._entity(echo.body),
+        )
 
     @staticmethod
     def _brain(e: Entity) -> tuple:

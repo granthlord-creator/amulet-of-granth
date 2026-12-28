@@ -242,7 +242,8 @@ def test_a_third_element_joins_the_turn(kit):
     timeline = kit.timeline(4, "elementalist")
     progress = timeline.world.player.progression
     progress.level = 20
-    for key in ("element_fire", "element_frost", "absorb", "forked_bolt", "prime", "devotion"):
+    picks = ("element_fire", "element_frost", "absorb", "primer", "forked_bolt", "prime")
+    for key in (*picks, "twice_fused", "devotion"):
         assert kit.step(timeline, "talent", key) is not None
     assert not timeline.world.choice_waiting
     progress.talents[-1] = "third_element"

@@ -106,6 +106,7 @@ BUFFS: dict[str, BuffSpec] = {
     "absorb": BuffSpec("Ready to absorb", 5),
     "opening_blow": BuffSpec("Ready to surprise", 1),
     "flowing_water": BuffSpec("Flowing like water", 3),
+    "erased_wounds": BuffSpec("Feeling erased wounds", 5),
     "keen_moment": BuffSpec("Seeing an opening", 1),
     "stone_stance": BuffSpec("Still as stone", 1),
     "vengeful": BuffSpec("Out for revenge", 1),
@@ -204,6 +205,9 @@ MONSTER_BUFFS: dict[str, BuffSpec] = {
     "stone_proof": BuffSpec("Can't be turned to stone", 5),
     "chained": BuffSpec("Chained", 3),
     "spirit_ward": BuffSpec("Spirit-shielded", 4),
+    "doomed": BuffSpec("Doomed", 4),
+    "dead_man": BuffSpec("Already dead", 4),
+    "marked_later": BuffSpec("Marked by your Echo", 4),
 }
 MONSTER_SLOW_PCT = 40
 MONSTER_HASTE_PCT = 50

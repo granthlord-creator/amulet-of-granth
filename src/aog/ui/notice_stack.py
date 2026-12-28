@@ -63,7 +63,8 @@ class NoticeStack:
             rows.append(Notice("spark", BLINK_HINT, TIME))
         if hud.aiming_label:
             hint = hud.aiming_hint or "click or move to a target, Space for nearest"
-            sentence = f"{hud.aiming_label}: {hint} (Esc cancels)"
+            leave = "" if "Esc" in hint else " (Esc cancels)"
+            sentence = f"{hud.aiming_label}: {hint}{leave}"
             rows.append(Notice("star", sentence, TIME))
         if hud.looking:
             rows.append(Notice("eye", "Look: Tab jumps, Enter walks there (Esc closes)", TIME))

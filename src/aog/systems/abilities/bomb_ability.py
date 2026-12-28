@@ -26,6 +26,7 @@ from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.brew_rules import BrewRules
 from aog.systems.crafts.constants import BOMB_POWER, BOMB_RANGE
 from aog.systems.crafts.flask_rules import FlaskRules
+from aog.systems.echo.constants import LIVING_FLASK
 from aog.systems.facts.damage_forecast import DamageForecast
 from aog.systems.facts.fact import HARM, Fact
 from aog.systems.facts.fact_text import FactText
@@ -113,6 +114,16 @@ class BombAbility(BaseTargetedAbility):
                 self._combat.spell_hit(world, player, monster, damage, events)
                 self._brews.splash(monster, brew, self._brews.poison_power(player), events)
         self._flasks.ignite(world, player, area, events)
+        self._break_flask(world, player, area, brew)
         if self._brews.leaves_cloud(player, brew):
             self._flasks.cloud(world, player, tile, area, brew, self._brews, events)
         return 0 if brew == FREE_THROW else self._stats.attack_time(player)
+
+    @staticmethod
+    def _break_flask(world: World, player: Entity, area: tuple[Point, ...], brew: str) -> None:
+        """A bomb breaks the hero's own living flask, and its potion joins the mixture."""
+        echo = world.echo
+        if echo is None or echo.kind != LIVING_FLASK or not echo.active or player.is_echo:
+            return
+        if echo.body.position.point in area:
+            echo.brew, echo.body.alive = brew, False

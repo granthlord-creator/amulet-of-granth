@@ -27,6 +27,7 @@ from aog.commands.use_item_command import UseItemCommand
 from aog.commands.wait_command import WaitCommand
 from aog.core.types import Color, Point
 from aog.ecs.world import World
+from aog.input.constants import REWIND_HOLD_DELAY
 from aog.rendering.constants import GREY, RED
 from aog.states.playing.aim_controller import AimController
 from aog.states.playing.auto_pilot import AutoPilot
@@ -90,6 +91,14 @@ class PlayerController:
     def rewind(self) -> None:
         if self.session.rewind():
             self.autopilot.path.clear()
+            self.aim.begin_echo(self.session.timeline.echo_turns)
+
+    def hold_rewind(self, held: bool) -> None:
+        """Pressing the key rewinds at once, and keeping it down goes on after a moment."""
+        if held:
+            self.rewind()
+            self.rewind_timer = REWIND_HOLD_DELAY
+        self.rewind_held = held
 
     def rest(self) -> None:
         reason = self.rules.rests.refusal(self.world, self.session.timeline.sand)

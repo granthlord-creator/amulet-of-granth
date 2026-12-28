@@ -23,6 +23,7 @@ SPELL_TARGET = "spell"
 FIRE_TARGET = "fire"
 ABILITY_TARGET = "ability"
 STRIKE_TARGET = "strike"
+ECHO_TARGET = "echo"
 
 
 @dataclass(frozen=True, slots=True)

@@ -28,6 +28,7 @@ def test_missed_picks_come_one_after_the_other(kit):
     timeline.world.player.progression.level = 16
     for level, wrong, key in (
         (5, "rhythm", "lunge"),
+        (8, "lunge", "swift_fate"),
         (10, "weapon_throw", "sunder"),
         (15, "zwerchhau", "execute"),
     ):
@@ -36,7 +37,7 @@ def test_missed_picks_come_one_after_the_other(kit):
         time = timeline.world.time
         assert kit.step(timeline, "talent", key) is not None and timeline.world.time == time
     assert not timeline.world.choice_waiting
-    assert timeline.world.player.progression.talents == ["lunge", "sunder", "execute"]
+    assert timeline.world.player.progression.talents == ["lunge", "swift_fate", "sunder", "execute"]
 
 
 def test_a_class_without_a_path_has_nothing_to_pick(kit):
@@ -77,7 +78,8 @@ def test_every_talent_in_the_data_file_is_real(kit):
         assert class_key in kit.content.classes
         for step in path.steps:
             assert len(step.options) == (5 if step.title else 2)
-            assert len({option.ability for option in step.options}) == 1
+            # An Echo upgrade may be an ability of its own, like Crossing.
+            assert step.echo or len({option.ability for option in step.options}) == 1
             for option in step.options:
                 assert option.key in icons
                 assert (option.key in abilities) is option.ability

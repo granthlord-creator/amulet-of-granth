@@ -78,3 +78,11 @@ class BloodHarvestAbility(BaseAbility):
                 self._combat.spell_hit(world, player, monster, power, events, shared=False)
             monster.status.dots.pop(BLOOD_CURSE, None)
         return self._stats.move_time(player)
+
+    def reap(self, world: World, player: Entity, events: list[BaseEvent]) -> None:
+        """Let every cursed enemy pay as in a harvest, but leave the curses on them."""
+        cursed = CurseRules.cursed(world)
+        power = self._power(player, len(cursed))
+        for monster in cursed:
+            if monster.alive:
+                self._combat.spell_hit(world, player, monster, power, events, shared=False)

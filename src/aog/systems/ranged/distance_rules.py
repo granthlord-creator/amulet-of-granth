@@ -30,6 +30,11 @@ class DistanceRules:
             return 100 - mods.get(mk.CLOSE_SHOT)
         return 100 + mods.get(mk.LONG_SHOT) * min(LONG_STEPS, max(0, distance - LONG_FROM))
 
+    @staticmethod
+    def most(mods: Modifiers) -> int:
+        """The most that distance can give to a shot."""
+        return 100 + mods.get(mk.LONG_SHOT) * LONG_STEPS
+
     @classmethod
     def note(cls, mods: Modifiers, start: Point, tile: Point) -> str:
         change = cls.pct(mods, start, tile) - 100

@@ -139,7 +139,7 @@ def test_monsters_can_cut_the_echo_down(kit):
 
 
 def test_echo_arrows_cost_nothing_and_leave_nothing(kit):
-    tl = field(kit, "rogue")
+    tl = field(kit, "ranger")
     slots = tl.world.player.equipment.slots
     slots.clear()
     slots["hand1"], slots["ammo"] = "oak_longbow", "arrows*20"

@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module makes the Echo a decoy that monsters may fall for.
-    A monster goes for whoever is nearer among those it can see.
+    A monster goes for whoever is nearer among those it can see, or follows a Rogue's Echo.
     When both are equally near it picks at random, so an Echo never draws every blow.
 
 Description:
@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
+from aog.systems.echo.lured_foes import LuredFoes
 
 
 class FoePicker:
@@ -25,6 +26,8 @@ class FoePicker:
         hero, echo = world.hero, world.echo
         if echo is None or not echo.active:
             return hero
+        if LuredFoes.follows(world, echo, monster):
+            return echo.body
         position = monster.position
         if not echo.sees(position.x, position.y):
             return hero

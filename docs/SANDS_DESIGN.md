@@ -1,6 +1,6 @@
 # The Sands rework
 
-Designed with Kemal on 28 December 2026. The rewind, the four rules and the swirl are **built**. The class Echoes are **approved but not built**. The level-up rewards are a **proposal**. All numbers are first guesses to playtest.
+Designed with Kemal on 28 December 2026. Everything here is **built**: the rewind, the four rules, the class Echoes and their rewards at levels 8 and 18. Only the third reward at level 37 waits. All numbers are first guesses to playtest.
 
 ## Rewinding (built)
 
@@ -13,11 +13,11 @@ Designed with Kemal on 28 December 2026. The rewind, the four rules and the swir
 1. Each new floor gives 2 Sands, up to the maximum of 3, and only once. Rewinding the stairs doesn't earn them again.
 2. A boss fight allows one Sand, and never goes back to before the fight. Afterwards, the fight can't be taken back. Death in a boss fight stays final, also for Merciful heroes.
 3. Peek shows 3 turns, however many Sands you hold. It is still hidden in boss fights.
-4. The Blood Warlock's burst really heals, although blood otherwise only pays back debt. (Comes with the Echoes.)
+4. The Blood Warlock's burst really heals, although blood otherwise only pays back debt.
 
 Resting still costs 1 Sand. A Merciful hero goes back 3 turns per Sand.
 
-## Class Echoes (approved)
+## Class Echoes (built)
 
 | Class | Echo |
 |---|---|
@@ -40,7 +40,33 @@ Resting still costs 1 Sand. A Merciful hero goes back 3 turns per Sand.
 | Threw a bomb or cast a spell | Fire | +50% damage |
 | Anything else | Stone | Can't act for 1 turn, at most 1 for bosses |
 
-## Level-up rewards (proposal)
+## How they look (built)
+
+Kemal's idea: every Echo is golden sand mixed with the theme of its class. The Echo itself, its steps, its great moment and its end all use the same two halves.
+
+| Class | Mixed into the gold | Great moment |
+|---|---|---|
+| Warrior | Bright steel | A cross of one steel cut and one golden cut |
+| Rogue | Violet shadow | Smoke closes around you, and gold dust trickles out |
+| Berserker | Red embers | A red wave with a golden one behind it |
+| Paladin | White light | The beam, with light rising at both ends |
+| Monk | Jade spirit light | Every copy flashes, then the crash sends out a wave |
+| Ranger | Green leaves | Leaves and sand hang along the arrow's path |
+| Alchemist | The color of the mixture | The flask bursts in the color of its last ingredient |
+| Blood Warlock | Blood | A burst of gold-specked blood |
+| Elementalist | Your two elements | Both elements circle a heart of gold |
+
+## Small decisions made while building
+
+- A turn of the Echo is a normal turn of 100 time. A fast hero therefore gets a few more actions out of "5 turns".
+- The Rogue is asked for a tile right after the rewind. Esc lets the Echo choose, and then it runs as far away as it can. R still rewinds further.
+- When the Fall Guy ends and you are still hidden, your hunters lose your trail. Bosses don't.
+- The Ranger's Echo never misses. If its target is dead, the arrow takes the nearest enemy.
+- The Elementalist's fusion uses the first two elements you picked, and Primer leaves the first one as the mark.
+- Enemies too heavy to throw are hit by the Monk's copies, but not kicked.
+- Killing a boss ends its fight and seals the time before it, so the Warrior can't doom a boss.
+
+## Level-up rewards (built)
 
 Two new choices, each 1 of 2, between the ones that exist: **level 8** and **level 18**. The level 8 choice makes the Echo easier to use, and the level 18 choice changes what it can do. A third one, at level 37, can wait until the levels from 25 on are built.
 

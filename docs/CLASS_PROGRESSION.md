@@ -18,8 +18,10 @@ A class gives 2-3 abilities at the start and then nothing for 45 floors. After a
 |---|---|---|
 | 1 | Dungeon 1 | The starting kit |
 | 5 | Early Dungeon | **New ability**, pick 1 of 2 |
+| 8 | Middle of the Dungeon | Upgrade for your Echo, pick 1 of 2. See [SANDS_DESIGN.md](SANDS_DESIGN.md) |
 | 10 | Late Dungeon | Upgrade for a starting ability, pick 1 of 2 |
 | 15 | Around Grumhold | **New ability**, pick 1 of 2 |
+| 18 | Middle of the Crypts | Second upgrade for your Echo, pick 1 of 2 |
 | 20 | Late Crypts | A change to the core rule of the class, pick 1 of 2 |
 | **25** | **Sewer 4** | **Ultimate**, the same for everyone in the class |
 | 28 | Late Sewer | ★ **Master ability**, pick 1 of 2 |

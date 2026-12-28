@@ -19,11 +19,10 @@ from aog.core.base_event import BaseEvent
 from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
-from aog.events.entity_moved_event import EntityMovedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
-from aog.systems.abilities.ability_targeting import AbilityTargeting
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.champions.champion_rules import ChampionRules
+from aog.systems.crafts.push_rules import PushRules
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.elements.constants import (
     BURN_POWER,
@@ -72,18 +71,4 @@ class BurstEffects:
         elif element == EARTH:
             self._control.stop(target, "rooted", ROOT_TURNS, events)
         else:
-            self._push(world, target, center, events)
-
-    @staticmethod
-    def _push(world: World, target: Entity, center: Point, events: list[BaseEvent]) -> None:
-        if AbilityTargeting.is_heavy(world, target):
-            return
-        x, y = start = target.position.point
-        dx, dy = (x > center[0]) - (x < center[0]), (y > center[1]) - (y < center[1])
-        for step in range(1, PUSH_TILES + 1):
-            spot = (x + dx * step, y + dy * step)
-            if not AbilityTargeting.is_free(world, spot):
-                break
-            target.position.move_to(*spot)
-        if target.position.point != start:
-            events.append(EntityMovedEvent(target.eid, *start))
+            PushRules.away(world, target, center, PUSH_TILES, events)

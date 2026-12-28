@@ -38,6 +38,7 @@ from aog.systems.abilities.cleave_ability import CleaveAbility
 from aog.systems.abilities.chains_of_light_ability import ChainsOfLightAbility
 from aog.systems.abilities.conduit_ability import ConduitAbility
 from aog.systems.abilities.crimson_veil_ability import CrimsonVeilAbility
+from aog.systems.abilities.crossing_ability import CrossingAbility
 from aog.systems.abilities.decoy_ability import DecoyAbility
 from aog.systems.abilities.disarm_ability import DisarmAbility
 from aog.systems.abilities.disengage_ability import DisengageAbility
@@ -150,6 +151,7 @@ class AbilityRegistry:
             DecoyAbility(stats, zones),
             ThrowAbility(combat, stats, fov),
             EmptyStepAbility(stats, fov),
+            CrossingAbility(combat, stats, fov),
             HundredPalmsAbility(combat, stats),
             PressurePointAbility(stats),
             StoneBreakerAbility(combat, stats),

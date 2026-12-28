@@ -22,6 +22,7 @@ from aog.systems.bones.constants import BONE_PILE
 from aog.systems.constants import RAMPAGE_FURY
 from aog.systems.crafts.constants import FURY_CAP, GRUDGE_FURY, WOUND_MEMORY
 from aog.systems.derived_stats import DerivedStats
+from aog.systems.echo.constants import ERASED_WOUNDS
 from aog.systems.traits.modifiers import Modifiers
 
 
@@ -44,6 +45,8 @@ class FuryRules:
     def felt_health(player: Entity, mods: Modifiers) -> int:
         """The health that counts for Fury; old wounds still burn after healing."""
         health, craft = player.health.hp, player.craft
+        if craft is not None and ERASED_WOUNDS in player.status.buffs:
+            health = min(health, craft.erased_health)
         if craft is None or not mods.has(mk.OLD_WOUNDS):
             return health
         return min([health, *craft.wounds])

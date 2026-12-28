@@ -153,6 +153,26 @@ class SpellRegistry:
             self._pay(world, player, spell.template)
         return spell.cast(world, player, tile, events)
 
+    def release(
+        self,
+        world: World,
+        caster: Entity,
+        key: str,
+        blessed: Entity,
+        events: list[BaseEvent],
+        strength: int = 100,
+        mark: str = "",
+    ) -> bool:
+        """Cast a spell nobody learned or pays for; False when it finds nobody to hit."""
+        spell = self._by_key[key]
+        tile = spell.best_tile(world, caster)
+        if tile is None:
+            world.log(f"Your Echo's {spell.display_name} finds nobody.", heard=True)
+            return False
+        world.log(f"Your Echo casts {spell.display_name}!", heard=True)
+        spell.release(world, caster, tile, events, blessed, strength, mark)
+        return True
+
     def _pay(self, world: World, player: Entity, template: SpellTemplate) -> None:
         blood = self.costs.pay(player, template)
         if blood:

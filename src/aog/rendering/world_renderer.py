@@ -20,6 +20,7 @@ import pygame
 from aog.ecs.world import World
 from aog.effects.vfx.constants import GROUND, OVER
 from aog.effects.vfx.effect_book import EffectBook
+from aog.rendering.afterimage_renderer import AfterimageRenderer
 from aog.rendering.ailments import AilmentRenderer
 from aog.rendering.awareness_marker_renderer import AwarenessMarkerRenderer
 from aog.rendering.element_mark_renderer import ElementMarkRenderer
@@ -33,6 +34,7 @@ from aog.rendering.entity_renderer import EntityRenderer
 from aog.rendering.floor_item_renderer import FloorItemRenderer
 from aog.rendering.fog_cloud_renderer import FogCloudRenderer
 from aog.rendering.fog_of_war_renderer import FogOfWarRenderer
+from aog.rendering.light_bridge_renderer import LightBridgeRenderer
 from aog.rendering.lighting import (
     FixtureRenderer,
     LightCollector,
@@ -75,6 +77,7 @@ class WorldRenderer:
         self._items = items
         self._entities = entities
         self._champions = ChampionGlowRenderer(entities)
+        self._afterimages = AfterimageRenderer(entities)
         self._marks = DangerMarkRenderer()
         self._clouds = FogCloudRenderer()
         self._fog = FogOfWarRenderer()
@@ -139,6 +142,7 @@ class WorldRenderer:
         self._threats.draw(screen, world, offset, clock)
         self._auras.draw(screen, world, stage, visuals, offset, clock, GROUND)
         self._fallen.draw(screen, stage, offset)
+        self._afterimages.draw(screen, world, stage.afterimages, offset)
         self._entities.draw(screen, world, visuals, offset, clock)
         self._clouds.draw(screen, world, offset, clock)
         dt, self._clock = max(0.0, clock - self._clock), clock
@@ -147,6 +151,7 @@ class WorldRenderer:
             self._draw_light(screen, scene, offset, clock)
         self._zone_art.draw(screen, world, stage, visuals, offset, clock, OVER)
         self._auras.draw(screen, world, stage, visuals, offset, clock, OVER)
+        LightBridgeRenderer.draw(screen, world, visuals, offset, clock)
         self._marks.draw(screen, world, offset, clock)
         self._court.draw_barrier(screen, world, visuals, offset, clock)
         self._champions.draw(screen, world, visuals, offset, clock)

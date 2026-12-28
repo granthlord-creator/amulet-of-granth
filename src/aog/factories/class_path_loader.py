@@ -42,6 +42,7 @@ class ClassPathLoader:
             title=record.get("title", ""),
             picks=int(record.get("picks", 1)),
             needs=record.get("needs", ""),
+            echo=bool(record.get("echo", False)),
         )
 
     @staticmethod

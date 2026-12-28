@@ -45,7 +45,7 @@ class EchoRules:
         """Damage left when this attacker deals it; a blow that hurt still hurts by one."""
         if not attacker.is_echo or amount <= 0:
             return amount
-        return max(1, cls._share(amount))
+        return max(1, amount * attacker.echo_pct // 100)
 
     @staticmethod
     def subject(attacker: Entity) -> str:

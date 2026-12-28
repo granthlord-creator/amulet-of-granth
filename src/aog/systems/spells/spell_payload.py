@@ -54,6 +54,9 @@ class SpellPayload(BaseProjectilePayload):
         )
         ctx.hits.extend(projectile.hit_eids)
         self._executor.strike(ctx, target)
+        mark = str(projectile.data.get("mark", ""))
+        if mark and target.alive:
+            self._executor.leave_marks(ctx, mark)
 
     def on_end(
         self, world: World, projectile: Projectile, point: Point, events: list[BaseEvent]

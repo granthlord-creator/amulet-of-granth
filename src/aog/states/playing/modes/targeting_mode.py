@@ -38,7 +38,9 @@ class TargetingMode(BasePlayMode):
         hotbar_click: Callable[[tuple[int, int]], bool],
         use_number: Callable[[int, bool], None],
         keys: KeyBindings,
+        hold_rewind: Callable[[bool], None] = lambda held: None,
     ) -> None:
+        self._hold_rewind = hold_rewind
         self._keys = keys
         self._aim = aim
         self._camera = camera
@@ -47,12 +49,28 @@ class TargetingMode(BasePlayMode):
         self._cursor = CursorKeys(aim.cursor, keys, aim.spots)
 
     def handle_event(self, event: pygame.event.Event) -> PlayOutcome | None:
+        if self._rewinds(event):
+            return None
         before = self._aim.request
         if not self._cursor.handle(event):
             self._on_event(event)
         if self._aim.request is not before:
             self._aim.cursor.hide()
         return None
+
+    def _rewinds(self, event: pygame.event.Event) -> bool:
+        """While an Echo waits for its orders, the rewind key goes further back in time."""
+        if event.type not in (pygame.KEYDOWN, pygame.KEYUP):
+            return False
+        binding = self._keys.lookup(event.key)
+        if binding is None or binding.action is not InputAction.REWIND:
+            return False
+        if event.type == pygame.KEYUP:
+            self._hold_rewind(False)
+        elif self._aim.sends_echo:
+            self._aim.cursor.hide()
+            self._hold_rewind(True)
+        return True
 
     def _confirm(self) -> None:
         tile = self._aim.cursor.tile

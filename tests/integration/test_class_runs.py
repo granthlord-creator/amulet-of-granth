@@ -52,6 +52,7 @@ UNAIMED += ("absorb", "flowing_water", "mutagen", "distill", "field_brew", *HOLY
 UNAIMED += ("crimson_veil", "blood_terror", "share_wounds", "blood_harvest")
 FIRST = ("weapon_throw", "rhythm", "execute", "zwerchhau")
 SECOND = ("lunge", "sunder", "disarm", "follow_up")
+REWIND_EVERY = 20
 SWORD, SPARE = "rusty_sword", "rusty_greatsword"
 
 
@@ -68,6 +69,7 @@ class ClassBot:
         self.timeline = self.serializer.new_timeline(seed, class_key)
         self.rules, self.picks = rules, picks
         self.used: set[str] = set()
+        self.seed, self.turns, self.echoes = seed, 0, 0
         self.explored = np.zeros_like(self.world.visible)
 
     @property
@@ -77,15 +79,25 @@ class ClassBot:
     def do(self, *record) -> bool:
         return self.timeline.step(CommandFactory.from_record(list(record))) is not None
 
+    def _pick(self, step) -> str:
+        """The wanted talent; the two seeds try both columns of the Echo's upgrades."""
+        if step.echo:
+            return step.options[self.seed % 2].key
+        return next(o.key for o in step.options if o.key in self.picks)
+
     def turn(self) -> None:
+        self.turns += 1
         world = self.world
         self.explored |= world.visible
         if world.stat_points:
             self.do("stat", "vit")
         elif world.open_step is not None:
-            assert self.do(
-                "talent", next(o.key for o in world.open_step.options if o.key in self.picks)
-            )
+            assert self.do("talent", self._pick(world.open_step))
+        elif self.turns % REWIND_EVERY == 0 and self.timeline.can_rewind():
+            # Every now and then an Echo joins the fight.
+            self.timeline.rewind(3)
+            self.do("wait")
+            self.echoes += 1
         elif not self._ability():
             self._walk()
 
@@ -139,7 +151,7 @@ class ClassBot:
     ],
 )
 def test_a_grown_hero_saves_and_rewinds_exactly(quick_rules, class_key, picks):
-    used: set[str] = set()
+    used, echoes = set(), 0
     for seed in (2, 5):
         bot = ClassBot(quick_rules, class_key, picks, seed)
         owned = bot.weapons()
@@ -149,8 +161,10 @@ def test_a_grown_hero_saves_and_rewinds_exactly(quick_rules, class_key, picks):
             bot.turn()
             assert bot.weapons() == owned
         used |= bot.used
+        echoes += bot.echoes
         text = bot.serializer.to_record(bot.timeline).to_json()
         loaded = bot.serializer.restore(SaveRecord.from_json(text))
         assert WorldFingerprint.of(loaded.world) == WorldFingerprint.of(bot.world)
+    assert echoes
     first = next(key for key in picks if quick_rules.abilities.get(key) is not None)
     assert first in used  # early enemies die too fast for the later abilities

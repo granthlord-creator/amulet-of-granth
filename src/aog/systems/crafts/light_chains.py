@@ -18,7 +18,7 @@ from __future__ import annotations
 from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
-from aog.systems.crafts.constants import CHAINED, HOLY_ZONE
+from aog.systems.crafts.constants import CHAINED, HOLY_GROUNDS
 
 
 class LightChains:
@@ -28,5 +28,5 @@ class LightChains:
         if CHAINED not in monster.status.buffs:
             return False
         here = monster.position.point
-        under = [z for z in world.zones if z.effect_key == HOLY_ZONE and z.covers(here)]
+        under = [z for z in world.zones if z.effect_key in HOLY_GROUNDS and z.covers(here)]
         return bool(under) and not any(z.covers(step) for z in under)

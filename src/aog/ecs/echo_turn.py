@@ -5,7 +5,7 @@ Classes or Structs:
 
 Purpose:
     This module stores what an Echo has to replay after a rewind.
-    Each turn remembers the exact place, gear, mana and cooldowns the player had at the time.
+    Each turn remembers the player's place, gear and cooldowns, and what the turn did.
     That lets the Echo repeat a turn even though the real player has moved on.
 
 Description:
@@ -21,6 +21,9 @@ from enum import Enum
 
 from aog.core.types import Point
 from aog.ecs.entity import Entity
+
+
+NOBODY = -1
 
 
 class EchoMove(Enum):
@@ -43,3 +46,8 @@ class EchoTurn:
     cooldowns: dict[str, int]
     counters: dict[str, int]
     source: Point | None = None
+    # The enemy that was aimed at, who died in this turn, and what it did to the player's health.
+    target: int = NOBODY
+    slain: tuple[int, ...] = ()
+    health: int = 0
+    pain: int = 0
