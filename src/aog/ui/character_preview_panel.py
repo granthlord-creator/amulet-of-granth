@@ -60,13 +60,13 @@ class CharacterPreviewPanel:
     def __init__(self, theme: UiTheme, assets: GameAssets) -> None:
         self._theme = theme
         self._assets = assets
-        self._heroes: dict[CharacterChoice, Entity] = {}
+        self._heroes: dict[tuple[str, str], Entity] = {}
 
     def hero(self, choice: CharacterChoice) -> Entity:
-        if choice not in self._heroes:
-            factory = PlayerFactory(self._assets.content)
-            self._heroes[choice] = factory.create(choice.class_key, choice.race_key)
-        return self._heroes[choice]
+        key = choice.class_key, choice.race_key
+        if key not in self._heroes:
+            self._heroes[key] = PlayerFactory(self._assets.content).create(*key)
+        return self._heroes[key]
 
     def draw(self, screen: pygame.Surface, rect: pygame.Rect, choice: CharacterChoice) -> None:
         self._theme.frames.window(screen, rect)
@@ -95,7 +95,7 @@ class CharacterPreviewPanel:
         tight = len(powers) > POWER_ROWS
         step = TIGHT_POWER_ROW if tight else POWER_ROW
         x, y = rect.x + TEXT_X, rect.y + (TIGHT_POWERS_TOP if tight else POWERS_TOP) - 34
-        self._theme.text.draw(screen, choice.title(content), (x, y), BRASS_LIGHT, 34)
+        self._theme.text.draw(screen, choice.introduce(content), (x, y), BRASS_LIGHT, 34)
         y += 34
         for number, key, description in powers:
             self._theme.keys.draw(screen, str(number), (x, y))

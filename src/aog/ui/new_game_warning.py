@@ -27,7 +27,7 @@ from aog.ui.theme.close_button import CloseButton
 from aog.ui.theme.constants import BODY, BRASS_LIGHT, MUTED
 
 KEEP, REPLACE = "Keep my run", "Start a new hero"
-WINDOW = pygame.Rect(SCREEN_WIDTH // 2 - 290, 196, 580, 312)
+WINDOW = pygame.Rect(SCREEN_WIDTH // 2 - 310, 196, 620, 312)
 
 
 class NewGameWarning:
@@ -59,8 +59,7 @@ class NewGameWarning:
 
     @staticmethod
     def describe(summary: SaveSummary, content: ContentRegistry) -> str:
-        race = content.races[summary.race_key].name
-        hero = f"{race} {content.classes[summary.class_key].name}"
+        hero = summary.choice.introduce(content)
         return f"{hero}, level {summary.level}, {content.place_name(summary.floor)}"
 
     def draw(self, screen: pygame.Surface, content: ContentRegistry, clock: float) -> None:

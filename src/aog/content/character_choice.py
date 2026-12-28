@@ -1,16 +1,16 @@
 """
 Classes or Structs:
-    CharacterChoice: Frozen pair of the race and class picked for a new run.
+    CharacterChoice: Frozen race, class and name picked for a new run.
 
 Purpose:
-    This module gives the chosen race and class one name as they travel through the game.
+    This module keeps everything chosen for a hero together as it travels through the game.
     The character screen, loading, saving and replay all pass the same small value.
     Bundling them stops the two keys from being mixed up or passed in the wrong order.
 
 Description:
     CharacterChoice is a frozen slotted dataclass, safe to hand to a worker thread.
     The race defaults to human so older code paths and tests keep working.
-    The title property gives the display name such as "Orc Berserker".
+    The title method gives a text such as "Orc Berserker", and introduce puts the name before it.
 """
 
 from __future__ import annotations
@@ -28,6 +28,11 @@ class CharacterChoice:
     class_key: str = DEFAULT_CLASS
     race_key: str = DEFAULT_RACE
     sands_revive: bool = False
+    name: str = ""
 
     def title(self, content: ContentRegistry) -> str:
         return f"{content.races[self.race_key].name} {content.classes[self.class_key].name}"
+
+    def introduce(self, content: ContentRegistry) -> str:
+        """The name with race and class, or only those for a hero without a name."""
+        return ", ".join(part for part in (self.name, self.title(content)) if part)

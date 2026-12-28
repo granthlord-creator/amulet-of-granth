@@ -63,6 +63,7 @@ class TimelineSerializer:
             choice.race_key,
             timeline.rewinds,
             sands_revive=choice.sands_revive,
+            hero_name=choice.name,
             level=progression.level if progression is not None else 1,
             floor=world.floor,
             fingerprint=self._fingerprint(timeline),
@@ -107,7 +108,9 @@ class TimelineSerializer:
 
     @staticmethod
     def _choice(record: SaveRecord) -> CharacterChoice:
-        return CharacterChoice(record.class_key, record.race_key, record.sands_revive)
+        return CharacterChoice(
+            record.class_key, record.race_key, record.sands_revive, record.hero_name
+        )
 
     @staticmethod
     def _settle(timeline: Timeline, record: SaveRecord) -> Timeline:

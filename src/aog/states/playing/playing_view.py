@@ -128,6 +128,7 @@ class PlayingView:
             sand=timeline.sand,
             max_sand=timeline.max_sand,
             can_rewind=timeline.can_rewind(),
+            hero_name=timeline.choice.name,
             sands_revive=timeline.choice.sands_revive,
             exploring=controller.autopilot.exploring,
             blinking=controller.blink_for is not None,

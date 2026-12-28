@@ -68,7 +68,8 @@ class CharacterSummaryPanel:
         plate, text = SUMMARY_PLATE, self._theme.text
         progress = hud.world.player.progression
         self._theme.frames.plate(screen, plate)
-        title = CharacterChoice(progress.class_key, progress.race_key).title(hud.rules.content)
+        choice = CharacterChoice(progress.class_key, progress.race_key)
+        title = hud.hero_name or choice.title(hud.rules.content)
         text.draw(screen, title, (plate.x + 14, plate.y + 12), BRASS_LIGHT)
         level = f"Level {progress.level}"
         text.draw(screen, level, (plate.right - 14, plate.y + 12), BODY, right=True)

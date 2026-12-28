@@ -17,10 +17,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from aog.content.character_choice import CharacterChoice
+
 
 @dataclass(frozen=True, slots=True)
 class SaveSummary:
-    race_key: str
-    class_key: str
+    choice: CharacterChoice
     level: int
     floor: int

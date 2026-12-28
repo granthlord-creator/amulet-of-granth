@@ -49,7 +49,8 @@ class EndScreenOverlay:
 
     def draw_death(self, screen: pygame.Surface, hud: HudState) -> None:
         self._theme.frames.dim(screen, (40, 4, 12, 170))
-        self._window(screen, "You have fallen", LOSS, hud, broken=not hud.can_rewind)
+        title = f"{hud.hero_name} has fallen" if hud.hero_name else "You have fallen"
+        self._window(screen, title, LOSS, hud, broken=not hud.can_rewind)
         text, y = self._theme.text, WINDOW.y + 300
         if hud.can_rewind:
             plural = "s" * (hud.sand != 1)
@@ -70,7 +71,7 @@ class EndScreenOverlay:
         self._window(screen, "Victory", BRASS_LIGHT, hud)
         text, y = self._theme.text, WINDOW.y + 300
         floors = hud.rules.content.last_floor
-        line = f"You conquered all {floors} floors."
+        line = f"{hud.hero_name or 'You'} conquered all {floors} floors."
         text.draw(screen, line, (CENTER_X, y), BODY, center=True)
         facts = f"{world.kills} kills in {world.turn} turns"
         text.draw(screen, facts, (CENTER_X, y + 28), SAND, center=True)

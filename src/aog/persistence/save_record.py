@@ -35,6 +35,7 @@ class SaveRecord:
     rewinds: int = 0
     version: int = SAVE_VERSION
     sands_revive: bool = False
+    hero_name: str = ""
     level: int = 1
     floor: int = 1
     fingerprint: str = ""
@@ -52,6 +53,7 @@ class SaveRecord:
                 "race": self.race_key,
                 "rewinds": self.rewinds,
                 "revive": self.sands_revive,
+                "name": self.hero_name,
                 "level": self.level,
                 "floor": self.floor,
                 "fingerprint": self.fingerprint,
@@ -78,6 +80,7 @@ class SaveRecord:
             str(data.get("race", DEFAULT_RACE)),
             int(data.get("rewinds", 0)),
             sands_revive=bool(data.get("revive", False)),
+            hero_name=str(data.get("name", "")),
             level=int(data.get("level", 1)),
             floor=int(data.get("floor", 1)),
             fingerprint=str(data.get("fingerprint", "")),

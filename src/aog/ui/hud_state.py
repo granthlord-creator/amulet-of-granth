@@ -42,6 +42,7 @@ class HudState:
     preview: FuturePreview | None = None
     rewinding: bool = False
     clock: float = 0.0
+    hero_name: str = ""
     sands_revive: bool = False
     new_items: bool = False
     looking: bool = False

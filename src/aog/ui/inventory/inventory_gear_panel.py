@@ -64,7 +64,9 @@ class InventoryGearPanel:
         progress, content = player.progression, hud.rules.content
         template = content.classes[progress.class_key]
         title = CharacterChoice(progress.class_key, progress.race_key).title(content)
-        self._theme.headings.draw(screen, title, FIG_CENTER[0], 32, 34)
+        self._theme.headings.draw(screen, hud.hero_name or title, FIG_CENTER[0], 32, 34)
+        if hud.hero_name:
+            self._theme.text.draw(screen, title, (FIG_CENTER[0], 62), MUTED, center=True)
         shadow = pygame.Rect(0, 0, 112, 16)
         shadow.center = (FIG_CENTER[0], FIG_CENTER[1] + FIG_SIZE // 2 - 6)
         pygame.draw.rect(screen, OUTLINE, shadow)

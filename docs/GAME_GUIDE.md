@@ -14,6 +14,10 @@ Every rule, formula and number in the game, taken from the current code and data
 - Death is permanent, unless you start the run as Merciful (see Difficulty).
 - Every window has an X in its top right corner. Clicking it does the same as Esc.
 
+### Name
+
+You can name your hero while creating them, with up to 14 letters. Click the box at the top left or press Tab until it lights up. The name is optional and changes nothing in the game.
+
 ### Difficulty
 
 You choose this next to your race and class. It is saved with the run and can't be changed later.

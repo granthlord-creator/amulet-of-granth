@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    CharacterSelectState: Screen where the player picks a race and a class for a new run.
+    CharacterSelectState: Screen where the player picks a race, a class and a name for a new run.
 
 Purpose:
     This module lets the player build a hero before starting a run.
@@ -8,7 +8,7 @@ Purpose:
     The preview beside them shows what each choice gives and what comes out together.
 
 Description:
-    CharacterSelectState is a concrete State with one highlighted row per list.
+    CharacterSelectState is a concrete State with one highlighted row per list and a NameField.
     CharacterPreviewPanel explains the choice, and the UiTheme draws lists, keys and backdrop.
     Confirming moves the GameStateMachine to the loading screen with a CharacterChoice.
 """
@@ -19,12 +19,13 @@ import pygame
 
 from aog.app.app_services import AppServices
 from aog.content.character_choice import CharacterChoice
-from aog.input.constants import MENU_CONFIRM_KEYS
+from aog.input.constants import CONFIRM_KEYS, MENU_CONFIRM_KEYS
 from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from aog.states.base_game_state import BaseGameState
 from aog.states.game_state_machine import GameStateMachine
 from aog.states.state_factory_protocol import StateFactoryProtocol
 from aog.ui.character_preview_panel import CharacterPreviewPanel
+from aog.ui.name_field import NameField
 from aog.ui.theme.close_button import CloseButton
 from aog.ui.theme.constants import (
     BODY,
@@ -42,6 +43,8 @@ COLUMN_W = 180
 TITLES = (("Race", "race"), ("Class", "class"))
 DEATH_COLUMN = 2
 DEATH_Y = 604
+NAME_COLUMN = 3
+NAME_BOX = pygame.Rect(20, 32, 372, 38)
 DEATH_NAMES = {"final": "Final death", "merciful": "Merciful"}
 DEATH_HINTS = {
     "final": "Sands can't bring you back once you die.",
@@ -51,7 +54,7 @@ SCREEN = pygame.Rect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT).inflate(-28, -28)
 PREVIEW = pygame.Rect(406, 84, 856, 572)
 BEGIN = pygame.Rect(SCREEN_WIDTH - 218, 666, 200, 40)
 HINT_Y = 674
-HINTS = (("Up", ""), ("Down", "Choose"), ("Tab", "Other list"), ("Esc", "Back"))
+HINTS = (("Up", ""), ("Down", "Choose"), ("Tab", "Next"), ("Esc", "Back"))
 
 
 class CharacterSelectState(BaseGameState):
@@ -77,12 +80,13 @@ class CharacterSelectState(BaseGameState):
         self.selected = [0, 0, 0]
         self.column = 0
         self._preview = CharacterPreviewPanel(services.theme, services.assets)
+        self.name_field = NameField(services.theme)
         self._clock = 0.0
 
     @property
     def choice(self) -> CharacterChoice:
         race, klass, death = (keys[i] for keys, i in zip(self.lists, self.selected))
-        return CharacterChoice(klass, race, death == "merciful")
+        return CharacterChoice(klass, race, death == "merciful", self.name_field.name)
 
     def _row_rect(self, column: int, index: int) -> pygame.Rect:
         if column == DEATH_COLUMN:
@@ -110,12 +114,36 @@ class CharacterSelectState(BaseGameState):
             hit = self._hit(event.pos)
             if hit is not None:
                 self.column, self.selected[hit[0]] = hit[0], hit[1]
+            elif NAME_BOX.collidepoint(event.pos):
+                self.column = NAME_COLUMN
             elif BEGIN.collidepoint(event.pos):
                 self._confirm()
+        elif event.type == pygame.TEXTINPUT and self.column == NAME_COLUMN:
+            self.name_field.type(event.text)
         elif event.type == pygame.KEYDOWN:
             self._on_key(event.key)
 
     def _on_key(self, key: int) -> None:
+        if key == pygame.K_TAB:
+            self.column = (self.column + 1) % (NAME_COLUMN + 1)
+        elif key == pygame.K_ESCAPE:
+            self._services.sounds.back()
+            self._machine.change(self._states.title())
+        elif self.column == NAME_COLUMN:
+            self._on_name_key(key)
+        else:
+            self._on_list_key(key)
+
+    def _on_name_key(self, key: int) -> None:
+        """Letters arrive as text, so here they must not move through the lists."""
+        if key == pygame.K_BACKSPACE:
+            self.name_field.erase()
+        elif key == pygame.K_DOWN:
+            self.column = 0
+        elif key in CONFIRM_KEYS:
+            self._confirm()
+
+    def _on_list_key(self, key: int) -> None:
         size = len(self.lists[self.column])
         if key in (pygame.K_UP, pygame.K_w):
             self.selected[self.column] = (self.selected[self.column] - 1) % size
@@ -123,13 +151,10 @@ class CharacterSelectState(BaseGameState):
             self.selected[self.column] = (self.selected[self.column] + 1) % size
         elif key in (pygame.K_LEFT, pygame.K_a):
             self.column = (self.column - 1) % len(self.lists)
-        elif key in (pygame.K_RIGHT, pygame.K_d, pygame.K_TAB):
+        elif key in (pygame.K_RIGHT, pygame.K_d):
             self.column = (self.column + 1) % len(self.lists)
         elif key in MENU_CONFIRM_KEYS:
             self._confirm()
-        elif key == pygame.K_ESCAPE:
-            self._services.sounds.back()
-            self._machine.change(self._states.title())
 
     def _confirm(self) -> None:
         self._services.sounds.press()
@@ -145,6 +170,7 @@ class CharacterSelectState(BaseGameState):
         theme, mouse = self._services.theme, pygame.mouse.get_pos()
         theme.backdrop.draw(screen, self._clock, dial=False)
         theme.headings.draw(screen, self.title, SCREEN_WIDTH // 2, 24, 48)
+        self.name_field.draw(screen, NAME_BOX, self.column == NAME_COLUMN, self._clock)
         for column in range(DEATH_COLUMN):
             self._draw_list(screen, column, mouse)
         self._draw_death_choice(screen, mouse)
