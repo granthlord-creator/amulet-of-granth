@@ -46,6 +46,12 @@
   "raised_orc",
   "raised_troll",
   "body_bone_knight",
-  "queen_ossaria"
+  "queen_ossaria",
+  "orc_netter",
+  "cave_spider",
+  "mourner",
+  "bone_collector",
+  "grave_twin",
+  "body_grave_twin"
  ]
 }

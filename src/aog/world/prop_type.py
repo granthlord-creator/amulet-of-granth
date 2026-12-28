@@ -50,6 +50,10 @@ class PropType(IntEnum):
     SHOVEL = 30
     EMBALMING_TABLE = 31
     BROOM_AND_BUCKET = 32
+    STALL = 33
+    TENT = 34
+    EGG_SAC = 35
+    SKULL_HEAP = 36
 
 
 TALL_PROPS: frozenset[PropType] = frozenset(

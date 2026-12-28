@@ -30,6 +30,7 @@ from aog.factories.loot_factory import LootFactory
 from aog.factories.loot_spot_chooser import LootSpotChooser
 from aog.factories.monster_factory import MonsterFactory
 from aog.factories.scene_director import StagedCast
+from aog.factories.twin_linker import TwinLinker
 
 LOOT_PER_FLOOR = 2
 VAULT_LOOT_CHANCE = 0.6
@@ -153,6 +154,7 @@ class FloorPopulator:
                 eid = len(floor_state.monsters) + 1
                 group.append(self._monsters.create(member, free, eid))
                 floor_state.monsters.append(group[-1])
+        TwinLinker.link(group)
         return group
 
     @staticmethod

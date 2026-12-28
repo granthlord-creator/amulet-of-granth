@@ -38,6 +38,7 @@ from aog.systems.loot_system import LootSystem
 from aog.systems.remains.remains_rules import RemainsRules
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.modifier_system import ModifierSystem
+from aog.systems.twins.twin_rules import TwinRules
 from aog.systems.witness_system import WitnessSystem
 
 RELENTLESS_COUNTER = "relentless"
@@ -53,6 +54,7 @@ class DeathSystem(BaseSystem):
         modifiers: ModifierSystem,
         endings: ChampionEndings,
         bones: BoneRules,
+        twins: TwinRules,
     ) -> None:
         super().__init__(content)
         self._experience = experience
@@ -60,6 +62,7 @@ class DeathSystem(BaseSystem):
         self._modifiers = modifiers
         self._endings = endings
         self._bones = bones
+        self._twins = twins
         self._stats = StatsSystem(content, modifiers)
         self._kills = KillTraits(self._stats)
 
@@ -86,6 +89,8 @@ class DeathSystem(BaseSystem):
             WitnessSystem.alarm(world, victim, events)
         if self._bones.collapse(world, victim, events):
             return
+        if self._twins.falls_for_now(world, victim, events):
+            return
         victim.health.hp = 0
         victim.alive = False
         events.append(EntityDiedEvent(victim.eid))
@@ -98,6 +103,8 @@ class DeathSystem(BaseSystem):
         BladeVenom.reap(world, victim, self._modifiers.of(world.hero), events)
         stand_in, world.stand_in = world.stand_in, None
         try:
+            for fallen in self._twins.lost_with(world, victim):
+                self._reward(world, fallen, events)
             self._reward(world, victim, events)
             self._endings.after(world, victim, events)
         finally:

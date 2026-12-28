@@ -2445,5 +2445,6 @@
    {"type": "damage", "power": 22},
    {"type": "chill", "turns": 3, "freeze": 0, "freeze_turns": 0}
   ]
- }
+ },
+  {"key": "orc_net", "name": "Net", "schools": ["earth"], "delivery": "projectile", "shape": "single", "desc": "A weighted net that holds its target in place.", "glyph": "NT", "tier": 1, "color": [206, 184, 138], "cooldown": 6, "range": 5, "speed": 6, "style": "orb", "monster_only": true, "effects": [{"type": "damage", "power": 1}, {"type": "condition", "key": "grasped", "turns": 2, "chance": 100}]}
 ]

@@ -56,6 +56,7 @@ from aog.rendering.vfx import (
     WallClipper,
     ZoneArtRenderer,
 )
+from aog.rendering.web_renderer import WebRenderer
 from aog.rendering.zone_renderer import ZoneRenderer
 from aog.systems.stats_system import StatsSystem
 
@@ -78,7 +79,7 @@ class WorldRenderer:
         self._clouds = FogCloudRenderer()
         self._fog = FogOfWarRenderer()
         self._cover = FogOfWarRenderer(remembered_alpha=0)
-        self._zones = ZoneRenderer()
+        self._zones, self._webs = ZoneRenderer(), WebRenderer()
         frames, walls = FrameBook(), WallClipper(atlas.tiles)
         self._stage = StageRenderer(frames, walls)
         self._zone_art = ZoneArtRenderer(frames, walls)
@@ -126,6 +127,7 @@ class WorldRenderer:
         self._items.draw(screen, world, scene.explored, offset, clock)
         stage = scene.stage
         drawn = {z.zid for z in world.zones if self._zone_art.has_art(stage, z)}
+        drawn |= self._webs.draw(screen, world, offset)
         self._zones.draw(screen, world, offset, clock, scene.lighting.lit, drawn)
         self._zone_art.draw(screen, world, stage, visuals, offset, clock, GROUND)
         self._stage.draw_ground(screen, stage, world, offset)

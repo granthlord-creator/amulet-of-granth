@@ -46,5 +46,93 @@
     "loose": "uuiel",
     "group_count": [7, 11],
     "loose_count": [10, 16]
+  },
+  "old_halls": {
+    "groups": [
+      {"rows": ["WcR"]},
+      {"rows": ["DDc", ".o."]},
+      {"rows": ["S.S"]}
+    ],
+    "loose": "RDbo",
+    "group_count": [6, 9],
+    "loose_count": [8, 13]
+  },
+  "orc_camp": {
+    "groups": [
+      {"rows": ["ZZ", "sF"]},
+      {"rows": ["WWR"]},
+      {"rows": ["Z.W", ".b."]},
+      {"rows": ["sFs", ".b."]},
+      {"rows": ["RJ"]}
+    ],
+    "loose": "RKWb",
+    "group_count": [8, 12],
+    "loose_count": [10, 15]
+  },
+  "goblin_market": {
+    "groups": [
+      {"rows": ["VKV"]},
+      {"rows": ["VV", ".R"]},
+      {"rows": ["tVR"]},
+      {"rows": ["ctc"]},
+      {"rows": ["KKV", "K.."]}
+    ],
+    "loose": "KKRRVs",
+    "group_count": [9, 13],
+    "loose_count": [12, 18]
+  },
+  "slime_floor": {
+    "groups": [
+      {"rows": ["RR", "p."]},
+      {"rows": ["QpR"]},
+      {"rows": ["R.R", ".p."]}
+    ],
+    "loose": "RRKp",
+    "group_count": [6, 9],
+    "loose_count": [8, 13]
+  },
+  "spider_nest": {
+    "groups": [
+      {"rows": ["jj"]},
+      {"rows": ["j.j", ".b."]},
+      {"rows": ["jb"]}
+    ],
+    "loose": "jjbK",
+    "group_count": [7, 10],
+    "loose_count": [8, 12]
+  },
+  "plague_crypt": {
+    "groups": [
+      {"rows": ["zBz", "..."]},
+      {"rows": ["BB"]},
+      {"rows": ["zlQ"]},
+      {"rows": ["qL"]},
+      {"rows": ["ly", "u."]}
+    ],
+    "loose": "uzBly",
+    "group_count": [8, 12],
+    "loose_count": [10, 16]
+  },
+  "bone_crypt": {
+    "groups": [
+      {"rows": ["nn"]},
+      {"rows": ["nun"]},
+      {"rows": ["n.n", ".o."]},
+      {"rows": ["inb"]}
+    ],
+    "loose": "nnuuo",
+    "group_count": [9, 13],
+    "loose_count": [12, 18]
+  },
+  "royal_graves": {
+    "groups": [
+      {"rows": ["g.g", "o.."]},
+      {"rows": ["Oq"]},
+      {"rows": ["gSg"]},
+      {"rows": ["g.O"]}
+    ],
+    "loose": "gggLo",
+    "group_count": [9, 13],
+    "loose_count": [10, 15]
   }
 }

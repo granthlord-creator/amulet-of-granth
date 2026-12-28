@@ -66,6 +66,11 @@ MONSTER_ATTACKS: dict[str, SoundCue] = {
     "raised_orc": SoundCue.HIT_AXE,
     "raised_troll": SoundCue.HIT_BLUNT,
     "queen_ossaria": SoundCue.HIT_BLADE,
+    "orc_netter": SoundCue.HIT_BLUNT,
+    "cave_spider": SoundCue.HIT_BITE,
+    "mourner": SoundCue.HIT_SPECTRAL,
+    "bone_collector": SoundCue.HIT_BLUNT,
+    "grave_twin": SoundCue.HIT_BLADE,
 }
 MONSTER_BODIES: dict[str, SoundCue] = {
     "skeleton": SoundCue.HIT_BONE,
@@ -77,6 +82,8 @@ MONSTER_BODIES: dict[str, SoundCue] = {
     "undead_wolf": SoundCue.HIT_BONE,
     "crypt_guardian": SoundCue.HIT_BLUNT,
     "queen_ossaria": SoundCue.HIT_BONE,
+    "mourner": SoundCue.HIT_SPECTRAL,
+    "grave_twin": SoundCue.HIT_BONE,
 }
 MONSTER_DEATHS: dict[str, SoundCue] = {
     "skeleton": SoundCue.DEATH_BONES,
@@ -87,6 +94,8 @@ MONSTER_DEATHS: dict[str, SoundCue] = {
     "bone_priest": SoundCue.DEATH_BONES,
     "undead_wolf": SoundCue.DEATH_BONES,
     "queen_ossaria": SoundCue.DEATH_SPECTRAL,
+    "mourner": SoundCue.DEATH_SPECTRAL,
+    "grave_twin": SoundCue.DEATH_BONES,
 }
 METAL_ARMOR = ("chainmail", "plate")
 

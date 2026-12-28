@@ -27,6 +27,8 @@ from aog.systems.spells.constants import MISSILE_PAYLOAD
 from aog.systems.spells.spell_executor import SpellExecutor
 from aog.systems.spells.spell_harm import SpellHarm
 from aog.systems.spells.spell_targeting import SpellTargeting
+from aog.systems.webs.constants import FIRE_SCHOOL
+from aog.systems.webs.web_rules import WebRules
 
 
 class SpellPayload(BaseProjectilePayload):
@@ -57,6 +59,8 @@ class SpellPayload(BaseProjectilePayload):
         self, world: World, projectile: Projectile, point: Point, events: list[BaseEvent]
     ) -> None:
         found = self._resolve(world, projectile)
+        if found is not None and FIRE_SCHOOL in found[0].schools:
+            WebRules.burn(world, self._targeting.square(world, point, found[0].burst))
         if found is None or not found[0].burst:
             return
         template, caster = found

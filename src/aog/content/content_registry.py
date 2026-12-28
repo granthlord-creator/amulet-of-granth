@@ -37,6 +37,7 @@ from aog.content.ranked_gear_forge import RankedGearForge
 from aog.content.scene_template import SceneTemplate
 from aog.content.special_spawns import SpecialTable
 from aog.content.spell_template import SpellTemplate
+from aog.content.theme_template import ThemeTemplate
 from aog.content.trinket_forge import TrinketForge
 from aog.content.vault_template import VaultTemplate
 from aog.core.item_key import ItemKey
@@ -72,6 +73,7 @@ class ContentRegistry:
     paths: dict[str, ClassPath] = field(default_factory=dict)
     scenes: dict[str, SceneTemplate] = field(default_factory=dict)
     furnishings: dict[str, FurnishingTemplate] = field(default_factory=dict)
+    themes: dict[str, ThemeTemplate] = field(default_factory=dict)
 
     def __deepcopy__(self, memo: dict[int, Any]) -> ContentRegistry:
         return self
@@ -103,6 +105,15 @@ class ContentRegistry:
 
     def biome_index(self, key: str) -> int:
         return next(i for i, biome in enumerate(self.biomes) if biome.key == key)
+
+    def look_of(self, floor: int) -> str:
+        """The biome whose walls and ground a plain floor shows."""
+        spec = self.floors[floor - 1]
+        return spec.look or spec.biome
+
+    def furnishing_of(self, biome: BiomeTemplate) -> FurnishingTemplate | None:
+        """The furniture of a biome, or of the one it is based on."""
+        return self.furnishings.get(biome.key) or self.furnishings.get(biome.base)
 
     def biome_of(self, floor: int) -> BiomeTemplate:
         return self.biomes[self.biome_index(self.floors[floor - 1].biome)]

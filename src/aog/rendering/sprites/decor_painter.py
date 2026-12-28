@@ -24,7 +24,7 @@ from aog.rendering.sprites.crypt_decor_painter import CryptDecorPainter
 from aog.rendering.sprites.household_painter import HouseholdPainter
 from aog.world.decor_type import DecorType
 
-HOUSEHOLD = (DecorType.BLOOD, DecorType.BEDROLL, DecorType.COBWEB)
+HOUSEHOLD = (DecorType.BLOOD, DecorType.BEDROLL, DecorType.COBWEB, DecorType.SLIME)
 
 
 class DecorPainter:

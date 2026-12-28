@@ -33,6 +33,7 @@ CELL_DECOR = {
     "x": DecorType.BLOOD,
     "s": DecorType.BEDROLL,
     "w": DecorType.COBWEB,
+    "p": DecorType.SLIME,
 }
 CELL_PROPS = {
     "C": PropType.COFFIN,
@@ -66,6 +67,10 @@ CELL_PROPS = {
     "q": PropType.SHOVEL,
     "z": PropType.EMBALMING_TABLE,
     "y": PropType.BROOM_AND_BUCKET,
+    "V": PropType.STALL,
+    "Z": PropType.TENT,
+    "j": PropType.EGG_SAC,
+    "n": PropType.SKULL_HEAP,
 }
 
 

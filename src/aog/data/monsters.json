@@ -711,5 +711,10 @@
     "pastimes": ["guarding"],
     "blood": [150, 18, 40],
     "desc": "The Queen who refused to be buried."
-  }
+  },
+  {"key": "orc_netter", "remains": "raised_orc", "name": "Orc Netter", "hp": 18, "attack": 6, "defense": 10, "blood": [70, 110, 40], "perception": 60, "speed": 9, "xp": 18, "behaviours": ["netter"], "spells": ["orc_net"], "cast_range": 5, "cast_chance": 100, "desc": "Throws a net that holds you while his friends close in. Alone, he has to fight."},
+  {"key": "cave_spider", "name": "Cave Spider", "hp": 14, "attack": 8, "defense": 5, "blood": [120, 160, 90], "perception": 80, "speed": 12, "xp": 14, "tags": ["beast"], "behaviours": ["weaver"], "pastimes": ["guarding", "sleeping"], "desc": "Spins webs across the way. They slow you, but never her, and they burn."},
+  {"key": "mourner", "poison_resist": 75, "name": "Mourner", "hp": 20, "attack": 0, "defense": 0, "blood": [122, 120, 150], "perception": 70, "speed": 9, "xp": 20, "tags": ["undead"], "behaviours": ["mourner"], "pastimes": ["guarding", "patrolling"], "desc": "She harms nobody. The dead around her hit harder while she weeps."},
+  {"key": "bone_collector", "poison_resist": 50, "name": "Bone Collector", "hp": 36, "attack": 14, "defense": 12, "blood": [120, 132, 112], "perception": 55, "speed": 8, "xp": 40, "tags": ["undead"], "behaviours": ["collector"], "pastimes": ["guarding", "patrolling"], "desc": "Eats bodies and grows with each one, up to three times. Break them before he gets there."},
+  {"key": "grave_twin", "poison_resist": 75, "name": "Grave Twin", "hp": 28, "attack": 12, "defense": 18, "blood": [230, 225, 200], "perception": 60, "speed": 9, "xp": 20, "tags": ["undead"], "behaviours": ["twin"], "pastimes": ["guarding", "patrolling"], "desc": "While one twin stands, the other rises again after 3 turns. Bring both down together."}
 ]

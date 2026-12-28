@@ -34,3 +34,4 @@ class FloorSpec:
     layout: str = ""
     boss: str = ""
     spell_odds: tuple[float, ...] = ()
+    look: str = ""
