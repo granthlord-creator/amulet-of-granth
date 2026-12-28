@@ -61,6 +61,7 @@ class ThemeAreaStager:
             monster.monster.pastime.kind = GUARDING
             floor_state.monsters.append(monster)
             staged.kinds[kind] += 1
+            staged.settlers += 1
             group.append(monster)
         TwinLinker.link(group)
         for point in game_map.area_ground:

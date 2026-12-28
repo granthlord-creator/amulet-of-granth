@@ -25,7 +25,6 @@ from aog.ecs.world import World
 from aog.systems.crafts.constants import WEB
 from aog.systems.webs.constants import (
     MOST_TILES,
-    NARROW,
     NEST_REACH,
     NEST_TURNS,
     WEAVER_KIND,
@@ -63,7 +62,7 @@ class WebRules:
                 for j in range(y - NEST_REACH, y + NEST_REACH + 1)
                 if self._free(world, (i, j)) and (i, j) not in taken
             ]
-            narrow = [p for p in spots if self._width(world, p) <= NARROW]
+            narrow = [p for p in spots if self._is_passage(world, p)]
             if narrow:
                 spot = min(narrow, key=lambda p: ((p[0] - x) ** 2 + (p[1] - y) ** 2, p))
                 self._lay(world, spider, spot, NEST_TURNS, [])
@@ -86,7 +85,8 @@ class WebRules:
         """Cover the spot and what is open beside it, but never more than a few tiles."""
         x, y = spot
         beside = [(x, y - 1), (x, y + 1), (x - 1, y), (x + 1, y)]
-        beside = [p for p in beside if self._free(world, p)]
+        standing = {member.position.point for member in world.party()}
+        beside = [p for p in beside if self._free(world, p) and p not in standing]
         beside.sort(key=lambda p: (self._width(world, p), p))
         tiles = (spot, *beside)[:MOST_TILES]
         self._zones.create(world, spider, WEB, tiles, turns, events, color=WEB_COLOR)
@@ -107,3 +107,11 @@ class WebRules:
         x, y = point
         walkable = world.game_map.walkable
         return int(walkable[max(0, x - 1) : x + 2, max(0, y - 1) : y + 2].sum())
+
+    @classmethod
+    def _is_passage(cls, world: World, point: Point) -> bool:
+        """Whether the point lies between two walls with a way through."""
+        x, y = point
+        across = [cls._free(world, p) for p in ((x - 1, y), (x + 1, y))]
+        along = [cls._free(world, p) for p in ((x, y - 1), (x, y + 1))]
+        return (all(across) and not any(along)) or (all(along) and not any(across))

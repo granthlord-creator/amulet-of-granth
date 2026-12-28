@@ -2,6 +2,20 @@
 
 ## After version 0.31
 
+### Themed floors
+
+- **About one floor in five now belongs to somebody.** Goblin market, slime vats, spider nest, old halls and orc war camp in the Dungeon. Plague crypt, bone crypt and royal graves in the Crypts. Each has its own walls, ground, furniture and monsters.
+- **Some other floors have one themed area.** A row of kerb stones marks its edge. A small group guards one piece of gear that is never plain.
+- **Ordinary floors change their look** every 3 to 4 floors, and the three parts of the Crypts are easier to tell apart.
+
+### New monsters
+
+- **Orc Netter:** his net roots you for 2 turns while his friends close in.
+- **Cave Spider:** webs the way between you. Webs slow you, and fire burns them away.
+- **Mourner:** never attacks, but the dead around her deal 25% more damage. She runs when you come close.
+- **Bone Collector:** eats bodies and grows with each one. Break them first.
+- **Grave Twins:** if one falls, the other calls it back after 3 turns. Bring both down together.
+
 ### Naming heroes
 
 - **Heroes can have a name.** Type one in the box at the top left when you create a hero, or leave it empty. The name shows during play, in the character window and on the end screens, and it is saved with the run.

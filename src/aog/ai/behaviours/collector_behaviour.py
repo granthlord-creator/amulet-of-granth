@@ -10,7 +10,7 @@ Purpose:
 Description:
     CollectorBehaviour is a Strategy that shares the walk to a body with the ghoul's behaviour.
     The BrainComponent counts the meals, and after the last one he only fights.
-    With the hero right beside him he leaves the bodies alone.
+    With the hero right beside him he only eats what lies within reach, instead of striking.
 """
 
 from __future__ import annotations
@@ -34,14 +34,14 @@ class CollectorBehaviour(BaseBehaviour):
     def try_act(self, world: World, monster: Entity, events: list[BaseEvent]) -> bool:
         if monster.monster.brain.meals >= MOST_MEALS:
             return False
-        if monster.position.distance_to(world.player.position) <= 1:
-            return False
         meal = BodySeeker.nearest(world, monster, COLLECT_RANGE)
         if meal is None:
             return False
         if meal.position.distance_to(monster.position) <= 1:
             self._eat(world, monster, meal, events)
             return True
+        if monster.position.distance_to(world.player.position) <= 1:
+            return False
         return BodySeeker.approach(world, monster, meal, COLLECT_RANGE, events)
 
     @staticmethod

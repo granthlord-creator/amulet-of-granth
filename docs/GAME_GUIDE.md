@@ -949,8 +949,13 @@ A monster has the same numbers on every floor. Deeper floors bring deadlier kind
 | Orc Reaver | 36 | 10 to 12 | 12 | 10 | 60 | 32 | – | – | charges |
 | Bone Knight | 32 | 9 to 11 | 30 | 8 | 50 | 42 | – | undead | rises once |
 | Ogre | 70 | 14 to 16 | 8 | 7 | 45 | 75 | – | – | slams |
+| Orc Netter | 22 | 4 to 6 | 10 | 9 | 60 | 18 | – | – | casts Net (every 6 turns within 5 tiles) |
+| Cave Spider | 17 | 5 to 7 | 5 | 12 | 80 | 14 | – | beast | webs |
+| Mourner | 24 | never attacks | 0 | 9 | 70 | 20 | – | undead | strengthens the dead |
+| Bone Collector | 43 | 10 to 12 | 12 | 8 | 55 | 40 | – | undead | eats bodies and grows |
+| Grave Twin | 34 | 9 to 11 | 18 | 9 | 60 | 20 | – | undead | returns while its twin stands |
 
-Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don't appear yet. They wait for portals and later branches. The undead from the Skeleton Archer down to the Risen Troll, and the Grave Robber, live in the Crypts, together with Skeletons and Bone Knights.
+Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don't appear yet. They wait for portals and later branches. The last five only live in the themed places of section 15. The undead from the Skeleton Archer down to the Risen Troll, and the Grave Robber, live in the Crypts, together with Skeletons and Bone Knights.
 
 ### Behaviours
 
@@ -972,6 +977,11 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don
 
 | **Toller** | Bone Priest | If it sees a body within 8 tiles, it raises its bell for one action and then rings. Every body it can see stands up. It can ring again after 5 turns. With nobody to wake, it breathes out **waves of cold** when you are 2 to 7 tiles away: a spiral turns outward from where it stood, one tile a turn and up to 6 tiles far, for 12 turns. The marked tiles are hit next turn, for 150% of its attack as frost damage and 3 turns of slowness. Stand between the arms, or step through them towards the priest. The waves end when it dies, and it can cast again after 18 turns |
 | **Feeder** | Ghoul | At 60% health or less it goes to a body within 5 tiles and eats it, which heals 40% of its full health and destroys the body |
+| **Netter** | Orc Netter | While an awake friend of another kind is within 7 tiles, it keeps its distance like a Shooter and throws nets. Alone, it comes at you |
+| **Weaver** | Cave Spider | Every 8 turns, from 2 to 7 tiles away, it spins a web of up to 3 tiles in the narrowest place between you. Then it attacks |
+| **Mourner** | Mourner | The undead within 5 tiles deal 25% more damage with everything they do. It runs when you are within 3 tiles, but it is slower than you |
+| **Collector** | Bone Collector | Goes to a body within 6 tiles and eats it, even when healthy. Next to you it only eats what lies within its reach, and that costs it its attack. Each one gives 25% more health and 2 attack for good, up to 3 times |
+| **Twin** | Grave Twin | When one falls, the other calls it back after 3 turns with half its health, every time |
 | **Phaser** | Frost Wraith | Walks through walls and furniture when the way around is longer. It never strikes from inside a wall |
 
 - **Up close:** every Shooter, Bomber, Mender and Toller loses its next action when you step next to it. If it stays, it strikes only every second action, for half its damage. If it steps away and you catch it, it loses an action again.
@@ -983,12 +993,15 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don
 - **Bombs:** they hurt monsters as well, and Defense softens them. They explode even if the bomber is dead. Two steps straight away from the middle always get you out.
 - **Shamans:** they only help goblins who have noticed you, and only while you can see the shaman. Between prayers, or alone, they keep their distance and throw Spirit Bolts.
 - **Chains:** the chain deals 2 damage and drags you up to 3 tiles towards the orc. Walls stop it.
+- **Nets:** a net deals almost no damage and roots you for 2 turns. You can still attack, cast and shoot. Dodge it, or put something in between.
+- **Webs:** a web slows you while you stand in it and for a moment after. It never stops you and never slows monsters. Fire burns the whole web: a fire spell, burning ground or a burning creature. Webs in combat last 40 turns, and spiders that wait for you already have one nearby. Old cobwebs in corners are only decoration.
+- **Grave Twins:** the tile of a fallen twin glows until it returns. Its body can't be broken, eaten or raised by a bell. Bring down the second within those 3 turns and both stay dead. Experience and loot of both come then. If you leave the floor, both stand again.
 - **Poison resistance:** some monsters lose less health to poison, whatever it comes from. The first hit of a poison spell is not affected. Hovering over a monster shows it.
 
 | Less poison damage | Monsters |
 |---|---|
-| 75% | Skeleton, Skeleton Archer, Bone Knight and its bones, Bone Priest, Crypt Guardian, Frost Wraith |
-| 50% | Ghoul, Undead Wolf, Risen Orc, Risen Troll, Deathadder, Slime, Small Slime, Bog Witch |
+| 75% | Skeleton, Skeleton Archer, Bone Knight and its bones, Bone Priest, Crypt Guardian, Frost Wraith, Mourner, Grave Twin |
+| 50% | Ghoul, Bone Collector, Undead Wolf, Risen Orc, Risen Troll, Deathadder, Slime, Small Slime, Bog Witch |
 
 - **Trolls:** burning stops the healing, and so does a weapon with fire damage, for 3 turns. Poison, bleeding and other lingering damage lower it to 1 a turn.
 - **Bone Knights:** the first time one falls, it leaves bones that glow on the ground. Any hit destroys them. Otherwise it stands up after 3 turns with half its health. It rises only once, and only its real death gives experience and loot. Leave the floor and it is standing again when you return.
@@ -998,7 +1011,7 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don
 
 This happens only in the Crypts.
 
-- **Who leaves a body:** Skeletons, Skeleton Archers, Bone Knights, Undead Wolves, orcs of every kind and trolls. Ghouls, Bone Priests, Crypt Guardians and Frost Wraiths leave none.
+- **Who leaves a body:** Skeletons, Skeleton Archers, Bone Knights, Undead Wolves, orcs of every kind and trolls. Ghouls, Bone Priests, Crypt Guardians, Frost Wraiths, Mourners, Bone Collectors and Grave Twins leave none.
 - **A body does nothing by itself.** Walk into it to break it for good. That costs a turn, and you stay where you are.
 - **When the bell rings,** the body stands up with half its health and attacks you. It rises only once, and killing it again gives no experience and no loot.
 - **Stopping the bell:** kill, stun, freeze or frighten the priest while its bell is raised, stay out of its sight, or break the bodies first.
@@ -1186,6 +1199,25 @@ Tier 3 and two-school spells are meant for later branches. Until then they stay 
 - Its gear is extra. Its potions and scrolls count towards the floor's 3, and only what goes past 3 is extra. A ranked piece is never plain.
 - Monsters that watch something can't see behind their backs, like any busy monster.
 - One room has the floor's Champion in it. Then there is no other on that floor.
+
+**Themed floors:** 3 floors of the Dungeon and 2 of the Crypts belong to somebody, with their own walls, ground, furniture and monsters. No theme fills two floors of a run, and two themed floors never follow each other. Floor 1 and boss floors stay plain.
+
+| Theme | Floors | Who lives there |
+|---|---|---|
+| The Goblin Market | 2-11 | Goblins of every kind. Nobody there wants to trade |
+| The Dripping Vats | 3-10 | Slimes, later a few Bog Witches |
+| The Spider Nest | 4-12 | Cave Spiders and Cave Bats |
+| The Old Halls | 5-14 | Skeletons, from floor 9 with Bone Knights |
+| The War Camp | 6-14 | Orcs of every kind with their Netters and dogs |
+| The Plague Crypt | Crypts 1-9 | Ghouls, Skeletons, Bone Priests, from Crypts 4 Frost Wraiths |
+| The Bone Crypt | Crypts 1-9 | Skeletons, Skeleton Archers, Bone Collectors, later Bone Knights |
+| The Royal Graves | Crypts 1-9 | Mourners, Grave Twins, Skeletons, Undead Wolves |
+
+A floor keeps its number of monsters. A theme changes who they are. Story rooms only appear there if their monsters fit.
+
+**Themed areas:** 4 other floors of the Dungeon and 2 of the Crypts have one part that belongs to a theme. It is up to 15 x 11 tiles large, a row of kerb stones shows where it begins, and it is never close to where you arrive. A group of 3 to 5 lives there and counts towards the floor's number. Between them lies one extra piece of gear that is never plain.
+
+**Looks:** the walls and the ground of ordinary floors change slowly: floors 1-4, 5-8, 9-11 and 12-14. The Crypts change with their three places.
 
 **Everyday things:** 7 to 11 small groups and 10 to 16 single things stand along the walls, as far as there is room. The Dungeon has crates, beds, campfires and tables. The Crypts have urns, shrouds, prayer chairs and embalming tables. They block your way but never close a passage. Only bookshelves and linen shelves block your sight. Bedrolls, blood and cobwebs lie flat.
 

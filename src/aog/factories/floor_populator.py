@@ -71,7 +71,8 @@ class FloorPopulator:
         scale = min(1.15, max(0.9, np.count_nonzero(game_map.walkable) / 1100))
         count = round(size * scale)
         crowd = Counter(staged.kinds)
-        goal = max(count, crowd.total() + round(count * LEAST_SHARE))
+        ordinary = round(count * LEAST_SHARE) - staged.settlers
+        goal = max(count, crowd.total() + ordinary)
         specials = [
             key for key in specials if key not in ALONE_PER_FLOOR or key not in staged.kinds
         ]
