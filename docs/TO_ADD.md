@@ -20,5 +20,5 @@ Features we agreed the game should get, but have not started.
 - **Portals.** They can bring in enemies from far deeper, who drop better gear than the floor normally gives.
 - **Sands of Time rework.** Comes right after the player feedback of December 2026. Players asked for 1 Sand to rewind 3 to 4 turns. Kemal wants a complete overhaul that fits the theme, so rewinding stays as it is until then. Not designed yet.
 - **Destroyed idols.** A new object that foreshadows the nine gods. Part of the player feedback, before the Sands rework. Its looks, places and effects are not designed yet.
-- **Gods.** Kemal will add a God system with nine gods, right after the Sands rework. Paladins will get boosted effects from their god. The rest is not designed yet.
+- **Gods.** Kemal will add a God system with nine gods, right after the Sands rework. Paladins will get boosted effects from their god. Research and a first draft of all nine are in [GOD_RESEARCH.md](GOD_RESEARCH.md), waiting for Kemal's answers.
 - **Mixed schools.** Kemal's idea: schools such as Holy, Demonic, Melee, Ranged and Subtlety that can be mixed. The Paladin's old Smite is saved for this, perhaps as Holy + Melee. (Shadowstep is no longer saved for this: it is the Rogue's level 15 choice.) The rest is not designed yet.
