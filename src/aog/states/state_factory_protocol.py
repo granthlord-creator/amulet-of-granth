@@ -21,6 +21,7 @@ from aog.content.character_choice import CharacterChoice
 from aog.content.ready_hero import ReadyHero
 from aog.states.base_game_state import BaseGameState
 from aog.timeline.timeline import Timeline
+from aog.world.exploration_memory import ExplorationMemory
 
 
 class StateFactoryProtocol(Protocol):
@@ -32,7 +33,9 @@ class StateFactoryProtocol(Protocol):
 
     def load_game(self) -> BaseGameState: ...
 
-    def playing(self, timeline: Timeline) -> BaseGameState: ...
+    def playing(
+        self, timeline: Timeline, exploration: ExplorationMemory | None = None
+    ) -> BaseGameState: ...
 
     def debug_arena(self) -> BaseGameState: ...
 

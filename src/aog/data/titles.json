@@ -1,0 +1,101 @@
+{
+  "human": {
+    "warrior": "Captain",
+    "rogue": "Cutpurse",
+    "berserker": "Madman",
+    "paladin": "Crusader",
+    "ranger": "Huntsman",
+    "monk": "Pilgrim",
+    "alchemist": "Apothecary",
+    "blood_warlock": "Oathbreaker",
+    "elementalist": "Magister"
+  },
+  "high_elf": {
+    "warrior": "Bladesinger",
+    "rogue": "Whisper",
+    "berserker": "Wild One",
+    "paladin": "Dawnguard",
+    "ranger": "Moonbow",
+    "monk": "Serene",
+    "alchemist": "Herbalist",
+    "blood_warlock": "Fallen Star",
+    "elementalist": "Stormweaver"
+  },
+  "dwarf": {
+    "warrior": "Shieldbearer",
+    "rogue": "Lockbreaker",
+    "berserker": "Slayer",
+    "paladin": "Oathkeeper",
+    "ranger": "Boltwright",
+    "monk": "Stonefist",
+    "alchemist": "Brewmaster",
+    "blood_warlock": "Bloodsmith",
+    "elementalist": "Runecaller"
+  },
+  "orc": {
+    "warrior": "Warchief",
+    "rogue": "Throatcutter",
+    "berserker": "Skullsplitter",
+    "paladin": "Redeemed",
+    "ranger": "Wolf Hunter",
+    "monk": "Calm Fist",
+    "alchemist": "Bog Brewer",
+    "blood_warlock": "Blood Shaman",
+    "elementalist": "Stormcaller"
+  },
+  "halfling": {
+    "warrior": "Giantslayer",
+    "rogue": "Burglar",
+    "berserker": "Ankle Biter",
+    "paladin": "Small Mercy",
+    "ranger": "Slinger",
+    "monk": "Barefoot",
+    "alchemist": "Pie Poisoner",
+    "blood_warlock": "Little Horror",
+    "elementalist": "Sparkler"
+  },
+  "minotaur": {
+    "warrior": "Gatekeeper",
+    "rogue": "Quiet Hoof",
+    "berserker": "Rampager",
+    "paladin": "Sacred Bull",
+    "ranger": "Pathfinder",
+    "monk": "Patient Bull",
+    "alchemist": "Cudbrewer",
+    "blood_warlock": "Red Horn",
+    "elementalist": "Thunderhoof"
+  },
+  "vampire": {
+    "warrior": "Night Lord",
+    "rogue": "Nightstalker",
+    "berserker": "Bloodmad",
+    "paladin": "Penitent",
+    "ranger": "Bat Caller",
+    "monk": "Fasting One",
+    "alchemist": "Sanguinist",
+    "blood_warlock": "Crimson Count",
+    "elementalist": "Mistwalker"
+  },
+  "ashborn": {
+    "warrior": "Cinderblade",
+    "rogue": "Smoke",
+    "berserker": "Wildfire",
+    "paladin": "Pyre Knight",
+    "ranger": "Emberbow",
+    "monk": "Quiet Flame",
+    "alchemist": "Sootmixer",
+    "blood_warlock": "Burning Vein",
+    "elementalist": "Flameheart"
+  },
+  "gargoyle": {
+    "warrior": "Bulwark",
+    "rogue": "Still One",
+    "berserker": "Rockslide",
+    "paladin": "Cathedral Guard",
+    "ranger": "Spire Watcher",
+    "monk": "Living Statue",
+    "alchemist": "Acid Drinker",
+    "blood_warlock": "Bleeding Stone",
+    "elementalist": "Stormspire"
+  }
+}

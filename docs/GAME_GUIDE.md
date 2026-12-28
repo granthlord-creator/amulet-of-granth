@@ -2,7 +2,7 @@
 
 Every rule, formula and number in the game, taken from the current code and data files.
 
-**Version:** 0.3, 27 December 2026. If balance numbers change later, this guide needs updating too.
+**Version:** 0.31, 28 December 2026. If balance numbers change later, this guide needs updating too.
 
 **Contents:** 1 Basics · 2 Controls · 3 Turns and speed · 4 Attributes · 5 Dealing damage · 6 Taking damage · 7 Stealth · 8 Status effects · 9 Spells · 10 Bows · 11 Levels and perks · 12 Races · 13 Classes and abilities · 14 Monsters · 15 Floors and loot · 16 Items · 17 Spell list · 18 Time magic · 19 Things that don't work as described
 
@@ -14,6 +14,12 @@ Every rule, formula and number in the game, taken from the current code and data
 - Death is permanent, unless you start the run as Merciful (see Difficulty).
 - Every window has an X in its top right corner. Clicking it does the same as Esc.
 
+### Name
+
+You can name your hero while creating them, with up to 14 letters. Click the box at the top left or press Tab until it lights up. The name is optional and changes nothing in the game.
+
+Every race and class together have their own title, so an orc warrior called Grumbold becomes Grumbold the Warchief. Without a name, the hero is simply The Warchief. The titles are in `src/aog/data/titles.json`.
+
 ### Difficulty
 
 You choose this next to your race and class. It is saved with the run and can't be changed later.
@@ -21,7 +27,7 @@ You choose this next to your race and class. It is saved with the run and can't 
 | Difficulty | When you die |
 |---|---|
 | **Final death** (default) | The run is over, even if you still hold Sands. |
-| **Merciful** | You may spend all the Sands you hold (at least 1) to go back that many turns. |
+| **Merciful** | You may spend all the Sands you hold (at least 1) to go back 3 turns for each. |
 
 Dying in a boss fight is final on both.
 
@@ -38,30 +44,38 @@ Auto-explore and automatic pickup ignore items you dropped yourself, until you p
 | W A S D, arrows, numpad | Move, or attack by walking into an enemy |
 | Q E Z C | Move diagonally |
 | Space | Attack the nearest enemy, or aim and shoot a bow |
+| F | Use your weapon: strike at full reach without stepping, or aim a bow |
+| X | Look around: move the cursor, Tab jumps, Enter walks there |
 | O | Explore automatically |
 | . or numpad 5 | Wait one turn |
 | T | Rest: spend 1 Sand for full health and mana |
-| G | Pick up |
+| G or , | Pick up |
 | Enter | Take the stairs, or walk to the stairs down once you have seen them |
 | 1 2 3 | Class abilities |
 | 4 to 0 | Spells and shooting |
-| R | Rewind one turn |
-| Tab or F (hold) | Peek into the future |
+| R | Rewind: 1 Sand for up to 3 turns, one per press |
+| Tab (hold) | Foresee the future |
 | I | Character and bag |
+| Shift+Q, Shift+R | Drink a potion, read a scroll or tome |
+| Shift+W, Shift+D | Wear or wield, drop |
 | M | Spellbook |
 | V | Large map |
 | Alt | Hold to name the items on the floor |
 | F1 | Help |
-| Ctrl+S | Save |
+| Ctrl+S | Save. The game also saves by itself on every floor you reach |
 | Esc | Pause and settings |
 
-These are the default keys. Esc > Settings > Change keys puts any of them somewhere else.
+These are the default keys. Esc > Settings > Change keys puts any of them somewhere else, with or without Shift.
+
+**Without the mouse:** in the bag, the arrow keys move from item to item and to the Sort button, and Enter opens a menu of what you can do. Pressing an item's letter opens the same menu. In the spellbook, a spell's letter or Enter puts it on the hotbar. While aiming, blinking or on the large map, the movement keys move a cursor (Shift: five tiles), Tab jumps to the next target and Enter confirms. Space takes the nearest enemy if you haven't moved the cursor.
 
 Click an explored spot on the minimap or the large map to walk there. Every automatic walk stops when a new enemy comes into view.
 
+A small blue diamond on the bag button means that you carry something new. The same sign marks the item in the bag, until you point at it or close the bag.
+
 The **Sort** button in the bag groups gear, potions, scrolls and tomes, and takes no time. **Shift-click** an item to drop it, with its whole stack, or drag it onto **Drop**. Point at an item in the bag and press **Delete**, or drag it onto **Destroy**, to get rid of it for good. Special and enchanted gear asks for a second click first. All of this is free, except for dropping something you wear. Point at gear on the floor to compare it with what you wear. Rest the mouse on a description to have words like Bleed or Backstab explained.
 
-The settings also hold three volumes, the animation speed, the lighting, screen shake and large text. Lighting can be Full, Steady (no flicker or flashes) or Off (the plain picture, which is also the fastest). During a run they offer **auto-pickup** for potions, scrolls, tomes, ammunition and gear. Picking up still costs its normal turn, so it waits while an enemy is in view, and it skips things you dropped yourself.
+The settings also hold three volumes, the animation speed, the pace of auto-explore and of click-to-walk (Slow, Normal, Fast or Instant), the lighting, screen shake and large text. Lighting can be Full, Steady (no flicker or flashes) or Off (the plain picture, which is also the fastest). During a run they offer **auto-pickup** for potions, scrolls, tomes, ammunition and gear. Picking up still costs its normal turn, so it waits while an enemy is in view, and it skips things you dropped yourself.
 
 ## 3. Turns and speed
 
@@ -450,7 +464,6 @@ At levels 5, 10, 15 and 20 every class also picks one of two talents, listed und
 | Night Hunger | Steal another 3% of damage as health | Vampire |
 | Infernal Core | Magic and elemental gear deal 20% more, fire immunity | Ashborn |
 | Granite Body | +9 defense | Gargoyle |
-| Temporal Echo | +1 Sand, peek one more turn | Chronari |
 | Shield Master | Block 15% more often with a shield | Warrior, Paladin |
 | Assassin | Backstabs deal 4x instead of 3x | Rogue |
 | Unstoppable | Fury grows 50% faster | Berserker |
@@ -571,17 +584,6 @@ Living stone. Slow, hard, and nearly unbreakable. **Attributes:** +1 Vit, -1 Spd
 - Still as stone: wait a turn to take 30% less damage until you act
 - *Drawback:* -1 Speed and 20% less health
 - *Drawback:* Frost cracks stone: 30% more frost damage
-
-### Chronari
-
-Born outside of time. Rewinds more, lives less. **Attributes:** -2 Str, +2 Int, +1 Dex.
-
-- +2 Sands of Time
-- Peeks one turn further
-- Every 4th rewind is free
-- Hasted for 3 turns after every rewind
-- *Drawback:* 20% less health and -2 Strength
-- *Drawback:* Unmoored: Sands refill one short on each new floor
 
 ## 13. Classes and abilities
 
@@ -935,8 +937,13 @@ A monster has the same numbers on every floor. Deeper floors bring deadlier kind
 | Orc Reaver | 36 | 10 to 12 | 12 | 10 | 60 | 32 | – | – | charges |
 | Bone Knight | 32 | 9 to 11 | 30 | 8 | 50 | 42 | – | undead | rises once |
 | Ogre | 70 | 14 to 16 | 8 | 7 | 45 | 75 | – | – | slams |
+| Orc Netter | 22 | 4 to 6 | 10 | 9 | 60 | 18 | – | – | casts Net (every 6 turns within 5 tiles) |
+| Cave Spider | 17 | 5 to 7 | 5 | 12 | 80 | 14 | – | beast | webs |
+| Mourner | 24 | never attacks | 0 | 9 | 70 | 20 | – | undead | strengthens the dead |
+| Bone Collector | 43 | 10 to 12 | 12 | 8 | 55 | 40 | – | undead | eats bodies and grows |
+| Grave Twin | 34 | 9 to 11 | 18 | 9 | 60 | 20 | – | undead | returns while its twin stands |
 
-Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don't appear yet. They wait for portals and later branches. The undead from the Skeleton Archer down to the Risen Troll, and the Grave Robber, live in the Crypts, together with Skeletons and Bone Knights.
+Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don't appear yet. They wait for portals and later branches. The last five only live in the themed places of section 15. The undead from the Skeleton Archer down to the Risen Troll, and the Grave Robber, live in the Crypts, together with Skeletons and Bone Knights.
 
 ### Behaviours
 
@@ -958,6 +965,11 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don
 
 | **Toller** | Bone Priest | If it sees a body within 8 tiles, it raises its bell for one action and then rings. Every body it can see stands up. It can ring again after 5 turns. With nobody to wake, it breathes out **waves of cold** when you are 2 to 7 tiles away: a spiral turns outward from where it stood, one tile a turn and up to 6 tiles far, for 12 turns. The marked tiles are hit next turn, for 150% of its attack as frost damage and 3 turns of slowness. Stand between the arms, or step through them towards the priest. The waves end when it dies, and it can cast again after 18 turns |
 | **Feeder** | Ghoul | At 60% health or less it goes to a body within 5 tiles and eats it, which heals 40% of its full health and destroys the body |
+| **Netter** | Orc Netter | While an awake friend of another kind is within 7 tiles, it keeps its distance like a Shooter and throws nets. Alone, it comes at you |
+| **Weaver** | Cave Spider | Every 8 turns, from 2 to 7 tiles away, it spins a web of up to 3 tiles in the narrowest place between you. Then it attacks |
+| **Mourner** | Mourner | The undead within 5 tiles deal 25% more damage with everything they do. It runs when you are within 3 tiles, but it is slower than you |
+| **Collector** | Bone Collector | Goes to a body within 6 tiles and eats it, even when healthy. Next to you it only eats what lies within its reach, and that costs it its attack. Each one gives 25% more health and 2 attack for good, up to 3 times |
+| **Twin** | Grave Twin | When one falls, the other calls it back after 3 turns with half its health, every time |
 | **Phaser** | Frost Wraith | Walks through walls and furniture when the way around is longer. It never strikes from inside a wall |
 
 - **Up close:** every Shooter, Bomber, Mender and Toller loses its next action when you step next to it. If it stays, it strikes only every second action, for half its damage. If it steps away and you catch it, it loses an action again.
@@ -969,12 +981,15 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don
 - **Bombs:** they hurt monsters as well, and Defense softens them. They explode even if the bomber is dead. Two steps straight away from the middle always get you out.
 - **Shamans:** they only help goblins who have noticed you, and only while you can see the shaman. Between prayers, or alone, they keep their distance and throw Spirit Bolts.
 - **Chains:** the chain deals 2 damage and drags you up to 3 tiles towards the orc. Walls stop it.
+- **Nets:** a net deals almost no damage and roots you for 2 turns. You can still attack, cast and shoot. Dodge it, or put something in between.
+- **Webs:** a web slows you while you stand in it and for a moment after. It never stops you and never slows monsters. Fire burns the whole web: a fire spell, burning ground or a burning creature. Webs in combat last 40 turns, and spiders that wait for you already have one nearby. Old cobwebs in corners are only decoration.
+- **Grave Twins:** the tile of a fallen twin glows until it returns. Its body can't be broken, eaten or raised by a bell. Bring down the second within those 3 turns and both stay dead. Experience and loot of both come then. If you leave the floor, both stand again.
 - **Poison resistance:** some monsters lose less health to poison, whatever it comes from. The first hit of a poison spell is not affected. Hovering over a monster shows it.
 
 | Less poison damage | Monsters |
 |---|---|
-| 75% | Skeleton, Skeleton Archer, Bone Knight and its bones, Bone Priest, Crypt Guardian, Frost Wraith |
-| 50% | Ghoul, Undead Wolf, Risen Orc, Risen Troll, Deathadder, Slime, Small Slime, Bog Witch |
+| 75% | Skeleton, Skeleton Archer, Bone Knight and its bones, Bone Priest, Crypt Guardian, Frost Wraith, Mourner, Grave Twin |
+| 50% | Ghoul, Bone Collector, Undead Wolf, Risen Orc, Risen Troll, Deathadder, Slime, Small Slime, Bog Witch |
 
 - **Trolls:** burning stops the healing, and so does a weapon with fire damage, for 3 turns. Poison, bleeding and other lingering damage lower it to 1 a turn.
 - **Bone Knights:** the first time one falls, it leaves bones that glow on the ground. Any hit destroys them. Otherwise it stands up after 3 turns with half its health. It rises only once, and only its real death gives experience and loot. Leave the floor and it is standing again when you return.
@@ -984,7 +999,7 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don
 
 This happens only in the Crypts.
 
-- **Who leaves a body:** Skeletons, Skeleton Archers, Bone Knights, Undead Wolves, orcs of every kind and trolls. Ghouls, Bone Priests, Crypt Guardians and Frost Wraiths leave none.
+- **Who leaves a body:** Skeletons, Skeleton Archers, Bone Knights, Undead Wolves, orcs of every kind and trolls. Ghouls, Bone Priests, Crypt Guardians, Frost Wraiths, Mourners, Bone Collectors and Grave Twins leave none.
 - **A body does nothing by itself.** Walk into it to break it for good. That costs a turn, and you stay where you are.
 - **When the bell rings,** the body stands up with half its health and attacks you. It rises only once, and killing it again gives no experience and no loot.
 - **Stopping the bell:** kill, stun, freeze or frighten the priest while its bell is raised, stay out of its sight, or break the bodies first.
@@ -1042,7 +1057,7 @@ He waits on floor 15, in one big hall with six burning braziers.
 
 - **Braziers:** walk into one to kick it over. The coals spill in a half circle on the far side and stay for 4 turns. Each brazier works once.
 - **Coals** burn everyone in them for 3 more turns: Grumhold for 4 a turn, you for 3, less with fire resistance. They also stop his healing for 12 turns.
-- **Boss rules:** no rewinding, no peeking and no resting once he has noticed you, and you can't rewind to before the fight afterwards. If you leave the floor he heals fully and the braziers burn again.
+- **Boss rules:** once he has noticed you, you can rewind with one Sand per fight, but not foresee or rest. You can't rewind to before the fight, and you can't take it back afterwards. If you leave the floor he heals fully and the braziers burn again.
 - Stuns, freezes, slows and fear last half as long on him.
 - The stairs behind him stay sealed until he is dead. They lead to the Crypts.
 - His perk is not in the game yet.
@@ -1097,6 +1112,7 @@ Every monster is busy with something until it notices you. A pack or party share
 - The shares are for monsters that can do everything. Beasts and The Hunter never argue, and undead only patrol or stand guard. Trolls only sleep or stand guard. Vault guards don't wander off.
 - **Loud noises:** melee hits by you or a monster, and damaging spells. They wake every sleeper within 5 tiles, walls or not, and it attacks at once. A bark wakes everything within 8 tiles.
 - **Quiet:** backstabs, and anything shot from a bow or crossbow. Explosive ammunition is still loud.
+- **A death in sight:** any awake monster that sees another one die within 5 tiles comes for you. Backstab kills don't alert anyone, and neither does a kill while you are hidden.
 - Burning, poison and bleeding also end a sleep, but the monster doesn't know where you are.
 - A monster that loses track of you stands guard from then on.
 
@@ -1159,7 +1175,6 @@ The last five never appear on floors 1 to 4.
 
 Tier 3 and two-school spells are meant for later branches. Until then they stay just above never.
 
-- **Fixed find:** Chronomancer's Hourglass on floor 8.
 - **Gear chance:** weapons, shields and armour follow the material table in section 16. Of the rest, 70% are rings, amulets, capes and belts. Ammunition is weighted by rarity x (1 + the item's first floor). A plain piece below the floor's most common material is rolled again once.
 
 **Level styles:** more than half of all floors are mosaics of several regions: caves, chambers, pillar halls, ruins, cells, rings and small maze courts. The rest use a classic layout with 2 to 4 patches of other terrain. Extra links are dug only where a wall hides a long way round: up to 12 straight ones that save more than 20 steps, and up to 2 bent ones that save more than 34. Most floors have a second way to the stairs.
@@ -1171,6 +1186,25 @@ Tier 3 and two-school spells are meant for later branches. Until then they stay 
 - Its gear is extra. Its potions and scrolls count towards the floor's 3, and only what goes past 3 is extra. A ranked piece is never plain.
 - Monsters that watch something can't see behind their backs, like any busy monster.
 - One room has the floor's Champion in it. Then there is no other on that floor.
+
+**Themed floors:** 3 floors of the Dungeon and 2 of the Crypts belong to somebody, with their own walls, ground, furniture and monsters. No theme fills two floors of a run, and two themed floors never follow each other. Floor 1 and boss floors stay plain.
+
+| Theme | Floors | Who lives there |
+|---|---|---|
+| The Goblin Market | 2-11 | Goblins of every kind. Nobody there wants to trade |
+| The Dripping Vats | 3-10 | Slimes, later a few Bog Witches |
+| The Spider Nest | 4-12 | Cave Spiders and Cave Bats |
+| The Old Halls | 5-14 | Skeletons, from floor 9 with Bone Knights |
+| The War Camp | 6-14 | Orcs of every kind with their Netters and dogs |
+| The Plague Crypt | Crypts 1-9 | Ghouls, Skeletons, Bone Priests, from Crypts 4 Frost Wraiths |
+| The Bone Crypt | Crypts 1-9 | Skeletons, Skeleton Archers, Bone Collectors, later Bone Knights |
+| The Royal Graves | Crypts 1-9 | Mourners, Grave Twins, Skeletons, Undead Wolves |
+
+A floor keeps its number of monsters. A theme changes who they are. Story rooms only appear there if their monsters fit.
+
+**Themed areas:** 4 other floors of the Dungeon and 2 of the Crypts have one part that belongs to a theme. It is up to 15 x 11 tiles large, a row of kerb stones shows where it begins, and it is never close to where you arrive. A group of 3 to 5 lives there and counts towards the floor's number. Between them lies one extra piece of gear that is never plain.
+
+**Looks:** the walls and the ground of ordinary floors change slowly: floors 1-4, 5-8, 9-11 and 12-14. The Crypts change with their three places.
 
 **Everyday things:** 7 to 11 small groups and 10 to 16 single things stand along the walls, as far as there is room. The Dungeon has crates, beds, campfires and tables. The Crypts have urns, shrouds, prayer chairs and embalming tables. They block your way but never close a passage. Only bookshelves and linen shelves block your sight. Bedrolls, blood and cobwebs lie flat.
 
@@ -1291,7 +1325,7 @@ Every weapon does something of its own, even a Rusty one. Enchanted to +3 it doe
 - If a trait changes the same habit, the better number counts. They never add up.
 - The free sword hit comes once per turn at most, and the Greatsword stops one enemy per turn. It does nothing when you are the one who steps closer.
 - Trolls, Ogres and bosses can't be pushed. They are slowed instead.
-- With a Spear, walking straight at an enemy two tiles away strikes instead of stepping.
+- With a Spear, walking straight at an enemy two tiles away strikes instead of stepping. The weapon key (F) and Space do the same.
 - A Rogue's backstab with a dagger deals x3.5 instead of x3.
 - A Ranger's penalty for close shots doesn't count with a Light Crossbow.
 - "Magic" means spells and the abilities that grow with Intelligence, such as Bomb, Elemental Bolt and Blood Curse. "Cost" means mana, or health for a Blood Warlock.
@@ -1394,7 +1428,7 @@ The sizes are those of rings and belts, in the table further down. A Legendary w
 | Trait | Found on | Good | Price |
 |---|---|---|---|
 | Boastful | Melee weapon | +25% damage | Each kill is heard across half the floor |
-| Jealous | Melee weapon, bow, crossbow | +40% damage | Only while nothing else you wear is Awakened |
+| Jealous | Melee weapon, bow, crossbow | +40% damage | Only while nothing else you wear is Awakened. The tooltip names the item that switches it off |
 | Impatient | Melee weapon | Swings 20% faster | Waiting a turn halves your next hit |
 | Fussy | Staff, wand, orb | Spells of one random school, fixed for the item, are 25% stronger | All other spells are 25% weaker |
 | Clingy | Shield | Blocks 20% more often | You can't step away from an enemy next to you |
@@ -1464,7 +1498,7 @@ They are never plain and have no fixed names. Each one rolls a rank, and its tie
 - **Opposed rings:** 1 in 3 Magic rings has twice the resistance to one element and a weakness of half that size to its opposite. Embers (fire) stands against Winter (frost), and Vipers (venom) against Storms (lightning).
 - **Flawed Legendaries:** 1 in 3 Legendary items of any kind has one more good stat, and one bad one: a weakness or a lower attribute.
 
-Wearing the same trait twice does nothing extra. The old named pieces no longer drop and return later as uniques. The Chronomancer's Hourglass on floor 8 (+2 Int, +2 Sand) is the first of them.
+Wearing the same trait twice does nothing extra. The old named pieces no longer drop and return later as uniques.
 
 ### Bows and crossbows (wood, shot damage)
 
@@ -1643,11 +1677,11 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 
 ## 18. Time magic
 
-- You start with 3 Sands of Time. Rewinding one turn costs one.
+- You start with 3 Sands of Time. One Sand takes back up to 3 turns, one per press. Your next action ends the rewind, and turns you didn't use are lost.
 - Resting also costs one Sand. If you rewind past a rest, that Sand comes back.
-- Sands refill the first time you reach each floor.
-- Peeking is free and shows one turn ahead per Sand you hold, assuming you wait.
-- The Chronari hold 2 more, peek one turn further and get every 4th rewind free, but refill one short.
+- Each new floor gives 2 Sands, up to your maximum, and only once.
+- A boss fight allows one Sand of rewinding. You can't go back to before the fight, or into it once it is over.
+- Foresee is free and shows 3 turns ahead, assuming you wait.
 - The game remembers the last 100 turns for rewinding.
 - Rewinding also restores the dice, so repeating the same action gives the same result, unless your Echo changes the fight.
 
@@ -1663,7 +1697,7 @@ After you rewind, your next action releases an Echo: a pale blue copy of you tha
 - **Body:** half your maximum health, defense, dodge, block and stealth. Its speed is the same as yours.
 - **Enemies:** they can notice it and attack it. They go for whichever of you is nearer, or pick at random when you are equally near. It doesn't block tiles.
 - **Kills** by your Echo give you the XP and loot. If it is cut down, you lose nothing.
-- It can't follow you up or down stairs. Peeking includes it.
+- It can't follow you up or down stairs. Foresee includes it.
 
 ## 19. Things that don't work as described
 

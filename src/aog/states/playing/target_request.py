@@ -22,6 +22,7 @@ from aog.core.types import Point
 SPELL_TARGET = "spell"
 FIRE_TARGET = "fire"
 ABILITY_TARGET = "ability"
+STRIKE_TARGET = "strike"
 
 
 @dataclass(frozen=True, slots=True)

@@ -29,6 +29,8 @@ ACTIONS: tuple[tuple[tuple[str, ...], str], ...] = (
         "Move diagonally",
     ),
     (("attack",), "Attack the nearest enemy, or aim your bow"),
+    (("weapon",), "Strike as far as your weapon reaches"),
+    (("look",), "Look around with the movement keys"),
     (("explore",), "Explore automatically"),
     (("wait",), "Wait one turn"),
     (("rest",), "Rest: 1 Sand for full health and mana"),
@@ -36,20 +38,20 @@ ACTIONS: tuple[tuple[tuple[str, ...], str], ...] = (
     (("stairs",), "Take the stairs, or walk to the stairs down"),
     (("slot_1", "slot_2", "slot_3"), "Abilities of your class"),
     (("Shift", "slot_1", "...", "slot_8"), "Spells (Settings can swap the rows)"),
-    (("rewind",), "Rewind one turn (hold for more)"),
-    (("peek",), "Hold to peek into the future"),
+    (("rewind",), "Rewind: 1 Sand for up to 3 turns"),
+    (("peek",), "Hold to foresee the future"),
     (("bag",), "Character and bag"),
+    (("drink", "read"), "Drink a potion, read a scroll or tome"),
+    (("wear", "drop"), "Wear or wield, drop"),
     (("spellbook",), "Spellbook"),
     (("map",), "Large map"),
-    (("help",), "This help"),
-    (("Ctrl", "S"), "Save now"),
     (("labels",), "Hold to name the items on the floor"),
-    (("Esc",), "Pause, settings, save and leave"),
+    (("Esc",), "Pause, settings and saving"),
 )
 RULES = (
-    ("sand", TIME, "A rewind or a rest costs 1 Sand. Waiting heals to half. New floors refill."),
-    ("eye", TIME, "Peeking is free. It shows what waiting brings, one turn per Sand you hold."),
-    ("star", SAND, "Aiming: click a target, or Space for the nearest. Right-click or Esc cancels."),
+    ("sand", TIME, "1 Sand rewinds up to 3 turns or buys a rest. Each new floor gives 2."),
+    ("eye", TIME, "Foresee is free. It shows what waiting brings, 3 turns ahead."),
+    ("star", SAND, "Aiming: click or use the movement keys. Tab: next, Space: shoot, Esc: cancel."),
     ("book", SAND, "Read tomes to learn spells. Every level lets you raise one stat."),
     ("boot", SAND, "Mouse: click the floor or map to walk. Rest it on things to learn more."),
     ("cloak", SAND, "Closed eye: not noticed yet; orange is suspicious. Red tiles: a shot comes."),
@@ -57,7 +59,8 @@ RULES = (
 )
 COLUMN_X = (WINDOW.x + 50, WINDOW.x + 580)
 TOP = WINDOW.y + 86
-ROW = 29
+ROW = 27
+RULE_ROW = 27
 LABEL_X = 130
 
 
@@ -78,11 +81,11 @@ class HelpOverlay:
             for key in keys:
                 key_x += self._theme.keys.draw(screen, key, (key_x, y)) + 4
             text.draw(screen, label, (max(x + LABEL_X, key_x + 8), y + 5), BODY)
-        y = TOP + half * ROW + 16
+        y = TOP + half * ROW + 10
         self._theme.frames.divider(screen, WINDOW.x + 50, y, WINDOW.w - 100)
         text.draw(screen, "Good to know", (COLUMN_X[0], y + 18), BRASS_LIGHT)
         for i, (icon, color, rule) in enumerate(RULES):
-            row_y = y + 46 + i * 28
+            row_y = y + 46 + i * RULE_ROW
             self._theme.icons.draw(screen, icon, color, (COLUMN_X[0], row_y - 4))
             text.draw(screen, rule, (COLUMN_X[0] + 34, row_y), BODY)
         text.draw(

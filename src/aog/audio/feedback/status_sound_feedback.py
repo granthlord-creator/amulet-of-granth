@@ -16,6 +16,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.audio.feedback.champion_sound_feedback import TOOK_BACK
 from aog.audio.feedback.sound_context import SoundContext
 from aog.audio.sound_cue import SoundCue
 from aog.core.event_bus import EventBus
@@ -35,7 +36,7 @@ TICK_CUES = {
     "blood_curse": SoundCue.BLEED_TICK,
 }
 HARMFUL = frozenset({"poison", "bleed", "fizzle", "weakened"})
-HARMFUL |= {"sand_stolen", "took_back", "risen", "bell_raised"}
+HARMFUL |= {"sand_stolen", "risen", "bell_raised"}
 
 
 class StatusSoundFeedback:
@@ -57,6 +58,8 @@ class StatusSoundFeedback:
             self._c.play_at(cue, event.eid)
 
     def on_status(self, event: StatusAppliedEvent) -> None:
+        if event.status == TOOK_BACK:
+            return
         cue = SoundCue.STATUS_BAD if event.status in HARMFUL else SoundCue.STATUS_BUFF
         self._c.play_at(cue, event.eid)
 

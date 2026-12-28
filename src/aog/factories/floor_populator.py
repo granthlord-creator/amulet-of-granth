@@ -30,6 +30,7 @@ from aog.factories.loot_factory import LootFactory
 from aog.factories.loot_spot_chooser import LootSpotChooser
 from aog.factories.monster_factory import MonsterFactory
 from aog.factories.scene_director import StagedCast
+from aog.factories.twin_linker import TwinLinker
 
 LOOT_PER_FLOOR = 2
 VAULT_LOOT_CHANCE = 0.6
@@ -70,7 +71,8 @@ class FloorPopulator:
         scale = min(1.15, max(0.9, np.count_nonzero(game_map.walkable) / 1100))
         count = round(size * scale)
         crowd = Counter(staged.kinds)
-        goal = max(count, crowd.total() + round(count * LEAST_SHARE))
+        ordinary = round(count * LEAST_SHARE) - staged.settlers
+        goal = max(count, crowd.total() + ordinary)
         specials = [
             key for key in specials if key not in ALONE_PER_FLOOR or key not in staged.kinds
         ]
@@ -153,6 +155,7 @@ class FloorPopulator:
                 eid = len(floor_state.monsters) + 1
                 group.append(self._monsters.create(member, free, eid))
                 floor_state.monsters.append(group[-1])
+        TwinLinker.link(group)
         return group
 
     @staticmethod

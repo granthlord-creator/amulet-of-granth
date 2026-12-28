@@ -10,7 +10,7 @@ Purpose:
 Description:
     Worlds are open fields, so walls never get in the way.
     Enemies get plenty of health, so they survive what is being measured.
-    Rewinding is tested on a real timeline, because the Chronari depend on it.
+    Every power is checked against a race that lacks it.
 """
 
 from __future__ import annotations
@@ -58,15 +58,6 @@ def test_a_gargoyle_turns_to_stone_until_it_acts(kit):
     assert "stone_stance" in world.player.status.buffs
     kit.perform(world, "move", 1, 0)
     assert "stone_stance" not in world.player.status.buffs
-
-
-def test_a_chronari_leaves_a_rewind_hasted(kit):
-    for race in ("chronari", "human"):
-        timeline = kit.timeline(5, "warrior", race)
-        for _ in range(4):
-            kit.step(timeline, "wait")
-        assert timeline.rewind(2)
-        assert ("haste" in timeline.world.player.status.buffs) == (race == "chronari")
 
 
 def test_burning_blood_sets_attackers_on_fire(kit):

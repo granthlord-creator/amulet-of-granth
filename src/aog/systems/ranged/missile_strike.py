@@ -73,11 +73,20 @@ class MissileStrike:
         BlowTraits.vanish(player, target, stats, unseen)
         return damage
 
+    def is_silent(self, player: Entity, target: Entity) -> bool:
+        """Whether a hit now would be a backstab, which nobody around notices."""
+        return self._combat.outgoing.is_backstab(player, target, self._stats.derive(player))
+
     def finish(
-        self, world: World, player: Entity, target: Entity, events: list[BaseEvent]
+        self,
+        world: World,
+        player: Entity,
+        target: Entity,
+        events: list[BaseEvent],
+        silent: bool = False,
     ) -> None:
         if target.health.hp > 0 or not target.alive:
             return
-        self._death.kill(world, target, events)
+        self._death.kill(world, target, events, silent)
         if not target.alive:
             self._combat.feed_rampage(player)

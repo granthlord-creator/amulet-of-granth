@@ -381,7 +381,7 @@ A trait is one special effect on an Awakened item. It changes **what you do**, w
 
 - **They work together.** Regretful, Twin's and Paradox make one build around planned rewinds. Miserly is the opposite build: never rewind.
 - **You can't cheat with them.** Rewinding also undoes putting an item on, so it must already be worn.
-- **Boss fights** have no rewinding for now. There only Miserly helps, and Prophetic if peeking stays allowed.
+- **Boss fights** allow one Sand of rewinding and no peeking, since the [Sands rework](SANDS_DESIGN.md).
 - **Build them last.** Kemal will rebuild the time mechanic first.
 
 ### Spare gear

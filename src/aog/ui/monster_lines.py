@@ -61,6 +61,7 @@ EFFECTS: dict[str, str] = {
 WARNINGS: dict[str, str] = {
     "hasted": "Hasted",
     "drummed": "Faster from the drums",
+    "mourned": "Deals 25% more damage while a Mourner weeps",
     SPIRIT_WARD: f"Takes {SPIRIT_WARD_PCT}% less damage from direct hits",
     SETTLED: "Can't be frozen or rooted",
     "stone_proof": "Can't be turned to stone",

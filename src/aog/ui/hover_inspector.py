@@ -25,6 +25,7 @@ from aog.rendering.constants import TILE
 from aog.systems.game_rules import GameRules
 from aog.ui.facts.tome_lines import TomeLines
 from aog.ui.inventory.gear_comparison import GearComparison
+from aog.ui.inventory.jealousy_lines import JealousyLines
 from aog.ui.item_describer import ItemDescriber
 from aog.ui.monster_lines import MonsterLines
 from aog.ui.theme.constants import BODY as WHITE
@@ -72,6 +73,7 @@ class HoverInspector:
         elif (tx, ty) in world.floor_items:
             key = world.floor_items[(tx, ty)]
             lines = TomeLines.add(world, rules, key, self._describer.lines(world, key))
+            lines += JealousyLines.of(world, rules, key)
             lines += GearComparison.floor_lines(world, rules, key)
             self._tooltip.draw(screen, lines, anchor)
         elif body is not None:

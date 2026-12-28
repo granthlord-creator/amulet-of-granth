@@ -18,7 +18,7 @@ from __future__ import annotations
 import pygame
 
 from aog.rendering.constants import DEEP_WALL, TILE
-from aog.rendering.map_surface_builder import MapSurfaceBuilder
+from aog.rendering.map_surface_builder import WALL_LOOKS, MapSurfaceBuilder
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 from aog.world.tile_type import TileType
 
@@ -36,7 +36,7 @@ def test_walls_know_their_open_sides(kit):
     game_map.tiles[5:8, 5:8] = TileType.FLOOR
     surface = MapSurfaceBuilder(atlas).build(game_map)
     painter = atlas.tiles
-    assert cut(surface, 6, 4) == cut(painter.wall_face(0, 0), 0, 0)
+    assert cut(surface, 6, 4) == cut(painter.wall_face(0, 10 % WALL_LOOKS), 0, 0)
     assert cut(surface, 6, 8) == cut(painter.wall_top(0, "n"), 0, 0)
     assert cut(surface, 4, 6) == cut(painter.wall_top(0, "e"), 0, 0)
     assert cut(surface, 8, 6) == cut(painter.wall_top(0, "w"), 0, 0)

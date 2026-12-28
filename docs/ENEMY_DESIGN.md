@@ -242,3 +242,42 @@ So floor 14 is now about half as dangerous as before, mostly because packs, arch
 - Heroes and gear need the same room. See section 6 of [BRANCH_DESIGN.md](BRANCH_DESIGN.md).
 
 **Open:** goblins are decided for every floor of the Dungeon. "Weak monsters in groups" would keep them there, but never alone on the deep floors. Kemal confirms this when the Dungeon's turn comes.
+
+## 9. Themed floors and five new enemies
+
+**In the game** since 2026-12-28. Decided by Kemal, except the numbers and floor ranges, which are *first drafts* to test in play.
+
+### How often
+
+- **Fully themed floors:** about 1 in 5. That is 3 in the Dungeon and 2 in the Crypts, never the same theme twice in a run, never on floor 1 and never two in a row.
+- **Themed areas:** about 1 in 3 of the other floors has one, with a clear border, 3 to 5 fitting monsters and one extra piece of gear that is never plain. The monsters count towards the floor's total.
+- **Never on boss floors.**
+- **Normal floors** change their look every 3 to 4 floors. The Crypts keep their rhythm of 3, with clearer differences.
+- **Look:** pattern and material change, not brightness. Walls carry most of the identity, with one accent per theme. No red or orange on floors.
+
+### Themes
+
+| Branch | Theme | Floors | Who lives there |
+|---|---|---|---|
+| **Dungeon** | Goblin market | 2-11 | Goblins of every kind. Hostile, with stalls and crates. No trading |
+| | Slime floor | 3-10 | Slimes. The ground does not slow you, because that belongs to the Giant Slug |
+| | Spider nest | 4-12 | **Cave Spiders**, Cave Bats |
+| | Old halls | 5-14 | Skeletons, later Bone Knights |
+| | Orc war camp | 6-14 | **Orc Netters** and other orcs |
+| **Crypts** | Plague crypt | 1-9 | Ghouls and other existing undead |
+| | Bone crypt | 1-9 | **Bone Collectors**, Skeletons, Skeleton Archers |
+| | Royal graves | 1-9 | **Mourners**, **Grave Twins**. An underground graveyard of earth, headstones and open graves, unlike the Royal Tombs |
+
+### New enemies
+
+They appear only in their themed floors and areas, not on normal floors.
+
+| Enemy | Health | Attack | Defense | Speed | XP | What it does |
+|---|---|---|---|---|---|---|
+| **Orc Netter** | 22 | 5 | 10 | 9 | 18 | Throws a net up to 5 tiles that roots you for 2 turns, then needs 6 turns. Keeps his distance while friends are near, fights when alone and never shares a group with a Chainman |
+| **Cave Spider** | 17 | 6 | 5 | 12 | 14 | Webs corridors. Webs slow you and burn away. No poison |
+| **Mourner** | 24 | none | 0 | 9 | 20 | The undead within 5 tiles deal 25% more damage. She never attacks and flees when you come close |
+| **Bone Collector** | 43 | 11 | 12 | 8 | 40 | Eats bodies even when healthy. Each one gives 25% more health and 2 attack for good, up to 3 times |
+| **Grave Twins** | 34 each | 10 | 18 | 9 | 20 each | If one falls, the other revives it after 3 turns with half its health, every time. Bring down both to end it. The fallen body can't be broken |
+
+Real webs must look clearly different from today's harmless cobwebs, and spider floors have no cobwebs.

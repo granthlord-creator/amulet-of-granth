@@ -39,6 +39,8 @@ class BaseAbility(ABC):
     magic: bool = False
     glyph: str = ""
     icon_color: Color = DEFAULT_ICON_COLOR
+    # Every ability that can take this button, and the gear that brings it there.
+    forms: tuple[tuple[str, str], ...] = ()
 
     def variant(self, player: Entity) -> str:
         """The key of the ability that takes this one's button with the gear in hand."""

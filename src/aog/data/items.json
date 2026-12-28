@@ -126,17 +126,6 @@
     "min_floor": 3
   },
   {
-    "key": "chrono_hourglass",
-    "name": "Chronomancer's Hourglass",
-    "kind": "amulet",
-    "style": "hourglass",
-    "color": [240, 200, 90],
-    "sand": 2,
-    "stats": {"int": 2},
-    "min_floor": 8,
-    "unique": true
-  },
-  {
     "key": "vampire_amulet",
     "unique": true,
     "name": "Amulet of Vampirism",

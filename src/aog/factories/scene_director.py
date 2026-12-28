@@ -42,6 +42,7 @@ LONGEST_ROUND = 40
 class StagedCast:
     kinds: Counter[str] = field(default_factory=Counter)
     consumables: int = 0
+    settlers: int = 0
     leader: Entity | None = None
 
 

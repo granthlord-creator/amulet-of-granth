@@ -37,7 +37,7 @@ class ContextPrompt:
     @staticmethod
     def prompt(hud: HudState) -> tuple[str, str] | None:
         world = hud.world
-        if not world.player.alive or world.won or hud.blinking or hud.aiming:
+        if not world.player.alive or world.won or hud.blinking or hud.aiming or hud.looking:
             return None
         here = world.player.position.point
         if here in world.floor_items:

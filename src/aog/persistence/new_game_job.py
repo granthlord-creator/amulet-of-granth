@@ -10,7 +10,7 @@ Purpose:
 Description:
     NewGameJob implements BaseJob around the TimelineSerializer's new_timeline method.
     The seed fully determines the world, so thread timing cannot change the result.
-    It returns a Timeline that the main thread adopts as the live game.
+    It returns a LoadedRun with an empty map that the main thread adopts as the live game.
 """
 
 from __future__ import annotations
@@ -18,11 +18,11 @@ from __future__ import annotations
 from aog.concurrency.base_job import BaseJob
 from aog.concurrency.cancellation_token import CancellationToken
 from aog.content.character_choice import CharacterChoice
+from aog.persistence.loaded_run import LoadedRun
 from aog.persistence.timeline_serializer import TimelineSerializer
-from aog.timeline.timeline import Timeline
 
 
-class NewGameJob(BaseJob[Timeline]):
+class NewGameJob(BaseJob[LoadedRun]):
     def __init__(self, serializer: TimelineSerializer, seed: int, choice: CharacterChoice) -> None:
         self._serializer = serializer
         self._seed = seed
@@ -32,5 +32,5 @@ class NewGameJob(BaseJob[Timeline]):
     def key(self) -> str:
         return f"new-game-{self._seed}"
 
-    def run(self, token: CancellationToken) -> Timeline:
-        return self._serializer.new_timeline(self._seed, self._choice)
+    def run(self, token: CancellationToken) -> LoadedRun:
+        return LoadedRun(self._serializer.new_timeline(self._seed, self._choice))

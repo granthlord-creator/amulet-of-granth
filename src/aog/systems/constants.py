@@ -30,6 +30,7 @@ MIN_SPEED = 3
 SIGHT_RADIUS = 9
 DISTRACTED_PCT = 50
 FIGHT_NOISE_RANGE = 5
+WITNESS_RANGE = 5
 PATROL_PACE = 2
 PATROL_REST = 2
 PATROL_PATIENCE = 3
@@ -190,6 +191,7 @@ MONSTER_BUFFS: dict[str, BuffSpec] = {
     "hasted": BuffSpec("Hasted", 6),
     "rooted": BuffSpec("Rooted", 3),
     "drummed": BuffSpec("Driven by drums", 2),
+    "mourned": BuffSpec("Driven by grief", 2),
     "scorched": BuffSpec("Scorched", 3),
     "goaded": BuffSpec("Goaded", 4),
     "melted": BuffSpec("Melted armour", 5),
@@ -206,6 +208,7 @@ MONSTER_BUFFS: dict[str, BuffSpec] = {
 MONSTER_SLOW_PCT = 40
 MONSTER_HASTE_PCT = 50
 DRUM_HASTE_PCT = 30
+GRIEF_BLOW_PCT = 125
 SHIELD_BLOCK_PCT = 50
 SPIRIT_WARD = "spirit_ward"
 SPIRIT_WARD_PCT = 40

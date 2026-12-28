@@ -31,7 +31,7 @@ class PeekBanner:
         if BossRules.fighting(world):
             return "The future is hidden in a boss fight", MUTED
         if not frames:
-            return "No Sands left: the future is hidden", MUTED
+            return "The future is hidden", MUTED
         if not frames[-1].player_alive:
             return f"If you wait {turns}, YOU DIE", LOSS
         now, later = world.player.health.hp, frames[-1].player_hp

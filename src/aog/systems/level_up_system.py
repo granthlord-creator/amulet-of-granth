@@ -21,6 +21,7 @@ from aog.ecs.base_system import BaseSystem
 from aog.ecs.entity import Entity
 from aog.ecs.state_copier import StateCopier
 from aog.ecs.world import World
+from aog.systems.gear_traits.setup_traits import SetupTraits
 from aog.systems.ranged.ranged_system import RangedSystem
 from aog.systems.stats_system import StatsSystem
 
@@ -62,11 +63,12 @@ class LevelUpSystem(BaseSystem):
     def _numbers(self, player: Entity) -> list[tuple[str, str]]:
         derived = self._stats.derive(player)
         shot = self._ranged.shot_power(player, self._ranged.loadout(player))
+        shown, mods = SetupTraits.shown, derived.mods
         return [
             ("Health", str(derived.max_hp)),
             ("Mana", str(self._stats.max_mana(player))),
-            ("Damage", f"{derived.phys_min}-{derived.phys_max}"),
-            ("Shot damage", str(shot)),
+            ("Damage", f"{shown(derived.phys_min, mods)}-{shown(derived.phys_max, mods)}"),
+            ("Shot damage", str(shown(shot, mods))),
             ("Spell power", f"{self._stats.ability_pct(player)}%"),
             ("Crit", f"{derived.crit}%"),
             ("Dodge", f"{derived.dodge}%"),

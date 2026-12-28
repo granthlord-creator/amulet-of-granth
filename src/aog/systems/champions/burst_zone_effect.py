@@ -19,6 +19,7 @@ from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
 from aog.ecs.ground_zone import GroundZone
 from aog.ecs.world import World
+from aog.events.remains_burst_event import RemainsBurstEvent
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.champions.constants import BURST_ZONE
 from aog.systems.constants import BUFFS
@@ -36,6 +37,7 @@ class BurstZoneEffect(BaseZoneEffect):
         """The burst gives everyone time to leave."""
 
     def on_expire(self, world: World, zone: GroundZone, events: list[BaseEvent]) -> None:
+        events.append(RemainsBurstEvent(*zone.tiles[len(zone.tiles) // 2]))
         for victim in world.party():
             if not zone.covers(victim.position.point):
                 continue

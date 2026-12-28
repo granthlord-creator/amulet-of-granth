@@ -21,6 +21,7 @@ from aog.content.biome_template import BiomeTemplate
 from aog.core.types import Color
 from aog.rendering.constants import OUTLINE, TILE
 from aog.rendering.sprites.color_mood import cool, mixed
+from aog.rendering.sprites.fixture_shapes import FIXTURE_SHAPES
 from aog.rendering.sprites.floor_painter import FloorPainter
 from aog.rendering.sprites.pixel_canvas import canvas, finish, shade
 
@@ -41,6 +42,8 @@ class FixturePainter:
             cls._tree(s)
         elif biome.obstacle == "crystal":
             cls._crystal(s)
+        elif biome.obstacle in FIXTURE_SHAPES:
+            FIXTURE_SHAPES[biome.obstacle](s, biome.wall)
         elif biome.obstacle == "column":
             cls._column(s, biome.wall)
         else:
@@ -121,7 +124,7 @@ class FixturePainter:
 
     @staticmethod
     def stairs(biome: BiomeTemplate, down: bool) -> pygame.Surface:
-        s, wall = FloorPainter.art(biome.floor, 0), biome.wall
+        s, wall = FloorPainter.ground(biome, 0), biome.wall
         s.fill(OUTLINE, (1, 1, 14, 14))
         s.fill(mixed(shade(wall, 1.1), DOWN_GLOW if down else UP_GLOW, 0.4), (2, 2, 12, 12))
         for i in range(STEPS):

@@ -69,7 +69,7 @@ class OutgoingDamageRules:
             factor *= TigerStyle.factor(world, player, target, mods)
         factor *= SetupTraits.factor(target, mods)
         factor *= 1 + FuryRules.pct(world, player, stats) / 100
-        backstab = weapon and mods.has(mk.BACKSTAB) and self.is_unaware(player, target)
+        backstab = weapon and self.is_backstab(player, target, stats)
         if backstab:
             wary = target.awareness.wary
             factor *= 1 + mods.get(mk.BACKSTAB) / (200 if wary else 100)
@@ -87,6 +87,10 @@ class OutgoingDamageRules:
         if target.monster is None:
             return False
         return bool(HOLY_TAGS & set(self._content.monsters[target.monster.kind].tags))
+
+    @classmethod
+    def is_backstab(cls, player: Entity, target: Entity, stats: DerivedStats) -> bool:
+        return stats.mods.has(mk.BACKSTAB) and cls.is_unaware(player, target)
 
     @staticmethod
     def is_unaware(player: Entity, target: Entity) -> bool:

@@ -90,6 +90,7 @@ class WorldFingerprint:
             brain.flutter,
             brain.last_health,
             brain.fallen_kind,
+            (brain.twin, brain.meals, e.monster.fallen),
             e.monster.kind,
             e.monster.carried,
             e.monster.remains,

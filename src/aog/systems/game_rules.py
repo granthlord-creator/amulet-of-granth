@@ -26,6 +26,7 @@ from aog.factories.loot_factory import LootFactory
 from aog.factories.monster_factory import MonsterFactory
 from aog.factories.pastime_assigner import PastimeAssigner
 from aog.factories.scene_director import SceneDirector
+from aog.factories.theme_area_stager import ThemeAreaStager
 from aog.systems.abilities.ability_registry import AbilityRegistry
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.bag_sorter import BagSorter
@@ -79,6 +80,7 @@ from aog.systems.habits.habit_strike import HabitStrike
 from aog.systems.habits.repel_habit import RepelHabit
 from aog.systems.habits.shove_habit import ShoveHabit
 from aog.systems.habits.ward_off import WardOff
+from aog.systems.habits.weapon_reach import WeaponReach
 from aog.systems.item_effects.item_effect_registry import ItemEffectRegistry
 from aog.systems.item_naming_system import ItemNamingSystem
 from aog.systems.item_use_system import ItemUseSystem
@@ -106,6 +108,10 @@ from aog.systems.traits.modifier_system import ModifierSystem
 from aog.systems.traits.perk_system import PerkSystem
 from aog.systems.traits.talent_system import TalentSystem
 from aog.systems.trinkets.potion_traits import PotionTraits
+from aog.systems.twins.twin_rules import TwinRules
+from aog.systems.twins.twin_zone_effect import TwinZoneEffect
+from aog.systems.webs.web_rules import WebRules
+from aog.systems.webs.web_zone_effect import WebZoneEffect
 from aog.systems.zones.zone_effect_registry import ZoneEffectRegistry
 from aog.systems.zones.zone_system import ZoneSystem
 from aog.world.generators.level_generator import LevelGenerator
@@ -153,6 +159,7 @@ class GameRules:
     thrown: ThrownWeapons
     talents: TalentSystem
     habits: HabitStrike
+    reach: WeaponReach
 
     @classmethod
     def build(cls, content: ContentRegistry) -> GameRules:
@@ -166,7 +173,8 @@ class GameRules:
         zones = ZoneSystem(ZoneEffectRegistry())
         experience = ExperienceSystem(content, perks)
         endings, bones = ChampionEndings(zones), BoneRules(zones)
-        death = DeathSystem(content, experience, loot, modifiers, endings, bones)
+        twins = TwinRules(zones)
+        death = DeathSystem(content, experience, loot, modifiers, endings, bones, twins)
         combat = CombatSystem(content, stats, death, ChampionHits(zones))
         afflictions = AfflictionSystem(death, stats)
         mana = ManaSystem(stats)
@@ -178,6 +186,8 @@ class GameRules:
         zones.effects.register(BombZoneEffect(stats, afflictions))
         zones.effects.register(SlamZoneEffect(stats, afflictions))
         zones.effects.register(RiseZoneEffect())
+        zones.effects.register(TwinZoneEffect())
+        zones.effects.register(WebZoneEffect(content, afflictions))
         zones.effects.register(ColdWaveEffect(stats, afflictions))
         for landing in (SweepEffect, HandsEffect, VeilEffect):
             zones.effects.register(landing(stats, afflictions))
@@ -198,13 +208,17 @@ class GameRules:
         levels = LevelGenerator(content)
         populator = FloorPopulator(content, monsters, loot_factory)
         director = SceneDirector(content, monsters, loot_factory)
-        dungeon = DungeonFactory(content, levels, populator, PastimeAssigner(content), director)
+        areas = ThemeAreaStager(monsters, loot_factory)
+        dungeon = DungeonFactory(
+            content, levels, populator, PastimeAssigner(content), director, areas
+        )
         equipment = EquipmentSystem(content, stats)
         stealth = StealthSystem(content, stats)
         charges = ChargeRules(stats, afflictions)
         ai = MonsterBrain(combat, spells, zones, monsters, projectiles, charges)
         court = CourtSystem(monsters)
         pastimes = PastimeSystem()
+        habits = HabitStrike(combat, stats)
         sets = WeaponSets(content, stats, equipment, gear_rules)
         thrown = ThrownWeapons(content, sets, loot)
         brews = BrewRules(stats, afflictions)
@@ -258,7 +272,9 @@ class GameRules:
                 WardOff(combat),
             ),
             equipment=equipment,
-            floors=FloorSystem(content, dungeon, fov, Fletcher(content, modifiers)),
+            floors=FloorSystem(
+                content, dungeon, fov, Fletcher(content, modifiers), WebRules(zones)
+            ),
             items=ItemUseSystem(
                 content, effects, ConsumableRules(content, modifiers), PotionTraits(stats)
             ),
@@ -288,5 +304,6 @@ class GameRules:
             brews=brews,
             thrown=thrown,
             talents=TalentSystem(content),
-            habits=HabitStrike(combat, stats),
+            habits=habits,
+            reach=WeaponReach(habits),
         )

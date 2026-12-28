@@ -27,8 +27,15 @@ from aog.input.key_mapper import KeyMapper, MappedKey
 from aog.states.playing.modes.base_play_mode import BasePlayMode
 from aog.states.playing.play_outcome import PlayOutcome
 from aog.states.playing.player_controller import PlayerController
+from aog.ui.inventory.bag_prompt import BagPrompt
 
 SAVED_BANNER_TIME = 1.2
+PROMPTS = {
+    InputAction.DRINK: BagPrompt.DRINK,
+    InputAction.READ: BagPrompt.READ,
+    InputAction.WEAR: BagPrompt.WEAR,
+    InputAction.DROP: BagPrompt.DROP,
+}
 
 
 class FieldMode(BasePlayMode):
@@ -38,7 +45,9 @@ class FieldMode(BasePlayMode):
         keys: KeyMapper,
         click: Callable[[tuple[int, int]], None],
         save: Callable[[], object],
+        ask: Callable[[BagPrompt, int], None] = lambda prompt, key: None,
     ) -> None:
+        self._ask = ask
         self._c = controller
         self._keys = keys
         self._click = click
@@ -91,8 +100,7 @@ class FieldMode(BasePlayMode):
             c.release_keys()
             c.spellbook_open = True
         elif action is InputAction.OPEN_MAP:
-            c.release_keys()
-            c.map_open = True
+            c.open_map()
         elif action is InputAction.STAIRS:
             c.use_stairs()
         elif action is InputAction.REWIND:
@@ -118,5 +126,11 @@ class FieldMode(BasePlayMode):
             c.act(WaitCommand())
         elif action is InputAction.REST:
             c.rest()
+        elif action is InputAction.WEAPON:
+            c.use_weapon()
+        elif action is InputAction.LOOK:
+            c.look()
+        elif action in PROMPTS:
+            self._ask(PROMPTS[action], key.key)
         elif action is InputAction.MOVE:
             c.act(MoveCommand(*key.direction))

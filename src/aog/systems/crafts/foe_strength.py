@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 from aog.ecs.entity import Entity
+from aog.systems.constants import GRIEF_BLOW_PCT
 from aog.systems.crafts.constants import (
     NUMBED,
     NUMBED_BLOW_PCT,
@@ -35,4 +36,6 @@ class FoeStrength:
             amount = amount * PRESSURE_BLOW_PCT // 100
         if NUMBED in buffs:
             amount = amount * NUMBED_BLOW_PCT // 100
+        if "mourned" in buffs:
+            amount = amount * GRIEF_BLOW_PCT // 100
         return max(1, amount)

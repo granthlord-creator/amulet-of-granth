@@ -28,7 +28,3 @@ class AnimationSpeed(Enum):
     @property
     def rate(self) -> float:
         return RATES[self.value]
-
-    def pause(self, seconds: float) -> float:
-        """How long to wait between two automatic steps."""
-        return 0.0 if self is AnimationSpeed.INSTANT else seconds / self.rate

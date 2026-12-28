@@ -61,8 +61,10 @@ def test_ghouls_sleep_unseen_in_coffins(kit):
         floors = kit.rules.floors._dungeon.build_biome(seed, "crypt_tombs", set())
         for floor, state in floors.items():
             for ghoul in (m for m in state.monsters if m.monster.kind == "ghoul"):
-                found += 1
                 spot = ghoul.position.point
+                if spot in state.game_map.area_ground or ghoul.monster.pastime.kind != SLEEPING:
+                    continue  # Those of a plague crypt are up and about.
+                found += 1
                 assert spot in state.game_map.coffins, (seed, floor)
                 assert not state.coffins.get(spot) and ghoul.monster.pastime.kind == SLEEPING
     assert found > 10

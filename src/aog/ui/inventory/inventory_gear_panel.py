@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import pygame
 
-from aog.content.character_choice import CharacterChoice
 from aog.content.constants import SLOT_NAMES, SLOTS
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 from aog.systems.constants import BASE_CRIT_MULT
@@ -42,6 +41,8 @@ from aog.ui.theme.constants import (
 
 LEFT, WIDTH = 44, 348
 LEVEL_TOP = 424
+NAME_SIZE = 34
+LONG_NAME_SIZE = 26
 PORTRAIT = pygame.Rect(130, 156, 184, 164)
 SHORT_NAMES = {"hand1": "Main", "hand2": "Off", "amulet": "Neck", "gloves": "Hands"}
 SHORT_NAMES |= {"spare1": "Main 2", "spare2": "Off 2"}
@@ -63,8 +64,7 @@ class InventoryGearPanel:
         player = hud.world.player
         progress, content = player.progression, hud.rules.content
         template = content.classes[progress.class_key]
-        title = CharacterChoice(progress.class_key, progress.race_key).title(content)
-        self._theme.headings.draw(screen, title, FIG_CENTER[0], 32, 34)
+        self._draw_name(screen, hud)
         shadow = pygame.Rect(0, 0, 112, 16)
         shadow.center = (FIG_CENTER[0], FIG_CENTER[1] + FIG_SIZE // 2 - 6)
         pygame.draw.rect(screen, OUTLINE, shadow)
@@ -73,6 +73,18 @@ class InventoryGearPanel:
         screen.blit(figure, figure.get_rect(center=FIG_CENTER))
         self._draw_slots(screen, hud, controller, mouse)
         self._draw_level(screen, hud)
+
+    def _draw_name(self, screen: pygame.Surface, hud: HudState) -> None:
+        """Name and title over race and class; a long title moves to a line of its own."""
+        theme, content, x = self._theme, hud.rules.content, FIG_CENTER[0]
+        heading, kind = hud.hero.full_name(content), hud.hero.kind(content)
+        if theme.text.fonts.width(heading, NAME_SIZE) <= WIDTH:
+            theme.headings.draw(screen, heading, x, 32, NAME_SIZE)
+            theme.text.draw(screen, kind, (x, 62), MUTED, center=True)
+            return
+        theme.headings.draw(screen, hud.hero_name, x, 27, LONG_NAME_SIZE)
+        theme.text.draw(screen, f"the {hud.hero.title(content)}", (x, 46), BRASS_LIGHT, center=True)
+        theme.text.draw(screen, kind, (x, 65), MUTED, center=True)
 
     def _draw_slots(
         self,

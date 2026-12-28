@@ -47,6 +47,9 @@ PADDING = 26
 LINE = 22
 TEXT_LINE = 20
 COLUMNS_TOP = 138
+POWERS_TOP, TIGHT_POWERS_TOP = 52, 44
+POWER_ROW, TIGHT_POWER_ROW = 26, 21
+POWER_ROWS = 3
 TABLE_TOP = 412
 TABLE = (("Race", "race", 196), ("Class", "class", 256), ("Gear", "gear", 312))
 TOTAL_X = 372
@@ -57,13 +60,13 @@ class CharacterPreviewPanel:
     def __init__(self, theme: UiTheme, assets: GameAssets) -> None:
         self._theme = theme
         self._assets = assets
-        self._heroes: dict[CharacterChoice, Entity] = {}
+        self._heroes: dict[tuple[str, str], Entity] = {}
 
     def hero(self, choice: CharacterChoice) -> Entity:
-        if choice not in self._heroes:
-            factory = PlayerFactory(self._assets.content)
-            self._heroes[choice] = factory.create(choice.class_key, choice.race_key)
-        return self._heroes[choice]
+        key = choice.class_key, choice.race_key
+        if key not in self._heroes:
+            self._heroes[key] = PlayerFactory(self._assets.content).create(*key)
+        return self._heroes[key]
 
     def draw(self, screen: pygame.Surface, rect: pygame.Rect, choice: CharacterChoice) -> None:
         self._theme.frames.window(screen, rect)
@@ -84,20 +87,36 @@ class CharacterPreviewPanel:
     def _draw_head(
         self, screen: pygame.Surface, rect: pygame.Rect, choice: CharacterChoice
     ) -> None:
-        content, rules, hero = self._assets.content, self._assets.rules, self.hero(choice)
+        content, hero = self._assets.content, self.hero(choice)
         tunic, skin = content.classes[choice.class_key].tunic, content.races[choice.race_key].skin
         figure = self._assets.atlas.figure(dict(hero.equipment.slots), tunic, FIGURE, skin)
         screen.blit(figure, (rect.x + PADDING, rect.y + 26))
-        x, y = rect.x + TEXT_X, rect.y + 18
-        self._theme.text.draw(screen, choice.title(content), (x, y), BRASS_LIGHT, 34)
+        powers = self.powers(choice)
+        tight = len(powers) > POWER_ROWS
+        step = TIGHT_POWER_ROW if tight else POWER_ROW
+        x, y = rect.x + TEXT_X, rect.y + (TIGHT_POWERS_TOP if tight else POWERS_TOP) - 34
+        self._theme.text.draw(screen, choice.full_name(content), (x, y), BRASS_LIGHT, 34)
         y += 34
-        for number, key in enumerate(rules.abilities.for_player(hero), start=1):
+        for number, key, description in powers:
             self._theme.keys.draw(screen, str(number), (x, y))
             screen.blit(self._theme.powers.icon(key), (x + 26, y - 1))
-            ability = rules.abilities.get(key)
-            description = f"{ability.display_name}: {ability.summary}"
             self._theme.text.draw(screen, description, (rect.x + POWER_X, y + 5), BODY)
-            y += 26
+            y += step
+
+    def powers(self, choice: CharacterChoice) -> list[tuple[int, str, str]]:
+        """Each ability with its button, and what the button becomes with other gear."""
+        abilities, hero = self._assets.rules.abilities, self.hero(choice)
+        rows = [(n, key, "") for n, key in enumerate(abilities.for_player(hero), start=1)]
+        rows = sorted([*rows, *abilities.other_forms(hero)], key=lambda row: row[0])
+        return [
+            (
+                number,
+                key,
+                f"{f'{gear}, ' if gear else ''}{abilities.get(key).display_name}: "
+                f"{abilities.get(key).summary}",
+            )
+            for number, key, gear in rows
+        ]
 
     def _column(
         self,

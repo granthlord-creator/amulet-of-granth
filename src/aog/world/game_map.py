@@ -49,6 +49,7 @@ class GameMap:
         self.lair_spots: list[Point] = []
         self.reserved = np.zeros((width, height), dtype=bool)
         self.scenes: list[PlacedScene] = []
+        self.area_ground: list[Point] = []
         self.walkable = np.zeros((width, height), dtype=bool)
         self.transparent = np.zeros((width, height), dtype=bool)
 

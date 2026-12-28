@@ -1,6 +1,72 @@
 # Changelog
 
-## After version 0.3
+## After version 0.31
+
+### Themed floors
+
+- **About one floor in five now belongs to somebody.** Goblin market, slime vats, spider nest, old halls and orc war camp in the Dungeon. Plague crypt, bone crypt and royal graves in the Crypts. Each has its own walls, ground, furniture and monsters.
+- **Some other floors have one themed area.** A row of kerb stones marks its edge. A small group guards one piece of gear that is never plain.
+- **Ordinary floors change their look** every 3 to 4 floors, and the three parts of the Crypts are easier to tell apart.
+
+### New monsters
+
+- **Orc Netter:** his net roots you for 2 turns while his friends close in.
+- **Cave Spider:** webs the way between you. Webs slow you, and fire burns them away.
+- **Mourner:** never attacks, but the dead around her deal 25% more damage. She runs when you come close.
+- **Bone Collector:** eats bodies and grows with each one. Break them first.
+- **Grave Twins:** if one falls, the other calls it back after 3 turns. Bring both down together.
+
+### Sands of Time
+
+- **One Sand now takes back up to 3 turns.** Press R once per turn. Sand swirls around the screen, and glowing grains above your hero count the turns left. A used one crumbles into the storm. Your next action ends it.
+- **Each new floor gives 2 Sands** instead of refilling them all.
+- **You can rewind in boss fights,** with one Sand per fight and never to before it began.
+- **Foresee always shows 3 turns,** even without Sands. Bosses still hide the future.
+- **Merciful heroes go back 3 turns** for each Sand.
+- Rewinding the stairs no longer earns the Sands of a floor twice.
+- The Chronari and the Chronomancer's Hourglass are gone for now.
+
+### Naming heroes
+
+- **Heroes can have a name.** Type one in the box at the top left when you create a hero, or leave it empty. The name shows during play, in the character window and on the end screens, and it is saved with the run.
+- **Every race and class has its own title.** Grumbold the orc warrior is now Grumbold the Warchief. A hero without a name goes by the title alone. There are 81 to find.
+
+### Saving
+
+- **Long runs open in a moment.** Continue used to replay everything you had ever done, up to half a minute late in the Crypts. Now it takes less than a second. Rewinding still works right after loading.
+- **The game saves by itself** on every floor you reach. A small hourglass shows it.
+- **A new game asks first** when another hero is still waiting, and names who would be lost.
+- **The explored map is saved too.** It used to be forgotten when you continued a run.
+- **You hear about a save that fails,** and leaving to the title then keeps the run open.
+- Saved runs from before this update can't be continued.
+
+### Monsters
+
+- **Busy monsters notice a death.** Anyone awake who sees another monster die within 5 tiles comes for you. Backstab kills stay silent, and so do kills while you are hidden.
+
+### Interface
+
+- **Peek is now called Foresee.**
+- **The Warrior's hidden skill shows** when you create a hero: Shield Bash with a shield, Cleave without one.
+- **Comparing gear is shorter.** Only the numbers that change are listed.
+- **Jealous, Boastful and Patient weapons count in every damage number.** A Jealous weapon also tells you which item switches its bonus off.
+- **The skill bar no longer hides enemies.** Your hero stands a little higher on the screen, and a button turns see-through while an enemy is behind it.
+- **You choose the pace.** Auto-explore and click-to-walk each have their own speed in the settings: Slow, Normal, Fast or Instant. The animation speed no longer changes them.
+- **The whole game can be played with the keyboard.** The mouse still does everything it did.
+  - **Bag:** the arrow keys and Enter reach every item, every slot and the Sort button. Enter opens a small menu of what you can do. Items also have letters as a shortcut.
+  - **Shift+Q** drinks, **Shift+R** reads, **Shift+W** wears or wields, **Shift+D** drops. Each asks which item.
+  - **X** looks around without the mouse. Tab jumps to the next enemy, item or staircase, and Enter walks there.
+  - **Aiming, blinking, the large map and the spellbook** work with the keys too.
+  - A key in the settings can now include Shift.
+- **New: F uses your weapon.** It strikes as far as the weapon reaches and never takes a step, so a Spear hits from a tile away. With several enemies in reach you choose one. With a bow it aims. F no longer foresees; Tab still does.
+- **Space strikes with the full reach of a Spear** instead of walking closer.
+- **New items carry a sign** in the bag and on the bag button, until you have looked at them.
+
+### Sound
+
+- **Volatile Champions swell and burst out loud,** and a Timeworn one turns back time with a chime.
+
+## Version 0.31 (28 December 2026)
 
 ### Balance
 

@@ -17,8 +17,8 @@ from __future__ import annotations
 
 import pygame
 
-from aog.content.character_choice import CharacterChoice
 from aog.core.types import Color
+from aog.systems.gear_traits.setup_traits import SetupTraits
 from aog.ui.constants import SUMMARY_PLATE
 from aog.ui.hud_state import HudState
 from aog.ui.theme import UiTheme
@@ -44,8 +44,9 @@ class CharacterSummaryPanel:
         player = hud.world.player
         d, shot = hud.rules.stats.derive(player), hud.rules.ranged.damage_text(player)
         extra = f" +{d.elemental}" if d.elemental else ""
+        low, high = (SetupTraits.shown(damage, d.mods) for damage in (d.phys_min, d.phys_max))
         return [
-            ("bow", shot, BODY) if shot else ("sword", f"{d.phys_min}-{d.phys_max}{extra}", BODY),
+            ("bow", shot, BODY) if shot else ("sword", f"{low}-{high}{extra}", BODY),
             ("star", f"{d.crit}%", SAND),
             ("clock", f"{d.attack_time}%", MUTED),
             ("shield", str(d.defense), TIME),
@@ -66,7 +67,7 @@ class CharacterSummaryPanel:
         plate, text = SUMMARY_PLATE, self._theme.text
         progress = hud.world.player.progression
         self._theme.frames.plate(screen, plate)
-        title = CharacterChoice(progress.class_key, progress.race_key).title(hud.rules.content)
+        title = hud.hero_name or hud.hero.kind(hud.rules.content)
         text.draw(screen, title, (plate.x + 14, plate.y + 12), BRASS_LIGHT)
         level = f"Level {progress.level}"
         text.draw(screen, level, (plate.right - 14, plate.y + 12), BODY, right=True)

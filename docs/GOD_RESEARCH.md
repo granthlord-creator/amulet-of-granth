@@ -2,7 +2,7 @@
 
 Written on 2026-12-28. Nothing here is built.
 
-**Decided by Kemal earlier:** the game gets a God system, and Paladins get boosted effects from their god (see [TO_ADD.md](TO_ADD.md)). Everything in sections 3 to 7 is a *proposal*, and every number is a first guess.
+**Decided by Kemal earlier:** the game gets **nine gods**, destroyed idols foreshadow them, and Paladins get boosted effects from their god (see [TO_ADD.md](TO_ADD.md)). Everything in sections 3 to 7, including every god and name, is a *proposal*, and every number is a first guess.
 
 **How sure this is:** the facts about DCSS, POWDER, SLASH'EM and Omega come from reading their source code. SLASH'EM is built on NetHack 3.4.3 and stands in for it here. The facts about ADOM, ToME 2, Desktop Dungeons and Caves of Qud come from search summaries of wikis and forums, because the pages themselves could not be opened. Treat those as less certain.
 
@@ -71,7 +71,7 @@ The most unusual one, and small enough for us to learn from. Choosing a god is c
 - **Altars exist, but only as decoration:** the prop stands in cathedral floors, and there are set-pieces called `ash_shrine`, `altar_of_cinders` and `overgrown_altar`.
 - **A vow exists:** the Paladin's oath. Poison breaks it, and Holy Ground fails for the rest of the floor.
 - **Offerings are nearly free to build:** you can already destroy an item from the bag, and over 40% of the gear in a run is plain weapons and armour.
-- **Monsters don't come back**, and floors stay as you left them. So piety from kills can't be farmed, as long as the dead that a Bone Priest raises and the guests at the Queen's funeral count only once.
+- **Monsters don't come back**, and floors stay as you left them. So piety from kills can't be farmed, as long as the dead that a Bone Priest raises, fallen Grave Twins and the guests at the Queen's funeral count only once.
 
 **Rules of ours that a god must respect**
 
@@ -90,14 +90,14 @@ The most unusual one, and small enough for us to learn from. Choosing a god is c
 
 1. **You find altars.** The *Hall of Faded Altars* lies on Dungeon 2, 3 or 4 and holds three altars, picked by the seed. After that, one single altar about every 5 floors. Nobody is forced to join.
 2. **You read everything first.** The altar shows what the god likes, the vow and all three gifts. Nothing is hidden, unlike in NetHack.
-3. **Deeds earn Favour.** Each god likes two things, and both run out: monsters don't come back, items are used up.
+3. **Deeds earn Favour.** Each god likes two things, and both run out: monsters don't come back, items are used up, and a floor is new only once.
 4. **Favour fills three ranks**, and a rank is never lost by using a gift. (From POWDER: standing and spending are two numbers.)
 
 | Rank | Reached about | You get |
 |---|---|---|
 | **Follower** | Dungeon 5 | A **Blessing**: always on |
 | **Chosen** | Dungeon 11 | A **Miracle**: one button, paid with Favour |
-| **Crowned** | Crypts 5 | A **Crown**: a change to the rules, and a title |
+| **Crowned** | Crypts 5 | A **Crown**: a change to the rules, and a line behind your title: "Grumbold the Warchief, Hand of Gorrum" |
 
 5. **The vow is absolute.** The game warns you before you break it, so it never happens by accident.
 6. **Breaking the vow** costs one rank, and the god is silent for the rest of the floor.
@@ -107,9 +107,21 @@ The most unusual one, and small enough for us to learn from. Choosing a god is c
 
 **No decay.** Favour never falls by itself, so there are no chores.
 
-## 4. Draft: six gods
+## 4. Draft: nine gods
 
-Each one should be a good reason to play a class differently.
+Each one should be a good reason to play a class differently. They are not one per class: every god should suit several.
+
+| God | In one line | Vow |
+|---|---|---|
+| **Gorrum**, the Patient Anvil | Marry one weapon | Fight with no other |
+| **Sister Hush** | Never be seen | No heavy armour or shields |
+| **Veshka**, the Green Mother | Let them rot | Never cure yourself |
+| **Aldren**, the Last Candle | Fight fair in the dark | Never strike the unaware |
+| **Ozmund**, the Unfinished Sentence | Only magic | Never swing a weapon |
+| **Hroth**, the Loud | The more, the better | Never leave a fight by the stairs |
+| **Bram**, the Lost Traveller | See everything | Never go back up |
+| **Tamsin**, Keeper of Yesterdays | Live with it | Never rewind |
+| **Pim**, the Bored | Amuse him | None |
 
 ### Gorrum, the Patient Anvil
 
@@ -169,6 +181,41 @@ God of magic who forgot the end of the first spell. *"And then the light... no. 
 - **Crown:** once per floor, a spell that kills can be cast again right away for free.
 - **Grudge:** every spell on that floor has a 10% higher chance to fizzle.
 
+### Hroth, the Loud
+
+God of standing in the middle. *"ONLY FOUR? WAIT. I WILL CALL MORE."*
+
+- **Likes:** kills while two or more enemies are next to you. Beating an enemy with more health than you have.
+- **Vow:** never take the stairs while an enemy is hunting you. That costs you the stair dance.
+- **Blessing:** +5% damage for each enemy next to you, up to 20%.
+- **Miracle, Stand:** for 5 turns nothing can push, pull, root or stun you.
+- **Crown:** every new floor holds one more Champion, and you know where it is. Champions always leave better gear.
+- **Grudge:** he announces you. Every enemy near the stairs is awake when you arrive.
+
+### Bram, the Lost Traveller
+
+God of the way there. *"I know a shortcut. It takes a little longer."*
+
+- **Likes:** floors explored to the last corner. Themed floors, themed areas and story rooms you walk into.
+- **Vow:** never go back up to a floor you have left. Leaving a side branch is allowed.
+- **Blessing:** you move 10% faster while no enemy sees you.
+- **Miracle, Shortcut:** you step to any staircase you have already seen on this floor. Not in boss fights.
+- **Crown:** each new floor shows you its themed area and its story rooms from the start.
+- **Grudge:** the map of that floor forgets what you can't see.
+- **Why:** the gentlest vow, so a good first god for new players.
+
+### Tamsin, Keeper of Yesterdays
+
+Goddess of everything that has already happened. *"You could take it back, love. But then it wouldn't be yours."*
+
+- **Likes:** new floors reached with at least one Sand unspent. Beaten bosses.
+- **Vow:** never rewind. That also means no Echo, so you give up the strongest tool in the game. Resting with a Sand is allowed.
+- **Blessing:** Foresee shows 5 turns instead of 3.
+- **Miracle, Borrowed Hour:** break one Sand and act twice as fast for 3 turns.
+- **Crown:** a deadly blow breaks all your Sands instead of killing you. You need at least 2, and it doesn't work in boss fights, because death there stays final.
+- **Grudge:** no Sands from that floor.
+- **Why:** no other roguelike can have this god. She needs the strongest gifts of all nine, because her vow costs the most.
+
 ### Pim, the Bored
 
 God of nothing in particular. *"Do something. No, not that. I've seen that."*
@@ -179,9 +226,21 @@ God of nothing in particular. *"Do something. No, not that. I've seen that."*
 - **Leaving:** he doesn't notice.
 - **Why:** he is our Xom, but fair, because you always know what he wants. He is also the joker for people who don't want a vow.
 
-### Later: a god of time
+### The destroyed idols
 
-The most fitting god for this game: she gives great power, and her vow is **never to rewind**. It has to wait, because you want to rebuild the time mechanic first.
+You want idols that foreshadow the nine. If each god has one unmistakable sign, players recognise the altar later. A simple story could connect both: **Granth smashed the idols**, because they want to be the only god down here. An altar is an idol that Granth missed.
+
+| God | What is left of the idol |
+|---|---|
+| Gorrum | A cracked anvil with one perfect nail on it |
+| Hush | A veiled head with a finger where the lips would be |
+| Veshka | A headless mother, moss growing out of the neck |
+| Aldren | A stone hand holding a candle that still burns |
+| Ozmund | A tablet that breaks off in the middle of a word |
+| Hroth | A huge open mouth, everything else is gone |
+| Bram | Only two boots, pointing in different directions |
+| Tamsin | A woman holding half an hourglass, the sand frozen in the air |
+| Pim | Undamaged. He is leaning on somebody else's pedestal |
 
 ### Story idea for the end
 
@@ -197,7 +256,12 @@ The altars in Granth's Lair are all dedicated to Granth. They built them themsel
 | Hush | swallows all noise made on it |
 | Aldren | heals you by 1 each turn |
 | Ozmund | makes spells cast from it 15% cheaper |
+| Hroth | gives 5% more damage for each enemy standing on it, up to 20% |
+| Bram | can be placed anywhere in sight, not only around you |
+| Tamsin | lasts 4 turns longer |
 | Pim | does one random useful thing each time, and says which |
+
+Veshka is missing because she refuses Paladins.
 
 **Other classes** get nothing extra, but some pairs fit especially well or badly:
 
@@ -205,29 +269,31 @@ The altars in Granth's Lair are all dedicated to Granth. They built them themsel
 |---|---|---|
 | Warrior | Gorrum, but Switch and its second weapon would break the vow | Aldren |
 | Rogue | Hush, Veshka | Gorrum with one dagger |
-| Berserker | Gorrum | Pim |
-| Monk | Aldren | Hush. Gorrum needs an answer: can you swear on wraps? |
-| Ranger | Hush | Gorrum with one bow |
+| Berserker | Hroth | Tamsin |
+| Monk | Hroth, Aldren | Hush. Gorrum needs an answer: can you swear on wraps? |
+| Ranger | Hush, Bram | Gorrum with one bow |
 | Alchemist | Veshka | Aldren |
 | Blood Warlock, Elementalist | Ozmund | Hush |
 
 ## 6. How it would be built
 
 - **Data:** `data/gods.json` and a frozen `GodTemplate` in `content/`. A new god is mostly data.
-- **State:** a `FaithComponent` on the hero with god, Favour, rank and Grudge. It lives in the world, so rewind, peek and saves work without extra code.
+- **State:** a `FaithComponent` on the hero with god, Favour, rank and Grudge. It lives in the world, so Rewind and Foresee cover it like everything else.
 - **Rules:** a new package `systems/faith/`, with one small class per kind of deed, vow and gift (Strategy). Blessings go through the `ModifierSystem`, like perks do.
 - **Actions:** commands to join, offer, leave and use a Miracle.
 - **Altars:** a new vault for the Hall, placed with its own random stream so that existing floors don't change.
 - **Screen:** an altar window, a small Favour bar, and a "God" column on the character sheet.
 - **Background threads:** none. Everything is tiny and belongs to a turn.
 
+**Saves:** quick loading stores the whole state now, so the new component has to be added there too.
+
 **Rewinding:** Favour, vows and joining are all undone by a rewind, as everything else is. Your Echo's kills count for your god, as they do for experience.
 
 **Suggested order**
 
-1. The base system with **Gorrum, Hush and Pim**. They are the most different from each other, so they test the system best.
-2. The Paladin's Holy Ground.
-3. Aldren, Veshka and Ozmund.
+1. **The nine idols**, as soon as the names are settled.
+2. The base system with **Gorrum, Hush and Tamsin**. They are very different from each other, so they test the system best.
+3. The other six, two or three at a time, each with its Paladin effect.
 4. The Grudge trials, once joining and vows feel right.
 
 ## 7. What we should not copy
@@ -236,15 +302,16 @@ The altars in Granth's Lair are all dedicated to Granth. They built them themsel
 - **Standing at an altar for piety**, as in ADOM.
 - **Piety that fades.** It turns faith into a chore.
 - **Punishments that ruin the run**, as in Omega.
-- **26 gods.** Six that play differently are worth more.
+- **26 gods.** Nine that play differently are worth more.
 
 ## 8. Questions for Kemal
 
 1. **Role:** should a god be a *second identity with a vow*, as drafted? Or something lighter, such as a shrine with a one-time blessing?
 2. **Vows:** absolute with a warning, as drafted? Or softer, where each breach only costs Favour?
-3. **The six gods:** which stay, which go, and do the names fit?
+3. **The nine gods:** which stay, which go, and do the names fit? Or did you want one god for each of the nine classes? *Suggestion: not tied to classes, because "which god?" is only a real choice if several fit.*
 4. **Paladin:** start without a god like everyone else (drafted), or start the run with one already chosen?
 5. **Gorrum and the Warrior:** may a Warrior swear on both weapons of the Switch? *Suggestion: yes, otherwise the best pair on paper doesn't work.*
+6. **Granth and the idols:** did Granth smash them?
 
 ## Sources
 

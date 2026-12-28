@@ -18,15 +18,17 @@ from __future__ import annotations
 import numpy as np
 import pygame
 
+from aog.core.types import Point
 from aog.ecs.world import World
 from aog.ui.constants import LARGE_MAP_PLATE
 from aog.ui.map_layout import MapLayout
 from aog.ui.minimap_panel import MinimapPanel
 from aog.ui.theme import UiTheme
 from aog.ui.theme.close_button import CloseButton
-from aog.ui.theme.constants import BODY, MUTED
+from aog.ui.theme.constants import BODY, BRASS_LIGHT, MUTED
 
-HINT = "Click to walk there"
+HINT = "Click to walk there, or move the cursor (Tab jumps) and press Enter"
+CURSOR = 12
 
 
 class LargeMapOverlay:
@@ -37,6 +39,12 @@ class LargeMapOverlay:
     @staticmethod
     def layout(world: World) -> MapLayout:
         return MapLayout.fit(LARGE_MAP_PLATE, world.game_map.walkable.shape)
+
+    @staticmethod
+    def draw_cursor(screen: pygame.Surface, layout: MapLayout, tile: Point) -> None:
+        frame = pygame.Rect(0, 0, layout.unit + CURSOR, layout.unit + CURSOR)
+        frame.center = layout.center(tile)
+        pygame.draw.rect(screen, BRASS_LIGHT, frame, 2)
 
     def draw(
         self,

@@ -42,8 +42,18 @@ class SetupTraits:
             factor *= 1 + mods.get(mk.KINDLED) / 100
         if IMPATIENT in player.status.buffs and mods.has(mk.IMPATIENT):
             factor /= 2
-        factor *= 1 + (mods.get(mk.BOASTFUL) + mods.get(mk.JEALOUS)) / 100
-        return factor * (1 - mods.get(mk.PATIENT) / 100)
+        return factor * SetupTraits.mood_factor(mods)
+
+    @staticmethod
+    def mood_factor(mods: Modifiers) -> float:
+        """What Boastful, Jealous and Patient weapons always change, whoever the target is."""
+        bonus = 1 + (mods.get(mk.BOASTFUL) + mods.get(mk.JEALOUS)) / 100
+        return bonus * (1 - mods.get(mk.PATIENT) / 100)
+
+    @classmethod
+    def shown(cls, damage: int, mods: Modifiers) -> int:
+        """A damage number for the interface, with the mood of the weapon counted in."""
+        return round(damage * cls.mood_factor(mods))
 
     @staticmethod
     def keen(target: Entity, mods: Modifiers) -> int:

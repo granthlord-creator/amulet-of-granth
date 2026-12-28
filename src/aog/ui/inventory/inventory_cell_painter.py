@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module gives every cell of the inventory screen the same look.
     Hovered cells lighten, unique items get a golden frame and valid drop slots glow green.
-    Ammunition shows how many shots are left, and a dragged item is hidden from its cell.
+    Ammunition shows its count, new items carry a sign, and a dragged item leaves its cell.
 
 Description:
     InventoryCellPainter reads item templates from the GameRules content to spot unique items.
@@ -22,6 +22,7 @@ from aog.ecs.world import World
 from aog.rendering.item_icon_resolver import ItemIconResolver
 from aog.systems.game_rules import GameRules
 from aog.ui.inventory.constants import ICON_SIZE
+from aog.ui.new_item_sign import NewItemSign
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import BODY, BRASS, BRASS_LIGHT, GLASS, GLASS_EDGE, SAND_DEEP
 
@@ -41,6 +42,7 @@ class InventoryCellPainter:
         hidden: bool = False,
         border: Color | None = None,
         hover: bool = False,
+        fresh: bool = False,
     ) -> None:
         shown = key if key and not hidden else None
         unique = shown is not None and rules.content.item(shown).unique
@@ -53,3 +55,5 @@ class InventoryCellPainter:
                 self._theme.text.draw(
                     screen, count, (rect.right - 6, rect.bottom - 20), BODY, right=True
                 )
+            if fresh:
+                NewItemSign.draw(screen, rect)

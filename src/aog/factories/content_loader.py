@@ -41,12 +41,13 @@ from aog.factories.gear_forge import GearForge
 from aog.factories.gear_rank_loader import GearRankLoader
 from aog.factories.scene_content_loader import SceneContentLoader
 from aog.factories.spell_content_loader import SpellContentLoader
+from aog.factories.theme_content_loader import ThemeContentLoader
 from aog.factories.trinket_loader import TrinketLoader
 
 logger = logging.getLogger(__name__)
 
 DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
-COLOR_FIELDS = ("color", "blood", "tunic", "floor", "wall")
+COLOR_FIELDS = ("color", "blood", "tunic", "floor", "wall", "accent")
 
 
 def _with_colors(record: dict[str, Any]) -> dict[str, Any]:
@@ -90,6 +91,7 @@ class ContentLoader:
         registry = ContentRegistry(
             classes=characters.classes(self._read("classes.json")),
             races=characters.races(self._read("races.json")),
+            titles=self._read("titles.json"),
             perks=characters.perks(self._read("perks.json")),
             monsters={
                 r["key"]: MonsterTemplate(**_with_tags(_with_colors(r)))
@@ -103,7 +105,7 @@ class ContentLoader:
                 r["key"]: ElementTemplate(**_with_colors(r))
                 for r in self._read("elements.json")
             },
-            biomes=tuple(self._load_biome(r) for r in self._read("biomes.json")),
+            biomes=self._load_biomes(self._read("biomes.json")),
             vaults={
                 r["key"]: VaultTemplate(
                     r["key"],
@@ -130,6 +132,7 @@ class ContentLoader:
             scenes=SceneContentLoader.scenes(scenes, len(arguments)),
             furnishings=SceneContentLoader.furnishings(self._read("furnishings.json")),
             branches=dict(floors_data["branches"]),
+            themes=ThemeContentLoader.themes(self._read("themes.json")),
             paths=ClassPathLoader.paths(self._read("class_paths.json")),
         )
         return registry
@@ -140,6 +143,14 @@ class ContentLoader:
         for path in sorted(self._data_dir.glob("items_*.json")):
             records += self._read(path.name)
         return records
+
+    @classmethod
+    def _load_biomes(cls, records: list[dict[str, Any]]) -> tuple[BiomeTemplate, ...]:
+        """Every biome; one with a base starts as a copy of it and changes only what it names."""
+        full: dict[str, dict[str, Any]] = {}
+        for record in records:
+            full[record["key"]] = {**full.get(record.get("base", ""), {}), **record}
+        return tuple(cls._load_biome(record) for record in full.values())
 
     @staticmethod
     def _load_biome(record: dict[str, Any]) -> BiomeTemplate:
@@ -163,6 +174,7 @@ class ContentLoader:
             record.get("layout", ""),
             record.get("boss", ""),
             tuple(record["spells"]),
+            record.get("look", ""),
         )
 
     @staticmethod

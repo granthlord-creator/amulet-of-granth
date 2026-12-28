@@ -26,16 +26,24 @@ from aog.systems.bones.bone_rules import BoneRules
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.fov_system import FovSystem
 from aog.systems.ranged.fletcher import Fletcher
+from aog.systems.twins.twin_rules import TwinRules
+from aog.systems.webs.web_rules import WebRules
 
 
 class FloorSystem(BaseSystem):
     def __init__(
-        self, content: ContentRegistry, dungeon: DungeonFactory, fov: FovSystem, fletcher: Fletcher
+        self,
+        content: ContentRegistry,
+        dungeon: DungeonFactory,
+        fov: FovSystem,
+        fletcher: Fletcher,
+        webs: WebRules,
     ) -> None:
         super().__init__(content)
         self._dungeon = dungeon
         self._fov = fov
         self._fletcher = fletcher
+        self._webs = webs
 
     def enter(self, world: World, number: int, arriving_from_below: bool = False) -> bool:
         """Leave the current floor and enter floor `number`; True on a first visit."""
@@ -65,6 +73,7 @@ class FloorSystem(BaseSystem):
                 BoneRules.stand(monster)
                 if monster.monster.champion is not None:
                     monster.monster.champion.settle()
+        TwinRules.reunite(monsters)
         world.entities = [player] + monsters
         world.floor_items = dict(target.items)
         world.braziers = set(target.game_map.braziers)
@@ -72,6 +81,7 @@ class FloorSystem(BaseSystem):
         world.fog.clear()
         world.projectiles.clear()
         world.zones.clear()
+        self._webs.furnish(world)
         world.echo = None
         first = number not in world.visited
         world.visited.add(number)

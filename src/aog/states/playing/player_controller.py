@@ -55,6 +55,8 @@ class PlayerController:
         self.inventory_open = False
         self.spellbook_open = False
         self.map_open = False
+        self.map_spot: Point | None = None
+        self.looking = False
         self.settings_open = False
         self.travel = TravelPlanner(session)
         self.blink_for: int | None = None
@@ -187,6 +189,11 @@ class PlayerController:
         else:
             self._walk(self.travel.path_to(stairs))
 
+    def walk_to(self, tile: Point) -> None:
+        """Walk to exactly this tile."""
+        if self.world.player.alive and tile != self.world.player.position.point:
+            self._walk(self.travel.path_to(tile))
+
     def travel_to(self, tile: Point) -> None:
         """Walk to the best spot near a tile picked on a map."""
         if self.world.player.alive:
@@ -208,11 +215,55 @@ class PlayerController:
             self.release_keys()
             self.aim.begin_fire()
             return
+        foes = self.rules.reach.foes(self.world, self.world.player)
+        if foes:
+            self._strike(foes[0].position.point)
+            return
         decision = self._attack.decide(self.world)
         if decision is None:
             self.flash("No enemies in sight", GREY)
         else:
             self.act(MoveCommand(*decision.direction))
+
+    def _strike(self, tile: Point) -> None:
+        self.act(MoveCommand(*self.rules.reach.step(self.world.player, tile)))
+
+    def use_weapon(self) -> None:
+        """Shoot, or strike as far as the weapon reaches, but never take a step."""
+        if self.rules.ranged.fire_label(self.world.player) is not None:
+            self.release_keys()
+            self.aim.begin_fire()
+            return
+        foes = self.rules.reach.foes(self.world, self.world.player)
+        if not foes:
+            self.flash("No enemy in your weapon's reach", GREY)
+        elif len(foes) == 1:
+            self._strike(foes[0].position.point)
+        else:
+            self.release_keys()
+            self.aim.begin_strike()
+
+    def look_spots(self) -> list[Point]:
+        """Enemies first, then items and stairs the player knows of, each from near to far."""
+        world, explored = self.world, self.session.explored
+        stairs = (world.game_map.stairs_down, world.game_map.stairs_up)
+        marks = [spot for spot in (*world.floor_items, *stairs) if spot and explored[spot]]
+        here = world.player.position
+        marks.sort(key=lambda s: (max(abs(s[0] - here.x), abs(s[1] - here.y)), s))
+        return [*self.aim.spots(), *marks]
+
+    def look(self) -> None:
+        self.release_keys()
+        self.looking = True
+        self.aim.cursor.put((self.aim.spots() or [self.world.player.position.point])[0])
+
+    def stop_looking(self) -> None:
+        self.looking = False
+        self.aim.cursor.hide()
+
+    def open_map(self) -> None:
+        self.release_keys()
+        self.map_open, self.map_spot = True, None
 
     def start_blink(self, bag_index: int) -> None:
         self.inventory_open = False

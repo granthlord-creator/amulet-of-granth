@@ -79,7 +79,8 @@ def test_nobody_speaks_or_camps_in_the_crypts(kit):
         if scene.branch == "crypts":
             assert scene.script < 0, scene.key
             assert not LIVED_IN & set("".join(scene.rows)), scene.key
+    branches = {biome.key: biome.branch for biome in kit.content.biomes}
     for biome, furnishing in kit.content.furnishings.items():
         cells = set(furnishing.loose) | {c for g in furnishing.groups for r in g.rows for c in r}
         assert cells <= KNOWN, biome
-        assert biome == "dungeon" or not LIVED_IN & cells, biome
+        assert branches[biome] == "dungeon" or not LIVED_IN & cells, biome

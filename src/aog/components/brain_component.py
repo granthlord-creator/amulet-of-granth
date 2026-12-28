@@ -38,6 +38,8 @@ class BrainComponent:
     flutter: int = 0
     last_health: int = 0
     fallen_kind: str = ""
+    twin: int = 0
+    meals: int = 0
 
     @property
     def is_calling(self) -> bool:

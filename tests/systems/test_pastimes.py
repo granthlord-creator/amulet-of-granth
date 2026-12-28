@@ -28,8 +28,10 @@ from aog.content.constants import (
     WORKING,
 )
 from aog.events.monster_spoke_event import MonsterSpokeEvent
-from aog.systems.constants import FIGHT_NOISE_RANGE
+from aog.systems.constants import FIGHT_NOISE_RANGE, WITNESS_RANGE
 from aog.systems.noise_system import NoiseSystem
+from aog.systems.ranged.missile_strike import MissileStrike
+from aog.systems.witness_system import WitnessSystem
 from aog.timeline.world_fingerprint import WorldFingerprint
 
 
@@ -116,6 +118,52 @@ def test_damaging_spells_and_monster_blows_are_loud(kit, field):
                 break
         assert sleeper.awareness.aware, blow
         sleeper.alive = False
+
+
+def test_busy_monsters_that_see_a_death_attack(kit, field):
+    victim = put(kit, field, "goblin", 1)
+    busy = [
+        put(kit, field, "goblin", 3, dy, doing)
+        for dy, doing in enumerate((WORKING, ARGUING, PATROLLING, GUARDING))
+    ]
+    sleeper = put(kit, field, "goblin", 3, -1, SLEEPING)
+    far = put(kit, field, "goblin", 1 + WITNESS_RANGE + 1)
+    hidden = put(kit, field, "goblin", 1, 3)
+    field.game_map.transparent[victim.position.x, victim.position.y + 1] = False
+    kit.rules.combat.spell_hit(field, field.player, victim, 9999, [], loud=False)
+    assert not victim.alive
+    assert all(monster.awareness.aware for monster in busy)
+    assert not any(monster.awareness.aware for monster in (sleeper, far, hidden))
+
+
+@pytest.mark.parametrize("silent", [True, False])
+@pytest.mark.parametrize("weapon", ["blade", "arrow"])
+def test_only_backstab_kills_go_unseen(kit, field, weapon, silent):
+    victim = put(kit, field, "goblin", 1)
+    victim.health.hp = 1
+    if not silent:
+        victim.awareness.notice(field.player.position.point)
+    guard = put(kit, field, "goblin", 3)
+    player, events = field.player, []
+    if weapon == "blade":
+        kit.rules.combat.player_attack(field, player, victim, events)
+    else:
+        rules = kit.rules
+        missiles = MissileStrike(rules.combat, rules.stats, rules.combat._death)
+        quiet = missiles.is_silent(player, victim)
+        missiles.hit(field, player, victim, 50, 0, "arrow", events)
+        missiles.finish(field, player, victim, events, quiet)
+    assert not victim.alive and guard.awareness.aware is not silent
+
+
+def test_nobody_finds_a_hidden_killer(kit, field):
+    victim, guard = put(kit, field, "goblin", 1), put(kit, field, "goblin", 3)
+    WitnessSystem.alarm(field, victim, [])
+    assert guard.awareness.aware
+    guard.awareness.forget()
+    field.player.status.buffs["hidden"] = 3
+    WitnessSystem.alarm(field, victim, [])
+    assert not guard.awareness.aware
 
 
 def test_a_patrol_walks_slowly_to_the_end_and_back(kit, field):

@@ -27,6 +27,7 @@ from aog.settings.game_settings import MAX_VOLUME, GameSettings
 from aog.settings.pickup_group import PickupGroup
 from aog.settings.settings_repository import SettingsRepository
 from aog.settings.settings_store import SettingsStore
+from aog.settings.travel_speed import TravelSpeed
 
 
 def test_settings_survive_a_restart(tmp_path):
@@ -36,6 +37,7 @@ def test_settings_survive_a_restart(tmp_path):
     store.listen(lambda settings: heard.append(settings.music))
     settings = store.settings
     settings.music, settings.animation, settings.large_text = 3, AnimationSpeed.FAST, True
+    settings.explore_speed, settings.walk_speed = TravelSpeed.SLOW, TravelSpeed.INSTANT
     settings.pickup.add(PickupGroup.AMMO)
     settings.keys.rebind("explore", pygame.K_x)
     store.changed()
@@ -51,9 +53,17 @@ def test_broken_files_fall_back_to_the_defaults(tmp_path):
     path, fresh = tmp_path / "settings.json", GameSettings().to_record()
     path.write_text("{ not json", encoding="utf-8")
     assert SettingsStore(SettingsRepository(path)).settings.to_record() == fresh
-    for bad in (None, [], {"music": "loud", "animation": [], "pickup": 4, "keys": [1]}):
+    worst = {"music": "loud", "animation": [], "walk_speed": 3, "pickup": 4, "keys": [1]}
+    for bad in (None, [], worst):
         assert GameSettings.from_record(bad).to_record() == fresh
     assert GameSettings.from_record({"music": 99}).music == MAX_VOLUME
+
+
+def test_a_file_without_travel_speeds_keeps_its_hurry():
+    old = GameSettings.from_record({"animation": "instant"})
+    assert old.explore_speed is old.walk_speed is TravelSpeed.INSTANT
+    calm = GameSettings.from_record({"animation": "normal"})
+    assert (calm.explore_speed, calm.walk_speed) == (TravelSpeed.FAST, TravelSpeed.NORMAL)
 
 
 def test_default_keys_are_unique_and_free():

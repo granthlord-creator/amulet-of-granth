@@ -35,6 +35,8 @@ class SoundCue(Enum):
     DEATH_BONES = "death_bones"
     DEATH_SPECTRAL = "death_spectral"
     PLAYER_DEATH = "player_death"
+    REMAINS_SWELL = "remains_swell"
+    REMAINS_BURST = "remains_burst"
     POISON_TICK = "poison_tick"
     BLEED_TICK = "bleed_tick"
     THORNS = "thorns"
