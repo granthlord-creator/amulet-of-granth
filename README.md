@@ -92,7 +92,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **It's meant to be hard.** You have little health, and good armor makes a real difference. Items are scarce.
 
-**Death is permanent.** You can save and quit at any time, but dying deletes your save. If you start a run as **Merciful**, you can press **R** after falling to spend all your Sands and go back that many turns. Boss fights are always final.
+**Death is permanent.** The game saves by itself on every floor and when you leave, and dying deletes the save. If you start a run as **Merciful**, you can press **R** after falling to spend all your Sands and go back that many turns. Boss fights are always final.
 
 ## What's in this prototype
 
@@ -156,7 +156,7 @@ All code lives in the `aog` package under `src/`; `main.py` only reads the comma
 
 The simulation is **deterministic**. All randomness comes from one seeded RNG inside the `World`, and the only way to change the world is to execute a command. So:
 
-- A run is just `seed + list of actions`. That's what the save file stores, and loading replays it.
+- A run is just `seed + list of actions`, and the save file stores both. It also holds a checkpoint: the world as it was at the oldest turn you can still rewind to. Loading starts there and replays only the turns after it. If the checkpoint doesn't fit or gives a different world, the whole run is replayed instead.
 - The timeline keeps a memento before every turn. **Rewind** restores them. Sand lives outside the world, so rewinding can't refund itself. Free actions (sorting the bag) are recorded for replay but don't get a memento, so one rewind always steps back one whole turn.
 - **Peek** clones the world on a worker thread and simulates "wait" once per Sand held. Because it's deterministic, the preview is exactly what will happen, including dice rolls.
 

@@ -1,11 +1,11 @@
 """
 Classes or Structs:
-    LoadingState: Builds a new run or replays a saved one in the background.
+    LoadingState: Builds a new run or restores a saved one in the background.
 
 Purpose:
-    This module keeps the window alive while a whole dungeon is generated or a save is replayed.
-    Generating fifteen floors or replaying hundreds of turns can take a moment.
-    When the run is ready it starts play and, outside tests, saves right away.
+    This module keeps the window alive while a whole dungeon is generated or a save is loaded.
+    Generating fifteen floors can take a moment.
+    When a new run is ready it starts play and, outside tests, saves right away.
 
 Description:
     LoadingState submits a NewGameJob or LoadGameJob to the TaskRunner and polls the handle.
@@ -24,6 +24,7 @@ from aog.concurrency.base_job import BaseJob
 from aog.concurrency.task_handle import TaskHandle
 from aog.content.character_choice import CharacterChoice
 from aog.persistence.load_game_job import LoadGameJob
+from aog.persistence.loaded_run import LoadedRun
 from aog.persistence.new_game_job import NewGameJob
 from aog.persistence.save_game_job import SaveGameJob
 from aog.rendering.constants import SCREEN_WIDTH
@@ -32,7 +33,6 @@ from aog.states.constants import SEED_RANGE
 from aog.states.game_state_machine import GameStateMachine
 from aog.states.state_factory_protocol import StateFactoryProtocol
 from aog.states.turning_hourglass import TurningHourglass
-from aog.timeline.timeline import Timeline
 
 LOADING_CYCLE = 2.0
 
@@ -51,7 +51,7 @@ class LoadingState(BaseGameState):
         self._states = states
         self._seed = seed
         self._choice = choice
-        self._job: TaskHandle[Timeline | None] | None = None
+        self._job: TaskHandle[LoadedRun | None] | None = None
         self._hourglass = TurningHourglass(services.theme)
         self._clock = 0.0
 
@@ -61,7 +61,7 @@ class LoadingState(BaseGameState):
 
     def enter(self) -> None:
         serializer = self._services.assets.serializer
-        job: BaseJob[Timeline | None]
+        job: BaseJob[LoadedRun | None]
         if self.loading_save:
             job = LoadGameJob(self._services.saves, serializer)
         else:
@@ -78,15 +78,15 @@ class LoadingState(BaseGameState):
         self._clock += dt
         if self._job is None or not self._job.is_done():
             return
-        timeline = self._job.result()
+        run = self._job.result()
         self._job = None
-        if timeline is None:
+        if run is None:
             self._machine.change(self._states.character_select(None))
             return
-        if not self._services.options.testing:
-            record = self._services.assets.serializer.to_record(timeline)
-            self._services.runner.submit(SaveGameJob(self._services.saves, record))
-        self._machine.change(self._states.playing(timeline))
+        if not self.loading_save and not self._services.options.testing:
+            draft = self._services.assets.serializer.draft(run.timeline)
+            self._services.runner.submit(SaveGameJob(self._services.saves, draft))
+        self._machine.change(self._states.playing(run.timeline, run.exploration))
 
     def draw(self, screen: pygame.Surface) -> None:
         theme = self._services.theme

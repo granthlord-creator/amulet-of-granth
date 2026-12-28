@@ -32,6 +32,14 @@ class ExplorationMemory:
             self._explored[floor] = np.zeros(shape, dtype=bool)
         return self._explored[floor]
 
+    @property
+    def floors(self) -> tuple[int, ...]:
+        """Every floor the player has seen a part of."""
+        return tuple(sorted(self._explored))
+
+    def tiles(self, floor: int) -> np.ndarray:
+        return self._explored[floor]
+
     def reveal(self, floor: int, visible: np.ndarray) -> None:
         self.explored(floor, visible.shape)[:] |= visible
 

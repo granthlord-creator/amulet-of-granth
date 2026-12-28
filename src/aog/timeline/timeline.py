@@ -29,6 +29,7 @@ from aog.events.floor_changed_event import FloorChangedEvent
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.game_rules import GameRules
 from aog.systems.traits.modifiers import Modifiers
+from aog.timeline.checkpoint import Checkpoint
 from aog.timeline.echo_recorder import EchoRecorder
 from aog.timeline.future_preview import FuturePreview
 from aog.timeline.future_simulator import FutureSimulator
@@ -47,10 +48,33 @@ class Timeline:
         self.history: list[BaseCommand] = []
         self.journal: list[Record] = []
         self._undoable: deque[BaseCommand] = deque()
+        self._mementos: deque[WorldMemento] = deque()
         self._recording: tuple[EchoTurn, ...] = ()
         self.revision = 0
         self.rewinds = 0
         self.owned_sand = self.refill_sand
+
+    @classmethod
+    def resume(
+        cls,
+        rules: GameRules,
+        choice: CharacterChoice,
+        start: Checkpoint,
+        history: list[BaseCommand],
+        journal: list[Record],
+    ) -> Timeline:
+        """A run that goes on from a checkpoint, with everything before it already told."""
+        timeline = cls(rules, start.world, choice)
+        timeline.history, timeline.journal = history, journal
+        timeline._recording = start.recording
+        return timeline
+
+    def checkpoint(self) -> Checkpoint:
+        """The oldest moment that can still be rewound to, as a copy that nothing changes."""
+        if self._mementos:
+            oldest = self._mementos[0]
+            return Checkpoint(oldest.position, oldest.snapshot.clone(), oldest.recording)
+        return Checkpoint(len(self.journal), self.world.clone(), self._recording)
 
     @property
     def sand(self) -> int:
@@ -122,7 +146,8 @@ class Timeline:
                 self.revision += 1
             return events
         in_fight = BossRules.fighting(self.world)
-        memento, old_echo = WorldMemento.capture(self.world), self.world.echo
+        old_echo = self.world.echo
+        memento = WorldMemento.capture(self.world, len(self.journal), self._recording)
         self._release_echo(self.world)
         events = command.execute(self.world, self._rules)
         if events is None:
@@ -133,8 +158,10 @@ class Timeline:
         self.history.append(command)
         self.journal.append(command.to_record())
         self._undoable.append(command)
+        self._mementos.append(memento)
         if len(self._undoable) > MAX_SNAPSHOTS:
             self._undoable.popleft().forget()
+            self._mementos.popleft()
         if in_fight or BossRules.fighting(self.world):
             self._seal()
         if any(isinstance(e, FloorChangedEvent) and e.first_visit for e in events):
@@ -147,6 +174,7 @@ class Timeline:
         """A boss fight can't be taken back, and neither can anything before it."""
         while self._undoable:
             self._undoable.pop().forget()
+        self._mementos.clear()
 
     def undoable_turns(self) -> int:
         """How many past turns still have a snapshot to return to."""
@@ -191,6 +219,7 @@ class Timeline:
         """Take back turns for free and record them for the Echo; loading a save uses this too."""
         for _ in range(min(count, self.undoable_turns())):
             command = self._undoable.pop()
+            self._mementos.pop()
             before = command.undo()
             turn = EchoRecorder.record(command, before, self.world.time)
             self._recording = (turn, *self._recording)

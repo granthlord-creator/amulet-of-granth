@@ -4,13 +4,12 @@ Classes or Structs:
 
 Purpose:
     This package saves and loads runs.
-    A save only stores the seed, class, command records and Sands of Time left, and loading replays
-    them.
+    A save stores the seed, every command, the explored map and a checkpoint near the present.
     File access runs in background jobs so the window never stalls on disk.
 
 Description:
     SaveRecord is the frozen save format and SaveRepository reads and writes it atomically.
-    TimelineSerializer converts between timelines and records by replaying commands.
+    TimelineSerializer converts between timelines and records, and WorldCodec packs the checkpoint.
     Job classes wrap saving, loading, checking for a save and starting a new game for the
     TaskRunner.
 """

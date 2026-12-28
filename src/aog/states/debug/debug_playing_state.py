@@ -90,6 +90,9 @@ class DebugPlayingState(PlayingState):
         """Debug runs are never saved."""
         self.session.banner.show("Debug runs are not saved", 1.2)
 
+    def autosave(self) -> None:
+        """Debug runs are never saved, and arriving somewhere is no reason to say so."""
+
     def finish(self, outcome: PlayOutcome) -> None:
         self.close_window()
         self._machine.change(self._states.title())

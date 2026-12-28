@@ -1,6 +1,6 @@
 # Quality of life list
 
-Items marked **Done** are in the game (14 of 22). Kemal paused this work on 23 December 2026, and the rest can wait: 8, 10, 13, 16, 17, 19, 20, 21, and melee and ranged together.
+Items marked **Done** are in the game (15 of 22). Kemal paused this work on 23 December 2026, and the rest can wait: 8, 10, 13, 16, 17, 20, 21, and melee and ranged together.
 
 - **Agreed** means Kemal said yes.
 - **Brainstorm later** means Kemal wants it, but the design is still open.
@@ -29,7 +29,7 @@ Items marked **Done** are in the game (14 of 22). Kemal paused this work on 23 D
 16. **Quick restart.** Start again with the same race and class from the death screen.
 17. **Risky action check.** Ask first before an action that would kill you, such as a blood spell at low health.
 18. **Done.** **Keyword tooltips.** Words like Bleed or Thorns explain themselves when the mouse rests on a tooltip for a moment. Effect labels above the health bar explain themselves at once.
-19. **Autosave.** Save on every new floor, with a small icon.
+19. **Done.** **Autosave.** Save on every new floor, with a small icon.
 20. **Repeat last action.** One key repeats the last spell or ability on the same target.
 21. **Run history.** Past heroes with class, floor reached and cause of death.
 22. **Done.** **Text size.** Large text for descriptions, messages, name tags and floating texts. The fixed panels keep their size.

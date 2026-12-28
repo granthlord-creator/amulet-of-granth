@@ -56,7 +56,7 @@ Auto-explore and automatic pickup ignore items you dropped yourself, until you p
 | V | Large map |
 | Alt | Hold to name the items on the floor |
 | F1 | Help |
-| Ctrl+S | Save |
+| Ctrl+S | Save. The game also saves by itself on every floor you reach |
 | Esc | Pause and settings |
 
 These are the default keys. Esc > Settings > Change keys puts any of them somewhere else, with or without Shift.
