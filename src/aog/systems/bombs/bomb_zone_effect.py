@@ -57,6 +57,6 @@ class BombZoneEffect(BaseZoneEffect):
                 power = DefenseRules.hit(raw, self._stats.defense(victim))
                 name = f"the {victim.name}"
                 victim.awareness.notice(world.player.position.point)
-            dealt = self._afflictions.harm(world, thrower, victim, power, events)
+            dealt = self._afflictions.harm(world, thrower, victim, power, events, "Bomb")
             if victim.is_player or world.spotted(victim):
                 world.log(f"The bomb hits {name} for {dealt}.", heard=True)

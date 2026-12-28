@@ -60,5 +60,5 @@ class ChargeRules:
         NoiseSystem.ring(world, hero.position.point, events)
         raw = max(1, monster.combat.base_attack * CHARGE_PCT // 100)
         power = IncomingHitRules.blow(raw, "", self._stats.derive(hero))
-        dealt = self._afflictions.harm(world, monster, hero, power, events)
+        dealt = self._afflictions.harm(world, monster, hero, power, events, "Charge")
         world.log(f"The {monster.name} charges into you for {dealt}!", heard=True)

@@ -51,6 +51,6 @@ class SlamZoneEffect(BaseZoneEffect):
             if zone.covers(victim.position.point):
                 raw = giant.combat.base_attack * zone.power // 100
                 power = IncomingHitRules.blow(raw, "", self._stats.derive(victim))
-                dealt = self._afflictions.harm(world, giant, victim, power, events)
+                dealt = self._afflictions.harm(world, giant, victim, power, events, "Slam")
                 hit = f"{who} crushes {EchoRules.victim(victim)} for {dealt}!"
                 world.log(hit, heard=True)

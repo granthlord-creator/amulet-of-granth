@@ -43,6 +43,7 @@ from aog.systems.item_effects.fog_effect import FogEffect
 from aog.systems.mana.mana_system import ManaSystem
 from aog.systems.stats_system import StatsSystem
 from aog.systems.trinkets.guard_traits import GuardTraits
+from aog.systems.wound_rules import WoundRules
 
 
 class StatusSystem(BaseSystem):
@@ -187,6 +188,7 @@ class StatusSystem(BaseSystem):
         if status.poison_turns <= 0:
             return
         player.health.hp -= status.poison
+        WoundRules.tick(world, player, status.poison, "poison")
         status.poison_turns -= 1
         events.append(DamageTickedEvent(player.eid, status.poison, "poison"))
         if status.poison_turns == 0:
@@ -199,6 +201,7 @@ class StatusSystem(BaseSystem):
             return
         damage = self._stats.bleed_damage(player)
         player.health.hp -= damage
+        WoundRules.tick(world, player, damage, "bleed")
         status.bleed_turns -= 1
         events.append(DamageTickedEvent(player.eid, damage, "bleed"))
         if status.bleed_turns == 0:

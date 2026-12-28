@@ -52,6 +52,8 @@ class EchoZoneEffect(BaseZoneEffect):
             if zone.covers(victim.position.point):
                 stats = self._stats.derive(victim)
                 power = IncomingHitRules.blow(striker.combat.base_attack + 1, element, stats)
-                dealt = self._afflictions.harm(world, striker, victim, power, events)
+                dealt = self._afflictions.harm(
+                    world, striker, victim, power, events, "Echoing blow"
+                )
                 blow = f"The {striker.name}'s blow echoes and hits {EchoRules.victim(victim)}"
                 world.log(f"{blow} for {dealt}.", heard=True)
