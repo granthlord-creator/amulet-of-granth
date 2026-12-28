@@ -32,6 +32,8 @@ from aog.core.event_bus import EventBus
 from aog.ecs.world import World
 from aog.events.attack_hit_event import AttackHitEvent
 from aog.events.entity_died_event import EntityDiedEvent
+from aog.events.status_applied_event import StatusAppliedEvent
+from aog.factories.champion_promoter import ChampionPromoter
 from aog.systems.game_rules import GameRules
 
 
@@ -127,3 +129,28 @@ def test_events_reach_the_audio_service(kit) -> None:
     for observer in feedback:
         for subscription in observer.subscriptions:
             subscription.close()
+
+
+def test_the_end_of_a_champion_is_heard(kit) -> None:
+    world = kit.open_field(kit.world(5))
+    bus, audio = EventBus(), NullAudioService()
+    context = SoundContext(FakeSource(world, kit.rules), audio)
+    feedback = [kind(bus, context) for kind in SOUND_FEEDBACK]
+    x, y = world.player.position.point
+    orc = kit.place(world, "orc", (x + 2, y))
+    ChampionPromoter(kit.content).crown(orc, 8, "volatile", ())
+    events = []
+    kit.rules.combat.spell_hit(world, world.player, orc, 9999, events)
+    bus.publish_all(events)
+    assert audio.played.count(SoundCue.REMAINS_SWELL) == 1
+    assert SoundCue.ELEMENT_PROC not in audio.played
+    audio.played.clear()
+    events = []
+    for _ in range(3):
+        kit.rules.zones.tick(world, events)
+    bus.publish_all(events)
+    assert audio.played.count(SoundCue.REMAINS_BURST) == 1
+    audio.played.clear()
+    bus.publish_all([StatusAppliedEvent(world.player.eid, "took_back", 0)])
+    assert audio.played == [SoundCue.REWIND]
+    assert feedback

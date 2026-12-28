@@ -22,22 +22,26 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 | Move | Arrow keys, WASD (Q E Z C diagonals), numpad, or vi keys | Click where you want to go |
 | Attack | Walk into a monster | Click a monster next to you |
 | **Auto-attack** the nearest enemy (walks to it, then hits); with a bow it aims | Space | |
+| **Use your weapon**: strikes as far as it reaches without a step; with a bow it aims | F | |
+| **Look around**: Tab jumps to the next thing, Enter walks there | X | Point at anything |
 | **Auto-explore** (stops when it spots an enemy or reaches an item; skips items you dropped and known bad potions and scrolls) | O | |
 | Wait a turn | . or numpad 5 | Click yourself |
-| Pick up the item you're standing on | G | Click yourself |
+| Pick up the item you're standing on | G or , | Click yourself |
 | Character sheet and bag | I | Click the bag under the minimap |
-| Read a scroll or drink a potion | Open the bag (I) | Double-click or right-click it |
+| Read a scroll or drink a potion | Shift+R or Shift+Q | Double-click or right-click it |
 | Take the stairs (up or down) | Enter (walks to the stairs down first, once you've seen them) | Click the stairs while standing on them |
 | Travel across the floor | V opens the large map | Click a spot on the minimap or the large map |
+| Wear or drop an item | Shift+W or Shift+D | Drag it in the bag |
 | Name the items on the floor | Hold Alt | Point at one to see what it does |
-| Sort the bag | | Click Sort in the bag |
+| Use the bag | Arrow keys and Enter, or an item's letter | Double-click, right-click or drag |
+| Sort the bag | Arrow keys to Sort, then Enter | Click Sort in the bag |
 | Abilities of your class | 1 to 8 | Click the hotbar |
 | Spells | Shift and 1 to 8 (Settings can swap them with the abilities) | Click the hotbar |
 | Shoot a bow or crossbow | Space | Click a distant enemy |
-| Aim a spell or shot | Space for the nearest target, Esc to cancel | Click the target, right-click to cancel |
+| Aim a spell or shot | Space for the nearest target, or movement keys and Enter; Tab for the next one, Esc to cancel | Click the target, right-click to cancel |
 | Spellbook (choose the spells on the hotbar) | M | Click the book under the minimap |
 | **Rewind time** up to 3 turns per Sand, one per press | R | Click the button under the clock |
-| **Peek** into the future | Hold Tab | Click the button under the clock to toggle |
+| **Foresee** the future | Hold Tab | Click the button under the clock to toggle |
 | Save | Ctrl+S | |
 | Help | F1 | |
 | Pause menu (settings, help, save and leave) | Esc | |
@@ -70,7 +74,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Levels.** Killing monsters gives experience. Each level gives you +2 Max HP and +1 to a stat you choose: Strength, Vitality, Dexterity or Intelligence. The cap is level 40. At levels 5, 10, 15 and 20 you also choose one of two new abilities or upgrades for your class.
 
-**Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). The watch in the top left steps once per turn and runs backwards when you rewind; while you peek it shows extra hands for the turns ahead. One Sand takes back up to 3 turns, one per press of R, while sand swirls around the screen. Each new floor gives 2 Sands, and a boss fight allows only one. Some rare late-game items give you more. After a rewind, your next action releases an *Echo*: a ghost of you that repeats the turns you erased at half strength, and that enemies may attack. Peeking is free: hold Tab and ghostly outlines show where each monster will be, for the next 3 turns.
+**Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). The watch in the top left steps once per turn and runs backwards when you rewind; while you foresee it shows extra hands for the turns ahead. One Sand takes back up to 3 turns, one per press of R, while sand swirls around the screen. Each new floor gives 2 Sands, and a boss fight allows only one. Some rare late-game items give you more. After a rewind, your next action releases an *Echo*: a ghost of you that repeats the turns you erased at half strength, and that enemies may attack. Foreseeing is free: hold Tab and ghostly outlines show where each monster will be, for the next 3 turns.
 
 **The Dungeon.** Fight down 15 floors, with a few more monsters and new kinds as you go. Rats and goblins come first, then skeletons and orcs, and at last charging Reavers, Bone Knights and Ogres. Monsters never grow with depth, so the ones that scared you early fall quickly later. Special monsters follow no schedule, so no two runs are alike. Old Grumhold, the Troll King, waits on floor 15. Use his braziers: he heals unless he burns. The stairs behind him lead on. Most floors mix several styles, such as a cave that opens into a pillared hall or a court with a small maze inside. Floors stay exactly as you left them, so you can go back up.
 
@@ -95,7 +99,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 - 9 races and 9 classes with Strength, Vitality, Dexterity and Intelligence, raised by your own choice on every level.
 - 65 spells from tomes in seven schools, and bows and crossbows with many kinds of ammunition.
 - 12 gear slots (helmet, amulet, cape, armour, gloves, belt, boots, two rings, two hands, ammo) and 33 kinds of weapons, shields and armour in rising materials, from rusty to steel in the Dungeon. Jewellery, belts and capes add lifesteal, thorns, regeneration and more. Gear shows on your character, and enchanted gear glows.
-- 12 scrolls and 8 potions, unidentified until you use or identify them.
+- 12 scrolls and 10 potions, unidentified until you use or identify them.
 - Experience levels (cap 40), auto-explore and auto-attack.
 - Inventory and character sheet with drag and drop and double-click.
 - The Dungeon: 15 procedurally generated floors built from 8 layout styles and 7 kinds of region that mix on one floor, themed set-pieces, and up and down stairs. Floors persist.

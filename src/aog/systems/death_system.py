@@ -38,6 +38,7 @@ from aog.systems.loot_system import LootSystem
 from aog.systems.remains.remains_rules import RemainsRules
 from aog.systems.stats_system import StatsSystem
 from aog.systems.traits.modifier_system import ModifierSystem
+from aog.systems.witness_system import WitnessSystem
 
 RELENTLESS_COUNTER = "relentless"
 SURE_REACH = 30
@@ -62,7 +63,10 @@ class DeathSystem(BaseSystem):
         self._stats = StatsSystem(content, modifiers)
         self._kills = KillTraits(self._stats)
 
-    def kill(self, world: World, victim: Entity, events: list[BaseEvent]) -> None:
+    def kill(
+        self, world: World, victim: Entity, events: list[BaseEvent], silent: bool = False
+    ) -> None:
+        """End a life; a silent kill is not seen by the monsters around it."""
         if victim.is_echo:
             victim.health.hp, victim.alive = 0, False
             events.append(EchoFadedEvent(victim.eid))
@@ -78,6 +82,8 @@ class DeathSystem(BaseSystem):
             return
         if self._endings.takes_back(world, victim, events):
             return
+        if not victim.is_player and not silent:
+            WitnessSystem.alarm(world, victim, events)
         if self._bones.collapse(world, victim, events):
             return
         victim.health.hp = 0

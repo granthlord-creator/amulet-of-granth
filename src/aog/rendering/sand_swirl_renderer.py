@@ -6,7 +6,7 @@ Classes or Structs:
 Purpose:
     This module shows that a broken Sand still holds turns to take back.
     The storm is thickest at first and thins with every turn that is used.
-    Three large grains above the hero count the turns that are left.
+    A counter above the hero says how many turns are left.
 
 Description:
     SandSwirlRenderer eases its strength towards the grains left and draws one square per orbit.
@@ -23,20 +23,17 @@ from dataclasses import dataclass
 import pygame
 
 from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
+from aog.rendering.sand_counter_renderer import SandCounterRenderer
 from aog.timeline.timeline import TURNS_PER_SAND
 
 GRAIN_COUNT = 900
 SAND = (240, 200, 90)
 SHADES = ((250, 222, 140), SAND, (196, 150, 62), (140, 104, 48))
-SPENT = (74, 62, 44)
-OUTLINE = (24, 18, 14)
 EASE_TIME = 0.35
 # The middle stays clear, so the fight below can still be read.
 INNER, OUTER = 0.58, 1.25
 TRAIL_STEPS = 6
 TRAIL_ANGLE = 0.011
-COUNTER_RISE = 40
-COUNTER_SPACING = 18
 HAZE_ALPHA = 150
 
 
@@ -63,6 +60,7 @@ class SandSwirlRenderer:
             for _ in range(GRAIN_COUNT)
         ]
         self._haze = self._make_haze()
+        self._counter = SandCounterRenderer()
         self._last_clock = 0.0
         self.strength = 0.0
 
@@ -91,14 +89,16 @@ class SandSwirlRenderer:
         self, screen: pygame.Surface, grains: int, hero: tuple[int, int], clock: float
     ) -> None:
         self.advance(grains, clock)
-        if self.strength <= 0:
-            return
+        self._counter.advance(grains, hero, clock)
+        if self.strength > 0:
+            self._storm(screen, clock)
+        self._counter.draw(screen, grains, hero, clock)
+
+    def _storm(self, screen: pygame.Surface, clock: float) -> None:
         self._haze.set_alpha(int(255 * self.strength))
         screen.blit(self._haze, (0, 0))
         for grain in self._grains[: int(GRAIN_COUNT * self.strength)]:
             self._streak(screen, grain, clock)
-        if grains:
-            self._counter(screen, grains, hero, clock)
 
     @staticmethod
     def _streak(screen: pygame.Surface, grain: SandGrain, clock: float) -> None:
@@ -110,15 +110,3 @@ class SandSwirlRenderer:
             y = SCREEN_HEIGHT / 2 * (1 + math.sin(angle) * grain.radius)
             size = max(1, grain.size - step)
             screen.fill(SHADES[grain.shade], (int(x), int(y), size, size))
-
-    @staticmethod
-    def _counter(
-        screen: pygame.Surface, grains: int, hero: tuple[int, int], clock: float
-    ) -> None:
-        for i in range(TURNS_PER_SAND):
-            full = i < grains
-            x = hero[0] + (i * 2 - TURNS_PER_SAND + 1) * COUNTER_SPACING // 2
-            y = hero[1] - COUNTER_RISE + round(math.sin(clock * 5 + i) * 2 * full)
-            for size, color in ((8, OUTLINE), (6, SAND if full else SPENT)):
-                corners = ((x, y - size), (x + size, y), (x, y + size), (x - size, y))
-                pygame.draw.polygon(screen, color, corners)

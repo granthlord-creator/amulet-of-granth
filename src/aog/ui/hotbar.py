@@ -9,11 +9,13 @@ Purpose:
 
 Description:
     Hotbar asks HotbarLayout for the buttons whenever the known powers change.
-    Each button is drawn by the HotbarSlotPainter and explained by HotbarHints.
+    HotbarSlotPainter draws each button, HotbarVeil fades it and HotbarHints explains it.
     The slot_at method tells the playing state what was clicked.
 """
 
 from __future__ import annotations
+
+from collections.abc import Sequence
 
 import pygame
 
@@ -23,6 +25,7 @@ from aog.ui.hotbar_hints import HotbarHints
 from aog.ui.hotbar_layout import HotbarLayout, HotbarSlot
 from aog.ui.hotbar_powers import HotbarPowers
 from aog.ui.hotbar_slot_painter import HotbarSlotPainter
+from aog.ui.hotbar_veil import HotbarVeil
 from aog.ui.hud_state import HudState
 from aog.ui.keywords import ExplainedTooltip
 from aog.ui.theme import UiTheme
@@ -48,10 +51,21 @@ class Hotbar:
     def slot_at(self, pos: tuple[int, int]) -> str | None:
         return next((slot.slot_id for slot in self.slots if slot.rect.collidepoint(pos)), None)
 
-    def draw(self, screen: pygame.Surface, hud: HudState, mouse: tuple[int, int]) -> None:
+    def draw(
+        self,
+        screen: pygame.Surface,
+        hud: HudState,
+        mouse: tuple[int, int],
+        bodies: Sequence[pygame.Rect] = (),
+    ) -> None:
+        """Bodies are the places of visible monsters, which a button must not hide."""
         self.layout(hud.powers)
         for slot in self.slots:
+            veiled = HotbarVeil.covers(slot, bodies, mouse)
+            under = HotbarVeil.lift(screen, slot.rect) if veiled else None
             self._painter.draw(screen, hud, slot, bool(slot.rect.collidepoint(mouse)))
+            if under is not None:
+                HotbarVeil.lower(screen, slot.rect, under)
 
     def draw_hint(self, screen: pygame.Surface, hud: HudState, mouse: tuple[int, int]) -> None:
         """Drawn after the other panels, so nothing covers the explanation."""

@@ -31,6 +31,7 @@ class MappedKey:
     direction: tuple[int, int] = (0, 0)
     slot: int = -1
     shifted: bool = False
+    key: int = 0
 
 
 class KeyMapper:
@@ -52,8 +53,8 @@ class KeyMapper:
             return MappedKey(InputAction.CONFIRM)
         if key == pygame.K_PERIOD and mod & pygame.KMOD_SHIFT:
             return MappedKey(InputAction.STAIRS)
-        binding = self.bindings.lookup(key)
+        binding = self.bindings.find(key, mod)
         if binding is None:
             return MappedKey(InputAction.NONE)
         shifted = bool(mod & pygame.KMOD_SHIFT)
-        return MappedKey(binding.action, binding.direction, binding.slot, shifted)
+        return MappedKey(binding.action, binding.direction, binding.slot, shifted, key)

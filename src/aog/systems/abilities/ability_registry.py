@@ -192,6 +192,17 @@ class AbilityRegistry:
         keys = self._stats.modifiers.ability_keys(player)
         return tuple(self._by_key[k].variant(player) for k in keys if k in self._by_key)
 
+    def other_forms(self, player: Entity) -> tuple[tuple[int, str, str], ...]:
+        """Buttons that change with the gear: the number, the hidden ability and its gear."""
+        return tuple(
+            (number, key, gear)
+            for number, shown in enumerate(self.for_player(player), start=1)
+            for ability in self._by_key.values()
+            if shown in dict(ability.forms)
+            for key, gear in ability.forms
+            if key != shown
+        )
+
     def pace(self, player: Entity, ability: BaseAbility) -> int:
         """Turns this hero needs before the ability is ready again."""
         return AbilityPace.turns(self._stats.modifiers.of(player), ability.cooldown)

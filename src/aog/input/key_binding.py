@@ -10,7 +10,7 @@ Purpose:
 Description:
     BINDINGS holds one frozen KeyBinding per action, in the order the settings show them.
     The first default key is the main one, and the others are extras such as the numpad.
-    RESERVED_KEYS keep their meaning, and Shift with a hotbar key reaches the second row.
+    RESERVED_KEYS keep their meaning, and KeyChord adds Shift to a key.
 """
 
 from __future__ import annotations
@@ -20,6 +20,7 @@ from dataclasses import dataclass
 import pygame
 
 from aog.input.input_action import InputAction
+from aog.input.key_chord import KeyChord
 
 HOTBAR_KEYS = 8
 
@@ -48,17 +49,23 @@ BINDINGS: tuple[KeyBinding, ...] = (
     _move("down_left", "down-left", -1, 1, pygame.K_z, pygame.K_KP1, pygame.K_b),
     _move("down_right", "down-right", 1, 1, pygame.K_c, pygame.K_KP3, pygame.K_n),
     KeyBinding("attack", "Attack nearest", InputAction.AUTO_ATTACK, (pygame.K_SPACE,)),
+    KeyBinding("weapon", "Use weapon", InputAction.WEAPON, (pygame.K_f,)),
     KeyBinding("wait", "Wait one turn", InputAction.WAIT, (pygame.K_PERIOD, pygame.K_KP5)),
     KeyBinding("rest", "Rest", InputAction.REST, (pygame.K_t,)),
     KeyBinding("explore", "Explore", InputAction.EXPLORE, (pygame.K_o,)),
-    KeyBinding("pick_up", "Pick up", InputAction.PICK_UP, (pygame.K_g,)),
+    KeyBinding("pick_up", "Pick up", InputAction.PICK_UP, (pygame.K_g, pygame.K_COMMA)),
     KeyBinding(
         "stairs", "Stairs", InputAction.STAIRS, (pygame.K_RETURN, pygame.K_KP_ENTER)
     ),
     KeyBinding("labels", "Name items", InputAction.LABELS, (pygame.K_LALT, pygame.K_RALT)),
+    KeyBinding("look", "Look around", InputAction.LOOK, (pygame.K_x,)),
     KeyBinding("rewind", "Rewind", InputAction.REWIND, (pygame.K_r,)),
-    KeyBinding("peek", "Peek", InputAction.PEEK, (pygame.K_TAB, pygame.K_f)),
+    KeyBinding("peek", "Foresee", InputAction.PEEK, (pygame.K_TAB,)),
     KeyBinding("bag", "Character and bag", InputAction.OPEN_BAG, (pygame.K_i,)),
+    KeyBinding("drink", "Drink", InputAction.DRINK, (KeyChord.shift(pygame.K_q),)),
+    KeyBinding("read", "Read", InputAction.READ, (KeyChord.shift(pygame.K_r),)),
+    KeyBinding("wear", "Wear or wield", InputAction.WEAR, (KeyChord.shift(pygame.K_w),)),
+    KeyBinding("drop", "Drop", InputAction.DROP, (KeyChord.shift(pygame.K_d),)),
     KeyBinding("spellbook", "Spellbook", InputAction.OPEN_SPELLBOOK, (pygame.K_m,)),
     KeyBinding("map", "Large map", InputAction.OPEN_MAP, (pygame.K_v,)),
     KeyBinding("help", "Help", InputAction.HELP, (pygame.K_F1, pygame.K_SLASH)),

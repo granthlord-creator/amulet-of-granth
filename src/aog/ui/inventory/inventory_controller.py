@@ -38,7 +38,9 @@ from aog.ui.inventory.constants import (
 from aog.ui.inventory.destroy_guard import DestroyGuard
 from aog.ui.inventory.inventory_command_planner import InventoryCommandPlanner
 from aog.ui.inventory.inventory_host_protocol import InventoryHostProtocol
+from aog.ui.inventory.inventory_keyboard import InventoryKeyboard
 from aog.ui.inventory.inventory_layout import InventoryLayout
+from aog.ui.inventory.new_item_marks import NewItemMarks
 from aog.ui.inventory.pour_menu import DRINK, POUR, PourMenu
 
 
@@ -50,7 +52,9 @@ class InventoryController:
         on_grab: Callable[[str], None] = lambda key: None,
         on_button: Callable[[], None] = lambda: None,
         keys: KeyBindings | None = None,
+        marks: NewItemMarks | None = None,
     ) -> None:
+        self.marks = marks
         self._keys = keys or KeyBindings()
         self._on_grab = on_grab
         self._on_button = on_button
@@ -65,6 +69,7 @@ class InventoryController:
         self.press_pos = self._pointer = (0, 0)
         self.dragging = False
         self._last_click: tuple[CellRef | None, int] = (None, 0)
+        self.keyboard = InventoryKeyboard(self, host, self._keys)
 
     def item_at(self, ref: CellRef | None) -> str | None:
         return self.layout.item_at(self._host.world.player, ref)
@@ -76,17 +81,20 @@ class InventoryController:
         """Returns False when the screen should close."""
         if event.type == pygame.MOUSEMOTION:
             self._pointer = event.pos
+            self.keyboard.pointer.release()
+            self.look_at(self.layout.hit(event.pos))
+        elif event.type == pygame.KEYUP:
+            self.keyboard.on_release(event.key)
+            return True
         if self.pick_for is not None:
             self._handle_pick(event)
             return True
         if self._handle_menu(event) or self.guard.handle(event):
             return True
-        if event.type == pygame.KEYDOWN and (
-            event.key == pygame.K_ESCAPE or self._keys.triggers("bag", event.key)
-        ):
-            return False
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_DELETE:
-            self._destroy_pointed()
+        if event.type == pygame.KEYDOWN:
+            return self._on_key(event)
+        if event.type == pygame.MOUSEBUTTONDOWN and self.keyboard.menu is not None:
+            self.keyboard.click_menu(event.pos)
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:
             ref = self.layout.hit(event.pos)
             if ref and self.item_at(ref):
@@ -94,6 +102,9 @@ class InventoryController:
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             if not PANEL.collidepoint(event.pos):
                 return False
+            asked = self.layout.hit(event.pos) if self.keyboard.prompt else None
+            if asked is not None:
+                return self.keyboard.choose(asked)
             self._press(event.pos, now_ms)
         elif event.type == pygame.MOUSEMOTION and self.press:
             if (
@@ -116,17 +127,39 @@ class InventoryController:
                 self._open_menu(source)
         return True
 
+    def _on_key(self, event: pygame.event.Event) -> bool:
+        """Returns False when the screen should close."""
+        if event.key == pygame.K_ESCAPE and self.keyboard.menu is not None:
+            self.keyboard.menu = None
+        elif event.key == pygame.K_ESCAPE or self._keys.triggers("bag", event.key):
+            return False
+        elif event.key == pygame.K_DELETE:
+            self._destroy_pointed()
+        else:
+            return self.keyboard.on_key(event)
+        return True
+
+    def look_at(self, ref: CellRef | None) -> None:
+        if self.marks is not None:
+            self.marks.see(self.item_at(ref))
+
+    def on_closed(self) -> None:
+        """Nothing is new or half chosen the next time the bag opens."""
+        self.keyboard.reset()
+        if self.marks is not None:
+            self.marks.clear()
+
     def _destroy_pointed(self) -> None:
-        ref = self.layout.hit(self._pointer)
+        ref = self.layout.hit(self.keyboard.pointer.at(self._pointer))
         if ref and self.item_at(ref) and not self.dragging:
             self.guard.request(ref)
 
     def _open_menu(self, ref: CellRef) -> None:
         """Any click on a potion lets an Alchemist choose between drinking and pouring."""
-        if self._pourable(ref):
+        if self.pourable(ref):
             self.menu_for = ref.bag_index
 
-    def _pourable(self, ref: CellRef) -> bool:
+    def pourable(self, ref: CellRef) -> bool:
         brews, player = self._host.rules.brews, self._host.world.player
         return ref.is_bag and brews.can_pour(player, self.item_at(ref))
 
@@ -148,8 +181,7 @@ class InventoryController:
     def _press(self, pos: tuple[int, int], now_ms: int) -> None:
         if SORT_BUTTON.collidepoint(pos):
             self._last_click = (None, 0)
-            self._on_button()
-            self.planner.sort()
+            self.sort()
             return
         ref = self.layout.hit(pos)
         key = self.item_at(ref)
@@ -167,6 +199,10 @@ class InventoryController:
             return
         self.press, self.press_pos, self.dragging = ref, pos, False
         self._on_grab(key)
+
+    def sort(self) -> None:
+        self._on_button()
+        self.planner.sort()
 
     def choices(self) -> tuple[int, ...]:
         """What the player can click while a scroll asks for an item."""
@@ -188,22 +224,30 @@ class InventoryController:
         index = self.pick_for
         cancel = event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE
         if event.type == pygame.MOUSEBUTTONDOWN:
-            code = self._code(self.layout.hit(event.pos))
-            if code in self.choices():
-                self.picked += (code,)
-                if not self.choices():
-                    self.pick_for = None
-                    self.planner.act(UseItemCommand(index, *self.picked))
+            if self.pick(self.layout.hit(event.pos)):
                 return
             cancel = event.button == 3
         if cancel:
             self.pick_for = None
             if not self.is_known(self._host.world.player.inventory.cells[index]):
                 self.planner.act(UseItemCommand(index))
+        elif event.type == pygame.KEYDOWN:
+            self.keyboard.on_key(event)
+
+    def pick(self, ref: CellRef | None) -> bool:
+        """Give the scroll its next target; False when it doesn't work on that item."""
+        code = self._code(ref)
+        if code is None or code not in self.choices():
+            return False
+        self.picked += (code,)
+        if not self.choices():
+            index, self.pick_for = self.pick_for, None
+            self.planner.act(UseItemCommand(index, *self.picked))
+        return True
 
     def double_click(self, ref: CellRef) -> None:
         key = self.item_at(ref)
-        if self._pourable(ref):
+        if self.pourable(ref):
             self._open_menu(ref)
         elif ref.is_bag and self._host.rules.content.item(key).consumable:
             self.use(ref.bag_index)

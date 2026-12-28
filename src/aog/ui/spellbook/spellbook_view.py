@@ -18,10 +18,12 @@ from __future__ import annotations
 import pygame
 
 from aog.components.spellbook_component import MAX_MEMORIZED
+from aog.input.key_bindings import KeyBindings
 from aog.rendering.constants import SCREEN_WIDTH
 from aog.systems.spells.constants import SCHOOL_NAMES
 from aog.ui.hotbar_hints import HotbarHints
 from aog.ui.hud_state import HudState
+from aog.ui.keyboard import LetterLabels, PanelPointer, RectWalker
 from aog.ui.keywords import ExplainedTooltip
 from aog.ui.spellbook.spellbook_layout import PANEL, SpellbookLayout, SpellbookRow
 from aog.ui.theme import UiTheme
@@ -30,8 +32,8 @@ from aog.ui.theme.constants import BODY, BRASS_LIGHT, GLASS_LIFT, LOSS, MANA_TEX
 
 HINT_Y = PANEL.bottom - 48
 TOOLTIP_GAP = 6
-NAME_X = 34
-HINT = "Click a spell to put it on the hotbar or take it off."
+ICON_X, NAME_X = 14, 48
+HINT = "Press a spell's letter or click it to put it on the hotbar or take it off."
 EMPTY = "You know no spells yet. Read spell tomes to learn them."
 
 
@@ -41,12 +43,34 @@ class SpellbookView:
         self._tooltip = ExplainedTooltip(theme)
         self._layout = SpellbookLayout()
         self.rows: list[SpellbookRow] = []
+        self.pointer = PanelPointer()
 
     def spell_at(self, pos: tuple[int, int]) -> str | None:
         for row in self.rows:
             if row.spell_key and row.rect.collidepoint(pos):
                 return row.spell_key
         return None
+
+    def _letters(self, keys: KeyBindings) -> LetterLabels:
+        return LetterLabels(keys.of("spellbook"))
+
+    @property
+    def _spells(self) -> list[SpellbookRow]:
+        return [row for row in self.rows if row.spell_key]
+
+    def spell_of(self, keys: KeyBindings, event: pygame.event.Event) -> str | None:
+        """The spell whose letter was pressed."""
+        index, spells = self._letters(keys).index(event), self._spells
+        if index is None or index >= len(spells):
+            return None
+        self.pointer.point(spells[index].rect)
+        return spells[index].spell_key
+
+    def walk(self, direction: tuple[int, int]) -> None:
+        rects = [row.rect for row in self._spells]
+        rect = RectWalker.step(rects, self.pointer.pos, direction)
+        if rect is not None:
+            self.pointer.point(rect)
 
     def draw(self, screen: pygame.Surface, hud: HudState, mouse: tuple[int, int]) -> None:
         book, spells = hud.world.player.spellbook, hud.rules.content.spells
@@ -66,9 +90,12 @@ class SpellbookView:
         self.rows = self._layout.rows(book.known, spells)
         if not self.rows:
             text.draw(screen, EMPTY, (PANEL.centerx, PANEL.centery), MUTED, center=True)
-        hovered = self.spell_at(mouse)
+        hovered = self.spell_at(self.pointer.at(mouse))
         for row in self.rows:
             self._row(screen, hud, row, row.spell_key == hovered, row.spell_key in book.memorized)
+        letters = self._letters(self._theme.keys.bindings)
+        for i, row in enumerate(self._spells):
+            text.draw(screen, letters.label(i), (row.rect.x + 2, row.rect.y + 7), MUTED)
         self._theme.frames.divider(screen, PANEL.x + 20, HINT_Y - 24, PANEL.w - 40)
         if self.rows:
             text.draw(screen, HINT, (PANEL.centerx, HINT_Y), MUTED, center=True)
@@ -86,7 +113,7 @@ class SpellbookView:
         template = hud.rules.content.spells[row.spell_key]
         if hover:
             screen.fill(GLASS_LIFT, row.rect)
-        screen.blit(self._theme.powers.icon(row.spell_key, usable=ready), (x, y))
+        screen.blit(self._theme.powers.icon(row.spell_key, usable=ready), (x + ICON_X, y))
         text.draw(screen, template.name, (x + NAME_X, y + 7), BRASS_LIGHT if ready else BODY)
         costs, player = hud.rules.spells.costs, hud.world.player
         if template.hp_cost:

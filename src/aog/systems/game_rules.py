@@ -79,6 +79,7 @@ from aog.systems.habits.habit_strike import HabitStrike
 from aog.systems.habits.repel_habit import RepelHabit
 from aog.systems.habits.shove_habit import ShoveHabit
 from aog.systems.habits.ward_off import WardOff
+from aog.systems.habits.weapon_reach import WeaponReach
 from aog.systems.item_effects.item_effect_registry import ItemEffectRegistry
 from aog.systems.item_naming_system import ItemNamingSystem
 from aog.systems.item_use_system import ItemUseSystem
@@ -153,6 +154,7 @@ class GameRules:
     thrown: ThrownWeapons
     talents: TalentSystem
     habits: HabitStrike
+    reach: WeaponReach
 
     @classmethod
     def build(cls, content: ContentRegistry) -> GameRules:
@@ -205,6 +207,7 @@ class GameRules:
         ai = MonsterBrain(combat, spells, zones, monsters, projectiles, charges)
         court = CourtSystem(monsters)
         pastimes = PastimeSystem()
+        habits = HabitStrike(combat, stats)
         sets = WeaponSets(content, stats, equipment, gear_rules)
         thrown = ThrownWeapons(content, sets, loot)
         brews = BrewRules(stats, afflictions)
@@ -288,5 +291,6 @@ class GameRules:
             brews=brews,
             thrown=thrown,
             talents=TalentSystem(content),
-            habits=HabitStrike(combat, stats),
+            habits=habits,
+            reach=WeaponReach(habits),
         )

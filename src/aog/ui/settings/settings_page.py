@@ -34,7 +34,8 @@ from aog.ui.theme.constants import (
 )
 
 WIDTH = 620
-ROW = 30
+ROW = 27
+TEXT_DROP = 7
 HEADER = 34
 TOP = 74
 BUTTON_GAP = 12
@@ -71,7 +72,7 @@ class SettingsPage(BaseSettingsPage):
     def bar(self, index: int) -> pygame.Rect:
         """The volume bar of a row."""
         rect = self.rects[index]
-        return pygame.Rect(self.window.x + VALUE_X + 24, rect.y + 9, BAR_W, 14)
+        return pygame.Rect(self.window.x + VALUE_X + 24, rect.y + 7, BAR_W, 14)
 
     def handle_event(self, event: pygame.event.Event) -> PageAction:
         if event.type == pygame.KEYDOWN:
@@ -138,20 +139,20 @@ class SettingsPage(BaseSettingsPage):
                 screen.fill(GLASS_LIFT, rect)
             color = BRASS_LIGHT if chosen else BODY
             if row.is_button:
-                text.draw(screen, row.label, (rect.centerx, rect.y + 9), color, center=True)
+                text.draw(screen, row.label, (rect.centerx, rect.y + TEXT_DROP), color, center=True)
             else:
-                text.draw(screen, row.label, (rect.x + 16, rect.y + 9), color)
+                text.draw(screen, row.label, (rect.x + 16, rect.y + TEXT_DROP), color)
                 self._draw_value(screen, i, chosen)
 
     def _draw_value(self, screen: pygame.Surface, index: int, chosen: bool) -> None:
         row, rect, text = self.rows[index], self.rects[index], self._theme.text
         assert row.value is not None
         left, arrows = self.window.x + VALUE_X, BRASS_LIGHT if chosen else MUTED
-        text.draw(screen, "<", (left, rect.y + 9), arrows)
-        text.draw(screen, ">", (left + VALUE_W, rect.y + 9), arrows, right=True)
+        text.draw(screen, "<", (left, rect.y + TEXT_DROP), arrows)
+        text.draw(screen, ">", (left + VALUE_W, rect.y + TEXT_DROP), arrows, right=True)
         if row.fraction is None:
-            middle = (left + VALUE_W // 2, rect.y + 9)
+            middle = (left + VALUE_W // 2, rect.y + TEXT_DROP)
             text.draw(screen, row.value(), middle, BODY, center=True)
             return
         self._theme.frames.bar(screen, self.bar(index), row.fraction(), SAND, SAND_DEEP)
-        text.draw(screen, row.value(), (left + VALUE_W - 22, rect.y + 9), BODY, right=True)
+        text.draw(screen, row.value(), (left + VALUE_W - 22, rect.y + TEXT_DROP), BODY, right=True)

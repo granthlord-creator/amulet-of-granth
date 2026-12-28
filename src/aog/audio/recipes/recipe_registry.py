@@ -28,6 +28,7 @@ from aog.audio.recipes.gore_recipe import GoreRecipe
 from aog.audio.recipes.interface_recipe import InterfaceRecipe, InterfaceTouch
 from aog.audio.recipes.liquid_recipe import LiquidKind, LiquidRecipe
 from aog.audio.recipes.omen_recipe import OmenKind, OmenRecipe
+from aog.audio.recipes.remains_recipe import RemainsRecipe
 from aog.audio.recipes.shimmer_recipe import ShimmerRecipe
 from aog.audio.recipes.stairs_recipe import StairsRecipe
 from aog.audio.recipes.weapon_impact_recipe import ImpactStyle, WeaponImpactRecipe
@@ -58,6 +59,8 @@ class RecipeRegistry:
             SoundCue.DEATH_BONES: BodyFallRecipe(FallStyle.BONES),
             SoundCue.DEATH_SPECTRAL: BodyFallRecipe(FallStyle.SPECTRAL),
             SoundCue.PLAYER_DEATH: BellRecipe(98.0, 1.6, 0.95, thud=True, wet=0.45),
+            SoundCue.REMAINS_SWELL: RemainsRecipe(bursting=False, level=0.6),
+            SoundCue.REMAINS_BURST: RemainsRecipe(bursting=True, level=0.85),
             SoundCue.REWIND: BellRecipe(392.0, 0.18, 0.5, reverse=True, wet=0.2),
             SoundCue.IDENTIFY: BellRecipe(E6, 0.25, 0.45),
             SoundCue.POISON_TICK: LiquidRecipe(LiquidKind.POISON, 0.45),

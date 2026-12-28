@@ -26,6 +26,7 @@ from aog.settings.game_settings import MAX_VOLUME
 from aog.settings.lighting_mode import LightingMode
 from aog.settings.pickup_group import PickupGroup
 from aog.settings.settings_store import SettingsStore
+from aog.settings.travel_speed import TravelSpeed
 from aog.ui.settings.base_settings_page import PageAction
 from aog.ui.settings.setting_row import SettingRow
 
@@ -45,6 +46,8 @@ class SettingRows:
             self._volume("Effects", "effects", lambda: self._audio.play(SoundCue.PICKUP)),
             self._volume("Buttons", "buttons", self._sounds.press),
             self._choice("Animation", "animation", tuple(AnimationSpeed), header="Screen"),
+            self._choice("Auto-explore speed", "explore_speed", tuple(TravelSpeed)),
+            self._choice("Click-to-walk speed", "walk_speed", tuple(TravelSpeed)),
             self._choice("Lighting", "lighting", tuple(LightingMode)),
             self._switch("Screen shake", "screen_shake", "On", "Off"),
             self._switch("Reading text", "large_text", "Large", "Normal"),

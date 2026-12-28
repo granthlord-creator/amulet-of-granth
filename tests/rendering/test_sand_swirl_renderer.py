@@ -33,4 +33,5 @@ def test_the_storm_thins_with_every_turn_and_then_settles():
     assert painted(swirl, 0, 1.0) == 0
     thick, thin = painted(swirl, 2, 5.0), painted(swirl, 1, 9.0)
     assert thick > thin > 0
-    assert painted(swirl, 0, 13.0) == 0
+    painted(swirl, 0, 13.0)
+    assert painted(swirl, 0, 17.0) == 0

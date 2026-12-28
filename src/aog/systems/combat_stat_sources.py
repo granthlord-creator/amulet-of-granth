@@ -40,6 +40,7 @@ from aog.systems.constants import (
 )
 from aog.systems.damage_scaling import DamageScaling
 from aog.systems.derived_stats import DerivedStats
+from aog.systems.gear_traits.setup_traits import SetupTraits
 from aog.systems.gear_traits.armour_traits import ArmourTraits
 from aog.systems.ranged.ranged_system import RangedSystem
 from aog.systems.stat_source import ATTRIBUTE, BASE, CLASS, GEAR, LEVEL, StatSource
@@ -73,7 +74,15 @@ class CombatStatSources:
 
     def of(self, world: World, key: str, derived: DerivedStats) -> list[StatSource]:
         """The sources of one of COMBAT_STATS."""
-        return getattr(self, f"_{key}")(world, world.player, derived)
+        sources = getattr(self, f"_{key}")(world, world.player, derived)
+        return self._moody(sources, derived) if key in ("damage", "shot") else sources
+
+    @staticmethod
+    def _moody(sources: list[StatSource], derived: DerivedStats) -> list[StatSource]:
+        """Add what a Boastful, Jealous or Patient weapon changes at the very end."""
+        plain = sum(source.amount for source in sources)
+        change = SetupTraits.shown(plain, derived.mods) - plain
+        return [*sources, StatSource(GEAR, "Trait of your weapon", change)]
 
     @staticmethod
     def _attribute(derived: DerivedStats, key: str, up: int, down: int = 1) -> StatSource:

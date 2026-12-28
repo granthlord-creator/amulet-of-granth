@@ -2,7 +2,7 @@
 
 Every rule, formula and number in the game, taken from the current code and data files.
 
-**Version:** 0.3, 27 December 2026. If balance numbers change later, this guide needs updating too.
+**Version:** 0.31, 28 December 2026. If balance numbers change later, this guide needs updating too.
 
 **Contents:** 1 Basics · 2 Controls · 3 Turns and speed · 4 Attributes · 5 Dealing damage · 6 Taking damage · 7 Stealth · 8 Status effects · 9 Spells · 10 Bows · 11 Levels and perks · 12 Races · 13 Classes and abilities · 14 Monsters · 15 Floors and loot · 16 Items · 17 Spell list · 18 Time magic · 19 Things that don't work as described
 
@@ -38,16 +38,20 @@ Auto-explore and automatic pickup ignore items you dropped yourself, until you p
 | W A S D, arrows, numpad | Move, or attack by walking into an enemy |
 | Q E Z C | Move diagonally |
 | Space | Attack the nearest enemy, or aim and shoot a bow |
+| F | Use your weapon: strike at full reach without stepping, or aim a bow |
+| X | Look around: move the cursor, Tab jumps, Enter walks there |
 | O | Explore automatically |
 | . or numpad 5 | Wait one turn |
 | T | Rest: spend 1 Sand for full health and mana |
-| G | Pick up |
+| G or , | Pick up |
 | Enter | Take the stairs, or walk to the stairs down once you have seen them |
 | 1 2 3 | Class abilities |
 | 4 to 0 | Spells and shooting |
 | R | Rewind: 1 Sand for up to 3 turns, one per press |
-| Tab or F (hold) | Peek into the future |
+| Tab (hold) | Foresee the future |
 | I | Character and bag |
+| Shift+Q, Shift+R | Drink a potion, read a scroll or tome |
+| Shift+W, Shift+D | Wear or wield, drop |
 | M | Spellbook |
 | V | Large map |
 | Alt | Hold to name the items on the floor |
@@ -55,13 +59,17 @@ Auto-explore and automatic pickup ignore items you dropped yourself, until you p
 | Ctrl+S | Save |
 | Esc | Pause and settings |
 
-These are the default keys. Esc > Settings > Change keys puts any of them somewhere else.
+These are the default keys. Esc > Settings > Change keys puts any of them somewhere else, with or without Shift.
+
+**Without the mouse:** in the bag, the arrow keys move from item to item and to the Sort button, and Enter opens a menu of what you can do. Pressing an item's letter opens the same menu. In the spellbook, a spell's letter or Enter puts it on the hotbar. While aiming, blinking or on the large map, the movement keys move a cursor (Shift: five tiles), Tab jumps to the next target and Enter confirms. Space takes the nearest enemy if you haven't moved the cursor.
 
 Click an explored spot on the minimap or the large map to walk there. Every automatic walk stops when a new enemy comes into view.
 
+A small blue diamond on the bag button means that you carry something new. The same sign marks the item in the bag, until you point at it or close the bag.
+
 The **Sort** button in the bag groups gear, potions, scrolls and tomes, and takes no time. **Shift-click** an item to drop it, with its whole stack, or drag it onto **Drop**. Point at an item in the bag and press **Delete**, or drag it onto **Destroy**, to get rid of it for good. Special and enchanted gear asks for a second click first. All of this is free, except for dropping something you wear. Point at gear on the floor to compare it with what you wear. Rest the mouse on a description to have words like Bleed or Backstab explained.
 
-The settings also hold three volumes, the animation speed, the lighting, screen shake and large text. Lighting can be Full, Steady (no flicker or flashes) or Off (the plain picture, which is also the fastest). During a run they offer **auto-pickup** for potions, scrolls, tomes, ammunition and gear. Picking up still costs its normal turn, so it waits while an enemy is in view, and it skips things you dropped yourself.
+The settings also hold three volumes, the animation speed, the pace of auto-explore and of click-to-walk (Slow, Normal, Fast or Instant), the lighting, screen shake and large text. Lighting can be Full, Steady (no flicker or flashes) or Off (the plain picture, which is also the fastest). During a run they offer **auto-pickup** for potions, scrolls, tomes, ammunition and gear. Picking up still costs its normal turn, so it waits while an enemy is in view, and it skips things you dropped yourself.
 
 ## 3. Turns and speed
 
@@ -1030,7 +1038,7 @@ He waits on floor 15, in one big hall with six burning braziers.
 
 - **Braziers:** walk into one to kick it over. The coals spill in a half circle on the far side and stay for 4 turns. Each brazier works once.
 - **Coals** burn everyone in them for 3 more turns: Grumhold for 4 a turn, you for 3, less with fire resistance. They also stop his healing for 12 turns.
-- **Boss rules:** once he has noticed you, you can rewind with one Sand per fight, but not peek or rest. You can't rewind to before the fight, and you can't take it back afterwards. If you leave the floor he heals fully and the braziers burn again.
+- **Boss rules:** once he has noticed you, you can rewind with one Sand per fight, but not foresee or rest. You can't rewind to before the fight, and you can't take it back afterwards. If you leave the floor he heals fully and the braziers burn again.
 - Stuns, freezes, slows and fear last half as long on him.
 - The stairs behind him stay sealed until he is dead. They lead to the Crypts.
 - His perk is not in the game yet.
@@ -1085,6 +1093,7 @@ Every monster is busy with something until it notices you. A pack or party share
 - The shares are for monsters that can do everything. Beasts and The Hunter never argue, and undead only patrol or stand guard. Trolls only sleep or stand guard. Vault guards don't wander off.
 - **Loud noises:** melee hits by you or a monster, and damaging spells. They wake every sleeper within 5 tiles, walls or not, and it attacks at once. A bark wakes everything within 8 tiles.
 - **Quiet:** backstabs, and anything shot from a bow or crossbow. Explosive ammunition is still loud.
+- **A death in sight:** any awake monster that sees another one die within 5 tiles comes for you. Backstab kills don't alert anyone, and neither does a kill while you are hidden.
 - Burning, poison and bleeding also end a sleep, but the monster doesn't know where you are.
 - A monster that loses track of you stands guard from then on.
 
@@ -1278,7 +1287,7 @@ Every weapon does something of its own, even a Rusty one. Enchanted to +3 it doe
 - If a trait changes the same habit, the better number counts. They never add up.
 - The free sword hit comes once per turn at most, and the Greatsword stops one enemy per turn. It does nothing when you are the one who steps closer.
 - Trolls, Ogres and bosses can't be pushed. They are slowed instead.
-- With a Spear, walking straight at an enemy two tiles away strikes instead of stepping.
+- With a Spear, walking straight at an enemy two tiles away strikes instead of stepping. The weapon key (F) and Space do the same.
 - A Rogue's backstab with a dagger deals x3.5 instead of x3.
 - A Ranger's penalty for close shots doesn't count with a Light Crossbow.
 - "Magic" means spells and the abilities that grow with Intelligence, such as Bomb, Elemental Bolt and Blood Curse. "Cost" means mana, or health for a Blood Warlock.
@@ -1381,7 +1390,7 @@ The sizes are those of rings and belts, in the table further down. A Legendary w
 | Trait | Found on | Good | Price |
 |---|---|---|---|
 | Boastful | Melee weapon | +25% damage | Each kill is heard across half the floor |
-| Jealous | Melee weapon, bow, crossbow | +40% damage | Only while nothing else you wear is Awakened |
+| Jealous | Melee weapon, bow, crossbow | +40% damage | Only while nothing else you wear is Awakened. The tooltip names the item that switches it off |
 | Impatient | Melee weapon | Swings 20% faster | Waiting a turn halves your next hit |
 | Fussy | Staff, wand, orb | Spells of one random school, fixed for the item, are 25% stronger | All other spells are 25% weaker |
 | Clingy | Shield | Blocks 20% more often | You can't step away from an enemy next to you |
@@ -1634,7 +1643,7 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 - Resting also costs one Sand. If you rewind past a rest, that Sand comes back.
 - Each new floor gives 2 Sands, up to your maximum, and only once.
 - A boss fight allows one Sand of rewinding. You can't go back to before the fight, or into it once it is over.
-- Peeking is free and shows 3 turns ahead, assuming you wait.
+- Foresee is free and shows 3 turns ahead, assuming you wait.
 - The game remembers the last 100 turns for rewinding.
 - Rewinding also restores the dice, so repeating the same action gives the same result, unless your Echo changes the fight.
 
@@ -1650,7 +1659,7 @@ After you rewind, your next action releases an Echo: a pale blue copy of you tha
 - **Body:** half your maximum health, defense, dodge, block and stealth. Its speed is the same as yours.
 - **Enemies:** they can notice it and attack it. They go for whichever of you is nearer, or pick at random when you are equally near. It doesn't block tiles.
 - **Kills** by your Echo give you the XP and loot. If it is cut down, you lose nothing.
-- It can't follow you up or down stairs. Peeking includes it.
+- It can't follow you up or down stairs. Foresee includes it.
 
 ## 19. Things that don't work as described
 

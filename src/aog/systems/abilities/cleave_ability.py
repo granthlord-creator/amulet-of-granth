@@ -40,6 +40,7 @@ class CleaveAbility(BaseAbility):
     cooldown = 5
     description = "Hits every enemy next to you, 25% harder with a two-handed weapon."
     glyph = "CL"
+    forms = (("shield_bash", "With a shield"), ("cleave", "Without a shield"))
 
     def __init__(
         self,

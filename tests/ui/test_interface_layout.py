@@ -19,14 +19,26 @@ from itertools import combinations, product
 
 import pygame
 
+from aog.app.game_assets import GameAssets
 from aog.components.spellbook_component import MAX_MEMORIZED
+from aog.content.character_choice import CharacterChoice
 from aog.input.key_binding import HOTBAR_KEYS
 from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from aog.rendering.font_book import FontBook
 from aog.rendering.pixel_font.glyphs import GLYPHS
 from aog.states.character_select_state import PREVIEW
 from aog.systems.constants import BUFFS
-from aog.ui.character_preview_panel import COLUMNS_TOP, PADDING, POWER_X, TABLE_TOP, TEXT_LINE
+from aog.ui.character_preview_panel import (
+    COLUMNS_TOP,
+    PADDING,
+    POWER_ROWS,
+    POWER_X,
+    TABLE_TOP,
+    TEXT_LINE,
+    TIGHT_POWER_ROW,
+    TIGHT_POWERS_TOP,
+    CharacterPreviewPanel,
+)
 from aog.ui.constants import BOOK_TOOLS, HUD_PLATES, TIME_TOOLS, TOOL_LOOKS
 from aog.ui.hotbar_hints import HotbarHints
 from aog.ui.hotbar_layout import HotbarLayout
@@ -88,6 +100,27 @@ def test_character_screen_text_fits_for_every_pairing(kit):
         shown = f"{ability.display_name}: {ability.summary}"
         used = POWER_X + text.fonts.width(shown, 22)
         assert used <= PREVIEW.w - 16, key
+
+
+def test_the_warrior_shows_both_shield_bash_and_cleave(kit):
+    theme = UiTheme.build(FontBook())
+    panel = CharacterPreviewPanel(theme, GameAssets.build(kit.content))
+    shown = {}
+    for race, klass in product(kit.content.races.values(), kit.content.classes.values()):
+        choice = CharacterChoice(klass.key, race.key)
+        shown[klass.key] = panel.powers(choice)
+        assert all(
+            POWER_X + theme.text.fonts.width(text, 22) <= PREVIEW.w - 16
+            for _, _, text in shown[klass.key]
+        )
+    assert [(n, key) for n, key, _ in shown["warrior"]] == [
+        (1, "shield_bash"),
+        (1, "cleave"),
+        (2, "brace"),
+        (3, "switch"),
+    ]
+    assert TIGHT_POWERS_TOP + len(shown["warrior"]) * TIGHT_POWER_ROW <= COLUMNS_TOP
+    assert all(len(rows) <= POWER_ROWS for key, rows in shown.items() if key != "warrior")
 
 
 def test_every_status_is_named_for_the_player(kit):

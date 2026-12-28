@@ -111,6 +111,87 @@ def test_opening_the_bag_releases_a_held_peek(machine):
     assert state.controller.inventory_open and not state.controller.peek_active
 
 
+def test_a_question_opens_the_bag_and_the_answer_closes_it(machine):
+    state = advance(machine, PlayingState)
+    screen = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
+    cells = state.session.world.player.inventory.cells
+    cells[:3] = ["steel_helm", "potion_haste", None]
+
+    def shift(key):
+        state.handle_event(pygame.event.Event(pygame.KEYDOWN, key=key, mod=pygame.KMOD_LSHIFT))
+        state.handle_event(pygame.event.Event(pygame.KEYUP, key=key, mod=pygame.KMOD_LSHIFT))
+
+    shift(pygame.K_w)
+    state.draw(screen)
+    assert state.controller.inventory_open and state.session.world.turn == 0
+    press(state, pygame.K_a)
+    assert not state.controller.inventory_open and state.inventory.keyboard.prompt is None
+    assert state.session.world.player.equipment.slots["helmet"] == "steel_helm"
+    shift(pygame.K_r)
+    assert not state.controller.inventory_open, "there is nothing to read"
+    press(state, pygame.K_x)
+    state.draw(screen)
+    assert state.controller.looking
+    press(state, pygame.K_ESCAPE)
+    assert not state.controller.looking and not state.controller.paused
+
+
+def test_the_spellbook_takes_letters_and_arrows(machine):
+    state = advance(machine, PlayingState)
+    screen = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
+    book = state.session.world.player.spellbook
+    for key in list(state.session.rules.content.spells)[:3]:
+        book.learn(key)
+    press(state, pygame.K_m)
+    state.draw(screen)
+    first = state.spellbook._spells[0].spell_key
+    for key in (pygame.K_a, pygame.K_RETURN):
+        before = first in state.session.world.player.spellbook.memorized
+        press(state, key)
+        assert (first in state.session.world.player.spellbook.memorized) != before
+    press(state, pygame.K_DOWN)
+    state.draw(screen)
+    press(state, pygame.K_m)
+    assert not state.controller.spellbook_open and state.spellbook.pointer.pos is None
+
+
+def test_escape_closes_every_open_window(machine):
+    state = advance(machine, PlayingState)
+    screen = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
+    state.session.world.player.inventory.cells[0] = "potion_haste"
+    for key in (pygame.K_i, pygame.K_m, pygame.K_v, pygame.K_x, pygame.K_F1):
+        press(state, key)
+        state.draw(screen)
+        assert state.mode is not state._field
+        press(state, pygame.K_ESCAPE)
+        assert state.mode is state._field, pygame.key.name(key)
+    press(state, pygame.K_i)
+    press(state, pygame.K_a)
+    press(state, pygame.K_ESCAPE)
+    assert state.mode is state._bag, "the first Escape only closes the item's menu"
+    press(state, pygame.K_ESCAPE)
+    assert state.mode is state._field
+    press(state, pygame.K_ESCAPE)
+    state.controller.settings_open = True
+    for mode in (state._pause, state._field):
+        press(state, pygame.K_ESCAPE)
+        assert state.mode is mode
+
+
+def test_closing_the_bag_ends_the_news(machine):
+    state = advance(machine, PlayingState)
+    screen = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
+    world = state.session.world
+    world.floor_items[world.player.position.point] = "potion_haste"
+    press(state, pygame.K_g)
+    assert state.inventory.marks.waiting
+    state.draw(screen)
+    press(state, pygame.K_i)
+    state.draw(screen)
+    press(state, pygame.K_i)
+    assert not state.controller.inventory_open and not state.inventory.marks.waiting
+
+
 def test_a_level_up_waits_for_a_stat_to_be_chosen(machine):
     pygame.init()
     state = advance(machine, PlayingState)

@@ -20,10 +20,9 @@ import pygame
 from aog.input.key_bindings import KeyBindings
 from aog.rendering.text_renderer import TextRenderer
 from aog.ui.theme.constants import BRASS_DARK, INK, OUTLINE, PARCHMENT, PARCHMENT_DARK, UNIT
-from aog.ui.theme.key_labels import KeyLabels
+from aog.ui.theme.key_labels import SHIFT_MARK, KeyLabels
 
 CAP_HEIGHT = 24
-SHIFT_MARK = "\u21e7"
 PADDING = 6
 
 

@@ -22,6 +22,7 @@ from aog.events.bomb_exploded_event import BombExplodedEvent
 from aog.events.projectile_impacted_event import ProjectileImpactedEvent
 from aog.events.projectile_launched_event import ProjectileLaunchedEvent
 from aog.events.zone_created_event import ZoneCreatedEvent
+from aog.systems.champions.constants import BURST_ZONE
 from aog.systems.crafts.constants import PLAIN_ZONES
 
 LAUNCH_VOLUME = 0.6
@@ -51,7 +52,7 @@ class ProjectileSoundFeedback:
         self._c.play_at_tile(SoundCue.CRIT_GORE, event.x, event.y, BOMB_VOLUME)
 
     def on_zone(self, event: ZoneCreatedEvent) -> None:
-        if event.tiles:
+        if event.tiles and event.effect_key != BURST_ZONE:
             x, y = event.tiles[len(event.tiles) // 2]
             cue = SoundCue.DODGE if event.effect_key in PLAIN_ZONES else SoundCue.ELEMENT_PROC
             self._c.play_at_tile(cue, x, y)

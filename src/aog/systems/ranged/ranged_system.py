@@ -30,6 +30,7 @@ from aog.systems.combat_system import CombatSystem
 from aog.systems.damage_scaling import DamageScaling
 from aog.systems.death_system import DeathSystem
 from aog.systems.gear_traits.pace_traits import PaceTraits
+from aog.systems.gear_traits.setup_traits import SetupTraits
 from aog.systems.habits.magazine import Magazine
 from aog.systems.habits.shot_habits import ShotHabits
 from aog.systems.habits.step_habits import StepHabits
@@ -229,7 +230,10 @@ class RangedSystem:
         """The damage of one shot for the interface, or nothing without a loaded launcher."""
         loadout = self.loadout(player)
         power = self.shot_power(player, loadout) if loadout.ready else 0
-        return f"{power}-{power + 2}" if power else ""
+        if not power:
+            return ""
+        mods = self._stats.modifiers.of(player)
+        return "-".join(str(SetupTraits.shown(p, mods)) for p in (power, power + 2))
 
     def _spend(self, world: World, player: Entity, ammo_key: str, shots: int) -> None:
         assert player.equipment is not None

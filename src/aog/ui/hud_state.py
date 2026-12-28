@@ -46,6 +46,8 @@ class HudState:
     grains: int = 0
     boss_sand_spent: bool = False
     revive_turns: int = 0
+    new_items: bool = False
+    looking: bool = False
 
     @property
     def peek_turns(self) -> int:

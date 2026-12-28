@@ -78,10 +78,11 @@ class RangedHitResolver:
         sure = target.status.buffs.pop(FALCON_MARK, 0) > 0
         pierce = min(100, max(0, int(projectile.data.get("ap", 0))))
         missile = "bolt" if ammo.launcher == "crossbow" else "arrow"
+        silent = self._missiles.is_silent(player, target)
         damage = self._missiles.hit(world, player, target, power, pierce, missile, events, sure)
         sharp = ShotHabits.sharpen(ammo, projectile)
         self._effects.on_hit(world, player, target, sharp, damage, events)
-        self._missiles.finish(world, player, target, events)
+        self._missiles.finish(world, player, target, events, silent)
         return damage
 
     def _goes_wide(self, world: World, player: Entity) -> bool:

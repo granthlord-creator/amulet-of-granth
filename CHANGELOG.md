@@ -1,16 +1,45 @@
 # Changelog
 
-## After version 0.3
+## After version 0.31
 
 ### Sands of Time
 
-- **One Sand now takes back up to 3 turns.** Press R once per turn. Sand swirls around the screen, and the grains above your hero show how many turns are left. Your next action ends it.
+- **One Sand now takes back up to 3 turns.** Press R once per turn. Sand swirls around the screen, and glowing grains above your hero count the turns left. A used one crumbles into the storm. Your next action ends it.
 - **Each new floor gives 2 Sands** instead of refilling them all.
 - **You can rewind in boss fights,** with one Sand per fight and never to before it began.
-- **Peeking always shows 3 turns,** even without Sands. Bosses still hide the future.
+- **Foresee always shows 3 turns,** even without Sands. Bosses still hide the future.
 - **Merciful heroes go back 3 turns** for each Sand.
 - Rewinding the stairs no longer earns the Sands of a floor twice.
 - The Chronari and the Chronomancer's Hourglass are gone for now.
+- Saved runs from before this update can't be continued.
+
+### Monsters
+
+- **Busy monsters notice a death.** Anyone awake who sees another monster die within 5 tiles comes for you. Backstab kills stay silent, and so do kills while you are hidden.
+
+### Interface
+
+- **Peek is now called Foresee.**
+- **The Warrior's hidden skill shows** when you create a hero: Shield Bash with a shield, Cleave without one.
+- **Comparing gear is shorter.** Only the numbers that change are listed.
+- **Jealous, Boastful and Patient weapons count in every damage number.** A Jealous weapon also tells you which item switches its bonus off.
+- **The skill bar no longer hides enemies.** Your hero stands a little higher on the screen, and a button turns see-through while an enemy is behind it.
+- **You choose the pace.** Auto-explore and click-to-walk each have their own speed in the settings: Slow, Normal, Fast or Instant. The animation speed no longer changes them.
+- **The whole game can be played with the keyboard.** The mouse still does everything it did.
+  - **Bag:** the arrow keys and Enter reach every item, every slot and the Sort button. Enter opens a small menu of what you can do. Items also have letters as a shortcut.
+  - **Shift+Q** drinks, **Shift+R** reads, **Shift+W** wears or wields, **Shift+D** drops. Each asks which item.
+  - **X** looks around without the mouse. Tab jumps to the next enemy, item or staircase, and Enter walks there.
+  - **Aiming, blinking, the large map and the spellbook** work with the keys too.
+  - A key in the settings can now include Shift.
+- **New: F uses your weapon.** It strikes as far as the weapon reaches and never takes a step, so a Spear hits from a tile away. With several enemies in reach you choose one. With a bow it aims. F no longer foresees; Tab still does.
+- **Space strikes with the full reach of a Spear** instead of walking closer.
+- **New items carry a sign** in the bag and on the bag button, until you have looked at them.
+
+### Sound
+
+- **Volatile Champions swell and burst out loud,** and a Timeworn one turns back time with a chime.
+
+## Version 0.31 (28 December 2026)
 
 ### Balance
 

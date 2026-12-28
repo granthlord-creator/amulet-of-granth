@@ -23,15 +23,13 @@ from aog.ai.constants import STOP_BLOCKED, STOP_DONE, STOP_ENEMY, STOP_ITEM
 from aog.commands.move_command import MoveCommand
 from aog.core.types import Point
 from aog.rendering.constants import GOLD, GREY, RED
-from aog.settings.animation_speed import AnimationSpeed
+from aog.settings.travel_speed import TravelSpeed
 from aog.states.playing.game_session import GameSession
 from aog.systems.projectiles.threat_forecast import ThreatForecast
 
-EXPLORE_STEP_TIME = 0.02
-EXPLORE_STEPS_PER_FRAME = 3
-EXPLORE_MAX_DEBT = -0.05
+STEPS_PER_FRAME = 3
+MAX_DEBT = -0.05
 INSTANT_BUDGET = 0.012
-WALK_STEP_TIME = 0.075
 DANGER_RANGE = 2
 STOP_MESSAGES = {
     STOP_ENEMY: ("Enemy spotted!", RED),
@@ -74,33 +72,37 @@ class AutoPilot:
         self.path.clear()
         self._timer = 0.0
 
+    @property
+    def _busy(self) -> bool:
+        return self.exploring or bool(self.path)
+
+    def _step(self) -> None:
+        if self.exploring:
+            self._explore_step()
+        else:
+            self._walk_step()
+
     def update(self, dt: float) -> None:
-        speed = self._session.settings.animation
-        if speed is AnimationSpeed.INSTANT:
+        if not self._busy:
+            return
+        settings = self._session.settings
+        speed = settings.explore_speed if self.exploring else settings.walk_speed
+        if speed is TravelSpeed.INSTANT:
             self._rush()
             return
-        if self.exploring:
-            self._timer -= dt
-            steps = 0
-            while self.exploring and self._timer <= 0 and steps < EXPLORE_STEPS_PER_FRAME:
-                self._explore_step()
-                self._timer += speed.pause(EXPLORE_STEP_TIME)
-                steps += 1
-            self._timer = max(self._timer, EXPLORE_MAX_DEBT)
-        if self.path:
-            self._timer -= dt
-            if self._timer <= 0:
-                self._walk_step()
-                self._timer = speed.pause(WALK_STEP_TIME)
+        self._timer -= dt
+        steps = 0
+        while self._busy and self._timer <= 0 and steps < STEPS_PER_FRAME:
+            self._step()
+            self._timer += speed.pause
+            steps += 1
+        self._timer = max(self._timer, MAX_DEBT)
 
     def _rush(self) -> None:
         """As many steps as fit in one frame, so even long trips never freeze the picture."""
         end = perf_counter() + INSTANT_BUDGET
-        while (self.exploring or self.path) and perf_counter() < end:
-            if self.exploring:
-                self._explore_step()
-            else:
-                self._walk_step()
+        while self._busy and perf_counter() < end:
+            self._step()
 
     def _explore_step(self) -> None:
         session = self._session

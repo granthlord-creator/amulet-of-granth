@@ -33,7 +33,7 @@ from aog.ui.settings.settings_screen import SettingsScreen
 from aog.ui.theme.constants import MUTED
 
 GAME_NAME = "The Amulet of Granth"
-SUBTITLE = "Rewind fate. Peek at doom. Die for real."
+SUBTITLE = "Rewind fate. Foresee doom. Die for real."
 CENTER_X = SCREEN_WIDTH // 2
 CONTINUE, NEW_GAME, DEBUG_ARENA = "Continue", "New game", "Debug arena"
 CRYPTS, SETTINGS, QUIT = "Explore the Crypts", "Settings", "Quit"
