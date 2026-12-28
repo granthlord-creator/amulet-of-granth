@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from aog.content.character_choice import CharacterChoice
 from aog.ecs.world import World
 from aog.systems.game_rules import GameRules
 from aog.timeline.future_preview import FuturePreview
@@ -46,6 +47,12 @@ class HudState:
     sands_revive: bool = False
     new_items: bool = False
     looking: bool = False
+
+    @property
+    def hero(self) -> CharacterChoice:
+        """Name, race and class of the hero, for the panels that introduce them."""
+        progress = self.world.hero.progression
+        return CharacterChoice(progress.class_key, progress.race_key, name=self.hero_name)
 
     @property
     def peek_turns(self) -> int:

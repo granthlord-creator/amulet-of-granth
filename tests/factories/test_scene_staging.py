@@ -20,7 +20,9 @@ from collections import Counter
 import pytest
 
 from aog.content.constants import ARGUING, PATROLLING, WORKING
+from aog.content.scene_template import LAIR
 from aog.factories.scene_planner import ScenePlanner
+from aog.factories.theme_planner import FloorTheme, ThemePlanner
 from aog.world.game_map import GameMap
 from aog.world.tile_type import TileType
 
@@ -60,10 +62,19 @@ def test_no_scene_comes_twice_and_each_keeps_to_its_floors(kit):
 
 
 def test_every_planned_scene_is_built(kit, runs):
-    planner = ScenePlanner(kit.content)
+    planner, themes = ScenePlanner(kit.content), ThemePlanner(kit.content)
     for seed, run in enumerate(runs):
         for floor, state in run.items():
-            planned = {scene.key for scene in planner.on_floor(seed, floor)}
+            theme = themes.plan(seed, floor).get(floor, FloorTheme()).full
+            kinds = themes.kinds(theme) if theme else set(kit.content.monsters)
+            planned = {
+                scene.key
+                for scene in planner.on_floor(seed, floor)
+                if theme is None or all(role.kind in kinds for role in scene.cast.values())
+            }
+            if theme is not None and "ghoul" not in kinds:
+                scenes = kit.content.scenes
+                planned = {k for k in planned if not any(LAIR in r for r in scenes[k].rows)}
             assert planned == {scene.template.key for scene in state.game_map.scenes}
 
 

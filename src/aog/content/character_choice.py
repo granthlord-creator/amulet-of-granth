@@ -10,7 +10,7 @@ Purpose:
 Description:
     CharacterChoice is a frozen slotted dataclass, safe to hand to a worker thread.
     The race defaults to human so older code paths and tests keep working.
-    The title method gives a text such as "Orc Berserker", and introduce puts the name before it.
+    The kind, title and full_name methods give its texts, with titles read from titles.json.
 """
 
 from __future__ import annotations
@@ -30,9 +30,15 @@ class CharacterChoice:
     sands_revive: bool = False
     name: str = ""
 
-    def title(self, content: ContentRegistry) -> str:
+    def kind(self, content: ContentRegistry) -> str:
+        """Race and class, such as Orc Warrior."""
         return f"{content.races[self.race_key].name} {content.classes[self.class_key].name}"
 
-    def introduce(self, content: ContentRegistry) -> str:
-        """The name with race and class, or only those for a hero without a name."""
-        return ", ".join(part for part in (self.name, self.title(content)) if part)
+    def title(self, content: ContentRegistry) -> str:
+        """What the world calls this race and class, such as Warchief."""
+        return content.titles[self.race_key][self.class_key]
+
+    def full_name(self, content: ContentRegistry) -> str:
+        """Grumbold the Warchief, or The Warchief for a hero without a name."""
+        title = self.title(content)
+        return f"{self.name} the {title}" if self.name else f"The {title}"

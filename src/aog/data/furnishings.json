@@ -103,13 +103,13 @@
   },
   "plague_crypt": {
     "groups": [
-      {"rows": ["zBz", "..."]},
-      {"rows": ["BB"]},
+      {"rows": ["z.z", ".o."]},
+      {"rows": ["uzu"]},
       {"rows": ["zlQ"]},
       {"rows": ["qL"]},
       {"rows": ["ly", "u."]}
     ],
-    "loose": "uzBly",
+    "loose": "uzly",
     "group_count": [8, 12],
     "loose_count": [10, 16]
   },

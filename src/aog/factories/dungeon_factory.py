@@ -101,6 +101,8 @@ class DungeonFactory:
                 kinds = self._themes.area_group(theme.area, number, area_rng)
                 self._areas.stage(floor_state, number, kinds, staged, area_rng)
             ordinary, specials = self._inhabitants(seed, number, theme.full)
+            if game_map.area_ground:
+                specials = specials[:-1]  # The group in the area takes the place of one.
             groups = self._populator.populate(
                 floor_state,
                 number,

@@ -27,6 +27,7 @@ CENTER_X = SCREEN_WIDTH // 2
 WINDOW = pygame.Rect(CENTER_X - 300, SCREEN_HEIGHT // 2 - 230, 600, 440)
 GLASS_SIZE = (33, 44)
 GLASS_SCALE = 4
+TITLE_SIZES = (48, 34, 26)
 SAND_CYCLE = 4.0
 QUIET_TIME = 5.0
 
@@ -49,7 +50,7 @@ class EndScreenOverlay:
 
     def draw_death(self, screen: pygame.Surface, hud: HudState) -> None:
         self._theme.frames.dim(screen, (40, 4, 12, 170))
-        title = f"{hud.hero_name} has fallen" if hud.hero_name else "You have fallen"
+        title = f"{hud.hero.full_name(hud.rules.content)} has fallen"
         self._window(screen, title, LOSS, hud, broken=not hud.can_rewind)
         text, y = self._theme.text, WINDOW.y + 300
         if hud.can_rewind:
@@ -69,9 +70,10 @@ class EndScreenOverlay:
         world = hud.world
         self._theme.frames.dim(screen, (30, 22, 6, 160))
         self._window(screen, "Victory", BRASS_LIGHT, hud)
-        text, y = self._theme.text, WINDOW.y + 300
-        floors = hud.rules.content.last_floor
-        line = f"{hud.hero_name or 'You'} conquered all {floors} floors."
+        text, y = self._theme.text, WINDOW.y + 314
+        name = hud.hero.full_name(hud.rules.content)
+        text.draw(screen, name, (CENTER_X, y - 28), BRASS_LIGHT, center=True)
+        line = f"conquered all {hud.rules.content.last_floor} floors."
         text.draw(screen, line, (CENTER_X, y), BODY, center=True)
         facts = f"{world.kills} kills in {world.turn} turns"
         text.draw(screen, facts, (CENTER_X, y + 28), SAND, center=True)
@@ -86,7 +88,8 @@ class EndScreenOverlay:
         broken: bool = False,
     ) -> None:
         self._theme.frames.window(screen, WINDOW)
-        self._theme.headings.draw(screen, title, CENTER_X, WINDOW.y + 24, 48, color)
+        size = self._theme.text.fonts.fitting(title, TITLE_SIZES, WINDOW.w - 40)
+        self._theme.headings.draw(screen, title, CENTER_X, WINDOW.y + 24, size, color)
         fill = 1 - hud.clock % SAND_CYCLE / SAND_CYCLE
         glass = self._theme.hourglass.glass(
             *GLASS_SIZE, fill, int(hud.clock * 12), GLASS_SCALE, broken=broken
