@@ -1,5 +1,22 @@
 # Changelog
 
+## After version 0.31
+
+### Monsters
+
+- **Busy monsters notice a death.** Anyone awake who sees another monster die within 5 tiles comes for you. Backstab kills stay silent, and so do kills while you are hidden.
+
+### Interface
+
+- **Peek is now called Foresee.**
+- **The Warrior's hidden skill shows** when you create a hero: Shield Bash with a shield, Cleave without one.
+- **Comparing gear is shorter.** Only the numbers that change are listed.
+- **Jealous, Boastful and Patient weapons count in every damage number.** A Jealous weapon also tells you which item switches its bonus off.
+
+### Sound
+
+- **Volatile Champions swell and burst out loud,** and a Timeworn one turns back time with a chime.
+
 ## Version 0.31 (28 December 2026)
 
 ### Balance

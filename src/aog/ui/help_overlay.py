@@ -37,7 +37,7 @@ ACTIONS: tuple[tuple[tuple[str, ...], str], ...] = (
     (("slot_1", "slot_2", "slot_3"), "Abilities of your class"),
     (("Shift", "slot_1", "...", "slot_8"), "Spells (Settings can swap the rows)"),
     (("rewind",), "Rewind one turn (hold for more)"),
-    (("peek",), "Hold to peek into the future"),
+    (("peek",), "Hold to foresee the future"),
     (("bag",), "Character and bag"),
     (("spellbook",), "Spellbook"),
     (("map",), "Large map"),
@@ -48,7 +48,7 @@ ACTIONS: tuple[tuple[tuple[str, ...], str], ...] = (
 )
 RULES = (
     ("sand", TIME, "A rewind or a rest costs 1 Sand. Waiting heals to half. New floors refill."),
-    ("eye", TIME, "Peeking is free. It shows what waiting brings, one turn per Sand you hold."),
+    ("eye", TIME, "Foresee is free. It shows what waiting brings, one turn per Sand you hold."),
     ("star", SAND, "Aiming: click a target, or Space for the nearest. Right-click or Esc cancels."),
     ("book", SAND, "Read tomes to learn spells. Every level lets you raise one stat."),
     ("boot", SAND, "Mouse: click the floor or map to walk. Rest it on things to learn more."),

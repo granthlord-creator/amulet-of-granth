@@ -37,7 +37,7 @@ TOOL_LOOKS: dict[str, tuple[str, tuple[int, int, int]]] = {
 # Name, what it does and what it costs.
 HOTBAR_HINTS: dict[str, tuple[str, str, str]] = {
     "rewind": ("Rewind", "Takes back one turn. Hold the key to keep going.", "1 Sand"),
-    "peek": ("Peek", "Shows one turn ahead for each Sand you hold.", ""),
+    "peek": ("Foresee", "Shows one turn ahead for each Sand you hold.", ""),
     "rest": (
         "Rest",
         f"Restores all health and mana. Without it you only heal to {REGEN_LIMIT_PCT}%.",

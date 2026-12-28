@@ -30,7 +30,7 @@
   {"key": "night_hunger", "name": "Night Hunger", "desc": "Steal another 3% of damage as health", "tags": ["vampire"], "mods": {"lifesteal": 3}},
   {"key": "infernal_core", "name": "Infernal Core", "desc": "Magic and elemental gear deal 20% more, fire immunity", "tags": ["ashborn"], "mods": {"elemental_pct": 20, "resist_fire": 50}},
   {"key": "granite_body", "name": "Granite Body", "desc": "+9 defense", "tags": ["gargoyle"], "mods": {"defense": 9}},
-  {"key": "temporal_echo", "name": "Temporal Echo", "desc": "+1 Sand, peek one more turn", "tags": ["chronari"], "mods": {"sand": 1, "peek_bonus": 1}},
+  {"key": "temporal_echo", "name": "Temporal Echo", "desc": "+1 Sand, foresee one more turn", "tags": ["chronari"], "mods": {"sand": 1, "peek_bonus": 1}},
 
   {"key": "shield_master", "name": "Shield Master", "desc": "Block 15% more often with a shield", "tags": ["warrior", "paladin"], "mods": {"block": 15}},
   {"key": "assassin", "name": "Assassin", "desc": "Backstabs deal 4x instead of 3x", "tags": ["rogue"], "mods": {"backstab": 100}},

@@ -28,6 +28,7 @@ from aog.ui.inventory.inventory_cell_painter import InventoryCellPainter
 from aog.ui.inventory.inventory_controller import InventoryController
 from aog.ui.inventory.inventory_gear_panel import PORTRAIT, InventoryGearPanel
 from aog.ui.inventory.inventory_stats_panel import InventoryStatsPanel
+from aog.ui.inventory.jealousy_lines import JealousyLines
 from aog.ui.inventory.pour_hint import PourHint
 from aog.ui.inventory.pour_menu import PourMenu
 from aog.ui.item_describer import ItemDescriber
@@ -116,6 +117,7 @@ class InventoryView:
         if hovered is None or not key:
             return
         lines = TomeLines.add(world, hud.rules, key, self._describer.lines(world, key))
+        lines += JealousyLines.of(world, hud.rules, key, worn=not hovered.is_bag)
         left = DIVIDERS_X[0] + TOOLTIP_GAP
         if hovered.is_bag:
             lines = PourHint.add(hud.rules, world.player, key, lines)

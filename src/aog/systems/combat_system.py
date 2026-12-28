@@ -177,7 +177,7 @@ class CombatSystem(BaseSystem):
             self._apply_procs(target, procs, events)
         BlowTraits.crush(self._stats, target, stats, crit, events)
         BlowTraits.vanish(player, target, stats, unseen)
-        self._finish(world, player, target, events)
+        self._finish(world, player, target, events, silent=boost.backstab)
         return total
 
     def raw_hit(
@@ -218,11 +218,16 @@ class CombatSystem(BaseSystem):
         return total
 
     def _finish(
-        self, world: World, player: Entity, target: Entity, events: list[BaseEvent]
+        self,
+        world: World,
+        player: Entity,
+        target: Entity,
+        events: list[BaseEvent],
+        silent: bool = False,
     ) -> None:
         if target.health.hp > 0:
             return
-        self._death.kill(world, target, events)
+        self._death.kill(world, target, events, silent)
         if not target.alive:
             self.feed_rampage(player)
 

@@ -37,7 +37,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 | Aim a spell or shot | Space for the nearest target, Esc to cancel | Click the target, right-click to cancel |
 | Spellbook (choose the spells on the hotbar) | M | Click the book under the minimap |
 | **Rewind time** one turn (hold to keep going) | R | Click the button under the clock |
-| **Peek** into the future | Hold Tab | Click the button under the clock to toggle |
+| **Foresee** the future | Hold Tab | Click the button under the clock to toggle |
 | Save | Ctrl+S | |
 | Help | F1 | |
 | Pause menu (settings, help, save and leave) | Esc | |
@@ -70,7 +70,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Levels.** Killing monsters gives experience. Each level gives you +2 Max HP and +1 to a stat you choose: Strength, Vitality, Dexterity or Intelligence. The cap is level 40. At levels 5, 10, 15 and 20 you also choose one of two new abilities or upgrades for your class.
 
-**Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). The watch in the top left steps once per turn and runs backwards when you rewind; while you peek it shows extra hands for the turns ahead. Rewinding one turn (R) costs one Sand, and Sands refill the first time you reach each floor. Some rare late-game items give you more. After a rewind, your next action releases an *Echo*: a ghost of you that repeats the turns you erased at half strength, and that enemies may attack. Peeking is free: hold Tab and ghostly outlines show where each monster will be, one turn ahead for each Sand you hold.
+**Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). The watch in the top left steps once per turn and runs backwards when you rewind; while you foresee it shows extra hands for the turns ahead. Rewinding one turn (R) costs one Sand, and Sands refill the first time you reach each floor. Some rare late-game items give you more. After a rewind, your next action releases an *Echo*: a ghost of you that repeats the turns you erased at half strength, and that enemies may attack. Peeking is free: hold Tab and ghostly outlines show where each monster will be, one turn ahead for each Sand you hold.
 
 **The Dungeon.** Fight down 15 floors, with a few more monsters and new kinds as you go. Rats and goblins come first, then skeletons and orcs, and at last charging Reavers, Bone Knights and Ogres. Monsters never grow with depth, so the ones that scared you early fall quickly later. Special monsters follow no schedule, so no two runs are alike. Old Grumhold, the Troll King, waits on floor 15. Use his braziers: he heals unless he burns. The stairs behind him lead on. Most floors mix several styles, such as a cave that opens into a pillared hall or a court with a small maze inside. Floors stay exactly as you left them, so you can go back up.
 

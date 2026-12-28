@@ -46,7 +46,7 @@ Auto-explore and automatic pickup ignore items you dropped yourself, until you p
 | 1 2 3 | Class abilities |
 | 4 to 0 | Spells and shooting |
 | R | Rewind one turn |
-| Tab or F (hold) | Peek into the future |
+| Tab or F (hold) | Foresee the future |
 | I | Character and bag |
 | M | Spellbook |
 | V | Large map |
@@ -450,7 +450,7 @@ At levels 5, 10, 15 and 20 every class also picks one of two talents, listed und
 | Night Hunger | Steal another 3% of damage as health | Vampire |
 | Infernal Core | Magic and elemental gear deal 20% more, fire immunity | Ashborn |
 | Granite Body | +9 defense | Gargoyle |
-| Temporal Echo | +1 Sand, peek one more turn | Chronari |
+| Temporal Echo | +1 Sand, foresee one more turn | Chronari |
 | Shield Master | Block 15% more often with a shield | Warrior, Paladin |
 | Assassin | Backstabs deal 4x instead of 3x | Rogue |
 | Unstoppable | Fury grows 50% faster | Berserker |
@@ -577,7 +577,7 @@ Living stone. Slow, hard, and nearly unbreakable. **Attributes:** +1 Vit, -1 Spd
 Born outside of time. Rewinds more, lives less. **Attributes:** -2 Str, +2 Int, +1 Dex.
 
 - +2 Sands of Time
-- Peeks one turn further
+- Foresees one turn further
 - Every 4th rewind is free
 - Hasted for 3 turns after every rewind
 - *Drawback:* 20% less health and -2 Strength
@@ -1042,7 +1042,7 @@ He waits on floor 15, in one big hall with six burning braziers.
 
 - **Braziers:** walk into one to kick it over. The coals spill in a half circle on the far side and stay for 4 turns. Each brazier works once.
 - **Coals** burn everyone in them for 3 more turns: Grumhold for 4 a turn, you for 3, less with fire resistance. They also stop his healing for 12 turns.
-- **Boss rules:** no rewinding, no peeking and no resting once he has noticed you, and you can't rewind to before the fight afterwards. If you leave the floor he heals fully and the braziers burn again.
+- **Boss rules:** no rewinding, no foreseeing and no resting once he has noticed you, and you can't rewind to before the fight afterwards. If you leave the floor he heals fully and the braziers burn again.
 - Stuns, freezes, slows and fear last half as long on him.
 - The stairs behind him stay sealed until he is dead. They lead to the Crypts.
 - His perk is not in the game yet.
@@ -1097,6 +1097,7 @@ Every monster is busy with something until it notices you. A pack or party share
 - The shares are for monsters that can do everything. Beasts and The Hunter never argue, and undead only patrol or stand guard. Trolls only sleep or stand guard. Vault guards don't wander off.
 - **Loud noises:** melee hits by you or a monster, and damaging spells. They wake every sleeper within 5 tiles, walls or not, and it attacks at once. A bark wakes everything within 8 tiles.
 - **Quiet:** backstabs, and anything shot from a bow or crossbow. Explosive ammunition is still loud.
+- **A death in sight:** any awake monster that sees another one die within 5 tiles comes for you. Backstab kills don't alert anyone, and neither does a kill while you are hidden.
 - Burning, poison and bleeding also end a sleep, but the monster doesn't know where you are.
 - A monster that loses track of you stands guard from then on.
 
@@ -1394,7 +1395,7 @@ The sizes are those of rings and belts, in the table further down. A Legendary w
 | Trait | Found on | Good | Price |
 |---|---|---|---|
 | Boastful | Melee weapon | +25% damage | Each kill is heard across half the floor |
-| Jealous | Melee weapon, bow, crossbow | +40% damage | Only while nothing else you wear is Awakened |
+| Jealous | Melee weapon, bow, crossbow | +40% damage | Only while nothing else you wear is Awakened. The tooltip names the item that switches it off |
 | Impatient | Melee weapon | Swings 20% faster | Waiting a turn halves your next hit |
 | Fussy | Staff, wand, orb | Spells of one random school, fixed for the item, are 25% stronger | All other spells are 25% weaker |
 | Clingy | Shield | Blocks 20% more often | You can't step away from an enemy next to you |
@@ -1646,8 +1647,8 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 - You start with 3 Sands of Time. Rewinding one turn costs one.
 - Resting also costs one Sand. If you rewind past a rest, that Sand comes back.
 - Sands refill the first time you reach each floor.
-- Peeking is free and shows one turn ahead per Sand you hold, assuming you wait.
-- The Chronari hold 2 more, peek one turn further and get every 4th rewind free, but refill one short.
+- Foresee is free and shows one turn ahead per Sand you hold, assuming you wait.
+- The Chronari hold 2 more, foresee one turn further and get every 4th rewind free, but refill one short.
 - The game remembers the last 100 turns for rewinding.
 - Rewinding also restores the dice, so repeating the same action gives the same result, unless your Echo changes the fight.
 
@@ -1663,7 +1664,7 @@ After you rewind, your next action releases an Echo: a pale blue copy of you tha
 - **Body:** half your maximum health, defense, dodge, block and stealth. Its speed is the same as yours.
 - **Enemies:** they can notice it and attack it. They go for whichever of you is nearer, or pick at random when you are equally near. It doesn't block tiles.
 - **Kills** by your Echo give you the XP and loot. If it is cut down, you lose nothing.
-- It can't follow you up or down stairs. Peeking includes it.
+- It can't follow you up or down stairs. Foresee includes it.
 
 ## 19. Things that don't work as described
 

@@ -40,8 +40,9 @@ class KunaiPayload(BaseProjectilePayload):
         thrower = world.actor(projectile.owner_eid) or world.player
         if not world.hero.alive or not target.alive:
             return
+        silent = self._missiles.is_silent(thrower, target)
         self._missiles.hit(world, thrower, target, projectile.power, 0, "Kunai", events)
         stats = self._stats.derive(thrower)
         if target.health.hp > 0 and stats.mods.has(mk.COATED_KUNAI):
             BladeVenom.coat(thrower, target, stats, events)
-        self._missiles.finish(world, thrower, target, events)
+        self._missiles.finish(world, thrower, target, events, silent)

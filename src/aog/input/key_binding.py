@@ -57,7 +57,7 @@ BINDINGS: tuple[KeyBinding, ...] = (
     ),
     KeyBinding("labels", "Name items", InputAction.LABELS, (pygame.K_LALT, pygame.K_RALT)),
     KeyBinding("rewind", "Rewind", InputAction.REWIND, (pygame.K_r,)),
-    KeyBinding("peek", "Peek", InputAction.PEEK, (pygame.K_TAB, pygame.K_f)),
+    KeyBinding("peek", "Foresee", InputAction.PEEK, (pygame.K_TAB, pygame.K_f)),
     KeyBinding("bag", "Character and bag", InputAction.OPEN_BAG, (pygame.K_i,)),
     KeyBinding("spellbook", "Spellbook", InputAction.OPEN_SPELLBOOK, (pygame.K_m,)),
     KeyBinding("map", "Large map", InputAction.OPEN_MAP, (pygame.K_v,)),

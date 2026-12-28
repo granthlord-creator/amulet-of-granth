@@ -96,7 +96,7 @@
     "skin": [170, 200, 230],
     "stats": {"str": -2, "int": 2, "dex": 1},
     "mods": {"rewind_haste": 3, "sand": 2, "peek_bonus": 1, "free_rewind_every": 4, "sand_refill_penalty": 1, "max_hp_pct": -20},
-    "pros": ["+2 Sands of Time", "Peeks one turn further", "Every 4th rewind is free", "Hasted for 3 turns after every rewind"],
+    "pros": ["+2 Sands of Time", "Foresees one turn further", "Every 4th rewind is free", "Hasted for 3 turns after every rewind"],
     "cons": ["20% less health and -2 Strength", "Unmoored: Sands refill one short on each new floor"]
   }
 ]

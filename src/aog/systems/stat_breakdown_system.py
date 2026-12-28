@@ -23,6 +23,7 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.combat_stat_sources import MARTIAL_LABEL, CombatStatSources
 from aog.systems.constants import HASTE_SPEED, MARTIAL_SPEED, SLOTH_SPEED
+from aog.systems.gear_traits.setup_traits import SetupTraits
 from aog.systems.item_naming_system import ItemNamingSystem
 from aog.systems.ranged.ranged_system import RangedSystem
 from aog.systems.resistance_sources import ResistanceSources
@@ -60,8 +61,12 @@ class StatBreakdownSystem(BaseSystem):
         if key == "max_mana":
             return self._stats.max_mana(player)
         if key == "shot":
-            return self._ranged.shot_power(player, self._ranged.loadout(player))
-        return getattr(self._stats.derive(player), "phys_min" if key == "damage" else key)
+            power = self._ranged.shot_power(player, self._ranged.loadout(player))
+            return SetupTraits.shown(power, self._stats.modifiers.of(player))
+        derived = self._stats.derive(player)
+        if key == "damage":
+            return SetupTraits.shown(derived.phys_min, derived.mods)
+        return getattr(derived, key)
 
     @staticmethod
     def _balanced(total: int, sources: list[StatSource]) -> StatBreakdown:

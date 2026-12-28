@@ -21,6 +21,7 @@ from aog.content.constants import RESIST_NAMES, STAT_NAMES, STATS
 from aog.systems.constants import IMMUNE, MAX_MITIGATION
 from aog.systems.defense_rules import DefenseRules
 from aog.systems.derived_stats import DerivedStats
+from aog.systems.gear_traits.setup_traits import SetupTraits
 from aog.systems.stat_source import CLASS, GEAR, LEVEL, MAGIC, PERK, RACE
 from aog.ui.hud_state import HudState
 from aog.ui.theme import UiTheme
@@ -100,15 +101,17 @@ class InventoryStatsPanel:
         keys = (*STATS, *(row[0] for row in COMBAT_ROWS), *RESIST_NAMES)
         return next((key for key in keys if cls.row_rect(key).collidepoint(pos)), None)
 
-    @staticmethod
-    def hint(hud: HudState, key: str) -> list[Line]:
+    @classmethod
+    def hint(cls, hud: HudState, key: str) -> list[Line]:
         """Tooltip with every single source of one row."""
         parts = hud.rules.breakdown.breakdown(hud.world, key)
         unit = "%" if key in PERCENT else ""
         names = STAT_NAMES | {element: f"{n} resistance" for element, n in RESIST_NAMES.items()}
         name = names.get(key) or next(row[2] for row in COMBAT_ROWS if row[0] == key)
-        spread = f"-{parts.total + 2}" if key in ROLLED and parts.total else ""
-        lines: list[Line] = [(f"{name} {parts.total}{spread}{unit}", BRASS_LIGHT)]
+        value = f"{parts.total}{unit}"
+        if key in ROLLED and parts.total:
+            value = cls._value(hud, hud.rules.stats.derive(hud.world.player), key)
+        lines: list[Line] = [(f"{name} {value}", BRASS_LIGHT)]
         for source in parts.sources:
             sign = "" if key == "attack_time" else "+" if source.amount > 0 else ""
             color = LOSS if source.amount < 0 else SOURCE_COLORS[source.kind]
@@ -185,11 +188,13 @@ class InventoryStatsPanel:
             mana, player = hud.rules.mana, hud.world.player
             return f"{mana.current(player)}/{mana.max_mana(player)}"
         if key == "damage":
-            return f"{derived.phys_min}-{derived.phys_max}"
+            damages = (derived.phys_min, derived.phys_max)
+            return "-".join(str(SetupTraits.shown(damage, derived.mods)) for damage in damages)
         if key == "shot":
             ranged, player = hud.rules.ranged, hud.world.player
             power = ranged.shot_power(player, ranged.loadout(player))
-            return f"{power}-{power + 2}" if power else "-"
+            damages = (SetupTraits.shown(damage, derived.mods) for damage in (power, power + 2))
+            return "-".join(map(str, damages)) if power else "-"
         if key == "max_sand":
             return f"{hud.sand}/{derived.max_sand}"
         return f"{getattr(derived, key)}{'%' if key in PERCENT else ''}"

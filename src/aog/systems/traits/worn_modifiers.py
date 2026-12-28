@@ -41,7 +41,7 @@ class WornModifiers:
             self._add(worn, item.mods)
             if not entity.is_echo and (item.kind != "weapon" or slot == main):
                 self._add(worn, self.habit(item, ItemKey.parse(key).plus))
-        if JEALOUS in worn and sum(self._awakened(key) for key in slots.values()) > 1:
+        if JEALOUS in worn and len(self.awakened(slots)) > 1:
             del worn[JEALOUS]
         return worn
 
@@ -65,6 +65,10 @@ class WornModifiers:
         if plus >= HONED_AT:
             cls._add(numbers, item.honed)
         return numbers
+
+    def awakened(self, slots: Mapping[str, str]) -> list[str]:
+        """Every worn item that is Awakened; a Jealous weapon counts itself."""
+        return [key for key in slots.values() if self._awakened(key)]
 
     def _awakened(self, key: str) -> bool:
         item = self._content.item(key)
