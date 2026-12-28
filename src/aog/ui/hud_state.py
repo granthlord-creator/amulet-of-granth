@@ -43,6 +43,9 @@ class HudState:
     rewinding: bool = False
     clock: float = 0.0
     sands_revive: bool = False
+    grains: int = 0
+    boss_sand_spent: bool = False
+    revive_turns: int = 0
 
     @property
     def peek_turns(self) -> int:

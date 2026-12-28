@@ -21,7 +21,7 @@ You choose this next to your race and class. It is saved with the run and can't 
 | Difficulty | When you die |
 |---|---|
 | **Final death** (default) | The run is over, even if you still hold Sands. |
-| **Merciful** | You may spend all the Sands you hold (at least 1) to go back that many turns. |
+| **Merciful** | You may spend all the Sands you hold (at least 1) to go back 3 turns for each. |
 
 Dying in a boss fight is final on both.
 
@@ -45,7 +45,7 @@ Auto-explore and automatic pickup ignore items you dropped yourself, until you p
 | Enter | Take the stairs, or walk to the stairs down once you have seen them |
 | 1 2 3 | Class abilities |
 | 4 to 0 | Spells and shooting |
-| R | Rewind one turn |
+| R | Rewind: 1 Sand for up to 3 turns, one per press |
 | Tab or F (hold) | Peek into the future |
 | I | Character and bag |
 | M | Spellbook |
@@ -450,7 +450,6 @@ At levels 5, 10, 15 and 20 every class also picks one of two talents, listed und
 | Night Hunger | Steal another 3% of damage as health | Vampire |
 | Infernal Core | Magic and elemental gear deal 20% more, fire immunity | Ashborn |
 | Granite Body | +9 defense | Gargoyle |
-| Temporal Echo | +1 Sand, peek one more turn | Chronari |
 | Shield Master | Block 15% more often with a shield | Warrior, Paladin |
 | Assassin | Backstabs deal 4x instead of 3x | Rogue |
 | Unstoppable | Fury grows 50% faster | Berserker |
@@ -571,17 +570,6 @@ Living stone. Slow, hard, and nearly unbreakable. **Attributes:** +1 Vit, -1 Spd
 - Still as stone: wait a turn to take 30% less damage until you act
 - *Drawback:* -1 Speed and 20% less health
 - *Drawback:* Frost cracks stone: 30% more frost damage
-
-### Chronari
-
-Born outside of time. Rewinds more, lives less. **Attributes:** -2 Str, +2 Int, +1 Dex.
-
-- +2 Sands of Time
-- Peeks one turn further
-- Every 4th rewind is free
-- Hasted for 3 turns after every rewind
-- *Drawback:* 20% less health and -2 Strength
-- *Drawback:* Unmoored: Sands refill one short on each new floor
 
 ## 13. Classes and abilities
 
@@ -1042,7 +1030,7 @@ He waits on floor 15, in one big hall with six burning braziers.
 
 - **Braziers:** walk into one to kick it over. The coals spill in a half circle on the far side and stay for 4 turns. Each brazier works once.
 - **Coals** burn everyone in them for 3 more turns: Grumhold for 4 a turn, you for 3, less with fire resistance. They also stop his healing for 12 turns.
-- **Boss rules:** no rewinding, no peeking and no resting once he has noticed you, and you can't rewind to before the fight afterwards. If you leave the floor he heals fully and the braziers burn again.
+- **Boss rules:** once he has noticed you, you can rewind with one Sand per fight, but not peek or rest. You can't rewind to before the fight, and you can't take it back afterwards. If you leave the floor he heals fully and the braziers burn again.
 - Stuns, freezes, slows and fear last half as long on him.
 - The stairs behind him stay sealed until he is dead. They lead to the Crypts.
 - His perk is not in the game yet.
@@ -1159,7 +1147,6 @@ The last five never appear on floors 1 to 4.
 
 Tier 3 and two-school spells are meant for later branches. Until then they stay just above never.
 
-- **Fixed find:** Chronomancer's Hourglass on floor 8.
 - **Gear chance:** weapons, shields and armour follow the material table in section 16. Of the rest, 70% are rings, amulets, capes and belts. Ammunition is weighted by rarity x (1 + the item's first floor). A plain piece below the floor's most common material is rolled again once.
 
 **Level styles:** more than half of all floors are mosaics of several regions: caves, chambers, pillar halls, ruins, cells, rings and small maze courts. The rest use a classic layout with 2 to 4 patches of other terrain. Extra links are dug only where a wall hides a long way round: up to 12 straight ones that save more than 20 steps, and up to 2 bent ones that save more than 34. Most floors have a second way to the stairs.
@@ -1464,7 +1451,7 @@ They are never plain and have no fixed names. Each one rolls a rank, and its tie
 - **Opposed rings:** 1 in 3 Magic rings has twice the resistance to one element and a weakness of half that size to its opposite. Embers (fire) stands against Winter (frost), and Vipers (venom) against Storms (lightning).
 - **Flawed Legendaries:** 1 in 3 Legendary items of any kind has one more good stat, and one bad one: a weakness or a lower attribute.
 
-Wearing the same trait twice does nothing extra. The old named pieces no longer drop and return later as uniques. The Chronomancer's Hourglass on floor 8 (+2 Int, +2 Sand) is the first of them.
+Wearing the same trait twice does nothing extra. The old named pieces no longer drop and return later as uniques.
 
 ### Bows and crossbows (wood, shot damage)
 
@@ -1643,11 +1630,11 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 
 ## 18. Time magic
 
-- You start with 3 Sands of Time. Rewinding one turn costs one.
+- You start with 3 Sands of Time. One Sand takes back up to 3 turns, one per press. Your next action ends the rewind, and turns you didn't use are lost.
 - Resting also costs one Sand. If you rewind past a rest, that Sand comes back.
-- Sands refill the first time you reach each floor.
-- Peeking is free and shows one turn ahead per Sand you hold, assuming you wait.
-- The Chronari hold 2 more, peek one turn further and get every 4th rewind free, but refill one short.
+- Each new floor gives 2 Sands, up to your maximum, and only once.
+- A boss fight allows one Sand of rewinding. You can't go back to before the fight, or into it once it is over.
+- Peeking is free and shows 3 turns ahead, assuming you wait.
 - The game remembers the last 100 turns for rewinding.
 - Rewinding also restores the dice, so repeating the same action gives the same result, unless your Echo changes the fight.
 

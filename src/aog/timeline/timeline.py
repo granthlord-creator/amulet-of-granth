@@ -4,9 +4,9 @@ Classes or Structs:
 
 Purpose:
     This module owns the live world and every command executed on it.
-    Rewinding a turn or resting costs a Sand of Time, which is kept outside the world so a rewind
-    never refunds itself.
-    Sands refill the first time each floor is reached, and race traits can bend these rules.
+    A Sand of Time buys a few turns of rewinding or one rest, and is kept outside the world so a
+    rewind never refunds itself.
+    Each floor gives new Sands only once, and a boss fight allows a single Sand of rewinding.
 
 Description:
     Timeline attaches a WorldMemento to every timed command and keeps only the newest hundred,
@@ -35,6 +35,9 @@ from aog.timeline.future_simulator import FutureSimulator
 from aog.timeline.world_memento import WorldMemento
 
 MAX_SNAPSHOTS = 100
+TURNS_PER_SAND = 3
+SANDS_PER_FLOOR = 2
+PEEK_TURNS = 3
 REWIND_TAG = "rewind"
 
 
@@ -50,7 +53,10 @@ class Timeline:
         self._recording: tuple[EchoTurn, ...] = ()
         self.revision = 0
         self.rewinds = 0
-        self.owned_sand = self.refill_sand
+        self.grains = 0
+        self._in_boss_fight = self._boss_sand_spent = False
+        self._paid_floors = {world.floor}
+        self.owned_sand = self.max_sand
 
     @property
     def sand(self) -> int:
@@ -78,15 +84,23 @@ class Timeline:
         return self._rules.stats.derive(self.world.player).max_sand
 
     @property
-    def refill_sand(self) -> int:
-        penalty = self._mods().get(mk.SAND_REFILL_PENALTY)
-        return max(0, self.max_sand - penalty)
+    def boss_sand_spent(self) -> bool:
+        """The one Sand a boss fight allows was already used in the fight under way."""
+        return self._boss_sand_spent and BossRules.fighting(self.world)
+
+    def _reach_floor(self) -> None:
+        """Give the Sands of a new floor; rewinding the stairs never earns them again."""
+        if self.world.floor in self._paid_floors:
+            return
+        self._paid_floors.add(self.world.floor)
+        gain = SANDS_PER_FLOOR - self._mods().get(mk.SAND_REFILL_PENALTY)
+        self.owned_sand = min(self.owned_sand + max(0, gain), self.max_sand)
 
     @property
     def peek_turns(self) -> int:
         if BossRules.fighting(self.world):
             return 0
-        return self.sand + self._mods().get(mk.PEEK_BONUS)
+        return PEEK_TURNS + self._mods().get(mk.PEEK_BONUS)
 
     def _mods(self) -> Modifiers:
         return self._rules.modifiers.of(self.world.player)
@@ -121,32 +135,39 @@ class Timeline:
                 self.journal.append(command.to_record())
                 self.revision += 1
             return events
-        in_fight = BossRules.fighting(self.world)
+        was_fighting = BossRules.fighting(self.world)
         memento, old_echo = WorldMemento.capture(self.world), self.world.echo
         self._release_echo(self.world)
         events = command.execute(self.world, self._rules)
         if events is None:
             self.world.echo = old_echo
             return None
-        self._recording = ()
+        self._recording, self.grains = (), 0
         command.remember(memento)
         self.history.append(command)
         self.journal.append(command.to_record())
         self._undoable.append(command)
         if len(self._undoable) > MAX_SNAPSHOTS:
             self._undoable.popleft().forget()
-        if in_fight or BossRules.fighting(self.world):
+        fighting = BossRules.fighting(self.world)
+        if {was_fighting, fighting} != {self._in_boss_fight}:
             self._seal()
+            self._in_boss_fight, self._boss_sand_spent = fighting, False
         if any(isinstance(e, FloorChangedEvent) and e.first_visit for e in events):
-            self.owned_sand = self.refill_sand
+            self._reach_floor()
         self.owned_sand = min(self.owned_sand - command.sand_cost, self.max_sand)
         self.revision += 1
         return events
 
     def _seal(self) -> None:
-        """A boss fight can't be taken back, and neither can anything before it."""
+        """The start and the end of a boss fight are final, so no rewind crosses them."""
         while self._undoable:
             self._undoable.pop().forget()
+
+    @property
+    def revive_turns(self) -> int:
+        """How far back a merciful death would go."""
+        return min(self.sand * TURNS_PER_SAND, self.undoable_turns())
 
     def undoable_turns(self) -> int:
         """How many past turns still have a snapshot to return to."""
@@ -156,8 +177,22 @@ class Timeline:
         if not self._undoable:
             return False
         if not self.world.player.alive:
-            return self.choice.sands_revive and self.sand > 0
+            fighting = BossRules.fighting(self.world)
+            return self.choice.sands_revive and self.sand > 0 and not fighting
+        return self.grains > 0 or self._can_open()
+
+    def _can_open(self) -> bool:
+        """Whether another Sand can be broken, once the last one has no turns left."""
+        if self.boss_sand_spent:
+            return False
         return self.sand > 0 or self._is_free_rewind(self.rewinds + 1)
+
+    def _open(self) -> None:
+        """Break a Sand, which holds a few turns to take back."""
+        self.rewinds += 1
+        if not self._is_free_rewind(self.rewinds):
+            self.owned_sand -= 1
+        self.grains = TURNS_PER_SAND
 
     def rewind(self, turns: int = 1) -> bool:
         if not self.can_rewind():
@@ -165,31 +200,29 @@ class Timeline:
         if not self.world.player.alive:
             self._revive()
             return True
-        cost = 0
-        count = 0
-        while count < min(turns, self.undoable_turns()):
-            free = self._is_free_rewind(self.rewinds + count + 1)
-            if not free and cost >= self.sand:
+        for _ in range(turns):
+            if not self.can_rewind():
                 break
-            cost += 0 if free else 1
-            count += 1
-        undone = list(self._undoable)[len(self._undoable) - count :]
-        refund = sum(command.sand_cost for command in undone)
-        self.undo_turns(count)
-        self.owned_sand = min(self.max_sand, self.owned_sand - cost + refund)
-        self.rewinds += count
+            if not self.grains:
+                self._open()
+            refund = self._undoable[-1].sand_cost
+            self.undo_turns(1)
+            self.grains -= 1
+            self.owned_sand = min(self.max_sand, self.owned_sand + refund)
         return True
 
     def _revive(self) -> None:
-        """Undo a death: one turn back per Sand, and every Sand is spent."""
-        turns = min(self.sand, self.undoable_turns())
-        self.undo_turns(turns)
+        """Undo a death: every Sand is spent, and each takes back its full share of turns."""
+        sands = self.sand
+        self.undo_turns(self.revive_turns)
         self.sand = 0
-        self.rewinds += turns
+        self.rewinds += sands
 
     def undo_turns(self, count: int) -> None:
         """Take back turns for free and record them for the Echo; loading a save uses this too."""
         for _ in range(min(count, self.undoable_turns())):
+            if BossRules.fighting(self.world):
+                self._boss_sand_spent = True
             command = self._undoable.pop()
             before = command.undo()
             turn = EchoRecorder.record(command, before, self.world.time)
@@ -215,5 +248,5 @@ class Timeline:
 
     def peek(self, turns: int | None = None) -> FuturePreview:
         """Synchronous future simulation; the interface uses PeekService instead."""
-        count = self.sand if turns is None else turns
+        count = self.peek_turns if turns is None else turns
         return FutureSimulator(self._rules).simulate(self.future_world(), count, self.revision)

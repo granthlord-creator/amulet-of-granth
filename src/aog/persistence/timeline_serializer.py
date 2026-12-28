@@ -47,6 +47,7 @@ class TimelineSerializer:
             choice.race_key,
             timeline.rewinds,
             sands_revive=choice.sands_revive,
+            grains=timeline.grains,
         )
 
     def restore(self, record: SaveRecord) -> Timeline:
@@ -61,4 +62,5 @@ class TimelineSerializer:
                 timeline.step(command, replaying=True)
         timeline.owned_sand = record.sand
         timeline.rewinds = record.rewinds
+        timeline.grains = record.grains
         return timeline

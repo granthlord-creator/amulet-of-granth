@@ -37,7 +37,6 @@ from aog.rendering.constants import GREY
 from aog.rendering.lighting import FixturePlacer, LightFixture, LightMood
 from aog.rendering.projectile_tracker import ProjectileTracker
 from aog.rendering.visual_tracker import VisualTracker
-from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.game_rules import GameRules
 from aog.settings.game_settings import GameSettings
 from aog.timeline.timeline import Timeline
@@ -144,10 +143,12 @@ class GameSession:
         if not self.timeline.can_rewind():
             if not self.world.player.alive:
                 self.refuse("Death is final", GREY)
+            elif self.timeline.boss_sand_spent:
+                self.refuse("Only one Sand per boss fight", GREY)
             elif self.timeline.sand <= 0:
                 self.refuse("No sand left!", GREY)
-            elif BossRules.fighting(self.world):
-                self.refuse("No rewinding in a boss fight", GREY)
+            else:
+                self.refuse("Nothing to take back", GREY)
             return False
         before = {e.eid for e in self.world.entities if e.alive}
         self.timeline.rewind(1)

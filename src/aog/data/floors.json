@@ -69,7 +69,7 @@
     "undead_wolf_pack": ["undead_wolf", "undead_wolf", "undead_wolf"],
     "guard_post": ["crypt_guardian", "bone_priest", "skeleton_archer"]
   },
-  "fixed_loot": {"chrono_hourglass": 8},
+  "fixed_loot": {},
   "branch_loot": ["scroll_acquirement"],
   "consumables_per_floor": 3
 }

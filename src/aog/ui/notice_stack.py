@@ -49,7 +49,10 @@ class NoticeStack:
     @staticmethod
     def notices(hud: HudState) -> list[Notice]:
         rows: list[Notice] = []
-        if hud.rewinding:
+        if hud.grains:
+            left = f"{hud.grains} more turn{'s' * (hud.grains > 1)} in this Sand"
+            rows.append(Notice("rewind", f"Time runs backwards: {left}", SAND))
+        elif hud.rewinding:
             rows.append(Notice("rewind", "Time runs backwards", TIME))
         if hud.peek_active and hud.preview is not None:
             rows.append(Notice("eye", *PeekBanner.message(hud.world, hud.preview)))

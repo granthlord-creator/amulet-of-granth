@@ -22,6 +22,6 @@ Approved by Kemal on 2026-12-24. **Built** on branch `fixed-monsters` on 2026-12
 | Vampire | Lifesteal, 5% instead of 3% | Nothing (was Mist Form) |
 | Ashborn | Random mutations | 20% chance to set melee attackers on fire (was Hellfire) |
 | Gargoyle | Stone skin that grows with level | Wait a turn: 30% less damage until you act (was Statue Form) |
-| Chronari | More Sands, cheaper rewinds | Hasted for 3 turns after a rewind (was Borrowed Moment) |
+| Chronari (taken out for now, see [SHELVED.md](SHELVED.md)) | More Sands, cheaper rewinds | Hasted for 3 turns after a rewind (was Borrowed Moment) |
 
 Drawbacks stay as they are, except the stealth ones, which move to the classes. All new numbers are first guesses and need testing in fights.

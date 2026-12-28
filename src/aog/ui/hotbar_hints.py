@@ -15,12 +15,11 @@ Description:
 
 from __future__ import annotations
 
-from aog.systems.bosses.boss_rules import BossRules
 from aog.ui.closed_place import ClosedPlace
 from aog.ui.constants import HOTBAR_HINTS
 from aog.ui.facts.skill_lines import SkillLines
 from aog.ui.hud_state import HudState
-from aog.ui.theme.constants import BODY, BRASS_LIGHT, LOSS, MUTED, SAND
+from aog.ui.theme.constants import BODY, BRASS_LIGHT, GAIN, LOSS, MUTED, SAND
 from aog.ui.tooltip import Line
 
 
@@ -38,6 +37,8 @@ class HotbarHints:
         lines: list[Line] = [(title, BRASS_LIGHT), (description, BODY)]
         if cost:
             lines.append((f"Cost: {cost}", SAND))
+        if slot_id == "rewind" and hud.grains:
+            lines.append((f"Turns left in this Sand: {hud.grains}", GAIN))
         if slot_id == "rewind" and not hud.can_rewind:
             lines.append((cls._no_rewind(hud), LOSS))
         if slot_id == "rest":
@@ -58,8 +59,8 @@ class HotbarHints:
 
     @staticmethod
     def _no_rewind(hud: HudState) -> str:
-        if BossRules.fighting(hud.world):
-            return "Not in a boss fight"
+        if hud.boss_sand_spent:
+            return "Only one Sand per boss fight"
         return "No Sand left" if hud.sand <= 0 else "Nothing to take back yet"
 
     @classmethod

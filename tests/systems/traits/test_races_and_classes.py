@@ -39,7 +39,7 @@ def test_content_is_complete(kit):
 
 @pytest.mark.parametrize(
     "race,klass",
-    list(itertools.product(["human", "orc", "gargoyle", "chronari"], ["monk", "paladin"])),
+    list(itertools.product(["human", "orc", "gargoyle", "vampire"], ["monk", "paladin"])),
 )
 def test_pairings_play(kit, race, klass):
     timeline = kit.timeline(11, klass, race)
@@ -61,10 +61,8 @@ def test_races_change_numbers(kit):
     human = stats.derive(kit.world(1, "warrior", "human").player)
     elf = stats.derive(kit.world(1, "warrior", "high_elf").player)
     vampire = stats.derive(kit.world(1, "warrior", "vampire").player)
-    chronari = stats.derive(kit.world(1, "warrior", "chronari").player)
     assert elf.max_hp < human.max_hp and elf.crit > human.crit
     assert human.lifesteal == 0 < vampire.lifesteal <= 5
-    assert chronari.max_sand == human.max_sand + 2
 
 
 def test_orc_is_relentless_once_per_floor(kit):

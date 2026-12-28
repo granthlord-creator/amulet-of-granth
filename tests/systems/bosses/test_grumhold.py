@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module checks the fight against Old Grumhold in his own hall.
     Fire has to stop his healing, and his slam has to be avoidable.
-    Boss fights must not be rewound, peeked, rested through or worn down by stairs.
+    Boss fights must not be peeked, rewound past one Sand, rested through or worn down by stairs.
 
 Description:
     Every test starts a real run and enters the last floor.
@@ -18,6 +18,7 @@ from __future__ import annotations
 import pytest
 
 from aog.core.fan_shape import fan_tiles
+from aog.content.character_choice import CharacterChoice
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.bosses.constants import SLAM_KEY, SLAM_ZONE, SMASH_KEY
 from aog.timeline.world_fingerprint import WorldFingerprint
@@ -124,7 +125,7 @@ def test_rage_makes_him_fast_and_smashes_braziers(kit, hall):
     assert SMASH_KEY in boss.status.buffs
 
 
-def test_no_rewinding_peeking_or_resting_in_the_fight(kit, hall):
+def test_no_peeking_or_resting_in_the_fight(kit, hall):
     kit.step(hall, "wait")
     assert hall.can_rewind() and hall.peek_turns > 0
     meet(kit, hall)
@@ -133,6 +134,33 @@ def test_no_rewinding_peeking_or_resting_in_the_fight(kit, hall):
     assert BossRules.fighting(hall.world)
     assert not hall.can_rewind() and not hall.rewind() and hall.peek_turns == 0
     assert kit.rules.rests.refusal(hall.world, 3) == "Can't rest in a boss fight"
+
+
+def test_a_fight_allows_one_sand_and_never_goes_back_before_it(kit, hall):
+    kit.step(hall, "wait")
+    meet(kit, hall)
+    hall.world.player.health.hp = 900
+    for _ in range(2):
+        kit.step(hall, "wait")
+    assert hall.undoable_turns() == 1
+    for _ in range(4):
+        kit.step(hall, "wait")
+    assert hall.rewind(5) and hall.undoable_turns() == 2
+    assert hall.sand == 2 and hall.boss_sand_spent and not hall.can_rewind()
+    kit.step(hall, "wait")
+    assert not hall.can_rewind()
+
+
+def test_a_merciful_hero_cannot_undo_a_death_by_a_boss(kit):
+    timeline = kit.serializer.new_timeline(3, CharacterChoice("warrior", "human", True))
+    kit.rules.floors.enter(timeline.world, 15)
+    timeline.world.player.health.hp = 900
+    meet(kit, timeline)
+    for _ in range(3):
+        kit.step(timeline, "wait")
+    assert timeline.can_rewind()
+    timeline.world.player.health.hp, timeline.world.player.alive = 0, False
+    assert not timeline.can_rewind()
 
 
 def test_leaving_heals_him_and_seals_the_past(kit, hall):

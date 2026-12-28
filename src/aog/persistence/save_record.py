@@ -5,7 +5,7 @@ Classes or Structs:
 Purpose:
     This module defines exactly what a save file contains.
     A run is fully described by its seed, its race and class, and the commands and rewinds made.
-    The Sands of Time left and the rewind count are stored too because they live outside the world.
+    The Sands left, an open rewind and the rewind count are stored too, as they live outside the world.
 
 Description:
     SaveRecord is a frozen slotted dataclass with to_json and from_json helpers.
@@ -20,7 +20,7 @@ from dataclasses import dataclass
 
 from aog.content.character_choice import DEFAULT_RACE
 
-SAVE_VERSION = 38
+SAVE_VERSION = 39
 
 
 @dataclass(frozen=True, slots=True)
@@ -33,6 +33,7 @@ class SaveRecord:
     rewinds: int = 0
     version: int = SAVE_VERSION
     sands_revive: bool = False
+    grains: int = 0
 
     def to_json(self) -> str:
         return json.dumps(
@@ -45,6 +46,7 @@ class SaveRecord:
                 "race": self.race_key,
                 "rewinds": self.rewinds,
                 "revive": self.sands_revive,
+                "grains": self.grains,
             }
         )
 
@@ -62,4 +64,5 @@ class SaveRecord:
             str(data.get("race", DEFAULT_RACE)),
             int(data.get("rewinds", 0)),
             sands_revive=bool(data.get("revive", False)),
+            grains=int(data.get("grains", 0)),
         )

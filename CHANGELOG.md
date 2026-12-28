@@ -2,6 +2,16 @@
 
 ## After version 0.3
 
+### Sands of Time
+
+- **One Sand now takes back up to 3 turns.** Press R once per turn. Sand swirls around the screen, and the grains above your hero show how many turns are left. Your next action ends it.
+- **Each new floor gives 2 Sands** instead of refilling them all.
+- **You can rewind in boss fights,** with one Sand per fight and never to before it began.
+- **Peeking always shows 3 turns,** even without Sands. Bosses still hide the future.
+- **Merciful heroes go back 3 turns** for each Sand.
+- Rewinding the stairs no longer earns the Sands of a floor twice.
+- The Chronari and the Chronomancer's Hourglass are gone for now.
+
 ### Balance
 
 - **Mana matters now.** It comes back almost five times slower. Resting still refills it.
