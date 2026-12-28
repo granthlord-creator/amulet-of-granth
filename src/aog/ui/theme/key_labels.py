@@ -17,10 +17,12 @@ from __future__ import annotations
 
 import pygame
 
+from aog.input.key_chord import KeyChord
 from aog.rendering.pixel_font.glyphs import GLYPHS
 
 LONGEST = 6
 NO_KEY = "-"
+SHIFT_MARK = "\u21e7"
 SHORT: dict[int, str] = {
     pygame.K_SPACE: "Space",
     pygame.K_RETURN: "Enter",
@@ -55,6 +57,8 @@ class KeyLabels:
     def of(key: int | None) -> str:
         if key is None:
             return NO_KEY
+        if KeyChord.is_shifted(key):
+            return SHIFT_MARK + KeyLabels.of(KeyChord.plain(key))
         if key in SHORT:
             return SHORT[key]
         name = chr(key).upper() if 32 < key < 0x3000 else pygame.key.name(key).title()

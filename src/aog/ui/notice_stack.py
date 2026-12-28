@@ -42,6 +42,9 @@ class Notice:
     color: Color
 
 
+BLINK_HINT = "Blink: click a spot, or move there and press Enter (Esc cancels)"
+
+
 class NoticeStack:
     def __init__(self, theme: UiTheme) -> None:
         self._theme = theme
@@ -54,11 +57,13 @@ class NoticeStack:
         if hud.peek_active and hud.preview is not None:
             rows.append(Notice("eye", *PeekBanner.message(hud.world, hud.preview)))
         if hud.blinking:
-            rows.append(Notice("spark", "Blink: click a spot you can see (Esc cancels)", TIME))
+            rows.append(Notice("spark", BLINK_HINT, TIME))
         if hud.aiming_label:
-            hint = hud.aiming_hint or "click a target, Space for nearest"
+            hint = hud.aiming_hint or "click or move to a target, Space for nearest"
             sentence = f"{hud.aiming_label}: {hint} (Esc cancels)"
             rows.append(Notice("star", sentence, TIME))
+        if hud.looking:
+            rows.append(Notice("eye", "Look: Tab jumps, Enter walks there (Esc closes)", TIME))
         if hud.exploring:
             rows.append(Notice("boot", "Exploring... any key stops", SAND))
         if hud.banner_visible and not hud.blinking:

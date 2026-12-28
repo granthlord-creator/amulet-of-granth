@@ -14,6 +14,14 @@
 - **Jealous, Boastful and Patient weapons count in every damage number.** A Jealous weapon also tells you which item switches its bonus off.
 - **The skill bar no longer hides enemies.** Your hero stands a little higher on the screen, and a button turns see-through while an enemy is behind it.
 - **You choose the pace.** Auto-explore and click-to-walk each have their own speed in the settings: Slow, Normal, Fast or Instant. The animation speed no longer changes them.
+- **The whole game can be played with the keyboard.** The mouse still does everything it did.
+  - **Bag:** the arrow keys and Enter reach every item, every slot and the Sort button. Enter opens a small menu of what you can do. Items also have letters as a shortcut.
+  - **Shift+Q** drinks, **Shift+R** reads, **Shift+W** wears or wields, **Shift+D** drops. Each asks which item.
+  - **X** looks around without the mouse. Tab jumps to the next enemy, item or staircase, and Enter walks there.
+  - **Aiming, blinking, the large map and the spellbook** work with the keys too.
+  - A key in the settings can now include Shift.
+- **New: F uses your weapon.** It strikes as far as the weapon reaches and never takes a step, so a Spear hits from a tile away. With several enemies in reach you choose one. With a bow it aims. F no longer foresees; Tab still does.
+- **Space strikes with the full reach of a Spear** instead of walking closer.
 - **New items carry a sign** in the bag and on the bag button, until you have looked at them.
 
 ### Sound

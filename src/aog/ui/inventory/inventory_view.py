@@ -21,7 +21,7 @@ from aog.rendering.item_icon_resolver import ItemIconResolver
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 from aog.ui.facts.tome_lines import TomeLines
 from aog.ui.hud_state import HudState
-from aog.ui.inventory.constants import DIVIDERS_X, ICON_SIZE, PANEL
+from aog.ui.inventory.constants import CELL, DIVIDERS_X, ICON_SIZE, PANEL
 from aog.ui.inventory.gear_comparison import GearComparison
 from aog.ui.inventory.inventory_bag_panel import InventoryBagPanel
 from aog.ui.inventory.inventory_cell_painter import InventoryCellPainter
@@ -34,7 +34,7 @@ from aog.ui.inventory.pour_menu import PourMenu
 from aog.ui.item_describer import ItemDescriber
 from aog.ui.theme import UiTheme
 from aog.ui.theme.close_button import CloseButton
-from aog.ui.theme.constants import BRASS_DARK, OUTLINE, UNIT
+from aog.ui.theme.constants import BRASS_DARK, BRASS_LIGHT, OUTLINE, UNIT
 from aog.ui.tooltip import Tooltip
 from aog.ui.trait_lines import TraitLines
 
@@ -68,6 +68,8 @@ class InventoryView:
         controller: InventoryController,
         mouse: tuple[int, int],
     ) -> None:
+        pointer = controller.keyboard.pointer
+        mouse = pointer.at(mouse)
         self._theme.frames.dim(screen, (6, 5, 12, 170))
         self._theme.frames.window(screen, PANEL)
         CloseButton.draw(screen, PANEL)
@@ -78,7 +80,13 @@ class InventoryView:
         self._gear.draw(screen, hud, controller, mouse)
         self._stats.draw(screen, hud, mouse)
         self._bag.draw(screen, hud, controller, mouse)
+        if pointer.pos is not None and controller.layout.hit(pointer.pos) is not None:
+            cursor = pygame.Rect(0, 0, CELL + 4, CELL + 4)
+            cursor.center = pointer.pos
+            pygame.draw.rect(screen, BRASS_LIGHT, cursor, UNIT)
         self._draw_pointer(screen, hud, controller, mouse)
+        if controller.keyboard.menu is not None:
+            controller.keyboard.menu.draw(screen, self._theme)
 
     def _draw_pointer(
         self,
@@ -93,6 +101,8 @@ class InventoryView:
             if key:
                 icon = self._icons.icon(world, key, ICON_SIZE)
                 screen.blit(icon, icon.get_rect(center=mouse))
+            return
+        if controller.keyboard.menu is not None:
             return
         if controller.menu_for is not None:
             PourMenu.draw(screen, self._theme, controller.menu_for, mouse)

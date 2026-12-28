@@ -22,19 +22,23 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 | Move | Arrow keys, WASD (Q E Z C diagonals), numpad, or vi keys | Click where you want to go |
 | Attack | Walk into a monster | Click a monster next to you |
 | **Auto-attack** the nearest enemy (walks to it, then hits); with a bow it aims | Space | |
+| **Use your weapon**: strikes as far as it reaches without a step; with a bow it aims | F | |
+| **Look around**: Tab jumps to the next thing, Enter walks there | X | Point at anything |
 | **Auto-explore** (stops when it spots an enemy or reaches an item; skips items you dropped and known bad potions and scrolls) | O | |
 | Wait a turn | . or numpad 5 | Click yourself |
-| Pick up the item you're standing on | G | Click yourself |
+| Pick up the item you're standing on | G or , | Click yourself |
 | Character sheet and bag | I | Click the bag under the minimap |
-| Read a scroll or drink a potion | Open the bag (I) | Double-click or right-click it |
+| Read a scroll or drink a potion | Shift+R or Shift+Q | Double-click or right-click it |
 | Take the stairs (up or down) | Enter (walks to the stairs down first, once you've seen them) | Click the stairs while standing on them |
 | Travel across the floor | V opens the large map | Click a spot on the minimap or the large map |
+| Wear or drop an item | Shift+W or Shift+D | Drag it in the bag |
 | Name the items on the floor | Hold Alt | Point at one to see what it does |
-| Sort the bag | | Click Sort in the bag |
+| Use the bag | Arrow keys and Enter, or an item's letter | Double-click, right-click or drag |
+| Sort the bag | Arrow keys to Sort, then Enter | Click Sort in the bag |
 | Abilities of your class | 1 to 8 | Click the hotbar |
 | Spells | Shift and 1 to 8 (Settings can swap them with the abilities) | Click the hotbar |
 | Shoot a bow or crossbow | Space | Click a distant enemy |
-| Aim a spell or shot | Space for the nearest target, Esc to cancel | Click the target, right-click to cancel |
+| Aim a spell or shot | Space for the nearest target, or movement keys and Enter; Tab for the next one, Esc to cancel | Click the target, right-click to cancel |
 | Spellbook (choose the spells on the hotbar) | M | Click the book under the minimap |
 | **Rewind time** one turn (hold to keep going) | R | Click the button under the clock |
 | **Foresee** the future | Hold Tab | Click the button under the clock to toggle |

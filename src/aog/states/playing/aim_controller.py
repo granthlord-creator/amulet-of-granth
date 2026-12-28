@@ -20,15 +20,19 @@ from dataclasses import replace
 from aog.commands.base_command import BaseCommand
 from aog.commands.cast_spell_command import CastSpellCommand
 from aog.commands.fire_ranged_command import FireRangedCommand
+from aog.commands.move_command import MoveCommand
 from aog.commands.throw_brew_command import ThrowBrewCommand
 from aog.commands.use_ability_command import UseAbilityCommand
 from aog.core.types import Point
+from aog.ecs.entity import Entity
 from aog.rendering.constants import GREY
 from aog.states.playing.game_session import GameSession
+from aog.states.playing.map_cursor import MapCursor
 from aog.states.playing.target_request import (
     ABILITY_TARGET,
     FIRE_TARGET,
     SPELL_TARGET,
+    STRIKE_TARGET,
     TargetRequest,
 )
 from aog.systems.abilities.ability_targeting import AbilityTargeting
@@ -45,6 +49,7 @@ class AimController:
     def __init__(self, session: GameSession) -> None:
         self._s = session
         self.request: TargetRequest | None = None
+        self.cursor = MapCursor(session)
 
     def begin_spell(self, key: str) -> None:
         spells, world = self._s.rules.spells, self._s.world
@@ -92,16 +97,20 @@ class AimController:
     def _provider(rules: GameRules, kind: str) -> TargetingProviderProtocol:
         if kind == ABILITY_TARGET:
             return rules.abilities
+        if kind == STRIKE_TARGET:
+            return rules.reach
         return rules.ranged if kind == FIRE_TARGET else rules.spells
 
-    @staticmethod
-    def _command(request: TargetRequest, tile: Point) -> BaseCommand:
+    def _command(self, request: TargetRequest, tile: Point) -> BaseCommand:
         if request.bag_index is not None:
             return ThrowBrewCommand(request.bag_index, *tile)
         if request.kind == ABILITY_TARGET:
             return UseAbilityCommand(request.key, *tile, *(request.source or ()))
         if request.kind == FIRE_TARGET:
             return FireRangedCommand(*tile)
+        if request.kind == STRIKE_TARGET:
+            world = self._s.world
+            return MoveCommand(*self._s.rules.reach.step(world.player, tile))
         return CastSpellCommand(request.key, *tile)
 
     def begin_fire(self) -> None:
@@ -112,6 +121,21 @@ class AimController:
             self._s.refuse(reason or "No ranged weapon", GREY)
             return
         self.request = TargetRequest(FIRE_TARGET, FIRE_SLOT, label)
+
+    def begin_strike(self) -> None:
+        """Let the player choose among several enemies that the weapon reaches."""
+        self.request = TargetRequest(STRIKE_TARGET, STRIKE_TARGET, "Strike")
+
+    def foes(self) -> list[Entity]:
+        """Everyone worth aiming at, the nearest first."""
+        world, player = self._s.world, self._s.world.player
+        if self.request is not None and self.request.kind == STRIKE_TARGET:
+            return self._s.rules.reach.foes(world, player)
+        seen = AbilityTargeting.visible_within(world, player, AUTO_AIM_RANGE)
+        return sorted(seen, key=lambda m: (m.position.distance_to(player.position), m.eid))
+
+    def spots(self) -> list[Point]:
+        return [foe.position.point for foe in self.foes()]
 
     def target_preview(self, tile: Point) -> TargetPreview | None:
         request = self.request
@@ -159,11 +183,11 @@ class AimController:
             else:
                 self.confirm_target(tile)
             return
-        target = AbilityTargeting.nearest_visible(world, world.player, AUTO_AIM_RANGE)
-        if target is None:
+        spots = self.spots()
+        if not spots:
             self._s.refuse("No enemies in sight", GREY)
         else:
-            self.confirm_target(target.position.point)
+            self.confirm_target(spots[0])
 
     def cancel(self) -> None:
         self.request = None

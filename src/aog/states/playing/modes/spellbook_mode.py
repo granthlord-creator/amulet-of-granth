@@ -19,6 +19,7 @@ import pygame
 
 from aog.audio.interface_sounds import InterfaceSounds
 from aog.commands.memorize_spell_command import MemorizeSpellCommand
+from aog.input.constants import ARROW_STEPS, MENU_CONFIRM_KEYS
 from aog.input.key_bindings import KeyBindings
 from aog.rendering.constants import GREY
 from aog.states.playing.modes.base_play_mode import BasePlayMode
@@ -42,21 +43,48 @@ class SpellbookMode(BasePlayMode):
         self._controller = controller
         self._view = view
         self._sounds = sounds
+        self._held: int | None = None
 
     def handle_event(self, event: pygame.event.Event) -> PlayOutcome | None:
         c = self._controller
         if event.type == pygame.KEYDOWN and (
             self._keys.triggers("spellbook", event.key) or event.key == pygame.K_ESCAPE
         ):
-            c.spellbook_open = False
+            self._close()
+        elif event.type == pygame.KEYDOWN and event.key != self._held:
+            self._on_key(event)
+        elif event.type == pygame.KEYUP and event.key == self._held:
+            self._held = None
+        elif event.type == pygame.MOUSEMOTION:
+            self._view.pointer.release()
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:
-            c.spellbook_open = False
+            self._close()
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-            key = self._view.spell_at(event.pos)
-            if key is None:
-                return None
-            if c.act(MemorizeSpellCommand(key)):
-                self._sounds.press()
-            else:
-                c.flash("Hotbar is full", GREY)
+            self._memorize(self._view.spell_at(event.pos))
         return None
+
+    def _close(self) -> None:
+        self._held = None
+        self._view.pointer.release()
+        self._controller.spellbook_open = False
+
+    def _on_key(self, event: pygame.event.Event) -> None:
+        view = self._view
+        if event.key in ARROW_STEPS:
+            view.walk(ARROW_STEPS[event.key])
+            return
+        chosen = view.spell_at(view.pointer.pos) if view.pointer.pos else None
+        if event.key not in MENU_CONFIRM_KEYS:
+            chosen = view.spell_of(self._keys, event)
+        if chosen is not None:
+            self._held = event.key
+            self._memorize(chosen)
+
+    def _memorize(self, key: str | None) -> None:
+        """Put a spell on the hotbar or take it off."""
+        if key is None:
+            return
+        if self._controller.act(MemorizeSpellCommand(key)):
+            self._sounds.press()
+        else:
+            self._controller.flash("Hotbar is full", GREY)

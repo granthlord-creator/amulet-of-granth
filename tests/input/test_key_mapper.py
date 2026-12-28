@@ -18,7 +18,9 @@ from __future__ import annotations
 import pygame
 
 from aog.input.input_action import InputAction
+from aog.input.key_chord import KeyChord
 from aog.input.key_mapper import KeyMapper
+from aog.ui.theme.key_labels import KeyLabels
 
 
 def test_movement_and_modifiers():
@@ -52,9 +54,39 @@ def test_shift_reaches_the_second_row_of_the_hotbar():
 
 def test_moved_keys_change_their_meaning_but_fixed_keys_stay():
     keys = KeyMapper()
-    keys.bindings.rebind("bag", pygame.K_x)
-    assert keys.map(pygame.K_x, 0, False).action is InputAction.OPEN_BAG
+    keys.bindings.rebind("bag", pygame.K_p)
+    assert keys.map(pygame.K_p, 0, False).action is InputAction.OPEN_BAG
     assert keys.map(pygame.K_i, 0, False).action is InputAction.NONE
     keys.bindings.rebind("explore", pygame.K_RETURN)
     assert keys.map(pygame.K_RETURN, 0, True).action is InputAction.CONFIRM
     assert keys.map(pygame.K_ESCAPE, 0, False).action is InputAction.QUIT
+
+
+def test_shift_with_a_letter_is_a_key_of_its_own():
+    keys = KeyMapper()
+    assert keys.map(pygame.K_q, pygame.KMOD_LSHIFT, False).action is InputAction.DRINK
+    assert keys.map(pygame.K_q, 0, False).direction == (-1, -1)
+    assert keys.map(pygame.K_a, pygame.KMOD_LSHIFT, False).direction == (-1, 0)
+    chord = KeyChord.shift(pygame.K_o)
+    assert keys.bindings.free_for("drop", chord)
+    keys.bindings.rebind("drop", chord)
+    assert keys.map(pygame.K_o, pygame.KMOD_RSHIFT, False).action is InputAction.DROP
+    assert keys.map(pygame.K_o, 0, False).action is InputAction.EXPLORE
+    assert KeyLabels.of(chord) == "\u21e7O"
+
+
+def test_shift_keys_never_break_the_hotbar_or_the_stairs():
+    bindings = KeyMapper().bindings
+    for name, key in (("drop", pygame.K_1), ("drop", pygame.K_PERIOD), ("slot_1", pygame.K_p)):
+        assert not bindings.free_for(name, KeyChord.shift(key))
+    assert not bindings.free_for("drop", KeyChord.shift(pygame.K_ESCAPE))
+
+
+def test_new_actions_get_a_key_with_an_older_settings_file():
+    bindings = KeyMapper().bindings
+    old = bindings.to_record()
+    del old["weapon"], old["look"]
+    old["peek"] = [pygame.K_TAB, pygame.K_f]
+    bindings.load(old)
+    assert bindings.main("weapon") == pygame.K_f and bindings.main("look") == pygame.K_x
+    assert bindings.of("peek") == (pygame.K_TAB,)

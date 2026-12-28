@@ -37,12 +37,13 @@ from aog.ui.inventory.perk_list_panel import PerkListPanel
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import BRASS_LIGHT, FAINT, GLASS_EDGE, LOSS, MUTED, TIME
 
+FADE = (6, 5, 12, 170)
 PICK_LINES = {
-    "scroll_identify": ("Click the unknown item you want to identify.",),
-    "scroll_enchant_weapon": ("Click your weapon or your orb to enchant it.",),
+    "scroll_identify": ("Choose the unknown item you want to identify.",),
+    "scroll_enchant_weapon": ("Choose your weapon or your orb to enchant it.",),
     "scroll_transfer": (
-        "Click the Awakened item to destroy.",
-        "Click the plain item that takes its trait.",
+        "Choose the Awakened item to destroy.",
+        "Choose the plain item that takes its trait.",
     ),
 }
 
@@ -74,16 +75,35 @@ class InventoryBagPanel:
             mark = TIME if choice else LOSS if controller.guard.waiting == index else None
             fresh = controller.marks is not None and controller.marks.is_new(key)
             self._cells.paint(screen, world, hud.rules, rect, key, hidden, mark, hover, fresh)
+            if key and not hidden:
+                self._draw_letter(screen, controller, index, rect)
         y = BAG_ORIGIN[1] + BAG_ROWS * (CELL + CELL_GAP) + 14
-        for sentence in self._pick_lines(hud, controller) if picking else HELP_LINES:
+        prompt = controller.keyboard.prompt
+        help_lines = (prompt.question, "Press its letter. Esc cancels.") if prompt else HELP_LINES
+        asking = picking or prompt is not None
+        for sentence in self._pick_lines(hud, controller) if picking else help_lines:
             for line in text.wrap(sentence, BAG_WIDTH):
-                text.draw(screen, line, (BAG_ORIGIN[0], y), TIME if picking else MUTED)
+                text.draw(screen, line, (BAG_ORIGIN[0], y), TIME if asking else MUTED)
                 y += 22
         self.perks.draw(screen, hud, y + 8, DROP_ZONE.y - 6)
         sure = controller.guard.waiting is not None
         self._draw_zone(screen, controller, mouse, DROP_ZONE, "Drop")
-        doom = "Sure? Click here" if sure else "Destroy"
+        doom = "Sure? Click or Del" if sure else "Destroy"
         self._draw_zone(screen, controller, mouse, DESTROY_ZONE, doom, sure)
+
+    def _draw_letter(
+        self, screen: pygame.Surface, controller: InventoryController, index: int, rect: pygame.Rect
+    ) -> None:
+        """The key that chooses this item; items that don't fit an open question fade."""
+        keyboard = controller.keyboard
+        if not keyboard.accepts(CellRef.bag(index)):
+            veil = pygame.Surface(rect.size, pygame.SRCALPHA)
+            veil.fill(FADE)
+            screen.blit(veil, rect)
+            return
+        color = TIME if keyboard.prompt else MUTED
+        place = (rect.x + 5, rect.y + 5)
+        self._theme.text.draw(screen, keyboard.letters.label(index), place, color)
 
     @staticmethod
     def _pick_lines(hud: HudState, controller: InventoryController) -> tuple[str, ...]:

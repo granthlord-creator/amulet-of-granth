@@ -34,6 +34,7 @@ from aog.ui.theme import UiTheme
 
 @pytest.fixture
 def state(tmp_path, kit):
+    pygame.init()  # the bag asks whether Shift is held
     fonts = FontBook()
     services = AppServices(
         runner=TaskRunner(),

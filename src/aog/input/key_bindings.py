@@ -17,7 +17,13 @@ from __future__ import annotations
 
 from typing import Any
 
+import pygame
+
+from aog.input.input_action import InputAction
 from aog.input.key_binding import BINDINGS, RESERVED_KEYS, KeyBinding
+from aog.input.key_chord import KeyChord
+
+STAIRS_CHORD = KeyChord.shift(pygame.K_PERIOD)
 
 
 class KeyBindings:
@@ -32,6 +38,23 @@ class KeyBindings:
     def lookup(self, key: int) -> KeyBinding | None:
         return self._owners.get(key)
 
+    def find(self, key: int, mod: int) -> KeyBinding | None:
+        """The action of a key press; Shift only matters where it has a meaning of its own."""
+        return self.lookup(KeyChord.of(key, mod)) or self.lookup(key)
+
+    def of(self, name: str) -> tuple[int, ...]:
+        return self._keys[name]
+
+    def free_for(self, name: str, key: int) -> bool:
+        """Whether a key can be given to an action without breaking the hotbar."""
+        if not self.allowed(key):
+            return False
+        if not KeyChord.is_shifted(key):
+            return True
+        plain = self.lookup(KeyChord.plain(key))
+        hotbar = plain is not None and plain.action is InputAction.ABILITY
+        return not hotbar and not name.startswith("slot_") and key != STAIRS_CHORD
+
     def main(self, name: str) -> int | None:
         keys = self._keys[name]
         return keys[0] if keys else None
@@ -45,7 +68,7 @@ class KeyBindings:
 
     @staticmethod
     def allowed(key: int) -> bool:
-        return key not in RESERVED_KEYS
+        return KeyChord.plain(key) not in RESERVED_KEYS
 
     def rebind(self, name: str, key: int) -> KeyBinding | None:
         """Give the action a new main key; returns the action it swapped keys with."""
@@ -82,8 +105,20 @@ class KeyBindings:
                 source = keys if use_saved else binding.keys
                 free = [k for k in dict.fromkeys(source) if k not in taken and self.allowed(k)]
                 table[binding.name] = tuple(free)
+                if not free:
+                    table[binding.name] = self._spare_key(binding, table)
                 taken.update(free)
         self._set(table)
+
+    @staticmethod
+    def _spare_key(binding: KeyBinding, table: dict[str, tuple[int, ...]]) -> tuple[int, ...]:
+        """An action newer than the settings file may take a second key from an older one."""
+        for name, keys in table.items():
+            spare = next((key for key in keys[1:] if key in binding.keys), None)
+            if spare is not None:
+                table[name] = tuple(key for key in keys if key != spare)
+                return (spare,)
+        return ()
 
     def _set(self, table: dict[str, tuple[int, ...]]) -> None:
         self._keys = table

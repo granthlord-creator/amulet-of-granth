@@ -20,6 +20,7 @@ import pygame
 from aog.audio.interface_sounds import InterfaceSounds
 from aog.input.constants import MENU_CONFIRM_KEYS
 from aog.input.key_binding import BINDINGS
+from aog.input.key_chord import KeyChord
 from aog.settings.settings_store import SettingsStore
 from aog.ui.settings.base_settings_page import BaseSettingsPage, PageAction
 from aog.ui.settings.settings_page import DOWN_KEYS, LEFT_KEYS, RIGHT_KEYS, UP_KEYS
@@ -28,11 +29,11 @@ from aog.ui.theme.close_button import CloseButton
 from aog.ui.theme.constants import BODY, BRASS_LIGHT, GLASS_LIFT, MUTED, TIME
 
 WINDOW = pygame.Rect(70, 40, 1140, 640)
-PER_COLUMN = 11
+PER_COLUMN = 14
 COLUMN_W = 360
-ROW = 41
+ROW = 32
 TOP = 84
-HINT = "Click an action, then press its new key. The arrows and the numpad move you too."
+HINT = "Click an action, then press its new key, with Shift if you like. Arrows move you too."
 WAITING = "Press the new key for {}. Esc cancels."
 RESET, DONE = "Back to default keys", "Done"
 
@@ -115,12 +116,13 @@ class KeysPage(BaseSettingsPage):
             return
         if event.type != pygame.KEYDOWN or event.key == self._held:
             return
-        if not self._keys.allowed(event.key):
+        action = BINDINGS[self.selected]
+        chord = KeyChord.of(event.key, getattr(event, "mod", 0))
+        if not self._keys.free_for(action.name, chord):
             self.note = "That key can't be used. Press another one, or Esc."
             self._sounds.deny()
             return
-        action = BINDINGS[self.selected]
-        swapped = self._keys.rebind(action.name, event.key)
+        swapped = self._keys.rebind(action.name, chord)
         self._store.changed()
         self._sounds.press()
         self.waiting = False
@@ -144,11 +146,11 @@ class KeysPage(BaseSettingsPage):
                 text.draw(screen, label, (rect.centerx, rect.y + 9), color, center=True)
                 continue
             binding = BINDINGS[i]
-            text.draw(screen, binding.label, (rect.x + 14, rect.y + 13), color)
+            text.draw(screen, binding.label, (rect.x + 14, rect.y + 9), color)
             if chosen and self.waiting:
-                text.draw(screen, "press...", (rect.right - 14, rect.y + 13), TIME, right=True)
+                text.draw(screen, "press...", (rect.right - 14, rect.y + 9), TIME, right=True)
             else:
                 width = caps.width(binding.name)
-                caps.draw(screen, binding.name, (rect.right - 14 - width, rect.y + 8))
+                caps.draw(screen, binding.name, (rect.right - 14 - width, rect.y + 2))
         color = TIME if self.waiting else MUTED
         text.draw(screen, self.note, (WINDOW.centerx, WINDOW.bottom - 88), color, center=True)

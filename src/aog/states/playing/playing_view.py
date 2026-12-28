@@ -18,6 +18,7 @@ from __future__ import annotations
 import pygame
 
 from aog.app.app_services import AppServices
+from aog.core.types import Point
 from aog.rendering.constants import BACKGROUND, CYAN, GOLD, RED, TILE
 from aog.rendering.effects_renderer import EffectsRenderer
 from aog.rendering.entity_renderer import EntityRenderer
@@ -130,6 +131,7 @@ class PlayingView:
             sands_revive=timeline.choice.sands_revive,
             exploring=controller.autopilot.exploring,
             blinking=controller.blink_for is not None,
+            looking=controller.looking,
             peek_active=controller.peek_active,
             banner_text=session.banner.text,
             banner_visible=session.banner.visible,
@@ -172,11 +174,13 @@ class PlayingView:
         offset = session.camera.offset(*shake)
         scene = self.scene(session)
         self._world.draw_world(screen, scene, offset, clock)
+        cursor = controller.aim.cursor.tile
+        pointed = self._on_screen(cursor, offset) if cursor is not None else mouse
         if controller.blink_for is not None:
-            self._draw_blink_target(screen, session, offset, mouse)
+            self._draw_blink_target(screen, session, offset, pointed)
         request = controller.targeting
         if request is not None:
-            tile = session.camera.screen_to_tile(*mouse)
+            tile = session.camera.screen_to_tile(*pointed)
             aim = controller.aim.target_preview(tile)
             if aim is not None:
                 self._aim.draw(screen, aim, tile, offset, request.label)
@@ -218,21 +222,32 @@ class PlayingView:
         hud = self.hud_state(session, controller, preview, clock, news)
         bodies = MonsterPlaces.on_screen(world, session.visuals, offset)
         self._draw_interface(screen, hud, controller, inventory, mouse, bodies)
-        free = not covered and not on_panel and self._hotbar.slot_at(mouse) is None
+        clear = not on_panel and self._hotbar.slot_at(mouse) is None
+        free = not covered and (clear or cursor is not None)
         if free and world.player.alive and not world.won:
             # Drawn over the panels, so a long description is never cut off.
             self._hover.draw(
-                screen, world, session.rules, session.explored, session.camera, offset, mouse
+                screen, world, session.rules, session.explored, session.camera, offset, pointed
             )
         if controller.map_open:
             self._large_map.draw(screen, world, session.explored, revision, senses)
-            self._draw_map_hover(screen, self._large_map.layout(world), controller, mouse)
+            layout, spot = self._large_map.layout(world), controller.map_spot
+            if spot is not None:
+                mouse = layout.center(spot)
+                self._large_map.draw_cursor(screen, layout, spot)
+            self._draw_map_hover(screen, layout, controller, mouse)
         elif not covered and MINIMAP_PLATE.collidepoint(mouse) and world.player.alive:
             self._draw_map_hover(screen, self.minimap.layout(world), controller, mouse)
         elif status is not None:
             lines, label = status
             self._tooltip.draw(screen, lines, (label.right + 6, label.y))
         self._notice.draw(screen, world, session.notice)
+
+    @staticmethod
+    def _on_screen(tile: Point, offset: tuple[int, int]) -> tuple[int, int]:
+        """The middle of a tile in pixels, where the mouse would be."""
+        half = TILE // 2
+        return tile[0] * TILE + offset[0] + half, tile[1] * TILE + offset[1] + half
 
     def _draw_map_hover(
         self,

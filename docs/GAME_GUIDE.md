@@ -38,16 +38,20 @@ Auto-explore and automatic pickup ignore items you dropped yourself, until you p
 | W A S D, arrows, numpad | Move, or attack by walking into an enemy |
 | Q E Z C | Move diagonally |
 | Space | Attack the nearest enemy, or aim and shoot a bow |
+| F | Use your weapon: strike at full reach without stepping, or aim a bow |
+| X | Look around: move the cursor, Tab jumps, Enter walks there |
 | O | Explore automatically |
 | . or numpad 5 | Wait one turn |
 | T | Rest: spend 1 Sand for full health and mana |
-| G | Pick up |
+| G or , | Pick up |
 | Enter | Take the stairs, or walk to the stairs down once you have seen them |
 | 1 2 3 | Class abilities |
 | 4 to 0 | Spells and shooting |
 | R | Rewind one turn |
-| Tab or F (hold) | Foresee the future |
+| Tab (hold) | Foresee the future |
 | I | Character and bag |
+| Shift+Q, Shift+R | Drink a potion, read a scroll or tome |
+| Shift+W, Shift+D | Wear or wield, drop |
 | M | Spellbook |
 | V | Large map |
 | Alt | Hold to name the items on the floor |
@@ -55,7 +59,9 @@ Auto-explore and automatic pickup ignore items you dropped yourself, until you p
 | Ctrl+S | Save |
 | Esc | Pause and settings |
 
-These are the default keys. Esc > Settings > Change keys puts any of them somewhere else.
+These are the default keys. Esc > Settings > Change keys puts any of them somewhere else, with or without Shift.
+
+**Without the mouse:** in the bag, the arrow keys move from item to item and to the Sort button, and Enter opens a menu of what you can do. Pressing an item's letter opens the same menu. In the spellbook, a spell's letter or Enter puts it on the hotbar. While aiming, blinking or on the large map, the movement keys move a cursor (Shift: five tiles), Tab jumps to the next target and Enter confirms. Space takes the nearest enemy if you haven't moved the cursor.
 
 Click an explored spot on the minimap or the large map to walk there. Every automatic walk stops when a new enemy comes into view.
 
@@ -1294,7 +1300,7 @@ Every weapon does something of its own, even a Rusty one. Enchanted to +3 it doe
 - If a trait changes the same habit, the better number counts. They never add up.
 - The free sword hit comes once per turn at most, and the Greatsword stops one enemy per turn. It does nothing when you are the one who steps closer.
 - Trolls, Ogres and bosses can't be pushed. They are slowed instead.
-- With a Spear, walking straight at an enemy two tiles away strikes instead of stepping.
+- With a Spear, walking straight at an enemy two tiles away strikes instead of stepping. The weapon key (F) and Space do the same.
 - A Rogue's backstab with a dagger deals x3.5 instead of x3.
 - A Ranger's penalty for close shots doesn't count with a Light Crossbow.
 - "Magic" means spells and the abilities that grow with Intelligence, such as Bomb, Elemental Bolt and Blood Curse. "Cost" means mana, or health for a Blood Warlock.

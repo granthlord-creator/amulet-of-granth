@@ -55,6 +55,7 @@ from aog.input.constants import REWIND_REPEAT
 from aog.input.key_mapper import KeyMapper
 from aog.persistence.delete_save_job import DeleteSaveJob
 from aog.persistence.save_game_job import SaveGameJob
+from aog.rendering.constants import GREY
 from aog.states.base_game_state import BaseGameState
 from aog.states.game_state_machine import GameStateMachine
 from aog.states.playing.auto_pickup import AutoPickup
@@ -67,6 +68,7 @@ from aog.states.playing.modes.card_pick_mode import CardPickMode
 from aog.states.playing.modes.field_mode import FieldMode
 from aog.states.playing.modes.help_mode import HelpMode
 from aog.states.playing.modes.inventory_mode import InventoryMode
+from aog.states.playing.modes.look_mode import LookMode
 from aog.states.playing.modes.map_mode import MapMode
 from aog.states.playing.modes.pause_mode import PauseMode
 from aog.states.playing.modes.settings_mode import SettingsMode
@@ -82,6 +84,7 @@ from aog.timeline.peek_service import PeekService
 from aog.timeline.timeline import Timeline
 from aog.ui.constants import HUD_PLATES, MINIMAP_PLATE
 from aog.ui.hotbar import Hotbar
+from aog.ui.inventory.bag_prompt import BagPrompt
 from aog.ui.inventory.inventory_controller import InventoryController
 from aog.ui.inventory.inventory_layout import InventoryLayout
 from aog.ui.inventory.new_item_marks import NewItemMarks
@@ -178,14 +181,16 @@ class PlayingState(BaseGameState):
             self.spellbook,
             self.settings,
         )
-        self._field = FieldMode(self.controller, KeyMapper(settings.keys), self.click, self.save)
+        mapper = KeyMapper(settings.keys)
+        self._field = FieldMode(self.controller, mapper, self.click, self.save, self.ask_bag)
         self._bag = InventoryMode(self.controller, self.inventory)
         self._pause = PauseMode(self.controller, pause)
         self._help = HelpMode(self.controller)
         self._map = MapMode(self.controller, settings.keys)
         self._settings = SettingsMode(self.controller, self.settings)
         self._leaving: TaskHandle[bool] | None = None
-        self._blink = BlinkMode(self.controller, self.session.camera)
+        self._blink = BlinkMode(self.controller, self.session.camera, settings.keys)
+        self._look = LookMode(self.controller, settings.keys)
         self._perks = CardPickMode(
             self.controller, self.perk_overlay, self._perk_command, services.sounds
         )
@@ -223,7 +228,7 @@ class PlayingState(BaseGameState):
                 self._settings,
                 self._brew,
             ),
-            aiming=(self._blink, self._aim),
+            aiming=(self._blink, self._aim, self._look),
         )
         self.clock = 0.0
 
@@ -249,6 +254,8 @@ class PlayingState(BaseGameState):
             return self._book
         if self.controller.map_open:
             return self._map
+        if self.controller.looking:
+            return self._look
         if self.controller.blink_for is not None:
             return self._blink
         if self.controller.brew_options:
@@ -295,7 +302,7 @@ class PlayingState(BaseGameState):
         outcome = before.handle_event(event)
         self._screens.react(event, before, self.mode, count)
         if before is self._bag and self.mode is not self._bag:
-            self._marks.clear()
+            self.inventory.on_closed()
         if outcome is not None:
             self.finish(outcome)
 
@@ -309,6 +316,14 @@ class PlayingState(BaseGameState):
             return
         if self.session.world.player.alive:
             self.controller.click_tile(self.session.camera.screen_to_tile(*pos))
+
+    def ask_bag(self, prompt: BagPrompt, key: int) -> None:
+        """Open the bag with a question, unless nothing in it could be the answer."""
+        if self.inventory.keyboard.ask(prompt, key):
+            self.controller.release_keys()
+            self.controller.inventory_open = True
+        else:
+            self.controller.flash(prompt.refusal, GREY)
 
     def _click_minimap(self, pos: tuple[int, int]) -> bool:
         if not MINIMAP_PLATE.collidepoint(pos):
