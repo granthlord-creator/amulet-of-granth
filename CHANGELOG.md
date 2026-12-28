@@ -11,6 +11,14 @@
 - **Merciful heroes go back 3 turns** for each Sand.
 - Rewinding the stairs no longer earns the Sands of a floor twice.
 - The Chronari and the Chronomancer's Hourglass are gone for now.
+
+### Saving
+
+- **Long runs open in a moment.** Continue used to replay everything you had ever done, up to half a minute late in the Crypts. Now it takes less than a second. Rewinding still works right after loading.
+- **The game saves by itself** on every floor you reach. A small hourglass shows it.
+- **A new game asks first** when another hero is still waiting, and names who would be lost.
+- **The explored map is saved too.** It used to be forgotten when you continued a run.
+- **You hear about a save that fails,** and leaving to the title then keeps the run open.
 - Saved runs from before this update can't be continued.
 
 ### Monsters

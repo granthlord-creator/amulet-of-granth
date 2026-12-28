@@ -53,6 +53,7 @@ class GameSession:
         effects: EffectsLayer,
         impact: ImpactTracker,
         settings: GameSettings | None = None,
+        exploration: ExplorationMemory | None = None,
     ) -> None:
         self.settings = settings or GameSettings()
         self.arrival_listeners: list[Callable[[], None]] = []
@@ -66,7 +67,7 @@ class GameSession:
         self.shots = ProjectileTracker()
         self.stage = EffectStage(EffectBook.shared(), self.visuals)
         self.camera = Camera()
-        self.exploration = ExplorationMemory()
+        self.exploration = exploration or ExplorationMemory()
         self.floor_listeners: list[Callable[[], None]] = []
         self.mood: LightMood
         self.fixtures: tuple[LightFixture, ...] = ()

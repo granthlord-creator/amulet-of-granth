@@ -4,8 +4,8 @@ Classes or Structs:
 
 Purpose:
     This module tests that saved runs come back exactly as they were.
-    A save stores only the seed, the class, the actions and the Sand.
-    Replaying those actions must rebuild the identical world.
+    A save holds the actions, the Sand, the explored map and a short summary of the hero.
+    Restoring it must rebuild the identical world.
 
 Description:
     Tests save a played Timeline to JSON through SaveRecord and restore it with TimelineSerializer.
@@ -15,11 +15,15 @@ Description:
 
 from __future__ import annotations
 
+import numpy as np
 import pytest
 
+from aog.persistence.exploration_codec import ExplorationCodec
 from aog.persistence.save_record import SaveRecord
 from aog.persistence.save_repository import SaveRepository
+from aog.persistence.save_summary import SaveSummary
 from aog.timeline.world_fingerprint import WorldFingerprint
+from aog.world.exploration_memory import ExplorationMemory
 
 
 def test_replay_reproduces_state(kit):
@@ -47,3 +51,33 @@ def test_repository_round_trip(tmp_path, kit):
     assert repository.read() == record
     repository.delete()
     assert repository.read() is None
+
+
+def test_an_older_job_never_undoes_a_newer_one(tmp_path, kit):
+    repository = SaveRepository(tmp_path / "save.json")
+    record = kit.serializer.to_record(kit.timeline(4))
+    save, death = repository.claim(), repository.claim()
+    repository.delete(death)
+    repository.write(record, save)
+    assert not repository.has_valid_save()
+    repository.write(record, repository.claim())
+    assert repository.has_valid_save()
+
+
+def test_the_summary_names_the_hero(tmp_path, kit):
+    repository = SaveRepository(tmp_path / "save.json")
+    assert repository.summary() is None
+    repository.write(kit.serializer.to_record(kit.timeline(4, "monk", "orc")))
+    assert repository.summary() == SaveSummary("orc", "monk", 1, 1)
+
+
+def test_the_explored_map_survives(kit):
+    memory, dice = ExplorationMemory(), np.random.default_rng(3)
+    maps = {floor: dice.random((41 + floor, 23)) < 0.4 for floor in (1, 2, 16)}
+    for floor, tiles in maps.items():
+        memory.reveal(floor, tiles)
+    memory.seen_items(2).add((4, 9))
+    record = kit.serializer.draft(kit.timeline(4), memory).finish()
+    again = ExplorationCodec.decode(SaveRecord.from_json(record.to_json()).explored)
+    assert again.floors == (1, 2, 16) and again.seen_items(2) == {(4, 9)}
+    assert all(np.array_equal(again.tiles(floor), tiles) for floor, tiles in maps.items())

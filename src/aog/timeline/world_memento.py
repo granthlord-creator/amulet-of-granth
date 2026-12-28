@@ -10,23 +10,28 @@ Purpose:
 Description:
     WorldMemento implements the Memento pattern around a deep copy of the World.
     The capture class method clones the world and the restore method hands that clone back.
-    A memento is restored at most once, when the timeline rewinds past its turn.
+    It also knows its place in the journal and the waiting Echo, so a save can start from it.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
+from aog.ecs.echo_turn import EchoTurn
 from aog.ecs.world import World
 
 
 @dataclass(frozen=True, slots=True)
 class WorldMemento:
     snapshot: World
+    position: int = 0
+    recording: tuple[EchoTurn, ...] = ()
 
     @classmethod
-    def capture(cls, world: World) -> WorldMemento:
-        return cls(world.clone())
+    def capture(
+        cls, world: World, position: int = 0, recording: tuple[EchoTurn, ...] = ()
+    ) -> WorldMemento:
+        return cls(world.clone(), position, recording)
 
     def restore(self) -> World:
         return self.snapshot

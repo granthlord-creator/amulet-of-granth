@@ -4,13 +4,13 @@ Classes or Structs:
 
 Purpose:
     This module is the only code that touches the save file.
-    Writes go to a temporary file first and then replace the save, so a crash never leaves half a
+    Writes fill a temporary file first and then replace the save, so a crash never leaves half a
     save.
     The save folder can be redirected with the GRANTH_SAVE_DIR environment variable.
 
 Description:
     SaveRepository uses pathlib for every file operation.
-    A lock owned by the repository serialises writes and deletes from different worker jobs.
+    Jobs claim a ticket on the main thread, and a job with an older ticket than the last is skipped.
     Invalid or old saves are reported as missing instead of raising.
 """
 
@@ -23,6 +23,7 @@ import threading
 from pathlib import Path
 
 from aog.persistence.save_record import SAVE_VERSION, SaveRecord
+from aog.persistence.save_summary import SaveSummary
 
 logger = logging.getLogger(__name__)
 
@@ -34,6 +35,8 @@ class SaveRepository:
     def __init__(self, path: Path | None = None) -> None:
         self._path = path or self.default_path()
         self._lock = threading.Lock()
+        self._claimed = 0
+        self._latest = 0
 
     @staticmethod
     def default_path() -> Path:
@@ -44,11 +47,31 @@ class SaveRepository:
     def path(self) -> Path:
         return self._path
 
-    def write(self, record: SaveRecord) -> None:
+    def claim(self) -> int:
+        """A ticket for a write or delete, so a slow old job can't undo a newer one."""
         with self._lock:
+            self._claimed += 1
+            return self._claimed
+
+    def _is_outdated(self, ticket: int | None) -> bool:
+        if ticket is None:
+            return False
+        if ticket < self._latest:
+            return True
+        self._latest = ticket
+        return False
+
+    def write(self, record: SaveRecord, ticket: int | None = None) -> None:
+        text = record.to_json()
+        with self._lock:
+            if self._is_outdated(ticket):
+                return
             self._path.parent.mkdir(parents=True, exist_ok=True)
             temporary = self._path.with_suffix(".tmp")
-            temporary.write_text(record.to_json(), encoding="utf-8")
+            with temporary.open("w", encoding="utf-8") as file:
+                file.write(text)
+                file.flush()
+                os.fsync(file.fileno())
             temporary.replace(self._path)
         logger.info("saved run to %s", self._path)
 
@@ -62,18 +85,18 @@ class SaveRepository:
                 logger.warning("ignoring unreadable save at %s", self._path)
                 return None
 
-    def has_valid_save(self) -> bool:
-        with self._lock:
-            if not self._path.exists():
-                return False
-            try:
-                return (
-                    json.loads(self._path.read_text(encoding="utf-8")).get("version")
-                    == SAVE_VERSION
-                )
-            except ValueError:
-                return False
+    def summary(self) -> SaveSummary | None:
+        """Who is waiting in the save, or None when there is nothing to continue."""
+        record = self.read()
+        if record is None:
+            return None
+        return SaveSummary(record.race_key, record.class_key, record.level, record.floor)
 
-    def delete(self) -> None:
+    def has_valid_save(self) -> bool:
+        return self.summary() is not None
+
+    def delete(self, ticket: int | None = None) -> None:
         with self._lock:
+            if self._is_outdated(ticket):
+                return
             self._path.unlink(missing_ok=True)

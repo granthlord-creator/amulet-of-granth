@@ -29,6 +29,7 @@ from aog.events.floor_changed_event import FloorChangedEvent
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.game_rules import GameRules
 from aog.systems.traits.modifiers import Modifiers
+from aog.timeline.checkpoint import Checkpoint
 from aog.timeline.echo_recorder import EchoRecorder
 from aog.timeline.future_preview import FuturePreview
 from aog.timeline.future_simulator import FutureSimulator
@@ -50,13 +51,37 @@ class Timeline:
         self.history: list[BaseCommand] = []
         self.journal: list[Record] = []
         self._undoable: deque[BaseCommand] = deque()
+        self._mementos: deque[WorldMemento] = deque()
         self._recording: tuple[EchoTurn, ...] = ()
         self.revision = 0
         self.rewinds = 0
         self.grains = 0
-        self._in_boss_fight = self._boss_sand_spent = False
-        self._paid_floors = {world.floor}
+        self._in_boss_fight = BossRules.fighting(world)
+        self.boss_sand_spent = False
+        self.paid_floors = {world.floor}
         self.owned_sand = self.max_sand
+
+    @classmethod
+    def resume(
+        cls,
+        rules: GameRules,
+        choice: CharacterChoice,
+        start: Checkpoint,
+        history: list[BaseCommand],
+        journal: list[Record],
+    ) -> Timeline:
+        """A run that goes on from a checkpoint, with everything before it already told."""
+        timeline = cls(rules, start.world, choice)
+        timeline.history, timeline.journal = history, journal
+        timeline._recording = start.recording
+        return timeline
+
+    def checkpoint(self) -> Checkpoint:
+        """The oldest moment that can still be rewound to, as a copy that nothing changes."""
+        if self._mementos:
+            oldest = self._mementos[0]
+            return Checkpoint(oldest.position, oldest.snapshot.clone(), oldest.recording)
+        return Checkpoint(len(self.journal), self.world.clone(), self._recording)
 
     @property
     def sand(self) -> int:
@@ -83,16 +108,11 @@ class Timeline:
     def max_sand(self) -> int:
         return self._rules.stats.derive(self.world.player).max_sand
 
-    @property
-    def boss_sand_spent(self) -> bool:
-        """The one Sand a boss fight allows was already used in the fight under way."""
-        return self._boss_sand_spent and BossRules.fighting(self.world)
-
     def _reach_floor(self) -> None:
         """Give the Sands of a new floor; rewinding the stairs never earns them again."""
-        if self.world.floor in self._paid_floors:
+        if self.world.floor in self.paid_floors:
             return
-        self._paid_floors.add(self.world.floor)
+        self.paid_floors.add(self.world.floor)
         gain = SANDS_PER_FLOOR - self._mods().get(mk.SAND_REFILL_PENALTY)
         self.owned_sand = min(self.owned_sand + max(0, gain), self.max_sand)
 
@@ -136,7 +156,8 @@ class Timeline:
                 self.revision += 1
             return events
         was_fighting = BossRules.fighting(self.world)
-        memento, old_echo = WorldMemento.capture(self.world), self.world.echo
+        old_echo = self.world.echo
+        memento = WorldMemento.capture(self.world, len(self.journal), self._recording)
         self._release_echo(self.world)
         events = command.execute(self.world, self._rules)
         if events is None:
@@ -147,12 +168,14 @@ class Timeline:
         self.history.append(command)
         self.journal.append(command.to_record())
         self._undoable.append(command)
+        self._mementos.append(memento)
         if len(self._undoable) > MAX_SNAPSHOTS:
             self._undoable.popleft().forget()
+            self._mementos.popleft()
         fighting = BossRules.fighting(self.world)
         if {was_fighting, fighting} != {self._in_boss_fight}:
             self._seal()
-            self._in_boss_fight, self._boss_sand_spent = fighting, False
+            self._in_boss_fight, self.boss_sand_spent = fighting, False
         if any(isinstance(e, FloorChangedEvent) and e.first_visit for e in events):
             self._reach_floor()
         self.owned_sand = min(self.owned_sand - command.sand_cost, self.max_sand)
@@ -163,6 +186,7 @@ class Timeline:
         """The start and the end of a boss fight are final, so no rewind crosses them."""
         while self._undoable:
             self._undoable.pop().forget()
+        self._mementos.clear()
 
     @property
     def revive_turns(self) -> int:
@@ -222,8 +246,9 @@ class Timeline:
         """Take back turns for free and record them for the Echo; loading a save uses this too."""
         for _ in range(min(count, self.undoable_turns())):
             if BossRules.fighting(self.world):
-                self._boss_sand_spent = True
+                self.boss_sand_spent = True
             command = self._undoable.pop()
+            self._mementos.pop()
             before = command.undo()
             turn = EchoRecorder.record(command, before, self.world.time)
             self._recording = (turn, *self._recording)

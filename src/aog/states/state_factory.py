@@ -31,6 +31,7 @@ from aog.states.loading_state import LoadingState
 from aog.states.playing.playing_state import PlayingState
 from aog.states.title_state import TitleState
 from aog.timeline.timeline import Timeline
+from aog.world.exploration_memory import ExplorationMemory
 
 
 class StateFactory:
@@ -53,8 +54,10 @@ class StateFactory:
     def load_game(self) -> BaseGameState:
         return LoadingState(self._services, self._machine, self)
 
-    def playing(self, timeline: Timeline) -> BaseGameState:
-        return PlayingState(self._services, self._machine, self, timeline)
+    def playing(
+        self, timeline: Timeline, exploration: ExplorationMemory | None = None
+    ) -> BaseGameState:
+        return PlayingState(self._services, self._machine, self, timeline, exploration)
 
     def debug_arena(self) -> BaseGameState:
         return DebugCharacterSelectState(self._services, self._machine, self, None)

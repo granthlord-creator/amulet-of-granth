@@ -147,6 +147,8 @@ def test_a_fight_allows_one_sand_and_never_goes_back_before_it(kit, hall):
         kit.step(hall, "wait")
     assert hall.rewind(5) and hall.undoable_turns() == 2
     assert hall.sand == 2 and hall.boss_sand_spent and not hall.can_rewind()
+    again = kit.serializer.restore(kit.serializer.to_record(hall))
+    assert again.undoable_turns() == 2 and again.boss_sand_spent and not again.can_rewind()
     kit.step(hall, "wait")
     assert not hall.can_rewind()
 

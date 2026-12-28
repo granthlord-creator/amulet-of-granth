@@ -118,6 +118,9 @@ def test_a_new_floor_gives_two_sands_only_once(kit):
     assert tl.world.floor == 1 and tl.sand == 1
     kit.step(tl, "descend")
     assert tl.world.floor == 2 and tl.sand == 1
+    # Loading starts at a checkpoint, so the save itself has to know the floors.
+    again = kit.serializer.restore(kit.serializer.to_record(tl))
+    assert again.paid_floors == {1, 2}
 
 
 def test_a_new_floor_never_gives_more_than_the_maximum(kit):
