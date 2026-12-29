@@ -89,7 +89,7 @@ STATUS_LOOKS: dict[str, StatusLook] = {
 STATUS_WORDS: dict[str, tuple[str, Color]] = {
     "fizzle": ("Fizzle", GREY),
     "stolen": ("Stolen!", RED),
-    "sand_stolen": ("Sand stolen!", GOLD),
+    "sand_stolen": ("Time Sand stolen!", GOLD),
     "escaped": ("Escaped!", RED),
 }
 

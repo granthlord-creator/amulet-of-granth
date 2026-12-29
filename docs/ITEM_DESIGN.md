@@ -193,7 +193,7 @@ A wand with an orb is about as strong as a staff. Wand and buckler is the safer 
 | **Girdle** | Belt | Health |
 | **Ring** | Ring | Nothing by itself, so it is never plain |
 | **Amulet** | Amulet | Nothing by itself, so it is never plain |
-| **Hourglass** | Amulet | +1 Sand, and only gets time traits |
+| **Hourglass** | Amulet | +1 Time Sand, and only gets time traits |
 
 ## 8. Defense and resistances
 
@@ -378,12 +378,12 @@ A trait is one special effect on an Awakened item. It changes **what you do**, w
 | **Paradox** | Body armour | Your Echo bursts when it dies or fades, hurting enemies around it |
 | **Lingering** | Capes | Your Echo stays 3 turns longer, standing still as bait |
 | **Prophetic** | Helmets | You can peek one turn further |
-| **Miserly** | Hourglasses, amulets | +6% damage for each Sand you hold |
-| **Grateful** | Hourglasses, rings | The first kill by your Echo on each floor gives back 1 Sand |
+| **Miserly** | Hourglasses, amulets | +6% damage for each Time Sand you hold |
+| **Grateful** | Hourglasses, rings | The first kill by your Echo on each floor gives back 1 Time Sand |
 
 - **They work together.** Regretful, Twin's and Paradox make one build around planned rewinds. Miserly is the opposite build: never rewind.
 - **You can't cheat with them.** Rewinding also undoes putting an item on, so it must already be worn.
-- **Boss fights** allow one Sand of rewinding and no peeking, since the [Sands rework](SANDS_DESIGN.md).
+- **Boss fights** allow one Time Sand of rewinding and no peeking, since the [Sands rework](SANDS_DESIGN.md).
 - **Build them last.** Kemal will rebuild the time mechanic first.
 
 ### Spare gear

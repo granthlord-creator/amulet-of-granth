@@ -25,6 +25,7 @@ from aog.ecs.world import World
 from aog.systems.game_rules import GameRules
 from aog.systems.gear_traits.pace_traits import PaceTraits
 from aog.systems.habits.focus_habit import FocusHabit
+from aog.systems.habits.ward_off import WardOff
 from aog.systems.ranged.skirmish_rules import SkirmishRules
 
 Record = list[str | int]
@@ -33,7 +34,7 @@ Record = list[str | int]
 class BaseCommand(ABC):
     takes_time: ClassVar[bool] = True
     advances_world: ClassVar[bool] = True
-    sand_cost: ClassVar[int] = 0
+    dream_cost: ClassVar[int] = 0
     keeps_still: ClassVar[bool] = False
     keeps_running: ClassVar[bool] = False
 
@@ -45,11 +46,13 @@ class BaseCommand(ABC):
         if not world.player.alive or world.won:
             return None
         events: list[BaseEvent] = []
-        start = world.player.position.point
+        floor, start = world.floor, world.player.position.point
         cost = self._apply(world, rules, events)
         if cost is None:
             return None
         rules.thrown.settle(world, events)
+        if world.floor == floor and world.player.position.point != start:
+            WardOff.hero_moved(world, start)
         if self.takes_time:
             self._change_pace(world)
             moved = world.player.position.point != start

@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module shows at a glance whether a power can be used right now.
-    Powers that are too expensive or used up turn grey, and cooldowns count down.
+    Unusable powers turn grey, cooldowns count down, and Rewind pulses after a heavy hit.
     The price of a spell stands in the corner in the colour of what it takes.
 
 Description:
@@ -14,6 +14,8 @@ Description:
 """
 
 from __future__ import annotations
+
+import math
 
 import pygame
 
@@ -46,6 +48,7 @@ POWER_SCALE, TOOL_SCALE = 4, 3
 TINT_SHARE = 0.24
 MARK_STEPS = 5
 LOCK, LOCK_SCALE = "lock", 3
+NUDGE_SPEED = 7.0
 Footer = tuple[str, Color]
 
 
@@ -62,7 +65,9 @@ class HotbarSlotPainter:
         cooldown = hud.world.cooldowns.get(slot_id, 0)
         footer, usable = self._footer(hud, slot_id)
         usable = usable and not cooldown and self._tool_ready(hud, slot_id)
+        beat = hud.nudge_rewind and math.sin(hud.clock * NUDGE_SPEED) > 0
         active = (slot_id == "peek" and hud.peek_active) or slot_id == hud.aiming
+        active = active or (slot_id == "rewind" and beat)
         border = TIME if active else BRASS_LIGHT if hover else BRASS if usable else GLASS_EDGE
         self._theme.frames.slot(screen, rect, border, hover)
         if slot.tool:
@@ -86,7 +91,7 @@ class HotbarSlotPainter:
     @staticmethod
     def _tool_ready(hud: HudState, slot_id: str) -> bool:
         if slot_id == "rest":
-            return hud.rules.rests.refusal(hud.world, hud.sand) is None
+            return hud.rules.rests.refusal(hud.world, hud.dreams) is None
         return slot_id != "rewind" or hud.can_rewind
 
     def _draw_tool(self, screen: pygame.Surface, slot: HotbarSlot, usable: bool) -> None:

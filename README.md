@@ -40,11 +40,13 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 | Shoot a bow or crossbow | Space | Click a distant enemy |
 | Aim a spell or shot | Space for the nearest target, or movement keys and Enter; Tab for the next one, Esc to cancel | Click the target, right-click to cancel |
 | Spellbook (choose the spells on the hotbar) | M | Click the book under the minimap |
-| **Rewind time** up to 3 turns per Sand, one per press | R | Click the button under the clock |
+| **Rewind time** up to 3 turns per Time Sand, one per press | R | Click the button under the clock |
 | **Foresee** the future | Hold Tab | Click the button under the clock to toggle |
 | Save | Ctrl+S | |
 | Help | F1 | |
 | Pause menu (settings, help, save and leave) | Esc | |
+
+**Practice.** The first time you choose New game, you can practise first: seven small rooms where short bubbles show you what to do. Nothing can go wrong there, and Practice stays in the title menu.
 
 **Races and classes.** Start a New Game and build a hero from any of 9 races (Human, Elf, Dwarf, Orc, Halfling, Minotaur, Vampire, Ashborn, Gargoyle) and 9 classes (Warrior, Rogue, Berserker, Paladin, Monk, Ranger, Alchemist, Blood Warlock, Elementalist). Each has real strengths and real drawbacks. Your race gives passive powers, and your class gives two abilities that nobody else has, on keys 1 and 2 (the Warrior's weapon switch is on 3). Some abilities are aimed like spells: click a target or press Space.
 
@@ -74,7 +76,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Levels.** Killing monsters gives experience. Each level gives you +2 Max HP and +1 to a stat you choose: Strength, Vitality, Dexterity or Intelligence. The cap is level 40. At levels 5, 10, 15 and 20 you also choose one of two new abilities or upgrades for your class, and at levels 8 and 18 one of two upgrades for your Echo.
 
-**Time magic.** You have 3 *Sands of Time* (hourglasses, bottom left). The watch in the top left steps once per turn and runs backwards when you rewind; while you foresee it shows extra hands for the turns ahead. One Sand takes back up to 3 turns, one per press of R, while sand swirls around the screen. Each new floor gives 2 Sands, and a boss fight allows only one. Some rare late-game items give you more. After a rewind, your next action releases an *Echo*, a copy of you made of golden sand. Every class has its own: a Warrior's Echo kills the enemy you had already killed, a Rogue's leads the hunters away, and a Blood Warlock's bursts into gold-specked blood that heals. Foreseeing is free: hold Tab and ghostly outlines show where each monster will be, for the next 3 turns.
+**Time magic.** You have 3 *Time Sands* (golden hourglasses, bottom left). The watch in the top left steps once per turn and runs backwards when you rewind; while you foresee it shows extra hands for the turns ahead. One Time Sand takes back up to 3 turns, one per press of R, while sand swirls around the screen. Each new floor gives 2, and a boss fight allows only one. *Dream Sands* (violet) are separate and pay for resting with T: you start with 1, each new floor gives 1, and you can hold 2. Some rare late-game items give you more. After a rewind, your next action releases an *Echo*, a copy of you made of golden sand. Every class has its own: a Warrior's Echo kills the enemy you had already killed, a Rogue's leads the hunters away, and a Blood Warlock's bursts into gold-specked blood that heals. Foreseeing is free: hold Tab and ghostly outlines show where each monster will be, for the next 3 turns.
 
 **The Dungeon.** Fight down 15 floors, with a few more monsters and new kinds as you go. Rats and goblins come first, then skeletons and orcs, and at last charging Reavers, Bone Knights and Ogres. Monsters never grow with depth, so the ones that scared you early fall quickly later. Special monsters follow no schedule, so no two runs are alike. Old Grumhold, the Troll King, waits on floor 15. Use his braziers: he heals unless he burns. The stairs behind him lead on. Most floors mix several styles, such as a cave that opens into a pillared hall or a court with a small maze inside. Floors stay exactly as you left them, so you can go back up.
 
@@ -84,7 +86,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **Packs are puzzles.** Shieldbearers guard goblin archers, so step around the shield. Orc Drummers speed up their warband until you silence them. Pickpockets run off with your things, and trolls heal until you burn them. Slimes split under heavy blows, bombers blow up their own friends, and shamans keep goblins alive until you reach them. Step aside when an Orc Reaver charges, step back when an Ogre raises its fists, and break a Bone Knight's bones before it stands up again.
 
-**Champions glow blue.** From floor 2, one monster per floor can carry a modifier and a power, such as an Armored Vampiric Orc. Some steal your Sands, and some take back their own death. They always leave better gear.
+**Champions glow blue.** From floor 2, one monster per floor can carry a modifier and a power, such as an Armored Vampiric Orc. Some steal your Time Sands, and some take back their own death. They always leave better gear.
 
 **They have lives too.** Until they notice you, monsters sleep, patrol, work or argue. Slip past sleepers, stay behind a busy one's back and wait for patrols to pass, but remember that a loud fight wakes anyone sleeping nearby.
 
@@ -92,7 +94,7 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 
 **It's meant to be hard.** You have little health, and good armor makes a real difference. Items are scarce.
 
-**Death is permanent.** The game saves by itself on every floor and when you leave, and dying deletes the save. If you start a run as **Merciful**, you can press **R** after falling to spend all your Sands and go back 3 turns for each. Boss fights are always final.
+**Death is permanent.** The game saves by itself on every floor and when you leave, and dying deletes the save. If you start a run as **Merciful**, you can press **R** after falling to spend all your Time Sands and go back 3 turns for each. Boss fights are always final.
 
 ## What's in this prototype
 
@@ -129,7 +131,7 @@ All code lives in the `aog` package under `src/`; `main.py` only reads the comma
 
 | Folder | What it does |
 |---|---|
-| `src/aog/data/` | Classes, floors, biomes, vaults, monsters, items and progression as JSON. Add content here. Special rooms are in `scenes.json` and everyday props in `furnishings.json`. |
+| `src/aog/data/` | Classes, floors, biomes, vaults, monsters, items and progression as JSON. Add content here. The practice floor is drawn in `practice.json`. Special rooms are in `scenes.json` and everyday props in `furnishings.json`. |
 | `src/aog/content/` | Frozen templates for that data and the `ContentRegistry` that holds them. |
 | `src/aog/factories/` | Loading content, and building worlds, players, monsters, loot and floors from it. |
 | `src/aog/world/` | The map, tile types and the level generator with its 8 layout strategies, mixed regions, vaults, obstacles and stairs. |
@@ -148,7 +150,7 @@ All code lives in the `aog` package under `src/`; `main.py` only reads the comma
 | `src/aog/effects/` | Particles, damage numbers, shake and hit-stop, driven by game events. |
 | `src/aog/ui/` | HUD, hotbar, tooltips, menus, and the character sheet and bag screen. `ui/theme/` holds the hourglass look: colours, frames, clocks and icons. |
 | `src/aog/input/` | Key bindings. |
-| `src/aog/states/` | Screens: boot, title, character select, loading and playing. |
+| `src/aog/states/` | Screens: boot, title, character select, loading, playing and practice. Each practice lesson is a small class in `practice/lessons/`. |
 | `src/aog/app/` | Window, main loop and service wiring. |
 | `tests/` | Mirrors `src/aog/`. |
 

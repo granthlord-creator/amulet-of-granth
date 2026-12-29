@@ -2,6 +2,13 @@
 
 ## After version 0.31
 
+### Practice
+
+- **New players can practise first.** Seven small rooms teach moving, gear, fighting, Rewind, Foresee, dodging, abilities, sneaking, exploring and the stairs.
+- **You learn by doing.** A small bubble points at the thing to use and goes away once you have done it.
+- **Falling is no problem.** The room starts again, and nothing is saved.
+- New game offers it once, and **Practice** stays in the title menu.
+
 ### Themed floors
 
 - **About one floor in five now belongs to somebody.** Goblin market, slime vats, spider nest, old halls and orc war camp in the Dungeon. Plague crypt, bone crypt and royal graves in the Crypts. Each has its own walls, ground, furniture and monsters.
@@ -16,13 +23,15 @@
 - **Bone Collector:** eats bodies and grows with each one. Break them first.
 - **Grave Twins:** if one falls, the other calls it back after 3 turns. Bring both down together.
 
-### Sands of Time
+### Time Sands and Dream Sands
 
+- **Resting and rewinding no longer share their Sands.** Golden Time Sands pay for rewinding. Violet Dream Sands pay for resting: you start with 1, each new floor gives 1, and you can hold 2.
+- **The game reminds you to rewind.** When enemies take a quarter of your full health in one turn, the Rewind button pulses and a notice shows its key. The settings can switch it off.
 - **Every class has its own Echo.** The Warrior's finishes an enemy you had already killed. The Rogue's leads the hunters away. The Berserker keeps the anger of erased wounds. A beam of light joins the Paladin and the Echo. The Monk's splits into copies that kick enemies into each other. The Ranger's arrows always find their target. The Alchemist's is a living flask, mixed from your erased turns. The Blood Warlock's bursts and heals. The Elementalist's casts the fusion of both elements.
 - **New choices at levels 8 and 18** make your Echo stronger, each 1 of 2. That is 36 upgrades in all.
 - **Echoes are golden sand** mixed with the colors of their class, such as steel for the Warrior and blood for the Blood Warlock.
-- **One Sand now takes back up to 3 turns.** Press R once per turn. Sand swirls around the screen, and glowing grains above your hero count the turns left. A used one crumbles into the storm. Your next action ends it.
-- **Each new floor gives 2 Sands** instead of refilling them all.
+- **One Time Sand now takes back up to 3 turns.** Press R once per turn. Sand swirls around the screen, and glowing grains above your hero count the turns left. A used one crumbles into the storm. Your next action ends it.
+- **Each new floor gives 2 Time Sands** instead of refilling them all.
 - **You can rewind in boss fights,** with one Sand per fight and never to before it began.
 - **Foresee always shows 3 turns,** even without Sands. Bosses still hide the future.
 - **Merciful heroes go back 3 turns** for each Sand.
@@ -62,6 +71,10 @@
 ### Monsters
 
 - **Busy monsters notice a death.** Anyone awake who sees another monster die within 5 tiles comes for you. Backstab kills stay silent, and so do kills while you are hidden.
+
+### Weapons
+
+- **A Greatsword no longer hits enemies that follow you when you step away.** Walking backwards used to hurt them on every step. Enemies that come to you still take the hit.
 
 ### Interface
 

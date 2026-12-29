@@ -172,7 +172,7 @@ class ItemDescriber:
         if item.stealth:
             lines.append((f"{item.stealth:+d} Stealth", STAT_GAIN))
         if item.sand:
-            lines.append((f"+{item.sand} Sands of Time", CYAN))
+            lines.append((f"+{item.sand} Time Sand{'s' * (item.sand != 1)}", CYAN))
         if item.lifesteal:
             lines.append((f"Lifesteal: {item.lifesteal}%", STAT_GAIN))
         if item.thorns:

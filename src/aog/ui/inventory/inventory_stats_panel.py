@@ -67,7 +67,7 @@ COMBAT_ROWS: tuple[tuple[str, str, str, tuple[int, int, int], str], ...] = (
     ("dodge", "boot", "Dodge", BRASS_LIGHT, "Avoids a hit fully"),
     ("stealth", "cloak", "Stealth", MUTED, "Harder to notice"),
     ("attack_time", "clock", "Swing time", MUTED, "Lower is faster"),
-    ("max_sand", "sand", "Sands", SAND, "For rewinds and rests"),
+    ("max_sand", "sand", "Time Sands", SAND, "For rewinds"),
 )
 ROLLED = frozenset({"damage", "shot"})
 PERCENT = frozenset({"crit", "dodge", "attack_time", *RESIST_NAMES})
