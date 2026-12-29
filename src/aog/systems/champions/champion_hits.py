@@ -59,7 +59,7 @@ class ChampionHits:
             ChampionHits._drink(monster, damage, events)
         if champion.has("sandthief") and champion.sand < STOLEN_SAND_MAX:
             champion.sand += 1
-            world.log(f"The {monster.name} grabs at your Sands of Time!")
+            world.log(f"The {monster.name} grabs at your Time Sands!")
             events.append(StatusAppliedEvent(monster.eid, "sand_stolen", 0))
 
     @staticmethod

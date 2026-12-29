@@ -63,7 +63,7 @@ Each god has three relics. When you become devout, your god offers all three and
 | Many powers cost piety | Powers only recharge |
 | An angry god hunts you for a long time | One wrath, fitting the god, and then it is over |
 | Gods mostly ignore each other | The gods know each other, and rivals argue over you |
-| What's done is done | You can **rewind** a mistake, if it is worth a Sand to you |
+| What's done is done | You can **rewind** a mistake, if it is worth a Time Sand to you |
 
 ## 2. The nine
 
@@ -80,7 +80,7 @@ Every god has the same shape: **two likes, one love, one dislike, one hate.**
 | **Ozmund** | Using an ability, spell, scroll or potion for the first time in this run. Winning a fight with three different ones | Learning a new spell or ability | Taking the stairs down while you carry an **unknown scroll** | Leaving a floor while a tome you saw still lies there |
 | **Hroth** | A kill while at least two others are fighting you. Beating a Champion | Winning a fight against four or more | Killing someone who never noticed you | **Fleeing** by the stairs |
 | **Ulla** | Winning a fight in which you fell below half of your health. Surviving a blow that takes more than a quarter of your health | Beating a Champion while you are below half of your health | Drinking a healing potion during a fight | Resting while you still have more than half of your health |
-| **Tamsin** | Rewinding. Going back to an earlier floor, once for each floor | Rewinding when you were below a quarter of your health | Spending a Sand on resting instead of rewinding | Taking the stairs while your Echo is still there, because you leave it behind |
+| **Tamsin** | Rewinding. Going back to an earlier floor, once for each floor | Rewinding when you were below a quarter of your health | Taking the stairs down with all your Time Sands unused | Taking the stairs while your Echo is still there, because you leave it behind |
 | **Pim** | Two of the likes in his list, new on every floor | Doing both of them on the same floor | One of the dislikes in his list, new on every floor | Leaving a floor on which you did neither of his likes |
 
 **What the words mean**
@@ -223,7 +223,7 @@ She keeps what others throw away, and can't let go. *"You dropped this, love. It
   - **Old Locket** (amulet): Give It Back hits every enemy in sight, at half strength.
   - **Mended Shawl** (cape): when your Echo fades, what is left of its health heals you, up to 20%.
   - **Ring of Second Thoughts** (ring): the first ability or spell after a rewind is ready again at once.
-- **Scolding:** one Sand is stuck until the next floor.
+- **Scolding:** one Time Sand is stuck until the next floor.
 - **Wrath:** she returns something you lost. The toughest enemy you killed on the last floor is back.
 
 ### Pim, the Bored

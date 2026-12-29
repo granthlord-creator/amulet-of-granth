@@ -34,7 +34,7 @@ Record = list[str | int]
 class BaseCommand(ABC):
     takes_time: ClassVar[bool] = True
     advances_world: ClassVar[bool] = True
-    sand_cost: ClassVar[int] = 0
+    dream_cost: ClassVar[int] = 0
     keeps_still: ClassVar[bool] = False
     keeps_running: ClassVar[bool] = False
 

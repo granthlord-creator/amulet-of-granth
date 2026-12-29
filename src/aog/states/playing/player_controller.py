@@ -101,7 +101,7 @@ class PlayerController:
         self.rewind_held = held
 
     def rest(self) -> None:
-        reason = self.rules.rests.refusal(self.world, self.session.timeline.sand)
+        reason = self.rules.rests.refusal(self.world, self.session.timeline.dreams)
         if reason is not None:
             self.flash(reason, GREY)
         elif self.act(RestCommand()):

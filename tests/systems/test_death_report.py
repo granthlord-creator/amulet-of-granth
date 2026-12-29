@@ -51,7 +51,7 @@ def test_a_blow_is_told_with_everything_that_matters(kit, arena):
     assert told.killer == "Slain by an Orc" and told.sprite == "orc"
     assert f"did {last.amount} physical damage. You had {last.before} health." in told.blow
     assert told.facts[0] == "Level 1 Human Warrior"
-    assert told.facts[1].startswith("Dungeon 1, turn ") and told.facts[1].endswith("2 Sands left")
+    assert told.facts[1].startswith("Dungeon 1, turn ") and told.facts[1].endswith("2 Time Sands left")
 
 
 def test_poison_names_whoever_caused_it(kit, arena):
