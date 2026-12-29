@@ -10,7 +10,8 @@ Purpose:
 Description:
     StatusSoundFeedback implements the Observer pattern by subscribing to status events on the
     EventBus.
-    Damage ticks are chosen by their source, and applied statuses split into harmful and helpful.
+    Damage ticks are chosen by their source, and statuses split into harmful and helpful ones, some
+    of them harmful only on the hero.
     Frequent cues such as healing and alerts are throttled by the audio service.
 """
 
@@ -37,6 +38,9 @@ TICK_CUES = {
 }
 HARMFUL = frozenset({"poison", "bleed", "fizzle", "weakened"})
 HARMFUL |= {"sand_stolen", "risen", "bell_raised"}
+# Good news on an enemy, but bad news on the hero.
+HERO_HARMFUL = frozenset({"sloth", "rooted", "impatient"})
+HERO_HARMFUL |= {"burn", "rot", "venom", "poison_dot", "blood"}
 
 
 class StatusSoundFeedback:
@@ -60,7 +64,10 @@ class StatusSoundFeedback:
     def on_status(self, event: StatusAppliedEvent) -> None:
         if event.status == TOOK_BACK:
             return
-        cue = SoundCue.STATUS_BAD if event.status in HARMFUL else SoundCue.STATUS_BUFF
+        harmful = event.status in HARMFUL
+        if event.status in HERO_HARMFUL:
+            harmful = self._c.entity(event.eid).is_player
+        cue = SoundCue.STATUS_BAD if harmful else SoundCue.STATUS_BUFF
         self._c.play_at(cue, event.eid)
 
     def on_heal(self, event: EntityHealedEvent) -> None:
