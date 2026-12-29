@@ -24,7 +24,7 @@ KINDLED = "kindled"
 BATTERED = "battered"
 
 RIPOSTE_STAMP = "riposte_turn"
-WARD_STAMP = "ward_turn"
+WARD_STAMP, WARD_LEFT = "ward_turn", "ward_left"
 BROKEN_STAMP = "broken_pct"
 FIST_FOE, FIST_HITS = "fist_foe", "fist_hits"
 FLEET_STAMP = "fleet_turn"

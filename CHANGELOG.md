@@ -63,6 +63,10 @@
 
 - **Busy monsters notice a death.** Anyone awake who sees another monster die within 5 tiles comes for you. Backstab kills stay silent, and so do kills while you are hidden.
 
+### Weapons
+
+- **A Greatsword no longer hits enemies that follow you when you step away.** Walking backwards used to hurt them on every step. Enemies that come to you still take the hit.
+
 ### Interface
 
 - **Peek is now called Foresee.**
