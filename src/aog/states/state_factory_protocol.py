@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module lets screens move to other screens without importing them.
-    The title screen leads to class selection or the debug arena, then loading, then play.
+    The title screen leads to class selection, practice or the debug arena, then loading, then play.
     Importing each other directly would create circular imports.
 
 Description:
@@ -18,6 +18,7 @@ from __future__ import annotations
 from typing import Protocol
 
 from aog.content.character_choice import CharacterChoice
+from aog.content.practice_plan import PracticePlan
 from aog.content.ready_hero import ReadyHero
 from aog.states.base_game_state import BaseGameState
 from aog.timeline.timeline import Timeline
@@ -46,3 +47,9 @@ class StateFactoryProtocol(Protocol):
     def crypt_heroes(self) -> BaseGameState: ...
 
     def crypt_loading(self, hero: ReadyHero) -> BaseGameState: ...
+
+    def practice(self, first_run: bool) -> BaseGameState: ...
+
+    def practice_playing(
+        self, timeline: Timeline, plan: PracticePlan, first_run: bool
+    ) -> BaseGameState: ...

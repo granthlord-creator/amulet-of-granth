@@ -10,13 +10,14 @@ Purpose:
 Description:
     StateFactory implements the Abstract Factory pattern behind StateFactoryProtocol.
     It injects the AppServices bundle and the GameStateMachine into each new screen.
-    It also builds the debug arena screens and runs on the main thread when a screen changes.
+    It also builds the practice and debug screens and runs on the main thread when a screen changes.
 """
 
 from __future__ import annotations
 
 from aog.app.app_services import AppServices
 from aog.content.character_choice import CharacterChoice
+from aog.content.practice_plan import PracticePlan
 from aog.content.ready_hero import ReadyHero
 from aog.states.base_game_state import BaseGameState
 from aog.states.boot_state import BootState
@@ -29,6 +30,7 @@ from aog.states.debug.debug_playing_state import DebugPlayingState
 from aog.states.game_state_machine import GameStateMachine
 from aog.states.loading_state import LoadingState
 from aog.states.playing.playing_state import PlayingState
+from aog.states.practice import PracticeLoadingState, PracticePlayingState
 from aog.states.title_state import TitleState
 from aog.timeline.timeline import Timeline
 from aog.world.exploration_memory import ExplorationMemory
@@ -73,3 +75,13 @@ class StateFactory:
 
     def crypt_loading(self, hero: ReadyHero) -> BaseGameState:
         return CryptLoadingState(self._services, self._machine, self, hero)
+
+    def practice(self, first_run: bool) -> BaseGameState:
+        return PracticeLoadingState(self._services, self._machine, self, first_run)
+
+    def practice_playing(
+        self, timeline: Timeline, plan: PracticePlan, first_run: bool
+    ) -> BaseGameState:
+        return PracticePlayingState(
+            self._services, self._machine, self, timeline, plan, first_run
+        )

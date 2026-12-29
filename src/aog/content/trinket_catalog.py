@@ -1,7 +1,9 @@
 """
 Classes or Structs:
     TrinketKind: Frozen facts about rings, amulets, capes or belts, such as their possible stats.
+    TrinketMaterial: Frozen gem or hide with the element it protects from.
     TrinketTrait: Frozen special effect of an Awakened item.
+    AwakenedRolls: Frozen count of random stats beside a trait, and the odds of a resistance.
     LegendaryRolls: Frozen sizes and counts of a legendary item's random stats.
     TrinketCatalog: Frozen tables from which every ring, amulet, cape and belt is rolled.
 
@@ -21,6 +23,8 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 
+from aog.core.types import Color
+
 Span = tuple[int, int]
 
 
@@ -30,7 +34,16 @@ class TrinketKind:
     name: str
     style: str
     weight: int
-    stats: tuple[str, ...]
+    stats: Mapping[str, int]
+
+
+@dataclass(frozen=True, slots=True)
+class TrinketMaterial:
+    key: str
+    name: str
+    kinds: tuple[str, ...]
+    element: str
+    color: Color
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,6 +55,12 @@ class TrinketTrait:
     text: str
     difficult: bool = False
     price: str = ""
+
+
+@dataclass(frozen=True, slots=True)
+class AwakenedRolls:
+    rolls: int
+    resistance_pct: int
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,13 +76,20 @@ class LegendaryRolls:
 class TrinketCatalog:
     kinds: Mapping[str, TrinketKind]
     traits: Mapping[str, TrinketTrait]
+    materials: Mapping[str, TrinketMaterial]
+    material_resistance: tuple[int, ...]
     rank_odds: Mapping[str, Mapping[str, int]]
+    champion_odds: Mapping[str, int]
     attribute: tuple[Span, ...]
     extras: Mapping[str, tuple[int, ...]]
     resistance: tuple[int, ...]
+    awakened: AwakenedRolls
     legendary: LegendaryRolls
     favoured: Mapping[str, Mapping[str, int]] = field(default_factory=dict)
     opposed_pct: int = 0
 
     def traits_of(self, kind: str) -> tuple[TrinketTrait, ...]:
         return tuple(trait for trait in self.traits.values() if trait.kind == kind)
+
+    def materials_of(self, kind: str) -> tuple[TrinketMaterial, ...]:
+        return tuple(m for m in self.materials.values() if kind in m.kinds)

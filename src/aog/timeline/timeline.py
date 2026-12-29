@@ -203,6 +203,13 @@ class Timeline:
             self._undoable.pop().forget()
         self._mementos.clear()
 
+    def return_to(self, world: World) -> None:
+        """Go back to a kept copy of the world with all Sands, as the practice floor does."""
+        self._seal()
+        self.world, self._recording, self.grains = world.clone(), (), 0
+        self.owned_sand, self.dreams = self.max_sand, self.max_dreams
+        self.revision += 1
+
     @property
     def revive_turns(self) -> int:
         """How far back a merciful death would go."""

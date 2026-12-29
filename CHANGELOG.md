@@ -13,6 +13,13 @@
 - The character window now explains why a Monk's fists hit harder in metal gloves.
 - Runs saved before this update can't be continued.
 
+### Practice
+
+- **New players can practise first.** Seven small rooms teach moving, gear, fighting, Rewind, Foresee, dodging, abilities, resting, sneaking, exploring and the stairs.
+- **You learn by doing.** A small bubble points at the thing to use and goes away once you have done it.
+- **Falling is no problem.** The room starts again, and nothing is saved.
+- New game offers it once, and **Practice** stays in the title menu.
+
 ### Themed floors
 
 - **About one floor in five now belongs to somebody.** Goblin market, slime vats, spider nest, old halls and orc war camp in the Dungeon. Plague crypt, bone crypt and royal graves in the Crypts. Each has its own walls, ground, furniture and monsters.
@@ -42,6 +49,15 @@
 - Rewinding the stairs no longer earns the Sands of a floor twice.
 - The Chronari and the Chronomancer's Hourglass are gone for now.
 
+### Weapons and items
+
+- **Awakened items also give 2 random affixes.** Usually both are stats. In 1 of 4 items, one of them is a resistance.
+- **Affixes fit the item.** A Warhammer is most likely to give Strength, a Dagger Dexterity, crit or Stealth, and a Staff Intelligence. Anything else is still possible.
+- **Legendary items have 5 stats** instead of 4, and 6 from T5.
+- **Rings and amulets are made of Ruby, Sapphire, Topaz or Emerald,** capes and belts of Salamander, Winterwolf, Thunderbird or Basilisk. Each protects from one element, and all are equally common.
+- **Rings, amulets, capes and belts can be plain.** Awakened ones are less than half as common as before.
+- **A Scroll of Transfer** moves the affixes together with the trait.
+
 ### Death screen
 
 - **The death screen tells you what happened.** It shows who killed you, with a portrait, what the last blow did and how much health you had.
@@ -66,6 +82,7 @@
 ### Monsters
 
 - **Busy monsters notice a death.** Anyone awake who sees another monster die within 5 tiles comes for you. Backstab kills stay silent, and so do kills while you are hidden.
+- **Cave Spiders bite more slowly,** but run as fast as before. A Sword no longer gives them time for a second bite, and a Greatsword does so less often.
 
 ### Weapons
 
@@ -92,6 +109,7 @@
 ### Sound
 
 - **Volatile Champions swell and burst out loud,** and a Timeworn one turns back time with a chime.
+- **Bad effects on you now sound bad.** Being slowed, rooted or set on fire used to play the same sparkle as a helpful effect.
 
 ## Version 0.31 (28 December 2026)
 

@@ -33,7 +33,9 @@ class RankedSamples:
         catalog, rng = content.ranks.catalog, random.Random(SAMPLE_TIER)
         forged = [item for item in content.items.values() if item.tier == SAMPLE_TIER]
         keys = [
-            ranker.awakened(next(i for i in forged if trait in catalog.traits_of(i)), trait.key)
+            ranker.awakened(
+                next(i for i in forged if trait in catalog.traits_of(i)), trait.key, rng
+            )
             for trait in catalog.traits.values()
             if not trait.element
         ]

@@ -46,6 +46,8 @@ The game is Windows-only for now. Each time the game is updated, download the ne
 | Help | F1 | |
 | Pause menu (settings, help, save and leave) | Esc | |
 
+**Practice.** The first time you choose New game, you can practise first: seven small rooms where short bubbles show you what to do. Nothing can go wrong there, and Practice stays in the title menu.
+
 **Races and classes.** Start a New Game and build a hero from any of 9 races (Human, Elf, Dwarf, Orc, Halfling, Minotaur, Vampire, Ashborn, Gargoyle) and 9 classes (Warrior, Rogue, Berserker, Paladin, Monk, Ranger, Alchemist, Blood Warlock, Elementalist). Each has real strengths and real drawbacks. Your race gives passive powers, and your class gives two abilities that nobody else has, on keys 1 and 2 (the Warrior's weapon switch is on 3). Some abilities are aimed like spells: click a target or press Space.
 
 **Growing.** Each level you choose which stat to raise. Perks are switched off for now and will come from bosses later. Ashborn grow a demonic mutation every 5 levels.
@@ -129,7 +131,7 @@ All code lives in the `aog` package under `src/`; `main.py` only reads the comma
 
 | Folder | What it does |
 |---|---|
-| `src/aog/data/` | Classes, floors, biomes, vaults, monsters, items and progression as JSON. Add content here. Special rooms are in `scenes.json` and everyday props in `furnishings.json`. |
+| `src/aog/data/` | Classes, floors, biomes, vaults, monsters, items and progression as JSON. Add content here. The practice floor is drawn in `practice.json`. Special rooms are in `scenes.json` and everyday props in `furnishings.json`. |
 | `src/aog/content/` | Frozen templates for that data and the `ContentRegistry` that holds them. |
 | `src/aog/factories/` | Loading content, and building worlds, players, monsters, loot and floors from it. |
 | `src/aog/world/` | The map, tile types and the level generator with its 8 layout strategies, mixed regions, vaults, obstacles and stairs. |
@@ -148,7 +150,7 @@ All code lives in the `aog` package under `src/`; `main.py` only reads the comma
 | `src/aog/effects/` | Particles, damage numbers, shake and hit-stop, driven by game events. |
 | `src/aog/ui/` | HUD, hotbar, tooltips, menus, and the character sheet and bag screen. `ui/theme/` holds the hourglass look: colours, frames, clocks and icons. |
 | `src/aog/input/` | Key bindings. |
-| `src/aog/states/` | Screens: boot, title, character select, loading and playing. |
+| `src/aog/states/` | Screens: boot, title, character select, loading, playing and practice. Each practice lesson is a small class in `practice/lessons/`. |
 | `src/aog/app/` | Window, main loop and service wiring. |
 | `tests/` | Mirrors `src/aog/`. |
 

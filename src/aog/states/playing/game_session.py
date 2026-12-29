@@ -177,6 +177,13 @@ class GameSession:
         )
         return True
 
+    def return_to(self, world: World) -> None:
+        """Go back to a kept copy of the world, and show it as if the hero just arrived."""
+        self.timeline.return_to(world)
+        self.notice.hide()
+        self._map_id = None
+        self.check_floor()
+
     def flash(self, text: str, color: Color) -> None:
         player = self.world.player.position
         cx, cy = Camera.tile_center(player.x, player.y)

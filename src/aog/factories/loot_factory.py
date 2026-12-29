@@ -78,7 +78,8 @@ class LootFactory:
         listed = rng.random() >= share
         if listed and (loose := self._loose(floor, rng, ammo)):
             return loose
-        return self._trinkets.roll(self._branch(floor), self.tier(floor, rng), rng)
+        roll = self._trinkets.roll if ammo else self._trinkets.champion
+        return roll(self._branch(floor), self.tier(floor, rng), rng)
 
     def _loose(self, floor: int, rng: random.Random, ammo: bool) -> str:
         """A listed item without a material, or an empty text when the floor has none."""

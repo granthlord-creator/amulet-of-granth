@@ -111,6 +111,7 @@ class PlayingView:
         self._boss_bar = BossBarPanel(theme)
         self._notices = NoticeStack(theme)
         self._prompt = ContextPrompt(theme)
+        self.prompts = True
         self._end = EndScreenOverlay(theme, assets.atlas)
         self._help = HelpOverlay(theme)
         self._altar = AltarView(theme)
@@ -154,7 +155,7 @@ class PlayingView:
             new_items=new_items,
             dreams=timeline.dreams,
             max_dreams=timeline.max_dreams,
-            nudge_rewind=session.nudges_rewind,
+            nudge_rewind=self.prompts and session.nudges_rewind,
         )
 
     @staticmethod
@@ -293,7 +294,8 @@ class PlayingView:
         self._hud.draw(screen, hud)
         self._log.draw(screen, hud.world)
         self._hotbar.draw(screen, hud, mouse, bodies)
-        self._prompt.draw(screen, hud, self._hotbar.top)
+        if self.prompts:
+            self._prompt.draw(screen, hud, self._hotbar.top)
         self._boss_bar.draw(screen, hud)
         self._notices.draw(screen, hud)
         if controller.brew_options:

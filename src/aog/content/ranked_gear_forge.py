@@ -44,11 +44,23 @@ class RankedGearForge:
     def _make(self, key: str) -> ItemTemplate:
         roll = TrinketKey.parse(key)
         plain = self._items[roll.kind]
-        changes: dict[str, Any] = {"key": key, "rank": roll.rank}
+        named = {"key": key, "rank": roll.rank}
         if roll.rank == AWAKENED:
-            return replace(plain, **changes, **self._awaken(plain, roll))
+            woken = self._awaken(plain, roll) if roll.word else {}
+            rolls = roll.rolls[1:] if roll.word == FUSSY else roll.rolls
+            return self._with_rolls(replace(plain, **named, **woken), rolls)
+        suffix = roll.word
+        if roll.rank == MAGIC:
+            suffix = f"{RESIST_NAMES[roll.rolls[0][0]]} Resistance"
+        named["name"] = f"{plain.name} of {suffix}"
+        return self._with_rolls(replace(plain, **named), roll.rolls)
+
+    @staticmethod
+    def _with_rolls(plain: ItemTemplate, rolls: tuple[tuple[str, int], ...]) -> ItemTemplate:
+        """The piece with every random stat added to what it has already."""
+        changes: dict[str, Any] = {}
         stats, resists = dict(plain.stats), dict(plain.resists)
-        for name, value in roll.rolls:
+        for name, value in rolls:
             if name in STATS:
                 stats[name] = stats.get(name, 0) + value
             elif name in RESIST_NAMES:
@@ -56,11 +68,7 @@ class RankedGearForge:
             else:
                 field = FIELDS.get(name, name)
                 changes[field] = getattr(plain, field) + value
-        suffix = roll.word
-        if roll.rank == MAGIC:
-            suffix = f"{RESIST_NAMES[roll.rolls[0][0]]} Resistance"
-        name = f"{plain.name} of {suffix}"
-        return replace(plain, name=name, stats=stats, resists=resists, **changes)
+        return replace(plain, stats=stats, resists=resists, **changes)
 
     def _awaken(self, plain: ItemTemplate, roll: TrinketKey) -> dict[str, Any]:
         trait = self.catalog.traits[roll.word]

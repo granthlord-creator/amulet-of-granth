@@ -104,6 +104,7 @@ def test_continuing_remembers_the_map(machine, play):  # noqa: F811
 
 
 def test_a_new_game_asks_before_it_replaces_a_hero(machine, play):  # noqa: F811
+    play._services.settings.settings.practice_offered = True
     play.finish(PlayOutcome.TITLE)
     title = advance(machine, TitleState)
     while not title.menu.options:
@@ -126,6 +127,7 @@ def test_a_new_game_asks_before_it_replaces_a_hero(machine, play):  # noqa: F811
 
 
 def test_a_new_game_starts_at_once_without_a_save(machine, play):  # noqa: F811
+    play._services.settings.settings.practice_offered = True
     play.finish(PlayOutcome.FINISHED)
     title = advance(machine, TitleState)
     title.update(0.01)

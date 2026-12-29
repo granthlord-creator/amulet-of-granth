@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     CryptVisitFactory is a Factory around the normal WorldFactory and the shared GameRules.
-    It kills Grumhold by the normal rules, dresses the ReadyHero and enters the next floor.
+    It kills Grumhold by the normal rules, prepares the hero with ReadyHeroDresser and goes down.
     The world depends only on the seed and the hero, so a worker thread may build it.
 """
 
@@ -19,6 +19,7 @@ from aog.content.ready_hero import ReadyHero
 from aog.ecs.debug_flags import DebugFlags
 from aog.ecs.message_log import MessageLog
 from aog.ecs.world import World
+from aog.factories.ready_hero_dresser import ReadyHeroDresser
 from aog.factories.world_factory import WorldFactory
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.game_rules import GameRules
@@ -33,6 +34,7 @@ class CryptVisitFactory:
         self._worlds = WorldFactory(
             rules.content, rules.stats, rules.floors, rules.abilities.keys, rules.setup
         )
+        self._dresser = ReadyHeroDresser(rules.content, rules.ranged.stacks)
 
     def create(self, seed: int, hero: ReadyHero) -> Timeline:
         rules = self._rules
@@ -42,35 +44,8 @@ class CryptVisitFactory:
         for boss in [m for m in world.monsters() if BossRules.is_boss(m)]:
             rules.afflictions.harm(world, world.player, boss, boss.health.hp, [])
         world.messages = MessageLog()
-        self._raise(world, hero)
-        self._dress(world, hero)
+        self._dresser.prepare(world, hero)
         rules.floors.enter(world, GRUMHOLD_FLOOR + 1)
         world.player.health.hp = rules.stats.max_hp(world.player)
         world.player.mana.current = rules.mana.max_mana(world.player)
         return Timeline(rules, world, hero.choice)
-
-    def _raise(self, world: World, hero: ReadyHero) -> None:
-        """One attribute point for each level after the first, already spent."""
-        progression = world.player.progression
-        assert progression is not None
-        progression.level = 1 + sum(hero.level_ups.values())
-        progression.xp = self._rules.content.progression.xp_table[progression.level]
-        for table in (progression.stats, progression.level_ups):
-            for stat, points in hero.level_ups.items():
-                table[stat] = table.get(stat, 0) + points
-        world.stat_points = 0
-        world.perk_offers.clear()
-
-    def _dress(self, world: World, hero: ReadyHero) -> None:
-        player = world.player
-        assert player.equipment is not None and player.inventory is not None
-        assert player.spellbook is not None
-        player.equipment.slots = dict(hero.gear)
-        player.equipment.spare = dict(hero.spare)
-        cells, stacks = player.inventory.cells, self._rules.ranged.stacks
-        cells[:] = [None] * len(cells)
-        for key in hero.bag:
-            stacks.stow(cells, key)
-            world.identification.learn(key)
-        for key in hero.spells:
-            player.spellbook.learn(key)

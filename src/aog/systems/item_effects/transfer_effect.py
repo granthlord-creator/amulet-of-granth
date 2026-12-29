@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    TransferEffect: Moves the trait of an Awakened item onto a plain one.
+    TransferEffect: Moves the trait and stats of an Awakened item onto a plain one.
 
 Purpose:
     This module lets a hero keep a loved trait when a better piece of gear turns up.
@@ -75,11 +75,11 @@ class TransferEffect(BaseItemEffect):
 
     def _moved(self, source: str, plain: ItemKey) -> ItemKey:
         key = ItemKey.parse(source)
-        if key.element:
+        if key.element and self._content.item(source).rank != AWAKENED:
             return plain.with_element(key.element)
         roll, tier = TrinketKey.parse(key.base), self._content.item(plain.text).tier
         base = TrinketKey(plain.base, AWAKENED, tier, roll.rolls, roll.word).text
-        return ItemKey(base, plain.plus)
+        return ItemKey(base, plain.plus, key.element)
 
     def _trait(self, key: str) -> str:
         """The trait of an Awakened weapon, shield or armour piece, or an empty text."""

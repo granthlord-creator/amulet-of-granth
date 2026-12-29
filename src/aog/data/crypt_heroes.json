@@ -6,8 +6,8 @@
     "level_ups": {"int": 9, "vit": 6},
     "gear": {
       "hand1": "iron_dagger", "armor": "linen_robe", "helmet": "linen_cowl",
-      "gloves": "ragged_wraps", "boots": "linen_sandals", "cape": "cape@magic2.frost:12.int:1",
-      "amulet": "amulet@magic2.venom:12.vit:1"
+      "gloves": "ragged_wraps", "boots": "linen_sandals", "cape": "winterwolf_cape@magic2.frost:12.int:1",
+      "amulet": "emerald_amulet@magic2.venom:12.vit:1"
     },
     "spells": ["blood_lance", "sanguine_siphon", "frost_bolt", "exsanguinate", "fireball"],
     "bag": ["potion_healing", "potion_healing", "scroll_blink", "scroll_teleport"]
@@ -20,8 +20,8 @@
     "gear": {
       "hand1": "steel_dagger+1", "hand2": "iron_dagger+1", "armor": "hardened_jerkin+1",
       "helmet": "hide_hood+1", "gloves": "hide_gloves+1", "boots": "hardened_boots",
-      "cape": "cape@awakened3.slippery.stealth:8", "belt": "belt@awakened2.thrifty.vit:2",
-      "ring1": "ring@awakened3.vengeful.crit:4"
+      "cape": "winterwolf_cape@awakened3.slippery.stealth:8.dex:2", "belt": "basilisk_belt@awakened2.thrifty.vit:2.health:5",
+      "ring1": "sapphire_ring@awakened3.vengeful.crit:4.dex:2"
     },
     "spells": [],
     "bag": ["potion_healing", "potion_healing", "potion_haste", "scroll_blink", "scroll_fog"]
@@ -34,10 +34,10 @@
     "gear": {
       "hand1": "orichalcum_sword+2", "hand2": "steel_kite_shield+2", "armor": "steel_plate+2",
       "helmet": "steel_helm+2", "gloves": "steel_gauntlets+1", "boots": "steel_greaves+1",
-      "cape": "cape@magic3.frost:16.defense:2+1", "belt": "belt@awakened3.fortifying.health:8",
-      "ring1": "ring@awakened3.crowded.str:3",
-      "ring2": "ring@magic3.frost:16.vit:3",
-      "amulet": "amulet@legendary3.Vrety.str:3.health:8.frost:14.venom:12"
+      "cape": "winterwolf_cape@magic3.frost:16.defense:2+1", "belt": "salamander_belt@awakened3.fortifying.health:8.vit:2",
+      "ring1": "ruby_ring@awakened3.crowded.str:3.crit:4",
+      "ring2": "topaz_ring@magic3.frost:16.vit:3",
+      "amulet": "emerald_amulet@legendary3.Vrety.str:3.health:8.mana:10.frost:14.venom:12"
     },
     "spare": {"hand1": "orichalcum_greatsword+1"},
     "spells": [],
