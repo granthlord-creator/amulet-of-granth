@@ -22,7 +22,7 @@ from aog.content.character_choice import DEFAULT_RACE
 from aog.persistence.exploration_codec import ExploredRow
 from aog.persistence.world_codec import SavedCheckpoint
 
-SAVE_VERSION = 42
+SAVE_VERSION = 43
 
 
 @dataclass(frozen=True, slots=True)
@@ -31,6 +31,7 @@ class SaveRecord:
     class_key: str
     actions: tuple[tuple[str | int, ...], ...]
     sand: int
+    dreams: int
     race_key: str = DEFAULT_RACE
     rewinds: int = 0
     version: int = SAVE_VERSION
@@ -53,6 +54,7 @@ class SaveRecord:
                 "cls": self.class_key,
                 "actions": [list(a) for a in self.actions],
                 "sand": self.sand,
+                "dreams": self.dreams,
                 "race": self.race_key,
                 "rewinds": self.rewinds,
                 "revive": self.sands_revive,
@@ -83,6 +85,7 @@ class SaveRecord:
             str(data["cls"]),
             actions,
             int(data["sand"]),
+            int(data["dreams"]),
             str(data.get("race", DEFAULT_RACE)),
             int(data.get("rewinds", 0)),
             sands_revive=bool(data.get("revive", False)),

@@ -8,7 +8,7 @@ Purpose:
     The words are made here, so the screen only has to place them.
 
 Description:
-    DeathReport is built from the WoundBook, the content and the Sands that were left.
+    DeathReport is built from the WoundBook, the content and the Time Sands that were left.
     The killer is the first wound that left no health, even when others followed that turn.
     It only reads the world, and names keep or lose their article like in the message log.
 """
@@ -79,7 +79,7 @@ class DeathReport:
         progress = world.hero.progression
         race, klass = content.races[progress.race_key], content.classes[progress.class_key]
         kills = f"{world.kills} kill{'s' * (world.kills != 1)}"
-        sands = f"{sand or 'no'} Sand{'s' * (sand != 1)} left"
+        sands = f"{sand or 'no'} Time Sand{'s' * (sand != 1)} left"
         return (
             f"Level {progress.level} {race.name} {klass.name}",
             f"{content.place_name(world.floor)}, turn {world.turn}, {kills}, {sands}",

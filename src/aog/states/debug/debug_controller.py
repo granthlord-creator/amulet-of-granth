@@ -76,6 +76,6 @@ class DebugController:
 
     def refill_sand(self) -> None:
         timeline = self._controller.session.timeline
-        timeline.sand = timeline.max_sand
+        timeline.sand, timeline.dreams = timeline.max_sand, timeline.max_dreams
         timeline.revision += 1
-        self._status = f"Sands of Time: {timeline.sand}"
+        self._status = f"Time Sands: {timeline.sand}, Dream Sands: {timeline.dreams}"

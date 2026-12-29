@@ -138,14 +138,14 @@ class DeathScreen:
         theme, y = self._theme, WINDOW.y + 462
         if hud.can_rewind:
             plural = "s" * (hud.revive_turns != 1)
-            sands = f"Spend all your Sands to go back {hud.revive_turns} turn{plural}."
+            sands = f"Spend all your Time Sands to go back {hud.revive_turns} turn{plural}."
             theme.text.draw(screen, sands, (CENTER_X, y), TIME, center=True)
             KeyLine.draw(theme, screen, "rewind", "Take back your death", CENTER_X, y + 26)
             KeyLine.draw(theme, screen, "Enter", "Accept your fate", CENTER_X, y + 56)
             KeyLine.draw(theme, screen, "Enter", AGAIN, CENTER_X, y + 86, shifted=True)
             return
         boss = BossRules.opponent(hud.world)
-        reason = "Your Sands are spent. " if hud.sands_revive else ""
+        reason = "Your Time Sands are spent. " if hud.sands_revive else ""
         reason = reason if boss is None else f"{boss.name} has won. "
         theme.text.draw(screen, f"{reason}Death is final.", (CENTER_X, y), SAND, center=True)
         KeyLine.draw(theme, screen, "Enter", AGAIN, CENTER_X, y + 38, shifted=True)

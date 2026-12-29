@@ -19,7 +19,7 @@ import pygame
 
 from aog.rendering.constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from aog.systems.constants import REGEN_LIMIT_PCT
-from aog.ui.theme.constants import SAND, SOURCE_COLORS, TIME
+from aog.ui.theme.constants import DREAM, SAND, SOURCE_COLORS, TIME
 
 TIME_TOOLS: tuple[tuple[str, str], ...] = (
     ("rewind", "rewind"),
@@ -30,18 +30,18 @@ BOOK_TOOLS: tuple[tuple[str, str], ...] = (("bag", "bag"), ("spells", "spellbook
 TOOL_LOOKS: dict[str, tuple[str, tuple[int, int, int]]] = {
     "rewind": ("rewind", TIME),
     "peek": ("eye", TIME),
-    "rest": ("moon", TIME),
+    "rest": ("moon", DREAM),
     "bag": ("bag", SAND),
     "spells": ("book", SOURCE_COLORS["magic"]),
 }
 # Name, what it does and what it costs.
 HOTBAR_HINTS: dict[str, tuple[str, str, str]] = {
-    "rewind": ("Rewind", "One Sand takes back up to 3 turns, one per press.", "1 Sand"),
+    "rewind": ("Rewind", "Takes back up to 3 turns, one per press.", "1 Time Sand"),
     "peek": ("Foresee", "Shows the next turns if you wait. Free.", ""),
     "rest": (
         "Rest",
         f"Restores all health and mana. Without it you only heal to {REGEN_LIMIT_PCT}%.",
-        "1 Sand",
+        "1 Dream Sand",
     ),
     "bag": ("Character and bag", "Your gear and stats.", ""),
     "spells": ("Spellbook", "Choose the spells on this bar.", ""),

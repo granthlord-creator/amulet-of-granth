@@ -2,6 +2,23 @@
 
 Designed with Kemal on 28 December 2026. Everything here is **built**: the rewind, the four rules, the class Echoes and their rewards at levels 8 and 18. Only the third reward at level 37 waits. All numbers are first guesses to playtest.
 
+## Two kinds of Sands (built 29 December 2026)
+
+Kemal kept saving his Sands for rests and forgot the rewind. A sure full heal always beat a rewind at the same price, so the two no longer share one.
+
+| | Time Sands | Dream Sands |
+|---|---|---|
+| Pay for | Rewinding | Resting |
+| At the start | 3 | 1 |
+| Each new floor | +2 | +1 |
+| Maximum | 3, more with gear | 2 |
+| Color | Gold | Violet |
+
+- Rewinding past a rest gives its Dream Sand back. The Sandthief only steals Time Sands.
+- **The reminder:** when others take a quarter of your full health in one turn and you can rewind, the Rewind button pulses and a notice names the key. It lasts until your next turn. Health spent on blood magic doesn't count. The settings can switch it off.
+
+Everywhere below, "Sand" means a Time Sand.
+
 ## Rewinding (built)
 
 - One Sand takes back up to 3 turns, one per press of R. Sand swirls around the screen, and three grains above the hero show what is left.
@@ -15,7 +32,7 @@ Designed with Kemal on 28 December 2026. Everything here is **built**: the rewin
 3. Peek shows 3 turns, however many Sands you hold. It is still hidden in boss fights.
 4. The Blood Warlock's burst really heals, although blood otherwise only pays back debt.
 
-Resting still costs 1 Sand. A Merciful hero goes back 3 turns per Sand.
+A Merciful hero goes back 3 turns per Sand.
 
 ## Class Echoes (built)
 
