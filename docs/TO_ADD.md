@@ -20,5 +20,5 @@ Features we agreed the game should get, but have not started.
 - **Third Echo reward at level 37.** Waits until the levels from 25 on are built.
 - **Two powers called Blood Rain.** The Blood Warlock has one as an Echo reward at level 8, and another is planned as an ability at level 28. One of them needs a new name.
 - **Destroyed idols.** A new object that foreshadows the nine gods. Part of the player feedback, before the Sands rework. Its looks, places and effects are not designed yet.
-- **Gods.** Kemal will add a God system with nine gods, right after the Sands rework. Paladins will get boosted effects from their god. Research and a first draft of all nine are in [GOD_RESEARCH.md](GOD_RESEARCH.md), waiting for Kemal's answers.
+- **Gods.** Kemal will add a God system with nine gods, right after the Sands rework. Paladins will get boosted effects from their god. A draft of all nine is in [GOD_DESIGN.md](GOD_DESIGN.md), waiting for Kemal's answers. The research behind it is in [GOD_RESEARCH.md](GOD_RESEARCH.md).
 - **Mixed schools.** Kemal's idea: schools such as Holy, Demonic, Melee, Ranged and Subtlety that can be mixed. The Paladin's old Smite is saved for this, perhaps as Holy + Melee. (Shadowstep is no longer saved for this: it is the Rogue's level 15 choice.) The rest is not designed yet.
