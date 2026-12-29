@@ -4,7 +4,7 @@ Classes or Structs:
 
 Purpose:
     This module lets a tester hand out small gear although no list of it exists.
-    Every trait and every resistance appears once for each kind that can have it.
+    Every material, trait and resistance appears once for each kind that can have it.
     One Legendary per kind shows what the best finds look like.
 
 Description:
@@ -20,7 +20,7 @@ import random
 from aog.content.constants import RESIST_NAMES
 from aog.content.item_template import ItemTemplate
 from aog.content.trinket_forge import TrinketForge
-from aog.core.trinket_key import AWAKENED, LEGENDARY, MAGIC, TrinketKey
+from aog.core.trinket_key import AWAKENED, LEGENDARY, MAGIC, PLAIN, TrinketKey
 from aog.factories.trinket_roller import TrinketRoller
 
 SAMPLE_TIER = 3
@@ -33,12 +33,15 @@ class TrinketSamples:
         roller, keys = TrinketRoller(catalog), []
         for kind in catalog.kinds.values():
             size = catalog.resistance[SAMPLE_TIER - 1]
+            made = [f"{m.key}_{kind.kind}" for m in catalog.materials_of(kind.kind)]
+            keys += [TrinketKey(name, PLAIN, SAMPLE_TIER) for name in made]
             for element in RESIST_NAMES:
                 stat = roller.stat(kind, SAMPLE_TIER, rng)
                 rolls = ((element, size), stat)
-                keys.append(TrinketKey(kind.kind, MAGIC, SAMPLE_TIER, rolls))
+                keys.append(TrinketKey(rng.choice(made), MAGIC, SAMPLE_TIER, rolls))
             for trait in catalog.traits_of(kind.kind):
-                rolls = (roller.stat(kind, SAMPLE_TIER, rng),)
-                keys.append(TrinketKey(kind.kind, AWAKENED, SAMPLE_TIER, rolls, trait.key))
+                rolls = roller.awakened_rolls(kind.stats, SAMPLE_TIER, rng)
+                name = rng.choice(made)
+                keys.append(TrinketKey(name, AWAKENED, SAMPLE_TIER, rolls, trait.key))
             keys.append(roller.of_rank(kind, LEGENDARY, SAMPLE_TIER, rng))
         return {key.text: forge.template(key.text) for key in keys}

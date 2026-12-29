@@ -79,10 +79,21 @@ def test_a_third_of_legendaries_is_flawed(kit):
     for _ in range(3000):
         rolls = roller.of_rank(ring, LEGENDARY, 3, rng).rolls
         bad = [name for name, value in rolls if value < 0]
-        assert len({name for name, _ in rolls}) == len(rolls) == (6 if bad else 4)
+        assert len({name for name, _ in rolls}) == len(rolls) == (7 if bad else 5)
         assert len(bad) <= 1
         flawed += len(bad)
     assert abs(flawed / 3000 - 0.33) < 0.03
+
+
+def test_even_the_smallest_pool_is_enough_for_a_flawed_legendary(kit):
+    roller, rng = TrinketRoller(kit.content.trinkets.catalog), random.Random(3)
+    for kind in kit.content.trinkets.catalog.kinds.values():
+        for tier in range(1, 7):
+            for _ in range(200):
+                rolls = roller.of_rank(kind, LEGENDARY, tier, rng).rolls
+                bad = sum(value < 0 for _, value in rolls)
+                good = 5 if tier < 5 else 6
+                assert len({name for name, _ in rolls}) == len(rolls) == good + 2 * bad
 
 
 def test_outdated_plain_pieces_are_rare(kit):
@@ -112,7 +123,7 @@ def test_fussy_items_remember_their_school(kit):
     ranker, rng = kit.rules.loot.factory._ranker, random.Random(3)
     staff = kit.content.item("yew_staff")
     keys = {ranker.awakened(staff, "fussy", rng) for _ in range(200)}
-    assert len(keys) == 7
+    assert len({TrinketKey.parse(key).rolls[0] for key in keys}) == 7
     for key in keys:
         parsed = TrinketKey.parse(key)
-        assert (parsed.rank, parsed.word, len(parsed.rolls)) == (AWAKENED, "fussy", 1)
+        assert (parsed.rank, parsed.word, len(parsed.rolls)) == (AWAKENED, "fussy", 3)
