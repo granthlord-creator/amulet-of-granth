@@ -62,6 +62,7 @@
 ### Monsters
 
 - **Busy monsters notice a death.** Anyone awake who sees another monster die within 5 tiles comes for you. Backstab kills stay silent, and so do kills while you are hidden.
+- **Cave Spiders bite more slowly,** but run as fast as before. A Sword no longer gives them time for a second bite, and a Greatsword does so less often.
 
 ### Weapons
 

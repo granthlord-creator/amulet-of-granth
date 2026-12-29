@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    None (tests for the bat, slime, bomber, shaman and chainman).
+    None (tests for the bat, slime, bomber, shaman, chainman and spider).
 
 Purpose:
     These tests check what makes each of the newer Dungeon monsters special.
@@ -20,6 +20,7 @@ from aog.content.character_choice import CharacterChoice
 from aog.events.bomb_exploded_event import BombExplodedEvent
 from aog.states.debug.arena_timeline_factory import ArenaTimelineFactory
 from aog.systems.bombs.constants import BOMB_ZONE
+from aog.systems.combat_system import CombatSystem
 from aog.timeline.world_fingerprint import WorldFingerprint
 
 
@@ -154,6 +155,27 @@ def test_a_lone_shaman_keeps_away_and_throws_bolts(kit, field):
         shaman.status.buffs.clear()
         assert distance(field, shaman) == 4
     assert {p.payload_key for p in field.projectiles} and len(field.projectiles) >= 3
+
+
+@pytest.mark.parametrize("weapon, doubles", [("rusty_sword", 0), ("rusty_axe", 0),
+                                             ("rusty_greatsword", 8), ("rusty_greataxe", 11)])
+def test_only_a_heavy_weapon_gives_a_spider_time_for_a_second_bite(
+    kit, field, monkeypatch, weapon, doubles
+):
+    bites = []
+    monkeypatch.setattr(CombatSystem, "monster_attack", lambda *_, **__: bites.append(1))
+    slots = field.player.equipment.slots
+    slots.pop("hand2", None)
+    slots["hand1"] = weapon
+    spider = put(kit, field, "cave_spider", 1)
+    spider.health.hp = spider.health.base_max_hp = 5000
+    counts = []
+    for _ in range(20):
+        bites.clear()
+        assert kit.perform(field, "move", 1, 0) is not None
+        counts.append(len(bites))
+    assert max(counts) <= 2
+    assert counts.count(2) == pytest.approx(doubles, abs=1 if doubles else 0)
 
 
 def drag(kit, world):
