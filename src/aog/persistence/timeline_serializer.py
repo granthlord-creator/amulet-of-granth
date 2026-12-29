@@ -11,7 +11,7 @@ Purpose:
 Description:
     TimelineSerializer steps each rebuilt command, and compares fingerprints at the end.
     Rewinds are replayed too, because the Echo is made of the turns that were taken back.
-    Everything about the Sands of Time is restored last, because it lives outside the world.
+    Everything about the Time Sands and Dream Sands is restored last, because it lives outside the world.
 """
 
 from __future__ import annotations
@@ -60,6 +60,7 @@ class TimelineSerializer:
             choice.class_key,
             tuple(tuple(r) for r in timeline.journal),
             timeline.owned_sand,
+            timeline.dreams,
             choice.race_key,
             timeline.rewinds,
             sands_revive=choice.sands_revive,
@@ -118,6 +119,7 @@ class TimelineSerializer:
     @staticmethod
     def _settle(timeline: Timeline, record: SaveRecord) -> Timeline:
         timeline.owned_sand = record.sand
+        timeline.dreams = record.dreams
         timeline.rewinds = record.rewinds
         timeline.grains = record.grains
         timeline.boss_sand_spent = record.boss_sand_spent

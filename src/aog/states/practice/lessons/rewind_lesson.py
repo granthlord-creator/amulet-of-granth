@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    RewindLesson: Teaches taking back a turn with a Sand of Time.
+    RewindLesson: Teaches taking back a turn with a Time Sand.
 
 Purpose:
     This module teaches the one thing no other game has.
@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     RewindLesson compares the hero's health between frames to notice a blow.
-    It fills the Sands when it begins, because an eager player may have spent them all.
+    It fills the Time Sands when it begins, because an eager player may have spent them all.
     It is done when the Timeline has counted a rewind.
 """
 

@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    HudPanel: Vitals plate with health, mana and Sands of Time in the bottom left corner.
+    HudPanel: Vitals plate with health, mana and both kinds of Sands in the bottom left corner.
 
 Purpose:
     This module shows what keeps the player alive: health, mana and Sands.
@@ -8,7 +8,7 @@ Purpose:
     The bar pulses when health is low, so danger is noticed in time.
 
 Description:
-    HudPanel draws a brass plate, glass tubes for health and mana and the SandGauge below.
+    HudPanel draws a brass plate, glass tubes for health and mana and a SandGauge for each kind of Sand.
     A pale section of the tube shows the health that a peek says you are about to lose.
     Status effects are drawn above it by StatusChips.
 """
@@ -29,11 +29,13 @@ from aog.ui.theme.constants import (
     BLOOD,
     BLOOD_DARK,
     BODY,
+    DREAM,
     LOSS,
     MANA,
     MANA_DARK,
     MANA_TEXT,
     MUTED,
+    SAND,
     TIME,
 )
 
@@ -41,12 +43,15 @@ LOW_HEALTH = 0.3
 PULSE_SPEED = 7.0
 FORESEEN_LOSS = (150, 120, 160)
 BLOOD_OWED = (128, 34, 52)
+TIME_ROOM, DREAM_ROOM = 112, 56
+DREAM_LEFT = 190
 
 
 class HudPanel:
     def __init__(self, theme: UiTheme) -> None:
         self._theme = theme
-        self._sand = SandGauge(theme)
+        self._sand = SandGauge(theme, SAND, TIME_ROOM)
+        self._dreams = SandGauge(theme, DREAM, DREAM_ROOM)
         self.chips = StatusChips(theme)
 
     def draw(self, screen: pygame.Surface, hud: HudState) -> None:
@@ -54,8 +59,11 @@ class HudPanel:
         self._draw_health(screen, hud)
         self._draw_mana(screen, hud)
         x, y = VITALS_PLATE.x + 14, VITALS_PLATE.y + 72
-        label = self._theme.text.draw(screen, "Sands", (x, y + 8), TIME if hud.sand else MUTED)
-        self._sand.draw(screen, (x + label + 12, y), hud.sand, hud.max_sand, hud.clock)
+        label = self._theme.text.draw(screen, "Time", (x, y + 8), TIME if hud.sand else MUTED)
+        self._sand.draw(screen, (x + label + 8, y), hud.sand, hud.max_sand, hud.clock)
+        x += DREAM_LEFT
+        label = self._theme.text.draw(screen, "Dream", (x, y + 8), DREAM if hud.dreams else MUTED)
+        self._dreams.draw(screen, (x + label + 8, y), hud.dreams, hud.max_dreams, hud.clock)
         self.chips.draw(screen, hud)
 
     def _draw_debt(self, screen: pygame.Surface, hud: HudState) -> None:

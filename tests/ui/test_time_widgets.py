@@ -18,6 +18,7 @@ from __future__ import annotations
 from aog.rendering.font_book import FontBook
 from aog.ui.sand_gauge import SandGauge
 from aog.ui.theme import UiTheme
+from aog.ui.theme.constants import SAND
 from aog.ui.turn_clock import TurnClock
 
 
@@ -30,7 +31,7 @@ def test_clock_hand_moves_back_after_a_rewind():
 
 
 def test_sand_gauge_settles_on_the_real_count():
-    gauge = SandGauge(UiTheme.build(FontBook()))
+    gauge = SandGauge(UiTheme.build(FontBook()), SAND, 112)
     gauge.advance(3, 3, 0.0)
     assert gauge.fills == [1.0, 1.0, 1.0]
     for frame in range(1, 60):

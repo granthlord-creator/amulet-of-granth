@@ -155,7 +155,7 @@ class MonsterLines:
         traits = [book.trait(key) for key in (*champion.modifiers, champion.power)]
         lines: list[Line] = [(f"{trait.name}: {trait.desc}", CHAMPION_BLUE) for trait in traits]
         if champion.sand:
-            lines.append((f"Holds your Sands of Time: {champion.sand}", LOSS))
+            lines.append((f"Holds your Time Sands: {champion.sand}", LOSS))
         if champion.returned:
             lines.append(("Can't turn back time again", GAIN))
         return lines

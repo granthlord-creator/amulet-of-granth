@@ -52,6 +52,7 @@ class SettingRows:
             self._switch("Screen shake", "screen_shake", "On", "Off"),
             self._switch("Reading text", "large_text", "Large", "Normal"),
             self._switch("Plain number keys", "spells_first", "Spells", "Abilities"),
+            self._switch("Rewind reminder", "rewind_nudge", "On", "Off"),
         ]
         if in_run:
             rows += [

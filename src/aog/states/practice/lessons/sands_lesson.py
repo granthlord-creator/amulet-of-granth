@@ -3,7 +3,7 @@ Classes or Structs:
     SandsLesson: Shows what a rewind costs and what it leaves behind.
 
 Purpose:
-    This module points at the Sands right after the first rewind.
+    This module points at the Time Sands right after the first rewind.
     The player sees the price at the moment it was paid.
     The golden Echo gets a name too, as soon as it appears.
 
@@ -35,7 +35,7 @@ class SandsLesson(BaseLesson):
         self._left -= dt
 
     def cues(self, scene: LessonScene) -> tuple[Cue, ...]:
-        price = Cue(f"1 Sand = {TURNS_PER_SAND} turns back", rect=VITALS_PLATE)
+        price = Cue(f"1 Time Sand: {TURNS_PER_SAND} turns back", rect=VITALS_PLATE)
         echo = scene.world.echo
         if echo is None or not echo.active:
             return (price,)

@@ -38,11 +38,11 @@ class HotbarHints:
         if cost:
             lines.append((f"Cost: {cost}", SAND))
         if slot_id == "rewind" and hud.grains:
-            lines.append((f"Turns left in this Sand: {hud.grains}", GAIN))
+            lines.append((f"Turns left in this Time Sand: {hud.grains}", GAIN))
         if slot_id == "rewind" and not hud.can_rewind:
             lines.append((cls._no_rewind(hud), LOSS))
         if slot_id == "rest":
-            reason = hud.rules.rests.refusal(hud.world, hud.sand)
+            reason = hud.rules.rests.refusal(hud.world, hud.dreams)
             if reason is not None:
                 lines.append((reason, LOSS))
         return lines
@@ -60,8 +60,8 @@ class HotbarHints:
     @staticmethod
     def _no_rewind(hud: HudState) -> str:
         if hud.boss_sand_spent:
-            return "Only one Sand per boss fight"
-        return "No Sand left" if hud.sand <= 0 else "Nothing to take back yet"
+            return "Only one Time Sand per boss fight"
+        return "No Time Sand left" if hud.sand <= 0 else "Nothing to take back yet"
 
     @classmethod
     def _spell(cls, hud: HudState, key: str) -> list[Line]:

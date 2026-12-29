@@ -30,8 +30,8 @@ You choose this next to your race and class. It is saved with the run and can't 
 
 | Difficulty | When you die |
 |---|---|
-| **Final death** (default) | The run is over, even if you still hold Sands. |
-| **Merciful** | You may spend all the Sands you hold (at least 1) to go back 3 turns for each. |
+| **Final death** (default) | The run is over, even if you still hold Time Sands. |
+| **Merciful** | You may spend all the Time Sands you hold (at least 1) to go back 3 turns for each. |
 
 Dying in a boss fight is final on both.
 
@@ -52,13 +52,13 @@ Auto-explore and automatic pickup ignore items you dropped yourself, until you p
 | X | Look around: move the cursor, Tab jumps, Enter walks there |
 | O | Explore automatically |
 | . or numpad 5 | Wait one turn |
-| T | Rest: spend 1 Sand for full health and mana |
+| T | Rest: spend 1 Dream Sand for full health and mana |
 | G or , | Pick up |
 | Shift+Enter | On the death or victory screen: same hero, new dungeon |
 | Enter | Take the stairs, or walk to the stairs down once you have seen them |
 | 1 2 3 | Class abilities |
 | 4 to 0 | Spells and shooting |
-| R | Rewind: 1 Sand for up to 3 turns, one per press |
+| R | Rewind: 1 Time Sand for up to 3 turns, one per press |
 | Tab (hold) | Foresee the future |
 | I | Character and bag |
 | Shift+Q, Shift+R | Drink a potion, read a scroll or tome |
@@ -80,7 +80,7 @@ A small blue diamond on the bag button means that you carry something new. The s
 
 The **Sort** button in the bag groups gear, potions, scrolls and tomes, and takes no time. **Shift-click** an item to drop it, with its whole stack, or drag it onto **Drop**. Point at an item in the bag and press **Delete**, or drag it onto **Destroy**, to get rid of it for good. Special and enchanted gear asks for a second click first. All of this is free, except for dropping something you wear. Point at gear on the floor to compare it with what you wear. Rest the mouse on a description to have words like Bleed or Backstab explained.
 
-The settings also hold three volumes, the animation speed, the pace of auto-explore and of click-to-walk (Slow, Normal, Fast or Instant), the lighting, screen shake and large text. Lighting can be Full, Steady (no flicker or flashes) or Off (the plain picture, which is also the fastest). During a run they offer **auto-pickup** for potions, scrolls, tomes, ammunition and gear. Picking up still costs its normal turn, so it waits while an enemy is in view, and it skips things you dropped yourself.
+The settings also hold three volumes, the animation speed, the pace of auto-explore and of click-to-walk (Slow, Normal, Fast or Instant), the lighting, screen shake, large text and the rewind reminder. Lighting can be Full, Steady (no flicker or flashes) or Off (the plain picture, which is also the fastest). During a run they offer **auto-pickup** for potions, scrolls, tomes, ammunition and gear. Picking up still costs its normal turn, so it waits while an enemy is in view, and it skips things you dropped yourself.
 
 ## 3. Turns and speed
 
@@ -117,7 +117,7 @@ regen      = 1 health every 20 / (1 + regeneration) turns    (fastest: every 4)
 
 Natural healing only works **up to half of your max health**, and stops while you are poisoned, bleeding, burning or raging. Regeneration gear and perks make it faster, but don't raise that limit. Potions, lifesteal and spells can heal you fully.
 
-**Resting** takes one turn and 1 Sand, and recovers all your health and mana. You can't rest with an enemy in view, or while you are poisoned, bleeding or burning.
+**Resting** takes one turn and 1 Dream Sand, and recovers all your health and mana. You can't rest with an enemy in view, or while you are poisoned, bleeding or burning.
 
 ## 5. Dealing damage
 
@@ -448,7 +448,7 @@ At levels 5, 10, 15 and 20 every class also picks one of two talents, and at lev
 | Keen Edge | +6% crit chance | Anyone |
 | Iron Skin | +6 defense | Anyone |
 | Evasion | +6% dodge | Anyone |
-| Pocket Hourglass | +1 Sand of Time | Anyone |
+| Pocket Hourglass | +1 Time Sand | Anyone |
 | Regenerator | Heal over time twice as fast, up to half health | Anyone |
 | Thick Blood | Poison and bleeding are 40% weaker | Anyone |
 | Vampiric Touch | Steal 2% of melee damage as health | Anyone |
@@ -1039,12 +1039,12 @@ A Champion is a normal monster with a blue glow, **one modifier and one power**.
 | **Frenzied** | +15% speed for each turn it sees you, up to +75%. Resets when it hurts you | 3 |
 | **Shielding** | Friends within 3 tiles take half damage from direct hits. It does not protect itself | 3 |
 | **Bonded** | Takes half of each direct hit. Friends within 6 tiles share the rest | 3 |
-| **Sandthief** | Each hit that hurts you takes 1 Sand, up to 5. You get them back when it dies, or when you leave the floor without it | 5 |
+| **Sandthief** | Each hit that hurts you takes 1 Time Sand, up to 5. You get them back when it dies, or when you leave the floor without it | 5 |
 | **Echoing** | Each blow strikes the same tile again about a turn later, hit or miss. You can't dodge the second strike, only step away. Killing it ends the echo | 8 |
 | **Timeworn** | Its first death is taken back. It returns to where it was three turns ago, with the health it had then, but at most half. Only the second kill gives rewards | 8 |
 
 - **Limits:** Shielding and Bonded need a pack. Precise, Vampiric, Frenzied and Echoing only go to melee fighters. Trolls are never Hardy, Vampiric or Timeworn, and Bone Knights are never Timeworn. Swift never comes with Frenzied, or Hardy with Vampiric or Timeworn.
-- **Sands and rewinding:** rewinding past a theft undoes it, for the usual price. If the last Sand is stolen you can't rewind until you get it back.
+- **Sands and rewinding:** rewinding past a theft undoes it, for the usual price. If the last Time Sand is stolen you can't rewind until you get it back.
 - **Weakened** wears off on its own.
 
 ### Old Grumhold, the Troll King
@@ -1063,7 +1063,7 @@ He waits on floor 15, in one big hall with six burning braziers.
 
 - **Braziers:** walk into one to kick it over. The coals spill in a half circle on the far side and stay for 4 turns. Each brazier works once.
 - **Coals** burn everyone in them for 3 more turns: Grumhold for 4 a turn, you for 3, less with fire resistance. They also stop his healing for 12 turns.
-- **Boss rules:** once he has noticed you, you can rewind with one Sand per fight, but not foresee or rest. You can't rewind to before the fight, and you can't take it back afterwards. If you leave the floor he heals fully and the braziers burn again.
+- **Boss rules:** once he has noticed you, you can rewind with one Time Sand per fight, but not foresee or rest. You can't rewind to before the fight, and you can't take it back afterwards. If you leave the floor he heals fully and the braziers burn again.
 - Stuns, freezes, slows and fear last half as long on him.
 - The stairs behind him stay sealed until he is dead. They lead to the Crypts.
 - His perk is not in the game yet.
@@ -1683,10 +1683,11 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 
 ## 18. Time magic
 
-- You start with 3 Sands of Time. One Sand takes back up to 3 turns, one per press. Your next action ends the rewind, and turns you didn't use are lost.
-- Resting also costs one Sand. If you rewind past a rest, that Sand comes back.
-- Each new floor gives 2 Sands, up to your maximum, and only once.
-- A boss fight allows one Sand of rewinding. You can't go back to before the fight, or into it once it is over.
+- **Time Sands** pay for rewinding. You start with 3. One takes back up to 3 turns, one per press. Your next action ends the rewind, and turns you didn't use are lost.
+- **Dream Sands** pay for resting. You start with 1 and can hold 2. If you rewind past a rest, its Dream Sand comes back.
+- Each new floor gives 2 Time Sands and 1 Dream Sand, up to your maximum, and only once.
+- After a turn in which enemies took a quarter of your full health or more, the game reminds you that you can rewind. The settings can switch this off.
+- A boss fight allows one Time Sand of rewinding. You can't go back to before the fight, or into it once it is over.
 - Foresee is free and shows 3 turns ahead, assuming you wait.
 - The game remembers the last 100 turns for rewinding.
 - Rewinding also restores the dice, so repeating the same action gives the same result, unless your Echo changes the fight.

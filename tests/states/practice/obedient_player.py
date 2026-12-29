@@ -26,7 +26,7 @@ from aog.ui.cue import Cue
 
 FRAME = 1 / 30
 HOLD_FRAMES = 40
-IDLE_CUES = ("1 Sand", "Your Echo", "It can't")
+IDLE_CUES = ("1 Time Sand", "Your Echo", "It can't")
 
 
 class ObedientPlayer:

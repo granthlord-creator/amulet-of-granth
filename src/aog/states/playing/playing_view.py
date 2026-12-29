@@ -150,6 +150,9 @@ class PlayingView:
             rewinding=session.impact.rewind_fx > 0,
             clock=clock,
             new_items=new_items,
+            dreams=timeline.dreams,
+            max_dreams=timeline.max_dreams,
+            nudge_rewind=self.prompts and session.nudges_rewind,
         )
 
     @staticmethod

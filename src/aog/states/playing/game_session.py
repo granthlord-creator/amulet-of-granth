@@ -29,6 +29,7 @@ from aog.effects.banner import Banner
 from aog.effects.effects_layer import EffectsLayer
 from aog.effects.impact_tracker import ImpactTracker
 from aog.effects.item_notice import ItemNotice
+from aog.effects.rewind_nudge import RewindNudge
 from aog.effects.vfx import EffectBook, EffectStage
 from aog.events.action_refused_event import ActionRefusedEvent
 from aog.events.time_rewound_event import TimeRewoundEvent
@@ -63,6 +64,7 @@ class GameSession:
         self.impact = impact
         self.banner = Banner()
         self.notice = ItemNotice()
+        self.nudge = RewindNudge()
         self.visuals = VisualTracker()
         self.shots = ProjectileTracker()
         self.stage = EffectStage(EffectBook.shared(), self.visuals)
@@ -81,6 +83,12 @@ class GameSession:
     @property
     def rules(self) -> GameRules:
         return self.timeline.rules
+
+    @property
+    def nudges_rewind(self) -> bool:
+        """Whether to point at the rewind after a heavy hit; never when it can't be used."""
+        wanted = self.settings.rewind_nudge and self.nudge.active and self.world.player.alive
+        return wanted and self.timeline.can_rewind()
 
     @property
     def explored(self) -> np.ndarray:
@@ -122,9 +130,12 @@ class GameSession:
         if not self.world.player.alive:
             return False
         before = (self.world.floor, self.world.player.position.point)
+        self.nudge.watch(self.world)
         events = self.timeline.step(command)
         if events is None:
             return False
+        if command.takes_time:
+            self.nudge.judge(self.world, self.rules.stats.max_hp(self.world.player))
         if self.check_floor():
             self.banner.show(
                 f"{self.world.content.place_name(self.world.floor)}: {self.world.floor_state.name}",
@@ -145,15 +156,16 @@ class GameSession:
             if not self.world.player.alive:
                 self.refuse("Death is final", GREY)
             elif self.timeline.boss_sand_spent:
-                self.refuse("Only one Sand per boss fight", GREY)
+                self.refuse("Only one Time Sand per boss fight", GREY)
             elif self.timeline.sand <= 0:
-                self.refuse("No sand left!", GREY)
+                self.refuse("No Time Sand left!", GREY)
             else:
                 self.refuse("Nothing to take back", GREY)
             return False
         before = {e.eid for e in self.world.entities if e.alive}
         self.timeline.rewind(1)
         self.notice.hide()
+        self.nudge.clear()
         floor_changed = self.check_floor()
         revived = tuple(e.eid for e in self.world.entities if e.alive and e.eid not in before)
         self.sync()

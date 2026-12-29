@@ -47,8 +47,8 @@ NAME_COLUMN = 3
 NAME_BOX = pygame.Rect(20, 32, 372, 38)
 DEATH_NAMES = {"final": "Final death", "merciful": "Merciful"}
 DEATH_HINTS = {
-    "final": "Sands can't bring you back once you die.",
-    "merciful": "Dying costs all your Sands, not the run.",
+    "final": "Time Sands can't bring you back once you die.",
+    "merciful": "Dying costs all your Time Sands, not the run.",
 }
 SCREEN = pygame.Rect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT).inflate(-28, -28)
 PREVIEW = pygame.Rect(406, 84, 856, 572)

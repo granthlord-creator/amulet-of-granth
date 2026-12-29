@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    Notice: Frozen dataclass for one line of news with its icon.
+    Notice: Frozen dataclass for one line of news with its icon and key.
     NoticeStack: Column of notices at the top centre of the screen.
 
 Purpose:
@@ -32,6 +32,7 @@ from aog.ui.theme.icon_painter import ICON_PIXELS
 
 ROW_HEIGHT = 34
 ROW_GAP = 4
+CAP_GAP = 8
 BOSS_BAR_DROP = 58
 
 
@@ -40,6 +41,7 @@ class Notice:
     icon: str
     text: str
     color: Color
+    key: str = ""
 
 
 BLINK_HINT = "Blink: click a spot, or move there and press Enter (Esc cancels)"
@@ -53,10 +55,12 @@ class NoticeStack:
     def notices(hud: HudState) -> list[Notice]:
         rows: list[Notice] = []
         if hud.grains:
-            left = f"{hud.grains} more turn{'s' * (hud.grains > 1)} in this Sand"
+            left = f"{hud.grains} more turn{'s' * (hud.grains > 1)} in this Time Sand"
             rows.append(Notice("rewind", f"Time runs backwards: {left}", SAND))
         elif hud.rewinding:
             rows.append(Notice("rewind", "Time runs backwards", TIME))
+        elif hud.nudge_rewind:
+            rows.append(Notice("rewind", "Take that hit back", TIME, key="rewind"))
         if hud.peek_active and hud.preview is not None:
             rows.append(Notice("eye", *PeekBanner.message(hud.world, hud.preview)))
         if hud.blinking:
@@ -75,12 +79,16 @@ class NoticeStack:
         return rows
 
     def draw(self, screen: pygame.Surface, hud: HudState) -> None:
-        text = self._theme.text
+        text, keys = self._theme.text, self._theme.keys
         y = NOTICE_TOP + (BOSS_BAR_DROP if BossRules.fighting(hud.world) else 0)
         for notice in self.notices(hud):
-            width = (text.fonts.width(notice.text, 22) + ICON_PIXELS + 36) // 2 * 2
+            cap = keys.width(notice.key) + CAP_GAP if notice.key else 0
+            width = (text.fonts.width(notice.text, 22) + ICON_PIXELS + cap + 36) // 2 * 2
             plate = pygame.Rect(SCREEN_WIDTH // 2 - width // 2, y, width, ROW_HEIGHT)
             self._theme.frames.plate(screen, plate)
             self._theme.icons.draw(screen, notice.icon, notice.color, (plate.x + 10, y + 6))
-            text.draw(screen, notice.text, (plate.x + ICON_PIXELS + 18, y + 10), notice.color)
+            left = plate.x + ICON_PIXELS + 18
+            if notice.key:
+                keys.draw(screen, notice.key, (left, y + 5))
+            text.draw(screen, notice.text, (left + cap, y + 10), notice.color)
             y += ROW_HEIGHT + ROW_GAP
