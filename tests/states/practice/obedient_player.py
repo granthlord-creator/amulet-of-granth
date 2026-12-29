@@ -61,7 +61,7 @@ class ObedientPlayer:
             if todo:
                 self._obey(todo[-1])
             elif not cues:
-                # A bare passage has no bubble, so walk on like anybody would.
+                # A finished room has no bubble, so walk on like anybody would.
                 self.press(self._key("explore"))
         return False
 

@@ -86,16 +86,11 @@ class PracticeGuide:
         self._begin_room()
 
     def cues(self) -> tuple[Cue, ...]:
-        """The bubbles of the running lesson, or the way to the next room."""
+        """The bubbles of the running lesson, or none once the room has nothing left to teach."""
         scene = self._scene
-        if self.finished:
+        if self.finished or self.lesson is None:
             return ()
-        rooms, room = scene.plan.rooms, scene.plan.room_at(scene.here)
-        if self.lesson is not None:
-            if room == scene.room or scene.nearest_seen() is not None:
-                return self.lesson.cues(scene)
-            if room is None:
-                return (Cue("Go back", tile=scene.middle),)
-        if room is None or room + 1 >= len(rooms):
-            return ()
-        return (Cue("This way", tile=rooms[room + 1].door),)
+        room = scene.plan.room_at(scene.here)
+        if room == scene.room or scene.nearest_seen() is not None:
+            return self.lesson.cues(scene)
+        return (Cue("Go back", tile=scene.middle),) if room is None else ()

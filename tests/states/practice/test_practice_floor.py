@@ -101,8 +101,9 @@ def test_following_the_bubbles_finishes_the_practice(services, seed):
     assert player.play(400)
     assert states.asked[-1] == ("character_select",)
     lessons = ("Move", "Pick up", "Wear", "Attack", "Undo", "1 Time Sand", "Hold", "Step off")
-    for text in (*lessons, "Hit them all", "It can't see", "Sneak out", "Explore", "Go down"):
+    for text in (*lessons, "Hit them all", "Rest", "It can't see", "Sneak out", "Explore", "Go down"):
         assert any(seen.startswith(text) for seen in player.seen), text
+    assert "This way" not in player.seen
     assert all(len(text.split()) <= 6 for text in player.seen)
 
 
@@ -126,6 +127,17 @@ def test_falling_starts_the_same_room_again(services):
     assert timeline.sand == timeline.max_sand and not timeline.can_rewind()
     assert timeline.dreams == timeline.max_dreams
     assert player.play(400)
+
+
+def test_resting_fills_the_hero_up_for_one_dream_sand(services):
+    state, player, _ = practice(services)
+    while not any(text.startswith("Rest") for text in player.seen):
+        assert not player.play(1)
+    hero, timeline = state.session.world.hero, state.session.timeline
+    assert hero.health.hp == state.session.rules.stats.max_hp(hero)
+    assert timeline.dreams == timeline.max_dreams - 1
+    player.frame()
+    assert state.guide.lesson is None and not state.cues()
 
 
 def test_leaving_never_touches_the_save(services):

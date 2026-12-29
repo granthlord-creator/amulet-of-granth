@@ -41,7 +41,7 @@ class RestSystem:
             return "Can't rest with an enemy in view"
         if self._suffers(player):
             return "Can't rest while poisoned, bleeding or burning"
-        if self._is_fresh(player):
+        if self.is_fresh(player):
             return "You don't need rest"
         if dreams is not None and dreams <= 0:
             return "No Dream Sand left"
@@ -52,7 +52,8 @@ class RestSystem:
         status = player.status
         return bool(status.poison_turns or status.bleed_turns or status.dots)
 
-    def _is_fresh(self, player: Entity) -> bool:
+    def is_fresh(self, player: Entity) -> bool:
+        """Whether a rest would change nothing."""
         full_health = player.health.hp >= self._stats.max_hp(player)
         return full_health and self._mana.current(player) >= self._mana.max_mana(player)
 

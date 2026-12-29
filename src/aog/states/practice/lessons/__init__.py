@@ -23,6 +23,7 @@ from aog.states.practice.lessons.explore_lesson import ExploreLesson
 from aog.states.practice.lessons.foresee_lesson import ForeseeLesson
 from aog.states.practice.lessons.loot_lesson import LootLesson
 from aog.states.practice.lessons.move_lesson import MoveLesson
+from aog.states.practice.lessons.rest_lesson import RestLesson
 from aog.states.practice.lessons.rewind_lesson import RewindLesson
 from aog.states.practice.lessons.sands_lesson import SandsLesson
 from aog.states.practice.lessons.sneak_lesson import SneakLesson
@@ -36,6 +37,7 @@ LESSONS: dict[str, type[BaseLesson]] = {
     "foresee": ForeseeLesson,
     "loot": LootLesson,
     "move": MoveLesson,
+    "rest": RestLesson,
     "rewind": RewindLesson,
     "sands": SandsLesson,
     "sneak": SneakLesson,
