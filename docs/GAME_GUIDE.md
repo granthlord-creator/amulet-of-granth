@@ -1325,7 +1325,7 @@ Every weapon does something of its own, even a Rusty one. Enchanted to +3 it doe
 - Habits work with normal attacks and shots only. Abilities keep their own rules, and your Echo has no habits.
 - With two weapons, only the stronger one uses its habit. Traits work on both.
 - If a trait changes the same habit, the better number counts. They never add up.
-- The free sword hit comes once per turn at most, and the Greatsword stops one enemy per turn. It does nothing when you are the one who steps closer.
+- The free sword hit comes once per turn at most, and the Greatsword stops one enemy per turn. It does nothing when you are the one who steps closer, or when an enemy follows you after you stepped away from it.
 - Trolls, Ogres and bosses can't be pushed. They are slowed instead.
 - With a Spear, walking straight at an enemy two tiles away strikes instead of stepping. The weapon key (F) and Space do the same.
 - A Rogue's backstab with a dagger deals x3.5 instead of x3.
