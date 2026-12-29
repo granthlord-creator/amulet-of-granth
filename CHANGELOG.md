@@ -89,6 +89,7 @@
 ### Sound
 
 - **Volatile Champions swell and burst out loud,** and a Timeworn one turns back time with a chime.
+- **Bad effects on you now sound bad.** Being slowed, rooted or set on fire used to play the same sparkle as a helpful effect.
 
 ## Version 0.31 (28 December 2026)
 
