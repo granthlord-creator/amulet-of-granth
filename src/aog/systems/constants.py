@@ -90,6 +90,7 @@ BUFFS: dict[str, BuffSpec] = {
     "arcane": BuffSpec("Full of magic", 20),
     "hidden": BuffSpec("Hidden", 6),
     "brace": BuffSpec("Braced", 5),
+    "duel": BuffSpec("In a duel", 5),
     "ambush": BuffSpec("Ready to ambush", 3),
     "poisoned_blade": BuffSpec("Poison-bladed", 1),
     "rampage": BuffSpec("Rampaging", 10),

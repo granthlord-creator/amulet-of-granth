@@ -36,6 +36,7 @@ from aog.commands.move_command import MoveCommand
 from aog.commands.move_in_bag_command import MoveInBagCommand
 from aog.commands.pick_up_command import PickUpCommand
 from aog.commands.pour_potion_command import PourPotionCommand
+from aog.commands.pray_command import PrayCommand
 from aog.commands.rest_command import RestCommand
 from aog.commands.send_echo_command import SendEchoCommand
 from aog.commands.sort_bag_command import SortBagCommand
@@ -79,6 +80,7 @@ COMMANDS: dict[str, type[BaseCommand]] = {
     "fire": FireRangedCommand,
     "memorize": MemorizeSpellCommand,
     "send_echo": SendEchoCommand,
+    "pray": PrayCommand,
     **DEBUG_COMMANDS,
 }
 

@@ -41,6 +41,7 @@ from aog.effects.element_feedback import ElementFeedback
 from aog.effects.ambient_emitter import AmbientEmitter
 from aog.effects.combat_feedback import CombatFeedback
 from aog.effects.crypt_feedback import CryptFeedback
+from aog.effects.faith_feedback import FaithFeedback
 from aog.effects.queen_feedback import QueenFeedback
 from aog.effects.effects_layer import EffectsLayer
 from aog.effects.element_style_book import ElementStyleBook
@@ -60,6 +61,7 @@ from aog.states.game_state_machine import GameStateMachine
 from aog.states.playing.auto_pickup import AutoPickup
 from aog.states.playing.auto_pilot import AutoPilot
 from aog.states.playing.game_session import GameSession
+from aog.states.playing.modes.altar_mode import AltarMode
 from aog.states.playing.modes.base_play_mode import BasePlayMode
 from aog.states.playing.modes.blink_mode import BlinkMode
 from aog.states.playing.modes.brew_pick_mode import BrewPickMode
@@ -145,6 +147,7 @@ class PlayingState(BaseGameState):
                 SpellFeedback,
                 AbilityFeedback,
                 ElementFeedback,
+                FaithFeedback,
             )
         ]
         sounds = SoundContext(self.session, services.audio)
@@ -218,6 +221,7 @@ class PlayingState(BaseGameState):
         self._book = SpellbookMode(
             self.controller, self.spellbook, services.sounds, settings.keys
         )
+        self._altar = AltarMode(self.controller, services.sounds)
         self._brew = BrewPickMode(self.controller, self.view.brews, settings.keys)
         self._aim = TargetingMode(
             self.controller.aim,
@@ -237,6 +241,7 @@ class PlayingState(BaseGameState):
                 self._map,
                 self._settings,
                 self._brew,
+                self._altar,
             ),
             aiming=(self._blink, self._aim, self._look),
         )
@@ -264,6 +269,8 @@ class PlayingState(BaseGameState):
             return self._book
         if self.controller.map_open:
             return self._map
+        if self.controller.altar_open:
+            return self._altar
         if self.controller.looking:
             return self._look
         if self.controller.blink_for is not None:

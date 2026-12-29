@@ -19,6 +19,7 @@ from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.noise_shrieked_event import NoiseShriekedEvent
+from aog.systems.faith.silence_rules import SilenceRules
 from aog.systems.item_effects.base_item_effect import BaseItemEffect
 
 
@@ -26,6 +27,9 @@ class NoiseEffect(BaseItemEffect):
     def apply(
         self, world: World, player: Entity, target: tuple[int, ...], events: list[BaseEvent]
     ) -> None:
+        if SilenceRules.muted(world, player.position.point):
+            world.log("The scroll shrieks without a sound.")
+            return
         for monster in world.monsters():
             monster.awareness.notice(player.position.point)
         events.append(NoiseShriekedEvent(player.eid))

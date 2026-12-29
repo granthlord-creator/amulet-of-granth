@@ -22,6 +22,7 @@ from aog.effects.vfx.constants import GROUND, OVER
 from aog.effects.vfx.effect_book import EffectBook
 from aog.rendering.afterimage_renderer import AfterimageRenderer
 from aog.rendering.ailments import AilmentRenderer
+from aog.rendering.altar_renderer import AltarRenderer, SignPainter
 from aog.rendering.awareness_marker_renderer import AwarenessMarkerRenderer
 from aog.rendering.element_mark_renderer import ElementMarkRenderer
 from aog.rendering.brazier_renderer import BrazierRenderer
@@ -72,6 +73,7 @@ class WorldRenderer:
         effects: EffectsRenderer,
         stats: StatsSystem,
         atlas: SpriteAtlas,
+        signs: SignPainter | None = None,
     ) -> None:
         self._maps = maps
         self._items = items
@@ -99,6 +101,7 @@ class WorldRenderer:
         self._fixtures = FixtureRenderer(self._sprites)
         self._veil = SightVeil()
         self._court = CourtRenderer()
+        self._altars = AltarRenderer(signs)
         self._snuffer = CandleSnuffer()
         self.effects = effects
         self._clock = 0.0
@@ -138,6 +141,7 @@ class WorldRenderer:
             screen, world, scene.explored, offset, clock, scene.lighting.flickers
         )
         CoffinRenderer.draw(screen, world, scene.explored, self._atlas.props, offset)
+        self._altars.draw(screen, world, scene.explored, self._atlas.props, offset)
         self._court.draw_coffins(screen, world, scene.explored, self._atlas.props, offset)
         self._threats.draw(screen, world, offset, clock)
         self._auras.draw(screen, world, stage, visuals, offset, clock, GROUND)

@@ -30,6 +30,7 @@ from aog.systems.elements.absorb_rules import AbsorbRules
 from aog.systems.elements.constants import ELEMENTS
 from aog.systems.elements.element_forecast import ElementForecast
 from aog.systems.elements.element_reactions import ElementReactions
+from aog.systems.faith.silence_rules import SilenceRules
 from aog.systems.fov_system import FovSystem
 from aog.systems.mana.mana_system import ManaSystem
 from aog.systems.projectiles.projectile_system import ProjectileSystem
@@ -120,6 +121,8 @@ class SpellRegistry:
             return "Unknown spell"
         if world.cooldowns.get(key, 0) > 0:
             return "Not ready"
+        if SilenceRules.muted(world, player.position.point):
+            return "Not in the Silence"
         problem = self.costs.problem(player, spell.template)
         problem = problem or self.requirements.unmet(player, spell.template)
         return problem or spell.unavailable(world, player, tile)

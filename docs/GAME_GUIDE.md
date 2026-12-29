@@ -1214,6 +1214,31 @@ A floor keeps its number of monsters. A theme changes who they are. Special room
 
 **Light:** torches, stairs and spells light the halls, and every floor is a little darker than the one above it. Light is only decoration. It does not change what you see, your Stealth or what monsters notice.
 
+### Gods and altars
+
+Two gods can be joined, each at its own altar. You never pick a god when you create a hero.
+
+- **Where:** each altar stands on a random floor from Dungeon 4 to Dungeon 14, on a random tile. It shows on the minimap, and auto-explore stops when you first see one.
+- **Joining:** stand on the altar and press Enter. The window shows everything about the god. Following it takes a turn and gives you 10 Favour. Changing gods later loses all Favour with the old one.
+- **Favour** goes from 0 to 100. If you fall below the mark of a gift, you lose it until you are back.
+- **Limits per floor:** likes count 4 times together, the love once and the dislike twice. The hate always counts.
+- Raised and summoned monsters never count.
+
+| | Hroth, the Loud | Sister Hush |
+|---|---|---|
+| **+1** | Killing while at least two others fight you. Beating a Champion | Killing someone who never noticed you. Leaving a floor while a sleeper you saw still sleeps |
+| **+3** | Winning a fight against four or more | Leaving a floor where fewer than a third noticed you |
+| **-2** | Killing someone who never noticed you | Taking the stairs while an enemy is after you |
+| **-10** | Taking the stairs while an enemy is after you | Loud noises: bombs and Scrolls of Noise |
+| **10 Favour** | **Showman:** 3% more damage for each enemy fighting you, up to 15% | **Discretion:** +5 Stealth, and busy monsters don't notice when somebody dies near them |
+| **25 Favour** | **Duel:** for 5 turns only one enemy fights you. The others watch, and you can't hit them. Bosses never stand aside. Recharges in 20 turns | **Silence:** for 5 turns nothing in a 5x5 area can cast, call or make a noise, including you. Bosses still cast. Recharges in 20 turns |
+
+- **After you** means awake, in sight, aware of you and not afraid.
+- **A fight is over** after 3 turns without an enemy after you, or when you take the stairs with nobody after you.
+- **Leaving a floor** counts the first time you take its stairs down.
+- **A Scroll of Noise** you hadn't identified yet is forgiven. So is a bomb that lands in Silence.
+- Arrows, nets and chains still work in Silence, because they make no sound.
+
 ### The Crypts
 
 Ten floors below Old Grumhold. The screen counts them as Crypts 1 to 10.

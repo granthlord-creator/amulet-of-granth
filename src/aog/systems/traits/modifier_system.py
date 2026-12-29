@@ -18,11 +18,13 @@ from __future__ import annotations
 from collections.abc import Mapping
 
 from aog.content.content_registry import ContentRegistry
+from aog.content.god_template import GodTemplate
 from aog.content.perk_template import PerkTemplate
 from aog.content.player_class_template import PlayerClassTemplate
 from aog.content.race_template import RaceTemplate
 from aog.content.talent_template import TalentTemplate
 from aog.ecs.entity import Entity
+from aog.systems.faith.constants import PASSIVE_FAVOUR
 from aog.systems.traits.modifiers import Modifiers
 from aog.systems.traits.worn_modifiers import WornModifiers
 
@@ -44,6 +46,9 @@ class ModifierSystem:
         ]
         sources += [self._content.perks[key].mods for key in progression.perks]
         sources += [talent.mods for talent in self.talents(entity)]
+        god = self.blessing(entity)
+        if god is not None:
+            sources.append(god.mods)
         sources.append(self._gear.of(entity))
         return Modifiers.sum_of(sources)
 
@@ -60,11 +65,25 @@ class ModifierSystem:
         return [self._content.perks[key] for key in entity.progression.perks]
 
     def ability_keys(self, entity: Entity) -> tuple[str, ...]:
-        """The abilities of the class and those learned later, in hotbar order."""
+        """The abilities of the class, those learned later and a god's, in hotbar order."""
         if entity.progression is None:
             return ()
         learned = tuple(talent.key for talent in self.talents(entity) if talent.ability)
-        return self.player_class(entity).abilities + learned
+        return self.player_class(entity).abilities + learned + self.divine(entity)
+
+    def blessing(self, entity: Entity) -> GodTemplate | None:
+        """The god whose passive gift the hero has right now."""
+        faith = entity.faith
+        if faith is None or faith.favour < PASSIVE_FAVOUR:
+            return None
+        return self._content.gods.get(faith.god)
+
+    def divine(self, entity: Entity) -> tuple[str, ...]:
+        """The abilities that the hero's god lends them at their Favour."""
+        faith = entity.faith
+        god = self._content.gods.get(faith.god) if faith is not None else None
+        powers = god.powers if god is not None else ()
+        return tuple(p.ability for p in powers if faith.favour >= p.favour)
 
     def talents(self, entity: Entity) -> tuple[TalentTemplate, ...]:
         """What the hero has picked on the class path so far."""

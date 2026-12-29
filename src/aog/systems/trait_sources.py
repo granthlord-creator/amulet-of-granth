@@ -49,6 +49,9 @@ class TraitSources:
         for perk in self._modifiers.perks(player):
             note = "mutation" if perk.mutation else "perk"
             rows.append((PERK, f"{perk.name} {note}", perk.stats, perk.mods))
+        god = self._modifiers.blessing(player)
+        if god is not None:
+            rows.append((PERK, f"{god.passive_name} from {god.name}", {}, god.mods))
         return rows
 
     def has(self, player: Entity, key: str) -> bool:

@@ -21,12 +21,15 @@ from aog.core.types import Point
 from aog.ecs.world import World
 from aog.events.monster_noticed_event import MonsterNoticedEvent
 from aog.systems.constants import FIGHT_NOISE_RANGE
+from aog.systems.faith.silence_rules import SilenceRules
 
 
 class NoiseSystem:
     @staticmethod
     def ring(world: World, source: Point, events: list[BaseEvent]) -> None:
         """A loud noise at a tile: every sleeper in earshot wakes up and attacks."""
+        if SilenceRules.muted(world, source):
+            return
         for monster in world.monsters():
             assert monster.monster is not None
             pastime, (x, y) = monster.monster.pastime, monster.position.point

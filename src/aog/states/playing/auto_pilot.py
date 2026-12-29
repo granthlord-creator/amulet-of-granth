@@ -22,6 +22,7 @@ from aog.ai.auto_explore_strategy import AutoExploreStrategy
 from aog.ai.constants import STOP_BLOCKED, STOP_DONE, STOP_ENEMY, STOP_ITEM
 from aog.commands.move_command import MoveCommand
 from aog.core.types import Point
+from aog.ecs.world import World
 from aog.rendering.constants import GOLD, GREY, RED
 from aog.settings.travel_speed import TravelSpeed
 from aog.states.playing.game_session import GameSession
@@ -130,6 +131,16 @@ class AutoPilot:
         hurt = world.player.health.hp < hp
         if not moved or incoming or hurt or world.floor != floor:
             self.exploring = False
+        self._greet_altars(world, seen)
+
+    def _greet_altars(self, world: World, seen: set[Point]) -> None:
+        """Stop once for every altar that comes into view."""
+        for spot, god in world.altars.items():
+            if world.is_visible(*spot) and spot not in seen:
+                seen.add(spot)
+                self.exploring = False
+                name = world.content.gods[god].name
+                self._session.flash(f"An altar of {name}!", GOLD)
 
     def _walk_step(self) -> None:
         session = self._session

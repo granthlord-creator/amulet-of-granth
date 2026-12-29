@@ -87,3 +87,11 @@ def test_each_bonus_is_listed_under_its_own_source(kit):
     assert kit.rules.breakdown.breakdown(world, "spd").amount(MAGIC) == 5
     assert kit.rules.breakdown.breakdown(world, "max_hp").amount(RACE) < 0
     assert kit.rules.breakdown.breakdown(world, "crit").amount(RACE) == 5
+
+
+def test_gauntlets_explain_how_much_harder_fists_hit(kit):
+    world = kit.world(1, "monk")
+    world.player.equipment.slots = {"gloves": "iron_gauntlets"}
+    parts = kit.rules.breakdown.breakdown(world, "damage")
+    amounts = {source.label: source.amount for source in parts.sources}
+    assert amounts["Weight of your gloves"] > 0 and not LIMITS & set(amounts)

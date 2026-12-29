@@ -16,6 +16,8 @@ The sixth draft, written on 2026-12-29. Nothing here is built. The research behi
 
 Everything else is a *proposal*, and all numbers are first guesses.
 
+> **Built so far:** Hroth and Hush, with their altars, Favour, likes and dislikes, passives and first actives. Second actives, relics, last gifts, scolding, wrath, rivals and the other seven gods are not built yet.
+
 ## 1. How it works
 
 **One number, Favour, from 0 to 100.** It works the same for all nine gods, so there is one thing to balance. The character lies in *what* they like, *what* they give and *how* they punish.
@@ -35,12 +37,14 @@ Everything else is a *proposal*, and all numbers are first guesses.
 | 60 | **Devout** | A **relic**, equipment that only the devout can wear |
 | 80 | **Chosen** | The **last gift** |
 
-- **Pace:** about 4 Favour per floor in the Dungeon and 5 to 7 in the Crypts. Joining on Dungeon 3 gives the first active around Dungeon 7, the second around Dungeon 12, the relic around the first Crypts floors and the last gift in the middle of the Crypts. Section 6 shows where these numbers come from.
+- **Pace:** about 4 Favour per floor in the Dungeon and 5 to 7 in the Crypts. Joining gives the first active about 4 floors later, the second about 9 floors later and the relic after about 13. Altars stand on random floors from Dungeon 4 on, so an early altar is a lucky find. Section 6 shows where these numbers come from.
 - **Falling:** below a mark you lose that power until you are back.
 - **Actives cost no Favour.** They only recharge, like class abilities, so using them never feels like a waste.
 - **At 0, the god's wrath falls on you, once.** Then you are back at 10 and may try again.
 - **Leaving:** the wrath falls once, on the next floor. After that you are free.
 - **A fight** starts when an enemy that is after you comes in sight. It ends after 3 turns without one.
+
+**Altars:** you can only join a god at its altar during the run, never when you create a hero. Each altar stands on a random floor from Dungeon 4 to Dungeon 14, on a random tile.
 
 Everything is written on the altar before you join, and in the character sheet afterwards. The game asks before you do what your god hates, when it can know in advance.
 
@@ -74,7 +78,7 @@ Every god has the same shape: **two likes, one love, one dislike, one hate.**
 | God | Likes (+1 each time) | Loves (+3) | Dislikes (-2) | Hates (-10) |
 |---|---|---|---|---|
 | **Gorrum** | Putting on a weapon or armour piece of a better material than you have worn in that place before. Giving him a Magic, Awakened or Legendary piece from your bag | Enchanting a weapon or armour | Leaving a floor while a Magic, Awakened or Legendary piece you saw still lies there | Using a Scroll of Transfer, because it destroys a good piece |
-| **Hush** | Killing someone who never noticed you. Leaving a floor while a sleeper you saw still sleeps | Leaving a floor where fewer than a third of the enemies noticed you | Making loud noises, such as bombs and Scrolls of Noise | **Fleeing** by the stairs |
+| **Hush** | Killing someone who never noticed you. Leaving a floor while a sleeper you saw still sleeps | Leaving a floor where fewer than a third of the enemies noticed you | **Fleeing** by the stairs | Making loud noises, such as bombs and Scrolls of Noise |
 | **Veshka** | An enemy dying of poison or bleeding. Healing yourself with a potion or a rest | Taking the stairs down in full health | Killing someone who is running away | Killing with fire |
 | **Aldren** | Destroying an undead, at most 2 per floor. Winning a fight against two or more who saw you coming | Beating a Champion who saw you coming | Killing someone who is awake but never noticed you | Killing someone in their sleep |
 | **Ozmund** | Using an ability, spell, scroll or potion for the first time in this run. Winning a fight with three different ones | Learning a new spell or ability | Taking the stairs down while you carry an **unknown scroll** | Leaving a floor while a tome you saw still lies there |

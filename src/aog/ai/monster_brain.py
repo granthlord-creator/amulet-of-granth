@@ -77,6 +77,8 @@ from aog.systems.cold_wave.cold_wave_caster import ColdWaveCaster
 from aog.systems.combat_system import CombatSystem
 from aog.systems.court.queen_attacks import QueenAttacks
 from aog.systems.crafts.constants import CHAINED
+from aog.systems.faith.duel_rules import DuelRules
+from aog.systems.faith.silence_rules import SilenceRules
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.ranged.constants import BLINDED
 from aog.systems.remains.remains_rules import RemainsRules
@@ -86,6 +88,8 @@ from aog.systems.zones.zone_system import ZoneSystem
 HELD = frozenset({"rooted", "goaded"})
 # A chained monster has no use for these, because they lead it away.
 WANDERING = frozenset({CHARGER, COLLECTOR, COWARD, FEEDER, PHASER, PROTECTOR, THIEF})
+# None of these can be done without making a sound.
+VOICED = frozenset({CALLER, HELPER, MENDER, TOLLER})
 
 
 class MonsterBrain(BaseMonsterAi):
@@ -127,7 +131,7 @@ class MonsterBrain(BaseMonsterAi):
 
     def act(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:
         assert monster.monster is not None
-        if BoneRules.is_pile(monster):
+        if BoneRules.is_pile(monster) or DuelRules.watches(world, monster):
             return
         if DecoyedAi.try_act(world, monster, events):
             return
@@ -147,8 +151,11 @@ class MonsterBrain(BaseMonsterAi):
         if "fear" in buffs:
             monster.monster.brain.interrupt()
         elif not HELD & buffs.keys():
+            muted = SilenceRules.muted(world, monster.position.point)
+            if muted:
+                monster.monster.brain.interrupt()
             for key in world.content.monsters[monster.monster.kind].behaviours:
-                if CHAINED in buffs and key in WANDERING:
+                if CHAINED in buffs and key in WANDERING or muted and key in VOICED:
                     continue
                 behaviour = self._behaviours.get(key)
                 if behaviour is not None and behaviour.try_act(world, monster, events):

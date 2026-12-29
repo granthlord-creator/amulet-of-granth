@@ -47,9 +47,12 @@ class BaseCommand(ABC):
             return None
         events: list[BaseEvent] = []
         floor, start = world.floor, world.player.position.point
+        deed = self.deed(world, rules)
         cost = self._apply(world, rules, events)
         if cost is None:
             return None
+        if deed:
+            rules.faith.ledger.judge(world, deed, floor, events)
         rules.thrown.settle(world, events)
         if world.floor == floor and world.player.position.point != start:
             WardOff.hero_moved(world, start)
@@ -64,7 +67,13 @@ class BaseCommand(ABC):
             rules.time.advance(world, cost, events)
             FocusHabit.fade(world.player)
             self._finish(world, rules)
+        if self.takes_time:
+            rules.faith.settle(world, events)
         return events
+
+    def deed(self, world: World, rules: GameRules) -> str:
+        """What a god would call this command, known before it happens; empty for most."""
+        return ""
 
     def _is_magic(self, rules: GameRules) -> bool:
         """Whether the command used magic, which spends the Focus of a staff."""

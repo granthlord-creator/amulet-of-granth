@@ -32,6 +32,7 @@ from aog.ecs.world import World
 from aog.events.entity_moved_event import EntityMovedEvent
 from aog.events.monster_noticed_event import MonsterNoticedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
+from aog.systems.faith.silence_rules import SilenceRules
 
 
 class CowardBehaviour(BaseBehaviour):
@@ -109,6 +110,8 @@ class CowardBehaviour(BaseBehaviour):
     def _rally(
         self, world: World, monster: Entity, friend: Entity, events: list[BaseEvent]
     ) -> None:
+        if SilenceRules.muted(world, monster.position.point):
+            return
         seen = monster.awareness.last_seen or world.player.position.point
         group = [
             m

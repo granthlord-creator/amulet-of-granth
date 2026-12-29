@@ -51,7 +51,12 @@ class FloorSystem(BaseSystem):
             BossRules.reset(world)
             left = world.floor_state
             world.floors[world.floor] = FloorState(
-                left.game_map, left.name, world.entities[1:], world.floor_items, world.coffins
+                left.game_map,
+                left.name,
+                world.entities[1:],
+                world.floor_items,
+                world.coffins,
+                world.altars,
             )
         if number not in world.floors:
             spec = self._content.floors[number - 1]
@@ -78,6 +83,7 @@ class FloorSystem(BaseSystem):
         world.floor_items = dict(target.items)
         world.braziers = set(target.game_map.braziers)
         world.coffins = dict(target.coffins)
+        world.altars = dict(target.altars)
         world.fog.clear()
         world.projectiles.clear()
         world.zones.clear()

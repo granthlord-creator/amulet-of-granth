@@ -24,9 +24,11 @@ PREFIX = "closed:"
 class ClosedPlace:
     @staticmethod
     def bar(rules: GameRules, player: Entity) -> tuple[str, ...]:
-        """The hero's abilities, followed by the places that are still closed."""
+        """The class abilities, the places that are still closed, and then a god's gifts."""
         closed = tuple(f"{PREFIX}{s.level}" for s in rules.talents.closed_places(player))
-        return rules.abilities.for_player(player) + closed
+        gifts = rules.modifiers.divine(player)
+        own = tuple(k for k in rules.abilities.for_player(player) if k not in gifts)
+        return own + closed + gifts
 
     @staticmethod
     def level(slot_id: str) -> int | None:

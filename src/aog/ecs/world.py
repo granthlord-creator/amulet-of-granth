@@ -71,6 +71,7 @@ class World:
         self.next_effect_id = 1
         self.braziers: set[Point] = set()
         self.coffins: dict[Point, str] = {}
+        self.altars: dict[Point, str] = {}
         self.floors: dict[int, FloorState] = {}
         self.game_map = GameMap(1, 1)
         self.visible = np.zeros((1, 1), dtype=bool)

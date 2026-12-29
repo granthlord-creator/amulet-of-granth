@@ -69,6 +69,7 @@ TEXTS: dict[str, str] = {
     "studious": "Your next spell costs less.",
     "impatient": "Your next hit deals half damage.",
     "hidden": "Enemies can't notice you until you hit something.",
+    "duel": "Only your opponent fights you. You can't hit anybody else.",
     "brace": f"You take {GUARD_BUFFS['brace']}% less damage.",
     "brace_firm": (
         f"You take {GUARD_BUFFS['brace_firm']}% less damage, "

@@ -122,6 +122,10 @@ class CombatStatSources:
             raised = DamageScaling.finesse(weapon, d.dexterity) - weapon
             label = f"{STAT_NAMES['dex']} {d.dexterity}"
             sources.append(StatSource(ATTRIBUTE, label, raised))
+            if d.martial:
+                fist = weapon + raised
+                heavier = fist * (100 + d.mods.get(mk.FIST_WEIGHT)) // 100 - fist
+                sources.append(StatSource(GEAR, "Weight of your gloves", heavier))
             return self._cut(player, sources, mk.WEAK_MELEE)
         raised = DamageScaling.melee(weapon, d.strength) - weapon
         sources.append(StatSource(ATTRIBUTE, f"{STAT_NAMES['str']} {d.strength}", raised))

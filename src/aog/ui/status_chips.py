@@ -48,6 +48,7 @@ BUFF_ICONS = {
     "arcane": "star",
     "stoneskin": "shield",
     "brace": "shield",
+    "duel": "sword",
     "brace_firm": "shield",
     "rampage": "flame",
     "shrug_off": "shield",

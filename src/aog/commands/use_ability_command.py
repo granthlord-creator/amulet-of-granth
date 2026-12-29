@@ -21,6 +21,8 @@ from aog.core.types import Point
 from aog.ecs.world import World
 from aog.events.ability_used_event import AbilityUsedEvent
 from aog.events.damage_ticked_event import DamageTickedEvent
+from aog.systems.faith.constants import LOUD_NOISE
+from aog.systems.faith.silence_rules import SilenceRules
 from aog.systems.game_rules import GameRules
 
 
@@ -37,6 +39,12 @@ class UseAbilityCommand(BaseCommand):
     def _is_magic(self, rules: GameRules) -> bool:
         ability = rules.abilities.get(self.ability_key)
         return ability is not None and ability.magic
+
+    def deed(self, world: World, rules: GameRules) -> str:
+        ability = rules.abilities.get(self.ability_key)
+        if ability is None or not ability.loud or self.tile is None:
+            return ""
+        return "" if SilenceRules.muted(world, self.tile) else LOUD_NOISE
 
     def _apply(self, world: World, rules: GameRules, events: list[BaseEvent]) -> int | None:
         registry, player = rules.abilities, world.player

@@ -2,6 +2,17 @@
 
 ## After version 0.31
 
+### Gods
+
+- **The first two gods are here:** Hroth, the Loud, and Sister Hush, Goddess of Closed Doors.
+- **You join a god at its altar.** Each altar stands on a random floor from Dungeon 4 on, somewhere on that floor. Stand on it and press Enter to read what the god likes, hates and gives.
+- **Favour** goes up when you do what your god likes and down when you don't. The game asks once before you do what your god hates.
+- **Hroth** wants a crowd. You deal 3% more damage for each enemy fighting you, up to 15%. At 25 Favour you get **Duel**: for 5 turns only one enemy fights you, and you can't hit the others.
+- **Sister Hush** wants quiet. You get 5 Stealth, and busy monsters don't notice deaths near them. At 25 Favour you get **Silence**: for 5 turns nobody in a 5x5 area can cast, call or make a noise, including you.
+- The character window shows your god and your Favour.
+- The character window now explains why a Monk's fists hit harder in metal gloves.
+- Runs saved before this update can't be continued.
+
 ### Themed floors
 
 - **About one floor in five now belongs to somebody.** Goblin market, slime vats, spider nest, old halls and orc war camp in the Dungeon. Plague crypt, bone crypt and royal graves in the Crypts. Each has its own walls, ground, furniture and monsters.

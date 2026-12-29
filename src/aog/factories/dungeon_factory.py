@@ -21,6 +21,8 @@ from aog.content.floor_spec import WeightedKey
 from aog.content.scene_template import LAIR, SceneTemplate
 from aog.content.theme_template import ThemeTemplate
 from aog.ecs.floor_state import FloorState
+from aog.factories.altar_placer import AltarPlacer
+from aog.factories.altar_planner import AltarPlanner
 from aog.factories.champion_promoter import ChampionPromoter
 from aog.factories.encounter_planner import EncounterPlanner
 from aog.factories.floor_populator import FloorPopulator
@@ -59,6 +61,7 @@ class DungeonFactory:
         self._encounters = EncounterPlanner(content)
         self._champions = ChampionPromoter(content)
         self._treasures = TreasurePlanner(content)
+        self._altars = AltarPlanner(content)
 
     def build_biome(self, seed: int, biome_key: str, existing: set[int]) -> dict[int, FloorState]:
         content = self._content
@@ -116,6 +119,8 @@ class DungeonFactory:
             heirs = groups if staged.leader is None else [[staged.leader]]
             self._champions.promote(heirs, number, derive_rng(seed, f"champions:{number}"))
             self._pastimes.assign(floor_state, groups, derive_rng(seed, f"pastimes:{number}"))
+            gods = self._altars.on_floor(seed, number)
+            AltarPlacer.place(floor_state, gods, derive_rng(seed, f"altars:{number}"))
         return built
 
     def _inhabitants(

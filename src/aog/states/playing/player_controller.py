@@ -35,6 +35,7 @@ from aog.states.playing.game_session import GameSession
 from aog.states.playing.target_request import TargetRequest
 from aog.states.playing.travel_planner import TravelPlanner
 from aog.systems.crafts.brew_rules import BOMB_KEY
+from aog.systems.faith.constants import LOUD_NOISE
 from aog.systems.game_rules import GameRules
 from aog.ui.brew_picker_panel import BrewOption, BrewPickerPanel
 from aog.ui.closed_place import ClosedPlace
@@ -58,6 +59,8 @@ class PlayerController:
         self.map_open = False
         self.map_spot: Point | None = None
         self.looking = False
+        self.altar_open = False
+        self._dared: tuple[str, int] | None = None
         self.settings_open = False
         self.travel = TravelPlanner(session)
         self.blink_for: int | None = None
@@ -83,7 +86,19 @@ class PlayerController:
         self.peek_held = self.rewind_held = self.labels_held = False
 
     def act(self, command: BaseCommand) -> bool:
+        if self._holds_back(command.deed(self.world, self.rules)):
+            return True
         return self.session.act(command)
+
+    def _holds_back(self, deed: str) -> bool:
+        """Ask once before the deed that the hero's god can't forgive; a second try does it."""
+        god = self.rules.faith.hates(self.world, deed)
+        dare = (deed, self.session.timeline.revision)
+        if god is None or self._dared == dare:
+            return False
+        self._dared = dare
+        self.flash(f"{god} hates that! Again to do it", RED)
+        return True
 
     def flash(self, text: str, color: Color) -> None:
         self.session.refuse(text, color)
@@ -157,6 +172,8 @@ class PlayerController:
 
     def _begin_ability(self, key: str) -> None:
         """Start aiming, but let an Alchemist with potions choose one for the bomb first."""
+        if self.rules.abilities.get(key).loud and self._holds_back(LOUD_NOISE):
+            return
         if key == BOMB_KEY:
             self.brew_options = BrewPickerPanel.options(self.world, self.rules)
         if not self.brew_options:
@@ -189,6 +206,8 @@ class PlayerController:
     def use_stairs(self) -> None:
         """Take the stairs underfoot, or walk to the stairs down once they are known."""
         position = self.world.player.position
+        if self.pray():
+            return
         if self.world.game_map.is_stairs(position.x, position.y):
             self.take_stairs()
             return
@@ -197,6 +216,14 @@ class PlayerController:
             self.flash("No stairs down found yet", GREY)
         else:
             self._walk(self.travel.path_to(stairs))
+
+    def pray(self) -> bool:
+        """Open the window of the altar underfoot; False when there is none."""
+        if self.rules.faith.altar_here(self.world) is None:
+            return False
+        self.release_keys()
+        self.altar_open = True
+        return True
 
     def walk_to(self, tile: Point) -> None:
         """Walk to exactly this tile."""
@@ -302,7 +329,7 @@ class PlayerController:
                 self.pick_up()
             elif world.game_map.is_stairs(tx, ty):
                 self.take_stairs()
-            else:
+            elif not self.pray():
                 self.act(WaitCommand())
             return
         target = world.blocker_at(tx, ty)

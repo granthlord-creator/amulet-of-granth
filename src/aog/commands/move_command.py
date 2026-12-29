@@ -25,6 +25,7 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.entity_moved_event import EntityMovedEvent
 from aog.systems.constants import MOMENTUM_STEPS
+from aog.systems.faith.duel_rules import DuelRules
 from aog.systems.game_rules import GameRules
 from aog.systems.gear_traits.pace_traits import PaceTraits
 from aog.systems.habits.guard_habits import GuardHabits
@@ -52,11 +53,14 @@ class MoveCommand(BaseCommand):
         if not world.game_map.in_bounds(tx, ty):
             return None
         target = world.blocker_at(tx, ty)
+        if target is not None and DuelRules.watches(world, target):
+            world.log(f"The {target.name} only watches your duel.")
+            return None
         if target is not None:
             speed = self._run_up(world, rules, player, target)
             return self._strike(world, rules, player, target, events, speed)
         distant = rules.habits.in_reach(world, player, (self.dx, self.dy))
-        if distant is not None:
+        if distant is not None and not DuelRules.watches(world, distant):
             return self._strike(world, rules, player, distant, events, 1.0)
         if not world.game_map.walkable[tx, ty]:
             used = rules.braziers.kick(world, player, (tx, ty), events)

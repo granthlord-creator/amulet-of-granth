@@ -33,6 +33,7 @@ from aog.systems.crafts.blade_venom import BladeVenom
 from aog.systems.crafts.blood_debt import BloodDebt
 from aog.systems.crafts.curse_heirs import CurseHeirs
 from aog.systems.experience_system import ExperienceSystem
+from aog.systems.faith.faith_system import FaithSystem
 from aog.systems.gear_traits.kill_traits import KillTraits
 from aog.systems.loot_system import LootSystem
 from aog.systems.remains.remains_rules import RemainsRules
@@ -55,6 +56,7 @@ class DeathSystem(BaseSystem):
         endings: ChampionEndings,
         bones: BoneRules,
         twins: TwinRules,
+        faith: FaithSystem,
     ) -> None:
         super().__init__(content)
         self._experience = experience
@@ -63,6 +65,7 @@ class DeathSystem(BaseSystem):
         self._endings = endings
         self._bones = bones
         self._twins = twins
+        self._faith = faith
         self._stats = StatsSystem(content, modifiers)
         self._kills = KillTraits(self._stats)
 
@@ -86,7 +89,8 @@ class DeathSystem(BaseSystem):
             return
         if self._endings.takes_back(world, victim, events):
             return
-        if not victim.is_player and not silent:
+        discreet = self._modifiers.of(world.hero).has(mk.DISCREET)
+        if not victim.is_player and not silent and not discreet:
             WitnessSystem.alarm(world, victim, events)
         if self._bones.collapse(world, victim, events):
             return
@@ -118,6 +122,7 @@ class DeathSystem(BaseSystem):
         if victim.monster.raised or victim.monster.summoned:
             return
         world.kills += 1
+        self._faith.on_kill(world, victim, events)
         self._kills.reward(world.player, events)
         self._kills.boast(world, world.player, events)
         template = self._content.monsters[victim.monster.kind]
