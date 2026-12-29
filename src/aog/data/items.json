@@ -300,7 +300,7 @@
     "familiar": true,
     "min_floor": 5,
     "weight": 1,
-    "desc": "Destroys an Awakened weapon, shield or armour and moves its trait onto a plain one."
+    "desc": "Destroys an Awakened weapon, shield or armour and moves its trait and stats onto a plain one."
   },
   {
     "key": "scroll_acquirement",

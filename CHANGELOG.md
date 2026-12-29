@@ -29,6 +29,15 @@
 - Rewinding the stairs no longer earns the Sands of a floor twice.
 - The Chronari and the Chronomancer's Hourglass are gone for now.
 
+### Weapons and items
+
+- **Awakened items also give 2 random affixes.** Usually both are stats. In 1 of 4 items, one of them is a resistance.
+- **Affixes fit the item.** A Warhammer is most likely to give Strength, a Dagger Dexterity, crit or Stealth, and a Staff Intelligence. Anything else is still possible.
+- **Legendary items have 5 stats** instead of 4, and 6 from T5.
+- **Rings and amulets are made of Ruby, Sapphire, Topaz or Emerald,** capes and belts of Salamander, Winterwolf, Thunderbird or Basilisk. Each protects from one element, and all are equally common.
+- **Rings, amulets, capes and belts can be plain.** Awakened ones are less than half as common as before.
+- **A Scroll of Transfer** moves the affixes together with the trait.
+
 ### Death screen
 
 - **The death screen tells you what happened.** It shows who killed you, with a portrait, what the last blow did and how much health you had.

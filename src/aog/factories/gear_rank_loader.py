@@ -32,9 +32,17 @@ class GearRankLoader:
         unknown = {key for trait in traits for key in (*trait.mods, *trait.habit)} - MOD_KEYS
         if unknown:
             raise ValueError(f"unknown modifiers in gear ranks: {sorted(unknown)}")
+        weights = {
+            base: record["weights"] for record in data["stat_weights"] for base in record["bases"]
+        }
+        known = {stat for stats in data["legendary_stats"].values() for stat in stats}
+        misspelt = {stat for table in weights.values() for stat in table} - known
+        if misspelt:
+            raise ValueError(f"unknown stats in gear ranks: {sorted(misspelt)}")
         return GearRankCatalog(
             rank_odds=data["rank_odds"],
             champion_magic=data["champion_magic"],
             legendary_stats={side: tuple(s) for side, s in data["legendary_stats"].items()},
             traits={trait.key: trait for trait in traits},
+            stat_weights=weights,
         )

@@ -16,7 +16,9 @@ Description:
 from __future__ import annotations
 
 import random
+from collections import Counter
 
+from aog.content.constants import RESIST_NAMES
 from aog.core.item_key import ItemKey
 from aog.core.trinket_key import AWAKENED, LEGENDARY, MAGIC, TrinketKey
 from aog.factories.gear_ranker import GearRanker
@@ -80,8 +82,57 @@ def test_legendary_weapons_never_give_defense(kit):
         key = TrinketKey.parse(rolls.of_rank(sword, LEGENDARY, rng))
         flawed = any(value < 0 for _, value in key.rolls)
         names = [name for name, _ in key.rolls]
-        assert len(names) == len(set(names)) == (7 if flawed else 5)
+        assert len(names) == len(set(names)) == (8 if flawed else 6)
         assert not {"defense", "spd", "sand"} & set(names)
+
+
+def test_awakened_gear_has_a_trait_and_two_affixes(kit):
+    rng, rolls = random.Random(3), ranker(kit)
+    helm, resisting = kit.content.item("steel_helm"), 0
+    for _ in range(4000):
+        key = TrinketKey.parse(rolls.of_rank(helm, AWAKENED, rng))
+        names = [name for name, _ in key.rolls]
+        resists = sum(name in RESIST_NAMES for name in names)
+        assert key.word and len(names) == len(set(names)) == 2 and resists <= 1
+        resisting += resists
+    assert abs(resisting / 4000 - 0.25) < 0.03
+
+
+def test_affixes_prefer_what_fits_the_base(kit):
+    def common(key: str) -> list[str]:
+        rng, rolls, item = random.Random(4), ranker(kit), kit.content.item(key)
+        found = Counter(
+            name
+            for _ in range(3000)
+            for name, _ in TrinketKey.parse(
+                ItemKey.base_of(rolls.of_rank(item, AWAKENED, rng))
+            ).rolls[-2:]
+        )
+        assert set(kit.content.ranks.catalog.stats_of(item)) <= set(found), "nothing is impossible"
+        return [name for name, _ in found.most_common()]
+
+    assert common("steel_warhammer")[:2] == ["str", "crit"]
+    assert set(common("steel_dagger")[:3]) == {"dex", "stealth", "crit"}
+    assert common("yew_staff")[:2] == ["int", "mana"]
+    assert set(common("steel_plate")[:3]) == {"vit", "health", "str"}
+
+
+def test_every_base_knows_what_fits_it(kit):
+    bases = {item.base for item in kit.content.items.values() if item.base}
+    assert set(kit.content.ranks.catalog.stat_weights) == bases
+
+
+def test_an_element_keeps_its_affixes(kit):
+    key = "steel_sword@awakened3.str:2.crit:4~fire"
+    sword = kit.content.item(key)
+    assert (sword.rank, sword.stats["str"], sword.crit) == (AWAKENED, 2, 4)
+    assert kit.rules.naming.name(kit.world(1), key) == "Fiery Steel Sword"
+
+
+def test_a_fussy_school_is_no_resistance(kit):
+    staff = kit.content.item("yew_staff@awakened3.fussy.fire:25.int:2.fire:14")
+    assert staff.mods["fussy_fire"] == 25
+    assert staff.resists == {"fire": 14} and staff.stats["int"] == 2
 
 
 def test_samples_show_every_trait_and_rank(kit):

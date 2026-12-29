@@ -1014,7 +1014,7 @@ A Champion is a normal monster with a blue glow, **one modifier and one power**.
 
 - **How many:** none on floor 1, a 50% chance on floor 2, then one per floor. It replaces a normal monster. If the floor has a pack, there is a 50% chance that the Champion belongs to it.
 - **Strength:** x1.3 health before its modifier.
-- **Reward:** x3 experience, and always one piece of better gear. Weapons are Awakened, armour and shields are Magic (65%) or Awakened (35%), and any of them is Legendary as rarely as usual. It can also be a ring, amulet, cape or belt.
+- **Reward:** x3 experience, and always one piece of better gear. Weapons are Awakened, armour and shields are Magic (65%) or Awakened (35%), and any of them is Legendary as rarely as usual. It can also be a ring, amulet, cape or belt: Magic (80%), Awakened (19%) or Legendary (1%).
 - **Never Champions:** The Hunter and the Deathadder.
 
 | Modifier | Effect | From floor |
@@ -1371,10 +1371,34 @@ A ranked piece keeps everything its plain version has. Starting gear is always p
 |---|---|---|---|---|---|---|
 | Plain | White | – | 88% | 82% | 70% | 62% |
 | Magic | Blue | 1 resistance | – | – | 14% | 17% |
-| Awakened | Purple | 1 trait | 11.7% | 17.4% | 15.7% | 20.4% |
-| Legendary | Gold | 4 random stats (5 from T5) and a random name | 0.3% | 0.6% | 0.3% | 0.6% |
+| Awakened | Purple | 1 trait and 2 affixes | 11.7% | 17.4% | 15.7% | 20.4% |
+| Legendary | Gold | 5 random stats (6 from T5) and a random name | 0.3% | 0.6% | 0.3% | 0.6% |
 
-The sizes are those of rings and belts, in the table further down. A Legendary weapon never gives Defense.
+The sizes are those of rings and belts, in the table further down. A Legendary weapon never gives Defense, and neither does an Awakened one.
+
+**Affixes:** the 2 affixes of an Awakened item are different stats. In 1 of 4 Awakened items, one of the two is a resistance instead, as large as one of a Legendary. A weapon that a Scroll of Enchantment gave its element has no affixes.
+
+**What fits comes more often.** Awakened and Legendary gear can roll any stat, but some have more weight. Everything not listed has a weight of 1:
+
+| Base | Likely stats (weight) |
+|---|---|
+| Dagger | Dexterity 6, Stealth 5, crit 5 |
+| Sword | Strength 5, crit 5, Dexterity 3, Vitality 2 |
+| Spear | Strength 5, crit 4, Dexterity 3, Vitality 2 |
+| Axe | Strength 6, crit 5, Vitality 2, health 2 |
+| Mace | Strength 6, crit 4, Vitality 3, health 3 |
+| Greatsword, Greataxe, Warhammer | Strength 8, crit 5, Vitality 3, health 3 |
+| Bows | Dexterity 7, crit 5, Stealth 3 |
+| Crossbows | Dexterity 6, crit 6, Vitality 2, health 2 |
+| Staff, Wand, Orb | Intelligence 8, mana 6, Vitality 2, health 2 |
+| Buckler | Defense 5, Dexterity 4, Vitality 3, health 3, crit 2 |
+| Kite Shield, Tower Shield | Defense 5, Vitality 5, health 5, Strength 4 |
+| Robe, Cowl, Sandals | Intelligence 7, mana 6, Vitality 2, health 2 |
+| Wraps | Dexterity 6, crit 5, Intelligence 3, Vitality 3, health 2 |
+| Jerkin, Hood, Boots | Dexterity 6, Stealth 5, crit 3, Vitality 2, health 2 |
+| Gloves | Dexterity 6, crit 6, Stealth 3 |
+| Chainmail, Plate, Helm, Greaves | Vitality 5, health 5, Strength 5, Defense 4 |
+| Gauntlets | Strength 6, crit 4, Vitality 3, health 3, Defense 3 |
 
 | Trait | Found on | Effect |
 |---|---|---|
@@ -1448,23 +1472,34 @@ Half of all Magic items in the Crypts carry frost resistance.
 
 ### Rings, amulets, capes and belts
 
-They are never plain and have no fixed names. Each one rolls a rank, and its tier follows the material table above.
+Each one is made of a gem or a hide, which gives a resistance. All four are equally common on every floor, and the tier, which follows the material table above, only decides the size.
+
+| Resistance | Rings and amulets | Capes and belts |
+|---|---|---|
+| Fire | Ruby | Salamander |
+| Frost | Sapphire | Winterwolf |
+| Lightning | Topaz | Thunderbird |
+| Venom | Emerald | Basilisk |
+
+Each one also rolls a rank, which adds to the material. Champions never carry a plain one.
 
 | Rank | Colour | What it gives | Dungeon | Crypts |
 |---|---|---|---|---|
-| Magic | Blue | 1 resistance and 1 stat | 60% | 56% |
-| Awakened | Purple | 1 trait and 1 stat | 39% | 42% |
-| Legendary | Gold | 4 random stats (5 from T5) and a random name | 1% | 2% |
+| Plain | White | – | 50% | 44% |
+| Magic | Blue | 1 resistance and 1 stat | 34% | 35% |
+| Awakened | Purple | 1 trait and 2 affixes, as above | 15% | 19% |
+| Legendary | Gold | 5 random stats (6 from T5) and a random name | 1% | 2% |
 
-| Slot | Share of all gear | Possible stats |
+| Slot | Share of all gear | Possible stats (weight) |
 |---|---|---|
-| Ring | 10% | Strength, Dexterity, Intelligence, Vitality, crit |
-| Cape | 6% | Dexterity, Intelligence, Stealth, Defense |
-| Belt | 5% | Strength, Vitality, health, Defense |
-| Amulet | 3% | Strength, Dexterity, Intelligence, Vitality, health, mana |
+| Ring | 10% | crit 4, Strength 3, Dexterity 3, Intelligence 3, Vitality 3 |
+| Cape | 6% | Stealth 4, Dexterity 3, Intelligence 3, Defense 2 |
+| Belt | 5% | Vitality 4, health 4, Strength 3, Defense 2 |
+| Amulet | 3% | Intelligence 4, mana 3, health 3, Strength 3, Dexterity 3, Vitality 3 |
 
 | Size | T1 | T2 | T3 | T4 | T5 | T6 |
 |---|---|---|---|---|---|---|
+| Material resistance | 4% | 6% | 8% | 10% | 12% | 15% |
 | Magic resistance | 8% | 12% | 16% | 20% | 24% | 30% |
 | Attribute | 1 | 1-2 | 2-3 | 3-4 | 4-5 | 5-6 |
 | Health | 3 | 5 | 8 | 11 | 14 | 18 |
@@ -1549,7 +1584,7 @@ For drain, the number is the percent of damage healed. For frost, it is the chan
 | Scroll of Fear | 1 | 4 | Every enemy you can see runs from you for 6 turns. Bosses and Unshaken Champions recover in half the time. |
 | Scroll of Poison | 1 | 5 | Poisons every enemy within 2 tiles for 6 turns: 2 damage a turn, +1 for every 4 floors. The undead resist it. |
 | Scroll of Acquirement | – | – | One in the Dungeon and one in the Crypts, on a random floor. Offers an Awakened weapon, an Awakened piece of armour or shield, and an Awakened trinket, and you keep one. Always recognised, never misread. |
-| Scroll of Transfer | 5 | 1 | Destroys an Awakened weapon, shield or piece of armour and moves its trait onto a plain one that could have had it. Worn items can be chosen too. Always recognised. |
+| Scroll of Transfer | 5 | 1 | Destroys an Awakened weapon, shield or piece of armour and moves its trait and affixes onto a plain one that could have had it. Worn items can be chosen too. Always recognised. |
 | Scroll of Noise | 1 | 7 | A deafening shriek. Every monster on the floor comes looking for you. |
 | Scroll of Fog | 1 | 7 | Thick fog fills the 3x3 area around you for 12 turns. Nothing sees in or out. |
 | Scroll of Identify | 1 | 12 | Choose an unknown scroll or potion in your bag and learn what it is. |

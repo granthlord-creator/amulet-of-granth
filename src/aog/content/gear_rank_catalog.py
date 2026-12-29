@@ -48,6 +48,7 @@ class GearRankCatalog:
     champion_magic: int
     legendary_stats: Mapping[str, tuple[str, ...]]
     traits: Mapping[str, GearTrait]
+    stat_weights: Mapping[str, Mapping[str, int]] = field(default_factory=dict)
 
     @staticmethod
     def side(item: ItemTemplate) -> str:
@@ -72,6 +73,11 @@ class GearRankCatalog:
             return frozenset({"shield"})
         heavy = {"heavy_armor"} if item.kind == "armor" and item.heavy else set()
         return frozenset({item.kind, *heavy})
+
+    def stats_of(self, item: ItemTemplate) -> dict[str, int]:
+        """Every random stat the item can have, with its weight; fitting ones weigh more."""
+        likes = self.stat_weights.get(item.base, {})
+        return {stat: likes.get(stat, 1) for stat in self.legendary_stats[self.side(item)]}
 
     def traits_of(self, item: ItemTemplate) -> tuple[GearTrait, ...]:
         groups = self.groups(item)

@@ -1,14 +1,26 @@
 {
   "kinds": [
-    {"kind": "ring", "name": "Ring", "style": "ring", "weight": 41, "stats": ["str", "dex", "int", "vit", "crit"]},
-    {"kind": "cape", "name": "Cape", "style": "cape", "weight": 23, "stats": ["dex", "int", "stealth", "defense"]},
-    {"kind": "belt", "name": "Belt", "style": "belt", "weight": 22, "stats": ["str", "vit", "health", "defense"]},
-    {"kind": "amulet", "name": "Amulet", "style": "amulet", "weight": 14, "stats": ["str", "dex", "int", "vit", "health", "mana"]}
+    {"kind": "ring", "name": "Ring", "style": "ring", "weight": 41, "stats": {"str": 3, "dex": 3, "int": 3, "vit": 3, "crit": 4}},
+    {"kind": "cape", "name": "Cape", "style": "cape", "weight": 23, "stats": {"stealth": 4, "dex": 3, "int": 3, "defense": 2}},
+    {"kind": "belt", "name": "Belt", "style": "belt", "weight": 22, "stats": {"vit": 4, "health": 4, "str": 3, "defense": 2}},
+    {"kind": "amulet", "name": "Amulet", "style": "amulet", "weight": 14, "stats": {"int": 4, "mana": 3, "health": 3, "str": 3, "dex": 3, "vit": 3}}
   ],
+  "materials": [
+    {"key": "ruby", "name": "Ruby", "kinds": ["ring", "amulet"], "element": "fire", "color": [214, 44, 70]},
+    {"key": "sapphire", "name": "Sapphire", "kinds": ["ring", "amulet"], "element": "frost", "color": [64, 112, 226]},
+    {"key": "topaz", "name": "Topaz", "kinds": ["ring", "amulet"], "element": "storm", "color": [246, 190, 60]},
+    {"key": "emerald", "name": "Emerald", "kinds": ["ring", "amulet"], "element": "venom", "color": [48, 176, 98]},
+    {"key": "salamander", "name": "Salamander", "kinds": ["cape", "belt"], "element": "fire", "color": [190, 78, 44]},
+    {"key": "winterwolf", "name": "Winterwolf", "kinds": ["cape", "belt"], "element": "frost", "color": [176, 200, 220]},
+    {"key": "thunderbird", "name": "Thunderbird", "kinds": ["cape", "belt"], "element": "storm", "color": [206, 178, 76]},
+    {"key": "basilisk", "name": "Basilisk", "kinds": ["cape", "belt"], "element": "venom", "color": [96, 138, 70]}
+  ],
+  "material_resistance": [4, 6, 8, 10, 12, 15],
   "rank_odds": {
-    "dungeon": {"magic": 60, "awakened": 39, "legendary": 1},
-    "crypts": {"magic": 56, "awakened": 42, "legendary": 2}
+    "dungeon": {"plain": 50, "magic": 34, "awakened": 15, "legendary": 1},
+    "crypts": {"plain": 44, "magic": 35, "awakened": 19, "legendary": 2}
   },
+  "champion_odds": {"magic": 80, "awakened": 19, "legendary": 1},
   "favoured": {"crypts": {"frost": 50}},
   "opposed_pct": 33,
   "attribute": [[1, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]],
@@ -20,10 +32,11 @@
     "defense": [1, 1, 2, 2, 3, 3]
   },
   "resistance": [8, 12, 16, 20, 24, 30],
+  "awakened": {"rolls": 2, "resistance_pct": 25},
   "legendary": {
     "attribute": [[1, 2], [2, 3], [2, 4], [3, 5], [4, 6], [5, 8]],
     "resistance": [[5, 8], [8, 12], [11, 16], [15, 20], [18, 24], [22, 30]],
-    "rolls": [4, 4, 4, 4, 5, 5],
+    "rolls": [5, 5, 5, 5, 6, 6],
     "resistance_share": 0.45, "flawed_pct": 33
   },
   "traits": [
