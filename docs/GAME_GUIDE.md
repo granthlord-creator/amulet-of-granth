@@ -1160,11 +1160,11 @@ The Crypts below have their own table at the end of this section.
 
 The last five never appear on floors 1 to 4.
 
-- **Monster count:** the number in the table, times 0.9 to 1.15 by floor size. Special monsters and guards of set-piece rooms count towards it. When a story room brings many monsters, the rest of the floor still gets at least half of its number.
+- **Monster count:** the number in the table, times 0.9 to 1.15 by floor size. Special monsters and guards of special rooms count towards it. When a special room brings many monsters, the rest of the floor still gets at least half of its number.
 - **Variety:** each monster already on the floor makes its kind less likely to be drawn again.
 - **Packs:** a dog pack is 3 dogs. A goblin patrol is a Shieldbearer and 2 archers. A shaman band is a Shaman, 2 goblins and a Shieldbearer. A goblin mob is 5 goblins, or 6 in a large one, which gets more likely below floor 8. An orc warband is a Drummer with 2 orcs, or 3 in a large one, which gets more likely below floor 7.
-- **Placement:** monsters start at least 10 steps from where you arrive, and members of a group at least 6. You never arrive within 10 steps of the door of a story room.
-- **On the ground:** 2 pieces of gear and 3 consumables per floor, plus a 60% chance for each treasure spot in set-piece rooms. Loose loot favours places far off the direct way to the stairs and avoids corridors.
+- **Placement:** monsters start at least 10 steps from where you arrive, and members of a group at least 6. You never arrive within 10 steps of the door of a special room.
+- **On the ground:** 2 pieces of gear and 3 consumables per floor, plus a 60% chance for each treasure spot in special rooms. Loose loot favours places far off the direct way to the stairs and avoids corridors.
 - **From monsters:** 6.5% chance of gear, otherwise 10.5% chance of a consumable.
 - **Spell tomes:** consumables are potions, scrolls and tomes. How many of them are tomes depends on the floor and on the spell's tier. Within a tier every spell is equally likely.
 
@@ -1181,7 +1181,7 @@ Tier 3 and two-school spells are meant for later branches. Until then they stay 
 
 **Level styles:** more than half of all floors are mosaics of several regions: caves, chambers, pillar halls, ruins, cells, rings and small maze courts. The rest use a classic layout with 2 to 4 patches of other terrain. Extra links are dug only where a wall hides a long way round: up to 12 straight ones that save more than 20 steps, and up to 2 bent ones that save more than 34. Most floors have a second way to the stairs.
 
-**Story rooms:** 39 hand-made rooms, 23 for the Dungeon and 16 for the Crypts, from a gap in the wall to a throne hall.
+**Special rooms:** 39 hand-made rooms, 23 for the Dungeon and 16 for the Crypts, from a gap in the wall to a throne hall.
 
 - Each has one door, so it is always a dead end. Its monsters and its loot are always the same in kind and place.
 - About a quarter of the floors have none. The rest have one, or sometimes two. None comes twice in a run, and the two largest are half as likely as the others. A second room must fit in half of the floor's monster number.
@@ -1202,7 +1202,7 @@ Tier 3 and two-school spells are meant for later branches. Until then they stay 
 | The Bone Crypt | Crypts 1-9 | Skeletons, Skeleton Archers, Bone Collectors, later Bone Knights |
 | The Royal Graves | Crypts 1-9 | Mourners, Grave Twins, Skeletons, Undead Wolves |
 
-A floor keeps its number of monsters. A theme changes who they are. Story rooms only appear there if their monsters fit.
+A floor keeps its number of monsters. A theme changes who they are. Special rooms only appear there if their monsters fit.
 
 **Themed areas:** 4 other floors of the Dungeon and 2 of the Crypts have one part that belongs to a theme. It is up to 15 x 11 tiles large, a row of kerb stones shows where it begins, and it is never close to where you arrive. A group of 3 to 5 lives there and counts towards the floor's number. Between them lies one extra piece of gear that is never plain.
 
@@ -1231,7 +1231,7 @@ Frost Wraiths and Crypt Guardians can arrive a floor early or late, like any ord
 - **Coffins:** walk into a closed one to push the lid off. It costs a turn and wakes nobody. Part of the floor's normal loot lies in coffins, so they add no extra treasure. Many are empty.
 - **A crooked lid** means a Ghoul sleeps inside. You can attack it there.
 - **Furniture** such as pews, tombs and statues blocks your way, but not your sight or your shots.
-- **Set-piece rooms:** the set table, the dug-up grave, the wolf tombs and the unfinished statue come at most once per floor. Look around in them.
+- **Special rooms:** the set table, the dug-up grave, the wolf tombs and the unfinished statue come at most once per floor. Look around in them.
 - **Queen Ossaria** waits on Crypts 10. Section 14 describes her fight.
 
 ## 16. Items

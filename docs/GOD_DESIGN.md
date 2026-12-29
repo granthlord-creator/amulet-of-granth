@@ -1,6 +1,6 @@
 # God design
 
-The fifth draft, written on 2026-12-29. Nothing here is built. The research behind it is in [GOD_RESEARCH.md](GOD_RESEARCH.md).
+The sixth draft, written on 2026-12-29. Nothing here is built. The research behind it is in [GOD_RESEARCH.md](GOD_RESEARCH.md).
 
 **Decided by Kemal**
 
@@ -11,6 +11,7 @@ The fifth draft, written on 2026-12-29. Nothing here is built. The research behi
 - Gods stand on their own. They have nothing to do with your class or race.
 - No minigame for each god, because nine of them are too hard to balance.
 - Every god has their own **equipment that only the devout can wear**.
+- No god punishes you for changing to better gear. This is a game about finding it.
 - DCSS is the inspiration, but not something to copy.
 
 Everything else is a *proposal*, and all numbers are first guesses.
@@ -72,30 +73,51 @@ Every god has the same shape: **two likes, one love, one dislike, one hate.**
 
 | God | Likes (+1 each time) | Loves (+3) | Dislikes (-2) | Hates (-10) |
 |---|---|---|---|---|
-| **Gorrum** | Reaching a new floor with a weapon you have carried for 3 floors or more. Giving him a Magic, Awakened or Legendary piece from your bag | Beating a Champion with such an old weapon | Swapping a worn weapon or armour piece for another | Destroying something you enchanted |
-| **Hush** | Killing someone who never noticed you. Leaving a floor while a sleeper you saw still sleeps | Leaving a floor where fewer than a third of the enemies noticed you | Making loud noises, such as bombs and Scrolls of Noise | Taking the stairs with an enemy after you |
+| **Gorrum** | Putting on a weapon or armour piece of a better material than you have worn in that place before. Giving him a Magic, Awakened or Legendary piece from your bag | Enchanting a weapon or armour | Leaving a floor while a Magic, Awakened or Legendary piece you saw still lies there | Using a Scroll of Transfer, because it destroys a good piece |
+| **Hush** | Killing someone who never noticed you. Leaving a floor while a sleeper you saw still sleeps | Leaving a floor where fewer than a third of the enemies noticed you | Making loud noises, such as bombs and Scrolls of Noise | **Fleeing** by the stairs |
 | **Veshka** | An enemy dying of poison or bleeding. Healing yourself with a potion or a rest | Taking the stairs down in full health | Killing someone who is running away | Killing with fire |
 | **Aldren** | Destroying an undead, at most 2 per floor. Winning a fight against two or more who saw you coming | Beating a Champion who saw you coming | Killing someone who is awake but never noticed you | Killing someone in their sleep |
-| **Ozmund** | Using an ability, spell, scroll or potion for the first time in this run. Winning a fight with three different ones | Learning a new spell or ability | Going down with a scroll you have never read | Destroying a scroll or a tome |
-| **Hroth** | A kill while at least two others are fighting you. Beating a Champion | Winning a fight against four or more | Killing someone who never noticed you | Taking the stairs with an enemy after you |
-| **Bram** | Finding the stairs down. Exploring a whole floor | Finding a story room or a themed area | Going down with less than half of the floor seen | Going down within 30 turns of arriving |
-| **Tamsin** | Rewinding. Going back to an earlier floor, once for each floor | Rewinding when you were below a quarter of your health | Reaching a new floor with full Sands, so that hers are lost | Destroying something you have worn |
-| **Pim** | Two things that change on every floor. He tells you when you arrive | Winning a fight with something you haven't used for 5 floors | One thing that changes on every floor | A floor on which you did nothing he liked |
+| **Ozmund** | Using an ability, spell, scroll or potion for the first time in this run. Winning a fight with three different ones | Learning a new spell or ability | Taking the stairs down while you carry an **unknown scroll** | Leaving a floor while a tome you saw still lies there |
+| **Hroth** | A kill while at least two others are fighting you. Beating a Champion | Winning a fight against four or more | Killing someone who never noticed you | **Fleeing** by the stairs |
+| **Ulla** | Winning a fight in which you fell below half of your health. Surviving a blow that takes more than a quarter of your health | Beating a Champion while you are below half of your health | Drinking a healing potion during a fight | Resting while you still have more than half of your health |
+| **Tamsin** | Rewinding. Going back to an earlier floor, once for each floor | Rewinding when you were below a quarter of your health | Spending a Sand on resting instead of rewinding | Taking the stairs while your Echo is still there, because you leave it behind |
+| **Pim** | Two of the likes in his list, new on every floor | Doing both of them on the same floor | One of the dislikes in his list, new on every floor | Leaving a floor on which you did neither of his likes |
 
-**Two words from the game:** a **story room** is one of the 39 hand-made rooms that are already in the game, such as a throne hall. A **themed area** is a part of a floor that belongs to somebody, with its own look and monsters.
+**What the words mean**
+
+- **An enemy is after you** when it has noticed you and hasn't lost track of you.
+- **Fleeing** means one thing only: you take the stairs, up or down, while you can see an enemy that is after you. Running around on the floor, blinking away or hiding first is not fleeing. Sleeping and frightened enemies don't count.
+- **An unknown scroll** is one that the game hasn't identified for you yet. Ozmund looks once, when you take the stairs down. No turns are counted, and you may save as many known scrolls as you like.
+- **Leaving a floor** counts the first time you take its stairs down.
+- **A better material** is one step up in the material table, such as from iron to steel. Each step counts once for each place, so changing back and forth earns nothing.
+
+### Pim's list
+
+On every new floor Pim picks two likes and one dislike and tells you when you arrive. They stay in the character sheet. He never picks two that contradict each other, and the floor keeps its picks when you come back.
+
+| He may like | He may dislike |
+|---|---|
+| Killing someone with an ability, spell, bomb or scroll | Drinking a potion |
+| Killing two enemies within 3 turns | Reading a scroll |
+| Winning a fight without any ability or spell | Using the same ability twice in one fight |
+| Winning a fight without losing health | Waiting a turn |
+| Winning a fight within 5 turns | Resting |
+| Killing an enemy that stands next to a wall | Killing someone who never noticed you |
+| Drinking a potion or reading a scroll | |
+| Waiting a turn right beside an enemy | |
 
 ### Gorrum, the Patient Anvil
 
 A craftsman who has never finished anything. *"Hm. No. Give it here."*
 
-- **Passive, Well Used:** your weapon deals 3% more for each floor you have carried it, up to 15%.
+- **Passive, Fresh Off the Anvil:** a weapon or armour piece that you put on for the first time is 20% stronger on this floor and the next.
 - **Active, Set the Anvil:** an anvil drops on a free tile for 8 turns. It blocks the way and all shots, and an enemy between you and the anvil takes 50% more from your hits.
 - **Active, Temper:** for 8 turns, every blow you take gives you 3 Defense.
 - **Last gift, Finished:** once, one thing you wear rises one material and gets a name.
 - **Relics, pick one:**
   - **Second Pair of Hands** (gloves): enchanting a piece of armour improves a second worn piece too.
   - **Sooty Belt** (belt): the Defense from Temper stays until the fight is over.
-  - **Measuring Ring** (ring): Well Used goes up to 25%, and helps your spells too.
+  - **Measuring Ring** (ring): Fresh Off the Anvil lasts three floors longer.
 - **Scolding:** your weapon sulks. 15% less damage for 20 turns.
 - **Wrath:** he takes something you wear and "looks at it" for a whole floor.
 
@@ -174,20 +196,20 @@ A showman who can't bear an empty room. *"ONLY FOUR? WAIT THERE. I'LL FETCH MORE
 - **Scolding:** the crowd boos, and half the floor hears it.
 - **Wrath:** he sends a guest. A Champion comes looking for you.
 
-### Bram, the Lost Traveller
+### Ulla, Who Counts Scars
 
-He knows every road except the one home. *"I know a shortcut! It takes a little longer."*
+An old soldier who is proud of every wound, yours too. She has never understood that they hurt. *"Oh, that's a lovely one. Who gave you that?"*
 
-- **Passive, Light Boots:** you are 10% faster while no enemy sees you.
-- **Active, Wrong Turn:** an enemy up to 5 tiles away takes a wrong turn and ends up elsewhere on the floor, confused. Not bosses.
-- **Active, Shortcut:** step to any staircase you have seen on this floor. Not in boss fights.
-- **Last gift, Somewhere Else:** on every third new floor you arrive in a small place that isn't on any map, with treasure and one way out.
+- **Passive, Thick Skin:** each time a blow takes more than a fifth of your health, you take 10% less damage for the rest of that fight, up to 30%.
+- **Active, Walk It Off:** ends poison, bleeding, burning, slows and stuns, and gives back half of what the last blow took.
+- **Active, Tell the Story:** you show your scars. Everyone within 3 tiles is afraid of you for 3 turns. It only works while you are below half of your health, and bosses ignore it.
+- **Last gift, One More Scar:** once per floor, a blow that would kill you leaves you at 1 health. Not in boss fights.
 - **Relics, pick one:**
-  - **Boots That Know Better** (boots): your first five steps on a new floor take no time.
-  - **Upside-Down Map** (cape): story rooms and themed areas are on your map when you arrive.
-  - **Spare Compass** (amulet): Shortcut also takes you to any story room you have seen.
-- **Scolding:** your map forgets everything you can't see.
-- **Wrath:** the next stairs drop you in the middle of nowhere, far from any way out.
+  - **Dented Medal** (amulet): the first time you fall below half of your health in a fight, your longest waiting ability is ready again.
+  - **Old Bandages** (gloves): poison, bleeding and burning can't take you below a quarter of your health.
+  - **Marching Boots** (boots): you are 15% faster while you are below half of your health.
+- **Scolding:** "Let it heal by itself." All healing is halved for 20 turns.
+- **Wrath:** all your old wounds open at once. You lose half of the health you have, but you can't die from it.
 
 ### Tamsin, Keeper of Yesterdays
 
@@ -206,12 +228,12 @@ She keeps what others throw away, and can't let go. *"You dropped this, love. It
 
 ### Pim, the Bored
 
-He has seen everything twice. *"Do something. No, not that. I've seen that. Today I like doors, and I can't stand potions."*
+He has seen everything twice. *"Do something. No, not that. I've seen that. Today I like walls, and I can't stand potions."*
 
 - **Passive, Hats:** one monster per floor wears a hat. It drops something better than usual. It also drops the hat.
 - **Active, Do Something:** one of six strange effects. The button always shows which one is next.
 - **Active, Swap:** pick two creatures, and you can be one of them. They trade places, health or ailments. The button shows which is next.
-- **Last gift, Paying Attention:** you pick his like of the floor from three.
+- **Last gift, Paying Attention:** you pick his two likes of the floor from four.
 - **Relics, pick one:**
   - **A Very Small Hat** (amulet): has a different trait on every floor. It hangs on a string.
   - **Odd Socks** (boots): in each fight you are either 15% faster or hit 15% harder. You are told which.
@@ -225,8 +247,9 @@ He has seen everything twice. *"Do something. No, not that. I've seen that. Toda
 |---|---|
 | **Hush and Hroth** | She put out the lights in the middle of his best show |
 | **Aldren and Hush** | He can't stand what happens in the dark |
-| **Bram and Tamsin** | He never turns around, she never lets go |
-| **Gorrum and Ozmund** | One thing for ever, or something new every day |
+| **Tamsin and Pim** | She keeps everything that ever happened, he has seen it all twice |
+| **Gorrum and Ozmund** | Ozmund keeps bringing him plans without an ending |
+| **Veshka and Ulla** | "Sit down and eat." "It's only a scratch." |
 | **Veshka and Aldren** | "A candle, dear? Near my *trees*?" |
 | **Pim and everybody** | He sits on their pedestals |
 
@@ -246,7 +269,7 @@ One thing everyone knows and nobody says: **Tamsin knows how Ozmund's sentence e
 | Aldren | A stone hand holding a candle that still burns |
 | Ozmund | A tablet that breaks off in the middle of a word |
 | Hroth | A huge open mouth, everything else is gone |
-| Bram | Only two boots, pointing in different directions |
+| Ulla | An old soldier covered in carved tally marks. One mark is fresh |
 | Tamsin | A woman holding half an hourglass, the sand frozen in the air |
 | Pim | Undamaged. He is leaning on somebody else's pedestal |
 
@@ -268,7 +291,6 @@ These are not the project's tests, and no god was in the game. A small throwaway
 | Enemies killed | 12 to 13 | 28 to 31 |
 | Kills while two or more others fight you | 1 to 2 | 8 to 9 |
 | Champions beaten | 0.5 to 0.7 | 1 |
-| Floors with a story room | 71% | 70% |
 
 **What it was good for:** the Crypts have more than twice as many enemies, so without a limit most gods would pay far too much there. That is why all likes together stop at +4 per floor.
 
@@ -276,9 +298,8 @@ These are not the project's tests, and no god was in the game. A small throwaway
 |---|---|---|
 | Hroth | 2.9 to 3.6 | 6.8 to 6.9 |
 | Aldren | 4.1 to 5.1 | 6.9 |
-| Bram | 4.3 to 4.4 | 4.1 |
 
-The other six gods are still guesses, because this program doesn't sneak, rewind or use potions.
+The other seven gods are still guesses, because this program doesn't sneak, rewind, use potions or change its gear.
 
 ## 7. What needs care
 
@@ -291,7 +312,7 @@ The other six gods are still guesses, because this program doesn't sneak, rewind
 
 1. The shared system with **Hroth and Hush**, relics included. They are rivals, so what one likes tests what the other dislikes.
 2. **Gorrum, Aldren and Veshka.**
-3. **Ozmund, Bram and Pim.**
+3. **Ozmund, Ulla and Pim.**
 4. **Tamsin**, because of time.
 
 ## 8. Questions for Kemal
@@ -300,6 +321,7 @@ The other six gods are still guesses, because this program doesn't sneak, rewind
 2. **Losing the relic** below 60 Favour: it slips off, as drafted? Or does it stay on without its power?
 3. **Rewinding a mistake:** if you rewind something your god hates, is it forgotten, as drafted? Or does the god remember?
 4. **Paladins:** should they still get something extra from their god, as you decided earlier? *Suggestion:* they start at 20 Favour instead of 10, and nothing else.
-5. **Which gods or relics** still feel flat?
+5. **Ulla** instead of Bram?
+6. **Which gods or relics** still feel flat?
 
-**Put aside:** the minigames of the second draft and the Quarrel, a scene in which your answer changes an ability. They are in the history of this file.
+**Put aside:** Bram, the Lost Traveller, who was replaced by Ulla. The minigames of the second draft and the Quarrel, a scene in which your answer changes an ability. All of them are in the history of this file.

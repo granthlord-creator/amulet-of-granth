@@ -129,7 +129,7 @@ All code lives in the `aog` package under `src/`; `main.py` only reads the comma
 
 | Folder | What it does |
 |---|---|
-| `src/aog/data/` | Classes, floors, biomes, vaults, monsters, items and progression as JSON. Add content here. Story rooms are in `scenes.json` and everyday props in `furnishings.json`. |
+| `src/aog/data/` | Classes, floors, biomes, vaults, monsters, items and progression as JSON. Add content here. Special rooms are in `scenes.json` and everyday props in `furnishings.json`. |
 | `src/aog/content/` | Frozen templates for that data and the `ContentRegistry` that holds them. |
 | `src/aog/factories/` | Loading content, and building worlds, players, monsters, loot and floors from it. |
 | `src/aog/world/` | The map, tile types and the level generator with its 8 layout strategies, mixed regions, vaults, obstacles and stairs. |
