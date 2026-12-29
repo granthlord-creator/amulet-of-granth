@@ -25,6 +25,7 @@ NO_KEY = "-"
 SHIFT_MARK = "\u21e7"
 SHORT: dict[int, str] = {
     pygame.K_SPACE: "Space",
+    pygame.K_PERIOD: "Dot",
     pygame.K_RETURN: "Enter",
     pygame.K_KP_ENTER: "Enter",
     pygame.K_TAB: "Tab",

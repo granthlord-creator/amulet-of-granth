@@ -14,6 +14,10 @@ Every rule, formula and number in the game, taken from the current code and data
 - Death is permanent, unless you start the run as Merciful (see Difficulty).
 - Every window has an X in its top right corner. Clicking it does the same as Esc.
 
+### Practice
+
+New game offers a practice floor the first time, and it stays in the title menu. You play a ready-made level 4 Warrior in seven small rooms. A bubble points at the next thing to do and goes away once you have done it. If you fall, the room starts again with full health and Sands. Leaving a room early skips what is left in it. Practice is never saved and gives your real heroes nothing.
+
 ### Name
 
 You can name your hero while creating them, with up to 14 letters. Click the box at the top left or press Tab until it lights up. The name is optional and changes nothing in the game.

@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    TitleState: The title screen with Continue, New Game, Debug Arena and Quit.
+    TitleState: The title screen with Continue, New Game, Practice, Debug Arena and Quit.
 
 Purpose:
     This module greets the player and lets them start or resume a run.
@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     TitleState checks for a save with a CheckSaveJob on a worker so the screen never stalls.
-    Options live in the shared MenuList, so keys and mouse work as in the pause menu.
+    New Game also offers the practice floor once, and the settings remember the answer.
     Choices move the GameStateMachine through the StateFactoryProtocol.
 """
 
@@ -31,15 +31,17 @@ from aog.states.state_factory_protocol import StateFactoryProtocol
 from aog.states.turning_hourglass import TurningHourglass
 from aog.ui.menu_list import MenuList
 from aog.ui.new_game_warning import NewGameWarning
+from aog.ui.practice_offer import LEARN, PracticeOffer
 from aog.ui.settings.settings_screen import SettingsScreen
 from aog.ui.theme.constants import MUTED
 
 GAME_NAME = "The Amulet of Granth"
 SUBTITLE = "Rewind fate. Foresee doom. Die for real."
 CENTER_X = SCREEN_WIDTH // 2
+MENU_TOP, FULL_MENU_TOP = 440, 418
 CONTINUE, NEW_GAME, DEBUG_ARENA = "Continue", "New game", "Debug arena"
-CRYPTS, SETTINGS, QUIT = "Explore the Crypts", "Settings", "Quit"
-MENU = (NEW_GAME, CRYPTS, SETTINGS, DEBUG_ARENA, QUIT)
+PRACTICE, CRYPTS, SETTINGS, QUIT = "Practice", "Explore the Crypts", "Settings", "Quit"
+MENU = (NEW_GAME, PRACTICE, CRYPTS, SETTINGS, DEBUG_ARENA, QUIT)
 
 
 class TitleState(BaseGameState):
@@ -57,6 +59,7 @@ class TitleState(BaseGameState):
         )
         self.settings_open = False
         self.warning = NewGameWarning(services.theme, services.sounds)
+        self.offer = PracticeOffer(services.theme, services.sounds)
         self._hourglass = TurningHourglass(services.theme)
         self._clock = 0.0
 
@@ -69,7 +72,12 @@ class TitleState(BaseGameState):
             return
         if self.warning.is_open and event.type != pygame.QUIT:
             if self.warning.handle_event(event):
-                self._machine.change(self._states.character_select(None))
+                self._new_hero()
+            return
+        if self.offer.is_open and event.type != pygame.QUIT:
+            answer = self.offer.handle_event(event)
+            if answer is not None:
+                self._answer_offer(answer == LEARN)
             return
         escape = event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE
         if event.type == pygame.QUIT or escape:
@@ -86,7 +94,9 @@ class TitleState(BaseGameState):
             if self._saved is not None:
                 self.warning.ask(self._saved)
             else:
-                self._machine.change(self._states.character_select(None))
+                self._new_hero()
+        elif option == PRACTICE:
+            self._machine.change(self._states.practice(first_run=False))
         elif option == CRYPTS:
             self._machine.change(self._states.crypt_heroes())
         elif option == SETTINGS:
@@ -95,6 +105,23 @@ class TitleState(BaseGameState):
             self._machine.change(self._states.debug_arena())
         else:
             self._machine.quit()
+
+    def _new_hero(self) -> None:
+        """Make a hero, but offer the practice floor to somebody who was never asked."""
+        if self._services.settings.settings.practice_offered:
+            self._machine.change(self._states.character_select(None))
+        else:
+            self.offer.ask()
+
+    def _answer_offer(self, learn: bool) -> None:
+        store = self._services.settings
+        store.settings.practice_offered = True
+        store.changed()
+        store.save()
+        states = self._states
+        self._machine.change(
+            states.practice(first_run=True) if learn else states.character_select(None)
+        )
 
     def update(self, dt: float) -> None:
         self._clock += dt
@@ -110,7 +137,10 @@ class TitleState(BaseGameState):
         bob = round(math.sin(clock * 1.5) * 2) * 2
         theme.headings.draw(screen, GAME_NAME, CENTER_X, 50 + bob, 96)
         theme.text.draw(screen, SUBTITLE, (CENTER_X, 150), MUTED, 26, center=True)
-        self.menu.draw(screen, CENTER_X, 440, clock)
+        # With a saved run there is one row more, and Quit must stay on the screen.
+        top = MENU_TOP if len(self.menu.options) <= len(MENU) else FULL_MENU_TOP
+        self.menu.draw(screen, CENTER_X, top, clock)
         self.warning.draw(screen, self._services.assets.content, clock)
+        self.offer.draw(screen, clock)
         if self.settings_open:
             self.settings.draw(screen)

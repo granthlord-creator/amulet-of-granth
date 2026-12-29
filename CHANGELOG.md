@@ -2,6 +2,13 @@
 
 ## After version 0.31
 
+### Practice
+
+- **New players can practise first.** Seven small rooms teach moving, gear, fighting, Rewind, Foresee, dodging, abilities, sneaking, exploring and the stairs.
+- **You learn by doing.** A small bubble points at the thing to use and goes away once you have done it.
+- **Falling is no problem.** The room starts again, and nothing is saved.
+- New game offers it once, and **Practice** stays in the title menu.
+
 ### Themed floors
 
 - **About one floor in five now belongs to somebody.** Goblin market, slime vats, spider nest, old halls and orc war camp in the Dungeon. Plague crypt, bone crypt and royal graves in the Crypts. Each has its own walls, ground, furniture and monsters.

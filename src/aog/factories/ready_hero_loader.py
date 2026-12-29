@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 from aog.content.ready_hero import ReadyHero
 from aog.factories.content_loader import DEFAULT_DATA_DIR
@@ -30,19 +31,20 @@ class ReadyHeroLoader:
 
     def load(self) -> tuple[ReadyHero, ...]:
         records = json.loads((self._data_dir / FILE_NAME).read_text(encoding="utf-8"))
-        return tuple(
-            ReadyHero(
-                key=r["key"],
-                title=r["title"],
-                quality=r["quality"],
-                desc=r["desc"],
-                class_key=r["class"],
-                race_key=r["race"],
-                level_ups=dict(r["level_ups"]),
-                gear=dict(r["gear"]),
-                spare=dict(r.get("spare", {})),
-                spells=tuple(r["spells"]),
-                bag=tuple(r["bag"]),
-            )
-            for r in records
+        return tuple(self.read(record) for record in records)
+
+    @staticmethod
+    def read(record: dict[str, Any]) -> ReadyHero:
+        return ReadyHero(
+            key=record["key"],
+            title=record["title"],
+            quality=record["quality"],
+            desc=record["desc"],
+            class_key=record["class"],
+            race_key=record["race"],
+            level_ups=dict(record["level_ups"]),
+            gear=dict(record["gear"]),
+            spare=dict(record.get("spare", {})),
+            spells=tuple(record["spells"]),
+            bag=tuple(record["bag"]),
         )

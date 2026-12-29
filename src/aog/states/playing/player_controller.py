@@ -82,6 +82,14 @@ class PlayerController:
         """Forget held keys, because their release goes to another screen."""
         self.peek_held = self.rewind_held = self.labels_held = False
 
+    def leave_screens(self) -> None:
+        """Close everything that is open over the map and stop aiming."""
+        self.release_keys()
+        self.inventory_open = self.spellbook_open = self.map_open = False
+        self.brew_options, self.blink_for = (), None
+        self.aim.cancel()
+        self.stop_looking()
+
     def act(self, command: BaseCommand) -> bool:
         return self.session.act(command)
 

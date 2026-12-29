@@ -109,6 +109,7 @@ class PlayingView:
         self._boss_bar = BossBarPanel(theme)
         self._notices = NoticeStack(theme)
         self._prompt = ContextPrompt(theme)
+        self.prompts = True
         self._end = EndScreenOverlay(theme, assets.atlas)
         self._help = HelpOverlay(theme)
         self._inventory = InventoryView(
@@ -286,7 +287,8 @@ class PlayingView:
         self._hud.draw(screen, hud)
         self._log.draw(screen, hud.world)
         self._hotbar.draw(screen, hud, mouse, bodies)
-        self._prompt.draw(screen, hud, self._hotbar.top)
+        if self.prompts:
+            self._prompt.draw(screen, hud, self._hotbar.top)
         self._boss_bar.draw(screen, hud)
         self._notices.draw(screen, hud)
         if controller.brew_options:

@@ -28,6 +28,9 @@ MAX_VOLUME = 10
 VOLUMES = ("music", "effects", "buttons")
 TRAVELS = ("explore_speed", "walk_speed")
 SWITCHES = ("screen_shake", "large_text", "spells_first")
+# What the player has already seen, which "Back to defaults" must not forget.
+MEMORIES = ("practice_offered",)
+PLAIN = (*VOLUMES, *SWITCHES, *MEMORIES)
 
 
 @dataclass(slots=True)
@@ -42,11 +45,12 @@ class GameSettings:
     screen_shake: bool = True
     large_text: bool = False
     spells_first: bool = False
+    practice_offered: bool = False
     pickup: set[PickupGroup] = field(default_factory=set)
     keys: KeyBindings = field(default_factory=KeyBindings)
 
     def to_record(self) -> dict[str, Any]:
-        record: dict[str, Any] = {name: getattr(self, name) for name in (*VOLUMES, *SWITCHES)}
+        record: dict[str, Any] = {name: getattr(self, name) for name in PLAIN}
         record["animation"] = self.animation.value
         for name in TRAVELS:
             record[name] = getattr(self, name).value
@@ -64,7 +68,7 @@ class GameSettings:
             value = record.get(name)
             if type(value) is int:
                 setattr(settings, name, max(0, min(MAX_VOLUME, value)))
-        for name in SWITCHES:
+        for name in (*SWITCHES, *MEMORIES):
             if isinstance(record.get(name), bool):
                 setattr(settings, name, record[name])
         speeds = {speed.value: speed for speed in AnimationSpeed}
