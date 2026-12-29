@@ -359,10 +359,19 @@ class PlayingState(BaseGameState):
     def autosave(self) -> None:
         self._saver.autosave()
 
-    def finish(self, outcome: PlayOutcome) -> None:
+    def suspend(self) -> None:
+        """Store what closing the window would store, but keep playing."""
+        if self._leaving is None:
+            self._store(PlayOutcome.QUIT)
+
+    def _store(self, outcome: PlayOutcome) -> TaskHandle[bool]:
+        """Save a living run and delete one that is over."""
         over = outcome in (PlayOutcome.FINISHED, PlayOutcome.RESTART)
         keep = not over and self.session.world.player.alive
-        job = self._saver.save() if keep else self._saver.delete()
+        return self._saver.save() if keep else self._saver.delete()
+
+    def finish(self, outcome: PlayOutcome) -> None:
+        job = self._store(outcome)
         if outcome is PlayOutcome.QUIT:
             self._machine.quit()
         else:

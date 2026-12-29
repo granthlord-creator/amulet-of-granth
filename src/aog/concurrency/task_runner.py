@@ -8,7 +8,7 @@ Purpose:
     Keeping one pool makes shutdown simple and stops threads from leaking.
 
 Description:
-    TaskRunner wraps a ThreadPoolExecutor because numpy, tcod and file I/O release the GIL.
+    TaskRunner wraps a ThreadPoolExecutor, or an injected Executor where threads do not exist.
     The submit method gives each job a fresh CancellationToken and returns a TaskHandle.
     The shutdown method waits for pending work, so a save in flight is finished before exit.
 """
@@ -16,7 +16,7 @@ Description:
 from __future__ import annotations
 
 import logging
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Executor, ThreadPoolExecutor
 from typing import TypeVar
 
 from aog.concurrency.base_job import BaseJob
@@ -29,10 +29,10 @@ T = TypeVar("T")
 
 
 class TaskRunner:
-    """Runs BaseJob objects on a small thread pool."""
+    """Runs BaseJob objects on a small thread pool, or on the executor it is given."""
 
-    def __init__(self, max_workers: int = 2) -> None:
-        self._executor = ThreadPoolExecutor(
+    def __init__(self, max_workers: int = 2, executor: Executor | None = None) -> None:
+        self._executor = executor or ThreadPoolExecutor(
             max_workers=max_workers, thread_name_prefix="aog-worker"
         )
 

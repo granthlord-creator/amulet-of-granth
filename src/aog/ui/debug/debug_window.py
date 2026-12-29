@@ -15,6 +15,8 @@ Description:
 
 from __future__ import annotations
 
+import sys
+
 import pygame
 
 WINDOW_TITLE = "Granth Debug Arena"
@@ -27,6 +29,8 @@ class DebugWindow:
 
     @classmethod
     def open(cls) -> DebugWindow:
+        if sys.platform == "emscripten":
+            raise pygame.error("a web page has room for one window only")
         return cls()
 
     def surface(self) -> pygame.Surface:

@@ -1,0 +1,53 @@
+# Builds the web version of the game and puts it on GitHub Pages, where anyone can play it:
+# https://granthlord-creator.github.io/amulet-of-granth/
+# It runs on every push to `main`. The second branch is where the web version was made; remove
+# it once that work is in `main`.
+name: Publish web version
+
+on:
+  push:
+    branches: [main, claude/pensive-mendel-l3i8io]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt -r web/requirements.txt pytest
+      - run: python -m pytest -q
+        env:
+          SDL_VIDEODRIVER: dummy
+      # Keeps the downloads and the rendered music, so later runs are quicker.
+      - uses: actions/cache@v4
+        with:
+          path: build/web-cache
+          key: web-${{ hashFiles('web/runtime_fetcher.py', 'src/aog/audio/**/*.py') }}
+          restore-keys: web-
+      - run: python web/build.py
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

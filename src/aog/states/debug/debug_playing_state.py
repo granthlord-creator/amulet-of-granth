@@ -93,6 +93,9 @@ class DebugPlayingState(PlayingState):
     def autosave(self) -> None:
         """Debug runs are never saved, and arriving somewhere is no reason to say so."""
 
+    def suspend(self) -> None:
+        """Debug runs leave the real save alone."""
+
     def finish(self, outcome: PlayOutcome) -> None:
         self.close_window()
         if outcome is not PlayOutcome.RESTART:

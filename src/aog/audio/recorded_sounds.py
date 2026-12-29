@@ -1,6 +1,6 @@
 """
 Classes or Structs:
-    RecordedSounds: Loads the recorded sound effects, one cue at a time.
+    RecordedSounds: Hands out the recorded sound effects, one cue at a time.
 
 Purpose:
     This module brings real recordings into a game that otherwise makes its own sounds.
@@ -10,15 +10,13 @@ Purpose:
 Description:
     RecordedSounds is an Iterator over the sound files in the data folder.
     A file is named after its cue and its take, such as hit_blade_2.ogg.
-    It is used only on the main thread, which owns the mixer.
+    It only gives out paths, and the effects player in use loads them.
 """
 
 from __future__ import annotations
 
 from collections import deque
 from pathlib import Path
-
-import pygame
 
 from aog.audio.sound_cue import SoundCue
 
@@ -37,9 +35,9 @@ class RecordedSounds:
         """Every cue that has at least one recording."""
         return frozenset(cue for cue, files in self._files.items() if files)
 
-    def load_next(self) -> tuple[SoundCue, list[pygame.mixer.Sound]] | None:
-        """The next cue with all its takes, or None when everything is loaded."""
+    def next_files(self) -> tuple[SoundCue, tuple[Path, ...]] | None:
+        """The next cue with the files of all its takes, or None when there are no more."""
         if not self._waiting:
             return None
         cue = self._waiting.popleft()
-        return cue, [pygame.mixer.Sound(path) for path in self._files[cue]]
+        return cue, self._files[cue]
