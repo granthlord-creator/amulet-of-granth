@@ -19,6 +19,8 @@ from __future__ import annotations
 from aog.commands.base_command import BaseCommand, Record
 from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
+from aog.systems.faith.constants import LOUD_NOISE, NOISE_SCROLL
+from aog.systems.faith.silence_rules import SilenceRules
 from aog.systems.game_rules import GameRules
 
 
@@ -30,6 +32,18 @@ class UseItemCommand(BaseCommand):
 
     def to_record(self) -> Record:
         return ["use", self.bag_index, *self.target]
+
+    def deed(self, world: World, rules: GameRules) -> str:
+        """A Scroll of Noise is only held against someone who knew what it was."""
+        inventory = world.player.inventory
+        if inventory is None or not inventory.is_valid(self.bag_index):
+            return ""
+        key = inventory.cells[self.bag_index]
+        if key is None or rules.ranged.stacks.split(key)[0] != NOISE_SCROLL:
+            return ""
+        known = world.identification.knows(NOISE_SCROLL)
+        muted = SilenceRules.muted(world, world.player.position.point)
+        return LOUD_NOISE if known and not muted else ""
 
     def _apply(self, world: World, rules: GameRules, events: list[BaseEvent]) -> int | None:
         cost = rules.stats.move_time(world.player)

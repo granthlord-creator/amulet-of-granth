@@ -59,6 +59,17 @@ def test_elements_and_fussy_schools_move_too(kit):
     for source, plain, made in (
         ("iron_sword~fire", "steel_mace+1", "steel_mace+1~fire"),
         ("oak_staff@awakened2.fussy.frost:25", "yew_wand", "yew_wand@awakened3.fussy.frost:25"),
+        (
+            "iron_sword@awakened2.str:2.crit:3~fire",
+            "steel_mace",
+            "steel_mace@awakened3.str:2.crit:3~fire",
+        ),
+        ("iron_sword~fire", "steel_mace", "steel_mace~fire"),
+        (
+            "iron_helm@awakened2.watchful.vit:2.frost:9",
+            "steel_helm",
+            "steel_helm@awakened3.watchful.vit:2.frost:9",
+        ),
         ("iron_helm@awakened2.watchful", "steel_helm", "steel_helm@awakened3.watchful"),
     ):
         world = field(kit, "scroll_transfer", source, plain)

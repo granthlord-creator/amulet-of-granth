@@ -80,6 +80,7 @@ from aog.systems.elements.element_wall import ElementWall
 from aog.systems.equip_preview import EquipPreview
 from aog.systems.equipment_system import EquipmentSystem
 from aog.systems.experience_system import ExperienceSystem
+from aog.systems.faith.faith_system import FaithSystem
 from aog.systems.floor_system import FloorSystem
 from aog.systems.fov_system import FovSystem
 from aog.systems.habits.habit_strike import HabitStrike
@@ -166,6 +167,7 @@ class GameRules:
     talents: TalentSystem
     habits: HabitStrike
     reach: WeaponReach
+    faith: FaithSystem
 
     @classmethod
     def build(cls, content: ContentRegistry) -> GameRules:
@@ -180,7 +182,10 @@ class GameRules:
         experience = ExperienceSystem(content, perks)
         endings, bones = ChampionEndings(zones), BoneRules(zones)
         twins = TwinRules(zones)
-        death = DeathSystem(content, experience, loot, modifiers, endings, bones, twins)
+        faith = FaithSystem(content)
+        death = DeathSystem(
+            content, experience, loot, modifiers, endings, bones, twins, faith
+        )
         combat = CombatSystem(content, stats, death, ChampionHits(zones))
         afflictions = AfflictionSystem(death, stats)
         mana = ManaSystem(stats)
@@ -332,4 +337,5 @@ class GameRules:
             talents=TalentSystem(content),
             habits=habits,
             reach=WeaponReach(habits),
+            faith=faith,
         )

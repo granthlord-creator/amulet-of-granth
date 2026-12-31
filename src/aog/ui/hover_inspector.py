@@ -80,7 +80,9 @@ class HoverInspector:
             self._tooltip.draw(screen, [(f"Body of a {body.name}", WHITE), BODY_HINT], anchor)
         else:
             lurker = monster is not None and world.lurking(monster)
-            label = STAIR_LABELS.get(world.game_map.tile_at(tx, ty))
+            god = rules.content.gods.get(world.altars.get((tx, ty), ""))
+            label = f"Altar of {god.name}, {god.title}" if god is not None else None
+            label = label or STAIR_LABELS.get(world.game_map.tile_at(tx, ty))
             label = label or self._prop_label(world, (tx, ty), lurker)
             if label:
                 self._tooltip.draw(screen, [(label, WHITE)], anchor)

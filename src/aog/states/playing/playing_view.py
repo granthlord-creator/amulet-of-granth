@@ -42,6 +42,7 @@ from aog.ui.character_summary_panel import CharacterSummaryPanel
 from aog.ui.constants import HUD_PLATES, MINIMAP_PLATE
 from aog.ui.context_prompt import ContextPrompt
 from aog.ui.end_screen_overlay import EndScreenOverlay
+from aog.ui.faith.altar_view import AltarView
 from aog.ui.help_overlay import HelpOverlay
 from aog.ui.hotbar import Hotbar
 from aog.ui.hover_inspector import HoverInspector
@@ -90,6 +91,7 @@ class PlayingView:
             EffectsRenderer(services.fonts, theme.reading),
             assets.rules.stats,
             assets.atlas,
+            theme.powers.icon,
         )
         self._peek_ghosts = PeekRenderer(assets.atlas, theme.text)
         self._overlay = ScreenOverlayRenderer(services.cosmetic_rng)
@@ -109,8 +111,10 @@ class PlayingView:
         self._boss_bar = BossBarPanel(theme)
         self._notices = NoticeStack(theme)
         self._prompt = ContextPrompt(theme)
+        self.prompts = True
         self._end = EndScreenOverlay(theme, assets.atlas)
         self._help = HelpOverlay(theme)
+        self._altar = AltarView(theme)
         self._inventory = InventoryView(
             theme, assets.atlas, assets.icons, tooltip, assets.describer
         )
@@ -149,6 +153,9 @@ class PlayingView:
             rewinding=session.impact.rewind_fx > 0,
             clock=clock,
             new_items=new_items,
+            dreams=timeline.dreams,
+            max_dreams=timeline.max_dreams,
+            nudge_rewind=self.prompts and session.nudges_rewind,
         )
 
     @staticmethod
@@ -214,6 +221,7 @@ class PlayingView:
             controller.inventory_open
             or controller.spellbook_open
             or controller.map_open
+            or controller.altar_open
             or controller.paused
             or controller.show_help
             or world.choice_waiting
@@ -286,7 +294,8 @@ class PlayingView:
         self._hud.draw(screen, hud)
         self._log.draw(screen, hud.world)
         self._hotbar.draw(screen, hud, mouse, bodies)
-        self._prompt.draw(screen, hud, self._hotbar.top)
+        if self.prompts:
+            self._prompt.draw(screen, hud, self._hotbar.top)
         self._boss_bar.draw(screen, hud)
         self._notices.draw(screen, hud)
         if controller.brew_options:
@@ -297,6 +306,8 @@ class PlayingView:
             self._inventory.draw(screen, hud, inventory, mouse)
         if controller.spellbook_open:
             self._spellbook.draw(screen, hud, mouse)
+        if controller.altar_open:
+            self._altar.draw(screen, hud)
         if hud.world.choice_waiting:
             waiting = next(overlay for overlay in self._choices if overlay.count(hud))
             waiting.draw(screen, hud)

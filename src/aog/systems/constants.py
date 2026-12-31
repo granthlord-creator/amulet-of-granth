@@ -37,7 +37,7 @@ PATROL_PATIENCE = 3
 TURNS_PER_LINE = 3
 REGEN_EVERY = 20
 REGEN_LIMIT_PCT = 50
-REST_SAND = 1
+REST_DREAMS = 1
 MIN_REGEN_EVERY = 4
 MONSTER_DROP_CHANCE = 0.065
 BASE_MANA = 6
@@ -90,6 +90,7 @@ BUFFS: dict[str, BuffSpec] = {
     "arcane": BuffSpec("Full of magic", 20),
     "hidden": BuffSpec("Hidden", 6),
     "brace": BuffSpec("Braced", 5),
+    "duel": BuffSpec("In a duel", 5),
     "ambush": BuffSpec("Ready to ambush", 3),
     "poisoned_blade": BuffSpec("Poison-bladed", 1),
     "rampage": BuffSpec("Rampaging", 10),

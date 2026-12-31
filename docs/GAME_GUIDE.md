@@ -14,6 +14,10 @@ Every rule, formula and number in the game, taken from the current code and data
 - Death is permanent, unless you start the run as Merciful (see Difficulty).
 - Every window has an X in its top right corner. Clicking it does the same as Esc.
 
+### Practice
+
+New game offers a practice floor the first time, and it stays in the title menu. You play a ready-made level 4 Warrior in seven small rooms. A bubble points at the next thing to do and goes away once you have done it. If you fall, the room starts again with full health and Sands. Leaving a room early skips what is left in it. Practice is never saved and gives your real heroes nothing.
+
 ### Name
 
 You can name your hero while creating them, with up to 14 letters. Click the box at the top left or press Tab until it lights up. The name is optional and changes nothing in the game.
@@ -26,8 +30,8 @@ You choose this next to your race and class. It is saved with the run and can't 
 
 | Difficulty | When you die |
 |---|---|
-| **Final death** (default) | The run is over, even if you still hold Sands. |
-| **Merciful** | You may spend all the Sands you hold (at least 1) to go back 3 turns for each. |
+| **Final death** (default) | The run is over, even if you still hold Time Sands. |
+| **Merciful** | You may spend all the Time Sands you hold (at least 1) to go back 3 turns for each. |
 
 Dying in a boss fight is final on both.
 
@@ -48,13 +52,13 @@ Auto-explore and automatic pickup ignore items you dropped yourself, until you p
 | X | Look around: move the cursor, Tab jumps, Enter walks there |
 | O | Explore automatically |
 | . or numpad 5 | Wait one turn |
-| T | Rest: spend 1 Sand for full health and mana |
+| T | Rest: spend 1 Dream Sand for full health and mana |
 | G or , | Pick up |
 | Shift+Enter | On the death or victory screen: same hero, new dungeon |
 | Enter | Take the stairs, or walk to the stairs down once you have seen them |
 | 1 2 3 | Class abilities |
 | 4 to 0 | Spells and shooting |
-| R | Rewind: 1 Sand for up to 3 turns, one per press |
+| R | Rewind: 1 Time Sand for up to 3 turns, one per press |
 | Tab (hold) | Foresee the future |
 | I | Character and bag |
 | Shift+Q, Shift+R | Drink a potion, read a scroll or tome |
@@ -76,7 +80,7 @@ A small blue diamond on the bag button means that you carry something new. The s
 
 The **Sort** button in the bag groups gear, potions, scrolls and tomes, and takes no time. **Shift-click** an item to drop it, with its whole stack, or drag it onto **Drop**. Point at an item in the bag and press **Delete**, or drag it onto **Destroy**, to get rid of it for good. Special and enchanted gear asks for a second click first. All of this is free, except for dropping something you wear. Point at gear on the floor to compare it with what you wear. Rest the mouse on a description to have words like Bleed or Backstab explained.
 
-The settings also hold three volumes, the animation speed, the pace of auto-explore and of click-to-walk (Slow, Normal, Fast or Instant), the lighting, screen shake and large text. Lighting can be Full, Steady (no flicker or flashes) or Off (the plain picture, which is also the fastest). During a run they offer **auto-pickup** for potions, scrolls, tomes, ammunition and gear. Picking up still costs its normal turn, so it waits while an enemy is in view, and it skips things you dropped yourself.
+The settings also hold three volumes, the animation speed, the pace of auto-explore and of click-to-walk (Slow, Normal, Fast or Instant), the lighting, screen shake, large text and the rewind reminder. Lighting can be Full, Steady (no flicker or flashes) or Off (the plain picture, which is also the fastest). During a run they offer **auto-pickup** for potions, scrolls, tomes, ammunition and gear. Picking up still costs its normal turn, so it waits while an enemy is in view, and it skips things you dropped yourself.
 
 ## 3. Turns and speed
 
@@ -113,7 +117,7 @@ regen      = 1 health every 20 / (1 + regeneration) turns    (fastest: every 4)
 
 Natural healing only works **up to half of your max health**, and stops while you are poisoned, bleeding, burning or raging. Regeneration gear and perks make it faster, but don't raise that limit. Potions, lifesteal and spells can heal you fully.
 
-**Resting** takes one turn and 1 Sand, and recovers all your health and mana. You can't rest with an enemy in view, or while you are poisoned, bleeding or burning.
+**Resting** takes one turn and 1 Dream Sand, and recovers all your health and mana. You can't rest with an enemy in view, or while you are poisoned, bleeding or burning.
 
 ## 5. Dealing damage
 
@@ -444,7 +448,7 @@ At levels 5, 10, 15 and 20 every class also picks one of two talents, and at lev
 | Keen Edge | +6% crit chance | Anyone |
 | Iron Skin | +6 defense | Anyone |
 | Evasion | +6% dodge | Anyone |
-| Pocket Hourglass | +1 Sand of Time | Anyone |
+| Pocket Hourglass | +1 Time Sand | Anyone |
 | Regenerator | Heal over time twice as fast, up to half health | Anyone |
 | Thick Blood | Poison and bleeding are 40% weaker | Anyone |
 | Vampiric Touch | Steal 2% of melee damage as health | Anyone |
@@ -968,7 +972,7 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don
 | **Toller** | Bone Priest | If it sees a body within 8 tiles, it raises its bell for one action and then rings. Every body it can see stands up. It can ring again after 5 turns. With nobody to wake, it breathes out **waves of cold** when you are 2 to 7 tiles away: a spiral turns outward from where it stood, one tile a turn and up to 6 tiles far, for 12 turns. The marked tiles are hit next turn, for 150% of its attack as frost damage and 3 turns of slowness. Stand between the arms, or step through them towards the priest. The waves end when it dies, and it can cast again after 18 turns |
 | **Feeder** | Ghoul | At 60% health or less it goes to a body within 5 tiles and eats it, which heals 40% of its full health and destroys the body |
 | **Netter** | Orc Netter | While an awake friend of another kind is within 7 tiles, it keeps its distance like a Shooter and throws nets. Alone, it comes at you |
-| **Weaver** | Cave Spider | Every 8 turns, from 2 to 7 tiles away, it spins a web of up to 3 tiles in the narrowest place between you. Then it attacks |
+| **Weaver** | Cave Spider | Every 8 turns, from 2 to 7 tiles away, it spins a web of up to 3 tiles in the narrowest place between you. Then it attacks. It runs fast, but a bite takes 30% longer than a step |
 | **Mourner** | Mourner | The undead within 5 tiles deal 25% more damage with everything they do. It runs when you are within 3 tiles, but it is slower than you |
 | **Collector** | Bone Collector | Goes to a body within 6 tiles and eats it, even when healthy. Next to you it only eats what lies within its reach, and that costs it its attack. Each one gives 25% more health and 2 attack for good, up to 3 times |
 | **Twin** | Grave Twin | When one falls, the other calls it back after 3 turns with half its health, every time |
@@ -1014,7 +1018,7 @@ A Champion is a normal monster with a blue glow, **one modifier and one power**.
 
 - **How many:** none on floor 1, a 50% chance on floor 2, then one per floor. It replaces a normal monster. If the floor has a pack, there is a 50% chance that the Champion belongs to it.
 - **Strength:** x1.3 health before its modifier.
-- **Reward:** x3 experience, and always one piece of better gear. Weapons are Awakened, armour and shields are Magic (65%) or Awakened (35%), and any of them is Legendary as rarely as usual. It can also be a ring, amulet, cape or belt.
+- **Reward:** x3 experience, and always one piece of better gear. Weapons are Awakened, armour and shields are Magic (65%) or Awakened (35%), and any of them is Legendary as rarely as usual. It can also be a ring, amulet, cape or belt: Magic (80%), Awakened (19%) or Legendary (1%).
 - **Never Champions:** The Hunter and the Deathadder.
 
 | Modifier | Effect | From floor |
@@ -1035,12 +1039,12 @@ A Champion is a normal monster with a blue glow, **one modifier and one power**.
 | **Frenzied** | +15% speed for each turn it sees you, up to +75%. Resets when it hurts you | 3 |
 | **Shielding** | Friends within 3 tiles take half damage from direct hits. It does not protect itself | 3 |
 | **Bonded** | Takes half of each direct hit. Friends within 6 tiles share the rest | 3 |
-| **Sandthief** | Each hit that hurts you takes 1 Sand, up to 5. You get them back when it dies, or when you leave the floor without it | 5 |
+| **Sandthief** | Each hit that hurts you takes 1 Time Sand, up to 5. You get them back when it dies, or when you leave the floor without it | 5 |
 | **Echoing** | Each blow strikes the same tile again about a turn later, hit or miss. You can't dodge the second strike, only step away. Killing it ends the echo | 8 |
 | **Timeworn** | Its first death is taken back. It returns to where it was three turns ago, with the health it had then, but at most half. Only the second kill gives rewards | 8 |
 
 - **Limits:** Shielding and Bonded need a pack. Precise, Vampiric, Frenzied and Echoing only go to melee fighters. Trolls are never Hardy, Vampiric or Timeworn, and Bone Knights are never Timeworn. Swift never comes with Frenzied, or Hardy with Vampiric or Timeworn.
-- **Sands and rewinding:** rewinding past a theft undoes it, for the usual price. If the last Sand is stolen you can't rewind until you get it back.
+- **Sands and rewinding:** rewinding past a theft undoes it, for the usual price. If the last Time Sand is stolen you can't rewind until you get it back.
 - **Weakened** wears off on its own.
 
 ### Old Grumhold, the Troll King
@@ -1059,7 +1063,7 @@ He waits on floor 15, in one big hall with six burning braziers.
 
 - **Braziers:** walk into one to kick it over. The coals spill in a half circle on the far side and stay for 4 turns. Each brazier works once.
 - **Coals** burn everyone in them for 3 more turns: Grumhold for 4 a turn, you for 3, less with fire resistance. They also stop his healing for 12 turns.
-- **Boss rules:** once he has noticed you, you can rewind with one Sand per fight, but not foresee or rest. You can't rewind to before the fight, and you can't take it back afterwards. If you leave the floor he heals fully and the braziers burn again.
+- **Boss rules:** once he has noticed you, you can rewind with one Time Sand per fight, but not foresee or rest. You can't rewind to before the fight, and you can't take it back afterwards. If you leave the floor he heals fully and the braziers burn again.
 - Stuns, freezes, slows and fear last half as long on him.
 - The stairs behind him stay sealed until he is dead. They lead to the Crypts.
 - His perk is not in the game yet.
@@ -1160,11 +1164,11 @@ The Crypts below have their own table at the end of this section.
 
 The last five never appear on floors 1 to 4.
 
-- **Monster count:** the number in the table, times 0.9 to 1.15 by floor size. Special monsters and guards of set-piece rooms count towards it. When a story room brings many monsters, the rest of the floor still gets at least half of its number.
+- **Monster count:** the number in the table, times 0.9 to 1.15 by floor size. Special monsters and guards of special rooms count towards it. When a special room brings many monsters, the rest of the floor still gets at least half of its number.
 - **Variety:** each monster already on the floor makes its kind less likely to be drawn again.
 - **Packs:** a dog pack is 3 dogs. A goblin patrol is a Shieldbearer and 2 archers. A shaman band is a Shaman, 2 goblins and a Shieldbearer. A goblin mob is 5 goblins, or 6 in a large one, which gets more likely below floor 8. An orc warband is a Drummer with 2 orcs, or 3 in a large one, which gets more likely below floor 7.
-- **Placement:** monsters start at least 10 steps from where you arrive, and members of a group at least 6. You never arrive within 10 steps of the door of a story room.
-- **On the ground:** 2 pieces of gear and 3 consumables per floor, plus a 60% chance for each treasure spot in set-piece rooms. Loose loot favours places far off the direct way to the stairs and avoids corridors.
+- **Placement:** monsters start at least 10 steps from where you arrive, and members of a group at least 6. You never arrive within 10 steps of the door of a special room.
+- **On the ground:** 2 pieces of gear and 3 consumables per floor, plus a 60% chance for each treasure spot in special rooms. Loose loot favours places far off the direct way to the stairs and avoids corridors.
 - **From monsters:** 6.5% chance of gear, otherwise 10.5% chance of a consumable.
 - **Spell tomes:** consumables are potions, scrolls and tomes. How many of them are tomes depends on the floor and on the spell's tier. Within a tier every spell is equally likely.
 
@@ -1181,7 +1185,7 @@ Tier 3 and two-school spells are meant for later branches. Until then they stay 
 
 **Level styles:** more than half of all floors are mosaics of several regions: caves, chambers, pillar halls, ruins, cells, rings and small maze courts. The rest use a classic layout with 2 to 4 patches of other terrain. Extra links are dug only where a wall hides a long way round: up to 12 straight ones that save more than 20 steps, and up to 2 bent ones that save more than 34. Most floors have a second way to the stairs.
 
-**Story rooms:** 39 hand-made rooms, 23 for the Dungeon and 16 for the Crypts, from a gap in the wall to a throne hall.
+**Special rooms:** 39 hand-made rooms, 23 for the Dungeon and 16 for the Crypts, from a gap in the wall to a throne hall.
 
 - Each has one door, so it is always a dead end. Its monsters and its loot are always the same in kind and place.
 - About a quarter of the floors have none. The rest have one, or sometimes two. None comes twice in a run, and the two largest are half as likely as the others. A second room must fit in half of the floor's monster number.
@@ -1202,7 +1206,7 @@ Tier 3 and two-school spells are meant for later branches. Until then they stay 
 | The Bone Crypt | Crypts 1-9 | Skeletons, Skeleton Archers, Bone Collectors, later Bone Knights |
 | The Royal Graves | Crypts 1-9 | Mourners, Grave Twins, Skeletons, Undead Wolves |
 
-A floor keeps its number of monsters. A theme changes who they are. Story rooms only appear there if their monsters fit.
+A floor keeps its number of monsters. A theme changes who they are. Special rooms only appear there if their monsters fit.
 
 **Themed areas:** 4 other floors of the Dungeon and 2 of the Crypts have one part that belongs to a theme. It is up to 15 x 11 tiles large, a row of kerb stones shows where it begins, and it is never close to where you arrive. A group of 3 to 5 lives there and counts towards the floor's number. Between them lies one extra piece of gear that is never plain.
 
@@ -1213,6 +1217,31 @@ A floor keeps its number of monsters. A theme changes who they are. Story rooms 
 **Music:** it grows darker in four stages as you near a biome's last floor. In the Dungeon the stages are floors 1-5, 6-10, 11-14 and 15. The Crypts have three slow organ pieces: floors 1-3, 4-9 and 10.
 
 **Light:** torches, stairs and spells light the halls, and every floor is a little darker than the one above it. Light is only decoration. It does not change what you see, your Stealth or what monsters notice.
+
+### Gods and altars
+
+Two gods can be joined, each at its own altar. You never pick a god when you create a hero.
+
+- **Where:** each altar stands on a random floor from Dungeon 4 to Dungeon 14, on a random tile. It shows on the minimap, and auto-explore stops when you first see one.
+- **Joining:** stand on the altar and press Enter. The window shows everything about the god. Following it takes a turn and gives you 10 Favour. Changing gods later loses all Favour with the old one.
+- **Favour** goes from 0 to 100. If you fall below the mark of a gift, you lose it until you are back.
+- **Limits per floor:** likes count 4 times together, the love once and the dislike twice. The hate always counts.
+- Raised and summoned monsters never count.
+
+| | Hroth, the Loud | Sister Hush |
+|---|---|---|
+| **+1** | Killing while at least two others fight you. Beating a Champion | Killing someone who never noticed you. Leaving a floor while a sleeper you saw still sleeps |
+| **+3** | Winning a fight against four or more | Leaving a floor where fewer than a third noticed you |
+| **-2** | Killing someone who never noticed you | Taking the stairs while an enemy is after you |
+| **-10** | Taking the stairs while an enemy is after you | Loud noises: bombs and Scrolls of Noise |
+| **10 Favour** | **Showman:** 3% more damage for each enemy fighting you, up to 15% | **Discretion:** +5 Stealth, and busy monsters don't notice when somebody dies near them |
+| **25 Favour** | **Duel:** for 5 turns only one enemy fights you. The others watch, and you can't hit them. Bosses never stand aside. Recharges in 20 turns | **Silence:** for 5 turns nothing in a 5x5 area can cast, call or make a noise, including you. Bosses still cast. Recharges in 20 turns |
+
+- **After you** means awake, in sight, aware of you and not afraid.
+- **A fight is over** after 3 turns without an enemy after you, or when you take the stairs with nobody after you.
+- **Leaving a floor** counts the first time you take its stairs down.
+- **A Scroll of Noise** you hadn't identified yet is forgiven. So is a bomb that lands in Silence.
+- Arrows, nets and chains still work in Silence, because they make no sound.
 
 ### The Crypts
 
@@ -1231,7 +1260,7 @@ Frost Wraiths and Crypt Guardians can arrive a floor early or late, like any ord
 - **Coffins:** walk into a closed one to push the lid off. It costs a turn and wakes nobody. Part of the floor's normal loot lies in coffins, so they add no extra treasure. Many are empty.
 - **A crooked lid** means a Ghoul sleeps inside. You can attack it there.
 - **Furniture** such as pews, tombs and statues blocks your way, but not your sight or your shots.
-- **Set-piece rooms:** the set table, the dug-up grave, the wolf tombs and the unfinished statue come at most once per floor. Look around in them.
+- **Special rooms:** the set table, the dug-up grave, the wolf tombs and the unfinished statue come at most once per floor. Look around in them.
 - **Queen Ossaria** waits on Crypts 10. Section 14 describes her fight.
 
 ## 16. Items
@@ -1325,7 +1354,7 @@ Every weapon does something of its own, even a Rusty one. Enchanted to +3 it doe
 - Habits work with normal attacks and shots only. Abilities keep their own rules, and your Echo has no habits.
 - With two weapons, only the stronger one uses its habit. Traits work on both.
 - If a trait changes the same habit, the better number counts. They never add up.
-- The free sword hit comes once per turn at most, and the Greatsword stops one enemy per turn. It does nothing when you are the one who steps closer.
+- The free sword hit comes once per turn at most, and the Greatsword stops one enemy per turn. It does nothing when you are the one who steps closer, or when an enemy follows you after you stepped away from it.
 - Trolls, Ogres and bosses can't be pushed. They are slowed instead.
 - With a Spear, walking straight at an enemy two tiles away strikes instead of stepping. The weapon key (F) and Space do the same.
 - A Rogue's backstab with a dagger deals x3.5 instead of x3.
@@ -1371,10 +1400,34 @@ A ranked piece keeps everything its plain version has. Starting gear is always p
 |---|---|---|---|---|---|---|
 | Plain | White | – | 88% | 82% | 70% | 62% |
 | Magic | Blue | 1 resistance | – | – | 14% | 17% |
-| Awakened | Purple | 1 trait | 11.7% | 17.4% | 15.7% | 20.4% |
-| Legendary | Gold | 4 random stats (5 from T5) and a random name | 0.3% | 0.6% | 0.3% | 0.6% |
+| Awakened | Purple | 1 trait and 2 affixes | 11.7% | 17.4% | 15.7% | 20.4% |
+| Legendary | Gold | 5 random stats (6 from T5) and a random name | 0.3% | 0.6% | 0.3% | 0.6% |
 
-The sizes are those of rings and belts, in the table further down. A Legendary weapon never gives Defense.
+The sizes are those of rings and belts, in the table further down. A Legendary weapon never gives Defense, and neither does an Awakened one.
+
+**Affixes:** the 2 affixes of an Awakened item are different stats. In 1 of 4 Awakened items, one of the two is a resistance instead, as large as one of a Legendary. A weapon that a Scroll of Enchantment gave its element has no affixes.
+
+**What fits comes more often.** Awakened and Legendary gear can roll any stat, but some have more weight. Everything not listed has a weight of 1:
+
+| Base | Likely stats (weight) |
+|---|---|
+| Dagger | Dexterity 6, Stealth 5, crit 5 |
+| Sword | Strength 5, crit 5, Dexterity 3, Vitality 2 |
+| Spear | Strength 5, crit 4, Dexterity 3, Vitality 2 |
+| Axe | Strength 6, crit 5, Vitality 2, health 2 |
+| Mace | Strength 6, crit 4, Vitality 3, health 3 |
+| Greatsword, Greataxe, Warhammer | Strength 8, crit 5, Vitality 3, health 3 |
+| Bows | Dexterity 7, crit 5, Stealth 3 |
+| Crossbows | Dexterity 6, crit 6, Vitality 2, health 2 |
+| Staff, Wand, Orb | Intelligence 8, mana 6, Vitality 2, health 2 |
+| Buckler | Defense 5, Dexterity 4, Vitality 3, health 3, crit 2 |
+| Kite Shield, Tower Shield | Defense 5, Vitality 5, health 5, Strength 4 |
+| Robe, Cowl, Sandals | Intelligence 7, mana 6, Vitality 2, health 2 |
+| Wraps | Dexterity 6, crit 5, Intelligence 3, Vitality 3, health 2 |
+| Jerkin, Hood, Boots | Dexterity 6, Stealth 5, crit 3, Vitality 2, health 2 |
+| Gloves | Dexterity 6, crit 6, Stealth 3 |
+| Chainmail, Plate, Helm, Greaves | Vitality 5, health 5, Strength 5, Defense 4 |
+| Gauntlets | Strength 6, crit 4, Vitality 3, health 3, Defense 3 |
 
 | Trait | Found on | Effect |
 |---|---|---|
@@ -1448,23 +1501,34 @@ Half of all Magic items in the Crypts carry frost resistance.
 
 ### Rings, amulets, capes and belts
 
-They are never plain and have no fixed names. Each one rolls a rank, and its tier follows the material table above.
+Each one is made of a gem or a hide, which gives a resistance. All four are equally common on every floor, and the tier, which follows the material table above, only decides the size.
+
+| Resistance | Rings and amulets | Capes and belts |
+|---|---|---|
+| Fire | Ruby | Salamander |
+| Frost | Sapphire | Winterwolf |
+| Lightning | Topaz | Thunderbird |
+| Venom | Emerald | Basilisk |
+
+Each one also rolls a rank, which adds to the material. Champions never carry a plain one.
 
 | Rank | Colour | What it gives | Dungeon | Crypts |
 |---|---|---|---|---|
-| Magic | Blue | 1 resistance and 1 stat | 60% | 56% |
-| Awakened | Purple | 1 trait and 1 stat | 39% | 42% |
-| Legendary | Gold | 4 random stats (5 from T5) and a random name | 1% | 2% |
+| Plain | White | – | 50% | 44% |
+| Magic | Blue | 1 resistance and 1 stat | 34% | 35% |
+| Awakened | Purple | 1 trait and 2 affixes, as above | 15% | 19% |
+| Legendary | Gold | 5 random stats (6 from T5) and a random name | 1% | 2% |
 
-| Slot | Share of all gear | Possible stats |
+| Slot | Share of all gear | Possible stats (weight) |
 |---|---|---|
-| Ring | 10% | Strength, Dexterity, Intelligence, Vitality, crit |
-| Cape | 6% | Dexterity, Intelligence, Stealth, Defense |
-| Belt | 5% | Strength, Vitality, health, Defense |
-| Amulet | 3% | Strength, Dexterity, Intelligence, Vitality, health, mana |
+| Ring | 10% | crit 4, Strength 3, Dexterity 3, Intelligence 3, Vitality 3 |
+| Cape | 6% | Stealth 4, Dexterity 3, Intelligence 3, Defense 2 |
+| Belt | 5% | Vitality 4, health 4, Strength 3, Defense 2 |
+| Amulet | 3% | Intelligence 4, mana 3, health 3, Strength 3, Dexterity 3, Vitality 3 |
 
 | Size | T1 | T2 | T3 | T4 | T5 | T6 |
 |---|---|---|---|---|---|---|
+| Material resistance | 4% | 6% | 8% | 10% | 12% | 15% |
 | Magic resistance | 8% | 12% | 16% | 20% | 24% | 30% |
 | Attribute | 1 | 1-2 | 2-3 | 3-4 | 4-5 | 5-6 |
 | Health | 3 | 5 | 8 | 11 | 14 | 18 |
@@ -1549,7 +1613,7 @@ For drain, the number is the percent of damage healed. For frost, it is the chan
 | Scroll of Fear | 1 | 4 | Every enemy you can see runs from you for 6 turns. Bosses and Unshaken Champions recover in half the time. |
 | Scroll of Poison | 1 | 5 | Poisons every enemy within 2 tiles for 6 turns: 2 damage a turn, +1 for every 4 floors. The undead resist it. |
 | Scroll of Acquirement | – | – | One in the Dungeon and one in the Crypts, on a random floor. Offers an Awakened weapon, an Awakened piece of armour or shield, and an Awakened trinket, and you keep one. Always recognised, never misread. |
-| Scroll of Transfer | 5 | 1 | Destroys an Awakened weapon, shield or piece of armour and moves its trait onto a plain one that could have had it. Worn items can be chosen too. Always recognised. |
+| Scroll of Transfer | 5 | 1 | Destroys an Awakened weapon, shield or piece of armour and moves its trait and affixes onto a plain one that could have had it. Worn items can be chosen too. Always recognised. |
 | Scroll of Noise | 1 | 7 | A deafening shriek. Every monster on the floor comes looking for you. |
 | Scroll of Fog | 1 | 7 | Thick fog fills the 3x3 area around you for 12 turns. Nothing sees in or out. |
 | Scroll of Identify | 1 | 12 | Choose an unknown scroll or potion in your bag and learn what it is. |
@@ -1679,10 +1743,11 @@ Power is the base number before your spell percentage. `x3t` means each turn for
 
 ## 18. Time magic
 
-- You start with 3 Sands of Time. One Sand takes back up to 3 turns, one per press. Your next action ends the rewind, and turns you didn't use are lost.
-- Resting also costs one Sand. If you rewind past a rest, that Sand comes back.
-- Each new floor gives 2 Sands, up to your maximum, and only once.
-- A boss fight allows one Sand of rewinding. You can't go back to before the fight, or into it once it is over.
+- **Time Sands** pay for rewinding. You start with 3. One takes back up to 3 turns, one per press. Your next action ends the rewind, and turns you didn't use are lost.
+- **Dream Sands** pay for resting. You start with 1 and can hold 2. If you rewind past a rest, its Dream Sand comes back.
+- Each new floor gives 2 Time Sands and 1 Dream Sand, up to your maximum, and only once.
+- After a turn in which enemies took a quarter of your full health or more, the game reminds you that you can rewind. The settings can switch this off.
+- A boss fight allows one Time Sand of rewinding. You can't go back to before the fight, or into it once it is over.
 - Foresee is free and shows 3 turns ahead, assuming you wait.
 - The game remembers the last 100 turns for rewinding.
 - Rewinding also restores the dice, so repeating the same action gives the same result, unless your Echo changes the fight.

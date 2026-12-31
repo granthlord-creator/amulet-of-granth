@@ -8,7 +8,7 @@ Purpose:
     Two items with the same roll are therefore simply equal.
 
 Description:
-    A key reads kind, an at sign, rank and tier, then parts joined by dots.
+    A key reads kind, such as ruby_ring, an at sign, rank and tier, then parts joined by dots.
     A part with a colon is a number such as str:2, and the only other part is a trait or a name.
     The text never contains the plus, tilde or star that ItemKey uses for its own suffixes.
 """
@@ -18,7 +18,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 MARK = "@"
-MAGIC, AWAKENED, LEGENDARY = "magic", "awakened", "legendary"
+PLAIN, MAGIC, AWAKENED, LEGENDARY = "plain", "magic", "awakened", "legendary"
 
 
 @dataclass(frozen=True, slots=True)

@@ -2976,6 +2976,58 @@
    ".R.RRR...R.",
    "....R......",
    "rrrrrrrrrrr"
+  ],
+  "duel": [
+   "W.........W",
+   "wW.......Ww",
+   ".wW.....Ww.",
+   "..wW...Ww..",
+   "...wW.Ww...",
+   "....wWw....",
+   "...Ww.wW...",
+   "y.Ww...wW.y",
+   ".yw.....wy.",
+   ".by.....yb.",
+   "b..y...y..b"
+  ],
+  "silence": [
+   "....ccc....",
+   "..cc...cc..",
+   ".c..CCC..c.",
+   ".c.C...C.c.",
+   "c..C.W.C..c",
+   "c..CWWWC..c",
+   "c..C.W.C..c",
+   ".c.C.W.C.c.",
+   ".c..CWC..c.",
+   "..cc.W.cc..",
+   "....ccc...."
+  ],
+  "altar_hroth": [
+   "..OOOOOOO..",
+   ".OYYYYYYYO.",
+   "OYW.W.W.WYO",
+   "OY.......YO",
+   "O.........O",
+   "O...rrr...O",
+   "O..rRRRr..O",
+   "OY.rRRRr.YO",
+   "OYW.W.W.WYO",
+   ".OYYYYYYYO.",
+   "..OOOOOOO.."
+  ],
+  "altar_hush": [
+   "....www....",
+   "...wwwww...",
+   "..wwWWWww..",
+   "..wWfffWw..",
+   ".wwfkfkfww.",
+   ".wwfffffww.",
+   ".wwffFffww.",
+   ".wwwfFfwww.",
+   ".wwwwFwwww.",
+   "wwwwfFfwwww",
+   "wwwwffFwwww"
   ]
  }
 }

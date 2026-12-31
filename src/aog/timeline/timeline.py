@@ -1,12 +1,12 @@
 """
 Classes or Structs:
-    Timeline: The run's command history, Sands of Time and rewind logic.
+    Timeline: The run's command history, Time Sands, Dream Sands and rewind logic.
 
 Purpose:
     This module owns the live world and every command executed on it.
-    A Sand of Time buys a few turns of rewinding or one rest, and is kept outside the world so a
-    rewind never refunds itself.
-    Each floor gives new Sands only once, and a boss fight allows a single Sand of rewinding.
+    A Time Sand buys a few turns of rewinding and a Dream Sand buys one rest, and both are kept
+    outside the world so a rewind never refunds itself.
+    Each floor gives new Sands only once, and a boss fight allows a single Time Sand.
 
 Description:
     Timeline attaches a WorldMemento to every timed command and keeps only the newest hundred,
@@ -38,6 +38,9 @@ from aog.timeline.world_memento import WorldMemento
 MAX_SNAPSHOTS = 100
 TURNS_PER_SAND = 3
 SANDS_PER_FLOOR = 2
+FIRST_DREAMS = 1
+MAX_DREAMS = 2
+DREAMS_PER_FLOOR = 1
 PEEK_TURNS = 3
 REWIND_TAG = "rewind"
 
@@ -60,6 +63,7 @@ class Timeline:
         self.boss_sand_spent = False
         self.paid_floors = {world.floor}
         self.owned_sand = self.max_sand
+        self.dreams = FIRST_DREAMS
 
     @classmethod
     def resume(
@@ -85,7 +89,7 @@ class Timeline:
 
     @property
     def sand(self) -> int:
-        """Sands left to spend; those held by a living Sandthief on this floor are out of reach."""
+        """Time Sands left to spend; those held by a living Sandthief on this floor are out of reach."""
         return max(0, self.owned_sand - self._held_sand())
 
     @sand.setter
@@ -108,6 +112,10 @@ class Timeline:
     def max_sand(self) -> int:
         return self._rules.stats.derive(self.world.player).max_sand
 
+    @property
+    def max_dreams(self) -> int:
+        return MAX_DREAMS
+
     def _reach_floor(self) -> None:
         """Give the Sands of a new floor; rewinding the stairs never earns them again."""
         if self.world.floor in self.paid_floors:
@@ -115,6 +123,10 @@ class Timeline:
         self.paid_floors.add(self.world.floor)
         gain = SANDS_PER_FLOOR - self._mods().get(mk.SAND_REFILL_PENALTY)
         self.owned_sand = min(self.owned_sand + max(0, gain), self.max_sand)
+        self._gain_dreams(DREAMS_PER_FLOOR)
+
+    def _gain_dreams(self, count: int) -> None:
+        self.dreams = min(self.dreams + count, self.max_dreams)
 
     @property
     def peek_turns(self) -> int:
@@ -148,7 +160,7 @@ class Timeline:
 
     def step(self, command: BaseCommand, replaying: bool = False) -> list[BaseEvent] | None:
         """Run a command; a replayed save skips the price, because it stores the Sands itself."""
-        if not replaying and command.sand_cost > self.sand:
+        if not replaying and command.dream_cost > self.dreams:
             return None
         if not command.takes_time:
             events = command.execute(self.world, self._rules)
@@ -180,7 +192,8 @@ class Timeline:
             self._in_boss_fight, self.boss_sand_spent = fighting, False
         if any(isinstance(e, FloorChangedEvent) and e.first_visit for e in events):
             self._reach_floor()
-        self.owned_sand = min(self.owned_sand - command.sand_cost, self.max_sand)
+        self.owned_sand = min(self.owned_sand, self.max_sand)
+        self.dreams = max(0, self.dreams - command.dream_cost)
         self.revision += 1
         return events
 
@@ -189,6 +202,13 @@ class Timeline:
         while self._undoable:
             self._undoable.pop().forget()
         self._mementos.clear()
+
+    def return_to(self, world: World) -> None:
+        """Go back to a kept copy of the world with all Sands, as the practice floor does."""
+        self._seal()
+        self.world, self._recording, self.grains = world.clone(), (), 0
+        self.owned_sand, self.dreams = self.max_sand, self.max_dreams
+        self.revision += 1
 
     @property
     def revive_turns(self) -> int:
@@ -214,7 +234,7 @@ class Timeline:
         return self.sand > 0 or self._is_free_rewind(self.rewinds + 1)
 
     def _open(self) -> None:
-        """Break a Sand, which holds a few turns to take back."""
+        """Break a Time Sand, which holds a few turns to take back."""
         self.rewinds += 1
         if not self._is_free_rewind(self.rewinds):
             self.owned_sand -= 1
@@ -231,26 +251,28 @@ class Timeline:
                 break
             if not self.grains:
                 self._open()
-            refund = self._undoable[-1].sand_cost
             self.undo_turns(1)
             self.grains -= 1
-            self.owned_sand = min(self.max_sand, self.owned_sand + refund)
         return True
 
     def _revive(self) -> None:
-        """Undo a death: every Sand is spent, and each takes back its full share of turns."""
+        """Undo a death: every Time Sand is spent, and each takes back its full share of turns."""
         sands = self.sand
         self.undo_turns(self.revive_turns)
         self.sand = 0
         self.rewinds += sands
 
     def undo_turns(self, count: int) -> None:
-        """Take back turns for free and record them for the Echo; loading a save uses this too."""
+        """Take back turns for free and record them for the Echo; loading a save uses this too.
+
+        A rest that never happened gives its Dream Sand back.
+        """
         for _ in range(min(count, self.undoable_turns())):
             if BossRules.fighting(self.world):
                 self.boss_sand_spent = True
             command = self._undoable.pop()
             self._mementos.pop()
+            self._gain_dreams(command.dream_cost)
             before = command.undo()
             turn = EchoRecorder.record(command, before, self.world)
             self._recording = (turn, *self._recording)

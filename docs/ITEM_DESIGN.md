@@ -13,7 +13,7 @@ The plan for items. Step 1 and step 2 of the building order are in the game, the
 |---|---|---|---|---|
 | **Plain** | A base in a material | Steel Gauntlets | Weapons 88%, later 82%. Armour 70%, later 62% | White |
 | **Magic** | A plain item with one resistance | Steel Gauntlets of Frost Resistance | Armour 20%, later 24% | Blue |
-| **Awakened** | A plain item with one trait | Crushing Steel Gauntlets | Weapons 12%, later 17%. Armour 10%, later 13% | Purple |
+| **Awakened** | A plain item with one trait and two affixes | Crushing Steel Gauntlets | Weapons 12%, later 17%. Armour 10%, later 13% | Purple |
 | **Legendary** | A random name with random stats, for resistances and stats and not for new mechanics | Steel Gauntlets of Crotux | 0.3%, later 0.6% | Gold |
 | **Unique** | Handmade and always the same | The Quill, Vexil's dagger | Side bosses, and 0.1% of random drops | Orange |
 
@@ -181,7 +181,9 @@ A wand with an orb is about as strong as a staff. Wand and buckler is the safer 
 
 ## 7. Pieces without materials
 
-*Proposal.* These have no tiers. Each gives one small fixed bonus, and their traits get stronger with danger.
+**Decided and built instead:** rings and amulets are made of Ruby, Sapphire, Topaz or Emerald, and capes and belts of Salamander, Winterwolf, Thunderbird or Basilisk. Each gives half a Magic resistance, all are equally common, and they can be plain. The numbers are in [GAME_GUIDE.md](GAME_GUIDE.md), section 16.
+
+*Older proposal, not built.* These have no tiers. Each gives one small fixed bonus, and their traits get stronger with danger.
 
 | Base | Slot | Gives |
 |---|---|---|
@@ -191,7 +193,7 @@ A wand with an orb is about as strong as a staff. Wand and buckler is the safer 
 | **Girdle** | Belt | Health |
 | **Ring** | Ring | Nothing by itself, so it is never plain |
 | **Amulet** | Amulet | Nothing by itself, so it is never plain |
-| **Hourglass** | Amulet | +1 Sand, and only gets time traits |
+| **Hourglass** | Amulet | +1 Time Sand, and only gets time traits |
 
 ## 8. Defense and resistances
 
@@ -268,14 +270,14 @@ both stop at 75%
 
 ### Random legendaries
 
-Each has 4 random stats, or 5 from tier 5. No stat appears twice. About 45% of them are resistances, and the rest are attributes, health, mana, Defense, crit, Stealth and similar. The base keeps its normal numbers and weapon habit.
+Each has 5 random stats, or 6 from tier 5. (The simulation below still used 4 and 5.) No stat appears twice. About 45% of them are resistances, and the rest are attributes, health, mana, Defense, crit, Stealth and similar. The base keeps its normal numbers and weapon habit.
 
 | Roll | T1 | T2 | T3 | T4 | T5 | T6 |
 |---|---|---|---|---|---|---|
 | One resistance | 5-8% | 8-12% | 11-16% | 15-20% | 18-24% | 22-30% |
 | One attribute | 1-2 | 2-3 | 2-4 | 3-5 | 4-6 | 5-8 |
 
-Rings, amulets, capes and belts have no material, so danger decides the tier of their rolls.
+The gem or hide of rings, amulets, capes and belts has no tier, so danger decides the tier of their rolls.
 
 Average resistance to each element, and to your best one, in a simulation with legendaries only:
 
@@ -321,9 +323,9 @@ A trait is one special effect on an Awakened item. It changes **what you do**, w
 - **Traits don't grow with material.** A Springing pair of Hide Boots stays worth a thought next to plain Steel Greaves.
 - **Monsters use the traits of the gear they wear**, where that makes sense.
 
-**Decided and built:** rings, amulets, capes and belts are never plain and have no fixed names. A Magic or Awakened one also rolls one stat. The old named pieces come back later as uniques. The numbers and the new traits Vengeful, Overflowing, Thirsty, Slippery, Windswept, Fortifying and Braced are in [GAME_GUIDE.md](GAME_GUIDE.md), section 16.
+**Decided and built:** rings, amulets, capes and belts have no fixed names. A Magic one also rolls one stat, and an Awakened one two affixes. The old named pieces come back later as uniques. The numbers and the new traits Vengeful, Overflowing, Thirsty, Slippery, Windswept, Fortifying and Braced are in [GAME_GUIDE.md](GAME_GUIDE.md), section 16.
 
-**Decided and built:** weapons, shields and armour have ranks too. Magic is for armour and shields only, and Magic or Awakened gear rolls no extra stat. The odds are flat for each branch and are in [GAME_GUIDE.md](GAME_GUIDE.md), section 16. New traits came with it: Steady, Rallying, Feathered, Thoughtful, Flurrying and Soft. Monsters don't use traits yet.
+**Decided and built:** weapons, shields and armour have ranks too. Magic is for armour and shields only, and Magic gear rolls no extra stat. Awakened gear rolls two affixes. In 1 of 4 items one of them is a resistance, and stats that fit the base are more likely. The odds are flat for each branch and are in [GAME_GUIDE.md](GAME_GUIDE.md), section 16. New traits came with it: Steady, Rallying, Feathered, Thoughtful, Flurrying and Soft. Monsters don't use traits yet.
 
 ### General traits
 
@@ -376,17 +378,17 @@ A trait is one special effect on an Awakened item. It changes **what you do**, w
 | **Paradox** | Body armour | Your Echo bursts when it dies or fades, hurting enemies around it |
 | **Lingering** | Capes | Your Echo stays 3 turns longer, standing still as bait |
 | **Prophetic** | Helmets | You can peek one turn further |
-| **Miserly** | Hourglasses, amulets | +6% damage for each Sand you hold |
-| **Grateful** | Hourglasses, rings | The first kill by your Echo on each floor gives back 1 Sand |
+| **Miserly** | Hourglasses, amulets | +6% damage for each Time Sand you hold |
+| **Grateful** | Hourglasses, rings | The first kill by your Echo on each floor gives back 1 Time Sand |
 
 - **They work together.** Regretful, Twin's and Paradox make one build around planned rewinds. Miserly is the opposite build: never rewind.
 - **You can't cheat with them.** Rewinding also undoes putting an item on, so it must already be worn.
-- **Boss fights** allow one Sand of rewinding and no peeking, since the [Sands rework](SANDS_DESIGN.md).
+- **Boss fights** allow one Time Sand of rewinding and no peeking, since the [Sands rework](SANDS_DESIGN.md).
 - **Build them last.** Kemal will rebuild the time mechanic first.
 
 ### Spare gear
 
-- **Scroll of Transfer:** destroys an item and moves its trait onto a plain item, which becomes Awakened. The item must be allowed to have that trait.
+- **Scroll of Transfer:** destroys an item and moves its trait and affixes onto a plain item, which becomes Awakened. The item must be allowed to have that trait.
 - **Scroll of Enchantment** gives an element to a plain melee weapon only, which becomes Awakened. (built)
 
 ## 10. Uniques

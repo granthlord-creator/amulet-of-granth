@@ -37,6 +37,7 @@ class BaseAbility(ABC):
     once_per_floor: bool = False
     targeted: bool = False
     magic: bool = False
+    loud: bool = False
     glyph: str = ""
     icon_color: Color = DEFAULT_ICON_COLOR
     # Every ability that can take this button, and the gear that brings it there.

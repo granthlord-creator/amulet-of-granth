@@ -3,6 +3,7 @@
 Features we agreed the game should get, but have not started.
 
 - **Tune the first boss.** The class Echoes and their level-up rewards are in, so make Grumhold match how strong heroes have become.
+- **Sands as a reward.** Kemal's idea, for later: some rewards offer a choice between +2 Time Sands and +1 Dream Sand, so the pick shapes your playstyle: bolder rewinding or safer recovery. Still open: which rewards offer it, and whether it raises the maximum, what each floor gives, or both. See [SANDS_DESIGN.md](SANDS_DESIGN.md).
 - **Chronari and the Chronomancer's Hourglass.** Taken out for now. Both need a new design for the new Sands. See [SHELVED.md](SHELVED.md).
 - **Class progression.** Ultimates, upgrades and Limit Breaks from level 25 to 40. All nine classes are built up to level 20. See [CLASS_PROGRESSION.md](CLASS_PROGRESSION.md).
 - **Crimson Veil, after the playtest.** The Blood Warlock's Crimson Veil is much weaker than Vein Rip in tests. One idea, not tested: spells cost no blood while the shield holds. Kemal wants to playtest first.
@@ -20,5 +21,5 @@ Features we agreed the game should get, but have not started.
 - **Third Echo reward at level 37.** Waits until the levels from 25 on are built.
 - **Two powers called Blood Rain.** The Blood Warlock has one as an Echo reward at level 8, and another is planned as an ability at level 28. One of them needs a new name.
 - **Destroyed idols.** A new object that foreshadows the nine gods. Part of the player feedback, before the Sands rework. Its looks, places and effects are not designed yet.
-- **Gods.** Kemal will add a God system with nine gods, right after the Sands rework. Paladins will get boosted effects from their god. Research and a first draft of all nine are in [GOD_RESEARCH.md](GOD_RESEARCH.md), waiting for Kemal's answers.
+- **Gods.** Hroth and Sister Hush are in the game with their altars, passives and first actives. Still missing: their second actives, relics, last gifts, scolding and wrath, and the other seven gods. Paladins will get boosted effects from their god. The design of all nine is in [GOD_DESIGN.md](GOD_DESIGN.md). The research behind it is in [GOD_RESEARCH.md](GOD_RESEARCH.md).
 - **Mixed schools.** Kemal's idea: schools such as Holy, Demonic, Melee, Ranged and Subtlety that can be mixed. The Paladin's old Smite is saved for this, perhaps as Holy + Melee. (Shadowstep is no longer saved for this: it is the Rogue's level 15 choice.) The rest is not designed yet.

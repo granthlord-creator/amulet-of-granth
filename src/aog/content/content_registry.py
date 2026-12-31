@@ -27,6 +27,7 @@ from aog.content.element_template import ElementTemplate
 from aog.content.floor_spec import FloorSpec
 from aog.content.furnishing_template import FurnishingTemplate
 from aog.content.gear_catalog import GearCatalog
+from aog.content.god_template import GodTemplate
 from aog.content.item_template import ItemTemplate
 from aog.content.monster_template import MonsterTemplate
 from aog.content.perk_template import PerkTemplate
@@ -75,6 +76,8 @@ class ContentRegistry:
     furnishings: dict[str, FurnishingTemplate] = field(default_factory=dict)
     themes: dict[str, ThemeTemplate] = field(default_factory=dict)
     titles: dict[str, dict[str, str]] = field(default_factory=dict)
+    gods: dict[str, GodTemplate] = field(default_factory=dict)
+    first_altar_floor: int = 0
 
     def __deepcopy__(self, memo: dict[int, Any]) -> ContentRegistry:
         return self

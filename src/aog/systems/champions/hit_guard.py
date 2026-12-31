@@ -25,6 +25,7 @@ from aog.systems.champions.constants import AURA_PCT, AURA_RANGE, BOND_RANGE, WA
 from aog.systems.constants import SPIRIT_WARD, SPIRIT_WARD_PCT
 from aog.systems.court.court_rules import CourtRules
 from aog.systems.death_system import DeathSystem
+from aog.systems.faith.duel_rules import DuelRules
 from aog.systems.shield_rules import ShieldRules
 
 
@@ -42,6 +43,8 @@ class HitGuard:
         magic: bool = False,
     ) -> int:
         """The damage the target takes itself: at least one, unless a barrier stops it."""
+        if DuelRules.watches(world, target):
+            return 0
         if CourtRules.shielded(target):
             events.append(StatusAppliedEvent(target.eid, "shielded", 0))
             return 0

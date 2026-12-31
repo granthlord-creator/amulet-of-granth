@@ -55,6 +55,7 @@ def test_every_class_has_its_own_abilities(kit):
     everything = [key for keys in SETS.values() for key in keys] + ["cleave"]
     paths = kit.content.paths.values()
     everything += [o.key for p in paths for s in p.steps for o in s.options if o.ability]
+    everything += [power.ability for god in kit.content.gods.values() for power in god.powers]
     assert sorted(everything) == sorted(registry.keys)
 
 

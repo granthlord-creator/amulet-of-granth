@@ -1,16 +1,16 @@
 """
 Classes or Structs:
-    RestSystem: Lets the hero spend a Sand of Time to recover completely.
+    RestSystem: Lets the hero spend a Dream Sand to recover completely.
 
 Purpose:
     This module holds the rules of resting.
     Natural healing stops at half health, so a full recovery has to be paid for.
-    The price is a Sand, which could also have undone a deadly mistake.
+    The price is a Dream Sand, so a rest never costs the hero a rewind.
 
 Description:
     RestSystem is a stateless service held by GameRules and used by RestCommand.
     The refusal method explains why resting is not possible, for the button and the keyboard.
-    Sands live in the Timeline, so the caller passes them in and the Timeline takes the price.
+    Dream Sands live in the Timeline, so the caller passes them in and the Timeline takes the price.
 """
 
 from __future__ import annotations
@@ -30,8 +30,8 @@ class RestSystem:
         self._stats = stats
         self._mana = mana
 
-    def refusal(self, world: World, sand: int | None = None) -> str | None:
-        """Why the hero can't rest now, or None; leave sand out to ignore the price."""
+    def refusal(self, world: World, dreams: int | None = None) -> str | None:
+        """Why the hero can't rest now, or None; leave dreams out to ignore the price."""
         player = world.player
         if self._stats.modifiers.of(player).has(mk.GRUDGING):
             return "Your amulet holds a grudge and won't let you rest"
@@ -41,10 +41,10 @@ class RestSystem:
             return "Can't rest with an enemy in view"
         if self._suffers(player):
             return "Can't rest while poisoned, bleeding or burning"
-        if self._is_fresh(player):
+        if self.is_fresh(player):
             return "You don't need rest"
-        if sand is not None and sand <= 0:
-            return "No Sand left"
+        if dreams is not None and dreams <= 0:
+            return "No Dream Sand left"
         return None
 
     @staticmethod
@@ -52,7 +52,8 @@ class RestSystem:
         status = player.status
         return bool(status.poison_turns or status.bleed_turns or status.dots)
 
-    def _is_fresh(self, player: Entity) -> bool:
+    def is_fresh(self, player: Entity) -> bool:
+        """Whether a rest would change nothing."""
         full_health = player.health.hp >= self._stats.max_hp(player)
         return full_health and self._mana.current(player) >= self._mana.max_mana(player)
 
@@ -63,4 +64,4 @@ class RestSystem:
             player.health.hp += healed
             events.append(EntityHealedEvent(player.eid, healed))
         self._mana.restore(player, self._mana.max_mana(player))
-        world.log("You let a Sand run out and rest. Your health and mana are full again.")
+        world.log("You let a Dream Sand run out and rest. Your health and mana are full again.")

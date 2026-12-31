@@ -1,0 +1,40 @@
+{
+  "first_altar_floor": 4,
+  "gods": [
+    {
+      "key": "hroth",
+      "name": "Hroth",
+      "title": "the Loud",
+      "about": "A showman who can't bear an empty room.",
+      "greeting": "ONLY ONE OF YOU? NO MATTER. MAKE SOME NOISE!",
+      "color": [255, 150, 70],
+      "likes": [
+        {"deed": "crowded_kill", "text": "Killing while at least two others fight you", "line": "HA! NEXT!"},
+        {"deed": "champion_beaten", "text": "Beating a Champion", "line": "THAT ONE HAD FANS!"}
+      ],
+      "love": {"deed": "crowd_beaten", "text": "Winning a fight against four or more", "line": "ONLY FOUR? WAIT THERE. I'LL FETCH MORE."},
+      "dislike": {"deed": "unnoticed_kill", "text": "Killing someone who never noticed you", "line": "NOBODY SAW THAT! WHAT WAS THE POINT?"},
+      "hate": {"deed": "flee", "text": "Taking the stairs while an enemy is after you", "line": "COME BACK! THE SHOW ISN'T OVER!"},
+      "passive": {"name": "Showman", "text": "3% more damage for each enemy that is fighting you, up to 15%.", "mods": {"showman": 3}},
+      "powers": [{"ability": "duel", "favour": 25}]
+    },
+    {
+      "key": "hush",
+      "name": "Sister Hush",
+      "title": "Goddess of Closed Doors",
+      "about": "She never speaks.",
+      "greeting": "Sister Hush looks at you, then at the door behind you. It closes.",
+      "color": [150, 170, 230],
+      "silent": true,
+      "likes": [
+        {"deed": "unnoticed_kill", "text": "Killing someone who never noticed you", "line": "Sister Hush nods, very slightly."},
+        {"deed": "sleeper_spared", "text": "Leaving a floor while a sleeper you saw still sleeps", "line": "Sister Hush pulls a blanket over somebody."}
+      ],
+      "love": {"deed": "unseen_floor", "text": "Leaving a floor where fewer than a third noticed you", "line": "Sister Hush closes the door behind you without a sound."},
+      "dislike": {"deed": "flee", "text": "Taking the stairs while an enemy is after you", "line": "Sister Hush looks at who is following you."},
+      "hate": {"deed": "loud_noise", "text": "Loud noises: bombs and Scrolls of Noise", "line": "Sister Hush covers her ears and looks at you for a long time."},
+      "passive": {"name": "Discretion", "text": "+5 Stealth, and busy monsters don't notice when somebody dies near them.", "mods": {"stealth": 5, "discreet": 1}},
+      "powers": [{"ability": "silence", "favour": 25}]
+    }
+  ]
+}

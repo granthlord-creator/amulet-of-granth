@@ -49,5 +49,5 @@ class CheatsSection:
         ctx.layout.begin_row(2)
         if button(ctx, "Reset cooldowns"):
             host.act(DebugRestoreCommand(RESTORE_COOLDOWNS))
-        if button(ctx, "Refill Sands of Time"):
+        if button(ctx, "Refill Sands"):
             host.refill_sand()

@@ -50,6 +50,9 @@ class HudState:
     revive_turns: int = 0
     new_items: bool = False
     looking: bool = False
+    dreams: int = 0
+    max_dreams: int = 0
+    nudge_rewind: bool = False
 
     @property
     def hero(self) -> CharacterChoice:

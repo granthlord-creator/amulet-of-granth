@@ -25,6 +25,7 @@ from aog.audio.feedback import (
 )
 from aog.audio.feedback.item_material import ItemMaterial, ItemSoundSelector
 from aog.audio.feedback.hit_sound_selector import HitSoundSelector
+from aog.audio.feedback.status_sound_feedback import StatusSoundFeedback
 from aog.audio.music_track import MusicTrack
 from aog.audio.null_audio_service import NullAudioService
 from aog.audio.sound_cue import SoundCue
@@ -153,4 +154,33 @@ def test_the_end_of_a_champion_is_heard(kit) -> None:
     audio.played.clear()
     bus.publish_all([StatusAppliedEvent(world.player.eid, "took_back", 0)])
     assert audio.played == [SoundCue.REWIND]
+    assert feedback
+
+
+def test_a_bad_effect_on_the_hero_never_sounds_like_a_good_one(kit) -> None:
+    world = kit.open_field(kit.world(5))
+    bus, audio = EventBus(), NullAudioService()
+    feedback = StatusSoundFeedback(bus, SoundContext(FakeSource(world, kit.rules), audio))
+    x, y = world.player.position.point
+    orc = kit.place(world, "orc", (x + 2, y))
+    afflictions = kit.rules.afflictions
+
+    def heard(target, key: str, dot: bool = False) -> list[SoundCue]:
+        audio.played.clear()
+        events = []
+        if dot:
+            afflictions.apply_dot(target, key, 2, 3, events)
+        else:
+            afflictions.apply_condition(target, key, 3, events)
+        bus.publish_all(events)
+        return audio.played[:]
+
+    for key in ("slowed", "frozen", "rooted", "grasped"):
+        assert heard(world.player, key) == [SoundCue.STATUS_BAD]
+    for kind in ("burn", "rot", "venom", "blood"):
+        assert heard(world.player, kind, dot=True) == [SoundCue.STATUS_BAD]
+    assert heard(world.player, "hasted") == [SoundCue.STATUS_BUFF]
+    # Rooting or burning an enemy is still good news.
+    assert heard(orc, "rooted") == [SoundCue.STATUS_BUFF]
+    assert heard(orc, "burn", dot=True) == [SoundCue.STATUS_BUFF]
     assert feedback

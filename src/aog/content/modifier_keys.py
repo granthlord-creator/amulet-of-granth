@@ -255,6 +255,8 @@ PRIMER = "primer"
 QUICK_FUSION = "quick_fusion"
 TWICE_FUSED = "twice_fused"
 TRUE_FUSION = "true_fusion"
+SHOWMAN = "showman"
+DISCREET = "discreet"
 
 FUSSY_SCHOOLS = ("fire", "frost", "lightning", "poison", "blood", "earth", "wind")
 

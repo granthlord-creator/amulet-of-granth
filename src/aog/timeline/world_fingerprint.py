@@ -57,11 +57,21 @@ class WorldFingerprint:
             ),
             tuple(sorted(world.braziers)),
             tuple(sorted(world.coffins.items())),
+            (tuple(sorted(world.altars.items())), WorldFingerprint._faith(world.hero)),
             tuple(sorted(world.left_behind)),
             tuple(world.wounds.wounds),
             tuple(sorted(world.wounds.carriers.items())),
             (world.echo_aim, WorldFingerprint._echo(world)),
         )
+
+    @staticmethod
+    def _faith(hero: Entity) -> tuple:
+        faith = hero.faith
+        if faith is None:
+            return ()
+        tally = tuple(sorted(faith.tally.items()))
+        foes = tuple(sorted(faith.foes))
+        return faith.god, faith.favour, tally, foes, faith.foe_turn, faith.duel
 
     @staticmethod
     def _echo(world: World) -> tuple:
@@ -181,6 +191,7 @@ class WorldFingerprint:
             e.awareness.lost_turns,
             status.poison_trail,
             (status.spiked, status.keen_venom, status.jumped_venom, e.awareness.wary),
+            (e.awareness.met, e.awareness.seen_asleep),
             WorldFingerprint._brain(e),
             tuple(sorted(status.buffs.items())),
             (tuple(sorted(status.stamps.items())), status.last_spell),

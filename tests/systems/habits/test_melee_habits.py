@@ -170,6 +170,50 @@ def test_a_greatsword_does_nothing_when_the_hero_steps_closer(kit):
     assert lost(target) == 0
 
 
+def test_a_greatsword_does_nothing_to_an_enemy_that_follows_a_retreat(kit):
+    world = field(kit, "elven_greatsword")
+    chaser = foe(kit, world)
+    chaser.status.buffs.clear()
+    chaser.energy.energy = 110  # Enough to move after every step of the hero.
+    for _ in range(6):
+        kit.perform(world, "move", -1, 0)
+        assert chaser.position.distance_to(world.player.position) == 1  # It kept up.
+    assert lost(chaser) == 0
+
+
+def test_a_slow_follower_is_not_met_either(kit):
+    world = field(kit, "elven_greatsword")
+    chaser = foe(kit, world)
+    kit.perform(world, "move", -1, 0)
+    kit.perform(world, "move", -1, 0)
+    chaser.status.buffs.clear()
+    for _ in range(4):
+        kit.perform(world, "wait")
+    assert chaser.position.distance_to(world.player.position) == 1
+    assert lost(chaser) == 0
+
+
+def test_a_retreat_still_meets_other_enemies(kit):
+    world = field(kit, "elven_greatsword")
+    foe(kit, world)
+    fresh = foe(kit, world, -3)
+    fresh.status.buffs.clear()
+    kit.perform(world, "move", -1, 0)
+    kit.perform(world, "wait")
+    assert lost(fresh) > 0
+
+
+def test_an_enemy_that_leaves_by_itself_is_met_again(kit):
+    world = field(kit, "elven_greatsword")
+    target = foe(kit, world)
+    x, y = target.position.point
+    target.position.move_to(x + 1, y)
+    target.status.buffs.clear()
+    for _ in range(2):
+        kit.perform(world, "wait")
+    assert lost(target) > 0
+
+
 @pytest.mark.parametrize("weapon, felled", [("elven_greataxe", 2), ("elven_greataxe+3", 3)])
 def test_a_greataxe_carries_a_kill_on(kit, weapon, felled):
     world = field(kit, weapon)

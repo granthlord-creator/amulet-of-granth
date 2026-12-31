@@ -44,7 +44,7 @@ from aog.systems.ranged.constants import BLINDED
 
 PRIME = "prime"
 # Drawn on the tile that was aimed at instead of on the hero.
-ON_TILE = frozenset({PRIME, "leap", "volley"})
+ON_TILE = frozenset({PRIME, "leap", "volley", "silence"})
 BOMB, KUNAI, BACKSTAB = "bomb", "kunai", "backstab"
 WEAPON_THROW = "weapon_throw"
 POSES = {
@@ -70,6 +70,8 @@ POSES = {
     "field_brew": HeroPose.CAST,
     "mutagen": HeroPose.CAST,
     "falcon": HeroPose.CAST,
+    "duel": HeroPose.CAST,
+    "silence": HeroPose.CAST,
     **dict.fromkeys(
         ("crimson_veil", "vein_rip", "blood_terror", "share_wounds"), HeroPose.CAST
     ),

@@ -40,6 +40,7 @@ class PauseMenu:
     def __init__(self, theme: UiTheme, sounds: InterfaceSounds) -> None:
         self._theme = theme
         self.menu = MenuList(theme, sounds, PAUSE_OPTIONS)
+        self.note = SAVED_NOTE
 
     def draw(self, screen: pygame.Surface, hud: HudState) -> None:
         world, text, x = hud.world, self._theme.text, WINDOW.centerx
@@ -50,7 +51,7 @@ class PauseMenu:
         self._theme.frames.divider(screen, WINDOW.x + 40, WINDOW.y + 74, WINDOW.w - 80)
         self.menu.draw(screen, x, WINDOW.y + 96, hud.clock)
         alive = world.player.alive
-        note = SAVED_NOTE if alive else FALLEN_NOTE
+        note = self.note if alive else FALLEN_NOTE
         text.draw(screen, note, (x, WINDOW.y + 326), MUTED if alive else LOSS, center=True)
         facts = f"Turn {world.turn}   Kills {world.kills}   Seed {world.seed}"
         text.draw(screen, facts, (x, WINDOW.y + 364), MUTED, center=True)

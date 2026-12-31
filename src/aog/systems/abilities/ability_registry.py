@@ -44,6 +44,7 @@ from aog.systems.abilities.disarm_ability import DisarmAbility
 from aog.systems.abilities.disengage_ability import DisengageAbility
 from aog.systems.abilities.distill_ability import DistillAbility
 from aog.systems.abilities.driving_shot_ability import DrivingShotAbility
+from aog.systems.abilities.duel_ability import DuelAbility
 from aog.systems.abilities.elemental_bolt_ability import ElementalBoltAbility
 from aog.systems.abilities.elemental_burst_ability import ElementalBurstAbility
 from aog.systems.abilities.elemental_wall_ability import ElementalWallAbility
@@ -71,6 +72,7 @@ from aog.systems.abilities.share_wounds_ability import ShareWoundsAbility
 from aog.systems.abilities.shield_bash_ability import ShieldBashAbility
 from aog.systems.abilities.shield_of_faith_ability import ShieldOfFaithAbility
 from aog.systems.abilities.shrug_off_ability import ShrugOffAbility
+from aog.systems.abilities.silence_ability import SilenceAbility
 from aog.systems.abilities.skullsplitter_ability import SkullsplitterAbility
 from aog.systems.abilities.smoke_bomb_ability import SmokeBombAbility
 from aog.systems.abilities.stone_breaker_ability import StoneBreakerAbility
@@ -180,6 +182,8 @@ class AbilityRegistry:
             AbsorbAbility(stats, absorb),
             PrimeAbility(stats),
             ConduitAbility(stats, zones),
+            DuelAbility(stats),
+            SilenceAbility(stats, zones),
         ]
         abilities += [SelfBuffAbility(spec, stats) for spec in SELF_BUFF_SPECS]
         self._by_key = {a.key: a for a in abilities}

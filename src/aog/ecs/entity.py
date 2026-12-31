@@ -22,6 +22,7 @@ from aog.components.combat_stats_component import CombatStatsComponent
 from aog.components.craft_component import CraftComponent
 from aog.components.energy_component import EnergyComponent
 from aog.components.equipment_component import EquipmentComponent
+from aog.components.faith_component import FaithComponent
 from aog.components.health_component import HealthComponent
 from aog.components.inventory_component import InventoryComponent
 from aog.components.mana_component import ManaComponent
@@ -52,6 +53,7 @@ class Entity:
     spellbook: SpellbookComponent | None = None
     mana: ManaComponent | None = None
     craft: CraftComponent | None = None
+    faith: FaithComponent | None = None
 
     @property
     def is_player(self) -> bool:

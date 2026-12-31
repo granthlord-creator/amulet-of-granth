@@ -177,7 +177,7 @@ class CharacterPreviewPanel:
             ("shield", TIME, f"{d.defense} defense"),
             ("star", SAND, f"{d.crit}% crit"),
             ("boot", BRASS_LIGHT, f"{d.dodge}% dodge"),
-            ("sand", SAND, f"{d.max_sand} Sands"),
+            ("sand", SAND, f"{d.max_sand} Time Sands"),
             ("clock", MUTED, f"{d.attack_time}% swing time"),
         )
         x, y = rect.x + RESULT_X, rect.y + TABLE_TOP

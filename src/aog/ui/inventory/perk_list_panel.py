@@ -20,6 +20,7 @@ import pygame
 from aog.content.perk_template import PerkTemplate
 from aog.core.types import Color
 from aog.systems.constants import LEVEL_UP_PERKS, PERK_EVERY_LEVELS
+from aog.ui.faith.faith_lines import FaithLines
 from aog.ui.hud_state import HudState
 from aog.ui.inventory.constants import BAG_ORIGIN, BAG_WIDTH
 from aog.ui.theme import UiTheme
@@ -46,6 +47,8 @@ class PerkListPanel:
 
     @classmethod
     def hint(cls, hud: HudState, key: str) -> list[Line]:
+        if key in hud.rules.content.gods:
+            return FaithLines.sheet(hud, hud.rules.content.gods[key])
         perk = hud.rules.content.perks[key]
         kind = "Mutation" if perk.mutation else "Combo perk" if perk.is_combo else "Perk"
         return [(perk.name, cls.color(perk)), (kind, MUTED), (f"{perk.desc}.", BODY)]
@@ -59,6 +62,13 @@ class PerkListPanel:
             note = f"One every {PERK_EVERY_LEVELS} levels" if LEVEL_UP_PERKS else "None yet"
             text.draw(screen, note, (left + BAG_WIDTH, top + 12), FAINT, right=True)
         self._rects = []
+        god = hud.rules.faith.ledger.god_of(hud.world.hero.faith)
+        if god is not None:
+            label = f"{god.name}: {FaithLines.favour(hud, god)} Favour"
+            row = pygame.Rect(left, bottom - LINE, BAG_WIDTH, LINE)
+            self._rects.append((row, god.key))
+            text.draw(screen, label, row.topleft, god.color)
+            bottom -= LINE
         x, y = left, top + 12 + LINE
         for key in owned:
             perk = hud.rules.content.perks[key]

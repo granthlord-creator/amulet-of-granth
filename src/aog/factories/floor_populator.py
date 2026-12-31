@@ -99,7 +99,7 @@ class FloorPopulator:
     def _seat_guests(
         self, floor_state: FloorState, taken: set[Point], dist: np.ndarray
     ) -> list[list[Entity]]:
-        """Set-piece rooms name some of their monsters, and a crooked lid always hides a ghoul."""
+        """Special rooms name some of their monsters, and a crooked lid always hides a ghoul."""
         game_map = floor_state.game_map
         lair_kind = next(k for k, m in self._content.monsters.items() if m.lair)
         seated = [(point, lair_kind) for point in game_map.lair_spots] + game_map.guest_spots

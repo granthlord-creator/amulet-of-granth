@@ -20,6 +20,8 @@ from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
 from aog.events.floor_changed_event import FloorChangedEvent
 from aog.systems.bosses.boss_rules import BossRules
+from aog.systems.faith.constants import FLEE
+from aog.systems.faith.foe_watch import FoeWatch
 from aog.systems.game_rules import GameRules
 from aog.world.tile_type import TileType
 
@@ -29,6 +31,9 @@ class TakeStairsCommand(BaseCommand):
 
     def to_record(self) -> Record:
         return ["stairs"]
+
+    def deed(self, world: World, rules: GameRules) -> str:
+        return FLEE if FoeWatch.after(world) else ""
 
     def _apply(self, world: World, rules: GameRules, events: list[BaseEvent]) -> int | None:
         player = world.player
@@ -44,6 +49,7 @@ class TakeStairsCommand(BaseCommand):
             return None
         cost = rules.stats.move_time(player)
         world.time += cost
+        rules.faith.leave(world, not from_below, events)
         first = rules.floors.enter(world, target, arriving_from_below=from_below)
         events.append(FloorChangedEvent(world.floor, first))
         return cost

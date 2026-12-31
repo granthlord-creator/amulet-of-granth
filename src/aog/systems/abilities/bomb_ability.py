@@ -42,6 +42,7 @@ FREE_THROW = "potion_haste"
 class BombAbility(BaseTargetedAbility):
     key = "bomb"
     magic = True
+    loud = True
     display_name = "Bomb"
     summary = "Hit a 3x3 group from afar."
     cooldown = 10

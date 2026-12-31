@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     GearRanker is a Factory that takes a plain item key and returns the final one.
-    Legendary stats come from TrinketRoller, so rings and helmets share their sizes.
+    Random stats come from TrinketRoller, so rings and helmets share their sizes.
     Every roll takes an explicit random stream, which keeps generation deterministic.
 """
 
@@ -59,23 +59,28 @@ class GearRanker:
             rolls = ((element, self._sizes[item.tier - 1]),)
             return TrinketKey(item.key, MAGIC, item.tier, rolls).text
         if rank == AWAKENED:
-            return self.awakened(item, TraitPicker.for_gear(self._catalog, item, rng).key, rng)
+            trait = TraitPicker.for_gear(self._catalog, item, rng).key
+            return self.awakened(item, trait, rng, branch)
         if rank == LEGENDARY:
             name = LegendNamer.name(rng)
-            pool = self._catalog.legendary_stats[self._catalog.side(item)]
+            pool = self._catalog.stats_of(item)
             rolls = self._trinkets.legend_rolls(pool, item.tier, rng)
             return TrinketKey(item.key, LEGENDARY, item.tier, rolls, name).text
         return item.key
 
     def awakened(
-        self, item: ItemTemplate, trait_key: str, rng: random.Random | None = None
+        self, item: ItemTemplate, trait_key: str, rng: random.Random, branch: str = ""
     ) -> str:
+        """The item with this trait and random stats; a Fussy one names its school first."""
         trait = self._catalog.traits[trait_key]
+        rolls = self._trinkets.awakened_rolls(
+            self._catalog.stats_of(item), item.tier, rng, branch
+        )
         if trait.element:
-            return ItemKey(item.key).with_element(trait.element).text
-        rolls = ()
+            made = TrinketKey(item.key, AWAKENED, item.tier, rolls).text
+            return ItemKey(made).with_element(trait.element).text
         if trait.key == FUSSY:
-            rolls = ((rng.choice(FUSSY_SCHOOLS) if rng else FUSSY_SCHOOLS[0], FUSSY_PCT),)
+            rolls = ((rng.choice(FUSSY_SCHOOLS), FUSSY_PCT), *rolls)
         return TrinketKey(item.key, AWAKENED, item.tier, rolls, trait.key).text
 
     def _odds(self, item: ItemTemplate, branch: str) -> Mapping[str, float]:

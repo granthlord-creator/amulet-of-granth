@@ -630,6 +630,8 @@
   "links": []
  },
  "grumhold_boulder": {"same_as": "boulder"},
+ "duel": {"same_as": "shrug_off"},
+ "silence": {"same_as": "prime"},
  "crossing": {"same_as": "lay_on_hands"},
  "queen_rose": {"hit": 0, 
   "tracks": [

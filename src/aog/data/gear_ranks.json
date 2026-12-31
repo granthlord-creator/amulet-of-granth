@@ -14,6 +14,25 @@
     "weapon": ["str", "dex", "int", "vit", "health", "mana", "crit", "stealth"],
     "armour": ["str", "dex", "int", "vit", "health", "mana", "crit", "stealth", "defense"]
   },
+  "stat_weights": [
+    {"bases": ["dagger"], "weights": {"dex": 6, "stealth": 5, "crit": 5}},
+    {"bases": ["sword"], "weights": {"str": 5, "crit": 5, "dex": 3, "vit": 2}},
+    {"bases": ["spear"], "weights": {"str": 5, "crit": 4, "dex": 3, "vit": 2}},
+    {"bases": ["axe"], "weights": {"str": 6, "crit": 5, "vit": 2, "health": 2}},
+    {"bases": ["mace"], "weights": {"str": 6, "crit": 4, "vit": 3, "health": 3}},
+    {"bases": ["greatsword", "greataxe", "warhammer"], "weights": {"str": 8, "crit": 5, "vit": 3, "health": 3}},
+    {"bases": ["shortbow", "hunting_bow", "longbow"], "weights": {"dex": 7, "crit": 5, "stealth": 3}},
+    {"bases": ["repeating_crossbow", "light_crossbow", "heavy_crossbow"], "weights": {"dex": 6, "crit": 6, "vit": 2, "health": 2}},
+    {"bases": ["staff", "wand", "orb"], "weights": {"int": 8, "mana": 6, "vit": 2, "health": 2}},
+    {"bases": ["buckler"], "weights": {"defense": 5, "dex": 4, "vit": 3, "health": 3, "crit": 2}},
+    {"bases": ["kite_shield", "tower_shield"], "weights": {"defense": 5, "vit": 5, "health": 5, "str": 4}},
+    {"bases": ["robe", "cowl", "sandals"], "weights": {"int": 7, "mana": 6, "vit": 2, "health": 2}},
+    {"bases": ["wraps"], "weights": {"dex": 6, "crit": 5, "int": 3, "vit": 3, "health": 2}},
+    {"bases": ["jerkin", "hood", "boots"], "weights": {"dex": 6, "stealth": 5, "crit": 3, "vit": 2, "health": 2}},
+    {"bases": ["gloves"], "weights": {"dex": 6, "crit": 6, "stealth": 3}},
+    {"bases": ["chainmail", "plate", "helm", "greaves"], "weights": {"vit": 5, "health": 5, "str": 5, "defense": 4}},
+    {"bases": ["gauntlets"], "weights": {"str": 6, "crit": 4, "vit": 3, "health": 3, "defense": 3}}
+  ],
   "traits": [
     {"key": "fiery", "name": "Fiery", "on": ["melee"], "likes": ["dagger", "sword"], "element": "fire"},
     {"key": "frozen", "name": "Frozen", "on": ["melee"], "likes": ["dagger", "sword"], "element": "frost"},

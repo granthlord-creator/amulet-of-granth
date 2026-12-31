@@ -43,6 +43,11 @@ class ContextPrompt:
         if here in world.floor_items:
             name = hud.rules.naming.name(world, world.floor_items[here])
             return "pick_up", f"Pick up {name}"
+        god = hud.rules.faith.altar_here(world)
+        own = hud.rules.faith.ledger.god_of(world.hero.faith)
+        if god is not None:
+            verb = "Read" if own is god else "Pray at"
+            return "stairs", f"{verb} the altar of {god.name}"
         stairs = STAIR_PROMPTS.get(world.game_map.tile_at(*here))
         return ("stairs", stairs) if stairs else None
 

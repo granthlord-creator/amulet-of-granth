@@ -30,6 +30,7 @@ from aog.events.entity_died_event import EntityDiedEvent
 from aog.events.entity_healed_event import EntityHealedEvent
 from aog.events.entity_moved_event import EntityMovedEvent
 from aog.events.entity_teleported_event import EntityTeleportedEvent
+from aog.events.favour_changed_event import FavourChangedEvent
 from aog.events.floor_changed_event import FloorChangedEvent
 from aog.events.fog_released_event import FogReleasedEvent
 from aog.events.game_saved_event import GameSavedEvent
@@ -73,6 +74,7 @@ __all__ = [
     "EntityHealedEvent",
     "EntityMovedEvent",
     "EntityTeleportedEvent",
+    "FavourChangedEvent",
     "FloorChangedEvent",
     "FogReleasedEvent",
     "GameSavedEvent",

@@ -138,7 +138,7 @@ Three items stand on pedestals and flicker, because time has not decided which o
 - **One is always difficult** (Draft A), so there is a tempting risky choice.
 - **How often:** one between floors 3 and 7, one between 9 and 13. Each replaces one normal piece of gear on its floor.
 - **Rewinding** undoes the choice, so changing your mind costs Sand.
-- **Other branches** get their own look, as with the story rooms. In the Crypts, three dead nobles each offer you what they were buried with.
+- **Other branches** get their own look, as with the special rooms. In the Crypts, three dead nobles each offer you what they were buried with.
 
 Acquirement already rolls three wearable items and lets you keep one, so much of this exists. The room, the pedestals and the flicker are new.
 

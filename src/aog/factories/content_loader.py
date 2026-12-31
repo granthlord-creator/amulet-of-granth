@@ -39,6 +39,7 @@ from aog.factories.character_content_loader import CharacterContentLoader
 from aog.factories.class_path_loader import ClassPathLoader
 from aog.factories.gear_forge import GearForge
 from aog.factories.gear_rank_loader import GearRankLoader
+from aog.factories.god_content_loader import GodContentLoader
 from aog.factories.scene_content_loader import SceneContentLoader
 from aog.factories.spell_content_loader import SpellContentLoader
 from aog.factories.theme_content_loader import ThemeContentLoader
@@ -81,7 +82,7 @@ class ContentLoader:
         items = forged | {
             r["key"]: ItemTemplate(**_with_colors(r)) for r in self._item_records()
         }
-        floors_data = self._read("floors.json")
+        floors_data, gods = self._read("floors.json"), self._read("gods.json")
         characters = CharacterContentLoader()
         scenes = self._read("scenes.json")
         arguments = tuple(
@@ -134,6 +135,8 @@ class ContentLoader:
             branches=dict(floors_data["branches"]),
             themes=ThemeContentLoader.themes(self._read("themes.json")),
             paths=ClassPathLoader.paths(self._read("class_paths.json")),
+            gods=GodContentLoader.gods(gods),
+            first_altar_floor=gods["first_altar_floor"],
         )
         return registry
 
