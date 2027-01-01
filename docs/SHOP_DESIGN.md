@@ -7,7 +7,8 @@ The first draft, written on 1 January 2027. **Nothing here is built.**
 - Gold is scarce enough to force decisions, but never so scarce that you can't buy anything.
 - Every item has a gold **value**. It follows from its tier and its rank, and shops charge it.
 - There are different kinds of shops: weapons, armour, trinkets, books and variety. A run doesn't have to see all of them.
-- Shops never close.
+- Shops never close. The Bazaar is the one exception: **one visit per portal**.
+- **No selling.**
 - No Dream Sands for sale. Time Sands perhaps.
 - A rare portal leads to the **Pomegranate River Bazaar**, where any kind of shop can appear.
 - **Travel:** click a place you know, such as Dungeon 5, and if it is safe you are there at once.
@@ -61,7 +62,7 @@ Items without a tier have a fixed value:
 - **Bad items are never for sale:** Noise, Poison and Sloth.
 - **Acquirement is never for sale** either, because each branch has exactly one.
 
-**No selling.** The gear of one Dungeon run is worth about 5,400 gold (measured), four times the gold you find. Even at a quarter of the price, selling would double your income and make you carry every rusty sword to a shop.
+**No selling (decided).** The gear of one Dungeon run is worth about 5,400 gold (measured), four times the gold you find. Even at a quarter of the price, selling would double your income and make you carry every rusty sword to a shop.
 
 ## 3. Gold
 
@@ -135,7 +136,7 @@ The Goblin Pickpocket and the Grave Robber take **a third of your gold** instead
 - **Inside:** one small floor without enemies, with **5 shops**. Each is drawn separately, so two weapon shops are possible.
 - **Better goods:** always one tier above the floor you came from, and twice the chance for a Legendary.
 - **One stall is always there:** a merchant with **one Unique**. It is the only place where a Unique can be bought.
-- **You can enter once.** The portal waits as long as you like, but closes behind you when you leave. The game warns you both times.
+- **You can enter once (decided).** The portal waits as long as you like, but closes behind you when you leave. The game warns you both times.
 
 **Why only once?** If you could go back in, new shops each time would mean walking in and out until the perfect item appears. This is the one exception to "shops never close", because here the place leaves and not the shop. The waiting portal is a decision of its own: go in now, or come back with more gold?
 
@@ -193,6 +194,4 @@ Gold and shops should reach players together, because gold alone does nothing.
 ## 8. Still open
 
 1. Should Time Sands be for sale at all? *Proposal: yes, one per Variety shop for 120.*
-2. May you enter the Bazaar only once per portal? *Proposal: yes.*
-3. Is "no selling" right? *Proposal: yes. The value would allow it later.*
-4. Do thieves take gold? *Proposal: yes.*
+2. Do thieves take gold? *Proposal: yes, a third of it, and you get it back if you kill them.*
