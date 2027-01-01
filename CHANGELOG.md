@@ -2,6 +2,17 @@
 
 ## After version 0.31
 
+### Travel
+
+- **Go to any floor you know with one click.** The boot button under the small map or Shift+V opens a list of every floor you have visited, with the altars you have seen there.
+- **The way is really walked, just very fast.** Time passes, and if a new enemy comes into view, you stop there.
+- **You can't set out** in a boss fight, with an enemy after you, or while poisoned, bleeding or burning.
+- **One more click brings you back** to where your last trip began.
+
+### Creating a hero
+
+- **The list you are on is now easy to see.** Race, Class or Difficulty gets a frame and a filled title while the keyboard is on it.
+
 ### Gods
 
 - **The first two gods are here:** Hroth, the Loud, and Sister Hush, Goddess of Closed Doors.

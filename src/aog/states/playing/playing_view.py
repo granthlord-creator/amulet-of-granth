@@ -62,6 +62,7 @@ from aog.ui.notice_stack import NoticeStack
 from aog.ui.pause_menu import PauseMenu
 from aog.ui.settings.settings_screen import SettingsScreen
 from aog.ui.spellbook.spellbook_view import SpellbookView
+from aog.ui.travel import TravelView
 from aog.ui.turn_clock import TurnClock
 
 
@@ -115,6 +116,7 @@ class PlayingView:
         self._end = EndScreenOverlay(theme, assets.atlas)
         self._help = HelpOverlay(theme)
         self._altar = AltarView(theme)
+        self.travel = TravelView(theme)
         self._inventory = InventoryView(
             theme, assets.atlas, assets.icons, tooltip, assets.describer
         )
@@ -222,6 +224,7 @@ class PlayingView:
             or controller.spellbook_open
             or controller.map_open
             or controller.altar_open
+            or controller.travel_open
             or controller.paused
             or controller.show_help
             or world.choice_waiting
@@ -308,6 +311,14 @@ class PlayingView:
             self._spellbook.draw(screen, hud, mouse)
         if controller.altar_open:
             self._altar.draw(screen, hud)
+        if controller.travel_open:
+            self.travel.draw(
+                screen,
+                controller.known_floors,
+                controller.way_back,
+                controller.travel_refusal(),
+                mouse,
+            )
         if hud.world.choice_waiting:
             waiting = next(overlay for overlay in self._choices if overlay.count(hud))
             waiting.draw(screen, hud)

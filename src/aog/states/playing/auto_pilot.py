@@ -81,7 +81,7 @@ class AutoPilot:
         if self.exploring:
             self._explore_step()
         else:
-            self._walk_step()
+            self.stride()
 
     def update(self, dt: float) -> None:
         if not self._busy:
@@ -142,7 +142,8 @@ class AutoPilot:
                 name = world.content.gods[god].name
                 self._session.flash(f"An altar of {name}!", GOLD)
 
-    def _walk_step(self) -> None:
+    def stride(self) -> None:
+        """One step along the path, which ends where anything dangerous turns up."""
         session = self._session
         player = session.world.player
         nx, ny = self.path[0]

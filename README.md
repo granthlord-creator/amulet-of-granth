@@ -39,6 +39,7 @@ Your run is saved in the browser every few seconds and when you close the tab. A
 | Read a scroll or drink a potion | Shift+R or Shift+Q | Double-click or right-click it |
 | Take the stairs (up or down) | Enter (walks to the stairs down first, once you've seen them) | Click the stairs while standing on them |
 | Travel across the floor | V opens the large map | Click a spot on the minimap or the large map |
+| Travel to another floor | Shift+V, then the arrow keys and Enter | Click the boot under the minimap, then a floor |
 | Wear or drop an item | Shift+W or Shift+D | Drag it in the bag |
 | Name the items on the floor | Hold Alt | Point at one to see what it does |
 | Use the bag | Arrow keys and Enter, or an item's letter | Double-click, right-click or drag |

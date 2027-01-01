@@ -26,9 +26,11 @@ from aog.states.game_state_machine import GameStateMachine
 from aog.states.state_factory_protocol import StateFactoryProtocol
 from aog.ui.character_preview_panel import CharacterPreviewPanel
 from aog.ui.name_field import NameField
+from aog.ui.section_frame import SectionFrame
 from aog.ui.theme.close_button import CloseButton
 from aog.ui.theme.constants import (
     BODY,
+    BRASS,
     BRASS_LIGHT,
     GLASS_EDGE,
     LOSS,
@@ -45,6 +47,7 @@ DEATH_COLUMN = 2
 DEATH_Y = 604
 NAME_COLUMN = 3
 NAME_BOX = pygame.Rect(20, 32, 372, 38)
+FRAME_PAD, FRAME_HEAD = 5, 20
 DEATH_NAMES = {"final": "Final death", "merciful": "Merciful"}
 DEATH_HINTS = {
     "final": "Time Sands can't bring you back once you die.",
@@ -54,7 +57,7 @@ SCREEN = pygame.Rect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT).inflate(-28, -28)
 PREVIEW = pygame.Rect(406, 84, 856, 572)
 BEGIN = pygame.Rect(SCREEN_WIDTH - 218, 666, 200, 40)
 HINT_Y = 674
-HINTS = (("Up", ""), ("Down", "Choose"), ("Tab", "Next"), ("Esc", "Back"))
+HINTS = (("Up", ""), ("Down", "Choose"), ("Tab", "Next list"), ("Esc", "Back"))
 
 
 class CharacterSelectState(BaseGameState):
@@ -81,6 +84,7 @@ class CharacterSelectState(BaseGameState):
         self.column = 0
         self._preview = CharacterPreviewPanel(services.theme, services.assets)
         self.name_field = NameField(services.theme)
+        self._frame = SectionFrame(services.theme)
         self._clock = 0.0
 
     @property
@@ -92,6 +96,12 @@ class CharacterSelectState(BaseGameState):
         if column == DEATH_COLUMN:
             return pygame.Rect(COLUMN_X[index], DEATH_Y, COLUMN_W, ROW - 6)
         return pygame.Rect(COLUMN_X[column], LIST_TOP + index * ROW, COLUMN_W, ROW - 6)
+
+    def section(self, column: int) -> pygame.Rect:
+        """The frame around all rows of one list, with room for its title."""
+        rows = [self._row_rect(column, index) for index in range(len(self.lists[column]))]
+        area = rows[0].unionall(rows[1:]).inflate(FRAME_PAD * 2, FRAME_PAD * 2)
+        return pygame.Rect(area.x, area.y - FRAME_HEAD, area.w, area.h + FRAME_HEAD)
 
     def _hit(self, pos: tuple[int, int]) -> tuple[int, int] | None:
         for column, keys in enumerate(self.lists):
@@ -182,11 +192,10 @@ class CharacterSelectState(BaseGameState):
         text, frames = self._services.theme.text, self._services.theme.frames
         active, chosen = self.column == DEATH_COLUMN, self.selected[DEATH_COLUMN]
         middle = (COLUMN_X[0] + COLUMN_X[1] + COLUMN_W) // 2
-        color = LOSS if active else MUTED
-        text.draw(screen, "Difficulty", (middle, DEATH_Y - 28), color, 26, center=True)
+        self._frame.draw(screen, self.section(DEATH_COLUMN), "Difficulty", LOSS, active)
         for index, key in enumerate(self.lists[DEATH_COLUMN]):
             rect, picked = self._row_rect(DEATH_COLUMN, index), index == chosen
-            border = (LOSS if active else BRASS_LIGHT) if picked else GLASS_EDGE
+            border = (LOSS if active else BRASS) if picked else GLASS_EDGE
             frames.slot(screen, rect, border, picked or bool(rect.collidepoint(mouse)))
             place = (rect.centerx, rect.y + 12)
             text.draw(screen, DEATH_NAMES[key], place, LOSS if picked else BODY, center=True)
@@ -197,14 +206,12 @@ class CharacterSelectState(BaseGameState):
         theme, content = self._services.theme, self._services.assets.content
         title, source = TITLES[column]
         active, color = column == self.column, SOURCE_COLORS[source]
-        middle = COLUMN_X[column] + COLUMN_W // 2
-        head = color if active else MUTED
-        theme.text.draw(screen, title, (middle, LIST_TOP - 34), head, 34, center=True)
+        self._frame.draw(screen, self.section(column), title, color, active)
         table = content.races if column == 0 else content.classes
         for index, key in enumerate(self.lists[column]):
             rect = self._row_rect(column, index)
             chosen = index == self.selected[column]
-            border = (color if active else BRASS_LIGHT) if chosen else GLASS_EDGE
+            border = (color if active else BRASS) if chosen else GLASS_EDGE
             theme.frames.slot(screen, rect, border, chosen or bool(rect.collidepoint(mouse)))
             text_color = color if chosen else BODY
             theme.text.draw(

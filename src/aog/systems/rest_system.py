@@ -39,7 +39,7 @@ class RestSystem:
             return "Can't rest in a boss fight"
         if any(world.spotted(monster) for monster in world.monsters()):
             return "Can't rest with an enemy in view"
-        if self._suffers(player):
+        if self.suffers(player):
             return "Can't rest while poisoned, bleeding or burning"
         if self.is_fresh(player):
             return "You don't need rest"
@@ -48,7 +48,8 @@ class RestSystem:
         return None
 
     @staticmethod
-    def _suffers(player: Entity) -> bool:
+    def suffers(player: Entity) -> bool:
+        """Whether something hurts the hero turn after turn."""
         status = player.status
         return bool(status.poison_turns or status.bleed_turns or status.dots)
 

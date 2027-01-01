@@ -26,13 +26,18 @@ TIME_TOOLS: tuple[tuple[str, str], ...] = (
     ("peek", "peek"),
     ("rest", "rest"),
 )
-BOOK_TOOLS: tuple[tuple[str, str], ...] = (("bag", "bag"), ("spells", "spellbook"))
+BOOK_TOOLS: tuple[tuple[str, str], ...] = (
+    ("bag", "bag"),
+    ("spells", "spellbook"),
+    ("travel", "travel"),
+)
 TOOL_LOOKS: dict[str, tuple[str, tuple[int, int, int]]] = {
     "rewind": ("rewind", TIME),
     "peek": ("eye", TIME),
     "rest": ("moon", DREAM),
     "bag": ("bag", SAND),
     "spells": ("book", SOURCE_COLORS["magic"]),
+    "travel": ("boot", SAND),
 }
 # Name, what it does and what it costs.
 HOTBAR_HINTS: dict[str, tuple[str, str, str]] = {
@@ -45,6 +50,7 @@ HOTBAR_HINTS: dict[str, tuple[str, str, str]] = {
     ),
     "bag": ("Character and bag", "Your gear and stats.", ""),
     "spells": ("Spellbook", "Choose the spells on this bar.", ""),
+    "travel": ("Travel", "Go to any floor you know, if the way is safe.", ""),
 }
 HOTBAR_SIZE = 56
 HOTBAR_GAP = 8

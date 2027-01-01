@@ -1,6 +1,6 @@
 # Shops, gold and travel
 
-The first draft, written on 1 January 2027. **Nothing here is built.**
+The first draft, written on 1 January 2027. **Travel is built, the rest is not.**
 
 **Decided by Kemal**
 
@@ -9,7 +9,8 @@ The first draft, written on 1 January 2027. **Nothing here is built.**
 - There are different kinds of shops: weapons, armour, trinkets, books and variety. A run doesn't have to see all of them.
 - Shops never close. The Bazaar is the one exception: **one visit per portal**.
 - **No selling.**
-- No Dream Sands for sale. Time Sands perhaps.
+- No Dream Sands for sale. **One Time Sand per Variety shop, for 120 gold.** Kemal is still torn on it, so look at it again after a playtest.
+- **Thieves take a third of your gold,** and you get it back if you kill them.
 - A rare portal leads to the **Pomegranate River Bazaar**, where any kind of shop can appear.
 - **Travel:** click a place you know, such as Dungeon 5, and if it is safe you are there at once.
 
@@ -147,9 +148,11 @@ The Goblin Pickpocket and the Grave Robber take **a third of your gold** instead
 
 ## 6. Travel
 
+**Built on 1 January 2027.** Shops and portals join the list once they exist.
+
 Shops that never close need this. Otherwise the best way to play is a long walk back.
 
-**How it looks:** a **Travel** button beside the minimap, and **Shift+V**. It opens a list of every floor you have visited:
+**How it looks:** a **Travel** button under the minimap, and **Shift+V**. It opens a list of every floor you have visited:
 
 | Floor | What you know there |
 |---|---|
@@ -162,7 +165,7 @@ Click a floor to arrive at its nearest stairs, or click a shop, altar or portal 
 
 **What is "safe"?** Two checks:
 
-1. **Before you leave:** no enemy in sight or after you, no boss fight, and you are not poisoned, bleeding or burning. Otherwise the button says why not.
+1. **Before you leave:** no enemy in sight that is after you, no boss fight, and you are not poisoned, bleeding or burning. Otherwise the button says why not.
 2. **On the way:** the game really walks the route, but so fast that you only see yourself arrive. If a new enemy comes into view, you stop there: *"Troll spotted on Dungeon 7!"*
 
 **Why walk instead of teleporting?**
@@ -183,7 +186,7 @@ Click a floor to arrive at its nearest stairs, or click a shop, altar or portal 
 
 ## 7. Building order
 
-1. **Travel.** It stands alone and is useful without shops.
+1. **Travel (done).** It stands alone and is useful without shops.
 2. **Values and gold:** the value of every item, piles on the floor, a counter on the screen.
 3. **Shops:** placing, stock, the shop window, Time Sands.
 4. **Thieves** that take gold.
@@ -191,7 +194,6 @@ Click a floor to arrive at its nearest stairs, or click a shop, altar or portal 
 
 Gold and shops should reach players together, because gold alone does nothing.
 
-## 8. Still open
+## 8. Look at again after a playtest
 
-1. Should Time Sands be for sale at all? *Proposal: yes, one per Variety shop for 120.*
-2. Do thieves take gold? *Proposal: yes, a third of it, and you get it back if you kill them.*
+- **Time Sands for sale.** Does buying one make rewinding too safe, or does nobody want to pay 120 for it?

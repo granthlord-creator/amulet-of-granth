@@ -68,6 +68,9 @@ BINDINGS: tuple[KeyBinding, ...] = (
     KeyBinding("drop", "Drop", InputAction.DROP, (KeyChord.shift(pygame.K_d),)),
     KeyBinding("spellbook", "Spellbook", InputAction.OPEN_SPELLBOOK, (pygame.K_m,)),
     KeyBinding("map", "Large map", InputAction.OPEN_MAP, (pygame.K_v,)),
+    KeyBinding(
+        "travel", "Travel", InputAction.OPEN_TRAVEL, (KeyChord.shift(pygame.K_v),)
+    ),
     KeyBinding("help", "Help", InputAction.HELP, (pygame.K_F1, pygame.K_SLASH)),
     *(
         KeyBinding(

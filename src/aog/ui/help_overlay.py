@@ -45,6 +45,7 @@ ACTIONS: tuple[tuple[tuple[str, ...], str], ...] = (
     (("wear", "drop"), "Wear or wield, drop"),
     (("spellbook",), "Spellbook"),
     (("map",), "Large map"),
+    (("travel",), "Travel to a floor you know"),
     (("labels",), "Hold to name the items on the floor"),
     (("Esc",), "Pause, settings and saving"),
 )

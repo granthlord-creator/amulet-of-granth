@@ -28,6 +28,7 @@ class InputAction(Enum):
     OPEN_BAG = auto()
     OPEN_SPELLBOOK = auto()
     OPEN_MAP = auto()
+    OPEN_TRAVEL = auto()
     STAIRS = auto()
     REWIND = auto()
     PEEK = auto()

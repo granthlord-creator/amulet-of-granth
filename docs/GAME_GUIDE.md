@@ -65,6 +65,7 @@ Auto-explore and automatic pickup ignore items you dropped yourself, until you p
 | Shift+W, Shift+D | Wear or wield, drop |
 | M | Spellbook |
 | V | Large map |
+| Shift+V | Travel to a floor you know |
 | Alt | Hold to name the items on the floor |
 | F1 | Help |
 | Ctrl+S | Save. The game also saves by itself on every floor you reach |
@@ -75,6 +76,14 @@ These are the default keys. Esc > Settings > Change keys puts any of them somewh
 **Without the mouse:** in the bag, the arrow keys move from item to item and to the Sort button, and Enter opens a menu of what you can do. Pressing an item's letter opens the same menu. In the spellbook, a spell's letter or Enter puts it on the hotbar. While aiming, blinking or on the large map, the movement keys move a cursor (Shift: five tiles), Tab jumps to the next target and Enter confirms. Space takes the nearest enemy if you haven't moved the cursor.
 
 Click an explored spot on the minimap or the large map to walk there. Every automatic walk stops when a new enemy comes into view.
+
+**Travel:** the boot button under the minimap or Shift+V lists every floor you have visited, with the altars you have seen there. Click a floor to go to the stairs where you would arrive, or click an altar to go right to it.
+
+- The way is really walked, over ground you have explored, but almost instantly. It takes as many turns as walking it yourself.
+- You stop when a new enemy comes into view, even one that hasn't noticed you. Travel again to go on.
+- You can't set out in a boss fight, with an enemy in sight that is after you, or while poisoned, bleeding or burning.
+- **Back to where you were** leads to the place where your last trip began. The game forgets that place when you close it.
+- A floor says "No known way" when you have only reached it past unexplored ground.
 
 A small blue diamond on the bag button means that you carry something new. The same sign marks the item in the bag, until you point at it or close the bag.
 

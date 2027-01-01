@@ -31,15 +31,19 @@ from aog.input.constants import REWIND_HOLD_DELAY
 from aog.rendering.constants import GREY, RED
 from aog.states.playing.aim_controller import AimController
 from aog.states.playing.auto_pilot import AutoPilot
+from aog.states.playing.floor_atlas import FloorAtlas
 from aog.states.playing.game_session import GameSession
 from aog.states.playing.target_request import TargetRequest
 from aog.states.playing.travel_planner import TravelPlanner
+from aog.states.playing.voyage import Voyage
 from aog.systems.crafts.brew_rules import BOMB_KEY
 from aog.systems.faith.constants import LOUD_NOISE
 from aog.systems.game_rules import GameRules
+from aog.systems.travel_rules import TravelRules
 from aog.ui.brew_picker_panel import BrewOption, BrewPickerPanel
 from aog.ui.closed_place import ClosedPlace
 from aog.ui.hotbar_powers import HotbarPowers
+from aog.ui.travel.known_floor import KnownFloor, KnownPlace
 
 
 class PlayerController:
@@ -63,6 +67,11 @@ class PlayerController:
         self._dared: tuple[str, int] | None = None
         self.settings_open = False
         self.travel = TravelPlanner(session)
+        self.voyage = Voyage(session, autopilot, self.travel)
+        self._atlas = FloorAtlas(session)
+        self.travel_open = False
+        self.known_floors: tuple[KnownFloor, ...] = ()
+        self.way_back: KnownPlace | None = None
         self.blink_for: int | None = None
         self.aim = AimController(session)
         self.brew_options: tuple[BrewOption, ...] = ()
@@ -89,6 +98,7 @@ class PlayerController:
         """Close everything that is open over the map and stop aiming."""
         self.release_keys()
         self.inventory_open = self.spellbook_open = self.map_open = False
+        self.travel_open = False
         self.brew_options, self.blink_for = (), None
         self.aim.cancel()
         self.stop_looking()
@@ -113,6 +123,7 @@ class PlayerController:
 
     def rewind(self) -> None:
         if self.session.rewind():
+            self.voyage.cancel()
             self.autopilot.path.clear()
             self.aim.begin_echo(self.session.timeline.echo_turns)
 
@@ -177,6 +188,8 @@ class PlayerController:
         elif slot_id == "spells":
             self.spellbook_open = not self.spellbook_open
             self.release_keys()
+        elif slot_id == "travel":
+            self.open_travel()
 
     def _begin_ability(self, key: str) -> None:
         """Start aiming, but let an Alchemist with potions choose one for the bomb first."""
@@ -308,6 +321,34 @@ class PlayerController:
     def open_map(self) -> None:
         self.release_keys()
         self.map_open, self.map_spot = True, None
+
+    def open_travel(self) -> None:
+        """Show every known floor; a walk that is under way ends here."""
+        self.release_keys()
+        self.autopilot.reset()
+        self.known_floors, self.way_back = self._atlas.floors(), None
+        origin = self.voyage.origin
+        if origin is not None and origin[0] != self.world.floor:
+            floor, spot = origin
+            label = f"Back to where you were on {self.world.content.place_name(floor)}"
+            self.way_back = self._atlas.place(floor, spot, label)
+        self.travel_open = True
+
+    def travel_refusal(self) -> str | None:
+        return TravelRules.refusal(self.world)
+
+    def set_out(self, place: KnownPlace | None) -> None:
+        """Begin a trip to a place from the travel window."""
+        if place is None or (place.spot is None and place.floor == self.world.floor):
+            return
+        reason = self.travel_refusal()
+        if reason is None and not place.reachable:
+            reason = "No known way there"
+        self.travel_open = False
+        if reason is not None:
+            self.flash(reason, GREY)
+        else:
+            self.voyage.begin(place)
 
     def start_blink(self, bag_index: int) -> None:
         self.inventory_open = False

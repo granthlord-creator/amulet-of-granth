@@ -75,6 +75,7 @@ from aog.states.playing.modes.pause_mode import PauseMode
 from aog.states.playing.modes.settings_mode import SettingsMode
 from aog.states.playing.modes.spellbook_mode import SpellbookMode
 from aog.states.playing.modes.targeting_mode import TargetingMode
+from aog.states.playing.modes.travel_mode import TravelMode
 from aog.states.playing.play_outcome import PlayOutcome
 from aog.states.playing.player_controller import PlayerController
 from aog.states.playing.playing_view import PlayingView
@@ -162,6 +163,7 @@ class PlayingState(BaseGameState):
         autopilot = AutoPilot(self.session, AutoExploreStrategy())
         self.session.floor_listeners += [autopilot.reset, self.autosave]
         self.controller = PlayerController(self.session, autopilot, AutoAttackStrategy())
+        self.controller.voyage.halt_listeners.append(self.autosave)
         bag_size = timeline.rules.content.progression.inventory_size
         self.inventory = InventoryController(
             self.controller,
@@ -221,6 +223,7 @@ class PlayingState(BaseGameState):
         self._book = SpellbookMode(
             self.controller, self.spellbook, services.sounds, settings.keys
         )
+        self._travel = TravelMode(self.controller, self.view.travel, settings.keys)
         self._altar = AltarMode(self.controller, services.sounds)
         self._brew = BrewPickMode(self.controller, self.view.brews, settings.keys)
         self._aim = TargetingMode(
@@ -242,6 +245,7 @@ class PlayingState(BaseGameState):
                 self._settings,
                 self._brew,
                 self._altar,
+                self._travel,
             ),
             aiming=(self._blink, self._aim, self._look),
         )
@@ -269,6 +273,8 @@ class PlayingState(BaseGameState):
             return self._book
         if self.controller.map_open:
             return self._map
+        if self.controller.travel_open:
+            return self._travel
         if self.controller.altar_open:
             return self._altar
         if self.controller.looking:
@@ -364,7 +370,9 @@ class PlayingState(BaseGameState):
         return self._saver.save_now()
 
     def autosave(self) -> None:
-        self._saver.autosave()
+        """Floors that a trip only passes through are not worth a save of their own."""
+        if not self.controller.voyage.passing:
+            self._saver.autosave()
 
     def suspend(self) -> None:
         """Store what closing the window would store, but keep playing."""
@@ -416,9 +424,11 @@ class PlayingState(BaseGameState):
         if session.impact.consume_hitstop(dt * session.settings.animation.rate):
             return
         if self.choosing:
+            controller.voyage.cancel()
             controller.autopilot.exploring = False
             controller.autopilot.path.clear()
         else:
+            controller.voyage.update()
             controller.autopilot.update(dt)
         session.update(dt)
         if session.settings.lighting.lit:

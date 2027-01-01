@@ -1,0 +1,103 @@
+"""
+Classes or Structs:
+    FloorAtlas: Lists the visited floors, what the player knows there and whether a way leads there.
+
+Purpose:
+    This module answers where the hero could travel.
+    It only uses ground the player has explored, so the list never gives a secret away.
+    A floor that was reached by magic alone may have no known way, and then it says so.
+
+Description:
+    FloorAtlas reads the GameSession and searches each floor with the PathFinder.
+    It follows the stairs away from the current floor and stops where the known ground ends.
+    The answer is built once when the window opens, because nothing moves while it is open.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+from aog.ai.path_finder import PathFinder
+from aog.core.types import Point
+from aog.ecs.world import World
+from aog.rendering.altar_renderer import SIGN_PREFIX
+from aog.states.playing.game_session import GameSession
+from aog.ui.travel.known_floor import KnownFloor, KnownPlace
+from aog.world.game_map import GameMap
+
+
+class FloorAtlas:
+    def __init__(self, session: GameSession) -> None:
+        self._session = session
+
+    @property
+    def _world(self) -> World:
+        return self._session.world
+
+    def floors(self) -> tuple[KnownFloor, ...]:
+        """Every visited floor from the top down."""
+        entries = self._entries()
+        return tuple(self._floor(n, entries.get(n)) for n in sorted(self._world.visited))
+
+    def place(self, floor: int, spot: Point, label: str) -> KnownPlace:
+        """A spot the hero has been to, such as where the last trip began."""
+        return KnownPlace(floor, spot, label, self._leads(floor, self._entries().get(floor), spot))
+
+    def _entries(self) -> dict[int, Point]:
+        """Where the hero would arrive on each floor that a known way leads to."""
+        here = self._world.floor
+        found = {here: self._world.player.position.point}
+        for step in (-1, 1):
+            number, at = here, found[here]
+            while number + step in self._world.visited:
+                game_map = self._map(number)
+                leave = game_map.stairs_down if step > 0 else game_map.stairs_up
+                if leave is None or not self._leads(number, at, leave):
+                    break
+                number += step
+                arrival = self._map(number)
+                at = arrival.start if step > 0 else arrival.stairs_down
+                if at is None:
+                    break
+                found[number] = at
+        return found
+
+    def _floor(self, number: int, entry: Point | None) -> KnownFloor:
+        world = self._world
+        current = number == world.floor
+        altars = world.altars if current else world.floors[number].altars
+        explored = self._explored(number)
+        places = []
+        for spot, key in sorted(altars.items()):
+            if not explored[spot]:
+                continue
+            god = world.content.gods[key]
+            places.append(
+                KnownPlace(
+                    number,
+                    spot,
+                    god.name.split()[-1],
+                    self._leads(number, entry, spot),
+                    f"{SIGN_PREFIX}{key}",
+                    god.color,
+                )
+            )
+        name = world.content.place_name(number)
+        arrival = KnownPlace(number, None, name, entry is not None)
+        return KnownFloor(arrival, world.floors[number].name, current, tuple(places))
+
+    def _leads(self, number: int, start: Point | None, goal: Point) -> bool:
+        if start is None:
+            return False
+        if start == goal:
+            return True
+        ground = self._map(number).walkable & self._explored(number)
+        return bool(ground[goal]) and bool(PathFinder.path(ground, start, goal))
+
+    def _map(self, number: int) -> GameMap:
+        world = self._world
+        return world.game_map if number == world.floor else world.floors[number].game_map
+
+    def _explored(self, number: int) -> np.ndarray:
+        shape = self._map(number).walkable.shape
+        return self._session.exploration.explored(number, shape)

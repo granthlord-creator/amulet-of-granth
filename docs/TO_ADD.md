@@ -4,7 +4,7 @@ Features we agreed the game should get, but have not started.
 
 - **Tune the first boss.** The class Echoes and their level-up rewards are in, so make Grumhold match how strong heroes have become.
 - **Sands as a reward.** Kemal's idea, for later: some rewards offer a choice between +2 Time Sands and +1 Dream Sand, so the pick shapes your playstyle: bolder rewinding or safer recovery. Still open: which rewards offer it, and whether it raises the maximum, what each floor gives, or both. See [SANDS_DESIGN.md](SANDS_DESIGN.md).
-- **Shops, gold and travel.** Every item gets a gold value, five kinds of shops sell them, a rare portal leads to the Pomegranate River Bazaar, and you can travel to any floor you know with a click. Drafted, and waiting for Kemal's answers. See [SHOP_DESIGN.md](SHOP_DESIGN.md).
+- **Shops and gold.** Every item gets a gold value, five kinds of shops sell them, and a rare portal leads to the Pomegranate River Bazaar. Designed and decided. Travel, the first step, is in the game. See [SHOP_DESIGN.md](SHOP_DESIGN.md).
 - **Chronari and the Chronomancer's Hourglass.** Taken out for now. Both need a new design for the new Sands. See [SHELVED.md](SHELVED.md).
 - **Class progression.** Ultimates, upgrades and Limit Breaks from level 25 to 40. All nine classes are built up to level 20. See [CLASS_PROGRESSION.md](CLASS_PROGRESSION.md).
 - **Crimson Veil, after the playtest.** The Blood Warlock's Crimson Veil is much weaker than Vein Rip in tests. One idea, not tested: spells cost no blood while the shield holds. Kemal wants to playtest first.

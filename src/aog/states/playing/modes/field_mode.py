@@ -61,6 +61,7 @@ class FieldMode(BasePlayMode):
             c.labels_held = event.type == pygame.KEYDOWN
             return None
         if event.type == pygame.KEYDOWN:
+            c.voyage.cancel()
             c.autopilot.path.clear()
             if c.autopilot.exploring:
                 c.autopilot.exploring = False
@@ -75,6 +76,7 @@ class FieldMode(BasePlayMode):
             elif held is InputAction.PEEK:
                 c.peek_held = False
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            c.voyage.cancel()
             c.autopilot.exploring = False
             self._click(event.pos)
         return None
@@ -102,6 +104,8 @@ class FieldMode(BasePlayMode):
             c.spellbook_open = True
         elif action is InputAction.OPEN_MAP:
             c.open_map()
+        elif action is InputAction.OPEN_TRAVEL:
+            c.open_travel()
         elif action is InputAction.STAIRS:
             c.use_stairs()
         elif action is InputAction.REWIND:
