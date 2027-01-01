@@ -65,7 +65,7 @@ Items marked **Done** are in the game (17 of 22). Kemal paused this work on 23 D
 - **Monster book** (U). Remembers every monster you have met and what it can do. Wait for the new branches.
 - **Controller support** (AF). Play with a gamepad.
 - **Colour-blind mode** (AB). Shapes as well as colours for enemies, items and stairs. Not yet.
-- **Shopping list.** Once shops exist, the game keeps a list of the shops you have met and can walk you back to them automatically.
+- **Shopping list.** Done: the travel list (Shift+V) shows every shop you have met and takes you there.
 
 ## Rejected
 

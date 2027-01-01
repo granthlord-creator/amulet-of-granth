@@ -29,6 +29,7 @@ class MonsterComponent:
     brain: BrainComponent = field(default_factory=BrainComponent)
     pastime: PastimeComponent = field(default_factory=PastimeComponent)
     carried: str = ""
+    purse: int = 0
     champion: ChampionComponent | None = None
     boss: bool = False
     remains: str = ""
@@ -37,3 +38,8 @@ class MonsterComponent:
     summoned: bool = False
     court: CourtComponent | None = None
     poison_resist: int = 0
+
+    @property
+    def laden(self) -> bool:
+        """It got away with something and only wants to run."""
+        return bool(self.carried or self.purse)

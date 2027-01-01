@@ -20,7 +20,9 @@ import numpy as np
 from aog.ai.path_finder import PathFinder
 from aog.core.types import Point
 from aog.ecs.world import World
+from aog.factories.shop_placer import ShopPlacer
 from aog.rendering.altar_renderer import SIGN_PREFIX
+from aog.rendering.shop_renderer import SIGN_PREFIX as SHOP_SIGN
 from aog.states.playing.game_session import GameSession
 from aog.ui.travel.known_floor import KnownFloor, KnownPlace
 from aog.world.game_map import GameMap
@@ -82,9 +84,26 @@ class FloorAtlas:
                     god.color,
                 )
             )
+        places += self._shops(number, entry)
         name = world.content.place_name(number)
         arrival = KnownPlace(number, None, name, entry is not None)
         return KnownFloor(arrival, world.floors[number].name, current, tuple(places))
+
+    def _shops(self, number: int, entry: Point | None) -> list[KnownPlace]:
+        """Every merchant the hero has seen here, with what the purse would pay for."""
+        world, trade = self._world, self._session.rules.trade
+        shops = world.shops if number == world.floor else world.floors[number].shops
+        found = []
+        for spot, shop in shops.items():
+            if not self._explored(number)[spot]:
+                continue
+            kind, front = world.content.shops.kinds[shop.kind], ShopPlacer.front(spot)
+            left, paid = trade.affordable(world, shop)
+            about = f"{kind.name}: you can afford {paid} of its {left} goods"
+            leads = self._leads(number, entry, front)
+            sign = f"{SHOP_SIGN}{shop.kind}"
+            found.append(KnownPlace(number, front, kind.short, leads, sign, kind.color, about))
+        return found
 
     def _leads(self, number: int, start: Point | None, goal: Point) -> bool:
         if start is None:

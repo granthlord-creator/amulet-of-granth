@@ -125,6 +125,7 @@ def test_only_known_harmful_items_are_ignored(kit, key):
     session.explored[:] = True
     x, y = world.player.position.point
     world.floor_items = {(x + 3, y): key}
+    world.gold_piles.clear()
     unwanted = session.rules.interest.unwanted
     assert unwanted(world) == set()
     world.identification.learn(key)

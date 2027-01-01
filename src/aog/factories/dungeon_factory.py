@@ -26,6 +26,7 @@ from aog.factories.altar_planner import AltarPlanner
 from aog.factories.champion_promoter import ChampionPromoter
 from aog.factories.encounter_planner import EncounterPlanner
 from aog.factories.floor_populator import FloorPopulator
+from aog.factories.gold_placer import GoldPlacer
 from aog.factories.monster_factory import MonsterFactory
 from aog.factories.pastime_assigner import PastimeAssigner
 from aog.factories.scene_director import SceneDirector
@@ -62,6 +63,7 @@ class DungeonFactory:
         self._champions = ChampionPromoter(content)
         self._treasures = TreasurePlanner(content)
         self._altars = AltarPlanner(content)
+        self._gold = GoldPlacer(content.shops.gold)
 
     def build_biome(self, seed: int, biome_key: str, existing: set[int]) -> dict[int, FloorState]:
         content = self._content
@@ -121,6 +123,7 @@ class DungeonFactory:
             self._pastimes.assign(floor_state, groups, derive_rng(seed, f"pastimes:{number}"))
             gods = self._altars.on_floor(seed, number)
             AltarPlacer.place(floor_state, gods, derive_rng(seed, f"altars:{number}"))
+            self._gold.place(floor_state, number, derive_rng(seed, f"gold:{number}"))
         return built
 
     def _inhabitants(

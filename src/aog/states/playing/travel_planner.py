@@ -22,6 +22,7 @@ import numpy as np
 from aog.ai.path_finder import PathFinder
 from aog.content import modifier_keys as mk
 from aog.core.types import Point
+from aog.factories.shop_placer import ShopPlacer
 from aog.states.playing.game_session import GameSession
 
 SNAP_TILES = 3
@@ -78,6 +79,8 @@ class TravelPlanner:
             return "Stairs down"
         if mark == world.game_map.stairs_up:
             return "Stairs up"
+        if mark in world.shops:
+            return world.content.shops.kinds[world.shops[mark].kind].name
         return naming.name(world, world.floor_items[mark])
 
     def _mark_near(self, tile: Point, senses_items: bool = False) -> Point | None:
@@ -85,6 +88,7 @@ class TravelPlanner:
         stairs = (world.game_map.stairs_down, world.game_map.stairs_up)
         marks = [spot for spot in stairs if spot is not None and explored[spot]]
         marks += [spot for spot in world.floor_items if senses_items or explored[spot]]
+        marks += [spot for spot in world.shops if explored[spot]]
         near = [spot for spot in marks if self._distance(spot, tile) <= MARK_TILES]
         return min(near, key=lambda spot: self._distance(spot, tile), default=None)
 
@@ -98,6 +102,8 @@ class TravelPlanner:
         start[world.player.position.point] = True
         reach = PathFinder.distance_map(walk, start)
         mark = self._mark_near(tile)
+        if mark in world.shops:
+            mark = ShopPlacer.front(mark)
         if mark is not None and not PathFinder.unreachable(int(reach[mark])):
             return mark
         x, y = tile

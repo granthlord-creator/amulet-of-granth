@@ -38,6 +38,7 @@ from aog.systems.gear_traits.kill_traits import KillTraits
 from aog.systems.loot_system import LootSystem
 from aog.systems.remains.remains_rules import RemainsRules
 from aog.systems.stats_system import StatsSystem
+from aog.systems.trade.gold_system import GoldSystem
 from aog.systems.traits.modifier_system import ModifierSystem
 from aog.systems.twins.twin_rules import TwinRules
 from aog.systems.witness_system import WitnessSystem
@@ -151,6 +152,7 @@ class DeathSystem(BaseSystem):
     def _return_stolen(self, world: World, victim: Entity, events: list[BaseEvent]) -> None:
         """A dead thief always leaves what it took, however crowded the floor is."""
         assert victim.monster is not None
+        GoldSystem.spill(world, victim, events)
         key, victim.monster.carried = victim.monster.carried, ""
         x, y = victim.position.point
         if key and self._loot.drop_near(world, x, y, key, SURE_REACH):

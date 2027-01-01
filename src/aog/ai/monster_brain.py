@@ -82,6 +82,7 @@ from aog.systems.faith.silence_rules import SilenceRules
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.ranged.constants import BLINDED
 from aog.systems.remains.remains_rules import RemainsRules
+from aog.systems.trade.gold_system import GoldSystem
 from aog.systems.webs.web_rules import WebRules
 from aog.systems.zones.zone_system import ZoneSystem
 
@@ -101,6 +102,7 @@ class MonsterBrain(BaseMonsterAi):
         monsters: MonsterFactory,
         projectiles: ProjectileSystem,
         charges: ChargeRules,
+        gold: GoldSystem,
     ) -> None:
         self._chase = ChaseAi(combat, caster)
         self._turned = TurnedAi(combat)
@@ -111,7 +113,7 @@ class MonsterBrain(BaseMonsterAi):
             CALLER: CallerBehaviour(),
             PROTECTOR: ProtectorBehaviour(),
             HELPER: HelperBehaviour(),
-            THIEF: ThiefBehaviour(combat),
+            THIEF: ThiefBehaviour(combat, gold),
             TROLL_KING: TrollKingBehaviour(zones),
             FLUTTER: FlutterBehaviour(combat),
             SPLITTER: SplitterBehaviour(monsters),

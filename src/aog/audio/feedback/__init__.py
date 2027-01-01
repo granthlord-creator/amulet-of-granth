@@ -28,6 +28,7 @@ from aog.audio.feedback.projectile_sound_feedback import ProjectileSoundFeedback
 from aog.audio.feedback.queen_sound_feedback import QueenSoundFeedback
 from aog.audio.feedback.sound_context import SoundContext
 from aog.audio.feedback.status_sound_feedback import StatusSoundFeedback
+from aog.audio.feedback.trade_sound_feedback import TradeSoundFeedback
 
 SOUND_FEEDBACK = (
     ChampionSoundFeedback,
@@ -39,6 +40,7 @@ SOUND_FEEDBACK = (
     InterfaceSoundFeedback,
     CryptSoundFeedback,
     QueenSoundFeedback,
+    TradeSoundFeedback,
 )
 
 __all__ = [
@@ -55,4 +57,5 @@ __all__ = [
     "SOUND_FEEDBACK",
     "SoundContext",
     "StatusSoundFeedback",
+    "TradeSoundFeedback",
 ]

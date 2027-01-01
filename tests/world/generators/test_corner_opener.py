@@ -57,6 +57,7 @@ def test_auto_explore_shows_the_stairs(kit):
         world = kit.world(seed, "rogue", "halfling")
         kit.rules.floors.enter(world, 2)
         world.entities[:] = [world.player]
+        world.gold_piles.clear()
         explored, ignore = world.visible.copy(), set(world.floor_items)
         for _ in range(4000):
             decision = AutoExploreStrategy().decide(world, explored, ignore)

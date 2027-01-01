@@ -21,6 +21,7 @@ from aog.ecs.world import World
 from aog.events.coffin_opened_event import CoffinOpenedEvent
 from aog.events.loot_dropped_event import LootDroppedEvent
 from aog.systems.loot_system import LootSystem
+from aog.systems.trade.gold_system import GoldSystem
 
 SURE_REACH = 30
 
@@ -36,6 +37,8 @@ class CoffinSystem:
         key = world.coffins.pop(tile)
         events.append(CoffinOpenedEvent(*tile))
         spot = self._loot.drop_near(world, *tile, key, SURE_REACH) if key else None
+        if GoldSystem.collect(world, events, tile) and spot is None:
+            return True
         if spot is None:
             world.log("You push the lid aside. The coffin is empty.")
             return True

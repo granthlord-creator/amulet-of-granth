@@ -36,6 +36,7 @@ from aog.content.progression_rules import ProgressionRules
 from aog.content.race_template import RaceTemplate
 from aog.content.ranked_gear_forge import RankedGearForge
 from aog.content.scene_template import SceneTemplate
+from aog.content.shop_book import ShopBook
 from aog.content.special_spawns import SpecialTable
 from aog.content.spell_template import SpellTemplate
 from aog.content.theme_template import ThemeTemplate
@@ -67,6 +68,7 @@ class ContentRegistry:
     appearances: AppearanceTables
     progression: ProgressionRules
     champions: ChampionBook
+    shops: ShopBook
     consumable_keys: tuple[str, ...] = field(default=())
     spells: dict[str, SpellTemplate] = field(default_factory=dict)
     arguments: tuple[ArgumentScript, ...] = field(default=())

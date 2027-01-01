@@ -20,12 +20,14 @@ from __future__ import annotations
 from collections import deque
 
 from aog.commands.base_command import BaseCommand, Record
+from aog.commands.buy_command import BuyCommand
 from aog.content import modifier_keys as mk
 from aog.content.character_choice import CharacterChoice
 from aog.core.base_event import BaseEvent
 from aog.ecs.echo_turn import EchoTurn
 from aog.ecs.world import World
 from aog.events.floor_changed_event import FloorChangedEvent
+from aog.events.time_sand_bought_event import TimeSandBoughtEvent
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.game_rules import GameRules
 from aog.systems.traits.modifiers import Modifiers
@@ -163,8 +165,14 @@ class Timeline:
         if not replaying and command.dream_cost > self.dreams:
             return None
         if not command.takes_time:
+            sand = isinstance(command, BuyCommand) and command.wants_sand(self.world)
+            if sand and not replaying and self.owned_sand >= self.max_sand:
+                return None
             events = command.execute(self.world, self._rules)
             if events is not None:
+                if any(isinstance(event, TimeSandBoughtEvent) for event in events):
+                    self.owned_sand += 1
+                    self._seal()
                 self.history.append(command)
                 self.journal.append(command.to_record())
                 self.revision += 1
@@ -198,7 +206,7 @@ class Timeline:
         return events
 
     def _seal(self) -> None:
-        """The start and the end of a boss fight are final, so no rewind crosses them."""
+        """Boss fights and bought Sands are final, so no rewind crosses this moment."""
         while self._undoable:
             self._undoable.pop().forget()
         self._mementos.clear()

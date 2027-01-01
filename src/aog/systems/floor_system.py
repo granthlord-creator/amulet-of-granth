@@ -26,6 +26,7 @@ from aog.systems.bones.bone_rules import BoneRules
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.fov_system import FovSystem
 from aog.systems.ranged.fletcher import Fletcher
+from aog.systems.trade.shop_founder import ShopFounder
 from aog.systems.twins.twin_rules import TwinRules
 from aog.systems.webs.web_rules import WebRules
 
@@ -38,12 +39,14 @@ class FloorSystem(BaseSystem):
         fov: FovSystem,
         fletcher: Fletcher,
         webs: WebRules,
+        founder: ShopFounder,
     ) -> None:
         super().__init__(content)
         self._dungeon = dungeon
         self._fov = fov
         self._fletcher = fletcher
         self._webs = webs
+        self._founder = founder
 
     def enter(self, world: World, number: int, arriving_from_below: bool = False) -> bool:
         """Leave the current floor and enter floor `number`; True on a first visit."""
@@ -57,12 +60,14 @@ class FloorSystem(BaseSystem):
                 world.floor_items,
                 world.coffins,
                 world.altars,
+                world.shops,
+                world.gold_piles,
             )
         if number not in world.floors:
             spec = self._content.floors[number - 1]
-            world.floors.update(
-                self._dungeon.build_biome(world.seed, spec.biome, set(world.floors))
-            )
+            built = self._dungeon.build_biome(world.seed, spec.biome, set(world.floors))
+            self._founder.found(world.seed, world.hero, built)
+            world.floors.update(built)
         target = world.floors[number]
         world.floor = number
         world.game_map = target.game_map
@@ -84,6 +89,8 @@ class FloorSystem(BaseSystem):
         world.braziers = set(target.game_map.braziers)
         world.coffins = dict(target.coffins)
         world.altars = dict(target.altars)
+        world.shops = dict(target.shops)
+        world.gold_piles = dict(target.gold)
         world.fog.clear()
         world.projectiles.clear()
         world.zones.clear()

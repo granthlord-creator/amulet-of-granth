@@ -71,7 +71,7 @@ class RemainsRules:
         body.health.hp = max(1, body.health.base_max_hp * RAISED_HEALTH_PCT // 100)
         body.status, body.energy.energy = StatusComponent(), 0
         monster.kind, monster.remains, monster.raised = kind, "", True
-        monster.champion, monster.carried = None, ""
+        monster.champion, monster.carried, monster.purse = None, "", 0
         monster.brain, monster.pastime = BrainComponent(fallen_kind=kind), PastimeComponent()
         body.alive = True
         body.awareness.notice(world.player.position.point)

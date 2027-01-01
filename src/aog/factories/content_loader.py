@@ -41,6 +41,7 @@ from aog.factories.gear_forge import GearForge
 from aog.factories.gear_rank_loader import GearRankLoader
 from aog.factories.god_content_loader import GodContentLoader
 from aog.factories.scene_content_loader import SceneContentLoader
+from aog.factories.shop_content_loader import ShopContentLoader
 from aog.factories.spell_content_loader import SpellContentLoader
 from aog.factories.theme_content_loader import ThemeContentLoader
 from aog.factories.trinket_loader import TrinketLoader
@@ -127,6 +128,7 @@ class ContentLoader:
             appearances=self._load_appearances(),
             progression=ProgressionRules(**self._read("progression.json")).with_xp_table(),
             champions=ChampionContentLoader.book(self._read("champions.json")),
+            shops=ShopContentLoader.book(self._read("shops.json")),
             consumable_keys=tuple(k for k, it in items.items() if it.consumable),
             spells=SpellContentLoader().spells(self._read("spells.json")),
             arguments=arguments + SceneContentLoader.scripts(scenes),

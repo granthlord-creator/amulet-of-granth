@@ -19,6 +19,7 @@ import logging
 from collections.abc import Sequence
 
 from aog.commands.base_command import BaseCommand
+from aog.commands.buy_command import BuyCommand
 from aog.commands.cast_spell_command import CastSpellCommand
 from aog.commands.choose_item_command import ChooseItemCommand
 from aog.commands.choose_perk_command import ChoosePerkCommand
@@ -30,6 +31,7 @@ from aog.commands.drop_from_bag_command import DropFromBagCommand
 from aog.commands.drop_worn_item_command import DropWornItemCommand
 from aog.commands.equip_command import EquipCommand
 from aog.commands.fire_ranged_command import FireRangedCommand
+from aog.commands.look_over_command import LookOverCommand
 from aog.commands.make_potion_command import MakePotionCommand
 from aog.commands.memorize_spell_command import MemorizeSpellCommand
 from aog.commands.move_command import MoveCommand
@@ -81,6 +83,8 @@ COMMANDS: dict[str, type[BaseCommand]] = {
     "memorize": MemorizeSpellCommand,
     "send_echo": SendEchoCommand,
     "pray": PrayCommand,
+    "buy": BuyCommand,
+    "look_over": LookOverCommand,
     **DEBUG_COMMANDS,
 }
 

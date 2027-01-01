@@ -55,7 +55,7 @@ Auto-explore and automatic pickup ignore items you dropped yourself, until you p
 | T | Rest: spend 1 Dream Sand for full health and mana |
 | G or , | Pick up |
 | Shift+Enter | On the death or victory screen: same hero, new dungeon |
-| Enter | Take the stairs, or walk to the stairs down once you have seen them |
+| Enter | Take the stairs, pray, or trade with the merchant beside you. Anywhere else: walk to the stairs down once you have seen them |
 | 1 2 3 | Class abilities |
 | 4 to 0 | Spells and shooting |
 | R | Rewind: 1 Time Sand for up to 3 turns, one per press |
@@ -77,7 +77,7 @@ These are the default keys. Esc > Settings > Change keys puts any of them somewh
 
 Click an explored spot on the minimap or the large map to walk there. Every automatic walk stops when a new enemy comes into view.
 
-**Travel:** the boot button under the minimap or Shift+V lists every floor you have visited, with the altars you have seen there. Click a floor to go to the stairs where you would arrive, or click an altar to go right to it.
+**Travel:** the boot button under the minimap or Shift+V lists every floor you have visited, with the altars and merchants you have seen there. Click a floor to go to the stairs where you would arrive, or click an altar or merchant to go right there. Point at a merchant to see how many of the goods you could afford.
 
 - The way is really walked, over ground you have explored, but almost instantly. It takes as many turns as walking it yourself.
 - You stop when a new enemy comes into view, even one that hasn't noticed you. Travel again to go on.
@@ -969,7 +969,7 @@ Ash Cultists, Cult Pyromancers, Frost Shamans, Storm Callers and Rime Wolves don
 | **Caller** | Hunting Dog, Rime Wolf, Undead Wolf | Warns for one action, then wakes everything within 8 tiles. Only calls when someone nearby is still unaware |
 | **Protector** | Goblin Shieldbearer, Crypt Guardian | Stands in front of the nearest shooter, drummer, shaman or Bone Priest. The Shieldbearer's shield halves direct hits from its three front tiles |
 | **Helper** | Orc Drummer | Raises its sticks for one action, then drums. Aware friends within 6 tiles move and strike 30% faster. Every beat also wakes sleepers within 5 tiles |
-| **Thief** | Goblin Pickpocket, Grave Robber | A hit that hurts you also takes one random item from your bag, never worn gear. Then it runs for the stairs down |
+| **Thief** | Goblin Pickpocket, Grave Robber | A hit that hurts you also takes a third of your gold if you carry at least 50, or else one random item from your bag, never worn gear. Then it runs for the stairs down |
 | **Flutterer** | Cave Bat | Bites, flies two steps away and comes back. With no room to fly, it stays and bites |
 | **Splitter** | Slime | On its action, if it lost 40% of its full health since its last one, it becomes two Small Slimes that share what health is left |
 | **Bomber** | Goblin Bomber | Every 5 turns, within 6 tiles, throws a bomb at your tile. It marks 3 x 3 tiles and explodes two turns later for 300% of the thrower's attack. Never throws one that would reach itself |
@@ -1225,6 +1225,28 @@ A floor keeps its number of monsters. A theme changes who they are. Special room
 **Music:** it grows darker in four stages as you near a biome's last floor. In the Dungeon the stages are floors 1-5, 6-10, 11-14 and 15. The Crypts have three slow organ pieces: floors 1-3, 4-9 and 10.
 
 **Light:** torches, stairs and spells light the halls, and every floor is a little darker than the one above it. Light is only decoration. It does not change what you see, your Stealth or what monsters notice.
+
+### Gold and shops
+
+**Gold.** A floor holds about 60 gold plus 5 for each floor of depth, up to 20% more or less, in 4 or 5 piles away from the direct route. In the Crypts one of them often lies in a coffin. Boss floors have none, and monsters never drop any of their own. Gold is picked up by walking over it.
+
+**Merchants** stand in niches in the walls. The Dungeon has 2 to 4 and the Crypts 1 to 3, from Dungeon 3 on, never two on one floor and never the same kind twice in a branch. Walk into a merchant, click them or press Enter beside them.
+
+| Shop | Goods |
+|---|---|
+| Variety | 4 potions or scrolls, 1 enchanting scroll, 1 weapon or piece of armour, 2 trinkets, 1 Time Sand |
+| Weapon | 6 weapons, bows, staves, wands or orbs |
+| Armour | 6 pieces of armour or shields |
+| Trinket | 6 rings, amulets, capes or belts |
+| Book | 4 tomes, 1 Scroll of Identify, 1 enchanting scroll |
+
+- **Value of gear:** by tier 40, 60, 90, 135, 200 or 300, times 2 for Magic, 5 for Awakened and 10 for Legendary. Helmets, gloves, boots and trinkets cost 75% of that. Each enchantment adds 50.
+- **Value of the rest:** potions and scrolls 30 to 200, tomes 80, 200 or 500 by tier and 700 for spells of two schools.
+- At least half of the goods suit your class and race, and at least one costs 60 or less.
+- The goods never change, and a shop never closes. You can't sell.
+- Buying takes no time, but it needs room in the bag and no enemy after you. A rewind undoes it.
+- **A Time Sand** costs 120 and fills an empty place. You can't rewind past that purchase.
+- Opening a shop identifies all its potions and scrolls.
 
 ### Gods and altars
 

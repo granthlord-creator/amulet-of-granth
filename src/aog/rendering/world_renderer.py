@@ -48,6 +48,7 @@ from aog.rendering.projectile_renderer import ProjectileRenderer
 from aog.rendering.remains_renderer import RemainsRenderer
 from aog.rendering.scene import Scene
 from aog.rendering.shield_renderer import ShieldRenderer
+from aog.rendering.shop_renderer import ShopRenderer
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 from aog.rendering.threat_renderer import ThreatRenderer
 from aog.rendering.vfx import (
@@ -101,6 +102,7 @@ class WorldRenderer:
         self._veil = SightVeil()
         self._court = CourtRenderer()
         self._altars = AltarRenderer(signs)
+        self._shops = ShopRenderer(signs)
         self._snuffer = CandleSnuffer()
         self.effects = effects
         self._clock = 0.0
@@ -141,6 +143,7 @@ class WorldRenderer:
         )
         CoffinRenderer.draw(screen, world, scene.explored, self._atlas.props, offset)
         self._altars.draw(screen, world, scene.explored, self._atlas.props, offset)
+        self._shops.draw(screen, world, scene.explored, self._atlas.props, offset)
         self._court.draw_coffins(screen, world, scene.explored, self._atlas.props, offset)
         self._threats.draw(screen, world, offset, clock)
         self._auras.draw(screen, world, stage, visuals, offset, clock, GROUND)

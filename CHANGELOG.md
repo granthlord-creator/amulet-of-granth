@@ -2,6 +2,18 @@
 
 ## After version 0.31
 
+**Runs saved before this version can't be continued,** because every floor now holds gold and some hold shops.
+
+### Gold and shops
+
+- **Gold lies on every floor,** except where a boss lives. Walk over it to pick it up, which costs nothing. The purse is shown beside the buttons under the small map.
+- **Five kinds of merchants:** weapons, armour, trinkets, books and variety. Each run has a few of them from Dungeon 3 on, and rarely all five.
+- **Every item has a value** that follows from its tier and rank. Shops charge exactly that.
+- **At least half of a shop's goods suit your class,** and there is always something for 60 gold or less.
+- **Shops never close.** The travel list shows every merchant you have seen and how much you could afford there.
+- **Variety shops sell one Time Sand** for 120 gold. That purchase is final, so no rewind goes past it.
+- **Thieves now take a third of your gold** if you carry at least 50, and one item otherwise. Kill them to get it back.
+
 ### Travel
 
 - **Go to any floor you know with one click.** The boot button under the small map or Shift+V opens a list of every floor you have visited, with the altars you have seen there.

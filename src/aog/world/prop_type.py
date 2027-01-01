@@ -54,6 +54,7 @@ class PropType(IntEnum):
     TENT = 34
     EGG_SAC = 35
     SKULL_HEAP = 36
+    MERCHANT = 37
 
 
 TALL_PROPS: frozenset[PropType] = frozenset(
@@ -71,5 +72,6 @@ BURNING_PROPS: frozenset[PropType] = frozenset(
         PropType.ALTAR,
         PropType.FEAST_TABLE,
         PropType.CAULDRON,
+        PropType.MERCHANT,
     }
 )

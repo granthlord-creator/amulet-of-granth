@@ -33,6 +33,7 @@ from aog.states.playing.aim_controller import AimController
 from aog.states.playing.auto_pilot import AutoPilot
 from aog.states.playing.floor_atlas import FloorAtlas
 from aog.states.playing.game_session import GameSession
+from aog.states.playing.shop_visit import ShopVisit
 from aog.states.playing.target_request import TargetRequest
 from aog.states.playing.travel_planner import TravelPlanner
 from aog.states.playing.voyage import Voyage
@@ -68,6 +69,7 @@ class PlayerController:
         self.settings_open = False
         self.travel = TravelPlanner(session)
         self.voyage = Voyage(session, autopilot, self.travel)
+        self.shop = ShopVisit(session, autopilot, self.travel)
         self._atlas = FloorAtlas(session)
         self.travel_open = False
         self.known_floors: tuple[KnownFloor, ...] = ()
@@ -99,6 +101,7 @@ class PlayerController:
         self.release_keys()
         self.inventory_open = self.spellbook_open = self.map_open = False
         self.travel_open = False
+        self.shop.close()
         self.brew_options, self.blink_for = (), None
         self.aim.cancel()
         self.stop_looking()
@@ -124,6 +127,7 @@ class PlayerController:
     def rewind(self) -> None:
         if self.session.rewind():
             self.voyage.cancel()
+            self.shop.close()
             self.autopilot.path.clear()
             self.aim.begin_echo(self.session.timeline.echo_turns)
 
@@ -229,6 +233,8 @@ class PlayerController:
         position = self.world.player.position
         if self.pray():
             return
+        if not self.world.game_map.is_stairs(position.x, position.y) and self.shop.open_here():
+            return
         if self.world.game_map.is_stairs(position.x, position.y):
             self.take_stairs()
             return
@@ -237,6 +243,14 @@ class PlayerController:
             self.flash("No stairs down found yet", GREY)
         else:
             self._walk(self.travel.path_to(stairs))
+
+    def step(self, dx: int, dy: int) -> None:
+        """One step with the keyboard; walking into a merchant starts to trade."""
+        player = self.world.player.position
+        if (player.x + dx, player.y + dy) in self.world.shops and self.shop.open_here():
+            self.release_keys()
+        else:
+            self.act(MoveCommand(dx, dy))
 
     def pray(self) -> bool:
         """Open the window of the altar underfoot; False when there is none."""
@@ -380,6 +394,10 @@ class PlayerController:
                 self.take_stairs()
             elif not self.pray():
                 self.act(WaitCommand())
+            return
+        if tile in world.shops and self.session.explored[tile]:
+            if not self.shop.call_on(tile):
+                self.flash("No known way there", GREY)
             return
         target = world.blocker_at(tx, ty)
         if (

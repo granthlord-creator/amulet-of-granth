@@ -1,10 +1,10 @@
 """
 Classes or Structs:
-    ThiefBehaviour: Steals one item from the bag and runs for the stairs.
+    ThiefBehaviour: Steals gold or one item and runs for the stairs.
 
 Purpose:
     This module gives the player a chase instead of another fight to the death.
-    A thief never touches worn gear, and killing it always returns the item.
+    A thief never touches worn gear, and killing it always returns the loot.
     With nowhere to run it turns and fights like a cornered animal.
 
 Description:
@@ -29,15 +29,17 @@ from aog.systems.combat_system import CombatSystem
 from aog.systems.escape_system import EscapeSystem
 from aog.systems.item_naming_system import ItemNamingSystem
 from aog.systems.item_stacks import ItemStacks
+from aog.systems.trade.gold_system import GoldSystem
 
 
 class ThiefBehaviour(BaseBehaviour):
-    def __init__(self, combat: CombatSystem) -> None:
+    def __init__(self, combat: CombatSystem, gold: GoldSystem) -> None:
         self._combat = combat
+        self._gold = gold
 
     def try_act(self, world: World, monster: Entity, events: list[BaseEvent]) -> bool:
         assert monster.monster is not None
-        if monster.monster.carried:
+        if monster.monster.laden:
             return self._run(world, monster, events)
         player = world.player
         if player.is_echo or monster.position.distance_to(player.position) > 1:
@@ -49,7 +51,10 @@ class ThiefBehaviour(BaseBehaviour):
             for e in events[before:]
         )
         if hit and monster.alive and player.alive:
-            self._steal(world, monster, player, events)
+            if self._gold.steal(world, monster, events):
+                events.append(StatusAppliedEvent(monster.eid, "stolen", 0))
+            else:
+                self._steal(world, monster, player, events)
         return True
 
     @staticmethod

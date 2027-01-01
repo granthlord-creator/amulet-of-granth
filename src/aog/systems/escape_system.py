@@ -15,6 +15,8 @@ Description:
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from aog.core.base_event import BaseEvent
 from aog.core.types import Point
 from aog.ecs.entity import Entity
@@ -48,16 +50,10 @@ class EscapeSystem:
         twin.monster.pastime.settle()
         if twin.monster.champion is not None:
             twin.monster.champion.settle()
-        world.floors[world.floor + 1] = FloorState(
-            below.game_map,
-            below.name,
-            [*below.monsters, twin],
-            below.items,
-            below.coffins,
-            below.altars,
-        )
+        world.floors[world.floor + 1] = replace(below, monsters=[*below.monsters, twin])
         thief.alive = False
-        world.log(f"The {thief.name} escapes down the stairs with your item!", heard=True)
+        loot = "gold" if twin.monster.purse else "item"
+        world.log(f"The {thief.name} escapes down the stairs with your {loot}!", heard=True)
         events.append(StatusAppliedEvent(thief.eid, "escaped", 0))
 
     @staticmethod

@@ -1,0 +1,84 @@
+{
+  "values": {
+    "tiers": [40, 60, 90, 135, 200, 300],
+    "ranks": {"plain": 1, "magic": 2, "awakened": 5, "legendary": 10},
+    "small_kinds": ["helmet", "gloves", "boots", "ring", "amulet", "cape", "belt"],
+    "small_pct": 75,
+    "enchantment": 50,
+    "ammo": 30,
+    "tomes": [80, 200, 500, 700],
+    "unique": 600,
+    "time_sand": 120,
+    "items": {
+      "scroll_identify": 30, "potion_mana": 30, "potion_purity": 30,
+      "scroll_fog": 40, "scroll_fear": 40, "scroll_poison": 40,
+      "potion_magic": 40, "potion_might": 40, "potion_stoneskin": 40,
+      "potion_healing": 60, "potion_haste": 60, "scroll_teleport": 60,
+      "scroll_blink": 100, "potion_fortitude": 150,
+      "scroll_enchant_weapon": 200, "scroll_enchant_armor": 200,
+      "scroll_enchantment": 200, "scroll_transfer": 200
+    }
+  },
+  "gold": {"base": 60, "per_floor": 5, "swing_pct": 20, "piles": [4, 5], "stolen_part": 3, "least_stolen": 50},
+  "first_floor": 3,
+  "counts": {"dungeon": [2, 3, 3, 4], "crypts": [1, 2, 2, 3]},
+  "better_tier_pct": 25,
+  "cheap": 60,
+  "ranks": {
+    "weapon": {"plain": 50, "awakened": 45, "legendary": 5},
+    "armour": {"plain": 30, "magic": 30, "awakened": 35, "legendary": 5},
+    "trinket": {"plain": 15, "magic": 40, "awakened": 40, "legendary": 5}
+  },
+  "kinds": [
+    {
+      "key": "variety", "name": "Variety shop", "short": "Variety", "weight": 30,
+      "color": [143, 224, 90], "greeting": "A little of everything, and no questions.",
+      "shelves": {"brew": 4, "enchant": 1, "gear": 1, "trinket": 2, "time_sand": 1}
+    },
+    {
+      "key": "weapon", "name": "Weapon shop", "short": "Arms", "weight": 20,
+      "color": [236, 170, 110], "greeting": "Hold it. Swing it. Mind my lanterns.",
+      "shelves": {"weapon": 6}
+    },
+    {
+      "key": "armour", "name": "Armour shop", "short": "Armour", "weight": 20,
+      "color": [154, 185, 220], "greeting": "The last owner has no complaints.",
+      "shelves": {"armour": 6}
+    },
+    {
+      "key": "trinket", "name": "Trinket shop", "short": "Trinket", "weight": 15,
+      "color": [255, 215, 90], "greeting": "Small things, large promises.",
+      "shelves": {"trinket": 6}
+    },
+    {
+      "key": "book", "name": "Book shop", "short": "Books", "weight": 15,
+      "color": [197, 138, 255], "greeting": "Please don't read aloud in here.",
+      "shelves": {"tome": 4, "identify": 1, "enchant": 1}
+    }
+  ],
+  "suits": {
+    "warrior": {
+      "weapon": ["sword", "axe", "mace", "spear", "greatsword", "greataxe", "warhammer"],
+      "family": ["metal"]
+    },
+    "rogue": {"weapon": ["dagger", "sword", "shortbow", "light_crossbow"], "family": ["leather"]},
+    "berserker": {
+      "weapon": ["axe", "sword", "mace", "greatsword", "greataxe", "warhammer"],
+      "family": ["metal", "leather"]
+    },
+    "paladin": {
+      "weapon": ["sword", "mace", "spear", "greatsword", "warhammer"], "family": ["metal"]
+    },
+    "ranger": {
+      "weapon": [
+        "shortbow", "hunting_bow", "longbow",
+        "repeating_crossbow", "light_crossbow", "heavy_crossbow"
+      ],
+      "family": ["leather"]
+    },
+    "monk": {"weapon": ["staff"], "family": ["cloth", "leather"]},
+    "alchemist": {"weapon": ["dagger", "staff", "wand", "orb"], "family": ["cloth", "leather"]},
+    "blood_warlock": {"weapon": ["staff", "wand", "orb"], "family": ["cloth"]},
+    "elementalist": {"weapon": ["staff", "wand", "orb"], "family": ["cloth"]}
+  }
+}

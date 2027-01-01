@@ -41,6 +41,8 @@ class AutoExploreStrategy:
         for spot in world.floor_items:
             if explored[spot] and spot not in ignore_items:
                 goals[spot] = True
+        for spot in world.gold_piles:
+            goals[spot] |= walk[spot] and spot != here
         if not goals.any():
             return AutoDecision.stop(STOP_DONE)
         dist = PathFinder.distance_map(walk, goals)

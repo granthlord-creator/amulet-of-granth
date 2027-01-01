@@ -82,10 +82,20 @@ class HoverInspector:
             lurker = monster is not None and world.lurking(monster)
             god = rules.content.gods.get(world.altars.get((tx, ty), ""))
             label = f"Altar of {god.name}, {god.title}" if god is not None else None
+            label = label or self._trade_label(world, (tx, ty))
             label = label or STAIR_LABELS.get(world.game_map.tile_at(tx, ty))
             label = label or self._prop_label(world, (tx, ty), lurker)
             if label:
                 self._tooltip.draw(screen, [(label, WHITE)], anchor)
+
+    @staticmethod
+    def _trade_label(world: World, tile: Point) -> str | None:
+        """A merchant, or gold that lies in the open."""
+        shop = world.shops.get(tile)
+        if shop is not None:
+            return f"{world.content.shops.kinds[shop.kind].name}: walk into the merchant to trade"
+        amount = world.gold_piles.get(tile, 0)
+        return f"{amount} gold" if amount and world.game_map.walkable[tile] else None
 
     @staticmethod
     def _prop_label(world: World, tile: Point, ajar: bool) -> str | None:

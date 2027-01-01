@@ -53,6 +53,7 @@ from aog.effects.projectile_feedback import ProjectileFeedback
 from aog.effects.spell_feedback import SpellFeedback
 from aog.effects.status_feedback import StatusFeedback
 from aog.effects.time_feedback import TimeFeedback
+from aog.effects.trade_feedback import TradeFeedback
 from aog.input.constants import REWIND_REPEAT
 from aog.input.key_mapper import KeyMapper
 from aog.rendering.constants import GREY
@@ -73,6 +74,7 @@ from aog.states.playing.modes.look_mode import LookMode
 from aog.states.playing.modes.map_mode import MapMode
 from aog.states.playing.modes.pause_mode import PauseMode
 from aog.states.playing.modes.settings_mode import SettingsMode
+from aog.states.playing.modes.shop_mode import ShopMode
 from aog.states.playing.modes.spellbook_mode import SpellbookMode
 from aog.states.playing.modes.targeting_mode import TargetingMode
 from aog.states.playing.modes.travel_mode import TravelMode
@@ -149,6 +151,7 @@ class PlayingState(BaseGameState):
                 AbilityFeedback,
                 ElementFeedback,
                 FaithFeedback,
+                TradeFeedback,
             )
         ]
         sounds = SoundContext(self.session, services.audio)
@@ -224,6 +227,9 @@ class PlayingState(BaseGameState):
             self.controller, self.spellbook, services.sounds, settings.keys
         )
         self._travel = TravelMode(self.controller, self.view.travel, settings.keys)
+        self._shop = ShopMode(
+            self.controller, self.view.shop, services.sounds, settings.keys
+        )
         self._altar = AltarMode(self.controller, services.sounds)
         self._brew = BrewPickMode(self.controller, self.view.brews, settings.keys)
         self._aim = TargetingMode(
@@ -246,6 +252,7 @@ class PlayingState(BaseGameState):
                 self._brew,
                 self._altar,
                 self._travel,
+                self._shop,
             ),
             aiming=(self._blink, self._aim, self._look),
         )
@@ -275,6 +282,8 @@ class PlayingState(BaseGameState):
             return self._map
         if self.controller.travel_open:
             return self._travel
+        if self.controller.shop.spot is not None:
+            return self._shop
         if self.controller.altar_open:
             return self._altar
         if self.controller.looking:
@@ -425,11 +434,13 @@ class PlayingState(BaseGameState):
             return
         if self.choosing:
             controller.voyage.cancel()
+            controller.shop.give_up()
             controller.autopilot.exploring = False
             controller.autopilot.path.clear()
         else:
             controller.voyage.update()
             controller.autopilot.update(dt)
+            controller.shop.update()
         session.update(dt)
         if session.settings.lighting.lit:
             self._air.update(

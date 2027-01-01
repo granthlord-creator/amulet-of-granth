@@ -43,6 +43,7 @@ from aog.ui.constants import HUD_PLATES, MINIMAP_PLATE
 from aog.ui.context_prompt import ContextPrompt
 from aog.ui.end_screen_overlay import EndScreenOverlay
 from aog.ui.faith.altar_view import AltarView
+from aog.ui.gold_counter import GoldCounter
 from aog.ui.help_overlay import HelpOverlay
 from aog.ui.hotbar import Hotbar
 from aog.ui.hover_inspector import HoverInspector
@@ -61,6 +62,7 @@ from aog.ui.minimap_panel import MinimapPanel
 from aog.ui.notice_stack import NoticeStack
 from aog.ui.pause_menu import PauseMenu
 from aog.ui.settings.settings_screen import SettingsScreen
+from aog.ui.shop import ShopView
 from aog.ui.spellbook.spellbook_view import SpellbookView
 from aog.ui.travel import TravelView
 from aog.ui.turn_clock import TurnClock
@@ -117,6 +119,8 @@ class PlayingView:
         self._help = HelpOverlay(theme)
         self._altar = AltarView(theme)
         self.travel = TravelView(theme)
+        self.shop = ShopView(theme, assets.icons, assets.describer)
+        self._gold = GoldCounter(theme)
         self._inventory = InventoryView(
             theme, assets.atlas, assets.icons, tooltip, assets.describer
         )
@@ -225,6 +229,7 @@ class PlayingView:
             or controller.map_open
             or controller.altar_open
             or controller.travel_open
+            or controller.shop.spot is not None
             or controller.paused
             or controller.show_help
             or world.choice_waiting
@@ -295,6 +300,7 @@ class PlayingView:
         self._turns.draw(screen, hud)
         self._summary.draw(screen, hud)
         self._hud.draw(screen, hud)
+        self._gold.draw(screen, hud)
         self._log.draw(screen, hud.world)
         self._hotbar.draw(screen, hud, mouse, bodies)
         if self.prompts:
@@ -311,6 +317,9 @@ class PlayingView:
             self._spellbook.draw(screen, hud, mouse)
         if controller.altar_open:
             self._altar.draw(screen, hud)
+        if controller.shop.spot is not None:
+            refusal = controller.shop.refusal(self.shop.chosen)
+            self.shop.draw(screen, hud, controller.shop.spot, refusal)
         if controller.travel_open:
             self.travel.draw(
                 screen,

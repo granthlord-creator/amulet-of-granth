@@ -35,7 +35,7 @@ ACTIONS: tuple[tuple[tuple[str, ...], str], ...] = (
     (("wait",), "Wait one turn"),
     (("rest",), "Rest: 1 Dream Sand for full health and mana"),
     (("pick_up",), "Pick up what you stand on"),
-    (("stairs",), "Take the stairs, or walk to the stairs down"),
+    (("stairs",), "Take the stairs (or walk there), pray or trade"),
     (("slot_1", "slot_2", "slot_3"), "Abilities of your class"),
     (("Shift", "slot_1", "...", "slot_8"), "Spells (Settings can swap the rows)"),
     (("rewind",), "Rewind: 1 Time Sand for up to 3 turns"),

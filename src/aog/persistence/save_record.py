@@ -22,7 +22,7 @@ from aog.content.character_choice import DEFAULT_RACE
 from aog.persistence.exploration_codec import ExploredRow
 from aog.persistence.world_codec import SavedCheckpoint
 
-SAVE_VERSION = 45
+SAVE_VERSION = 46
 
 
 @dataclass(frozen=True, slots=True)

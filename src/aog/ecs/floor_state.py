@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 
 from aog.core.types import Point
 from aog.ecs.entity import Entity
+from aog.ecs.shop import Shop
 from aog.world.game_map import GameMap
 
 
@@ -30,3 +31,5 @@ class FloorState:
     items: dict[Point, str] = field(default_factory=dict)
     coffins: dict[Point, str] = field(default_factory=dict)
     altars: dict[Point, str] = field(default_factory=dict)
+    shops: dict[Point, Shop] = field(default_factory=dict)
+    gold: dict[Point, int] = field(default_factory=dict)

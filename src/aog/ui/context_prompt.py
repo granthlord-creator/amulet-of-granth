@@ -48,6 +48,10 @@ class ContextPrompt:
         if god is not None:
             verb = "Read" if own is god else "Pray at"
             return "stairs", f"{verb} the altar of {god.name}"
+        merchant = hud.rules.trade.merchant_near(world)
+        if merchant is not None and not world.game_map.is_stairs(*here):
+            kind = hud.rules.content.shops.kinds[world.shops[merchant].kind]
+            return "stairs", f"Look at the {kind.name.lower()}"
         stairs = STAIR_PROMPTS.get(world.game_map.tile_at(*here))
         return ("stairs", stairs) if stairs else None
 

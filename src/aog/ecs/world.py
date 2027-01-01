@@ -35,6 +35,7 @@ from aog.ecs.ground_zone import GroundZone
 from aog.ecs.identification_book import IdentificationBook
 from aog.ecs.message_log import MessageLog
 from aog.ecs.projectile import Projectile
+from aog.ecs.shop import Shop
 from aog.ecs.state_copier import StateCopier
 from aog.ecs.wound_book import WoundBook
 from aog.world.game_map import GameMap
@@ -72,6 +73,9 @@ class World:
         self.braziers: set[Point] = set()
         self.coffins: dict[Point, str] = {}
         self.altars: dict[Point, str] = {}
+        self.shops: dict[Point, Shop] = {}
+        self.gold = 0
+        self.gold_piles: dict[Point, int] = {}
         self.floors: dict[int, FloorState] = {}
         self.game_map = GameMap(1, 1)
         self.visible = np.zeros((1, 1), dtype=bool)

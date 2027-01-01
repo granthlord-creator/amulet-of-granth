@@ -19,7 +19,6 @@ from collections.abc import Callable
 
 import pygame
 
-from aog.commands.move_command import MoveCommand
 from aog.commands.wait_command import WaitCommand
 from aog.input.input_action import InputAction
 from aog.input.key_mapper import KeyMapper, MappedKey
@@ -62,6 +61,7 @@ class FieldMode(BasePlayMode):
             return None
         if event.type == pygame.KEYDOWN:
             c.voyage.cancel()
+            c.shop.give_up()
             c.autopilot.path.clear()
             if c.autopilot.exploring:
                 c.autopilot.exploring = False
@@ -77,6 +77,7 @@ class FieldMode(BasePlayMode):
                 c.peek_held = False
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             c.voyage.cancel()
+            c.shop.give_up()
             c.autopilot.exploring = False
             self._click(event.pos)
         return None
@@ -137,4 +138,4 @@ class FieldMode(BasePlayMode):
         elif action in PROMPTS:
             self._ask(PROMPTS[action], key.key)
         elif action is InputAction.MOVE:
-            c.act(MoveCommand(*key.direction))
+            c.step(*key.direction)

@@ -232,7 +232,7 @@ class StatsSystem(BaseSystem):
         if entity.is_player:
             return self.derive(entity).speed
         template = self._template(entity)
-        laden = entity.monster is not None and entity.monster.carried
+        laden = entity.monster is not None and entity.monster.laden
         speed = template.laden_speed if laden and template.laden_speed else template.speed
         buffs = entity.status.buffs
         if "slowed" in buffs:

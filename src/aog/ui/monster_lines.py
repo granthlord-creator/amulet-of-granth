@@ -170,6 +170,8 @@ class MonsterLines:
             return "Its drum speeds up its friends", LOSS
         if brain.ringing:
             return "Its bell rings next turn. Stop it!", LOSS
+        if monster.monster.purse:
+            return f"Has {monster.monster.purse} of your gold. Kill it to get it back", LOSS
         if monster.monster.carried:
             return "Has your stolen item. Kill it to get it back", LOSS
         return ("Runs for help", BRASS_LIGHT) if brain.flee_turns > 0 else None

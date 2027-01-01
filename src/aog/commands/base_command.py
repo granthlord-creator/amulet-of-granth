@@ -54,6 +54,7 @@ class BaseCommand(ABC):
         if deed:
             rules.faith.ledger.judge(world, deed, floor, events)
         rules.thrown.settle(world, events)
+        rules.gold.collect(world, events)
         if world.floor == floor and world.player.position.point != start:
             WardOff.hero_moved(world, start)
         if self.takes_time:

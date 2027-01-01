@@ -32,6 +32,8 @@ class WorldFingerprint:
                 tuple((m.position.point, m.health.hp, m.alive) for m in state.monsters),
                 tuple(sorted(state.items.items())),
                 tuple(sorted(state.coffins.items())),
+                tuple(sorted((s, shop.goods) for s, shop in state.shops.items())),
+                tuple(sorted(state.gold.items())),
             )
             for number, state in sorted(world.floors.items())
             if number != world.floor
@@ -59,6 +61,8 @@ class WorldFingerprint:
             tuple(sorted(world.coffins.items())),
             (tuple(sorted(world.altars.items())), WorldFingerprint._faith(world.hero)),
             tuple(sorted(world.left_behind)),
+            (world.gold, tuple(sorted(world.gold_piles.items()))),
+            tuple(sorted((spot, shop.goods) for spot, shop in world.shops.items())),
             tuple(world.wounds.wounds),
             tuple(sorted(world.wounds.carriers.items())),
             (world.echo_aim, WorldFingerprint._echo(world)),
@@ -109,7 +113,7 @@ class WorldFingerprint:
             brain.fallen_kind,
             (brain.twin, brain.meals, e.monster.fallen),
             e.monster.kind,
-            e.monster.carried,
+            (e.monster.carried, e.monster.purse),
             e.monster.remains,
             e.monster.raised,
             e.monster.summoned,

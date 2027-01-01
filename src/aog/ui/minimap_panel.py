@@ -63,6 +63,13 @@ class MinimapPanel:
         for spot, god in world.altars.items():
             if explored[spot]:
                 self._dot(screen, corner, unit, spot, world.content.gods[god].color, 1)
+        for spot in world.gold_piles:
+            if world.game_map.walkable[spot] and (senses_items or explored[spot]):
+                self._dot(screen, corner, unit, spot, SAND, 0)
+        for spot, shop in world.shops.items():
+            if explored[spot]:
+                kind = world.content.shops.kinds[shop.kind]
+                self._dot(screen, corner, unit, spot, kind.color, 2)
         game_map = world.game_map
         stairs = ((game_map.stairs_down, DOWN, True), (game_map.stairs_up, UP, False))
         for spot, color, down in stairs:

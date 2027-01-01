@@ -1,6 +1,6 @@
 # Shops, gold and travel
 
-The first draft, written on 1 January 2027. **Travel is built, the rest is not.**
+The first draft, written on 1 January 2027. **Travel, gold, shops and thieves are built. The Bazaar is not.**
 
 **Decided by Kemal**
 
@@ -107,7 +107,7 @@ Only 15% of full runs see all five.
 | Trinkets | 15% | 40% | 40% | 5% |
 
 - **Something for you:** at least half of the goods can be used by your class and race and suit its main attribute. A Monk's weapon shop has staves or fist gear, and a Minotaur isn't offered only helmets.
-- **Something you can afford:** at least one thing costs 60 or less, 100 among books.
+- **Something you can afford:** at least one thing costs 60 or less. Deep down all gear costs more, so one piece there makes room for a cheap potion or scroll.
 - **No double tomes:** a shop never offers a spell you already knew when its floor was made.
 
 **Rules**
@@ -148,7 +148,7 @@ The Goblin Pickpocket and the Grave Robber take **a third of your gold** instead
 
 ## 6. Travel
 
-**Built on 1 January 2027.** Shops and portals join the list once they exist.
+**Built on 1 January 2027.** Shops are in the list too, and portals join once they exist.
 
 Shops that never close need this. Otherwise the best way to play is a long walk back.
 
@@ -156,7 +156,7 @@ Shops that never close need this. Otherwise the best way to play is a long walk 
 
 | Floor | What you know there |
 |---|---|
-| Dungeon 4 | Weapon shop (3 goods you could afford) |
+| Dungeon 4 | Weapon shop (point at it: you can afford 3 of its 6 goods) |
 | Dungeon 5 | Altar of Sister Hush |
 | Dungeon 8 | Variety shop, portal |
 | **Back to where I was** | The place where your last trip began |
@@ -187,12 +187,14 @@ Click a floor to arrive at its nearest stairs, or click a shop, altar or portal 
 ## 7. Building order
 
 1. **Travel (done).** It stands alone and is useful without shops.
-2. **Values and gold:** the value of every item, piles on the floor, a counter on the screen.
-3. **Shops:** placing, stock, the shop window, Time Sands.
-4. **Thieves** that take gold.
+2. **Values and gold (done):** the value of every item, piles on the floor, a counter on the screen.
+3. **Shops (done):** placing, stock, the shop window, Time Sands.
+4. **Thieves** that take gold **(done).**
 5. **The Bazaar,** because it needs portals and everything above.
 
 Gold and shops should reach players together, because gold alone does nothing.
+
+**Measured in the finished game:** 60 Dungeons held 1,359 gold on average, which pays for 46% of everything in their shops (34% in the unlucky tenth, 70% in the lucky one).
 
 ## 8. Look at again after a playtest
 

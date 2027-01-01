@@ -131,10 +131,15 @@ class AutoPilot:
         hurt = world.player.health.hp < hp
         if not moved or incoming or hurt or world.floor != floor:
             self.exploring = False
-        self._greet_altars(world, seen)
+        self._greet_places(world, seen)
 
-    def _greet_altars(self, world: World, seen: set[Point]) -> None:
-        """Stop once for every altar that comes into view."""
+    def _greet_places(self, world: World, seen: set[Point]) -> None:
+        """Stop once for every altar and merchant that comes into view."""
+        for spot, shop in world.shops.items():
+            if world.is_visible(*spot) and spot not in seen:
+                seen.add(spot)
+                self.exploring = False
+                self._session.flash(f"{world.content.shops.kinds[shop.kind].name}!", GOLD)
         for spot, god in world.altars.items():
             if world.is_visible(*spot) and spot not in seen:
                 seen.add(spot)

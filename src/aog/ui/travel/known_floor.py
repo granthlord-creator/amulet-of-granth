@@ -29,6 +29,7 @@ class KnownPlace:
     reachable: bool = True
     icon: str = ""
     color: Color = (255, 255, 255)
+    about: str = ""
 
 
 @dataclass(frozen=True, slots=True)

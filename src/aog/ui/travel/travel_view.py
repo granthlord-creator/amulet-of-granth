@@ -29,7 +29,7 @@ TOP = WINDOW.y + 76
 ROW, ROWS = 31, 15
 COLUMN_W = (WINDOW.w - MARGIN * 2 - GAP) // 2
 TITLE_X = 120
-CHIP_W = 84
+CHIP_W = 92
 BACK = pygame.Rect(0, 0, 420, 32)
 BACK.midbottom = (WINDOW.centerx, WINDOW.bottom - 16)
 HINT = "Click a floor to go there. You stop if an enemy comes into view."
@@ -106,9 +106,10 @@ class TravelView:
         theme.frames.window(screen, WINDOW)
         CloseButton.draw(screen, WINDOW)
         theme.headings.draw(screen, "Travel", WINDOW.centerx, WINDOW.y + 12, 34)
-        note, color = (HINT, MUTED) if refusal is None else (f"{refusal}.", LOSS)
-        text.draw(screen, note, (WINDOW.centerx, WINDOW.y + 50), color, center=True)
         chosen = self.place_at(self.pointer.at(mouse))
+        hint = (chosen.about if chosen is not None else "") or HINT
+        note, color = (hint, MUTED) if refusal is None else (f"{refusal}.", LOSS)
+        text.draw(screen, note, (WINDOW.centerx, WINDOW.y + 50), color, center=True)
         for i, floor in enumerate(floors):
             self._floor(screen, self._row(i), floor, chosen, refusal is None)
         if back is not None:

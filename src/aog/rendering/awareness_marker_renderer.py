@@ -41,7 +41,7 @@ class AwarenessMarkerRenderer:
     ) -> None:
         for monster in world.monsters():
             assert monster.monster is not None
-            brain, laden = monster.monster.brain, bool(monster.monster.carried)
+            brain, laden = monster.monster.brain, monster.monster.laden
             calling = brain.is_calling or brain.drumming or brain.ringing
             cursed = CurseRules.is_cursed(monster)
             busy = calling or laden or cursed

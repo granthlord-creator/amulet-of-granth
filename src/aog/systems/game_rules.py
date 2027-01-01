@@ -90,6 +90,7 @@ from aog.systems.habits.ward_off import WardOff
 from aog.systems.habits.weapon_reach import WeaponReach
 from aog.systems.item_effects.item_effect_registry import ItemEffectRegistry
 from aog.systems.item_naming_system import ItemNamingSystem
+from aog.systems.item_stacks import ItemStacks
 from aog.systems.item_use_system import ItemUseSystem
 from aog.systems.level_up_system import LevelUpSystem
 from aog.systems.loot_interest import LootInterest
@@ -102,12 +103,19 @@ from aog.systems.ranged.fletcher import Fletcher
 from aog.systems.ranged.missile_strike import MissileStrike
 from aog.systems.ranged.ranged_system import RangedSystem
 from aog.systems.rest_system import RestSystem
+from aog.systems.spells.spell_learning import SpellLearning
 from aog.systems.spells.spell_registry import SpellRegistry
 from aog.systems.stat_breakdown_system import StatBreakdownSystem
 from aog.systems.stats_system import StatsSystem
 from aog.systems.status_system import StatusSystem
 from aog.systems.stealth_system import StealthSystem
 from aog.systems.time_system import TimeSystem
+from aog.systems.trade.gold_system import GoldSystem
+from aog.systems.trade.hero_taste import HeroTaste
+from aog.systems.trade.item_appraiser import ItemAppraiser
+from aog.systems.trade.shop_founder import ShopFounder
+from aog.systems.trade.shop_stocker import ShopStocker
+from aog.systems.trade.trade_system import TradeSystem
 from aog.systems.traits.character_setup import CharacterSetup
 from aog.systems.traits.consumable_rules import ConsumableRules
 from aog.systems.traits.equipment_rules import EquipmentRules
@@ -168,6 +176,8 @@ class GameRules:
     habits: HabitStrike
     reach: WeaponReach
     faith: FaithSystem
+    gold: GoldSystem
+    trade: TradeSystem
 
     @classmethod
     def build(cls, content: ContentRegistry) -> GameRules:
@@ -183,6 +193,9 @@ class GameRules:
         endings, bones = ChampionEndings(zones), BoneRules(zones)
         twins = TwinRules(zones)
         faith = FaithSystem(content)
+        gold, appraiser = GoldSystem(content), ItemAppraiser(content)
+        taste = HeroTaste(content, gear_rules, SpellLearning(content, modifiers))
+        founder = ShopFounder(content, ShopStocker(content, loot_factory, taste, appraiser))
         death = DeathSystem(
             content, experience, loot, modifiers, endings, bones, twins, faith
         )
@@ -227,7 +240,7 @@ class GameRules:
         equipment = EquipmentSystem(content, stats)
         stealth = StealthSystem(content, stats)
         charges = ChargeRules(stats, afflictions)
-        ai = MonsterBrain(combat, spells, zones, monsters, projectiles, charges)
+        ai = MonsterBrain(combat, spells, zones, monsters, projectiles, charges, gold)
         court = CourtSystem(monsters)
         pastimes = PastimeSystem()
         habits = HabitStrike(combat, stats)
@@ -305,7 +318,7 @@ class GameRules:
             ),
             equipment=equipment,
             floors=FloorSystem(
-                content, dungeon, fov, Fletcher(content, modifiers), WebRules(zones)
+                content, dungeon, fov, Fletcher(content, modifiers), WebRules(zones), founder
             ),
             items=ItemUseSystem(
                 content, effects, ConsumableRules(content, modifiers), PotionTraits(stats)
@@ -339,4 +352,6 @@ class GameRules:
             habits=habits,
             reach=WeaponReach(habits),
             faith=faith,
+            gold=gold,
+            trade=TradeSystem(appraiser, naming, ItemStacks(content)),
         )
