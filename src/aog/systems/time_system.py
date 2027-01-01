@@ -29,7 +29,6 @@ from aog.systems.crafts.floor_traps import FloorTraps
 from aog.systems.crafts.fury import FuryRules
 from aog.systems.crafts.holy_ground_rules import HolyGroundRules
 from aog.systems.crafts.holy_retribution import HolyRetribution
-from aog.systems.crafts.light_bridge import LightBridge
 from aog.systems.crafts.pressure_rules import PressureRules
 from aog.systems.echo.echo_system import EchoSystem
 from aog.systems.echo.foe_picker import FoePicker
@@ -157,7 +156,6 @@ class TimeSystem:
                     self._ai.act(world, monster, events)
             else:
                 self._ai.act(world, monster, events)
-            LightBridge.turn_back(world, monster, start, events)
             self._traps.crossed(world, monster, start, events)
             self._ward.stepped(world, monster, start, events)
 

@@ -20,7 +20,7 @@ from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.status_applied_event import StatusAppliedEvent
-from aog.systems.crafts.constants import FAITH, FAITH_HELD, HOLY_ZONE
+from aog.systems.crafts.constants import FAITH, FAITH_HELD, HOLY_GROUNDS
 
 
 class ShieldOfFaith:
@@ -28,7 +28,7 @@ class ShieldOfFaith:
     def blocks(world: World, source: Point, goal: Point) -> bool:
         """Whether the edge of a shielded ground lies between these two tiles."""
         for zone in world.zones:
-            if zone.effect_key != HOLY_ZONE or not zone.covers(goal) or zone.covers(source):
+            if zone.effect_key not in HOLY_GROUNDS or not zone.covers(goal) or zone.covers(source):
                 continue
             owner = world.actor(zone.owner_eid)
             if owner is not None and FAITH in owner.status.buffs:

@@ -59,7 +59,6 @@ EFFECTS: dict[str, str] = {
     "numbed": "Deals 25% less damage",
     "doomed": "Your Echo will kill it",
     "dead_man": "Deals half damage",
-    "marked_later": "Your shots always deal full distance damage",
 }
 WARNINGS: dict[str, str] = {
     "hasted": "Hasted",

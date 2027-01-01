@@ -39,8 +39,11 @@ ERASED_TURNS, LONG_ERASED_TURNS = 5, 8
 ROAR_TILES, ROAR_TURNS = 2, 1
 
 # Paladin
-LIGHT_BRIDGE = "light_bridge"
-BRIDGE_STRENGTH = 2
+PILGRIMAGE = "pilgrimage"
+ROAD_TURNS, LONG_ROAD_TURNS = 5, 8
+ALMS_PCT = 3
+MAKE_WAY_TURNS = 1
+END_BURNS = 3
 
 # Monk
 MOST_COPIES = 3
@@ -50,11 +53,8 @@ CRASH_TURNS = 1
 
 # Ranger
 TOMORROW = "tomorrow"
-STEADY, SURE = 1, 2
-MARKED_LATER = "marked_later"
-# The turn of the hit counts too, so this leaves three more turns to shoot.
-MARKED_TURNS = 4
-SPLIT_SHARE = 50
+QUIVER, FULL_QUIVER = 4, 6
+ONE_MARK_SHARE = 50
 BARB_TURNS = 1
 
 # Alchemist

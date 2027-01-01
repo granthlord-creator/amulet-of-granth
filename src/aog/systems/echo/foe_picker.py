@@ -24,7 +24,7 @@ class FoePicker:
     @staticmethod
     def pick(world: World, monster: Entity) -> Entity:
         hero, echo = world.hero, world.echo
-        if echo is None or not echo.active:
+        if echo is None or not echo.active or echo.untouchable:
             return hero
         if LuredFoes.follows(world, echo, monster):
             return echo.body

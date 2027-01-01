@@ -29,7 +29,6 @@ from aog.events.entity_moved_event import EntityMovedEvent
 from aog.systems.bosses.boss_rules import BossRules
 from aog.systems.combat_system import CombatSystem
 from aog.systems.crafts.constants import TERRIFIED
-from aog.systems.crafts.light_bridge import LightBridge
 from aog.systems.crafts.light_chains import LightChains
 from aog.systems.constants import ELUSIVE_TURNS
 
@@ -77,7 +76,6 @@ class ChaseAi(BaseMonsterAi):
         position = monster.position
         others = [m.position.point for m in world.monsters() if m is not monster]
         others = [point for point in others if point != goal]
-        others += LightBridge.closed_to(world, monster)
         path = PathFinder.path(world.game_map.walkable, position.point, goal, others)
         if path:
             nx, ny = path[0]

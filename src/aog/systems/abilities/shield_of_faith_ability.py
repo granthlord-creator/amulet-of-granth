@@ -24,6 +24,7 @@ from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.constants import BUFFS
 from aog.systems.crafts.constants import FAITH, HOLY_COLOR
 from aog.systems.crafts.holy_ground_rules import HolyGroundRules
+from aog.systems.crafts.pilgrim_ground import PilgrimGround
 from aog.systems.facts.damage_forecast import DamageForecast
 from aog.systems.facts.fact import Fact
 from aog.systems.facts.fact_text import FactText
@@ -48,7 +49,8 @@ class ShieldOfFaithAbility(BaseAbility):
         return (FactText.duration(BUFFS[FAITH].turns),)
 
     def unavailable(self, world: World, player: Entity) -> str | None:
-        return None if HolyGroundRules.of(world, player) else "You have no Holy Ground"
+        ground = HolyGroundRules.of(world, player) or PilgrimGround.of(world)
+        return None if ground else "You have no Holy Ground"
 
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None

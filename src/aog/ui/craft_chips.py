@@ -22,6 +22,7 @@ from aog.systems.crafts.fury import FuryRules
 from aog.systems.crafts.holy_ground_rules import LASTING, HolyGroundRules
 from aog.systems.crafts.holy_retribution import HolyRetribution
 from aog.systems.crafts.mutagen_rules import MutagenRules
+from aog.systems.crafts.pilgrim_ground import PilgrimGround
 from aog.systems.crafts.tiger_style import TigerStyle
 from aog.systems.traits.guard_rules import GuardRules
 from aog.ui.hud_state import HudState
@@ -83,5 +84,7 @@ class CraftChips:
             return []
         about = f"You take {HOLY_GROUND_GUARD_PCT}% less damage here."
         zone = HolyGroundRules.of(world, player)
+        if zone is None or not zone.covers(player.position.point):
+            zone = PilgrimGround.of(world)
         turns = 0 if zone is None or zone.data.get(LASTING) else zone.turns_left
         return [StatusChip("star", "On Holy Ground", turns, HOLY_COLOR, about)]

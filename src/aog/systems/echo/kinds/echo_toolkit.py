@@ -30,6 +30,7 @@ from aog.systems.fov_system import FovSystem
 from aog.systems.ranged.ranged_system import RangedSystem
 from aog.systems.spells.spell_registry import SpellRegistry
 from aog.systems.stats_system import StatsSystem
+from aog.systems.traits.oath_rules import OathRules
 from aog.systems.zones.zone_system import ZoneSystem
 
 
@@ -49,3 +50,4 @@ class EchoToolkit:
     performer: EchoPerformer
     replayer: EchoReplayer
     steps: EchoSteps
+    oath: OathRules

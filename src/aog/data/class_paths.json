@@ -418,20 +418,20 @@
       "echo": true,
       "options": [
         {
-          "key": "wide_bridge",
-          "name": "Wide Bridge",
+          "key": "long_road",
+          "name": "Long Road",
           "mods": {
-            "wide_bridge": 1
+            "long_road": 1
           },
-          "desc": "The beam is 3 tiles wide."
+          "desc": "Your Echo's pilgrimage lasts 8 turns instead of 5."
         },
         {
-          "key": "pillar",
-          "name": "Pillar",
+          "key": "alms",
+          "name": "Alms",
           "mods": {
-            "pillar": 1
+            "alms": 1
           },
-          "desc": "When your Echo has repeated everything, it stands for 3 more turns."
+          "desc": "You heal 3% of your health for each turn you end on your Echo's Holy Ground."
         }
       ]
     },
@@ -484,18 +484,20 @@
       "echo": true,
       "options": [
         {
-          "key": "toll",
-          "name": "Toll",
+          "key": "make_way",
+          "name": "Make Way",
           "mods": {
-            "toll": 1
+            "make_way": 1
           },
-          "desc": "Enemies can't cross the beam."
+          "desc": "Enemies in front of your walking Echo are thrown aside and lose a turn. Bosses only lose the turn."
         },
         {
-          "key": "crossing",
-          "name": "Crossing",
-          "ability": true,
-          "desc": "Dash along the beam to your Echo and strike everyone on the way. Once per Echo."
+          "key": "journeys_end",
+          "name": "Journey's End",
+          "mods": {
+            "journeys_end": 1
+          },
+          "desc": "When your Echo arrives, light bursts over its whole Holy Ground for three turns of burn."
         }
       ]
     },
@@ -550,12 +552,12 @@
       "echo": true,
       "options": [
         {
-          "key": "split_arrows",
-          "name": "Split Arrows",
+          "key": "full_quiver",
+          "name": "Full Quiver",
           "mods": {
-            "split_arrows": 1
+            "full_quiver": 1
           },
-          "desc": "Each of your Echo's shots also hits one enemy next to its target for half the damage."
+          "desc": "Your Echo fires 6 arrows instead of 4."
         },
         {
           "key": "barbed_arrows",
@@ -563,7 +565,7 @@
           "mods": {
             "barbed_arrows": 1
           },
-          "desc": "Your Echo's shots pin their target to the floor for 1 turn."
+          "desc": "Each of your Echo's arrows pins its target to the floor for 1 turn."
         }
       ]
     },
@@ -621,15 +623,15 @@
           "mods": {
             "second_volley": 1
           },
-          "desc": "Your Echo fires every shot twice."
+          "desc": "Your Echo fires again on its next turn."
         },
         {
-          "key": "marked_for_later",
-          "name": "Marked for Later",
+          "key": "one_mark",
+          "name": "One Mark",
           "mods": {
-            "marked_for_later": 1
+            "one_mark": 1
           },
-          "desc": "For 3 turns, your own shots at enemies your Echo has hit deal full distance damage."
+          "desc": "All of your Echo's arrows hit one enemy: your falcon's target, or else the toughest. The first deals full damage, each one after it half."
         }
       ]
     },

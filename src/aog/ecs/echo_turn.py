@@ -51,3 +51,6 @@ class EchoTurn:
     slain: tuple[int, ...] = ()
     health: int = 0
     pain: int = 0
+    # Where the player stood after the turn, and every enemy they saw in it.
+    end: Point = (0, 0)
+    seen: tuple[int, ...] = ()

@@ -55,7 +55,7 @@ from aog.systems.crafts.floor_traps import FloorTraps
 from aog.systems.crafts.holy_ground_effect import HolyGroundEffect
 from aog.systems.crafts.holy_retribution import HolyRetribution
 from aog.systems.crafts.kunai_payload import KunaiPayload
-from aog.systems.crafts.light_bridge_effect import LightBridgeEffect
+from aog.systems.crafts.pilgrim_ground_effect import PilgrimGroundEffect
 from aog.systems.crafts.pool_effects import AcidPoolEffect, TarFireEffect, ToxicCloudEffect
 from aog.systems.crafts.shot_tricks import ShotTricks
 from aog.systems.crafts.sticky_tar import StickyTar
@@ -67,7 +67,7 @@ from aog.systems.echo.echo_replayer import EchoReplayer
 from aog.systems.echo.echo_steps import EchoSteps
 from aog.systems.echo.echo_system import EchoSystem
 from aog.systems.echo.kinds.echo_toolkit import EchoToolkit
-from aog.systems.echo.kinds.tomorrow_shots import TomorrowShots
+from aog.systems.echo.kinds.barbed_arrows import BarbedArrows
 from aog.systems.elements.absorb_rules import AbsorbRules
 from aog.systems.elements.burst_effects import BurstEffects
 from aog.systems.elements.conduit_zone_effect import ConduitZoneEffect
@@ -203,7 +203,7 @@ class GameRules:
         for landing in (SweepEffect, HandsEffect, VeilEffect):
             zones.effects.register(landing(stats, afflictions))
         zones.effects.register(HolyGroundEffect(combat.outgoing, death))
-        zones.effects.register(LightBridgeEffect(combat.outgoing, death))
+        zones.effects.register(PilgrimGroundEffect(combat.outgoing, death))
         projectiles.payloads.register(KunaiPayload(MissileStrike(combat, stats, death), stats))
         control = ElementControl(afflictions)
         reactions = ElementReactions(combat, stats, control)
@@ -254,7 +254,7 @@ class GameRules:
             ranged,
         )
         performer = EchoPerformer(combat, abilities, spells, ranged)
-        TomorrowShots(stats, afflictions, ranged.resolver)
+        BarbedArrows(stats, afflictions, ranged.resolver)
         echoes = EchoSystem(
             EchoToolkit(
                 stats,
@@ -271,6 +271,7 @@ class GameRules:
                 performer,
                 EchoReplayer(stats, fov, performer),
                 EchoSteps(combat, stats, fov),
+                gear_rules.oath,
             )
         )
         gifts = GiftRoller(content, loot_factory)

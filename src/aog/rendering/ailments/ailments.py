@@ -32,7 +32,6 @@ SIGNS: dict[str, str] = {
     "disarmed": "disarmed",
     "doomed": "doom",
     "falcon_mark": "aim",
-    "marked_later": "aim",
     "goaded": "anger",
     "chained": "chain",
     "hex": "hex",

@@ -44,6 +44,9 @@ class EchoState:
     spent: bool = False
     over: bool = False
     encore: int = 0
+    # Enemies neither see nor hurt such an Echo, and span is its full time in turns.
+    untouchable: bool = False
+    span: int = 0
 
     @property
     def active(self) -> bool:

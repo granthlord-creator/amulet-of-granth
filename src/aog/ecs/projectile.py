@@ -20,6 +20,10 @@ from dataclasses import dataclass, field
 from aog.core.types import Color, Point
 
 
+# The entry in the data of a homing shot that names the only one it can hit.
+SEEKS = "seeks"
+
+
 @dataclass(slots=True)
 class Projectile:
     pid: int

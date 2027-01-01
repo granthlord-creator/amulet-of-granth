@@ -208,7 +208,6 @@ MONSTER_BUFFS: dict[str, BuffSpec] = {
     "spirit_ward": BuffSpec("Spirit-shielded", 4),
     "doomed": BuffSpec("Doomed", 4),
     "dead_man": BuffSpec("Already dead", 4),
-    "marked_later": BuffSpec("Marked by your Echo", 4),
 }
 MONSTER_SLOW_PCT = 40
 MONSTER_HASTE_PCT = 50

@@ -26,3 +26,4 @@ class EchoDeedEvent(BaseEvent):
     kind: str
     tile: Point
     origin: Point | None = None
+    way: tuple[Point, ...] = ()

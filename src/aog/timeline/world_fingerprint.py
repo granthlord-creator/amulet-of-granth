@@ -81,7 +81,7 @@ class WorldFingerprint:
         return (
             (len(echo.turns), echo.next_turn, echo.wait, echo.kind, echo.started, echo.left),
             (echo.aim, tuple(echo.foes), tuple(echo.hitters), tuple(echo.recipe), echo.brew),
-            (echo.spent, echo.over, echo.encore, echo.body.echo_pct),
+            (echo.spent, echo.over, echo.encore, echo.body.echo_pct, echo.span),
             WorldFingerprint._entity(echo.body),
         )
 

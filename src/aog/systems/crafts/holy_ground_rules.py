@@ -16,11 +16,13 @@ Description:
 from __future__ import annotations
 
 from aog.content import modifier_keys as mk
+from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.ecs.ground_zone import GroundZone
 from aog.ecs.world import World
 from aog.systems.crafts.constants import (
     CRUSADE_BURN_PCT,
+    HOLY_GROUNDS,
     HOLY_RADIUS,
     HOLY_TURNS,
     HOLY_ZONE,
@@ -79,9 +81,15 @@ class HolyGroundRules:
             owner = world.actor(zone.owner_eid)
             if owner is None or owner.position.point == (zone.data["x"], zone.data["y"]):
                 continue
-            zone.data["x"], zone.data["y"] = here = owner.position.point
-            square = BlastArea.square(world.game_map, here, int(zone.data[REACH]))
-            zone.tiles = tuple(t for t in square if bool(world.game_map.walkable[t]))
+            zone.data["x"], zone.data["y"] = owner.position.point
+            zone.tiles = cls.tiles(world, zone.data)
+
+    @staticmethod
+    def tiles(world: World, data: dict[str, int | str]) -> tuple[Point, ...]:
+        """The floor around the middle of a ground."""
+        here = int(data["x"]), int(data["y"])
+        square = BlastArea.square(world.game_map, here, int(data[REACH]))
+        return tuple(t for t in square if bool(world.game_map.walkable[t]))
 
     @staticmethod
     def age(world: World, zone: GroundZone) -> None:
@@ -105,4 +113,4 @@ class HolyGroundRules:
 
     @staticmethod
     def banish(world: World) -> None:
-        world.zones = [z for z in world.zones if z.effect_key != HOLY_ZONE]
+        world.zones = [z for z in world.zones if z.effect_key not in HOLY_GROUNDS]

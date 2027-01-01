@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING
 
 import pygame
 
+from aog.ecs.echo_state import ECHO_EID
 from aog.ecs.ground_zone import GroundZone
 from aog.ecs.world import World
 from aog.effects.vfx.constants import ART_FPS, GROUND, OVER, ZONE
@@ -28,8 +29,9 @@ from aog.rendering.constants import TILE
 from aog.rendering.vfx.frame_book import FrameBook
 from aog.rendering.vfx.wall_clipper import WallClipper
 from aog.rendering.visual_tracker import VisualTracker
-from aog.systems.crafts.constants import FAITH, HOLY_ZONE, WIDE_ART
+from aog.systems.crafts.constants import FAITH, HOLY_GROUNDS, WIDE_ART
 from aog.systems.crafts.holy_ground_rules import FOLLOWS
+from aog.systems.echo.constants import PILGRIMAGE
 
 if TYPE_CHECKING:
     from aog.effects.vfx.effect_stage import EffectStage
@@ -51,7 +53,7 @@ class ZoneArtRenderer:
     @staticmethod
     def shield_key(world: World, zone: GroundZone) -> str:
         """The wall of light around a Holy Ground whose owner holds a Shield of Faith."""
-        owner = world.actor(zone.owner_eid) if zone.effect_key == HOLY_ZONE else None
+        owner = world.actor(zone.owner_eid) if zone.effect_key in HOLY_GROUNDS else None
         if owner is None or FAITH not in owner.status.buffs:
             return ""
         return WIDE_SHIELD if zone.data.get("spell") == WIDE_ART else FAITH_WALL
@@ -91,7 +93,9 @@ class ZoneArtRenderer:
     @classmethod
     def _center(cls, zone: GroundZone, visuals: VisualTracker) -> tuple[float, float]:
         """A ground that moves with its owner glides along with the owner's picture."""
-        owner = visuals.get(zone.owner_eid) if zone.data.get(FOLLOWS) else None
+        walks = zone.effect_key == PILGRIMAGE
+        carrier = ECHO_EID if walks else zone.owner_eid
+        owner = visuals.get(carrier) if walks or zone.data.get(FOLLOWS) else None
         if owner is None:
             return Camera.tile_center(*cls._middle(zone))
         return (owner.px + 0.5) * TILE, (owner.py + 0.5) * TILE

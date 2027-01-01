@@ -78,8 +78,7 @@ def test_every_talent_in_the_data_file_is_real(kit):
         assert class_key in kit.content.classes
         for step in path.steps:
             assert len(step.options) == (5 if step.title else 2)
-            # An Echo upgrade may be an ability of its own, like Crossing.
-            assert step.echo or len({option.ability for option in step.options}) == 1
+            assert len({option.ability for option in step.options}) == 1
             for option in step.options:
                 assert option.key in icons
                 assert (option.key in abilities) is option.ability

@@ -22,6 +22,7 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.abilities.base_ability import BaseAbility
 from aog.systems.crafts.holy_ground_rules import HolyGroundRules
+from aog.systems.crafts.pilgrim_ground import PilgrimGround
 from aog.systems.facts.damage_forecast import DamageForecast
 from aog.systems.facts.fact import Fact
 from aog.systems.facts.fact_text import FactText
@@ -66,6 +67,8 @@ class AegisAbility(BaseAbility):
             player.craft.aegis_up, player.craft.aegis_taken = True, 0
         world.log(f"A shield of light surrounds you, ready to absorb {amount}.")
         faithful = self._stats.modifiers.of(player).has(mk.FAITHFUL_SHIELD)
-        if faithful and HolyGroundRules.renew(world, player):
-            world.log("Your faith renews the Holy Ground.")
+        if faithful:
+            renewed = HolyGroundRules.renew(world, player), PilgrimGround.renew(world, player)
+            if any(renewed):
+                world.log("Your faith renews the Holy Ground.")
         return self._stats.move_time(player)

@@ -124,7 +124,7 @@ class StealthSystem(BaseSystem):
     def _look_at_echo(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:
         """An Echo can be noticed too, with its own place and its own weaker Stealth."""
         echo = world.echo
-        if echo is None or not echo.active:
+        if echo is None or not echo.active or echo.untouchable:
             return
         with EchoScope(world, echo):
             chance = self.notice_chance(world, monster)
