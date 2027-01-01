@@ -39,7 +39,9 @@ class ItemPickOverlay(BaseCardOverlay):
         self._describer = describer
 
     def title(self, hud: HudState) -> str:
-        return "Choose an item"
+        offers = hud.world.item_offers
+        relic = offers and hud.rules.content.item(offers[0][0]).relic
+        return f"{relic.title()} offers you one of three" if relic else "Choose an item"
 
     def count(self, hud: HudState) -> int:
         offers = hud.world.item_offers

@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.systems.faith.relic_pace import RelicPace
 from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.core.base_event import BaseEvent
@@ -214,7 +215,9 @@ class AbilityRegistry:
     def _new_pace(self, player: Entity, ability: BaseAbility) -> int:
         """The waiting time that starts now, shorter for a New Idea."""
         turns, mods = self.pace(player, ability), self._stats.modifiers.of(player)
-        return PowerMemory.pace(player, ability.key, turns) if mods.has(mk.NEW_IDEA) else turns
+        if mods.has(mk.NEW_IDEA):
+            turns = PowerMemory.pace(player, ability.key, turns)
+        return RelicPace.wait(player, mods, turns) if turns else turns
 
     def facts(self, world: World, player: Entity, ability: BaseAbility) -> tuple[Fact, ...]:
         """The numbers of an ability in the hands of this hero."""

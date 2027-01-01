@@ -34,6 +34,7 @@ from aog.systems.crafts.tiger_style import TigerStyle
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.faith.anvil import Anvil
 from aog.systems.faith.foe_watch import FoeWatch
+from aog.systems.faith.relic_blows import RelicBlows
 from aog.systems.gear_traits.blow_traits import BlowTraits
 from aog.systems.gear_traits.constants import IMPATIENT
 from aog.systems.gear_traits.setup_traits import SetupTraits
@@ -73,6 +74,7 @@ class OutgoingDamageRules:
         factor *= 1 + FuryRules.pct(world, player, stats) / 100
         factor *= 1 + FoeWatch.showman_pct(world, mods) / 100
         factor *= 1 + Anvil.pct(world, player, target) / 100
+        factor *= RelicBlows.factor(player, mods)
         backstab = weapon and self.is_backstab(player, target, stats)
         if backstab:
             wary = target.awareness.wary

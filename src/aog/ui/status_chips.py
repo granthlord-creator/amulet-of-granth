@@ -105,6 +105,10 @@ BUFF_ICONS = {
     "dimmed": "down",
     "mixed_up": "down",
     "unhealed": "down",
+    "apron": "flask",
+    "ovation": "star",
+    "dawn": "star",
+    "first_spell": "star",
 }
 HARMFUL = frozenset(
     {

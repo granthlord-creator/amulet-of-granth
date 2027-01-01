@@ -16,11 +16,17 @@ Description:
 from __future__ import annotations
 
 from aog.core.types import Point
+from aog.ecs.entity import Entity
 from aog.ecs.world import World
-from aog.systems.faith.constants import SILENCE
+from aog.systems.faith.constants import GAGGED, SILENCE
 
 
 class SilenceRules:
+    @staticmethod
+    def gagged(world: World, monster: Entity) -> bool:
+        """Whether this monster can neither cast nor call right now."""
+        return GAGGED in monster.status.buffs or SilenceRules.muted(world, monster.position.point)
+
     @staticmethod
     def muted(world: World, point: Point) -> bool:
         """Nothing on this tile can make a sound."""

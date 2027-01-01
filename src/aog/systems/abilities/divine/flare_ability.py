@@ -15,6 +15,9 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
+from aog.systems.afflictions.affliction_system import AfflictionSystem
+from aog.systems.faith.undead import Undead
 from aog.core.base_event import BaseEvent
 from aog.core.types import Point
 from aog.ecs.entity import Entity
@@ -54,6 +57,19 @@ class FlareAbility(BaseAbility):
     def reach_text(self, player: Entity) -> str:
         return FactText.tiles(c.FLARE_RADIUS)
 
+    def _keep_awake(
+        self, world: World, player: Entity, monster: Entity, events: list[BaseEvent]
+    ) -> None:
+        """A Sleepless Ring burns the undead and holds everybody else."""
+        if Undead.is_one(world, monster):
+            power = max(1, c.SLEEPLESS_BURN * self._stats.ability_pct(player) // 100)
+            AfflictionSystem.apply_dot(monster, "burn", power, c.SLEEPLESS_BURN_TURNS, events)
+        elif not BossRules.is_boss(monster):
+            monster.status.buffs["rooted"] = max(
+                c.SLEEPLESS_HOLD, monster.status.buffs.get("rooted", 0)
+            )
+            events.append(StatusAppliedEvent(monster.eid, "rooted", c.SLEEPLESS_HOLD))
+
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None
     ) -> int:
@@ -61,6 +77,7 @@ class FlareAbility(BaseAbility):
             near = monster.position.distance_to(player.position) <= c.FLARE_RADIUS
             if near and world.lurking(monster) and monster.monster is not None:
                 monster.monster.pastime.settle()
+        sleepless = self._stats.modifiers.of(player).has(mk.SLEEPLESS_RING)
         caught = AbilityTargeting.visible_within(world, player, c.FLARE_RADIUS)
         for monster in caught:
             assert monster.monster is not None
@@ -68,6 +85,8 @@ class FlareAbility(BaseAbility):
             monster.status.buffs[BLINDED] = max(turns, monster.status.buffs.get(BLINDED, 0))
             monster.awareness.blind_goal = monster.awareness.last_seen
             monster.monster.brain.interrupt()
+            if sleepless:
+                self._keep_awake(world, player, monster, events)
             events.append(StatusAppliedEvent(monster.eid, c.FLARE, turns))
         world.log("For a moment there is no dark at all.")
         return self._stats.move_time(player)

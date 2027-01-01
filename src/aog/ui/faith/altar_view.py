@@ -26,12 +26,13 @@ from aog.ui.theme.close_button import CloseButton
 from aog.ui.theme.constants import BODY, BRASS_LIGHT, LOSS, MUTED
 from aog.ui.tooltip import Line
 
-WINDOW = pygame.Rect(160, 50, 960, 620)
+WINDOW = pygame.Rect(40, 16, 1200, 688)
 BUTTON = pygame.Rect(0, 0, 320, 44)
-BUTTON.midbottom = (WINDOW.centerx, WINDOW.bottom - 28)
-MARGIN, LINE = 40, 24
-COLUMN_W = WINDOW.w // 2 - MARGIN - 20
-TOP = WINDOW.y + 176
+BUTTON.midbottom = (WINDOW.centerx, WINDOW.bottom - 20)
+MARGIN, LINE, SPACE = 40, 22, 4
+GAP = 32
+COLUMN_W = (WINDOW.w - MARGIN * 2 - GAP * 2) // 3
+TOP = WINDOW.y + 146
 
 
 class AltarView:
@@ -55,28 +56,33 @@ class AltarView:
         theme.headings.draw(screen, f"{god.name}, {god.title}", WINDOW.centerx, WINDOW.y + 28, 38)
         text.draw(screen, god.about, (WINDOW.centerx, WINDOW.y + 92), MUTED, center=True)
         theme.frames.divider(screen, WINDOW.x + MARGIN, WINDOW.y + 132, WINDOW.w - MARGIN * 2)
-        left, right = WINDOW.x + MARGIN, WINDOW.centerx + 20
+        columns = [WINDOW.x + MARGIN + i * (COLUMN_W + GAP) for i in range(3)]
         heading = ("Likes and dislikes", BRASS_LIGHT)
-        self._column(screen, [heading, *FaithLines.tastes(god), (FaithLines.limits(), MUTED)], left)
+        tastes = [heading, *FaithLines.tastes(god), (FaithLines.limits(), MUTED)]
+        self._column(screen, tastes, columns[0])
         gifts: list[Line] = [("Gifts", BRASS_LIGHT)]
         for name, about in FaithLines.gifts(hud, god):
             gifts += [name, about]
-        self._column(screen, gifts, right)
+        self._column(screen, gifts, columns[1])
+        relics: list[Line] = [("Relics", BRASS_LIGHT)]
+        for name, about in FaithLines.relics(hud, god):
+            relics += [name, about]
+        self._column(screen, [*relics, (FaithLines.relic_note(), BODY)], columns[2])
         self._footer(screen, hud, god)
 
     def _column(self, screen: pygame.Surface, lines: list[Line], x: int) -> None:
-        y = TOP - 20
+        y = TOP
         for sentence, color in lines:
             for row in self._theme.text.wrap(sentence, COLUMN_W):
                 self._theme.text.draw(screen, row, (x, y), color)
                 y += LINE
-            y += 6
+            y += SPACE
 
     def _footer(self, screen: pygame.Surface, hud: HudState, god: GodTemplate) -> None:
         text, faith = self._theme.text, hud.world.hero.faith
         note = (WINDOW.centerx, BUTTON.y - 26)
         if faith is not None and faith.god == god.key:
-            text.draw(screen, f"You follow {god.name}.", note, BODY, center=True)
+            text.draw(screen, f"You follow {god.name}.", BUTTON.center, BODY, center=True)
             return
         old = hud.rules.faith.ledger.god_of(faith)
         if old is not None:

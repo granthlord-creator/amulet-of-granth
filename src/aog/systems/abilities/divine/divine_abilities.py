@@ -16,7 +16,10 @@ Description:
 from __future__ import annotations
 
 from aog.systems.abilities.base_ability import BaseAbility
+from aog.systems.abilities.divine.dawn_ability import DawnAbility
+from aog.systems.abilities.divine.day_that_was_ability import DayThatWasAbility
 from aog.systems.abilities.divine.encore_ability import EncoreAbility
+from aog.systems.abilities.divine.first_spell_ability import FirstSpellAbility
 from aog.systems.abilities.divine.flare_ability import FlareAbility
 from aog.systems.abilities.divine.footnote_ability import FootnoteAbility
 from aog.systems.abilities.divine.forget_ability import ForgetAbility
@@ -59,4 +62,7 @@ class DivineAbilities:
             TellStoryAbility(stats),
             GiveBackAbility(stats, afflictions),
             LendTomorrowAbility(stats),
+            DawnAbility(stats),
+            FirstSpellAbility(stats),
+            DayThatWasAbility(stats),
         ]

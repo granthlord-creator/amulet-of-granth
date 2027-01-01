@@ -56,6 +56,13 @@ class StealthSystem(BaseSystem):
             return 0.0  # Only an Eagle Eye sees this far.
         if self._looks_away(player, monster):
             return 0.0
+        mods = self._stats.modifiers.of(player)
+        assert monster.monster is not None
+        if monster.monster.pastime.kind == SLEEPING:
+            if mods.has(mk.FELT_SLIPPERS):
+                return 0.0
+        elif mods.has(mk.LOUD_SHIRT):
+            return 100.0
         perception = self._perception(monster)
         seen = 1 - self._stats.derive(player).stealth * STEALTH_EFFECT_PCT / 10_000
         steps = min(SIGHT_RADIUS, position.distance_to(player.position))

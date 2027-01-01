@@ -20,10 +20,12 @@ from aog.systems.faith.constants import (
     DISLIKE,
     FAVOUR,
     HATE,
+    LAST_FAVOUR,
     LIKE,
     LOVE,
     PASSIVE_FAVOUR,
     PER_FLOOR,
+    RELIC_FAVOUR,
 )
 from aog.ui.hud_state import HudState
 from aog.ui.theme.constants import BODY, BRASS_LIGHT, GAIN, LOSS, MUTED
@@ -65,6 +67,8 @@ class FaithLines:
             ability = hud.rules.abilities.get(power.ability)
             assert ability is not None
             rows.append((power.favour, ability.display_name, ability.description))
+        if god.last is not None:
+            rows.append((LAST_FAVOUR, god.last.name, god.last.text))
         return [
             (
                 (f"{name} ({mark} Favour)", BRASS_LIGHT if favour >= mark else MUTED),
@@ -72,6 +76,16 @@ class FaithLines:
             )
             for mark, name, text in rows
         ]
+
+    @staticmethod
+    def relics(hud: HudState, god: GodTemplate) -> list[tuple[Line, Line]]:
+        """The three relics that the god will offer, each with what it does."""
+        items = [hud.rules.content.item(key) for key in god.relics]
+        return [((item.name, BODY), (item.desc, MUTED)) for item in items]
+
+    @staticmethod
+    def relic_note() -> str:
+        return f"You keep one of these at {RELIC_FAVOUR} Favour. Below that, it slips off."
 
     @classmethod
     def sheet(cls, hud: HudState, god: GodTemplate) -> list[Line]:

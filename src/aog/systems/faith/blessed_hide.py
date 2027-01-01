@@ -44,8 +44,9 @@ class BlessedHide:
                 faith.scars += 1
                 world.log(f"Your skin thickens. ({SCAR_PCT * faith.scars}% less damage)")
         heavy = damage * CANDLE_PART > stats.max_hp
-        if heavy and stats.mods.has(mk.CANDLELIGHT) and not faith.candle_spent:
-            faith.candle_spent = True
+        candles = stats.mods.get(mk.CANDLELIGHT) + stats.mods.get(mk.NIGHT_LAMP)
+        if heavy and stats.mods.has(mk.CANDLELIGHT) and faith.candles < candles:
+            faith.candles += 1
             world.log("Candlelight flares up between you and the blow.")
             damage = max(1, stats.max_hp // CANDLE_PART)
         return damage

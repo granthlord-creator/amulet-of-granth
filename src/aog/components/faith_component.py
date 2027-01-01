@@ -34,7 +34,7 @@ class FaithComponent:
     uses: dict[str, int] = field(default_factory=dict)
     low: bool = False
     scars: int = 0
-    candle_spent: bool = False
+    candles: int = 0
     encore_paid: bool = False
     # What happened in the run so far.
     tried: set[str] = field(default_factory=set)
@@ -50,8 +50,20 @@ class FaithComponent:
     tempered: int = 0
     last_power: tuple[str, str, Point | None, Point | None] | None = None
     toughest: tuple[int, str] = (0, "")
+    # The relic and what it remembers.
+    relic_offered: bool = False
+    bookmark: tuple[int, str] = (0, "")
+    apron: int = 0
+    pricks: int = 0
+    trophies: int = 0
+    last_hit: int = NOBODY
+    greeted: set[int] = field(default_factory=set)
+    # The last gift of Gorrum is given once in a run; Tamsin's looks back through these days.
+    finished: bool = False
+    days: list[tuple[int, int, int]] = field(default_factory=list)
     # Tamsin keeps these through a rewind.
     kept: int = 0
+    second_thought: bool = False
     vow: tuple[int, int] | None = None
     owes_turn: bool = False
     stuck_floor: int = 0
@@ -69,8 +81,8 @@ class FaithComponent:
         """Forget everything that only matters within one fight."""
         self.foes.clear()
         self.uses.clear()
-        self.low = self.candle_spent = self.encore_paid = False
-        self.scars = 0
+        self.low = self.encore_paid = False
+        self.scars = self.candles = 0
 
     def follow(self, god: str, favour: int) -> FaithComponent:
         """A new faith that starts from nothing, except for what an angry god has done."""
@@ -83,4 +95,5 @@ class FaithComponent:
             forgotten=self.forgotten,
             swapped=self.swapped,
             toughest=self.toughest,
+            finished=self.finished,
         )

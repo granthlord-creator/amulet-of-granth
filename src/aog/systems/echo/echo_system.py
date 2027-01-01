@@ -15,6 +15,9 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
+from aog.events.entity_healed_event import EntityHealedEvent
+from aog.systems.faith.constants import SHAWL_PCT
 from aog.core.base_event import BaseEvent
 from aog.core.types import Point
 from aog.ecs.echo_state import ECHO_EID, EchoState
@@ -129,3 +132,17 @@ class EchoSystem:
         echo.over = True
         kind.end(world, echo, events, fell)
         kind.dismiss(world, echo)
+        if not fell:
+            self._mend(world, echo.body.health.hp, events)
+
+    def _mend(self, world: World, left: int, events: list[BaseEvent]) -> None:
+        """A Mended Shawl gives the hero what is left of the Echo's health."""
+        hero = world.hero
+        if not self._stats.modifiers.of(hero).has(mk.MENDED_SHAWL):
+            return
+        most = self._stats.max_hp(hero)
+        healed = min(left, most * SHAWL_PCT // 100, most - hero.health.hp)
+        if healed > 0:
+            hero.health.hp += healed
+            events.append(EntityHealedEvent(hero.eid, healed))
+            world.log(f"Your shawl keeps {healed} health of your Echo.")

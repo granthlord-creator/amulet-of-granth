@@ -44,6 +44,9 @@ class DestroyGuard:
         key = inventory.cells[index]
         if key is None:
             return
+        if self._host.rules.content.item(key).relic:
+            self._host.flash("A relic can't be destroyed", GREY)
+            return
         if self.waiting != index and self.is_precious(self._host.rules.content, key):
             self.waiting = index
             return

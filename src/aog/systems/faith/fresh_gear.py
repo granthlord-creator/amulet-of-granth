@@ -43,14 +43,16 @@ class FreshGear:
                 hero.faith.best[place] = max(item.tier, hero.faith.best.get(place, 0))
 
     @classmethod
-    def put_on(cls, hero: Entity, key: str, content: ContentRegistry) -> bool:
+    def put_on(
+        cls, hero: Entity, key: str, content: ContentRegistry, longer: int = 0
+    ) -> bool:
         """Note a piece that was put on; True when its material is better than ever before."""
         faith, item = hero.faith, content.item(key)
         if faith is None or not cls.forged(item):
             return False
         if key not in faith.worn:
             faith.worn.add(key)
-            faith.fresh[key] = FRESH_FLOORS
+            faith.fresh[key] = FRESH_FLOORS + longer
         better = item.tier > faith.best.get(item.kind, 0)
         faith.best[item.kind] = max(item.tier, faith.best.get(item.kind, 0))
         return better

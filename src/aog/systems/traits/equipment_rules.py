@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.systems.faith.relic_rules import RelicRules
 from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.ecs.entity import Entity
@@ -35,6 +36,8 @@ class EquipmentRules:
     def forbidden(self, player: Entity, key: str) -> str | None:
         mods = self._modifiers.of(player)
         item = self._content.item(key)
+        if item.relic:
+            return RelicRules.refusal(player, item)
         if item.kind == "helmet" and mods.has(mk.NO_HELMET):
             return "Your horns will not fit under a helmet."
         if item.shield and mods.has(mk.NO_SHIELD):

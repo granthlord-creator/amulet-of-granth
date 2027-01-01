@@ -24,7 +24,7 @@ from aog.content.player_class_template import PlayerClassTemplate
 from aog.content.race_template import RaceTemplate
 from aog.content.talent_template import TalentTemplate
 from aog.ecs.entity import Entity
-from aog.systems.faith.constants import PASSIVE_FAVOUR
+from aog.systems.faith.constants import LAST_FAVOUR, PASSIVE_FAVOUR
 from aog.systems.faith.power_muddle import PowerMuddle
 from aog.systems.traits.modifiers import Modifiers
 from aog.systems.traits.worn_modifiers import WornModifiers
@@ -50,6 +50,8 @@ class ModifierSystem:
         god = self.blessing(entity)
         if god is not None:
             sources.append(god.mods)
+            if god.last is not None and entity.faith.favour >= LAST_FAVOUR:
+                sources.append(god.last.mods)
         sources.append(self._gear.of(entity))
         return Modifiers.sum_of(sources)
 

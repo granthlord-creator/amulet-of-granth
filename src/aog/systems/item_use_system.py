@@ -82,7 +82,9 @@ class ItemUseSystem(BaseSystem):
             world.log(refusal)
             return False
         drinking = item.kind == "potion"
-        if not (drinking and self._potions.is_saved(world, player)):
+        saved = drinking and self._potions.is_saved(world, player)
+        saved = saved or (item.kind == "scroll" and self._rules.keeps_ink(world, player))
+        if not saved:
             inventory.cells[bag_index] = rest
         if drinking:
             self._potions.before(player)

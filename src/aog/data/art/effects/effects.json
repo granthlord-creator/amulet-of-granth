@@ -1641,5 +1641,59 @@
    {"name": "caster_over", "frames": 24, "size": [52, 49], "offset": [-24, -30], "anchor": "caster", "layer": "over"}
   ],
   "links": []
+ },
+ "dawn": {"hit": 0.5, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 44, "size": [261, 177], "offset": [-130, -82], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 44, "size": [161, 170], "offset": [-80, -148], "anchor": "caster", "layer": "over"},
+   {"name": "aura_ground", "frames": 40, "size": [87, 51], "offset": [-43, -19], "anchor": "aura", "layer": "ground", "loop": true},
+   {"name": "aura_over", "frames": 40, "size": [63, 54], "offset": [-31, -37], "anchor": "aura", "layer": "over", "loop": true}
+  ],
+  "links": []
+ },
+ "first_spell": {"hit": 0.45, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 40, "size": [209, 150], "offset": [-105, -75], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 40, "size": [138, 149], "offset": [-68, -110], "anchor": "caster", "layer": "over"},
+   {"name": "aura_over", "frames": 36, "size": [51, 41], "offset": [-25, -26], "anchor": "aura", "layer": "over", "loop": true}
+  ],
+  "links": []
+ },
+ "day_that_was": {"hit": 0.6, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 40, "size": [200, 131], "offset": [-100, -61], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 40, "size": [151, 133], "offset": [-76, -84], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "finished": {"hit": 0.25, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 40, "size": [181, 113], "offset": [-90, -50], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 40, "size": [190, 182], "offset": [-95, -129], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "unwitnessed": {"hit": 0.4, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 36, "size": [105, 63], "offset": [-52, -23], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 36, "size": [67, 102], "offset": [-33, -70], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
+ },
+ "ovation": {"hit": 0.35, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 48, "size": [161, 81], "offset": [-80, -32], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 48, "size": [205, 158], "offset": [-102, -136], "anchor": "caster", "layer": "over"},
+   {"name": "aura_ground", "frames": 40, "size": [61, 35], "offset": [-30, -11], "anchor": "aura", "layer": "ground", "loop": true},
+   {"name": "aura_over", "frames": 40, "size": [55, 55], "offset": [-27, -40], "anchor": "aura", "layer": "over", "loop": true}
+  ],
+  "links": []
+ },
+ "one_more_scar": {"hit": 0.15, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 40, "size": [157, 95], "offset": [-78, -41], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 40, "size": [168, 140], "offset": [-86, -80], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
  }
 }

@@ -3120,6 +3120,45 @@
    "...w..w...C",
    "....ww..C.."
   ],
+  "dawn": [
+   ".....Y.....",
+   ".Y...Y...Y.",
+   "..Y.YYY.Y..",
+   "...YLLLY...",
+   "..YLLWLLY..",
+   "YYYLWWWLYYY",
+   "..YLLWLLY..",
+   "yyyyyyyyyyy",
+   "..y.y.y.y..",
+   ".y..y.y..y.",
+   "....y.y...."
+  ],
+  "first_spell": [
+   "....P.P....",
+   "..P..P..P..",
+   ".P.PWWWP.P.",
+   "P.PW...WP.P",
+   "..W..L..W..",
+   "PP.W.LL..PP",
+   "..W.LWL.W..",
+   "P.PW.L.WP.P",
+   ".P.PWWWP.P.",
+   "..P..P..P..",
+   "....P.P...."
+  ],
+  "day_that_was": [
+   "...PPPPP...",
+   "..PwwwwwP..",
+   ".Pww.Y.wwP.",
+   "Pww..Y..wwP",
+   "Pw...Y...wP",
+   "Pw.YYY...wP",
+   "Pw.......wP",
+   ".P.....wwP.",
+   ".WW...wwP..",
+   "WWWPPPPP...",
+   ".WW........"
+  ],
   "supper": [
    "...w..w....",
    "..w..w..w..",

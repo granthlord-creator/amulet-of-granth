@@ -1,6 +1,7 @@
 """
 Classes or Structs:
     Deed: Frozen dataclass for one thing a god has an opinion about.
+    LastGift: What the Chosen of a god get at the end, if it works by itself.
     GodPower: Frozen dataclass that names an ability and the Favour it needs.
     GodTemplate: Frozen dataclass with everything that makes up a god.
 
@@ -36,6 +37,15 @@ class GodPower:
 
 
 @dataclass(frozen=True, slots=True)
+class LastGift:
+    """A gift for the Chosen that works by itself."""
+
+    name: str
+    text: str
+    mods: dict[str, int]
+
+
+@dataclass(frozen=True, slots=True)
 class GodTemplate:
     key: str
     name: str
@@ -52,6 +62,9 @@ class GodTemplate:
     mods: dict[str, int]
     powers: tuple[GodPower, ...]
     wrath_line: str = ""
+    relic_line: str = ""
+    relics: tuple[str, ...] = ()
+    last: LastGift | None = None
     silent: bool = False
 
     def says(self, line: str) -> str:

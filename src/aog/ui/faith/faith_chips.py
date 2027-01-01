@@ -48,7 +48,18 @@ class FaithChips:
             label = f"Thick Skin: -{faith.scars * c.SCAR_PCT}% damage"
             about = "For the rest of this fight."
             chips.append(StatusChip("shield", label, 0, TIME, about))
+        if mods.has(mk.BOOKMARK) and faith.bookmark[1]:
+            key = faith.bookmark[1]
+            about = "It recharges twice as fast on this floor."
+            chips.append(StatusChip("star", f"Bookmark: {cls._name(hud, key)}", 0, TIME, about))
         return chips
+
+    @staticmethod
+    def _name(hud: HudState, key: str) -> str:
+        ability, spell = hud.rules.abilities.get(key), hud.rules.spells.get(key)
+        if ability is not None:
+            return ability.display_name
+        return spell.template.name if spell is not None else key
 
     @staticmethod
     def _vow(world: World, vow: tuple[int, int]) -> StatusChip:

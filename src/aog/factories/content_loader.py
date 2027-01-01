@@ -137,7 +137,7 @@ class ContentLoader:
             branches=dict(floors_data["branches"]),
             themes=ThemeContentLoader.themes(self._read("themes.json")),
             paths=ClassPathLoader.paths(self._read("class_paths.json")),
-            gods=GodContentLoader.gods(gods),
+            gods=GodContentLoader.gods(gods, items),
             first_altar_floor=gods["first_altar_floor"],
         )
         return registry

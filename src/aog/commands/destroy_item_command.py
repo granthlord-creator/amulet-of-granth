@@ -40,7 +40,7 @@ class DestroyItemCommand(BaseCommand):
         if not inventory.is_valid(self.bag_index):
             return None
         key = inventory.cells[self.bag_index]
-        if key is None:
+        if key is None or rules.content.item(key).relic:
             return None
         world.log(f"You destroy the {rules.naming.name(world, key)}.")
         inventory.cells[self.bag_index] = None

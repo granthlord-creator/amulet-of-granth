@@ -15,6 +15,8 @@ Description:
 
 from __future__ import annotations
 
+from aog.systems.faith.relic_guard import RelicGuard
+from aog.systems.faith.relic_blows import RelicBlows
 from aog.content.content_registry import ContentRegistry
 from aog.content.monster_template import MonsterTemplate
 from aog.core.base_event import BaseEvent
@@ -158,6 +160,7 @@ class CombatSystem(BaseSystem):
             SetupTraits.landed(player, stats.mods)
         TigerStyle.count(world, player, target, stats.mods)
         unseen = not target.awareness.aware
+        RelicBlows.spot(player, target)
         target.health.hp -= total
         target.awareness.notice(player.position.point)
         events.append(
@@ -179,6 +182,7 @@ class CombatSystem(BaseSystem):
             self._apply_procs(target, procs, events)
         BlowTraits.crush(self._stats, target, stats, crit, events)
         BlowTraits.vanish(player, target, stats, unseen)
+        RelicBlows.landed(player, target, stats.mods, unseen, events)
         self._finish(world, player, target, events, silent=boost.backstab)
         return total
 
@@ -209,6 +213,7 @@ class CombatSystem(BaseSystem):
         total = EchoRules.dealt(player, max(1, int(amount * boost.factor)))
         total = self.guard.soften(world, player, target, total, events, magic=True)
         player.status.buffs.pop("hidden", None)
+        RelicBlows.spot(player, target)
         target.health.hp -= total
         target.awareness.notice(player.position.point)
         events.append(AttackHitEvent(player.eid, target.eid, total, False, total))
@@ -258,7 +263,8 @@ class CombatSystem(BaseSystem):
         if self.flow.turn_blow(world, monster, player, events):
             return
         self.champion_hits.on_swing(world, monster, player, events)
-        missed = self._incoming.avoid(rng, monster, player, stats)
+        missed = RelicGuard.spoils(player, monster, stats.mods)
+        missed = missed or self._incoming.avoid(rng, monster, player, stats)
         blocked = missed is None and self._incoming.blocks(rng, stats)
         if blocked:
             missed = f"You block the {monster.name} with your shield."
@@ -283,6 +289,7 @@ class CombatSystem(BaseSystem):
         damage = self._incoming.blow(damage, template.element, stats)
         damage = ArmourTraits.wary(world, player, monster, damage, stats.mods)
         damage = SetupTraits.soften(monster, damage, stats.mods)
+        damage = RelicGuard.spotlight(player, monster, damage, stats.mods)
         damage = GuardTraits.soften(world, player, damage, stats, melee=True)
         damage, passed = SharedWounds.split(world, player, monster, damage)
         damage = GuardRules.soften(world, player, damage)

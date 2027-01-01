@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
 from aog.core.types import Point
 from aog.ecs.entity import Entity
@@ -64,7 +65,20 @@ class GiveBackAbility(BaseTargetedAbility):
         near = AbilityTargeting.visible_within(world, player, self.max_range)
         if not any(m.position.point == tile for m in near):
             return TargetPreview(reason="Choose an enemy you can see")
-        return TargetPreview(area=(tile,), valid=True, color=self.icon_color)
+        area = tuple(m.position.point for m in near) if self._everyone(player) else (tile,)
+        return TargetPreview(area=area, valid=True, color=self.icon_color)
+
+    def _everyone(self, player: Entity) -> bool:
+        return self._stats.modifiers.of(player).has(mk.OLD_LOCKET)
+
+    def _share(self, world: World, player: Entity, pain: int, events: list[BaseEvent]) -> int:
+        """An Old Locket gives half of it to every enemy in sight."""
+        half = max(1, pain // 2)
+        for target in AbilityTargeting.visible_within(world, player, self.max_range):
+            events.append(StatusAppliedEvent(target.eid, c.GIVE_IT_BACK, half))
+            self._afflictions.harm(world, player, target, half, events, self.display_name)
+        world.log(f"The locket opens. Everyone takes {half} that never happened.")
+        return self._stats.move_time(player)
 
     def activate(
         self, world: World, player: Entity, events: list[BaseEvent], tile: Point | None = None
@@ -73,6 +87,8 @@ class GiveBackAbility(BaseTargetedAbility):
         target = world.blocker_at(*tile)
         assert target is not None
         pain, player.faith.kept = player.faith.kept, 0
+        if self._everyone(player):
+            return self._share(world, player, pain, events)
         events.append(StatusAppliedEvent(target.eid, c.GIVE_IT_BACK, pain))
         world.log(f"You dropped this, love. The {target.name} takes {pain} that never happened.")
         self._afflictions.harm(world, player, target, pain, events, self.display_name)

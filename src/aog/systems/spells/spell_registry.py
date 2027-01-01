@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 
+from aog.systems.faith.relic_pace import RelicPace
 from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.content.spell_template import SpellTemplate
@@ -162,8 +163,10 @@ class SpellRegistry:
 
     def _pace(self, player: Entity, key: str, turns: int) -> int:
         """The waiting time of a spell, shorter for a New Idea."""
-        idea = self._stats.modifiers.of(player).has(mk.NEW_IDEA)
-        return PowerMemory.pace(player, key, turns) if idea and turns else turns
+        mods = self._stats.modifiers.of(player)
+        if mods.has(mk.NEW_IDEA) and turns:
+            turns = PowerMemory.pace(player, key, turns)
+        return RelicPace.wait(player, mods, turns) if turns else turns
 
     def release(
         self,

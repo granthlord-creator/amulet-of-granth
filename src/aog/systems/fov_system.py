@@ -20,7 +20,7 @@ import tcod
 from aog.content import modifier_keys as mk
 from aog.ecs.world import World
 from aog.systems.constants import SIGHT_RADIUS
-from aog.systems.faith.constants import DARK_SIGHT, DIMMED, DIMMED_SIGHT, LEAST_SIGHT
+from aog.systems.faith.constants import DARK_SIGHT, DAWN, DIMMED, DIMMED_SIGHT, LEAST_SIGHT
 from aog.systems.traits.modifier_system import ModifierSystem
 
 
@@ -51,4 +51,6 @@ class FovSystem:
             radius -= DIMMED_SIGHT
         if faith is not None and faith.dark_floor == world.floor:
             radius = min(radius, DARK_SIGHT)
+        if DAWN in player.status.buffs:
+            return 0  # As far as the walls allow.
         return max(LEAST_SIGHT, radius)

@@ -61,7 +61,7 @@ class ItemEffectRegistry:
         self._effects: dict[str, BaseItemEffect] = {
             "scroll_enchant_weapon": EnchantWeaponEffect(content, equipment, naming),
             "scroll_enchantment": ElementalEnchantEffect(content, naming),
-            "scroll_enchant_armor": EnchantArmorEffect(content, naming),
+            "scroll_enchant_armor": EnchantArmorEffect(content, naming, stats.modifiers),
             "scroll_transfer": TransferEffect(content, naming),
             "scroll_fear": FearEffect(afflictions),
             "scroll_poison": PoisonCloudEffect(afflictions),

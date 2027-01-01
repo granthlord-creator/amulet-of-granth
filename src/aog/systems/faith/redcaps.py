@@ -22,6 +22,7 @@ from aog.ecs.world import World
 from aog.events.entity_healed_event import EntityHealedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.systems.faith.constants import REDCAP, REDCAP_HEAL_PCT, REDCAP_KILLS
+from aog.systems.gear_traits.setup_traits import SetupTraits
 from aog.systems.stats_system import StatsSystem
 
 
@@ -35,7 +36,9 @@ class Redcaps:
         if faith is None or not self._stats.modifiers.of(world.hero).has(mk.REDCAPS):
             return
         faith.kills += 1
-        if faith.kills % REDCAP_KILLS == 0 and world.game_map.walkable[spot]:
+        thumb = self._stats.modifiers.of(world.hero).has(mk.GREEN_THUMB)
+        ripe = faith.kills % REDCAP_KILLS == 0 or (thumb and SetupTraits.is_festering(victim))
+        if ripe and world.game_map.walkable[spot]:
             faith.redcaps.add((world.floor, *spot))
             world.log("A redcap pushes up through the floor.", heard=True)
 

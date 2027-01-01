@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import logging
 
+from aog.systems.faith.relic_pace import RelicPace
+from aog.systems.traits.modifier_system import ModifierSystem
 from aog.core.base_event import BaseEvent
 from aog.core.constants import TICK
 from aog.core.types import Color, Point
@@ -36,8 +38,11 @@ NO_TARGET = -1
 
 
 class ProjectileSystem:
-    def __init__(self, payloads: PayloadRegistry) -> None:
+    def __init__(
+        self, payloads: PayloadRegistry, modifiers: ModifierSystem | None = None
+    ) -> None:
         self.payloads = payloads
+        self._modifiers = modifiers
 
     def launch(
         self,
@@ -185,6 +190,9 @@ class ProjectileSystem:
                     str(projectile.data.get("spell", "")),
                 )
             )
+        hostile = projectile.owner_eid not in (world.hero.eid, ECHO_EID)
+        if hostile and not projectile.hit_eids and self._modifiers is not None:
+            RelicPace.missed(world, self._modifiers.of(world.hero))
         payload = self.payloads.get(projectile.payload_key)
         if payload is not None and landed:
             payload.on_end(world, projectile, (x, y), events)

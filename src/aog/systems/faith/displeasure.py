@@ -127,9 +127,10 @@ class Displeasure:
         hero = world.hero
         assert hero.faith is not None and hero.equipment is not None
         slots = hero.equipment.slots
-        if not slots or hero.faith.taken[0]:
+        loot = [slot for slot in sorted(slots) if not world.content.item(slots[slot]).relic]
+        if not loot or hero.faith.taken[0]:
             return
-        slot = world.rng.choice(sorted(slots))
+        slot = world.rng.choice(loot)
         key = slots.pop(slot)
         hero.faith.taken = (key, world.floor)
         self._stats.clamp_hp(hero)

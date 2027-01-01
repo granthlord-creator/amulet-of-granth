@@ -22,6 +22,7 @@ import pygame
 
 from aog.core.types import Point
 from aog.ecs.world import World
+from aog.systems.faith.constants import DAWN
 from aog.rendering.constants import CHAMPION_BLUE
 from aog.ui.constants import MINIMAP_PLATE
 from aog.ui.map_layout import MapLayout
@@ -77,8 +78,9 @@ class MinimapPanel:
         for spot, color, down in stairs:
             if spot is not None and explored[spot]:
                 self._stairs(screen, corner, unit, spot, color, down)
+        daylight = DAWN in world.hero.status.buffs
         for monster in world.monsters():
-            if world.spotted(monster):
+            if daylight or world.spotted(monster):
                 color = LOSS if monster.awareness.aware else UNAWARE
                 champion = monster.monster is not None and monster.monster.champion is not None
                 color = CHAMPION_BLUE if champion else color

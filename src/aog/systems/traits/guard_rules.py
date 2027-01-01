@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.systems.faith.constants import OVATION
 from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
@@ -28,8 +29,8 @@ WARD = "ward"
 class GuardRules:
     @staticmethod
     def steady(player: Entity) -> bool:
-        """Nothing can push, pull or stun a Warrior who braced without a shield."""
-        return "brace_firm" in player.status.buffs
+        """Nothing can push, pull or stun a braced Warrior or a hero under applause."""
+        return "brace_firm" in player.status.buffs or OVATION in player.status.buffs
 
     @staticmethod
     def on_holy_ground(world: World, player: Entity) -> bool:

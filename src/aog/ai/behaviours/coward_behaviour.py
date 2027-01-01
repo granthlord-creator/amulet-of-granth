@@ -110,7 +110,7 @@ class CowardBehaviour(BaseBehaviour):
     def _rally(
         self, world: World, monster: Entity, friend: Entity, events: list[BaseEvent]
     ) -> None:
-        if SilenceRules.muted(world, monster.position.point):
+        if SilenceRules.gagged(world, monster):
             return
         seen = monster.awareness.last_seen or world.player.position.point
         group = [

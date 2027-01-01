@@ -153,7 +153,7 @@ class MonsterBrain(BaseMonsterAi):
         if "fear" in buffs:
             monster.monster.brain.interrupt()
         elif not HELD & buffs.keys():
-            muted = SilenceRules.muted(world, monster.position.point)
+            muted = SilenceRules.gagged(world, monster)
             if muted:
                 monster.monster.brain.interrupt()
             for key in world.content.monsters[monster.monster.kind].behaviours:

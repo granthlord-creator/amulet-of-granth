@@ -21,6 +21,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from aog.commands.equip_command import EquipCommand
+from aog.commands.finish_gear_command import FinishGearCommand
 from aog.commands.offer_gear_command import OfferGearCommand
 from aog.commands.pour_potion_command import PourPotionCommand
 from aog.commands.store_weapon_command import StoreWeaponCommand
@@ -56,7 +57,13 @@ class ItemVerbs:
         drop = ItemVerb("d", "Drop", lambda: planner.drop(ref, None, True))
         if not ref.is_bag:
             off = ItemVerb("t", "Take off", lambda: planner.wear_or_remove(ref))
-            return (off,) if ref.slot in SPARE_HANDS else (off, drop)
+            if ref.slot in SPARE_HANDS:
+                return (off,)
+            if rules.faith.finishing.wanted(world.hero, rules.modifiers.of(world.hero), key):
+                finish = FinishGearCommand(ref.slot)
+                done = ItemVerb("f", "Let Gorrum finish it", lambda: planner.act(finish))
+                return (off, done, drop)
+            return (off, drop)
         item = rules.content.item(key)
         if item.consumable:
             letter, word = USE_WORDS[item.kind]
@@ -69,6 +76,8 @@ class ItemVerbs:
         if Offerings.wanted(world.hero, rules.content, key):
             offer = OfferGearCommand(ref.bag_index)
             verbs.append(ItemVerb("g", "Give to Gorrum", lambda: planner.act(offer)))
+        if item.relic:
+            return (*verbs, drop)
         destroy = ItemVerb("x", "Destroy", lambda: bag.guard.request(ref))
         return (*verbs, drop, destroy)
 

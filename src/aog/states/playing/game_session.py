@@ -38,6 +38,7 @@ from aog.rendering.constants import GREY
 from aog.rendering.lighting import FixturePlacer, LightFixture, LightMood
 from aog.rendering.projectile_tracker import ProjectileTracker
 from aog.rendering.visual_tracker import VisualTracker
+from aog.systems.faith.constants import DAWN
 from aog.systems.game_rules import GameRules
 from aog.settings.game_settings import GameSettings
 from aog.timeline.timeline import Timeline
@@ -124,7 +125,10 @@ class GameSession:
 
     def sync(self, snap: bool = False) -> None:
         self.visuals.sync(self.world, snap)
-        self.exploration.reveal(self.world.floor, self.world.visible)
+        seen = self.world.visible
+        if DAWN in self.world.hero.status.buffs:
+            seen = np.ones_like(seen)
+        self.exploration.reveal(self.world.floor, seen)
 
     def act(self, command: BaseCommand) -> bool:
         if not self.world.player.alive:

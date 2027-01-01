@@ -50,7 +50,7 @@ class MonsterCaster:
         ready = [s for s in known if s is not None and self._ready(world, monster, s)]
         if DISARMED in monster.status.buffs:
             ready = [s for s in ready if s.key not in WEAPON_SPELLS]
-        if SilenceRules.muted(world, position.point) and not monster.monster.boss:
+        if SilenceRules.gagged(world, monster) and not monster.monster.boss:
             ready = [s for s in ready if s.key in WEAPON_SPELLS]
         if not ready or world.rng.random() * 100 >= template.cast_chance:
             return False

@@ -26,6 +26,7 @@ from aog.systems.faith.constants import (
     FAVOUR,
     FORGIVEN_FAVOUR,
     HATE,
+    LAST_FAVOUR,
     LIKE,
     LOVE,
     MAX_FAVOUR,
@@ -88,6 +89,8 @@ class FavourLedger:
         """Say which gifts came or went when Favour crossed their marks."""
         gifts = [(god.passive_name, PASSIVE_FAVOUR)]
         gifts += [(self._title(power.ability), power.favour) for power in god.powers]
+        if god.last is not None:
+            gifts.append((god.last.name, LAST_FAVOUR))
         for name, mark in gifts:
             if before < mark <= now:
                 world.log(f"{god.name} gives you {name}!", heard=True)

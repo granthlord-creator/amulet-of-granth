@@ -15,18 +15,28 @@ Description:
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from typing import Any
 
-from aog.content.god_template import Deed, GodPower, GodTemplate
+from aog.content.god_template import Deed, GodPower, GodTemplate, LastGift
+from aog.content.item_template import ItemTemplate
 
 
 class GodContentLoader:
     @classmethod
-    def gods(cls, data: dict[str, Any]) -> dict[str, GodTemplate]:
-        return {record["key"]: cls._god(record) for record in data["gods"]}
+    def gods(
+        cls, data: dict[str, Any], items: Mapping[str, ItemTemplate]
+    ) -> dict[str, GodTemplate]:
+        relics = [item for item in items.values() if item.relic]
+        return {
+            record["key"]: cls._god(
+                record, tuple(item.key for item in relics if item.relic == record["key"])
+            )
+            for record in data["gods"]
+        }
 
     @staticmethod
-    def _god(record: dict[str, Any]) -> GodTemplate:
+    def _god(record: dict[str, Any], relics: tuple[str, ...]) -> GodTemplate:
         passive = record["passive"]
         return GodTemplate(
             key=record["key"],
@@ -44,5 +54,8 @@ class GodContentLoader:
             mods=dict(passive["mods"]),
             powers=tuple(GodPower(**power) for power in record["powers"]),
             wrath_line=record["wrath_line"],
+            relic_line=record["relic_line"],
+            relics=relics,
+            last=LastGift(**record["last"]) if "last" in record else None,
             silent=record.get("silent", False),
         )

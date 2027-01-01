@@ -79,6 +79,10 @@ TEXTS: dict[str, str] = {
     "dimmed": "You see 3 tiles less far.",
     "mixed_up": "Two of your abilities have traded places.",
     "unhealed": "All healing is halved.",
+    "apron": "When this runs out, half of your healing potion heals you again.",
+    "ovation": "Nothing can stun, root, slow or push you.",
+    "dawn": "You see everything, and the undead in sight burn. Everything sees you too.",
+    "first_spell": "Nothing you use has to recharge.",
     "brace": f"You take {GUARD_BUFFS['brace']}% less damage.",
     "brace_firm": (
         f"You take {GUARD_BUFFS['brace_firm']}% less damage, "

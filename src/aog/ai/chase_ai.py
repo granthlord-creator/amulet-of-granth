@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.systems.faith.constants import FACE_TURNS
 from aog.ai.base_monster_ai import BaseMonsterAi
 from aog.ai.close_quarters import CloseQuarters
 from aog.ai.flee_ai import FleeAi
@@ -88,8 +89,12 @@ class ChaseAi(BaseMonsterAi):
         """Out of sight, an elusive hero is forgotten long before the trail ends."""
         awareness = monster.awareness
         awareness.lost_turns += 1
-        elusive = self._combat.traits(player).has(mk.ELUSIVE)
-        if not elusive or awareness.lost_turns < ELUSIVE_TURNS or BossRules.is_boss(monster):
+        mods, patience = self._combat.traits(player), 0
+        if mods.has(mk.BLANK_FACE):
+            patience = FACE_TURNS
+        elif mods.has(mk.ELUSIVE):
+            patience = ELUSIVE_TURNS
+        if not patience or awareness.lost_turns < patience or BossRules.is_boss(monster):
             return False
         awareness.forget()
         return True

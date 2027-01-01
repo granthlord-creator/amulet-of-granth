@@ -39,6 +39,15 @@ class ConsumableRules:
             return "You are far too angry to read."
         return None
 
+    def keeps_ink(self, world: World, player: Entity) -> bool:
+        """An Inky Ring saves the first scroll that is read on each floor."""
+        unread = not world.floor_counters.get(mk.INKY_RING)
+        if not unread or not self._modifiers.of(player).has(mk.INKY_RING):
+            return False
+        world.floor_counters[mk.INKY_RING] = 1
+        world.log("The ink stays on the page. You can read it again.")
+        return True
+
     def effect_key(self, world: World, player: Entity, key: str) -> str:
         """The scroll that actually takes effect, which a misreading character may get wrong."""
         if self._content.item(key).kind != "scroll" or key in NEVER_MISREAD:

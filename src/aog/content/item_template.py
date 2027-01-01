@@ -84,6 +84,7 @@ class ItemTemplate:
     honed_text: str = ""
     difficult: bool = False
     price: str = ""
+    relic: str = ""
 
     @property
     def consumable(self) -> bool:

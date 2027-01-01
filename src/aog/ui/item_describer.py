@@ -106,11 +106,14 @@ class ItemDescriber:
         title_color = UNIQUE_COLOR if item.unique else RANK_COLORS.get(rank, fine)
         ranged = item.is_launcher or item.is_ammo
         standing = "Unique" if item.unique else rank.title() or ("Rare" if item.rare else "")
+        standing = f"Relic of {item.relic.title()}," if item.relic else standing
         label = self._ranged.kind_label(item) if ranged else self._kind(item)
         lines: list[Line] = [
             (self._naming.name(world, key) + self._ranged.title_suffix(key, item), title_color),
             (f"{standing} {label[:1].lower()}{label[1:]}" if standing else label, GREY),
         ]
+        if item.relic:
+            lines.append((item.desc, TRAIT_TEXT))
         if ranged:
             lines += self._ranged.lines(key, item)
         elif item.attack:

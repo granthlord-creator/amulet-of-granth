@@ -36,6 +36,7 @@ class Yesterdays:
             return
         found.favour, found.tally = lost.favour, dict(lost.tally)
         found.stuck_floor = lost.stuck_floor
+        found.second_thought = first or lost.second_thought
         found.kept = 0 if first else lost.kept
         undone = max(0, before.hero.health.hp - after.hero.health.hp)
         found.kept = min(self._stats.max_hp(before.hero), found.kept + undone)

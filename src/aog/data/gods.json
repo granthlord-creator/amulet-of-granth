@@ -56,7 +56,15 @@
      "favour": 45
     }
    ],
-   "wrath_line": "I'll have a look at that. Hold still."
+   "wrath_line": "I'll have a look at that. Hold still.",
+   "relic_line": "Hm. Three things. Almost finished. Take one.",
+   "last": {
+    "name": "Finished",
+    "text": "Once, Gorrum finishes one weapon or armour piece you wear: it rises one material, and a plain or Magic one becomes Legendary.",
+    "mods": {
+     "finished": 1
+    }
+   }
   },
   {
    "key": "hush",
@@ -115,7 +123,15 @@
      "favour": 45
     }
    ],
-   "wrath_line": "Somewhere, a door slams. It was not an accident."
+   "wrath_line": "Somewhere, a door slams. It was not an accident.",
+   "relic_line": "Three small boxes stand in front of you. Sister Hush looks away while you choose.",
+   "last": {
+    "name": "Unwitnessed",
+    "text": "Once per floor, when everyone who saw you is dead, you are hidden until you attack.",
+    "mods": {
+     "unwitnessed": 1
+    }
+   }
   },
   {
    "key": "veshka",
@@ -172,7 +188,15 @@
      "favour": 45
     }
    ],
-   "wrath_line": "They are my children too. Shh. Hold still."
+   "wrath_line": "They are my children too. Shh. Hold still.",
+   "relic_line": "I made you something, dear. Pick one. You can't have all of them, you'd trip.",
+   "last": {
+    "name": "Second Helping",
+    "text": "Once per floor, Supper comes by itself when you fall below a quarter of your health, and doesn't slow you.",
+    "mods": {
+     "second_helping": 1
+    }
+   }
   },
   {
    "key": "aldren",
@@ -227,9 +251,14 @@
     {
      "ability": "leave_a_light",
      "favour": 45
+    },
+    {
+     "ability": "dawn",
+     "favour": 80
     }
    ],
-   "wrath_line": "I can't keep my eyes open for this."
+   "wrath_line": "I can't keep my eyes open for this.",
+   "relic_line": "I won't need these tonight. Take one. Keep it lit."
   },
   {
    "key": "ozmund",
@@ -284,9 +313,14 @@
     {
      "ability": "footnote",
      "favour": 45
+    },
+    {
+     "ability": "first_spell",
+     "favour": 80
     }
    ],
-   "wrath_line": "Where was I? Where were YOU? Who... oh, never mind."
+   "wrath_line": "Where was I? Where were YOU? Who... oh, never mind.",
+   "relic_line": "These belong to... no. They belong to you. One of them does."
   },
   {
    "key": "hroth",
@@ -343,7 +377,15 @@
      "favour": 45
     }
    ],
-   "wrath_line": "THE CROWD WANTS ITS MONEY BACK! I'M SENDING SOMEONE!"
+   "wrath_line": "THE CROWD WANTS ITS MONEY BACK! I'M SENDING SOMEONE!",
+   "relic_line": "BEHIND CURTAIN ONE! TWO! AND THREE! PICK!",
+   "last": {
+    "name": "Standing Ovation",
+    "text": "Once per floor, when three or more fight you, nothing can stun, root, slow or push you for 5 turns, and the crowd throws you a potion.",
+    "mods": {
+     "ovation": 1
+    }
+   }
   },
   {
    "key": "ulla",
@@ -400,7 +442,15 @@
      "favour": 45
     }
    ],
-   "wrath_line": "You forgot how you got those. Let me remind you."
+   "wrath_line": "You forgot how you got those. Let me remind you.",
+   "relic_line": "I carried all three, once. You can carry one.",
+   "last": {
+    "name": "One More Scar",
+    "text": "Once per floor, a blow that would kill you leaves you at 1 health. Not in boss fights.",
+    "mods": {
+     "one_more_scar": 1
+    }
+   }
   },
   {
    "key": "tamsin",
@@ -455,9 +505,14 @@
     {
      "ability": "lend_me_tomorrow",
      "favour": 45
+    },
+    {
+     "ability": "day_that_was",
+     "favour": 80
     }
    ],
-   "wrath_line": "You lost somebody, love. I found them."
+   "wrath_line": "You lost somebody, love. I found them.",
+   "relic_line": "I kept these for you, love. Well. For somebody. Take one."
   }
  ]
 }

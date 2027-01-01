@@ -17,6 +17,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.systems.faith.last_gifts import LastGifts
 from aog.content.content_registry import ContentRegistry
 from aog.core.base_event import BaseEvent
 from aog.content import modifier_keys as mk
@@ -84,6 +85,11 @@ class DeathSystem(BaseSystem):
             world.wounds.survive(1)
             return
         if victim.is_player and self._refuses_to_die(world, victim):
+            return
+        if victim.is_player and LastGifts.one_more_scar(
+            world, victim, self._modifiers.of(victim), events
+        ):
+            world.wounds.survive(1)
             return
         if victim.health.gate:
             victim.health.hp = victim.health.gate

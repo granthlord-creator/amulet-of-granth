@@ -146,6 +146,10 @@ BUFFS: dict[str, BuffSpec] = {
     "dimmed": BuffSpec("Short-sighted", 20),
     "mixed_up": BuffSpec("Mixed up", 20),
     "unhealed": BuffSpec("Left to heal alone", 20),
+    "apron": BuffSpec("Saving some for later", 5),
+    "ovation": BuffSpec("Applauded", 5),
+    "dawn": BuffSpec("Bright as day", 10),
+    "first_spell": BuffSpec("Word-perfect", 3),
 }
 # These only start to recharge once their effect has ended.
 LATE_RECHARGE: frozenset[str] = frozenset({"rampage"})

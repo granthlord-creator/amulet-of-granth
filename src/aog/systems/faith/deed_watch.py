@@ -16,6 +16,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.content import modifier_keys as mk
 from aog.content.content_registry import ContentRegistry
 from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
@@ -50,15 +51,24 @@ class DeedWatch:
             elif isinstance(event, EntityHealedEvent) and event.eid == hero.eid:
                 if used.startswith("potion") and event.amount > 0:
                     faith.tell(c.SELF_HEALED)
+                    self._leftovers(hero, used, event.amount)
                     used = ""
             elif isinstance(event, GearEnchantedEvent) and used != c.TRANSFER_SCROLL:
                 faith.tell(c.GEAR_ENCHANTED)
             elif isinstance(event, ItemEquippedEvent) and event.eid == hero.eid:
-                if FreshGear.put_on(hero, event.item_key, self._content):
+                longer = self._stats.modifiers.of(hero).get(mk.MEASURING_RING)
+                if FreshGear.put_on(hero, event.item_key, self._content, longer):
                     faith.tell(c.BETTER_MATERIAL)
         belled = c.BELLED in hero.status.buffs
         if belled and any(isinstance(e, EntityMovedEvent) and e.eid == hero.eid for e in events):
             NoiseSystem.ring(world, hero.position.point, events)
+
+    def _leftovers(self, hero: Entity, potion: str, amount: int) -> None:
+        """A Kitchen Apron keeps half of a healing potion for later."""
+        if potion == c.HEALING_POTION and self._stats.modifiers.of(hero).has(mk.KITCHEN_APRON):
+            assert hero.faith is not None
+            hero.faith.apron = max(1, amount // 2)
+            hero.status.buffs[c.APRON] = c.APRON_TURNS
 
     def _struck(self, hero: Entity, amount: int) -> None:
         assert hero.faith is not None

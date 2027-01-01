@@ -15,11 +15,13 @@ Description:
 
 from __future__ import annotations
 
+from aog.systems.faith.constants import OVATION
 from aog.ecs.entity import Entity
 from aog.systems.afflictions.poison_rules import POISONS
 
 SHRUG_OFF = "shrug_off"
 HELD_BUFFS = frozenset({"sloth", "rooted"})
+HOLDS = HELD_BUFFS | {"slowed", "frozen", "grasped"}
 SHRUGGED = HELD_BUFFS | POISONS | {"slowed", "frozen", "grasped"}
 
 
@@ -35,4 +37,5 @@ class ShrugOff:
 
     @staticmethod
     def ignores(player: Entity, key: str) -> bool:
-        return SHRUG_OFF in player.status.buffs and key in SHRUGGED
+        buffs = player.status.buffs
+        return (SHRUG_OFF in buffs and key in SHRUGGED) or (OVATION in buffs and key in HOLDS)

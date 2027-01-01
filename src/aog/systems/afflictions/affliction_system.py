@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from aog.systems.faith.relic_guard import RelicGuard
 from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
@@ -143,6 +144,7 @@ class AfflictionSystem:
             amount = FoeStrength.soften(attacker, amount)
             amount = ArmourTraits.wary(world, target, attacker, amount, worn.mods)
             amount = SetupTraits.soften(attacker, amount, worn.mods)
+            amount = RelicGuard.spotlight(target, attacker, amount, worn.mods)
             amount = GuardTraits.soften(world, target, amount, worn, melee=False)
             amount, passed = SharedWounds.split(world, target, attacker, amount)
             amount = GuardRules.soften(world, target, amount)
@@ -169,6 +171,9 @@ class AfflictionSystem:
             if kind == BLOOD_CURSE and self._weighs_alone(world):
                 power *= HEAVY_CURSE_MULT
             power = PoisonRules.felt(target, kind, power)
+            if target.is_player:
+                mods = self._stats.modifiers.of(target)
+                power = RelicGuard.bandaged(target, power, mods, self._stats.max_hp(target))
             target.health.hp -= power
             WoundRules.tick(world, target, power, kind)
             events.append(DamageTickedEvent(target.eid, power, kind))

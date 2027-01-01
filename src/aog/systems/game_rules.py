@@ -210,7 +210,7 @@ class GameRules:
         afflictions, thicket = AfflictionSystem(death, stats), Thicket(stats, death)
         mana = ManaSystem(stats)
         status = StatusSystem(content, stats, death, fov, afflictions, mana)
-        projectiles = ProjectileSystem(PayloadRegistry())
+        projectiles = ProjectileSystem(PayloadRegistry(), modifiers)
         zones.effects.register(BurstZoneEffect())
         zones.effects.register(AnvilZoneEffect())
         zones.effects.register(EchoZoneEffect(content, stats, afflictions))

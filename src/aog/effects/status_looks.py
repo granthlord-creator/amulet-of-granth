@@ -91,6 +91,9 @@ STATUS_LOOKS: dict[str, StatusLook] = {
     **dict.fromkeys(("forget", "never_mind"), CURSE),
     **dict.fromkeys(("lend_me_tomorrow", "walk_it_off"), BLESSING),
     "give_it_back": CURSE,
+    **dict.fromkeys(("finished", "ovation", "dawn", "relic"), StatusLook(SPARK_STREAK, GOLD, 30)),
+    **dict.fromkeys(("first_spell", "day_that_was", "gagged", "unwitnessed"), CURSE),
+    "one_more_scar": FURY,
     "offering": StatusLook(EMBER, FLAME, 20),
     **dict.fromkeys(("hidden", "decoyed", "fizzle", "escaped"), PUFF),
 }

@@ -37,6 +37,7 @@ from aog.systems.crafts.craft_clock import CraftClock
 from aog.systems.crafts.holy_ground_rules import HolyGroundRules
 from aog.systems.death_system import DeathSystem
 from aog.systems.faith.god_turns import GodTurns
+from aog.systems.faith.relic_guard import RelicGuard
 from aog.systems.fov_system import FovSystem
 from aog.systems.gear_traits.armour_traits import ArmourTraits
 from aog.systems.gear_traits.pace_traits import PaceTraits
@@ -72,7 +73,7 @@ class StatusSystem(BaseSystem):
             active = key in LATE_RECHARGE and key in player.status.buffs
             if not active and not HolyGroundRules.holds_recharge(world, player, key):
                 world.cooldowns[key] = max(0, world.cooldowns[key] - 1)
-        GodTurns.tick(player, self._stats.max_hp(player), events)
+        GodTurns.tick(world, self._stats, events)
         self._tick_buffs(world, player)
         self._tick_ward(world, player)
         CraftClock.tick(player, self._stats.modifiers.of(player))
@@ -85,7 +86,9 @@ class StatusSystem(BaseSystem):
             if monster.alive:
                 self._afflictions.tick_dots(world, monster, events)
                 self._regrow(world, monster, events)
-        self._tick_player_poison(world, player, events)
+        self._tick_player_poison(
+            world, player, self._bandaged(player, player.status.poison), events
+        )
         self._afflictions.tick_dots(world, player, events)
         self._tick_player_bleed(world, player, events)
         if player.health.hp <= 0:
@@ -185,14 +188,16 @@ class StatusSystem(BaseSystem):
             self._death.kill(world, monster, events)
 
     @staticmethod
-    def _tick_player_poison(world: World, player: Entity, events: list[BaseEvent]) -> None:
+    def _tick_player_poison(
+        world: World, player: Entity, power: int, events: list[BaseEvent]
+    ) -> None:
         status = player.status
         if status.poison_turns <= 0:
             return
-        player.health.hp -= status.poison
-        WoundRules.tick(world, player, status.poison, "poison")
+        player.health.hp -= power
+        WoundRules.tick(world, player, power, "poison")
         status.poison_turns -= 1
-        events.append(DamageTickedEvent(player.eid, status.poison, "poison"))
+        events.append(DamageTickedEvent(player.eid, power, "poison"))
         if status.poison_turns == 0:
             status.poison = 0
             world.log("The poison wears off.")
@@ -201,7 +206,7 @@ class StatusSystem(BaseSystem):
         status = player.status
         if status.bleed_turns <= 0 or player.health.hp <= 0:
             return
-        damage = self._stats.bleed_damage(player)
+        damage = self._bandaged(player, self._stats.bleed_damage(player))
         player.health.hp -= damage
         WoundRules.tick(world, player, damage, "bleed")
         status.bleed_turns -= 1
@@ -209,6 +214,10 @@ class StatusSystem(BaseSystem):
         if status.bleed_turns == 0:
             status.bleed = 0
             world.log("Your wounds close.")
+
+    def _bandaged(self, player: Entity, power: int) -> int:
+        mods = self._stats.modifiers.of(player)
+        return RelicGuard.bandaged(player, power, mods, self._stats.max_hp(player))
 
     def _regenerate(self, world: World, player: Entity) -> None:
         status = player.status

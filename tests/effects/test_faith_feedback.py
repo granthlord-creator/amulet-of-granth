@@ -19,7 +19,14 @@ import pygame
 import pytest
 
 from aog.components.faith_component import FaithComponent
-from aog.effects.divine_art import DIVINE_AURAS, DIVINE_POWERS, GODS, GRACE, LENT_ART
+from aog.effects.divine_art import (
+    DIVINE_AURAS,
+    DIVINE_POWERS,
+    GODS,
+    GRACE,
+    LENT_ART,
+    SELF_GIVEN,
+)
 from aog.effects.vfx.constants import AURA
 from aog.events.favour_changed_event import FavourChangedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
@@ -72,3 +79,11 @@ def test_anger_and_love_are_shown(rig):
 def test_a_small_like_has_no_pillar_of_light(rig):
     rig.bus.publish(FavourChangedEvent("hush", 1))
     assert not shown(rig)
+
+
+def test_last_gifts_and_relics_are_celebrated(rig):
+    for gift in sorted(SELF_GIVEN):
+        rig.bus.publish(StatusAppliedEvent(0, gift, 0))
+        assert gift in shown(rig)
+    rig.bus.publish(StatusAppliedEvent(0, "relic", 0))
+    assert "grace_hush" in shown(rig)

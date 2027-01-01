@@ -19,13 +19,13 @@ from aog.core.event_bus import EventBus
 from aog.core.types import Color
 from aog.effects.color_math import dimmed
 from aog.effects.constants import FLASH_SHARE
-from aog.effects.divine_art import GRACE
+from aog.effects.divine_art import GRACE, SELF_GIVEN
 from aog.effects.feedback_context import FeedbackContext
 from aog.effects.particle_styles import MAGIC
 from aog.events.favour_changed_event import FavourChangedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.rendering.constants import RED
-from aog.systems.faith.constants import FAVOUR, LOVE, REDCAP
+from aog.systems.faith.constants import FAVOUR, LOVE, REDCAP, RELIC
 
 RISE = 52
 # The old god rages before the new one says hello.
@@ -58,9 +58,13 @@ class FaithFeedback:
             )
 
     def on_status(self, event: StatusAppliedEvent) -> None:
-        """A scolding, a wrath or a mushroom, each with its own picture."""
-        if event.status == REDCAP:
-            self._c.stage.play(REDCAP, self._c.anchor(event.eid))
+        """A scolding, a wrath, a mushroom or a gift, each with its own picture."""
+        if event.status == REDCAP or event.status in SELF_GIVEN:
+            self._c.stage.play(event.status, self._c.anchor(event.eid))
+        faith = self._c.source.world.hero.faith
+        if event.status == RELIC and faith is not None:
+            giver = self._c.source.rules.content.gods[faith.god]
+            self._show(f"{GRACE}{giver.key}", giver.color)
         mood, _, name = event.status.partition("_")
         god = self._c.source.rules.content.gods.get(name)
         if god is not None and mood in MOODS:

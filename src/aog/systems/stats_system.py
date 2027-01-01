@@ -160,12 +160,15 @@ class StatsSystem(BaseSystem):
         max_health = max(1, traits.max_hp(base_hp + max_hp))
         defense += traits.defense()
         defense += ArmourTraits.stubborn(mods, player.health.hp, max_health, defense)
+        speed = max(MIN_SPEED, stats.get("spd", normal_speed) + traits.speed())
+        if mods.has(mk.MARCHING_BOOTS) and player.health.hp * 2 < max_health:
+            speed = speed * (100 + mods.get(mk.MARCHING_BOOTS)) // 100
         derived = DerivedStats(
             strength=strength,
             vitality=vit,
             dexterity=dex,
             intelligence=intel,
-            speed=max(MIN_SPEED, stats.get("spd", normal_speed) + traits.speed()),
+            speed=speed,
             max_hp=max_health,
             weapon=weapon,
             attack_time=attack_time,

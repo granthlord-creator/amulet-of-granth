@@ -30,6 +30,7 @@ from aog.commands.destroy_item_command import DestroyItemCommand
 from aog.commands.drop_from_bag_command import DropFromBagCommand
 from aog.commands.drop_worn_item_command import DropWornItemCommand
 from aog.commands.equip_command import EquipCommand
+from aog.commands.finish_gear_command import FinishGearCommand
 from aog.commands.fire_ranged_command import FireRangedCommand
 from aog.commands.look_over_command import LookOverCommand
 from aog.commands.make_potion_command import MakePotionCommand
@@ -85,6 +86,7 @@ COMMANDS: dict[str, type[BaseCommand]] = {
     "send_echo": SendEchoCommand,
     "pray": PrayCommand,
     "offer": OfferGearCommand,
+    "finish": FinishGearCommand,
     "buy": BuyCommand,
     "look_over": LookOverCommand,
     **DEBUG_COMMANDS,

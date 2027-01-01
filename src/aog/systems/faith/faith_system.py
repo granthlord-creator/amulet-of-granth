@@ -33,10 +33,14 @@ from aog.systems.faith.encore_rules import EncoreRules
 from aog.systems.faith.favour_ledger import FavourLedger
 from aog.systems.faith.foe_watch import FoeWatch
 from aog.systems.faith.fresh_gear import FreshGear
+from aog.systems.faith.finishing import Finishing
 from aog.systems.faith.healing_ban import HealingBan
 from aog.systems.faith.kill_judge import KillJudge
+from aog.systems.faith.last_gifts import LastGifts
 from aog.systems.faith.pledge import Pledge
 from aog.systems.faith.redcaps import Redcaps
+from aog.systems.faith.relic_rules import RelicRules
+from aog.systems.faith.relic_turns import RelicTurns
 from aog.systems.faith.wrath_guest import WrathGuest
 from aog.systems.faith.yesterdays import Yesterdays
 from aog.systems.stats_system import StatsSystem
@@ -55,6 +59,8 @@ class FaithSystem:
         self._kills = KillJudge(content, stats, self.ledger)
         self._pledge = Pledge(content, stats, self.ledger)
         self._watch = DeedWatch(content, stats)
+        self.finishing = Finishing(content)
+        self._relics = RelicTurns(stats)
 
     def altar_here(self, world: World) -> GodTemplate | None:
         """The god whose altar the hero stands on."""
@@ -77,6 +83,7 @@ class FaithSystem:
             world.log(f"You turn your back on {old.name}.")
             world.log(old.says(old.wrath_line), heard=True)
             self.ledger.displeasure.strike(world, old.key, events)
+            RelicRules.give_back(world, events)
         favour = self.first_favour(hero)
         hero.faith = (hero.faith or FaithComponent()).follow(god.key, favour)
         FreshGear.know(hero, self._content)
@@ -103,6 +110,7 @@ class FaithSystem:
         self._kills.judge(world, victim, events)
         self.redcaps.grow(world, victim)
         self.encores.fell(world, victim)
+        faith.trophies += victim.monster.champion is not None
 
     def settle(self, world: World, events: list[BaseEvent]) -> None:
         """After an action: let monsters remember the hero and see whether a fight is over."""
@@ -121,9 +129,13 @@ class FaithSystem:
         if foes:
             faith.foes |= {m.eid for m in foes if FoeWatch.counts(m)}
             faith.foe_turn = world.turn
-            faith.low = faith.low or hero.health.hp * 2 < self._stats.max_hp(hero)
+            if not faith.low and hero.health.hp * 2 < self._stats.max_hp(hero):
+                faith.low = True
+                self._relics.medal(world)
         elif world.turn - faith.foe_turn >= c.FIGHT_OVER_TURNS:
             self._end_fight(world, faith, events)
+        self._relics.settle(world, len(foes), events)
+        RelicRules.settle(world, self.ledger.god_of(faith), events)
 
     def _judge_deeds(
         self, world: World, faith: FaithComponent, events: list[BaseEvent]
@@ -155,6 +167,8 @@ class FaithSystem:
             self._end_fight(world, faith, events)
         faith.end_fight()
         faith.fallen.clear()
+        faith.greeted.clear()
+        faith.days.clear()
         DuelRules.end(world)
         self._pledge.leave(world, down, events)
 
@@ -173,7 +187,10 @@ class FaithSystem:
             (c.BLOODIED_WIN, bool(fallen) and faith.low),
             (c.VARIED_FIGHT, bool(fallen) and len(faith.uses) >= c.VARIED_USES),
         )
+        silenced = bool(fallen) and len(fallen) == len(faith.foes)
         faith.end_fight()
+        if silenced and world.hero.alive:
+            LastGifts.unwitnessed(world, self._stats.modifiers.of(world.hero), events)
         for deed, true in won:
             if true:
                 self.ledger.judge(world, deed, world.floor, events)
