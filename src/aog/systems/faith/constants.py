@@ -18,6 +18,9 @@ from __future__ import annotations
 MAX_FAVOUR = 100
 MIN_FAVOUR = -50
 JOIN_FAVOUR = 10
+# Somebody who joins a first god in the temple comes late, so they start higher.
+TEMPLE_FAVOUR = 25
+PORTAL = "portal"
 PALADIN = "paladin"
 PALADIN_FAVOUR = 20
 PASSIVE_FAVOUR = 10

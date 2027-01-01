@@ -25,6 +25,7 @@ from aog.ui.theme.constants import BRASS_LIGHT, MUTED, SAND, TIME
 WATCH_DOTS = 27
 HAND_SPEED = 14.0
 JUMP_TURNS = 12
+TEMPLE_SHORT = "The Temple"
 
 
 class TurnClock:
@@ -49,7 +50,11 @@ class TurnClock:
         screen.blit(watch, (plate.x + 8, plate.y + 6))
         x = plate.x + 74
         content = hud.rules.content
-        place = f"{content.place_name(world.floor)}/{len(content.branch_floors(world.floor))}"
+        place = content.place_name(world.floor)
+        if world.in_temple:
+            place = TEMPLE_SHORT
+        else:
+            place = f"{place}/{len(content.branch_floors(world.floor))}"
         text.draw(screen, place, (x, plate.y + 12), BRASS_LIGHT)
         text.draw(
             screen,
@@ -62,4 +67,5 @@ class TurnClock:
         if cleared:
             text.draw(screen, "Cleared! Find the stairs", (x, plate.y + 36), SAND)
         else:
-            text.draw(screen, world.floor_state.name, (x, plate.y + 36), MUTED)
+            about = "Nobody fights here" if world.in_temple else world.floor_state.name
+            text.draw(screen, about, (x, plate.y + 36), MUTED)

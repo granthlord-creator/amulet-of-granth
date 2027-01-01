@@ -26,6 +26,7 @@ from aog.systems.faith.constants import DAWN
 from aog.rendering.constants import CHAMPION_BLUE
 from aog.ui.constants import MINIMAP_PLATE
 from aog.ui.map_layout import MapLayout
+from aog.ui.portal_names import PORTAL_COLOR
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import BODY, FAINT, GAIN, GLASS_LIFT, LOSS, NIGHT, OUTLINE, SAND, TIME
 
@@ -73,6 +74,9 @@ class MinimapPanel:
             if explored[spot]:
                 kind = world.content.shops.kinds[shop.kind]
                 self._dot(screen, corner, unit, spot, kind.color, 2)
+        for spot in world.portals:
+            if explored[spot]:
+                self._dot(screen, corner, unit, spot, PORTAL_COLOR, 2)
         game_map = world.game_map
         stairs = ((game_map.stairs_down, DOWN, True), (game_map.stairs_up, UP, False))
         for spot, color, down in stairs:

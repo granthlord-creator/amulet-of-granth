@@ -33,6 +33,11 @@ class LightMood:
     @classmethod
     def for_floor(cls, content: ContentRegistry, floor: int) -> LightMood:
         biomes = [spec.biome for spec in content.floors]
+        if floor > len(biomes):
+            light = content.biome_of(floor).light
+            return cls(
+                0.0, light.ambient, light.hero, light.torch, light.torches, light.drift
+            )
         index = min(max(floor, 1), len(biomes)) - 1
         first = last = index
         while first > 0 and biomes[first - 1] == biomes[index]:

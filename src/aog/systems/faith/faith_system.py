@@ -41,6 +41,7 @@ from aog.systems.faith.pledge import Pledge
 from aog.systems.faith.redcaps import Redcaps
 from aog.systems.faith.relic_rules import RelicRules
 from aog.systems.faith.relic_turns import RelicTurns
+from aog.systems.faith.temple_hall import TempleHall
 from aog.systems.faith.wrath_guest import WrathGuest
 from aog.systems.faith.yesterdays import Yesterdays
 from aog.systems.stats_system import StatsSystem
@@ -61,6 +62,7 @@ class FaithSystem:
         self._watch = DeedWatch(content, stats)
         self.finishing = Finishing(content)
         self._relics = RelicTurns(stats)
+        self.hall = TempleHall(content, self.ledger)
 
     def altar_here(self, world: World) -> GodTemplate | None:
         """The god whose altar the hero stands on."""
@@ -85,6 +87,8 @@ class FaithSystem:
             self.ledger.displeasure.strike(world, old.key, events)
             RelicRules.give_back(world, events)
         favour = self.first_favour(hero)
+        if world.in_temple and old is None:
+            favour = max(favour, c.TEMPLE_FAVOUR)
         hero.faith = (hero.faith or FaithComponent()).follow(god.key, favour)
         FreshGear.know(hero, self._content)
         world.log(f"You now follow {god.name}, {god.title}.")
@@ -118,6 +122,7 @@ class FaithSystem:
         hero.faint = False
         for monster in world.monsters():
             self._remember(world, monster)
+        self.hall.settle(world)
         if faith is None:
             return
         DuelRules.settle(world)
@@ -163,6 +168,14 @@ class FaithSystem:
         faith = world.hero.faith
         if faith is None:
             return
+        self.step_out(world, events)
+        self._pledge.leave(world, down, events)
+
+    def step_out(self, world: World, events: list[BaseEvent]) -> None:
+        """The fight and the trail of the hero end here, whichever way they go."""
+        faith = world.hero.faith
+        if faith is None:
+            return
         if not FoeWatch.after(world):
             self._end_fight(world, faith, events)
         faith.end_fight()
@@ -170,7 +183,6 @@ class FaithSystem:
         faith.greeted.clear()
         faith.days.clear()
         DuelRules.end(world)
-        self._pledge.leave(world, down, events)
 
     def arrive(self, world: World, first: bool) -> None:
         """Called on the new floor."""

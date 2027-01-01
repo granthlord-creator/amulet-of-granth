@@ -139,9 +139,28 @@ ELEMENT_STYLES: dict[str, ParticleStyle] = {
     "venom": BUBBLE,
     "storm": BOLT_SPARK,
 }
+GOLD_MOTE = ParticleStyle(
+    ramp=((255, 244, 190), (246, 206, 110), (206, 160, 70)),
+    gravity=-7.0,
+    drag=1.0,
+    lift=4.0,
+    sway=14.0,
+    glow=0.5,
+    twinkle=True,
+)
+SILVER_MOTE = ParticleStyle(
+    ramp=((255, 255, 255), (216, 226, 246), (170, 184, 216)),
+    gravity=-5.0,
+    drag=1.0,
+    lift=3.0,
+    sway=12.0,
+    glow=0.4,
+    twinkle=True,
+)
 DRIFT_STYLES: dict[str, tuple[ParticleStyle, ParticleStyle]] = {
     "dust": (DUST_MOTE, DUST_MOTE),
     "ash": (ASH_MOTE, EMBER_MOTE),
     "spore": (SPORE, SPORE),
     "snow": (SNOW, SNOW),
+    "motes": (SILVER_MOTE, GOLD_MOTE),
 }

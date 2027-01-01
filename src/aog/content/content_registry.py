@@ -30,6 +30,7 @@ from aog.content.gear_catalog import GearCatalog
 from aog.content.god_template import GodTemplate
 from aog.content.item_template import ItemTemplate
 from aog.content.monster_template import MonsterTemplate
+from aog.content.places import TEMPLE, TEMPLE_BIOME, TEMPLE_NAME
 from aog.content.perk_template import PerkTemplate
 from aog.content.player_class_template import PlayerClassTemplate
 from aog.content.progression_rules import ProgressionRules
@@ -44,6 +45,8 @@ from aog.content.trinket_forge import TrinketForge
 from aog.content.vault_template import VaultTemplate
 from aog.core.item_key import ItemKey
 from aog.core.trinket_key import MARK
+
+OUTSIDE = {TEMPLE: FloorSpec(TEMPLE_BIOME, 0, ())}
 
 
 @dataclass(frozen=True, slots=True)
@@ -79,7 +82,9 @@ class ContentRegistry:
     themes: dict[str, ThemeTemplate] = field(default_factory=dict)
     titles: dict[str, dict[str, str]] = field(default_factory=dict)
     gods: dict[str, GodTemplate] = field(default_factory=dict)
-    first_altar_floor: int = 0
+    altar_floors: tuple[int, int] = (1, 1)
+    altar_count: tuple[int, int] = (0, 0)
+    temple_floors: tuple[int, int] = (1, 1)
 
     def __deepcopy__(self, memo: dict[int, Any]) -> ContentRegistry:
         return self
@@ -112,9 +117,13 @@ class ContentRegistry:
     def biome_index(self, key: str) -> int:
         return next(i for i, biome in enumerate(self.biomes) if biome.key == key)
 
+    def spec(self, floor: int) -> FloorSpec:
+        """The plan of a floor, or of a place outside their order."""
+        return OUTSIDE.get(floor) or self.floors[floor - 1]
+
     def look_of(self, floor: int) -> str:
         """The biome whose walls and ground a plain floor shows."""
-        spec = self.floors[floor - 1]
+        spec = self.spec(floor)
         return spec.look or spec.biome
 
     def furnishing_of(self, biome: BiomeTemplate) -> FurnishingTemplate | None:
@@ -122,7 +131,7 @@ class ContentRegistry:
         return self.furnishings.get(biome.key) or self.furnishings.get(biome.base)
 
     def biome_of(self, floor: int) -> BiomeTemplate:
-        return self.biomes[self.biome_index(self.floors[floor - 1].biome)]
+        return self.biomes[self.biome_index(self.spec(floor).biome)]
 
     def boss_on(self, floor: int) -> str:
         """The boss that rules a floor, or an empty string."""
@@ -130,6 +139,8 @@ class ContentRegistry:
 
     def branch_floors(self, floor: int) -> range:
         """All floors of the branch that this floor belongs to."""
+        if floor in OUTSIDE:
+            return range(floor, floor + 1)
         branch = self.biome_of(floor).branch
         first = last = floor
         while first > 1 and self.biome_of(first - 1).branch == branch:
@@ -144,6 +155,8 @@ class ContentRegistry:
 
     def place_name(self, floor: int) -> str:
         """What players call a floor, such as Crypts 4."""
+        if floor == TEMPLE:
+            return TEMPLE_NAME
         return f"{self.branch_name(floor)} {floor - self.branch_floors(floor).start + 1}"
 
     @property

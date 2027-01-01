@@ -134,7 +134,14 @@ class AutoPilot:
         self._greet_places(world, seen)
 
     def _greet_places(self, world: World, seen: set[Point]) -> None:
-        """Stop once for every altar and merchant that comes into view."""
+        """Stop once for every altar, merchant and portal that comes into view."""
+        if world.in_temple:
+            return
+        for spot in world.portals:
+            if world.is_visible(*spot) and spot not in seen:
+                seen.add(spot)
+                self.exploring = False
+                self._session.flash("A portal!", GOLD)
         for spot, shop in world.shops.items():
             if world.is_visible(*spot) and spot not in seen:
                 seen.add(spot)

@@ -56,6 +56,7 @@ class GodContentLoader:
             wrath_line=record["wrath_line"],
             relic_line=record["relic_line"],
             relics=relics,
+            hall=tuple(record["hall"]),
             last=LastGift(**record["last"]) if "last" in record else None,
             silent=record.get("silent", False),
         )

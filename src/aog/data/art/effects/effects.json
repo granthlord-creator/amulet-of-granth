@@ -1695,5 +1695,12 @@
    {"name": "caster_over", "frames": 40, "size": [168, 140], "offset": [-86, -80], "anchor": "caster", "layer": "over"}
   ],
   "links": []
+ },
+ "portal": {"hit": 0.3, 
+  "tracks": [
+   {"name": "caster_ground", "frames": 38, "size": [191, 119], "offset": [-95, -53], "anchor": "caster", "layer": "ground"},
+   {"name": "caster_over", "frames": 38, "size": [127, 174], "offset": [-72, -120], "anchor": "caster", "layer": "over"}
+  ],
+  "links": []
  }
 }

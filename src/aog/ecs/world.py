@@ -25,6 +25,7 @@ from aog.content.constants import SLEEPING
 from aog.content.content_registry import ContentRegistry
 from aog.content.proper_names import ProperNames
 from aog.core.constants import TICK
+from aog.content.places import TEMPLE
 from aog.core.types import Point
 from aog.ecs.debug_flags import DebugFlags
 from aog.ecs.echo_state import ECHO_EID, EchoState
@@ -74,6 +75,7 @@ class World:
         self.coffins: dict[Point, str] = {}
         self.altars: dict[Point, str] = {}
         self.shops: dict[Point, Shop] = {}
+        self.portals: dict[Point, int] = {}
         self.gold = 0
         self.gold_piles: dict[Point, int] = {}
         self.floors: dict[int, FloorState] = {}
@@ -97,6 +99,16 @@ class World:
     def player(self) -> Entity:
         """Whoever acts as the player right now: the hero, or the Echo inside an EchoScope."""
         return self.stand_in or self.entities[0]
+
+    @property
+    def depth(self) -> int:
+        """The number of the floor, or of the one that a place outside hangs on."""
+        outside = self.floor > self.content.last_floor
+        return next(iter(self.portals.values()), 1) if outside else self.floor
+
+    @property
+    def in_temple(self) -> bool:
+        return self.floor == TEMPLE
 
     @property
     def floor_state(self) -> FloorState:

@@ -26,7 +26,9 @@ from io import BytesIO
 import pytest
 
 from aog.commands.command_factory import CommandFactory
-
+from aog.commands.use_portal_command import UsePortalCommand
+from aog.commands.wait_command import WaitCommand
+from aog.content.places import TEMPLE
 from aog.persistence.save_record import SaveRecord
 from aog.persistence.world_codec import WorldCodec, _WorldUnpickler
 from aog.timeline.timeline import MAX_SNAPSHOTS
@@ -166,3 +168,17 @@ def test_foreign_code_in_a_save_is_refused(kit):
 def test_only_plain_game_data_may_be_unpacked(kit, module, name):
     with pytest.raises(pickle.UnpicklingError):
         _WorldUnpickler(BytesIO(), kit.content).find_class(module, name)
+
+
+def test_a_run_can_be_saved_in_the_temple(kit, no_replay):
+    timeline = kit.timeline(9)
+    for monster in timeline.world.monsters():
+        monster.alive = False
+    timeline.world.portals[timeline.world.player.position.point] = TEMPLE
+    assert timeline.step(UsePortalCommand()) is not None
+    for _ in range(MAX_SNAPSHOTS + 3):
+        assert timeline.step(WaitCommand()) is not None
+    no_replay()
+    again = kit.serializer.restore(saved(kit, timeline))
+    assert again.world.in_temple and same(again, timeline)
+    assert again.step(UsePortalCommand()) is not None and again.world.floor == 1

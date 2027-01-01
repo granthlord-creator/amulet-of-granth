@@ -25,6 +25,7 @@ from aog.commands.take_stairs_command import TakeStairsCommand
 from aog.commands.use_ability_command import UseAbilityCommand
 from aog.commands.use_item_command import UseItemCommand
 from aog.commands.wait_command import WaitCommand
+from aog.commands.use_portal_command import UsePortalCommand
 from aog.core.types import Color, Point
 from aog.ecs.world import World
 from aog.input.constants import REWIND_HOLD_DELAY
@@ -231,6 +232,9 @@ class PlayerController:
     def use_stairs(self) -> None:
         """Take the stairs underfoot, or walk to the stairs down once they are known."""
         position = self.world.player.position
+        if position.point in self.world.portals:
+            self.act(UsePortalCommand())
+            return
         if self.pray():
             return
         if not self.world.game_map.is_stairs(position.x, position.y) and self.shop.open_here():
@@ -238,7 +242,7 @@ class PlayerController:
         if self.world.game_map.is_stairs(position.x, position.y):
             self.take_stairs()
             return
-        stairs = self.travel.known_stairs_down()
+        stairs = self.travel.way_out()
         if stairs is None:
             self.flash("No stairs down found yet", GREY)
         else:

@@ -15,7 +15,7 @@ Description:
 
 from __future__ import annotations
 
-from aog.audio.constants import BRANCH_MUSIC, DEFAULT_MUSIC
+from aog.audio.constants import BRANCH_MUSIC, DEFAULT_MUSIC, OUTSIDE_MUSIC
 from aog.audio.music_track import MusicTrack
 from aog.content.content_registry import ContentRegistry
 
@@ -25,6 +25,8 @@ class FloorMusicSelector:
         self._content = content
 
     def track(self, floor: int) -> MusicTrack:
+        if floor in OUTSIDE_MUSIC:
+            return OUTSIDE_MUSIC[floor]
         floor = min(max(floor, 1), self._content.last_floor)
         floors = self._content.branch_floors(floor)
         branch = self._content.biome_of(floor).branch

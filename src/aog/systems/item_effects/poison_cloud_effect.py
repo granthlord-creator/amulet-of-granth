@@ -35,7 +35,7 @@ class PoisonCloudEffect(BaseItemEffect):
     @staticmethod
     def power(world: World) -> int:
         """Damage a turn; deeper floors make it stronger."""
-        return POISON_SCROLL_DAMAGE + world.floor // POISON_SCROLL_FLOORS
+        return POISON_SCROLL_DAMAGE + world.depth // POISON_SCROLL_FLOORS
 
     def apply(
         self, world: World, player: Entity, target: tuple[int, ...], events: list[BaseEvent]

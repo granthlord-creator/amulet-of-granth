@@ -43,6 +43,8 @@ class AltarRenderer:
         props: PropPainter,
         offset: tuple[int, int],
     ) -> None:
+        if world.in_temple:
+            return  # The TempleRenderer draws the white ones.
         for (x, y), god in world.altars.items():
             if not explored[x, y]:
                 continue

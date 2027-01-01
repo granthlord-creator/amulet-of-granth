@@ -25,14 +25,13 @@ class AltarPlanner:
 
     def on_floor(self, seed: int, floor: int) -> tuple[str, ...]:
         """The gods whose altars stand on this floor."""
-        first = self._content.first_altar_floor
+        lowest, deepest = self._content.altar_floors
         floors = [
             number
-            for number in self._content.branch_floors(first)
-            if number >= first and not self._content.boss_on(number)
+            for number in range(lowest, deepest + 1)
+            if number <= self._content.last_floor and not self._content.boss_on(number)
         ]
-        return tuple(
-            god
-            for god in self._content.gods
-            if derive_rng(seed, f"altar:{god}").choice(floors) == floor
-        )
+        rng = derive_rng(seed, "altars")
+        gods = list(self._content.gods)
+        chosen = rng.sample(gods, min(len(gods), rng.randint(*self._content.altar_count)))
+        return tuple(god for god in chosen if rng.choice(floors) == floor)

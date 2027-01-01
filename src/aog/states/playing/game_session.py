@@ -141,9 +141,10 @@ class GameSession:
         if command.takes_time:
             self.nudge.judge(self.world, self.rules.stats.max_hp(self.world.player))
         if self.check_floor():
+            place = self.world.content.place_name(self.world.floor)
+            name = self.world.floor_state.name
             self.banner.show(
-                f"{self.world.content.place_name(self.world.floor)}: {self.world.floor_state.name}",
-                FLOOR_BANNER_TIME,
+                place if place == name else f"{place}: {name}", FLOOR_BANNER_TIME
             )
             self.impact.rewind_fx = 0.0
         self.sync()

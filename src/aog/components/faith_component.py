@@ -69,6 +69,7 @@ class FaithComponent:
     stuck_floor: int = 0
     # What an angry god has done; it outlives the faith itself.
     dark_floor: int = 0
+    owed: list[str] = field(default_factory=list)
     taken: tuple[str, int] = ("", 0)
     forgotten: str = ""
     swapped: tuple[str, str] = ("", "")
@@ -91,6 +92,7 @@ class FaithComponent:
             favour,
             stuck_floor=self.stuck_floor,
             dark_floor=self.dark_floor,
+            owed=self.owed,
             taken=self.taken,
             forgotten=self.forgotten,
             swapped=self.swapped,

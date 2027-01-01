@@ -51,6 +51,7 @@ from aog.rendering.scene import Scene
 from aog.rendering.shield_renderer import ShieldRenderer
 from aog.rendering.shop_renderer import ShopRenderer
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
+from aog.rendering.temple_renderer import TempleRenderer
 from aog.rendering.threat_renderer import ThreatRenderer
 from aog.rendering.vfx import (
     AuraRenderer,
@@ -103,6 +104,7 @@ class WorldRenderer:
         self._veil = SightVeil()
         self._court = CourtRenderer()
         self._altars = AltarRenderer(signs)
+        self._temple = TempleRenderer(signs)
         self._shops = ShopRenderer(signs)
         self._snuffer = CandleSnuffer()
         self.effects = effects
@@ -144,6 +146,7 @@ class WorldRenderer:
         )
         CoffinRenderer.draw(screen, world, scene.explored, self._atlas.props, offset)
         self._altars.draw(screen, world, scene.explored, self._atlas.props, offset)
+        self._temple.draw(screen, world, scene.explored, offset, clock)
         self._shops.draw(screen, world, scene.explored, self._atlas.props, offset)
         RedcapRenderer.draw(screen, world, scene.explored, self._atlas.props, offset, clock)
         self._court.draw_coffins(screen, world, scene.explored, self._atlas.props, offset)

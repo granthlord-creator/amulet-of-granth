@@ -499,5 +499,6 @@
     "coffins": [0, 0],
     "regions": ["cave"],
     "layouts": [{"name": "caves", "weight": 100, "min_floor": 1, "max_floor": 99}]
-  }
+  },
+  {"key": "temple", "name": "The Polytheistic Temple", "theme": "", "floor": [206, 209, 218], "wall": [214, 217, 228], "accent": [226, 186, 96], "obstacle": "column", "obstacle_density": 0, "wall_style": "temple", "floor_style": "marble", "branch": "temple", "decor": [1], "decor_density": 0, "light": {"ambient": [112, 113, 120], "ambient_deep": [112, 113, 120], "hero": [16, 14, 10], "torch": [40, 34, 20], "torch_deep": [40, 34, 20], "torches": 0, "torches_deep": 0, "drift": "motes"}}
 ]

@@ -24,6 +24,7 @@ from aog.content import modifier_keys as mk
 from aog.core.types import Point
 from aog.factories.shop_placer import ShopPlacer
 from aog.states.playing.game_session import GameSession
+from aog.ui.portal_names import PortalNames
 
 SNAP_TILES = 3
 MARK_TILES = 1
@@ -61,6 +62,11 @@ class TravelPlanner:
             self._key = key
         return self._route
 
+    def way_out(self) -> Point | None:
+        """The stairs down once they are known, or the portal of a place without stairs."""
+        world = self._session.world
+        return next(iter(world.portals)) if world.in_temple else self.known_stairs_down()
+
     def known_stairs_down(self) -> Point | None:
         stairs = self._session.world.game_map.stairs_down
         return stairs if stairs is not None and self._session.explored[stairs] else None
@@ -79,6 +85,8 @@ class TravelPlanner:
             return "Stairs down"
         if mark == world.game_map.stairs_up:
             return "Stairs up"
+        if mark in world.portals:
+            return PortalNames.label(world, mark)
         if mark in world.shops:
             return world.content.shops.kinds[world.shops[mark].kind].name
         return naming.name(world, world.floor_items[mark])
@@ -88,7 +96,7 @@ class TravelPlanner:
         stairs = (world.game_map.stairs_down, world.game_map.stairs_up)
         marks = [spot for spot in stairs if spot is not None and explored[spot]]
         marks += [spot for spot in world.floor_items if senses_items or explored[spot]]
-        marks += [spot for spot in world.shops if explored[spot]]
+        marks += [spot for spot in (*world.shops, *world.portals) if explored[spot]]
         near = [spot for spot in marks if self._distance(spot, tile) <= MARK_TILES]
         return min(near, key=lambda spot: self._distance(spot, tile), default=None)
 

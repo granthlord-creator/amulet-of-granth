@@ -65,6 +65,7 @@ class GodTemplate:
     relic_line: str = ""
     relics: tuple[str, ...] = ()
     last: LastGift | None = None
+    hall: tuple[str, str, str] = ("", "", "")
     silent: bool = False
 
     def says(self, line: str) -> str:

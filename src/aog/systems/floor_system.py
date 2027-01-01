@@ -17,6 +17,8 @@ Description:
 from __future__ import annotations
 
 from aog.content.content_registry import ContentRegistry
+from aog.content.places import TEMPLE, TEMPLE_NAME
+from aog.core.types import Point
 from aog.ecs.base_system import BaseSystem
 from aog.ecs.floor_state import FloorState
 from aog.ecs.state_copier import StateCopier
@@ -48,8 +50,15 @@ class FloorSystem(BaseSystem):
         self._webs = webs
         self._founder = founder
 
-    def enter(self, world: World, number: int, arriving_from_below: bool = False) -> bool:
+    def enter(
+        self,
+        world: World,
+        number: int,
+        arriving_from_below: bool = False,
+        arrival: Point | None = None,
+    ) -> bool:
         """Leave the current floor and enter floor `number`; True on a first visit."""
+        origin = world.floor
         if world.floor:
             BossRules.reset(world)
             left = world.floor_state
@@ -62,7 +71,10 @@ class FloorSystem(BaseSystem):
                 world.altars,
                 world.shops,
                 world.gold_piles,
+                world.portals,
             )
+        if number == TEMPLE and number not in world.floors:
+            world.floors[number] = self._dungeon.build_temple(origin)
         if number not in world.floors:
             spec = self._content.floors[number - 1]
             built = self._dungeon.build_biome(world.seed, spec.biome, set(world.floors))
@@ -72,7 +84,9 @@ class FloorSystem(BaseSystem):
         world.floor = number
         world.game_map = target.game_map
         player = world.player
-        arrival = target.game_map.stairs_down if arriving_from_below else target.game_map.start
+        if arrival is None:
+            stairs = target.game_map.stairs_down
+            arrival = stairs if arriving_from_below else target.game_map.start
         assert arrival is not None
         player.position.move_to(*arrival)
         monsters = StateCopier.copy(target.monsters)
@@ -90,18 +104,22 @@ class FloorSystem(BaseSystem):
         world.coffins = dict(target.coffins)
         world.altars = dict(target.altars)
         world.shops = dict(target.shops)
+        world.portals = dict(target.portals)
         world.gold_piles = dict(target.gold)
         world.fog.clear()
         world.projectiles.clear()
         world.zones.clear()
         self._webs.furnish(world)
         world.echo = None
-        first = number not in world.visited
+        first = number not in world.visited and number != TEMPLE
         world.visited.add(number)
         if first:
             world.floor_counters.clear()
         place = self._content.place_name(number)
-        world.log(f"{place}: {target.name}." if first else f"You return to {place}.")
+        if number == TEMPLE:
+            world.log(f"{TEMPLE_NAME}. It is very clean.")
+        else:
+            world.log(f"{place}: {target.name}." if first else f"You return to {place}.")
         if first:
             self._fletcher.work(world)
         self._fov.update(world)

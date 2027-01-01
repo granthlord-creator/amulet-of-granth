@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+import numpy as np
 import tcod
 
 from aog.content import modifier_keys as mk
@@ -22,6 +23,7 @@ from aog.ecs.world import World
 from aog.systems.constants import SIGHT_RADIUS
 from aog.systems.faith.constants import DARK_SIGHT, DAWN, DIMMED, DIMMED_SIGHT, LEAST_SIGHT
 from aog.systems.traits.modifier_system import ModifierSystem
+from aog.world.game_map import GameMap
 
 
 class FovSystem:
@@ -29,6 +31,10 @@ class FovSystem:
         self._modifiers = modifiers
 
     def update(self, world: World) -> None:
+        if world.in_temple:
+            # The whole hall is bathed in light, and nobody hides in it.
+            world.visible = self._hall(world.game_map)
+            return
         transparent = world.game_map.ground.transparent
         if world.fog:
             transparent = transparent.copy()
@@ -42,6 +48,14 @@ class FovSystem:
             light_walls=True,
             algorithm=tcod.constants.FOV_SYMMETRIC_SHADOWCAST,
         )
+
+    @staticmethod
+    def _hall(game_map: GameMap) -> np.ndarray:
+        """Every open tile, the walls around it and the statues that rise above them."""
+        seen = game_map.transparent.copy()
+        for axis in (0, 1):
+            seen |= np.roll(seen, 1, axis) | np.roll(seen, -1, axis)
+        return seen | np.roll(seen, -1, 1) | np.roll(seen, -2, 1)
 
     def _radius(self, world: World) -> int:
         """How far the hero sees, which an angry god can make a lot less."""

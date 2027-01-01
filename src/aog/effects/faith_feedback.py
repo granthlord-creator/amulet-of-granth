@@ -25,7 +25,7 @@ from aog.effects.particle_styles import MAGIC
 from aog.events.favour_changed_event import FavourChangedEvent
 from aog.events.status_applied_event import StatusAppliedEvent
 from aog.rendering.constants import RED
-from aog.systems.faith.constants import FAVOUR, LOVE, REDCAP, RELIC
+from aog.systems.faith.constants import FAVOUR, LOVE, PORTAL, REDCAP, RELIC
 
 RISE = 52
 # The old god rages before the new one says hello.
@@ -59,7 +59,7 @@ class FaithFeedback:
 
     def on_status(self, event: StatusAppliedEvent) -> None:
         """A scolding, a wrath, a mushroom or a gift, each with its own picture."""
-        if event.status == REDCAP or event.status in SELF_GIVEN:
+        if event.status in (REDCAP, PORTAL) or event.status in SELF_GIVEN:
             self._c.stage.play(event.status, self._c.anchor(event.eid))
         faith = self._c.source.world.hero.faith
         if event.status == RELIC and faith is not None:

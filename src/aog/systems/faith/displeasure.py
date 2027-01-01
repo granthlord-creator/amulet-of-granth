@@ -80,7 +80,12 @@ class Displeasure:
         events.append(StatusAppliedEvent(world.hero.eid, SCOLDED + god, 0))
 
     def strike(self, world: World, god: str, events: list[BaseEvent]) -> None:
-        """Let the wrath of a god fall."""
+        """Let the wrath of a god fall; in the temple it waits outside."""
+        faith = world.hero.faith
+        if world.in_temple and faith is not None:
+            faith.owed.append(god)
+            world.log("Nobody makes a scene in here. It will wait for you outside.", heard=True)
+            return
         events.append(StatusAppliedEvent(world.hero.eid, WRATH + god, 0))
         self._wrath[god](world, events)
 

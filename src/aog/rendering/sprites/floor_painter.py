@@ -25,7 +25,9 @@ from aog.rendering.constants import CANVAS, TILE
 from aog.rendering.sprites.color_mood import cool
 from aog.rendering.sprites.floor_patterns import FLOOR_PATTERNS, FloorSpot
 from aog.rendering.sprites.pixel_canvas import shade
+from aog.rendering.sprites.temple_patterns import marble
 
+PATTERNS = {**FLOOR_PATTERNS, "marble": marble}
 VARIANTS = 6
 TONES = (1, 0.96, 1.04, 0.98, 1.02, 0.94)
 SCATTER = (0, 4, 1, 0, 2, 4, 3, 0, 4, 2, 0, 5, 1, 4, 0, 3)
@@ -65,7 +67,7 @@ class FloorPainter:
     @classmethod
     def ground(cls, biome: BiomeTemplate, look: int) -> pygame.Surface:
         """The small picture of one tile before it is enlarged."""
-        pattern = FLOOR_PATTERNS.get(biome.floor_style)
+        pattern = PATTERNS.get(biome.floor_style)
         if pattern is None:
             return cls.art(biome.floor, look)
         variant, side = look % VARIANTS, look // VARIANTS

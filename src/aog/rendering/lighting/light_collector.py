@@ -68,6 +68,7 @@ SPELL_SHARE = 0.32
 ZONE_SHARE = 0.18
 CHAMPION_PULSE = 2.4
 BRAZIER_REACH = 4.0
+PORTAL_REACH, PORTAL_LIGHT = 4.5, (44, 46, 54)
 FIXTURES: dict[FixtureKind, tuple[int, Color, float]] = {
     FixtureKind.EMBERS: (EMBER_REACH, EMBER_LIGHT, EMBER_FLICKER),
     FixtureKind.STAIRS_DOWN: (STAIRS_REACH, STAIRS_DOWN_LIGHT, 0.0),
@@ -136,6 +137,11 @@ class LightCollector:
                 strength = flicker(clock, x + y, TORCH_FLICKER if moving else 0.0)
                 spot = Camera.tile_center(x, y)
                 yield LightSource(*spot, BRAZIER_REACH, mood.torch, strength, 0.8)
+        for x, y in world.portals:
+            if cls._seen(world, x, y) and not world.in_temple:
+                strength = flicker(clock, 0.0, 0.08 if moving else 0.0)
+                spot = Camera.tile_center(x, y)
+                yield LightSource(*spot, PORTAL_REACH, PORTAL_LIGHT, strength, 0.3)
         for x, y in world.floor_items:
             if cls._seen(world, x, y):
                 yield LightSource(*Camera.tile_center(x, y), ITEM_REACH, ITEM_LIGHT)

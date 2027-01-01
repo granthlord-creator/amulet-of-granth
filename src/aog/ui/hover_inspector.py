@@ -29,6 +29,7 @@ from aog.ui.inventory.gear_comparison import GearComparison
 from aog.ui.inventory.jealousy_lines import JealousyLines
 from aog.ui.item_describer import ItemDescriber
 from aog.ui.monster_lines import MonsterLines
+from aog.ui.portal_names import PortalNames
 from aog.ui.theme.constants import BODY as WHITE
 from aog.ui.theme.constants import BRASS_LIGHT
 from aog.ui.theme.constants import MUTED as GREY
@@ -84,11 +85,19 @@ class HoverInspector:
             lurker = monster is not None and world.lurking(monster)
             god = rules.content.gods.get(world.altars.get((tx, ty), ""))
             label = f"Altar of {god.name}, {god.title}" if god is not None else None
+            label = label or PortalNames.label(world, (tx, ty))
+            label = label or self._statue_label(world, (tx, ty))
             label = label or self._trade_label(world, (tx, ty))
             label = label or STAIR_LABELS.get(world.game_map.tile_at(tx, ty))
             label = label or self._prop_label(world, (tx, ty), lurker)
             if label:
                 self._tooltip.draw(screen, [(label, WHITE)], anchor)
+
+    @staticmethod
+    def _statue_label(world: World, tile: Point) -> str | None:
+        """The statues of the temple stand right behind their altars."""
+        god = world.content.gods.get(world.altars.get((tile[0], tile[1] + 1), ""))
+        return f"{god.name}, {god.title}" if god is not None and world.in_temple else None
 
     @staticmethod
     def _trade_label(world: World, tile: Point) -> str | None:

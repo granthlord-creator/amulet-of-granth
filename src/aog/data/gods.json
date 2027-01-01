@@ -1,5 +1,7 @@
 {
- "first_altar_floor": 4,
+ "altar_floors": [4, 9],
+ "altar_count": [4, 5],
+ "temple_floors": [10, 14],
  "gods": [
   {
    "key": "gorrum",
@@ -57,6 +59,11 @@
     }
    ],
    "wrath_line": "I'll have a look at that. Hold still.",
+   "hall": [
+    "Hm. You came. Your boots are crooked.",
+    "Good hands. I told the others. Nobody listened.",
+    "This one. THIS one is nearly finished."
+   ],
    "relic_line": "Hm. Three things. Almost finished. Take one.",
    "last": {
     "name": "Finished",
@@ -124,6 +131,11 @@
     }
    ],
    "wrath_line": "Somewhere, a door slams. It was not an accident.",
+   "hall": [
+    "Sister Hush looks past you, at the door.",
+    "Sister Hush moves her chair a little, so that there is room for you.",
+    "Sister Hush nods once. From her, that is a parade."
+   ],
    "relic_line": "Three small boxes stand in front of you. Sister Hush looks away while you choose.",
    "last": {
     "name": "Unwitnessed",
@@ -189,6 +201,11 @@
     }
    ],
    "wrath_line": "They are my children too. Shh. Hold still.",
+   "hall": [
+    "You look thin. Is it something I said, dear?",
+    "There you are! Sit. Eat. You have grown.",
+    "My favourite is here! Don't tell the others I said that. I told them already."
+   ],
    "relic_line": "I made you something, dear. Pick one. You can't have all of them, you'd trip.",
    "last": {
     "name": "Second Helping",
@@ -258,6 +275,11 @@
     }
    ],
    "wrath_line": "I can't keep my eyes open for this.",
+   "hall": [
+    "It is rather dim around you. I worry.",
+    "Ah, a light I know. Come in, come in.",
+    "I hardly need my candle when you are here."
+   ],
    "relic_line": "I won't need these tonight. Take one. Keep it lit."
   },
   {
@@ -320,6 +342,11 @@
     }
    ],
    "wrath_line": "Where was I? Where were YOU? Who... oh, never mind.",
+   "hall": [
+    "Oh. You. I was going to write you a letter, but I stopped at Dear.",
+    "You have read something new! I can see it on you.",
+    "Everybody, this is the one I have been writing about! Chapter one is almost done."
+   ],
    "relic_line": "These belong to... no. They belong to you. One of them does."
   },
   {
@@ -378,6 +405,11 @@
     }
    ],
    "wrath_line": "THE CROWD WANTS ITS MONEY BACK! I'M SENDING SOMEONE!",
+   "hall": [
+    "WHO? OH. YOU. THE QUIET ONE.",
+    "THERE'S MY CHAMPION! LOUDER STEPS, THE HALL CARRIES!",
+    "STAND UP, ALL OF YOU! THIS IS THE ONE! THIS IS THE ONE!"
+   ],
    "relic_line": "BEHIND CURTAIN ONE! TWO! AND THREE! PICK!",
    "last": {
     "name": "Standing Ovation",
@@ -443,6 +475,11 @@
     }
    ],
    "wrath_line": "You forgot how you got those. Let me remind you.",
+   "hall": [
+    "Not a scratch on you. Hm.",
+    "Show me. Oh, that one healed nicely.",
+    "I ran out of wall counting yours. I have asked for a second wall."
+   ],
    "relic_line": "I carried all three, once. You can carry one.",
    "last": {
     "name": "One More Scar",
@@ -512,6 +549,11 @@
     }
    ],
    "wrath_line": "You lost somebody, love. I found them.",
+   "hall": [
+    "You could still go back and be nicer to me, love.",
+    "I kept your place, love. I keep everything.",
+    "I have all your days here. The good ones are on the top shelf."
+   ],
    "relic_line": "I kept these for you, love. Well. For somebody. Take one."
   }
  ]

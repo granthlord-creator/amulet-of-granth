@@ -18,14 +18,18 @@ from __future__ import annotations
 import numpy as np
 
 from aog.ai.path_finder import PathFinder
+from aog.content.places import TEMPLE
 from aog.core.types import Point
 from aog.ecs.world import World
 from aog.factories.shop_placer import ShopPlacer
 from aog.rendering.altar_renderer import SIGN_PREFIX
 from aog.rendering.shop_renderer import SIGN_PREFIX as SHOP_SIGN
 from aog.states.playing.game_session import GameSession
+from aog.ui.portal_names import PORTAL_COLOR, SHORT
 from aog.ui.travel.known_floor import KnownFloor, KnownPlace
 from aog.world.game_map import GameMap
+
+PORTAL_SIGN = "portal"
 
 
 class FloorAtlas:
@@ -39,7 +43,12 @@ class FloorAtlas:
     def floors(self) -> tuple[KnownFloor, ...]:
         """Every visited floor from the top down."""
         entries = self._entries()
-        return tuple(self._floor(n, entries.get(n)) for n in sorted(self._world.visited))
+        return tuple(self._floor(n, entries.get(n)) for n in self._listed())
+
+    def _listed(self) -> list[int]:
+        """The temple is only listed while the hero is in it; its portal is listed elsewhere."""
+        world = self._world
+        return sorted(n for n in world.visited if n != TEMPLE or world.in_temple)
 
     def place(self, floor: int, spot: Point, label: str) -> KnownPlace:
         """A spot the hero has been to, such as where the last trip began."""
@@ -47,8 +56,13 @@ class FloorAtlas:
 
     def _entries(self) -> dict[int, Point]:
         """Where the hero would arrive on each floor that a known way leads to."""
-        here = self._world.floor
-        found = {here: self._world.player.position.point}
+        world = self._world
+        here = world.floor
+        found = {here: world.player.position.point}
+        if world.in_temple:
+            here = world.depth
+            ends = world.floors[here].portals.items()
+            found[here] = next(spot for spot, leads in ends if leads == TEMPLE)
         for step in (-1, 1):
             number, at = here, found[here]
             while number + step in self._world.visited:
@@ -84,10 +98,23 @@ class FloorAtlas:
                     god.color,
                 )
             )
-        places += self._shops(number, entry)
+        places += self._shops(number, entry) + self._portals(number, entry)
         name = world.content.place_name(number)
         arrival = KnownPlace(number, None, name, entry is not None)
         return KnownFloor(arrival, world.floors[number].name, current, tuple(places))
+
+    def _portals(self, number: int, entry: Point | None) -> list[KnownPlace]:
+        """Trips end at a portal and never inside it."""
+        world = self._world
+        current = number == world.floor
+        portals = world.portals if current else world.floors[number].portals
+        seen = [spot for spot in portals if self._explored(number)[spot] and not world.in_temple]
+        return [
+            KnownPlace(
+                number, spot, SHORT, self._leads(number, entry, spot), PORTAL_SIGN, PORTAL_COLOR
+            )
+            for spot in seen
+        ]
 
     def _shops(self, number: int, entry: Point | None) -> list[KnownPlace]:
         """Every merchant the hero has seen here, with what the purse would pay for."""

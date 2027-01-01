@@ -30,7 +30,9 @@ from aog.factories.gold_placer import GoldPlacer
 from aog.factories.monster_factory import MonsterFactory
 from aog.factories.pastime_assigner import PastimeAssigner
 from aog.factories.scene_director import SceneDirector
+from aog.factories.portal_placer import PortalPlacer
 from aog.factories.scene_planner import ScenePlanner
+from aog.factories.temple_builder import TempleBuilder
 from aog.factories.theme_area_stager import ThemeAreaStager
 from aog.factories.theme_planner import FloorTheme, ThemePlanner
 from aog.factories.treasure_planner import TreasurePlanner
@@ -63,7 +65,13 @@ class DungeonFactory:
         self._champions = ChampionPromoter(content)
         self._treasures = TreasurePlanner(content)
         self._altars = AltarPlanner(content)
+        self._portals = PortalPlacer(content)
+        self._temple = TempleBuilder(content)
         self._gold = GoldPlacer(content.shops.gold)
+
+    def build_temple(self, origin: int) -> FloorState:
+        """The hall of the gods, which hangs on the floor with its portal."""
+        return self._temple.build(origin)
 
     def build_biome(self, seed: int, biome_key: str, existing: set[int]) -> dict[int, FloorState]:
         content = self._content
@@ -124,6 +132,7 @@ class DungeonFactory:
             gods = self._altars.on_floor(seed, number)
             AltarPlacer.place(floor_state, gods, derive_rng(seed, f"altars:{number}"))
             self._gold.place(floor_state, number, derive_rng(seed, f"gold:{number}"))
+            self._portals.place(floor_state, seed, number)
         return built
 
     def _inhabitants(

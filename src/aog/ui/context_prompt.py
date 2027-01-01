@@ -20,6 +20,7 @@ import pygame
 from aog.rendering.constants import SCREEN_WIDTH
 from aog.ui.constants import PROMPT_RISE
 from aog.ui.hud_state import HudState
+from aog.ui.portal_names import PortalNames
 from aog.ui.theme import UiTheme
 from aog.ui.theme.constants import BODY
 from aog.world.tile_type import TileType
@@ -43,6 +44,9 @@ class ContextPrompt:
         if here in world.floor_items:
             name = hud.rules.naming.name(world, world.floor_items[here])
             return "pick_up", f"Pick up {name}"
+        portal = PortalNames.goal(world, here)
+        if portal is not None:
+            return "stairs", f"Step through to {portal}"
         god = hud.rules.faith.altar_here(world)
         own = hud.rules.faith.ledger.god_of(world.hero.faith)
         if god is not None:

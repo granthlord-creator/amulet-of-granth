@@ -52,7 +52,7 @@ class ShopPlacer:
         game_map = floor.game_map
         reached = game_map.distances_from(*game_map.start) < np.iinfo(np.int32).max
         ground = game_map.common & (game_map.tiles == TileType.FLOOR) & reached
-        taken = {game_map.start, *floor.items, *floor.altars}
+        taken = {game_map.start, *floor.items, *floor.altars, *floor.portals}
         walls = game_map.tiles[1:-1, 1:-2] == TileType.WALL
         found = np.argwhere(walls & ground[1:-1, 2:-1]) + 1
         spots = [(int(x), int(y)) for x, y in found]

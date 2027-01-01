@@ -34,5 +34,5 @@ class AcquirementEffect(BaseItemEffect):
         def wearable(key: str) -> bool:
             return self._gear_rules.forbidden(player, key) is None
 
-        world.item_offers.append(self._gifts.roll(world.floor, world.rng, wearable))
+        world.item_offers.append(self._gifts.roll(world.depth, world.rng, wearable))
         world.log("Three items take shape before you. Choose one.")

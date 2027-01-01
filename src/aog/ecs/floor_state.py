@@ -33,3 +33,4 @@ class FloorState:
     altars: dict[Point, str] = field(default_factory=dict)
     shops: dict[Point, Shop] = field(default_factory=dict)
     gold: dict[Point, int] = field(default_factory=dict)
+    portals: dict[Point, int] = field(default_factory=dict)

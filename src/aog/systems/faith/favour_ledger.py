@@ -61,6 +61,8 @@ class FavourLedger:
         if faith is None or god is None or found is None:
             return
         tier, words = found
+        if world.in_temple and tier in (LIKE, LOVE):
+            return  # Nobody collects Favour in the hall.
         mark = f"{floor}:{tier}"
         used, limit = faith.tally.get(mark, 0), PER_FLOOR[tier]
         if limit and used >= limit:

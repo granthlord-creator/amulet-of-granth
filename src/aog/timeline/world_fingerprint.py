@@ -60,6 +60,7 @@ class WorldFingerprint:
             tuple(sorted(world.braziers)),
             tuple(sorted(world.coffins.items())),
             (tuple(sorted(world.altars.items())), WorldFingerprint._faith(world.hero)),
+            tuple(sorted(world.portals.items())),
             tuple(sorted(world.left_behind)),
             (world.gold, tuple(sorted(world.gold_piles.items()))),
             tuple(sorted((spot, shop.goods) for spot, shop in world.shops.items())),

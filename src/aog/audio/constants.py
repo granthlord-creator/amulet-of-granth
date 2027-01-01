@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 from aog.audio.music_track import MusicTrack
+from aog.content.places import TEMPLE
 from aog.audio.sound_cue import SoundCue
 
 SAMPLE_RATE = 44100
@@ -58,3 +59,5 @@ BRANCH_MUSIC: dict[str, tuple[MusicTrack, ...]] = {
     "ashen": DEFAULT_MUSIC,
     "crypts": (MusicTrack.CRYPT_PROCESSION, MusicTrack.CRYPT_VIGIL, MusicTrack.CRYPT_HALL),
 }
+# Places that only a portal leads to.
+OUTSIDE_MUSIC: dict[int, MusicTrack] = {TEMPLE: MusicTrack.CRYPT_VIGIL}

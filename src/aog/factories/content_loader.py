@@ -138,7 +138,9 @@ class ContentLoader:
             themes=ThemeContentLoader.themes(self._read("themes.json")),
             paths=ClassPathLoader.paths(self._read("class_paths.json")),
             gods=GodContentLoader.gods(gods, items),
-            first_altar_floor=gods["first_altar_floor"],
+            altar_floors=tuple(gods["altar_floors"]),
+            altar_count=tuple(gods["altar_count"]),
+            temple_floors=tuple(gods["temple_floors"]),
         )
         return registry
 

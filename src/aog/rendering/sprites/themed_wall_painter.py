@@ -20,9 +20,10 @@ import pygame
 from aog.content.biome_template import BiomeTemplate
 from aog.rendering.constants import CANVAS, OUTLINE, TILE
 from aog.rendering.sprites.crypt_wall_patterns import CRYPT_WALL_PATTERNS
+from aog.rendering.sprites.temple_patterns import temple
 from aog.rendering.sprites.wall_patterns import FOOT, WALL_PATTERNS, frame
 
-PATTERNS = {**WALL_PATTERNS, **CRYPT_WALL_PATTERNS}
+PATTERNS = {**WALL_PATTERNS, **CRYPT_WALL_PATTERNS, "temple": temple}
 
 
 class ThemedWallPainter:

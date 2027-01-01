@@ -52,6 +52,7 @@ from aog.commands.unequip_command import UnequipCommand
 from aog.commands.use_ability_command import UseAbilityCommand
 from aog.commands.use_item_command import UseItemCommand
 from aog.commands.wait_command import WaitCommand
+from aog.commands.use_portal_command import UsePortalCommand
 
 logger = logging.getLogger(__name__)
 
@@ -85,6 +86,7 @@ COMMANDS: dict[str, type[BaseCommand]] = {
     "memorize": MemorizeSpellCommand,
     "send_echo": SendEchoCommand,
     "pray": PrayCommand,
+    "portal": UsePortalCommand,
     "offer": OfferGearCommand,
     "finish": FinishGearCommand,
     "buy": BuyCommand,

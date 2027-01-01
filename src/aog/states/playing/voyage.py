@@ -19,7 +19,9 @@ from collections.abc import Callable
 from time import perf_counter
 
 from aog.ai.auto_explore_strategy import AutoExploreStrategy
+from aog.commands.base_command import BaseCommand
 from aog.commands.take_stairs_command import TakeStairsCommand
+from aog.commands.use_portal_command import UsePortalCommand
 from aog.core.types import Point
 from aog.ecs.entity import Entity
 from aog.states.playing.auto_pilot import AutoPilot
@@ -96,12 +98,20 @@ class Voyage:
     def _change_floor(self, goal: KnownPlace) -> None:
         world = self._session.world
         game_map = world.game_map
+        if world.in_temple:
+            self._leave(next(iter(world.portals)), UsePortalCommand())
+            return
         stairs = game_map.stairs_down if goal.floor > world.floor else game_map.stairs_up
-        if stairs is None or world.player.position.point != stairs:
-            self._walk(stairs)
+        self._leave(stairs, TakeStairsCommand())
+
+    def _leave(self, exit_spot: Point | None, command: BaseCommand) -> None:
+        """Walk to the way out, and take it once the hero stands on it."""
+        world = self._session.world
+        if exit_spot is None or world.player.position.point != exit_spot:
+            self._walk(exit_spot)
             return
         refused = TravelRules.refusal(world) is not None
-        if refused or not self._session.act(TakeStairsCommand()):
+        if refused or not self._session.act(command):
             self._halt()
             return
         self._leg, self._in_view = None, set()
