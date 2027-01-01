@@ -1,0 +1,56 @@
+# Builds the web version of the game and puts it on GitHub Pages, where anyone can play it:
+# https://granthlord-creator.github.io/amulet-of-granth/
+# It runs on every push to `main` and to the branch where the game is being made. Nothing goes
+# online unless the tests pass, the Windows game starts and the page runs in a real browser.
+# A new branch here must also be allowed under Settings > Environments > github-pages.
+name: Publish web version
+
+on:
+  push:
+    branches: [main, claude/vibrant-faraday-q0o2uy]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    uses: ./.github/workflows/windows.yml
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt -r web/requirements.txt -r web/requirements-check.txt
+      # Keeps the downloads and the rendered music, so later runs are quicker.
+      - uses: actions/cache@v4
+        with:
+          path: build/web-cache
+          key: web-${{ hashFiles('web/runtime_fetcher.py', 'src/aog/audio/**/*.py') }}
+          restore-keys: web-
+      - run: python web/build.py
+      - name: Play the page in a real browser
+        run: python web/browser_check.py
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/web
+
+  deploy:
+    needs: [windows, web]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

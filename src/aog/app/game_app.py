@@ -9,7 +9,7 @@ Purpose:
 
 Description:
     GameApp wires services by Dependency Injection and drives the GameStateMachine.
-    Each frame it drains thread-safe events, passes input to the screen, updates and draws.
+    Its start, frame and stop methods let another loop drive it, as the web version does.
     The window, input and drawing stay on the main thread while jobs run on the TaskRunner.
 """
 
@@ -23,6 +23,8 @@ from aog.app.app_config import LaunchOptions
 from aog.app.app_services import AppServices
 from aog.app.smoke_test_driver import SmokeTestDriver
 from aog.audio.audio_service_factory import AudioServiceFactory
+from aog.audio.constants import MIXER_BUFFER
+from aog.audio.effects import BaseEffectsPlayer
 from aog.concurrency.task_runner import TaskRunner
 from aog.core.event_bus import EventBus
 from aog.persistence.save_repository import SaveRepository
@@ -46,55 +48,76 @@ class GameApp:
         self._options = options
 
     def run(self) -> None:
-        AudioServiceFactory.configure_mixer()
+        self.start(TaskRunner(), pygame.SCALED | pygame.RESIZABLE)
+        clock = pygame.time.Clock()
+        try:
+            while self.frame(clock.tick(FPS) / 1000):
+                pass
+            logger.info("main loop finished")
+        finally:
+            self.stop()
+
+    def start(
+        self,
+        runner: TaskRunner,
+        flags: int,
+        mixer_buffer: int = MIXER_BUFFER,
+        effects: BaseEffectsPlayer | None = None,
+    ) -> None:
+        """Open the window, build the services and enter the first screen."""
+        AudioServiceFactory.configure_mixer(mixer_buffer)
         pygame.init()
         pygame.display.set_caption(WINDOW_TITLE)
-        screen = pygame.display.set_mode(
-            (SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SCALED | pygame.RESIZABLE
-        )
+        self._screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), flags)
         pygame.key.set_repeat(*KEY_REPEAT)
         fonts = FontBook()
-        runner = TaskRunner()
         # Automatic test runs must not depend on the player's own settings.
         store = SettingsStore() if self._options.testing else SettingsStore(
             SettingsRepository(), runner
         )
-        services = AppServices(
+        self._services = AppServices(
             runner=runner,
             bus=EventBus(),
             fonts=fonts,
             theme=UiTheme.build(fonts),
             saves=SaveRepository(),
             options=self._options,
-            audio=AudioServiceFactory.create(runner, enabled=not self._options.testing),
+            audio=AudioServiceFactory.create(
+                runner, enabled=not self._options.testing, effects=effects
+            ),
             settings=store,
         )
-        try:
-            self._loop(screen, services)
-        finally:
-            services.settings.save()
-            services.audio.shutdown()
-            services.runner.shutdown(wait=True)
-            pygame.quit()
+        self._machine = GameStateMachine()
+        self._machine.change(StateFactory(self._services, self._machine).boot())
+        self._smoke = SmokeTestDriver(self._options) if self._options.testing else None
 
-    def _loop(self, screen: pygame.Surface, services: AppServices) -> None:
-        machine = GameStateMachine()
-        machine.change(StateFactory(services, machine).boot())
-        smoke = SmokeTestDriver(self._options) if self._options.testing else None
-        clock = pygame.time.Clock()
-        while machine.running:
-            machine.apply_pending()
-            state = machine.current
-            dt = min(clock.tick(FPS) / 1000, MAX_FRAME_TIME)
-            services.bus.drain_pending()
-            services.audio.update(dt)
-            if smoke is not None:
-                smoke.before_frame(state)
-            for event in pygame.event.get():
-                state.handle_event(event)
-            state.update(dt)
-            state.draw(screen)
-            pygame.display.flip()
-            if smoke is not None and smoke.after_frame(state, screen):
-                break
-        logger.info("main loop finished")
+    def frame(self, elapsed: float) -> bool:
+        """Play one frame; False once the game is over."""
+        if not self._machine.running:
+            return False
+        services, smoke = self._services, self._smoke
+        self._machine.apply_pending()
+        state = self._machine.current
+        dt = min(elapsed, MAX_FRAME_TIME)
+        services.bus.drain_pending()
+        services.audio.update(dt)
+        if smoke is not None:
+            smoke.before_frame(state)
+        for event in pygame.event.get():
+            state.handle_event(event)
+        state.update(dt)
+        state.draw(self._screen)
+        pygame.display.flip()
+        return smoke is None or not smoke.after_frame(state, self._screen)
+
+    def suspend(self) -> None:
+        """Let the screen store its run, because the game may never get another frame."""
+        if self._machine.running and self._machine.current is not None:
+            self._machine.current.suspend()
+
+    def stop(self) -> None:
+        """Finish pending saves and close the window."""
+        self._services.settings.save()
+        self._services.audio.shutdown()
+        self._services.runner.shutdown(wait=True)
+        pygame.quit()

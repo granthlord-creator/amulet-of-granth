@@ -309,3 +309,21 @@ def test_settings_open_from_the_pause_menu_and_take_effect(machine):
     state.draw(surface)
     press(state, pygame.K_x)
     assert not state.controller.inventory_open
+
+
+def test_a_hidden_tab_saves_a_living_run_and_forgets_a_dead_one(machine):
+    state = advance(machine, PlayingState)
+    saves = state._services.saves
+    press(state, pygame.K_PERIOD)
+    state.suspend()
+    end = time.monotonic() + 5
+    while not saves.has_valid_save() and time.monotonic() < end:
+        time.sleep(0.002)
+    assert saves.has_valid_save()
+    press(state, pygame.K_PERIOD)
+    assert state.session.world.turn == 2, "the run goes on after the tab comes back"
+    state.session.world.player.alive = False
+    state.suspend()
+    while saves.has_valid_save() and time.monotonic() < end:
+        time.sleep(0.002)
+    assert not saves.has_valid_save()

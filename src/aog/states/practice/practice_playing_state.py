@@ -8,7 +8,7 @@ Purpose:
     Nothing here is saved, so a real run that is waiting stays untouched.
 
 Description:
-    PracticePlayingState subclasses PlayingState and overrides save, autosave and finish.
+    PracticePlayingState subclasses PlayingState and overrides save, autosave, suspend and finish.
     After every update it lets the PracticeGuide look at the game.
     Bubbles are only drawn over the map and the bag, never over menus.
 """
@@ -58,6 +58,9 @@ class PracticePlayingState(PlayingState):
 
     def autosave(self) -> None:
         """The practice is never saved."""
+
+    def suspend(self) -> None:
+        """A hidden browser tab leaves the real save alone."""
 
     def finish(self, outcome: PlayOutcome) -> None:
         if outcome is PlayOutcome.QUIT:

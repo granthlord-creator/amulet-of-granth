@@ -148,6 +148,13 @@ def test_leaving_never_touches_the_save(services):
     assert states.asked == [("title",)]
 
 
+def test_a_hidden_tab_leaves_the_real_save_alone(services):
+    state, _, _ = practice(services)
+    state.suspend()
+    state.session.world.hero.alive = False
+    state.suspend()
+
+
 def test_the_plan_fits_the_rules(kit):
     assert set(LESSONS) == {key for room in PLAN.rooms for key in room.lessons}
     assert len({len(row) for row in PLAN.rows}) == 1

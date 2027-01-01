@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Amulet of Granth</title>
+<meta name="claude:search" content="The Amulet of Granth, a playable turn-based fantasy roguelike with pixel art. The player builds a hero, explores a dungeon, fights monsters, rewinds turns and peeks into the future, with keyboard and mouse.">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; overflow: hidden; background: #06040a; color: #e8dcc0;
+         font: 18px/1.5 Georgia, "Times New Roman", serif; }
+  canvas { grid-area: 1 / 1; display: block; outline: none; visibility: hidden;
+           width: min(100vw, 177.778vh); height: auto; aspect-ratio: 16 / 9; }
+  body.playing canvas { visibility: visible; }
+  #cover { grid-area: 1 / 1; z-index: 1; width: min(90vw, 460px); text-align: center; }
+  body.playing #cover { display: none; }
+  h1 { margin: 0 0 24px; color: #f0c85a; font-size: clamp(28px, 6vw, 44px); line-height: 1.1; }
+  progress { width: 100%; height: 14px; accent-color: #f0c85a; }
+  #note { min-height: 3em; overflow-wrap: anywhere; }
+  button { padding: 12px 28px; border: 2px solid #f0c85a; background: #1c1524; color: #f0c85a;
+           font: inherit; cursor: pointer; }
+  button:hover, button:focus-visible { background: #f0c85a; color: #1c1524; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="The game"></canvas>
+<main id="cover">
+  <h1>The Amulet of Granth</h1>
+  <progress id="bar" max="1" value="0" aria-label="Loading"></progress>
+  <p id="note" role="status">Waking the clock...</p>
+  <button id="go" type="button" hidden>Play</button>
+</main>
+<script type="module" src="boot.js"></script>
+</body>
+</html>
