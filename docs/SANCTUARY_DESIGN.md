@@ -1,13 +1,15 @@
 # The Polytheistic Sanctuary
 
-The first draft, written on 2027-01-01. Nothing here is built. The gods themselves are in [GOD_DESIGN.md](GOD_DESIGN.md).
+Drafted and built on 2027-01-01. In the game it is called **the Polytheistic Temple**. The gods themselves are in [GOD_DESIGN.md](GOD_DESIGN.md).
 
 **Decided by Kemal**
 
 - A portal leads to a hall where **every god** is.
 - The portal stands on one of **Dungeon 10 to 14** and is **permanent**.
 
-Everything else is a *proposal*.
+- It is white, gold and silver, and feels like a sterile temple with nice statues.
+
+> **Built as drafted, except for Pim.** There are eight altars and no empty pedestal, because Pim waits until later. His lines and Tamsin's line to him are missing too. Each god has a marble statue, and the hall is always fully lit. Your god gives no Favour inside, so nothing in the hall is worth farming.
 
 ## 1. What it is for
 
@@ -70,9 +72,6 @@ Today every god has an altar somewhere on Dungeon 4 to 14. With the Sanctuary, a
 - **Portals are shared work.** The Bazaar and the portals to deeper enemies use the same piece: a spot that leads to a place outside the floor order, and back. The Sanctuary is the simplest one, so it comes first.
 - **The gods come first,** because the hall needs all nine.
 
-## 7. Questions for Kemal
+## 7. Answered questions
 
-1. **Altars:** four or five per run on Dungeon 4 to 9, as suggested? Or all nine on Dungeon 4 to 14 as now?
-2. **25 Favour** for your first god here?
-3. **Which floor:** a random one from Dungeon 10 to 14, or a portal on every one of them? *Suggestion:* one random floor.
-4. **May you change gods** here, or only join your first? *Suggestion:* you may.
+Four or five altars per run on Dungeon 4 to 9, 25 Favour for a first god, one random portal floor from 10 to 14, and you may change gods here.

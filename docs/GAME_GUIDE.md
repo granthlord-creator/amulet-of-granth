@@ -1250,28 +1250,101 @@ A floor keeps its number of monsters. A theme changes who they are. Special room
 
 ### Gods and altars
 
-Two gods can be joined, each at its own altar. You never pick a god when you create a hero.
+Eight gods can be joined, each at its own altar. You never pick a god when you create a hero.
 
-- **Where:** each altar stands on a random floor from Dungeon 4 to Dungeon 14, on a random tile. It shows on the minimap, and auto-explore stops when you first see one.
-- **Joining:** stand on the altar and press Enter. The window shows everything about the god. Following it takes a turn and gives you 10 Favour. Changing gods later loses all Favour with the old one.
-- **Favour** goes from 0 to 100. If you fall below the mark of a gift, you lose it until you are back.
+- **Where:** four or five gods have an altar somewhere on Dungeon 4 to 9, each on a random tile. All eight have one in the Polytheistic Temple. Altars show on the minimap, and auto-explore stops when you first see one.
+- **Joining:** stand on the altar and press Enter. The window shows everything about the god. Following it takes a turn and gives you 10 Favour, or 20 as a Paladin.
+- **Changing gods** loses all Favour and the relic of the old one, whose wrath falls on you once.
+- **Favour** goes from -50 to 100. If you fall below the mark of a gift, you lose it until you are back.
 - **Limits per floor:** likes count 4 times together, the love once and the dislike twice. The hate always counts.
+- **The hate** costs 25 Favour, and the god **scolds** you at once. At -25 or less the god's **wrath** falls, and your Favour goes back to 0. The game asks once before you do it, when it can know in advance.
 - Raised and summoned monsters never count.
+- **Rewinding** also takes back what a god thought of it. Only Tamsin remembers.
 
-| | Hroth, the Loud | Sister Hush |
+**What they think**
+
+| God | +1 | +3 | -2 | -25 |
+|---|---|---|---|---|
+| **Gorrum** | Wearing a better material in a place than ever before. Giving him a Magic, Awakened or Legendary piece | Enchanting a weapon or armour | Going down with an unused enchanting scroll | Reading a Scroll of Transfer, which destroys a good piece |
+| **Sister Hush** | Killing someone who never noticed you. Going down without disturbing a sleeper you saw | Leaving a floor where fewer than a third noticed you | Taking the stairs while an enemy is after you | Loud noises: bombs and Scrolls of Noise |
+| **Veshka** | An enemy dying of poison or bleeding. Healing yourself with a potion or a rest | Going down in full health | Killing someone who is running away | Killing with fire |
+| **Aldren** | Destroying an undead, twice per floor. Winning against two or more who saw you coming | Beating a Champion who saw you coming | Killing someone awake who never noticed you | Killing someone in their sleep |
+| **Ozmund** | Using an ability, spell, scroll or potion for the first time. Winning a fight with three different ones | Learning a spell or ability | Going down with an unknown scroll | The same ability or spell four times in one fight, except against bosses |
+| **Hroth** | Killing while at least two others fight you. Beating a Champion | Winning a fight against four or more | Killing someone who never noticed you | Taking the stairs while an enemy is after you |
+| **Ulla** | Winning a fight after falling below half of your health. Surviving a blow that takes over a quarter of your health | Beating a Champion while below half of your health | Drinking a healing potion in a fight | Resting with more than half of your health |
+| **Tamsin** | Rewinding. Going back to an earlier floor, once for each floor | Rewinding below a quarter of your health | Going down with all Time Sands unused | Having less health after a rewind than without it |
+
+**What they give.** The number in brackets is the recharge time in turns.
+
+| God | 10 Favour | 25 Favour | 45 Favour | 80 Favour |
+|---|---|---|---|---|
+| **Gorrum** | **Fresh Off the Anvil:** A new kind of weapon or armour is 20% stronger on this floor and the next | **Set the Anvil:** An anvil lands on a free tile and blocks the way and all shots. An enemy between you and it takes 50% more damage from you (25) | **Temper:** Every blow you take gives you 3 Defense while it lasts, up to 15 (25) | **Finished:** Once, Gorrum finishes one weapon or armour piece you wear: it rises one material, and a plain or Magic one becomes Legendary |
+| **Sister Hush** | **Discretion:** +5 Stealth, and busy monsters don't notice when somebody dies near them | **Silence:** Nothing in the area can cast, call or make a noise. That includes you (25) | **Forget:** An enemy forgets that you exist. A boss only loses a turn (25) | **Unwitnessed:** Once per floor, when everyone who saw you is dead, you are hidden until you attack |
+| **Veshka** | **Redcaps:** Every fifth kill leaves a mushroom. Step on it to heal 6% | **Supper:** Heals a quarter of your health over a few turns. You are slowed while you eat (30) | **Thicket:** A hedge 5 tiles wide. Whoever pushes through is hurt and bleeds, you too (25) | **Second Helping:** Once per floor, Supper comes by itself when you fall below a quarter of your health, and doesn't slow you |
+| **Aldren** | **Candlelight:** In every fight, the first blow that would take over a third of your health takes only a third | **Flare:** A flash blinds everyone around you and shows whatever hides (25) | **Leave a Light:** Enemies that aren't fighting you walk to the candle. Sleepers and bosses don't (25) | **Dawn:** The whole floor is as bright as day. You see everything, and the undead in sight burn. Everything sees you too (once per floor) |
+| **Ozmund** | **New Idea:** Your first use of each ability and spell in a fight recharges 25% faster | **Never Mind:** Everyone in sight forgets the attack, call or spell they had begun. Bosses only once per fight (30) | **Footnote:** Your last ability or spell happens once more at half strength. It never repeats the gift of a god (30) | **The First Spell:** For a few turns, your abilities and spells are ready again as soon as you used them (once per floor) |
+| **Hroth** | **Showman:** 3% more damage for each enemy that is fighting you, up to 15% | **Duel:** Only you and one enemy fight. The others watch, and you can't hit them (25) | **Encore:** An enemy that just died gets up with half its health. Beat it again and your class abilities are ready. It gives no experience, loot or Favour (30) | **Standing Ovation:** Once per floor, when three or more fight you, nothing can stun, root, slow or push you for 5 turns, and the crowd throws you a potion |
+| **Ulla** | **Thick Skin:** A blow over a fifth of your health makes you take 10% less damage for the rest of the fight, up to 30% | **Walk It Off:** Ends poison, bleeding, burning, slows and roots, and gives back half of what the last blow took (25) | **Tell the Story:** Everyone close is afraid of you. It only works below half of your health, and bosses ignore it (25) | **One More Scar:** Once per floor, a blow that would kill you leaves you at 1 health. Not in boss fights |
+| **Tamsin** | **Kept Moments:** Your Echo has all of your health instead of half | **Give It Back:** The damage that you took in your last rewound turns hits one enemy instead (20) | **Lend Me Tomorrow:** Your next action takes no time. Five turns later you have to stand still for one (30) | **The Day That Was:** You are where you were 10 turns ago, with the health you had there. Everyone else stays as they are. Not in boss fights (once per floor) |
+
+**Relics.** At 60 Favour your god offers three, and you keep one. It is the only relic of the run. Below 60 it slips off into your bag, or onto the floor when the bag is full. Relics never drop, and they can't be destroyed or enchanted.
+
+| God | Relic | What it does |
 |---|---|---|
-| **+1** | Killing while at least two others fight you. Beating a Champion | Killing someone who never noticed you. Leaving a floor while a sleeper you saw still sleeps |
-| **+3** | Winning a fight against four or more | Leaving a floor where fewer than a third noticed you |
-| **-2** | Killing someone who never noticed you | Taking the stairs while an enemy is after you |
-| **-10** | Taking the stairs while an enemy is after you | Loud noises: bombs and Scrolls of Noise |
-| **10 Favour** | **Showman:** 3% more damage for each enemy fighting you, up to 15% | **Discretion:** +5 Stealth, and busy monsters don't notice when somebody dies near them |
-| **25 Favour** | **Duel:** for 5 turns only one enemy fights you. The others watch, and you can't hit them. Bosses never stand aside. Recharges in 20 turns | **Silence:** for 5 turns nothing in a 5x5 area can cast, call or make a noise, including you. Bosses still cast. Recharges in 20 turns |
+| Gorrum | **Second Pair of Hands** (gloves) | When you enchant armour, a second worn piece gets better too |
+| Gorrum | **Sooty Belt** (belt) | Temper, and the Defense it gives you, stays until the fight is over |
+| Gorrum | **Measuring Ring** (ring) | Fresh Off the Anvil lasts three floors longer |
+| Sister Hush | **Felt Slippers** (boots) | Your steps never wake a sleeper |
+| Sister Hush | **Soft Hands** (gloves) | An enemy you hit before it noticed you can't cast or call for 3 turns |
+| Sister Hush | **Blank Face** (ring) | Enemies that lose sight of you stop searching after 2 turns |
+| Veshka | **Green Thumb** (gloves) | Every enemy that dies poisoned or bleeding leaves a mushroom |
+| Veshka | **Kitchen Apron** (belt) | A healing potion heals you again 5 turns later, half as much |
+| Veshka | **Thorn Ring** (ring) | Every third melee hit or shot makes the enemy bleed |
+| Aldren | **Night Lamp** (amulet) | Candlelight works twice in every fight |
+| Aldren | **Long Watch** (cape) | Nothing within 5 tiles of you can hide |
+| Aldren | **Sleepless Ring** (ring) | Flare also burns the undead, and holds everyone else in place for a turn |
+| Ozmund | **Bookmark** (amulet) | On every floor, one of your abilities or spells recharges twice as fast |
+| Ozmund | **Inky Ring** (ring) | The first scroll you read on each floor isn't used up |
+| Ozmund | **Dog-Eared Cape** (cape) | When an enemy spell or shot misses you, your longest waiting time gets 2 turns shorter |
+| Hroth | **The Loud Shirt** (cape) | Everyone who sees you comes for you, and their first blow always misses |
+| Hroth | **Champion's Belt** (belt) | 3% more damage for each Champion you beat while you follow Hroth, up to 30% |
+| Hroth | **Spotlight** (amulet) | Only the enemy you hit last hurts you fully. All others deal 25% less |
+| Ulla | **Dented Medal** (amulet) | The first time you fall below half of your health in a fight, your longest waiting ability is ready again |
+| Ulla | **Old Bandages** (gloves) | Poison, bleeding and burning can't take you below a quarter of your health |
+| Ulla | **Marching Boots** (boots) | You are 15% faster while you are below half of your health |
+| Tamsin | **Old Locket** (amulet) | Give It Back hits every enemy in sight, at half strength |
+| Tamsin | **Mended Shawl** (cape) | When your Echo fades, what is left of its health heals you, up to 20% |
+| Tamsin | **Ring of Second Thoughts** (ring) | The first ability or spell after a rewind is ready again at once |
+
+**When they are angry**
+
+| God | Scolding | Wrath |
+|---|---|---|
+| **Gorrum** | 15% less damage for 20 turns | He takes a piece you wear until the next new floor |
+| **Sister Hush** | Your steps ring like bells for 20 turns | The whole floor wakes up |
+| **Veshka** | Slowed and no healing for 8 turns | You are rooted for 3 turns, and every enemy in sight is healed |
+| **Aldren** | You see 3 tiles less far for 20 turns | The next floor is dark |
+| **Ozmund** | Two of your buttons trade places for 20 turns | You forget one ability until the next new floor |
+| **Hroth** | Everyone within 15 tiles hears the crowd boo | A Champion comes looking for you |
+| **Ulla** | All healing is halved for 20 turns | You lose half of the health you have |
+| **Tamsin** | One Time Sand is stuck until the next new floor | The toughest enemy you killed is back |
 
 - **After you** means awake, in sight, aware of you and not afraid.
 - **A fight is over** after 3 turns without an enemy after you, or when you take the stairs with nobody after you.
-- **Leaving a floor** counts the first time you take its stairs down.
+- **Going down** counts the first time you take the stairs down from a floor.
 - **A Scroll of Noise** you hadn't identified yet is forgiven. So is a bomb that lands in Silence.
 - Arrows, nets and chains still work in Silence, because they make no sound.
+- **Champion's Belt** counts the Champions you beat while you follow Hroth.
+- **Finished** doesn't work on uniques or on the best material. An Awakened or Legendary piece keeps its trait.
+
+### The Polytheistic Temple
+
+- **The portal** stands on one random floor from Dungeon 10 to 14, always in a spot you can reach, and never closes. Stand on it and press Enter, which takes a turn. You come back out on the same spot.
+- It shows on the minimap and in the travel list, and auto-explore stops when you first see it. Travel takes you to the portal, not through it.
+- **Enemies don't follow you.** Going in with an enemy after you still counts as fleeing for Hroth and Sister Hush.
+- **Nobody fights inside.** There is no loot, no gold, and no Sands for arriving. Your god gives no Favour there, but still minds what they dislike.
+- **Your first god** gives you 25 Favour here instead of 10. If you change gods, you start as at any altar.
+- **Wrath waits outside.** It falls when you step back through the portal.
 
 ### The Crypts
 

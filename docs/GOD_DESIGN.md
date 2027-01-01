@@ -1,6 +1,6 @@
 # God design
 
-The seventh draft, written on 2027-01-01. Hroth and Hush are partly built. The research behind it is in [GOD_RESEARCH.md](GOD_RESEARCH.md).
+The seventh draft, written on 2027-01-01. Eight of the nine gods are built. The research behind it is in [GOD_RESEARCH.md](GOD_RESEARCH.md).
 
 **Decided by Kemal**
 
@@ -13,12 +13,30 @@ The seventh draft, written on 2027-01-01. Hroth and Hush are partly built. The r
 - Every god has their own **equipment that only the devout can wear**.
 - No god punishes you for changing to better gear. This is a game about finding it.
 - DCSS is the inspiration, but not something to copy.
-- Kemal wants to see the whole draft before the other gods are built.
 - All nine gods share a hall, the **Polytheistic Sanctuary**. See [SANCTUARY_DESIGN.md](SANCTUARY_DESIGN.md).
+- **The hate costs 25 Favour**, and Favour can go below 0. Too much of it brings the wrath.
+- **No god cares about things you leave behind.** You can go back for everything, so that was only busywork.
+- **Pim waits** until later. His part of this draft stays here as an idea.
 
-Everything else is a *proposal*, and all numbers are first guesses.
+> **Built:** eight gods with altars, likes and dislikes, passives, both actives, relics, last gifts, scolding and wrath, and the [temple](SANCTUARY_DESIGN.md). The [game guide](GAME_GUIDE.md) has the exact rules. **Not built:** Pim, the offers of rivals and the destroyed idols.
 
-> **Built so far:** Hroth and Hush, with their altars, Favour, likes and dislikes, passives and first actives. Second actives, relics, last gifts, scolding, wrath, rivals and the other seven gods are not built yet.
+### What changed when it was built
+
+Where this list and the draft below disagree, this list is right.
+
+| Draft | In the game |
+|---|---|
+| The hate costs 10 | It costs 25. At -25 or less the wrath falls, and Favour goes back to 0. The lowest is -50 |
+| Gorrum dislikes good gear left on a floor | He dislikes going down with a known, unused enchanting scroll |
+| Ozmund hates a tome left on a floor | He hates the same ability or spell four times in one fight. Bosses don't count, and the game warns first |
+| Hush likes leaving a sleeper | She likes going down without disturbing a sleeper you saw |
+| Tamsin hates leaving your Echo | She hates having less health after a rewind than without it. She compares once, as many turns later as you went back |
+| Altars of all gods on Dungeon 4 to 14 | Four or five gods on Dungeon 4 to 9. All of them in the temple |
+| Paladins: an open question | They start at 20 Favour |
+| Champion's Belt counts the whole run | It counts Champions beaten while you follow Hroth |
+| Finished raises the material and gives a name | It also makes a plain or Magic piece Legendary |
+| Dawn burns the undead | Only those in sight |
+| The Loud Shirt calls everyone who sees you | Sleepers stay asleep |
 
 ## 1. How it works
 
@@ -364,12 +382,8 @@ The other seven gods are still guesses, because this program doesn't sneak, rewi
 4. For all nine together: **last gifts, relics, scolding and wrath.**
 5. The [Sanctuary](SANCTUARY_DESIGN.md) with the first portal, then rivals and idols.
 
-## 8. Questions for Kemal
+## 8. Answered questions
 
-1. **One relic per run**, picked from three? *Suggestion:* yes. The other way is to collect all three over time.
-2. **Losing the relic** below 60 Favour: it slips off, as drafted? Or does it stay on without its power?
-3. **Rewinding a mistake:** if you rewind something your god hates, is it forgotten, as drafted? Or does the god remember?
-4. **Paladins:** should they still get something extra from their god, as you decided earlier? *Suggestion:* they start at 20 Favour instead of 10, and nothing else.
-5. **Which gods or relics** still feel flat?
+One relic per run, it slips off below 60 Favour, a rewind undoes a mistake except with Tamsin, and Paladins start at 20.
 
 **Put aside:** Bram, the Lost Traveller, who was replaced by Ulla. The minigames of the second draft and the Quarrel, a scene in which your answer changes an ability. All of them are in the history of this file.

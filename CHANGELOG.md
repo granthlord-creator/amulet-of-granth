@@ -31,14 +31,25 @@
 
 ### Gods
 
-- **The first two gods are here:** Hroth, the Loud, and Sister Hush, Goddess of Closed Doors.
-- **You join a god at its altar.** Each altar stands on a random floor from Dungeon 4 on, somewhere on that floor. Stand on it and press Enter to read what the god likes, hates and gives.
-- **Favour** goes up when you do what your god likes and down when you don't. The game asks once before you do what your god hates.
-- **Hroth** wants a crowd. You deal 3% more damage for each enemy fighting you, up to 15%. At 25 Favour you get **Duel**: for 5 turns only one enemy fights you, and you can't hit the others.
-- **Sister Hush** wants quiet. You get 5 Stealth, and busy monsters don't notice deaths near them. At 25 Favour you get **Silence**: for 5 turns nobody in a 5x5 area can cast, call or make a noise, including you.
+- **Eight gods are here:** Gorrum, Sister Hush, Veshka, Aldren, Ozmund, Hroth, Ulla and Tamsin. Each has two likes, one love, one dislike and one hate.
+- **You join a god at its altar.** Four or five of them have one somewhere on Dungeon 4 to 9. The others wait in the temple. Stand on an altar and press Enter to read everything before you join.
+- **Favour brings five gifts:** a passive at 10, powers at 25 and 45, a relic at 60 and a last gift at 80.
+- **Relics:** at 60 Favour your god offers three, and you keep one for the whole run. It slips off if you fall below 60.
+- **What a god hates now costs 25 Favour,** and you are scolded at once. At -25 Favour the god's **wrath** falls on you, and you start again at 0. The game asks once before you do it.
+- **Every god has effects of its own:** each power, scolding, wrath and last gift, and the moment you please them.
 - The character window shows your god and your Favour.
 - The character window now explains why a Monk's fists hit harder in metal gloves.
-- Runs saved before this update can't be continued.
+
+### The Polytheistic Temple
+
+- **A permanent portal** stands on one floor from Dungeon 10 to 14 in every run. Step on it and press Enter.
+- **All eight gods have a statue and an altar inside.** Nobody fights there.
+- **Your first god trusts you sooner here:** you start with 25 Favour instead of 10.
+- Your own god greets you, and rivals argue when you walk between them.
+
+### Title screen
+
+- **The big hourglass loops without a jump.** The sand now slides when the glass turns over, and it runs evenly instead of in steps.
 
 ### Practice
 

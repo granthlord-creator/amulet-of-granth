@@ -16,10 +16,9 @@ Features we agreed the game should get, but have not started.
   - *Granth's Other Glove* (gloves): does nothing. With a second one, everything.
 - **The Nemesis.** The monster that killed you comes back promoted in a later run: it keeps your weapon, gains a power and remembers you, such as "Grik, Slayer of Kemal". Each kill promotes it again. Beat it to take your weapon back. Needs the dead hero's weapon.
 - **Named enemies with better gear.** Rare special enemies with their own names. They can appear in a run and hold an item of a higher material than the floor normally gives.
-- **Portals.** They can bring in enemies from far deeper, who drop better gear than the floor normally gives.
+- **Portals.** They can bring in enemies from far deeper, who drop better gear than the floor normally gives. The portal to the temple is built, and new ones can use the same piece.
 - **Third Echo reward at level 37.** Waits until the levels from 25 on are built.
 - **Two powers called Blood Rain.** The Blood Warlock has one as an Echo reward at level 8, and another is planned as an ability at level 28. One of them needs a new name.
 - **Destroyed idols.** A new object that foreshadows the nine gods. Part of the player feedback, before the Sands rework. Its looks, places and effects are not designed yet.
-- **Gods.** Hroth and Sister Hush are in the game with their altars, passives and first actives. Still missing: their second actives, relics, last gifts, scolding and wrath, and the other seven gods. Paladins will get boosted effects from their god. The design of all nine is in [GOD_DESIGN.md](GOD_DESIGN.md). The research behind it is in [GOD_RESEARCH.md](GOD_RESEARCH.md).
-- **The Polytheistic Sanctuary.** A permanent portal on one of Dungeon 10 to 14 leads to a hall with every god. Drafted in [SANCTUARY_DESIGN.md](SANCTUARY_DESIGN.md).
+- **Gods.** Eight gods are in the game with everything but the offers of rivals. Still missing: **Pim, the Bored**, whom Kemal wants to think about later. See [GOD_DESIGN.md](GOD_DESIGN.md) and [GOD_RESEARCH.md](GOD_RESEARCH.md).
 - **Mixed schools.** Kemal's idea: schools such as Holy, Demonic, Melee, Ranged and Subtlety that can be mixed. The Paladin's old Smite is saved for this, perhaps as Holy + Melee. (Shadowstep is no longer saved for this: it is the Rogue's level 15 choice.) The rest is not designed yet.
