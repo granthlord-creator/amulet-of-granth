@@ -64,6 +64,22 @@ class HourglassPainter:
             self._cache[key] = pygame.transform.scale_by(art, scale)
         return self._cache[key]
 
+    @classmethod
+    def layers(cls, width: int, height: int) -> tuple[pygame.Surface, pygame.Surface]:
+        """A large glass without sand: what lies behind the sand, and what lies before it."""
+        plate, rows, middle = 4, height - 8, width // 2
+        widest = middle - 3
+        back = pygame.Surface((width, height), pygame.SRCALPHA)
+        front = back.copy()
+        for row in range(rows):
+            half, y = cls.half_width(row, rows, widest), plate + row
+            back.fill((*GLASS_LIFT, 210), (middle - half + 1, y, half * 2 - 1, 1))
+            front.set_at((middle - half, y), GLASS_LINE)
+            front.set_at((middle + half, y), GLASS_LINE)
+        cls._shine(front, middle, plate, rows, widest)
+        cls._plates(front, width, height, plate)
+        return back, front
+
     @staticmethod
     def half_width(row: int, rows: int, widest: int) -> int:
         """How far the glass reaches from the middle on one row."""
@@ -119,10 +135,13 @@ class HourglassPainter:
         if top and half > 2:
             art.fill(dark, (middle - 1, y, 3, 1))
 
-    def _shine(self, art: pygame.Surface, middle: int, plate: int, rows: int, widest: int) -> None:
+    @classmethod
+    def _shine(
+        cls, art: pygame.Surface, middle: int, plate: int, rows: int, widest: int
+    ) -> None:
         for start in (1, rows // 2 + rows // 4):
             for row in range(start, start + max(1, rows // 8)):
-                x = middle - self.half_width(row, rows, widest) + (2 if rows > TALL else 1)
+                x = middle - cls.half_width(row, rows, widest) + (2 if rows > TALL else 1)
                 art.set_at((x, plate + row), GLASS_SHINE)
 
     @staticmethod

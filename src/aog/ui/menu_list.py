@@ -25,7 +25,7 @@ from aog.ui.theme.constants import BRASS_LIGHT, MUTED
 ROW_HEIGHT = 42
 MARKER_SIZE = (11, 14)
 MARKER_GAP = 14
-SAND_CYCLE = 3.0
+SAND_CYCLE = 6.0
 
 
 class MenuList:
@@ -83,7 +83,8 @@ class MenuList:
             color = BRASS_LIGHT if chosen else MUTED
             text.draw(screen, option, (center_x, row.y + 9), color, 34, center=True)
             if chosen:
-                fill = 1 - clock % SAND_CYCLE / SAND_CYCLE
+                # The sand runs down and then back up, so the loop has no jump.
+                fill = abs(1 - clock % SAND_CYCLE / SAND_CYCLE * 2)
                 glass = self._theme.hourglass.glass(*MARKER_SIZE, fill, int(clock * 12))
                 left = center_x - width // 2 - MARKER_GAP - glass.get_width()
                 screen.blit(glass, (left, row.y + 4))

@@ -18,5 +18,5 @@ from __future__ import annotations
 GLASS_DOTS = (41, 60)
 GLASS_SCALE = 4
 SAND_CYCLE = 8.0
-STREAM_RATE = 12
+STREAM_RATE = 30
 SEED_RANGE = 1_000_000
