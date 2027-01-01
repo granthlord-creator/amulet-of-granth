@@ -104,5 +104,5 @@ def test_a_new_rewind_replaces_the_old_echo_cleanly(kit, class_key):
     for _ in range(12):
         kit.step(tl, "wait")
     assert not tl.world.echo.active
-    assert not any(zone.effect_key == "light_bridge" for zone in tl.world.zones)
+    assert not any(zone.effect_key == "pilgrimage" for zone in tl.world.zones)
     assert not any("doomed" in m.status.buffs for m in tl.world.monsters())

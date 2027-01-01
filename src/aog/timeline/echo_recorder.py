@@ -45,6 +45,8 @@ class EchoRecorder:
             slain=cls._slain(before, after),
             health=after.hero.health.hp,
             pain=max(0, before.hero.health.hp - after.hero.health.hp),
+            end=after.hero.position.point,
+            seen=cls._seen(before, after),
         )
 
     @staticmethod
@@ -59,6 +61,14 @@ class EchoRecorder:
             return ()
         left = {monster.eid for monster in after.monsters()}
         return tuple(m.eid for m in before.monsters() if m.eid not in left)
+
+    @staticmethod
+    def _seen(before: World, after: World) -> tuple[int, ...]:
+        """The enemies that were in sight before or after this turn."""
+        if before.floor != after.floor:
+            return ()
+        found = {m.eid for world in (before, after) for m in world.monsters() if world.spotted(m)}
+        return tuple(sorted(found))
 
     @staticmethod
     def playable(turns: tuple[EchoTurn, ...]) -> tuple[EchoTurn, ...]:

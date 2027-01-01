@@ -22,7 +22,7 @@ from aog.core.constants import TICK
 from aog.core.types import Color, Point
 from aog.ecs.echo_state import ECHO_EID
 from aog.ecs.entity import Entity
-from aog.ecs.projectile import Projectile
+from aog.ecs.projectile import SEEKS, Projectile
 from aog.ecs.world import World
 from aog.events.projectile_impacted_event import ProjectileImpactedEvent
 from aog.events.projectile_launched_event import ProjectileLaunchedEvent
@@ -150,6 +150,9 @@ class ProjectileSystem:
             foes = world.monsters()
         else:
             foes = world.party()
+        wanted = projectile.data.get(SEEKS)
+        if wanted is not None:
+            foes = [foe for foe in foes if foe.eid == wanted]
         for foe in foes:
             if foe.position.point == (x, y) and foe.eid not in projectile.hit_eids:
                 return foe

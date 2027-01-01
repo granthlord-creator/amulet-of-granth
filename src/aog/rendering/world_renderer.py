@@ -35,7 +35,6 @@ from aog.rendering.entity_renderer import EntityRenderer
 from aog.rendering.floor_item_renderer import FloorItemRenderer
 from aog.rendering.fog_cloud_renderer import FogCloudRenderer
 from aog.rendering.fog_of_war_renderer import FogOfWarRenderer
-from aog.rendering.light_bridge_renderer import LightBridgeRenderer
 from aog.rendering.lighting import (
     FixtureRenderer,
     LightCollector,
@@ -155,7 +154,6 @@ class WorldRenderer:
             self._draw_light(screen, scene, offset, clock)
         self._zone_art.draw(screen, world, stage, visuals, offset, clock, OVER)
         self._auras.draw(screen, world, stage, visuals, offset, clock, OVER)
-        LightBridgeRenderer.draw(screen, world, visuals, offset, clock)
         self._marks.draw(screen, world, offset, clock)
         self._court.draw_barrier(screen, world, visuals, offset, clock)
         self._champions.draw(screen, world, visuals, offset, clock)

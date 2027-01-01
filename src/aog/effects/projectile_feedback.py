@@ -36,7 +36,7 @@ from aog.rendering.camera import Camera
 from aog.rendering.constants import TILE
 from aog.rendering.hero_pose import HeroPose
 from aog.rendering.projectile_art import projectile_art
-from aog.systems.crafts.constants import HOLY_ZONE, KUNAI_PAYLOAD, PLAIN_ZONES, WIDE_ART
+from aog.systems.crafts.constants import HOLY_GROUNDS, KUNAI_PAYLOAD, PLAIN_ZONES, WIDE_ART
 from aog.systems.spells.constants import ZONE_EFFECT
 
 ZONE_PARTICLES = 4
@@ -49,7 +49,7 @@ WOUNDING_ART = frozenset({"goblin_arrow", "bone_arrow", "orc_chain"})
 NEXT_FRAME = 0.001
 # A Holy Ground with more tiles than this was laid with Wide Blessing.
 SMALL_GROUND = 9
-DRAWN_ZONES = frozenset({HOLY_ZONE, ZONE_EFFECT}) | PLAIN_ZONES
+DRAWN_ZONES = frozenset({ZONE_EFFECT}) | HOLY_GROUNDS | PLAIN_ZONES
 
 
 class ProjectileFeedback:
@@ -148,7 +148,7 @@ class ProjectileFeedback:
         c.impact.at_least_shake(BLAST_SHAKE)
 
     def on_zone(self, event: ZoneCreatedEvent) -> None:
-        if event.effect_key == HOLY_ZONE and len(event.tiles) > SMALL_GROUND:
+        if event.effect_key in HOLY_GROUNDS and len(event.tiles) > SMALL_GROUND:
             self._c.stage.play(WIDE_ART, target=Anchor(*Camera.tile_center(*self._middle(event))))
         if event.effect_key in DRAWN_ZONES:
             return

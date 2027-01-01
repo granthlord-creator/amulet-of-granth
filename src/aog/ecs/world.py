@@ -119,7 +119,8 @@ class World:
 
     def party(self) -> list[Entity]:
         """Everyone alive that monsters fight: the hero and an active Echo."""
-        echo = [self.echo.body] if self.echo is not None else []
+        shown = self.echo is not None and not self.echo.untouchable
+        echo = [self.echo.body] if self.echo is not None and shown else []
         return [e for e in (self.hero, *echo) if e.alive]
 
     def actor(self, eid: int) -> Entity | None:

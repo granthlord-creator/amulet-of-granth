@@ -23,7 +23,7 @@ from aog.core.constants import TICK
 from aog.core.item_key import ItemKey
 from aog.core.types import Point
 from aog.ecs.entity import Entity
-from aog.ecs.projectile import Projectile
+from aog.ecs.projectile import SEEKS, Projectile
 from aog.ecs.world import World
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.combat_system import CombatSystem
@@ -44,7 +44,7 @@ from aog.systems.ranged.distance_rules import DistanceRules
 from aog.systems.ranged.ranged_aim import DEFAULT_REACH, RangedAim
 from aog.systems.ranged.ranged_hit_resolver import RangedHitResolver
 from aog.systems.ranged.ranged_loadout import AMMO_SLOT, RangedLoadout
-from aog.systems.ranged.seeking_flight import SEEKING_SPEED, SeekingFlight
+from aog.systems.ranged.seeking_flight import SeekingFlight
 from aog.systems.ranged.skirmish_rules import SkirmishRules
 from aog.systems.ranged.trick_shot import TrickHandler, TrickShot
 from aog.systems.stats_system import StatsSystem
@@ -123,14 +123,10 @@ class RangedSystem:
         tile: Point,
         events: list[BaseEvent],
         trick: TrickShot | None = None,
-        follows: bool = False,
     ) -> int | None:
         """Shoot at tile and return the time cost, or None when the shot is not possible."""
         loadout = self.loadout(player)
         path, reason = self._check(world, player, loadout, tile)
-        if follows and reason is not None and loadout.problem is None:
-            path = SeekingFlight.path(world, player.position.point, tile)
-            reason = None if path else reason
         launcher, ammo, ammo_key = loadout.launcher, loadout.ammo, loadout.ammo_key
         if reason is not None or launcher is None or ammo is None or ammo_key is None:
             return None
@@ -150,7 +146,7 @@ class RangedSystem:
                 player,
                 payload,
                 path,
-                SEEKING_SPEED if follows else launcher.velocity or ammo.velocity or 6,
+                launcher.velocity or ammo.velocity or 6,
                 events,
                 power=power,
                 pierce=through or second > 0,
@@ -170,6 +166,30 @@ class RangedSystem:
         StepHabits.shot(player, mods)
         Magazine.shoot(world, player, mods, cost)
         return cost
+
+    def loose(
+        self, world: World, shooter: Entity, foe: Entity, events: list[BaseEvent], share: int = 100
+    ) -> bool:
+        """Send one free missile that finds this enemy wherever it is; False when it can't."""
+        loadout = self.loadout(shooter)
+        path = SeekingFlight.path(world, shooter.position.point, foe.position.point)
+        if not loadout.ready or loadout.ammo is None or not path:
+            return False
+        payload, data = self._missile(shooter, loadout, None)
+        data |= {"share": share, SEEKS: foe.eid}
+        self._projectiles.launch(
+            world,
+            shooter,
+            payload,
+            path,
+            SeekingFlight.speed(path),
+            events,
+            power=self.shot_power(shooter, loadout),
+            color=loadout.ammo.color,
+            style=loadout.ammo.style,
+            data=data,
+        )
+        return True
 
     def rain(
         self, world: World, player: Entity, tile: Point, events: list[BaseEvent], trick: TrickShot

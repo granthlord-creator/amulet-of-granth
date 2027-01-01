@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable
+from itertools import pairwise
 
 from aog.core.event_bus import EventBus
 from aog.core.types import Point
@@ -175,14 +176,14 @@ class EchoFeedback:
         self._mix(x, y, look, 12, 170)
 
     def _bless(self, x: float, y: float, look: EchoPalette, event: EchoDeedEvent) -> None:
-        """Light rises from the floor where the beam begins or ends."""
+        """Light rises around the Echo as it kneels."""
         self._mix(x, y, look, 18, 80)
         self._c.effects.rising(x, y, SAND_LIGHT, 16)
 
     def _streak(self, x: float, y: float, look: EchoPalette, event: EchoDeedEvent) -> None:
         """Leaves and sand hang in the air on the way the arrow took."""
-        if event.origin is not None:
-            self._line(event.origin, (x, y), look)
+        for start, end in pairwise(event.way):
+            self._line(start, Camera.tile_center(*end), look)
         self._mix(x, y, look, 12, 170)
 
     def _line(self, origin: Point, end: tuple[float, float], look: EchoPalette) -> None:

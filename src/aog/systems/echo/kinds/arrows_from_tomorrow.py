@@ -1,85 +1,68 @@
 """
 Classes or Structs:
-    ArrowsFromTomorrow: The Ranger's Echo, whose arrows find their target wherever it went.
+    ArrowsFromTomorrow: The Ranger's Echo, which shoots several enemies at once and fades.
 
 Purpose:
-    This module makes a Ranger's rewind worth more than the shots it repeats.
-    The Echo already knows who will be hit, so its arrows follow and strike at full strength.
-    They always count as long shots, and the last one is a sure crit.
+    This module makes a Ranger's rewind useful even when they never fired a shot.
+    The Echo sends one homing arrow at each of several enemies, whatever was erased.
+    It remembers where enemies were, so its arrows also find those around a corner.
 
 Description:
-    ArrowsFromTomorrow is a class Echo Strategy that aims each recorded shot again.
-    A buff on the Echo's body tells RangedSystem to follow and RangedHitResolver to hit harder.
-    A shot whose target is dead goes to the nearest enemy in sight instead.
+    ArrowsFromTomorrow is a class Echo Strategy, and left counts its volleys.
+    TomorrowTargets chooses the enemies, and RangedSystem looses an arrow at each.
+    A buff on the Echo's body tells RangedHitResolver that these arrows never go wide.
 """
 
 from __future__ import annotations
-
-from dataclasses import replace
 
 from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
 from aog.ecs.echo_scope import EchoScope
 from aog.ecs.echo_state import EchoState
-from aog.ecs.echo_turn import NOBODY, EchoMove, EchoTurn
-from aog.ecs.entity import Entity
 from aog.ecs.world import World
-from aog.systems.abilities.base_shot_ability import BaseShotAbility
-from aog.systems.echo.constants import FULL_POWER, STEADY, SURE, TOMORROW
-from aog.systems.echo.echo_rules import ECHO_POWER_PCT
+from aog.systems.echo.constants import (
+    FULL_POWER,
+    FULL_QUIVER,
+    ONE_MARK_SHARE,
+    QUIVER,
+    TOMORROW,
+)
 from aog.systems.echo.kinds.base_class_echo import BaseClassEcho
+from aog.systems.echo.kinds.echo_bow import EchoBow
+from aog.systems.echo.kinds.tomorrow_targets import TomorrowTargets
 
 
 class ArrowsFromTomorrow(BaseClassEcho):
     key = "ranger"
 
+    def _arrows(self, world: World) -> int:
+        return FULL_QUIVER if self.mods(world).has(mk.FULL_QUIVER) else QUIVER
+
     def promise(self, world: World, turns: int) -> str:
-        return f"Your Echo will shoot again for {self.plural(turns)}"
+        return f"Your Echo will fire {self._arrows(world)} homing arrows"
+
+    def greeting(self, world: World, echo: EchoState) -> str:
+        return "Your Echo draws its bow, and the arrows already know their way."
+
+    def release(self, world: World, echo: EchoState) -> None:
+        echo.left = 2 if self.mods(world).has(mk.SECOND_VOLLEY) else 1
+        echo.body.echo_pct = FULL_POWER
+        echo.body.status.buffs[TOMORROW] = 1
+        EchoBow.string(echo.body, world.content)
+
+    def finished(self, echo: EchoState) -> bool:
+        return echo.left <= 0
 
     def turn(self, world: World, echo: EchoState, events: list[BaseEvent]) -> int:
-        number = echo.next_turn
-        turn = echo.turns[number]
-        if not self._shoots(turn):
-            echo.body.echo_pct = ECHO_POWER_PCT
-            return self.relive(world, echo, events)
-        echo.next_turn += 1
-        echo.body.echo_pct = FULL_POWER
-        last = not any(self._shoots(later) for later in echo.turns[number + 1 :])
-        for _ in range(2 if self.mods(world).has(mk.SECOND_VOLLEY) else 1):
-            aimed = self._aim(world, echo, turn)
-            buffs = {TOMORROW: SURE if last else STEADY}
-            self.kit.replayer.replay(world, echo, aimed, events, buffs)
-        return turn.cost
-
-    def _shoots(self, turn: EchoTurn) -> bool:
-        if turn.move is EchoMove.SHOT:
-            return True
-        ability = self.kit.abilities.get(turn.key) if turn.move is EchoMove.ABILITY else None
-        return isinstance(ability, BaseShotAbility)
-
-    def _aim(self, world: World, echo: EchoState, turn: EchoTurn) -> EchoTurn:
-        """The same shot, but at the tile where its target stands now."""
-        if turn.target == NOBODY and turn.move is EchoMove.ABILITY:
-            return turn
-        target = next((m for m in world.monsters() if m.eid == turn.target), None)
-        target = target or self._next(world, echo)
-        if target is None:
-            return turn
-        aimed = replace(turn, tile=target.position.point)
-        if turn.move is EchoMove.ABILITY and not self._reaches(world, echo, aimed):
-            return replace(aimed, move=EchoMove.SHOT)
-        return aimed
-
-    def _next(self, world: World, echo: EchoState) -> Entity | None:
-        with EchoScope(world, echo):
-            return self.kit.steps.nearest(world)
-
-    def _reaches(self, world: World, echo: EchoState, turn: EchoTurn) -> bool:
-        """Whether the ability itself can still aim there; if not, a plain shot follows."""
-        body = self.kit.replayer.body(turn)
+        foes = TomorrowTargets.seen(world, echo)
+        one_mark = self.mods(world).has(mk.ONE_MARK)
+        arrows = self._arrows(world)
+        targets = TomorrowTargets.toughest(foes)[:1] * arrows if one_mark else foes[:arrows]
+        loosed = 0
         with EchoScope(world, echo) as state:
-            old, world.stand_in = state.body, body
-            self.kit.fov.update(world)
-            valid = self.kit.abilities.preview(world, body, turn.key, turn.tile).valid
-            world.stand_in = old
-        return valid
+            for number, foe in enumerate(targets):
+                share = ONE_MARK_SHARE if one_mark and number else 100
+                loosed += self.kit.ranged.loose(world, state.body, foe, events, share)
+        if not loosed:
+            world.log("Your Echo finds nobody to shoot.")
+        return self.stand(echo)

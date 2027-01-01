@@ -632,7 +632,6 @@
  "grumhold_boulder": {"same_as": "boulder"},
  "duel": {"same_as": "shrug_off"},
  "silence": {"same_as": "prime"},
- "crossing": {"same_as": "lay_on_hands"},
  "queen_rose": {"hit": 0, 
   "tracks": [
    {"name": "flight_over", "frames": 4, "size": [20, 11], "offset": [-14, -5], "anchor": "flight", "layer": "over", "loop": true},

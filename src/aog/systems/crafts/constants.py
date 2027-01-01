@@ -117,7 +117,7 @@ BLOOD_PRICE_CAP_PCT = 50
 HARVEST_POWERS = (5, 7, 9)
 
 HOLY_ZONE = "holy_ground"
-HOLY_GROUNDS = frozenset({HOLY_ZONE, "light_bridge"})
+HOLY_GROUNDS = frozenset({HOLY_ZONE, "pilgrimage"})
 HOLY_COLOR = (255, 226, 130)
 HOLY_TURNS = 8
 HOLY_BURN_PCT = 7

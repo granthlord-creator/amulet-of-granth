@@ -19,7 +19,7 @@ from aog.systems.echo.kinds.already_dead import AlreadyDead
 from aog.systems.echo.kinds.arrows_from_tomorrow import ArrowsFromTomorrow
 from aog.systems.echo.kinds.base_class_echo import BaseClassEcho
 from aog.systems.echo.kinds.blood_burst import BloodBurst
-from aog.systems.echo.kinds.bridge_of_light import BridgeOfLight
+from aog.systems.echo.kinds.pilgrimage import Pilgrimage
 from aog.systems.echo.kinds.echo_toolkit import EchoToolkit
 from aog.systems.echo.kinds.erased_wounds import ErasedWounds
 from aog.systems.echo.kinds.fall_guy import FallGuy
@@ -31,7 +31,7 @@ CLASS_ECHOES: tuple[type[BaseClassEcho], ...] = (
     AlreadyDead,
     FallGuy,
     ErasedWounds,
-    BridgeOfLight,
+    Pilgrimage,
     ThousandFists,
     ArrowsFromTomorrow,
     LivingFlask,

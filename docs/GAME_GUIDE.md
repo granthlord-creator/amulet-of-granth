@@ -828,7 +828,6 @@ Humans recharge 20% faster, Kunai included.
 | Aegis | Paladin | 25 | A shield absorbs damage worth 30% of your health for 8 turns. When it ends, all the pain you took strikes the enemies next to you |
 | Judgement | Paladin, level 5 | 10 | Drag an enemy up to 6 tiles away to you for 50% damage. Trolls, Ogres and bosses move only 2 tiles |
 | Lay on Hands | Paladin, level 5 | once per floor | Heal 20% of your maximum health, or 40% on Holy Ground |
-| Crossing | Paladin, level 18 | once per Echo | Dash along the beam to your Echo and hit everyone on the way for 100% damage |
 | Chains of Light | Paladin, level 15 | 15 | Enemies on Holy Ground can't leave it for 3 turns, 1 for bosses |
 | Shield of Faith | Paladin, level 15 | 20 | For 4 turns, arrows and spells can't enter your Holy Ground |
 | Throw | Monk | 6 | Choose an enemy next to you, then where it lands, up to 3 tiles away. If it lands on another enemy, both are hurt and lose a turn |
@@ -1761,9 +1760,9 @@ After you rewind, your next action releases an Echo: a copy of you made of golde
 | Warrior | The toughest enemy you killed in the erased turns is doomed. The Echo kills it on the same turn as before, wherever it is. If the Echo dies first, the enemy lives |
 | Rogue | Click a tile up to 12 tiles away. The Echo runs there, everyone who saw you follows it, and it fights for 5 turns. You are hidden for 3 turns or until you attack, and your first stab is a backstab |
 | Berserker | For 5 turns, Fury still counts the health you had at the end of the erased turns |
-| Paladin | A beam of Holy Ground joins you and the Echo. It burns at double strength and moves when you do |
+| Paladin | The Echo walks to where you pressed R, one step a turn, and Holy Ground walks with it. There it kneels. It lasts 5 turns, and enemies ignore it and can't hurt it. It works beside your own Holy Ground, and your Holy Ground talents count for it |
 | Monk | One copy for each rewound turn. Each hits a different enemy for one full punch and kicks it to the same spot. There they hurt each other and lose a turn. A lone enemy takes all the hits instead |
-| Ranger | The Echo's shots follow their target at full strength and with the full distance bonus. They never miss, and the last one always crits |
+| Ranger | The Echo fires four homing arrows at four different enemies and fades. Each is a full shot with your own bow and the full distance bonus. They never miss, and they find enemies you saw in the erased turns around corners. A lone enemy gets one arrow |
 | Alchemist | A living flask, mixed from your erased turns. It walks to the enemies and bursts over 5x5 tiles like a bomb, without hurting you |
 | Blood Warlock | The Echo bursts at its end. It hurts everyone within 2 tiles and heals you for half of that |
 | Elementalist | At its end, the Echo casts the fusion spell of your first two elements at half strength. Shields and speed go to you |
@@ -1784,11 +1783,11 @@ Your own bomb also sets the flask off, and a potion in that bomb joins the mix.
 What all Echoes share:
 
 - **Length:** one turn for each turn you rewound, unless your class says otherwise. Rewinds in a row add up to one Echo. A new rewind replaces the old Echo.
-- **Repeated turns:** the Echoes of the Warrior, Berserker, Paladin, Ranger, Blood Warlock and Elementalist take the same steps and strike the same tiles. If the enemy has moved away, they miss.
+- **Repeated turns:** the Echoes of the Warrior, Berserker, Blood Warlock and Elementalist take the same steps and strike the same tiles. If the enemy has moved away, they miss.
 - **What it repeats:** moves, attacks, abilities, spells and shots. Items, looting and waiting become a pause. Nothing it uses is taken from you, and its arrows can't be picked up.
 - **Damage:** half of the final hit, after Defense and crits, but at least 1, unless your class says otherwise. Burning and other damage over time from spells and arrows is halved too.
 - **Body:** half your maximum health, defense, dodge, block and stealth. Its speed is the same as yours.
-- **Enemies:** they can notice it and attack it. They go for whichever of you is nearer, or pick at random when you are equally near. It doesn't block tiles.
+- **Enemies:** they can notice it and attack it, except for the Paladin's. They go for whichever of you is nearer, or pick at random when you are equally near. It doesn't block tiles.
 - **Kills** by your Echo give you the XP and loot.
 - It can't follow you up or down stairs. Foresee includes it.
 

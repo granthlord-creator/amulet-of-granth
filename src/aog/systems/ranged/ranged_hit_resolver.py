@@ -25,7 +25,7 @@ from aog.ecs.world import World
 from aog.events.attack_missed_event import AttackMissedEvent
 from aog.systems.combat_system import CombatSystem
 from aog.systems.death_system import DeathSystem
-from aog.systems.echo.constants import MARKED_LATER, SURE, TOMORROW
+from aog.systems.echo.constants import TOMORROW
 from aog.systems.echo.echo_rules import EchoRules
 from aog.systems.habits.shot_habits import ShotHabits
 from aog.systems.ranged.ammo_effects import AmmoEffects
@@ -59,7 +59,6 @@ class RangedHitResolver:
         events: list[BaseEvent],
         share: int = 100,
         measured: Point | None = None,
-        split: bool = False,
     ) -> int:
         """Hurt the target and return the damage; the distance may be measured to another tile."""
         player = world.actor(projectile.owner_eid) or world.player
@@ -77,12 +76,11 @@ class RangedHitResolver:
         if not projectile.data.get("flat"):
             mods, end = self._combat.traits(player), measured or target.position.point
             pct = DistanceRules.pct(mods, projectile.origin, end)
-            if self._is_certain(player, target):
+            if TOMORROW in player.status.buffs:
                 pct = max(pct, DistanceRules.most(mods))
             power *= max(100, pct) / 100 if projectile.data.get(mk.REPEL) else pct / 100
             power *= ShotHabits.factor(projectile, target)
         sure = target.status.buffs.pop(FALCON_MARK, 0) > 0
-        sure = sure or player.status.buffs.get(TOMORROW) == SURE
         pierce = min(100, max(0, int(projectile.data.get("ap", 0))))
         missile = "bolt" if ammo.launcher == "crossbow" else "arrow"
         silent = self._missiles.is_silent(player, target)
@@ -90,14 +88,9 @@ class RangedHitResolver:
         sharp = ShotHabits.sharpen(ammo, projectile)
         self._effects.on_hit(world, player, target, sharp, damage, events)
         self._missiles.finish(world, player, target, events, silent)
-        if self.landed is not None and TOMORROW in player.status.buffs and not split:
+        if self.landed is not None and TOMORROW in player.status.buffs:
             self.landed(world, projectile, target, events)
         return damage
-
-    @staticmethod
-    def _is_certain(player: Entity, target: Entity) -> bool:
-        """Whether the shot counts as a long one from any distance."""
-        return TOMORROW in player.status.buffs or MARKED_LATER in target.status.buffs
 
     def _goes_wide(self, world: World, player: Entity) -> bool:
         """Heroes who never learned to aim miss a share of their shots."""
