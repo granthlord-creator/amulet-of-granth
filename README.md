@@ -160,7 +160,7 @@ All code lives in the `aog` package under `src/`; `main.py` only reads the comma
 | `src/aog/input/` | Key bindings. |
 | `src/aog/states/` | Screens: boot, title, character select, loading, playing and practice. Each practice lesson is a small class in `practice/lessons/`. |
 | `src/aog/app/` | Window, main loop and service wiring. `WebGameApp` runs the loop in a browser. |
-| `web/` | The web version: its build script and its page. |
+| `web/` | The web version: its build script, its page and its browser check. |
 | `tests/` | Mirrors `src/aog/`. |
 
 ### How time manipulation works
@@ -183,6 +183,13 @@ python web/build.py --zip
 python build/web/play.py
 ```
 
-`.github/workflows/pages.yml` tests, builds and publishes it to GitHub Pages on every push to `main`. The folder is a plain static site, so it also works on itch.io (choose "This file will be played in the browser") or any web host. `web/page/` holds the page itself. The first build downloads Python for the browser and renders the music, which a browser would need minutes for.
+`.github/workflows/pages.yml` publishes it to GitHub Pages on every push to `main` or the branch where the game is being made. It goes online only when the tests pass, the Windows game starts and the built page plays a short run in a real browser. To run that last check yourself after a build (use `--channel msedge` without Chrome):
 
-**Windows.** `.github/workflows/build.yml` runs the tests, packages the game with PyInstaller for Windows, and smoke-tests the build. Pushes to `main` publish the zip on the `latest` release. Pushing a version tag such as `v0.1` publishes it as its own release, "AoG Version 0.1".
+```bash
+pip install -r web/requirements-check.txt
+python web/browser_check.py
+```
+
+The folder is a plain static site, so it also works on itch.io (choose "This file will be played in the browser") or any web host. `web/page/` holds the page itself. The first build downloads Python for the browser and renders the music, which a browser would need minutes for.
+
+**Windows.** `.github/workflows/windows.yml` runs the tests, packages the game with PyInstaller for Windows, and smoke-tests the build. `build.yml` and `pages.yml` both call it. Pushes to `main` publish the zip on the `latest` release. Pushing a version tag such as `v0.1` publishes it as its own release, "AoG Version 0.1".

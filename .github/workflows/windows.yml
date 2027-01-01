@@ -1,0 +1,45 @@
+# Tests the game and builds the Windows version, then starts it once to prove that it works.
+# The other workflows call this one, so a broken desktop game stops every release, also the web.
+name: Check and build for Windows
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest pytest-xdist
+      - run: python -m pytest -q -n auto
+        env:
+          SDL_VIDEODRIVER: dummy
+
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pyinstaller
+
+      - name: Build and smoke-test
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --name AmuletOfGranth --paths src --add-data "src/aog/data:aog/data" main.py
+          $env:SDL_VIDEODRIVER = "dummy"
+          Start-Process -Wait -NoNewWindow -FilePath dist/AmuletOfGranth.exe -ArgumentList "--smoke-test", "$PWD/smoke.png"
+          if (-not (Test-Path smoke.png)) { throw "smoke test failed" }
+
+      # Uploaded unzipped so the Actions download is a single zip with the .exe inside.
+      - uses: actions/upload-artifact@v5
+        with:
+          name: AmuletOfGranth-Windows
+          path: dist/AmuletOfGranth.exe
