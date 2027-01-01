@@ -235,22 +235,22 @@ def test_changing_gods_starts_over(kit):
     assert (faith.god, faith.favour, faith.tally) == ("hush", 10, {})
 
 
-def test_altars_stand_on_random_floors_from_the_fourth_on(kit):
+def test_four_or_five_altars_stand_between_the_fourth_and_ninth_floor(kit):
     planner = AltarPlanner(kit.content)
     seen = {god: set() for god in kit.content.gods}
     for seed in range(300):
         found = [god for floor in range(1, 26) for god in planner.on_floor(seed, floor)]
-        assert sorted(found) == sorted(kit.content.gods)
+        assert len(found) in (4, 5) and len(set(found)) == len(found)
         for floor in range(1, 26):
             for god in planner.on_floor(seed, floor):
                 seen[god].add(floor)
-    assert all(floors == set(range(4, 15)) for floors in seen.values())
+    assert all(floors == set(range(4, 10)) for floors in seen.values())
 
 
 @pytest.mark.parametrize("seed", range(4))
 def test_altars_can_be_reached_and_stay_where_they_are(kit, seed):
     found = altars_of(kit, seed)
-    assert sorted(found) == sorted(kit.content.gods) and found == altars_of(kit, seed)
+    assert len(found) in (4, 5) and found == altars_of(kit, seed)
     world = kit.world(seed)
     for god, (floor, spot) in found.items():
         kit.rules.floors.enter(world, floor)

@@ -170,5 +170,6 @@ def test_only_magical_missiles_shine(kit):
 
 
 def test_biome_light_comes_from_the_data_file(kit):
-    assert [b.light.drift for b in kit.content.biomes] == ["ash", "spore", "snow"] + ["dust"] * 16
+    drifts = ["ash", "spore", "snow"] + ["dust"] * 16 + ["motes"]
+    assert [b.light.drift for b in kit.content.biomes] == drifts
     assert all(isinstance(b.light.torch, tuple) for b in kit.content.biomes)
