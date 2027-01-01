@@ -149,6 +149,12 @@ class World:
     def is_visible(self, x: int, y: int) -> bool:
         return bool(self.visible[x, y])
 
+    def redcaps(self) -> tuple[Point, ...]:
+        """The mushrooms of Veshka on this floor."""
+        faith = self.hero.faith
+        found = faith.redcaps if faith is not None else ()
+        return tuple((x, y) for floor, x, y in sorted(found) if floor == self.floor)
+
     def spotted(self, monster: Entity) -> bool:
         """The monster stands where the player can see it, and not inside a coffin."""
         return self.is_visible(*monster.position.point) and not self.lurking(monster)

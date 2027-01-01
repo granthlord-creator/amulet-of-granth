@@ -23,6 +23,7 @@ import pygame
 
 from aog.core.types import Point
 from aog.ecs.world import World
+from aog.effects.divine_art import DIVINE_FROM_THE_SKY
 from aog.effects.vfx.constants import ART_FPS, ART_SCALE, GROUND, OVER
 from aog.rendering.constants import TILE
 from aog.rendering.vfx.frame_book import FrameBook
@@ -38,7 +39,7 @@ if TYPE_CHECKING:
 
 STAIN_ALPHA = 215
 # Light and lightning come from above, so a wall behind them does not cut them.
-FROM_THE_SKY = frozenset({"holy_ground", "call_lightning"})
+FROM_THE_SKY = frozenset({"holy_ground", "call_lightning"}) | DIVINE_FROM_THE_SKY
 
 
 class StageRenderer:

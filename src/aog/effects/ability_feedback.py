@@ -20,6 +20,7 @@ import math
 from aog.core.event_bus import EventBus
 from aog.effects.color_math import dimmed
 from aog.effects.constants import ABILITY_GLOWS, FLASH_SHARE
+from aog.effects.divine_art import DIVINE_ON_TILE, DIVINE_ON_VICTIM, DIVINE_POWERS
 from aog.effects.feedback_context import FeedbackContext
 from aog.effects.vfx import Anchor
 from aog.effects.vfx.constants import BOMB_LIFT, BOMB_PACE, CASTER, PREVIOUS
@@ -44,7 +45,7 @@ from aog.systems.ranged.constants import BLINDED
 
 PRIME = "prime"
 # Drawn on the tile that was aimed at instead of on the hero.
-ON_TILE = frozenset({PRIME, "leap", "volley", "silence"})
+ON_TILE = frozenset({PRIME, "leap", "volley", *DIVINE_ON_TILE})
 BOMB, KUNAI, BACKSTAB = "bomb", "kunai", "backstab"
 WEAPON_THROW = "weapon_throw"
 POSES = {
@@ -70,8 +71,7 @@ POSES = {
     "field_brew": HeroPose.CAST,
     "mutagen": HeroPose.CAST,
     "falcon": HeroPose.CAST,
-    "duel": HeroPose.CAST,
-    "silence": HeroPose.CAST,
+    **dict.fromkeys(DIVINE_POWERS, HeroPose.CAST),
     **dict.fromkeys(
         ("crimson_veil", "vein_rip", "blood_terror", "share_wounds"), HeroPose.CAST
     ),
@@ -90,6 +90,7 @@ STATUS_ART = {
     PRESSURED: PRESSURED,
     TERRIFIED: "blood_terror",
     BLINDED: "falcon",
+    **{status: status for status in DIVINE_ON_VICTIM},
 }
 TICK_ART = {"holy": "holy_ground"}
 

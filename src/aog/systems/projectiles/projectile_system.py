@@ -27,6 +27,7 @@ from aog.ecs.world import World
 from aog.events.projectile_impacted_event import ProjectileImpactedEvent
 from aog.events.projectile_launched_event import ProjectileLaunchedEvent
 from aog.systems.crafts.shield_of_faith import ShieldOfFaith
+from aog.systems.faith.anvil import Anvil
 from aog.systems.projectiles.payload_registry import PayloadRegistry
 
 logger = logging.getLogger(__name__)
@@ -135,7 +136,9 @@ class ProjectileSystem:
 
     @staticmethod
     def _held_back(world: World, projectile: Projectile) -> bool:
-        """Whether a Shield of Faith stops this enemy shot before its next tile."""
+        """Whether an anvil or a Shield of Faith stops this shot before its next tile."""
+        if projectile.path[projectile.index + 1] in Anvil.spots(world):
+            return True
         if projectile.owner_eid in (world.hero.eid, ECHO_EID):
             return False
         ahead = projectile.path[projectile.index + 1]

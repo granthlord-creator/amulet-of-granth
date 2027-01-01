@@ -19,6 +19,7 @@ from aog.commands.base_command import BaseCommand, Record
 from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
 from aog.events.inventory_changed_event import InventoryChangedEvent
+from aog.systems.faith.constants import POWER_LEARNED
 from aog.systems.game_rules import GameRules
 
 
@@ -35,5 +36,8 @@ class ChooseTalentCommand(BaseCommand):
     def _apply(self, world: World, rules: GameRules, events: list[BaseEvent]) -> int | None:
         if not rules.talents.choose(world, self.talent_key):
             return None
+        talents = {talent.key: talent for talent in rules.modifiers.talents(world.hero)}
+        if world.hero.faith is not None and talents[self.talent_key].ability:
+            world.hero.faith.tell(POWER_LEARNED)
         events.append(InventoryChangedEvent())
         return 0

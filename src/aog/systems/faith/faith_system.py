@@ -1,16 +1,16 @@
 """
 Classes or Structs:
-    FaithSystem: Watches what the hero does and tells their god.
+    FaithSystem: Lets the hero join a god and tells that god what the hero has done.
 
 Purpose:
-    This module recognises the deeds that gods care about.
-    Commands, deaths and stairs report here, so no other rule needs to know any god.
-    It also lets the hero join a god at an altar.
+    This module is the one place where the game's rules and the gods meet.
+    It turns kills, fights and stairs into deeds, and passes them to the ledger.
+    Everything a god gives or takes hangs on the FaithComponent that it looks after.
 
 Description:
-    FaithSystem is an Observer of the rules and hands every deed to the FavourLedger.
-    Monsters remember whether they ever noticed the hero, which settle updates after each action.
-    It holds no state of its own, so one instance serves the live world and every simulated copy.
+    FaithSystem is a Facade over the small classes of this package.
+    DeathSystem, BaseCommand, the stairs and the Timeline each call one method of it.
+    It runs on the main thread inside a command, so a rewind takes back all of it.
 """
 
 from __future__ import annotations
@@ -24,45 +24,65 @@ from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.favour_changed_event import FavourChangedEvent
 from aog.events.monster_noticed_event import MonsterNoticedEvent
-from aog.systems.faith.constants import (
-    CHAMPION_BEATEN,
-    CROWD,
-    CROWD_BEATEN,
-    CROWDED,
-    CROWDED_KILL,
-    FIGHT_OVER_TURNS,
-    JOIN_FAVOUR,
-    NOTICED_SHARE,
-    SLEEPER_SPARED,
-    UNNOTICED_KILL,
-    UNSEEN_FLOOR,
-)
+from aog.factories.monster_factory import MonsterFactory
+from aog.systems.faith import constants as c
+from aog.systems.faith.deed_watch import DeedWatch
+from aog.systems.faith.displeasure import Displeasure
 from aog.systems.faith.duel_rules import DuelRules
+from aog.systems.faith.encore_rules import EncoreRules
 from aog.systems.faith.favour_ledger import FavourLedger
 from aog.systems.faith.foe_watch import FoeWatch
+from aog.systems.faith.fresh_gear import FreshGear
+from aog.systems.faith.healing_ban import HealingBan
+from aog.systems.faith.kill_judge import KillJudge
+from aog.systems.faith.pledge import Pledge
+from aog.systems.faith.redcaps import Redcaps
+from aog.systems.faith.wrath_guest import WrathGuest
+from aog.systems.faith.yesterdays import Yesterdays
+from aog.systems.stats_system import StatsSystem
 
 
 class FaithSystem:
-    def __init__(self, content: ContentRegistry) -> None:
+    def __init__(
+        self, content: ContentRegistry, stats: StatsSystem, monsters: MonsterFactory
+    ) -> None:
         self._content = content
-        self.ledger = FavourLedger(content)
+        self._stats = stats
+        self.ledger = FavourLedger(content, Displeasure(stats, WrathGuest(content, monsters)))
+        self.redcaps = Redcaps(stats)
+        self.encores = EncoreRules(stats.modifiers)
+        self.yesterdays = Yesterdays(self.ledger, stats)
+        self._kills = KillJudge(content, stats, self.ledger)
+        self._pledge = Pledge(content, stats, self.ledger)
+        self._watch = DeedWatch(content, stats)
 
     def altar_here(self, world: World) -> GodTemplate | None:
         """The god whose altar the hero stands on."""
         return self._content.gods.get(world.altars.get(world.hero.position.point, ""))
 
+    def first_favour(self, hero: Entity) -> int:
+        """Paladins are used to gods, so a new one trusts them sooner."""
+        progression = hero.progression
+        devoted = progression is not None and progression.class_key == c.PALADIN
+        return c.PALADIN_FAVOUR if devoted else c.JOIN_FAVOUR
+
     def join(self, world: World, god: GodTemplate, events: list[BaseEvent]) -> bool:
-        """Follow the god from now on; whatever another god thought of the hero is lost."""
-        old = self.ledger.god_of(world.hero.faith)
+        """Follow the god from now on; a god who is left behind is angry once."""
+        hero = world.hero
+        old = self.ledger.god_of(hero.faith)
         if old is god:
             return False
         DuelRules.end(world)
-        world.hero.faith = FaithComponent(god.key, JOIN_FAVOUR)
         if old is not None:
             world.log(f"You turn your back on {old.name}.")
+            world.log(old.says(old.wrath_line), heard=True)
+            self.ledger.displeasure.strike(world, old.key, events)
+        favour = self.first_favour(hero)
+        hero.faith = (hero.faith or FaithComponent()).follow(god.key, favour)
+        FreshGear.know(hero, self._content)
         world.log(f"You now follow {god.name}, {god.title}.")
         world.log(god.says(god.greeting))
-        events.append(FavourChangedEvent(god.key, JOIN_FAVOUR))
+        events.append(FavourChangedEvent(god.key, favour))
         return True
 
     def hates(self, world: World, deed: str) -> str | None:
@@ -80,30 +100,51 @@ class FaithSystem:
             victim.awareness.met = True
             faith.foes.add(victim.eid)
             faith.foe_turn = world.turn
-        else:
-            self.ledger.judge(world, UNNOTICED_KILL, world.floor, events)
-        if len(FoeWatch.after(world)) >= CROWDED:
-            self.ledger.judge(world, CROWDED_KILL, world.floor, events)
-        if victim.monster.champion is not None:
-            self.ledger.judge(world, CHAMPION_BEATEN, world.floor, events)
+        self._kills.judge(world, victim, events)
+        self.redcaps.grow(world, victim)
+        self.encores.fell(world, victim)
 
     def settle(self, world: World, events: list[BaseEvent]) -> None:
         """After an action: let monsters remember the hero and see whether a fight is over."""
+        hero, faith = world.hero, world.hero.faith
+        hero.faint = False
         for monster in world.monsters():
-            if monster.awareness.aware:
-                monster.awareness.met = True
-            elif self._sleeps(monster) and world.spotted(monster):
-                monster.awareness.seen_asleep = True
-        faith = world.hero.faith
+            self._remember(world, monster)
         if faith is None:
             return
         DuelRules.settle(world)
+        HealingBan.settle(hero, events)
+        self._watch.read(world, events)
+        self.yesterdays.check(world, events)
+        self._judge_deeds(world, faith, events)
         foes = FoeWatch.after(world)
         if foes:
             faith.foes |= {m.eid for m in foes if FoeWatch.counts(m)}
             faith.foe_turn = world.turn
-        elif world.turn - faith.foe_turn >= FIGHT_OVER_TURNS:
+            faith.low = faith.low or hero.health.hp * 2 < self._stats.max_hp(hero)
+        elif world.turn - faith.foe_turn >= c.FIGHT_OVER_TURNS:
             self._end_fight(world, faith, events)
+
+    def _judge_deeds(
+        self, world: World, faith: FaithComponent, events: list[BaseEvent]
+    ) -> None:
+        """Pass on what happened, unless the hero didn't live to hear the verdict."""
+        deeds, faith.deeds = faith.deeds, []
+        for deed in deeds if world.hero.alive else ():
+            self.ledger.judge(world, deed, world.floor, events)
+
+    @staticmethod
+    def _remember(world: World, monster: Entity) -> None:
+        """Note who has seen the hero coming, and who was asleep or hit first."""
+        awareness = monster.awareness
+        if awareness.aware:
+            hurt = monster.health.hp < monster.health.base_max_hp
+            awareness.ambushed = awareness.ambushed or (hurt and not awareness.met)
+            awareness.met, awareness.seen_asleep = True, False
+            return
+        assert monster.monster is not None
+        if monster.monster.pastime.kind == SLEEPING and world.spotted(monster):
+            awareness.seen_asleep = True
 
     def leave(self, world: World, down: bool, events: list[BaseEvent]) -> None:
         """Judge a whole floor at the moment the hero takes its stairs."""
@@ -112,29 +153,27 @@ class FaithSystem:
             return
         if not FoeWatch.after(world):
             self._end_fight(world, faith, events)
-        faith.foes.clear()
+        faith.end_fight()
+        faith.fallen.clear()
         DuelRules.end(world)
-        mark = f"{world.floor}:left"
-        if not down or mark in faith.tally:
-            return
-        faith.tally[mark] = 1
-        if any(m.awareness.seen_asleep and self._sleeps(m) for m in world.monsters()):
-            self.ledger.judge(world, SLEEPER_SPARED, world.floor, events)
-        residents = [m for m in world.entities[1:] if FoeWatch.counts(m)]
-        noticed = sum(m.awareness.met for m in residents)
-        if residents and noticed * NOTICED_SHARE < len(residents):
-            self.ledger.judge(world, UNSEEN_FLOOR, world.floor, events)
+        self._pledge.leave(world, down, events)
+
+    def arrive(self, world: World, first: bool) -> None:
+        """Called on the new floor."""
+        if first:
+            self._pledge.arrive(world)
 
     def _end_fight(self, world: World, faith: FaithComponent, events: list[BaseEvent]) -> None:
         """A fight is won against everyone in it who is dead now."""
-        if not faith.foes:
-            return
-        fallen = sum(not m.alive for m in world.entities[1:] if m.eid in faith.foes)
-        faith.foes.clear()
-        if fallen >= CROWD:
-            self.ledger.judge(world, CROWD_BEATEN, world.floor, events)
-
-    @staticmethod
-    def _sleeps(monster: Entity) -> bool:
-        assert monster.monster is not None
-        return monster.monster.pastime.kind == SLEEPING and not monster.awareness.aware
+        fallen = [m for m in world.entities[1:] if m.eid in faith.foes and not m.alive]
+        fair = sum(not m.awareness.ambushed for m in fallen)
+        won = (
+            (c.CROWD_BEATEN, len(fallen) >= c.CROWD),
+            (c.FAIR_FIGHT, fair >= c.FAIR_FOES),
+            (c.BLOODIED_WIN, bool(fallen) and faith.low),
+            (c.VARIED_FIGHT, bool(fallen) and len(faith.uses) >= c.VARIED_USES),
+        )
+        faith.end_fight()
+        for deed, true in won:
+            if true:
+                self.ledger.judge(world, deed, world.floor, events)

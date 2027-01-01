@@ -70,6 +70,15 @@ TEXTS: dict[str, str] = {
     "impatient": "Your next hit deals half damage.",
     "hidden": "Enemies can't notice you until you hit something.",
     "duel": "Only your opponent fights you. You can't hit anybody else.",
+    "temper": "Every blow you take gives you 3 Defense, up to 15.",
+    "supper": "You heal every turn.",
+    "lent": "Your next action takes no time.",
+    "owed": "When this runs out, you stand still for a turn.",
+    "belled": "Your steps wake everybody near you.",
+    "overfed": "Nothing can heal you.",
+    "dimmed": "You see 3 tiles less far.",
+    "mixed_up": "Two of your abilities have traded places.",
+    "unhealed": "All healing is halved.",
     "brace": f"You take {GUARD_BUFFS['brace']}% less damage.",
     "brace_firm": (
         f"You take {GUARD_BUFFS['brace_firm']}% less damage, "

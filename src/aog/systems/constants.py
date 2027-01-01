@@ -136,6 +136,16 @@ BUFFS: dict[str, BuffSpec] = {
     "thunder_ward": BuffSpec("Thunder-warded", 12),
     "weakened": BuffSpec("Weakened", 6),
     "glacier_shell": BuffSpec("Glacier-shelled", 14),
+    "temper": BuffSpec("Tempered", 8),
+    "supper": BuffSpec("Eating", 5),
+    "lent": BuffSpec("Ahead of time", 1),
+    "owed": BuffSpec("In debt", 5),
+    "sulking": BuffSpec("Armed with a sulking weapon", 20),
+    "belled": BuffSpec("Ringing like a bell", 20),
+    "overfed": BuffSpec("Overfed", 8),
+    "dimmed": BuffSpec("Short-sighted", 20),
+    "mixed_up": BuffSpec("Mixed up", 20),
+    "unhealed": BuffSpec("Left to heal alone", 20),
 }
 # These only start to recharge once their effect has ended.
 LATE_RECHARGE: frozenset[str] = frozenset({"rampage"})
@@ -163,6 +173,7 @@ WAITING_BUFFS: frozenset[str] = frozenset(
         "studious",
         "nervous",
         "impatient",
+        "lent",
     }
 )
 BUFF_BONUSES: dict[str, BuffBonus] = {
@@ -181,6 +192,7 @@ BUFF_BONUSES: dict[str, BuffBonus] = {
     "thunder_ward": BuffBonus(defense=15, thorns=6),
     "weakened": BuffBonus(damage_pct=-25),
     "glacier_shell": BuffBonus(defense=24),
+    "sulking": BuffBonus(damage_pct=-15),
 }
 MONSTER_BUFFS: dict[str, BuffSpec] = {
     "fear": BuffSpec("Afraid", 5),
@@ -208,6 +220,7 @@ MONSTER_BUFFS: dict[str, BuffSpec] = {
     "spirit_ward": BuffSpec("Spirit-shielded", 4),
     "doomed": BuffSpec("Doomed", 4),
     "dead_man": BuffSpec("Already dead", 4),
+    "forgetful": BuffSpec("Forgetful", 4),
 }
 MONSTER_SLOW_PCT = 40
 MONSTER_HASTE_PCT = 50

@@ -32,6 +32,7 @@ from aog.systems.crafts.holy_retribution import HolyRetribution
 from aog.systems.crafts.pressure_rules import PressureRules
 from aog.systems.echo.echo_system import EchoSystem
 from aog.systems.echo.foe_picker import FoePicker
+from aog.systems.faith.candle_lure import CandleLure
 from aog.systems.fov_system import FovSystem
 from aog.systems.habits.ward_off import WardOff
 from aog.systems.pastime_system import PastimeSystem
@@ -128,9 +129,10 @@ class TimeSystem:
                 spare = self._stats.move_time(monster)
                 monster.energy.energy = min(monster.energy.energy, spare)
                 start = monster.position.point
-                if monster.energy.energy >= spare and self._pastimes.walk(world, monster, events):
+                pace = self._stroll(world, monster, events) if monster.energy.energy >= spare else 0
+                if pace:
                     self._traps.crossed(world, monster, start, events)
-                    monster.energy.energy -= spare * PATROL_PACE
+                    monster.energy.energy -= spare * pace
                 continue
             if monster.monster is not None:
                 monster.monster.pastime.settle()
@@ -138,6 +140,12 @@ class TimeSystem:
                 monster.energy.energy = min(monster.energy.energy, 0)
                 continue
             self._spend_energy(world, monster, events)
+
+    def _stroll(self, world: World, monster: Entity, events: list[BaseEvent]) -> int:
+        """How slowly an enemy walked that isn't hunting; moths hurry, patrols don't."""
+        if CandleLure.walk(world, monster, events):
+            return 1
+        return PATROL_PACE if self._pastimes.walk(world, monster, events) else 0
 
     def _spend_energy(self, world: World, monster: Entity, events: list[BaseEvent]) -> None:
         player = world.player

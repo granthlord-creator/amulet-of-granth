@@ -28,6 +28,7 @@ from aog.factories.pastime_assigner import PastimeAssigner
 from aog.factories.scene_director import SceneDirector
 from aog.factories.theme_area_stager import ThemeAreaStager
 from aog.systems.abilities.ability_registry import AbilityRegistry
+from aog.systems.abilities.divine.footnote_ability import FootnoteAbility
 from aog.systems.afflictions.affliction_system import AfflictionSystem
 from aog.systems.bag_sorter import BagSorter
 from aog.systems.bombs.bomb_zone_effect import BombZoneEffect
@@ -80,7 +81,11 @@ from aog.systems.elements.element_wall import ElementWall
 from aog.systems.equip_preview import EquipPreview
 from aog.systems.equipment_system import EquipmentSystem
 from aog.systems.experience_system import ExperienceSystem
+from aog.systems.faith.anvil_zone_effect import AnvilZoneEffect
+from aog.systems.faith.constants import FOOTNOTE
 from aog.systems.faith.faith_system import FaithSystem
+from aog.systems.faith.footnote_rules import FootnoteRules
+from aog.systems.faith.thicket import Thicket
 from aog.systems.floor_system import FloorSystem
 from aog.systems.fov_system import FovSystem
 from aog.systems.habits.habit_strike import HabitStrike
@@ -176,6 +181,8 @@ class GameRules:
     habits: HabitStrike
     reach: WeaponReach
     faith: FaithSystem
+    footnotes: FootnoteRules
+    thicket: Thicket
     gold: GoldSystem
     trade: TradeSystem
 
@@ -192,7 +199,7 @@ class GameRules:
         experience = ExperienceSystem(content, perks)
         endings, bones = ChampionEndings(zones), BoneRules(zones)
         twins = TwinRules(zones)
-        faith = FaithSystem(content)
+        faith = FaithSystem(content, stats, monsters)
         gold, appraiser = GoldSystem(content), ItemAppraiser(content)
         taste = HeroTaste(content, gear_rules, SpellLearning(content, modifiers))
         founder = ShopFounder(content, ShopStocker(content, loot_factory, taste, appraiser))
@@ -200,11 +207,12 @@ class GameRules:
             content, experience, loot, modifiers, endings, bones, twins, faith
         )
         combat = CombatSystem(content, stats, death, ChampionHits(zones))
-        afflictions = AfflictionSystem(death, stats)
+        afflictions, thicket = AfflictionSystem(death, stats), Thicket(stats, death)
         mana = ManaSystem(stats)
         status = StatusSystem(content, stats, death, fov, afflictions, mana)
         projectiles = ProjectileSystem(PayloadRegistry())
         zones.effects.register(BurstZoneEffect())
+        zones.effects.register(AnvilZoneEffect())
         zones.effects.register(EchoZoneEffect(content, stats, afflictions))
         zones.effects.register(CoalsZoneEffect(stats, afflictions))
         zones.effects.register(BombZoneEffect(stats, afflictions))
@@ -266,6 +274,9 @@ class GameRules:
             afflictions,
             ranged,
         )
+        footnote = abilities.get(FOOTNOTE)
+        assert isinstance(footnote, FootnoteAbility)
+        footnote.rules = FootnoteRules(content, abilities, spells)
         performer = EchoPerformer(combat, abilities, spells, ranged)
         BarbedArrows(stats, afflictions, ranged.resolver)
         echoes = EchoSystem(
@@ -313,7 +324,7 @@ class GameRules:
                 pastimes,
                 HolyRetribution(combat, stats),
                 court,
-                FloorTraps(Caltrops(stats, death), ElementWall(strike), StickyTar(stats)),
+                FloorTraps(Caltrops(stats, death), ElementWall(strike), StickyTar(stats), thicket),
                 WardOff(combat),
             ),
             equipment=equipment,
@@ -352,6 +363,8 @@ class GameRules:
             habits=habits,
             reach=WeaponReach(habits),
             faith=faith,
+            footnotes=footnote.rules,
+            thicket=thicket,
             gold=gold,
             trade=TradeSystem(appraiser, naming, ItemStacks(content)),
         )

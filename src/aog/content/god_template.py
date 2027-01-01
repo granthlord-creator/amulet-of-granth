@@ -51,6 +51,7 @@ class GodTemplate:
     passive_text: str
     mods: dict[str, int]
     powers: tuple[GodPower, ...]
+    wrath_line: str = ""
     silent: bool = False
 
     def says(self, line: str) -> str:

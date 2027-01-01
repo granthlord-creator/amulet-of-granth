@@ -36,6 +36,7 @@ from aog.systems.crafts.constants import FADED_REACH
 from aog.systems.crafts.craft_clock import CraftClock
 from aog.systems.crafts.holy_ground_rules import HolyGroundRules
 from aog.systems.death_system import DeathSystem
+from aog.systems.faith.god_turns import GodTurns
 from aog.systems.fov_system import FovSystem
 from aog.systems.gear_traits.armour_traits import ArmourTraits
 from aog.systems.gear_traits.pace_traits import PaceTraits
@@ -71,6 +72,7 @@ class StatusSystem(BaseSystem):
             active = key in LATE_RECHARGE and key in player.status.buffs
             if not active and not HolyGroundRules.holds_recharge(world, player, key):
                 world.cooldowns[key] = max(0, world.cooldowns[key] - 1)
+        GodTurns.tick(player, self._stats.max_hp(player), events)
         self._tick_buffs(world, player)
         self._tick_ward(world, player)
         CraftClock.tick(player, self._stats.modifiers.of(player))

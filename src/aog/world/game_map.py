@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from copy import copy
 from typing import Any
 
 import numpy as np
@@ -52,9 +53,26 @@ class GameMap:
         self.area_ground: list[Point] = []
         self.walkable = np.zeros((width, height), dtype=bool)
         self.transparent = np.zeros((width, height), dtype=bool)
+        self._ground: GameMap | None = None
 
     def __deepcopy__(self, memo: dict[int, Any]) -> GameMap:
         return self
+
+    @property
+    def ground(self) -> GameMap:
+        """The map itself, without anything that only stands on it for a while."""
+        return self._ground or self
+
+    def closed_at(self, spots: tuple[Point, ...]) -> GameMap:
+        """A view of this map in which some tiles let neither feet nor shots through."""
+        if not spots:
+            return self
+        made = copy(self)
+        made.walkable, made.transparent = self.walkable.copy(), self.transparent.copy()
+        for spot in spots:
+            made.walkable[spot] = made.transparent[spot] = False
+        made._ground = self
+        return made
 
     def finalize(self) -> None:
         self.walkable = TileRegistry.walkable_mask(self.tiles)

@@ -52,6 +52,8 @@ from aog.systems.crafts.constants import SUNDER_DEFENSE_PCT, SUNDERED
 from aog.systems.damage_scaling import DamageScaling
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.echo.echo_rules import EchoRules
+from aog.systems.faith.constants import TEMPER, TEMPER_DEFENSE
+from aog.systems.faith.fresh_gear import FreshGear
 from aog.systems.gear_traits.armour_traits import ArmourTraits
 from aog.systems.habits.constants import BATTERED, BROKEN_STAMP, FIST_WEIGHT_TIME
 from aog.systems.habits.focus_habit import FocusHabit
@@ -89,6 +91,7 @@ class StatsSystem(BaseSystem):
             spell_power += item.spell_power
             if GearRankCatalog.is_magic(item):
                 spell_power += ENCHANT_SPELL_POWER * parsed.plus
+                spell_power += FreshGear.extra(player, mods, key, item.spell_power)
             fists += item.fists + (parsed.plus if item.fists else 0)
             mana += item.mana
             thorns += item.thorns
@@ -99,13 +102,16 @@ class StatsSystem(BaseSystem):
                 stats[stat] = stats.get(stat, 0) + value
             for kind, value in item.resists.items():
                 worn_resists[kind] = worn_resists.get(kind, 0) + value
-            defense += GearDefense.of(item, parsed.plus)
+            armor = GearDefense.of(item, parsed.plus)
+            defense += armor + FreshGear.extra(player, mods, key, armor)
             max_hp += item.max_hp
             elemental += item.elemental
             sand += item.sand
             if item.kind == "weapon":
                 light = item.style in FINESSE_STYLES
-                weapons.append((item.attack + parsed.plus, item.attack_time, light))
+                attack = item.attack + parsed.plus
+                attack += FreshGear.extra(player, mods, key, attack)
+                weapons.append((attack, item.attack_time, light))
             if element:
                 procs.append(element)
                 elemental += FIRE_ELEMENTAL_BONUS if element == "fire" else OTHER_ELEMENTAL_BONUS
@@ -116,6 +122,8 @@ class StatsSystem(BaseSystem):
             stats["spd"] = stats.get("spd", normal_speed) - SLOTH_SPEED
         if "stoneskin" in buffs:
             defense += STONESKIN_DEFENSE
+        if TEMPER in buffs and player.faith is not None:
+            defense += TEMPER_DEFENSE * player.faith.tempered
         damage_pct = 0
         for bonus in (BUFF_BONUSES[k] for k in sorted(buffs) if k in BUFF_BONUSES):
             for stat, value in bonus.stats.items():

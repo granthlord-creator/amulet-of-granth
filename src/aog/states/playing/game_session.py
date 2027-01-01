@@ -98,9 +98,9 @@ class GameSession:
     def check_floor(self) -> bool:
         """Reset per-floor presentation when the current floor object changed."""
         world = self.world
-        if id(world.game_map) == self._map_id:
+        if id(world.game_map.ground) == self._map_id:
             return False
-        self._map_id = id(world.game_map)
+        self._map_id = id(world.game_map.ground)
         self._furnish()
         self.effects.clear()
         self.stage.clear()

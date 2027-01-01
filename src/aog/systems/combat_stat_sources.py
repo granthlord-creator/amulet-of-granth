@@ -15,6 +15,8 @@ Description:
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from aog.content import modifier_keys as mk
 from aog.content.constants import STAT_NAMES
 from aog.content.content_registry import ContentRegistry
@@ -39,6 +41,8 @@ from aog.systems.constants import (
     STONESKIN_DEFENSE,
 )
 from aog.systems.damage_scaling import DamageScaling
+from aog.systems.faith.constants import TEMPER, TEMPER_DEFENSE
+from aog.systems.faith.fresh_gear import FreshGear
 from aog.systems.derived_stats import DerivedStats
 from aog.systems.gear_traits.setup_traits import SetupTraits
 from aog.systems.gear_traits.armour_traits import ArmourTraits
@@ -153,9 +157,14 @@ class CombatStatSources:
 
     def _weapons(self, world: World, player: Entity) -> list[StatSource]:
         rows = self._traits.gear(world, player, lambda item, key: item.attack + key.plus)
+        keys = list(player.equipment.slots.values())
+        rows = [
+            replace(row, amount=row.amount + self._fresh(player, key, row.amount))
+            for row, key in zip(rows, keys)
+        ]
         weapons = [
             row
-            for row, key in zip(rows, player.equipment.slots.values())
+            for row, key in zip(rows, keys)
             if self._content.item(key).kind == "weapon"
         ]
         weapons.sort(key=lambda source: source.amount, reverse=True)
@@ -163,6 +172,10 @@ class CombatStatSources:
             StatSource(GEAR, f"{extra.label} (off hand, half)", extra.amount // 2)
             for extra in weapons[1:]
         ]
+
+    def _fresh(self, player: Entity, key: str, value: int) -> int:
+        """What Gorrum's gift adds to a piece that is new."""
+        return FreshGear.extra(player, self._traits.modifiers.of(player), key, value)
 
     def _shot(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:
         loadout = self._ranged.loadout(player)
@@ -202,13 +215,24 @@ class CombatStatSources:
             *traits.mods(player, mk.DEFENSE),
             *traits.mods(player, mk.STONE_SKIN, stone),
             *traits.gear(world, player, amount),
+            StatSource(GEAR, "Fresh Off the Anvil", self._fresh_armor(player)),
             *traits.buff(player, "stoneskin", STONESKIN_DEFENSE),
+            *traits.buff(player, TEMPER, self._tempered(player)),
             *traits.buff(player, "rampage", -RAMPAGE_DEFENSE),
             *traits.buffs(player, lambda bonus: bonus.defense),
         ]
         plain = sum(source.amount for source in sources)
         extra = ArmourTraits.stubborn(d.mods, player.health.hp, d.max_hp, plain)
         return [*sources, StatSource(GEAR, "Stubborn", extra)] if extra else sources
+
+    def _fresh_armor(self, player: Entity) -> int:
+        worn = player.equipment.slots.values()
+        armor = {k: GearDefense.of(self._content.item(k), ItemKey.parse(k).plus) for k in worn}
+        return sum(self._fresh(player, key, armor[key]) for key in worn)
+
+    @staticmethod
+    def _tempered(player: Entity) -> int:
+        return TEMPER_DEFENSE * player.faith.tempered if player.faith is not None else 0
 
     def _crit(self, world: World, player: Entity, d: DerivedStats) -> list[StatSource]:
         return [

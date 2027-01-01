@@ -84,6 +84,14 @@ STATUS_LOOKS: dict[str, StatusLook] = {
     **dict.fromkeys(("stoneskin", "brace", "brace_firm", "shielded", "sheltered"), METAL),
     **dict.fromkeys(("sundered", "disarmed", "zwerchhau", "opening_blow"), METAL),
     **dict.fromkeys(("melted", "mutagen", "split"), StatusLook(BUBBLE, GREEN, 14)),
+    **dict.fromkeys(("temper", "sulking"), StatusLook(EMBER, FLAME, 18)),
+    **dict.fromkeys(("supper", "redcap", "scolded_veshka"), StatusLook(BUBBLE, GREEN, 14)),
+    **dict.fromkeys(("flare", "candle"), StatusLook(SPARK_STREAK, GOLD, 16)),
+    **dict.fromkeys(("tell_the_story", "duel", "encore"), FURY),
+    **dict.fromkeys(("forget", "never_mind"), CURSE),
+    **dict.fromkeys(("lend_me_tomorrow", "walk_it_off"), BLESSING),
+    "give_it_back": CURSE,
+    "offering": StatusLook(EMBER, FLAME, 20),
     **dict.fromkeys(("hidden", "decoyed", "fizzle", "escaped"), PUFF),
 }
 STATUS_WORDS: dict[str, tuple[str, Color]] = {

@@ -1,40 +1,463 @@
 {
-  "first_altar_floor": 4,
-  "gods": [
+ "first_altar_floor": 4,
+ "gods": [
+  {
+   "key": "gorrum",
+   "name": "Gorrum",
+   "title": "the Patient Anvil",
+   "about": "A craftsman who has never finished anything.",
+   "greeting": "Hm. You. Hands. Good. Show me what you wear.",
+   "color": [
+    226,
+    150,
+    84
+   ],
+   "likes": [
     {
-      "key": "hroth",
-      "name": "Hroth",
-      "title": "the Loud",
-      "about": "A showman who can't bear an empty room.",
-      "greeting": "ONLY ONE OF YOU? NO MATTER. MAKE SOME NOISE!",
-      "color": [255, 150, 70],
-      "likes": [
-        {"deed": "crowded_kill", "text": "Killing while at least two others fight you", "line": "HA! NEXT!"},
-        {"deed": "champion_beaten", "text": "Beating a Champion", "line": "THAT ONE HAD FANS!"}
-      ],
-      "love": {"deed": "crowd_beaten", "text": "Winning a fight against four or more", "line": "ONLY FOUR? WAIT THERE. I'LL FETCH MORE."},
-      "dislike": {"deed": "unnoticed_kill", "text": "Killing someone who never noticed you", "line": "NOBODY SAW THAT! WHAT WAS THE POINT?"},
-      "hate": {"deed": "flee", "text": "Taking the stairs while an enemy is after you", "line": "COME BACK! THE SHOW ISN'T OVER!"},
-      "passive": {"name": "Showman", "text": "3% more damage for each enemy that is fighting you, up to 15%.", "mods": {"showman": 3}},
-      "powers": [{"ability": "duel", "favour": 25}]
+     "deed": "better_material",
+     "text": "Wearing a better material in a place than ever before",
+     "line": "Better. Not good. Better."
     },
     {
-      "key": "hush",
-      "name": "Sister Hush",
-      "title": "Goddess of Closed Doors",
-      "about": "She never speaks.",
-      "greeting": "Sister Hush looks at you, then at the door behind you. It closes.",
-      "color": [150, 170, 230],
-      "silent": true,
-      "likes": [
-        {"deed": "unnoticed_kill", "text": "Killing someone who never noticed you", "line": "Sister Hush nods, very slightly."},
-        {"deed": "sleeper_spared", "text": "Leaving a floor while a sleeper you saw still sleeps", "line": "Sister Hush pulls a blanket over somebody."}
-      ],
-      "love": {"deed": "unseen_floor", "text": "Leaving a floor where fewer than a third noticed you", "line": "Sister Hush closes the door behind you without a sound."},
-      "dislike": {"deed": "flee", "text": "Taking the stairs while an enemy is after you", "line": "Sister Hush looks at who is following you."},
-      "hate": {"deed": "loud_noise", "text": "Loud noises: bombs and Scrolls of Noise", "line": "Sister Hush covers her ears and looks at you for a long time."},
-      "passive": {"name": "Discretion", "text": "+5 Stealth, and busy monsters don't notice when somebody dies near them.", "mods": {"stealth": 5, "discreet": 1}},
-      "powers": [{"ability": "silence", "favour": 25}]
+     "deed": "offering",
+     "text": "Giving me a Magic, Awakened or Legendary piece",
+     "line": "Hm. Give it here."
     }
-  ]
+   ],
+   "love": {
+    "deed": "gear_enchanted",
+    "text": "Enchanting a weapon or armour",
+    "line": "Yes. Again. Harder."
+   },
+   "dislike": {
+    "deed": "unused_enchant",
+    "text": "Going down with an unused enchanting scroll",
+    "line": "You had the hammer in your hand."
+   },
+   "hate": {
+    "deed": "transfer_read",
+    "text": "Reading a Scroll of Transfer, which destroys a good piece",
+    "line": "That was FINISHED. Almost."
+   },
+   "passive": {
+    "name": "Fresh Off the Anvil",
+    "text": "A new kind of weapon or armour is 20% stronger on this floor and the next.",
+    "mods": {
+     "fresh_anvil": 1
+    }
+   },
+   "powers": [
+    {
+     "ability": "set_the_anvil",
+     "favour": 25
+    },
+    {
+     "ability": "temper",
+     "favour": 45
+    }
+   ],
+   "wrath_line": "I'll have a look at that. Hold still."
+  },
+  {
+   "key": "hush",
+   "name": "Sister Hush",
+   "title": "Goddess of Closed Doors",
+   "about": "She never speaks.",
+   "greeting": "Sister Hush looks at you, then at the door behind you. It closes.",
+   "color": [
+    150,
+    170,
+    230
+   ],
+   "silent": true,
+   "likes": [
+    {
+     "deed": "unnoticed_kill",
+     "text": "Killing someone who never noticed you",
+     "line": "Sister Hush nods, very slightly."
+    },
+    {
+     "deed": "sleeper_spared",
+     "text": "Going down without disturbing a sleeper you saw",
+     "line": "Sister Hush pulls a blanket over somebody."
+    }
+   ],
+   "love": {
+    "deed": "unseen_floor",
+    "text": "Leaving a floor where fewer than a third noticed you",
+    "line": "Sister Hush closes the door behind you without a sound."
+   },
+   "dislike": {
+    "deed": "flee",
+    "text": "Taking the stairs while an enemy is after you",
+    "line": "Sister Hush looks at who is following you."
+   },
+   "hate": {
+    "deed": "loud_noise",
+    "text": "Loud noises: bombs and Scrolls of Noise",
+    "line": "Sister Hush covers her ears and looks at you for a long time."
+   },
+   "passive": {
+    "name": "Discretion",
+    "text": "+5 Stealth, and busy monsters don't notice when somebody dies near them.",
+    "mods": {
+     "stealth": 5,
+     "discreet": 1
+    }
+   },
+   "powers": [
+    {
+     "ability": "silence",
+     "favour": 25
+    },
+    {
+     "ability": "forget",
+     "favour": 45
+    }
+   ],
+   "wrath_line": "Somewhere, a door slams. It was not an accident."
+  },
+  {
+   "key": "veshka",
+   "name": "Veshka",
+   "title": "the Green Mother",
+   "about": "She loves everything, far too much.",
+   "greeting": "You're thin. Is that a sword wound? Sit down. Eat something.",
+   "color": [
+    120,
+    205,
+    96
+   ],
+   "likes": [
+    {
+     "deed": "withered_kill",
+     "text": "An enemy dying of poison or bleeding",
+     "line": "Back to the soil, little one."
+    },
+    {
+     "deed": "self_healed",
+     "text": "Healing yourself with a potion or a rest",
+     "line": "There. Was that so hard?"
+    }
+   ],
+   "love": {
+    "deed": "full_health",
+    "text": "Going down in full health",
+    "line": "Look at those cheeks! Off you go."
+   },
+   "dislike": {
+    "deed": "fleeing_kill",
+    "text": "Killing someone who is running away",
+    "line": "He only wanted to go home, dear."
+   },
+   "hate": {
+    "deed": "fire_kill",
+    "text": "Killing with fire",
+    "line": "Not FIRE! Not near the children!"
+   },
+   "passive": {
+    "name": "Redcaps",
+    "text": "Every fifth kill leaves a mushroom. Step on it to heal 6%.",
+    "mods": {
+     "redcaps": 1
+    }
+   },
+   "powers": [
+    {
+     "ability": "supper",
+     "favour": 25
+    },
+    {
+     "ability": "thicket",
+     "favour": 45
+    }
+   ],
+   "wrath_line": "They are my children too. Shh. Hold still."
+  },
+  {
+   "key": "aldren",
+   "name": "Aldren",
+   "title": "the Last Candle",
+   "about": "He guards the light because he is afraid of the dark, and he is very tired.",
+   "greeting": "Hm? No, no. I was awake. Come in. Mind the wax.",
+   "color": [
+    255,
+    224,
+    140
+   ],
+   "likes": [
+    {
+     "deed": "undead_kill",
+     "text": "Destroying an undead, twice per floor",
+     "line": "Good night. A real one, this time."
+    },
+    {
+     "deed": "fair_fight",
+     "text": "Winning against two or more who saw you coming",
+     "line": "In the light. As it should be."
+    }
+   ],
+   "love": {
+    "deed": "champion_faced",
+    "text": "Beating a Champion who saw you coming",
+    "line": "I watched all of it. I was awake for all of it."
+   },
+   "dislike": {
+    "deed": "unaware_kill",
+    "text": "Killing someone awake who never noticed you",
+    "line": "You could have said something."
+   },
+   "hate": {
+    "deed": "sleeper_kill",
+    "text": "Killing someone in their sleep",
+    "line": "They were ASLEEP. Do you know how rare that is?"
+   },
+   "passive": {
+    "name": "Candlelight",
+    "text": "In every fight, the first blow that would take over a third of your health takes only a third.",
+    "mods": {
+     "candlelight": 1
+    }
+   },
+   "powers": [
+    {
+     "ability": "flare",
+     "favour": 25
+    },
+    {
+     "ability": "leave_a_light",
+     "favour": 45
+    }
+   ],
+   "wrath_line": "I can't keep my eyes open for this."
+  },
+  {
+   "key": "ozmund",
+   "name": "Ozmund",
+   "title": "the Unfinished Sentence",
+   "about": "He forgot how the first spell ends.",
+   "greeting": "And then the light... no. The light then... wait. Who are you?",
+   "color": [
+    176,
+    126,
+    240
+   ],
+   "likes": [
+    {
+     "deed": "first_use",
+     "text": "Using an ability, spell, scroll or potion for the first time",
+     "line": "Oh! I had forgotten that one."
+    },
+    {
+     "deed": "varied_fight",
+     "text": "Winning a fight with three different ones",
+     "line": "And a comma, and a comma, and a..."
+    }
+   ],
+   "love": {
+    "deed": "power_learned",
+    "text": "Learning a spell or ability",
+    "line": "A new word! Say it again. Slowly."
+   },
+   "dislike": {
+    "deed": "unread_scroll",
+    "text": "Going down with an unknown scroll",
+    "line": "You aren't going to READ it?"
+   },
+   "hate": {
+    "deed": "repeated_power",
+    "text": "The same ability or spell four times in one fight, except against bosses",
+    "line": "You said that. You said that. You said that. You SAID that."
+   },
+   "passive": {
+    "name": "New Idea",
+    "text": "Your first use of each ability and spell in a fight recharges 25% faster.",
+    "mods": {
+     "new_idea": 1
+    }
+   },
+   "powers": [
+    {
+     "ability": "never_mind",
+     "favour": 25
+    },
+    {
+     "ability": "footnote",
+     "favour": 45
+    }
+   ],
+   "wrath_line": "Where was I? Where were YOU? Who... oh, never mind."
+  },
+  {
+   "key": "hroth",
+   "name": "Hroth",
+   "title": "the Loud",
+   "about": "A showman who can't bear an empty room.",
+   "greeting": "ONLY ONE OF YOU? NO MATTER. MAKE SOME NOISE!",
+   "color": [
+    255,
+    150,
+    70
+   ],
+   "likes": [
+    {
+     "deed": "crowded_kill",
+     "text": "Killing while at least two others fight you",
+     "line": "HA! NEXT!"
+    },
+    {
+     "deed": "champion_beaten",
+     "text": "Beating a Champion",
+     "line": "THAT ONE HAD FANS!"
+    }
+   ],
+   "love": {
+    "deed": "crowd_beaten",
+    "text": "Winning a fight against four or more",
+    "line": "ONLY FOUR? WAIT THERE. I'LL FETCH MORE."
+   },
+   "dislike": {
+    "deed": "unnoticed_kill",
+    "text": "Killing someone who never noticed you",
+    "line": "NOBODY SAW THAT! WHAT WAS THE POINT?"
+   },
+   "hate": {
+    "deed": "flee",
+    "text": "Taking the stairs while an enemy is after you",
+    "line": "COME BACK! THE SHOW ISN'T OVER!"
+   },
+   "passive": {
+    "name": "Showman",
+    "text": "3% more damage for each enemy that is fighting you, up to 15%.",
+    "mods": {
+     "showman": 3
+    }
+   },
+   "powers": [
+    {
+     "ability": "duel",
+     "favour": 25
+    },
+    {
+     "ability": "encore",
+     "favour": 45
+    }
+   ],
+   "wrath_line": "THE CROWD WANTS ITS MONEY BACK! I'M SENDING SOMEONE!"
+  },
+  {
+   "key": "ulla",
+   "name": "Ulla",
+   "title": "Who Counts Scars",
+   "about": "An old soldier who is proud of every wound, yours too.",
+   "greeting": "Let me see your arms. Hm. We'll work on that.",
+   "color": [
+    226,
+    104,
+    92
+   ],
+   "likes": [
+    {
+     "deed": "bloodied_win",
+     "text": "Winning a fight after falling below half of your health",
+     "line": "Now THAT will leave a mark."
+    },
+    {
+     "deed": "heavy_blow",
+     "text": "Surviving a blow that takes over a quarter of your health",
+     "line": "Oh, that's a lovely one. Who gave you that?"
+    }
+   ],
+   "love": {
+    "deed": "champion_bloodied",
+    "text": "Beating a Champion while below half of your health",
+    "line": "Forty-one. I am starting a new arm for you."
+   },
+   "dislike": {
+    "deed": "potion_in_fight",
+    "text": "Drinking a healing potion in a fight",
+    "line": "It's only a scratch. It was."
+   },
+   "hate": {
+    "deed": "early_rest",
+    "text": "Resting with more than half of your health",
+    "line": "Tired? From WHAT?"
+   },
+   "passive": {
+    "name": "Thick Skin",
+    "text": "A blow over a fifth of your health makes you take 10% less damage for the rest of the fight, up to 30%.",
+    "mods": {
+     "thick_skin": 1
+    }
+   },
+   "powers": [
+    {
+     "ability": "walk_it_off",
+     "favour": 25
+    },
+    {
+     "ability": "tell_the_story",
+     "favour": 45
+    }
+   ],
+   "wrath_line": "You forgot how you got those. Let me remind you."
+  },
+  {
+   "key": "tamsin",
+   "name": "Tamsin",
+   "title": "Keeper of Yesterdays",
+   "about": "She keeps what others throw away, and can't let go.",
+   "greeting": "You dropped this, love. It was a Tuesday.",
+   "color": [
+    196,
+    170,
+    236
+   ],
+   "likes": [
+    {
+     "deed": "rewound",
+     "text": "Rewinding",
+     "line": "I put that one in the drawer, love."
+    },
+    {
+     "deed": "went_back",
+     "text": "Going back to an earlier floor, once for each floor",
+     "line": "Oh, you remembered this place too!"
+    }
+   ],
+   "love": {
+    "deed": "narrow_rewind",
+    "text": "Rewinding below a quarter of your health",
+    "line": "That was close. I kept it. I keep all of them."
+   },
+   "dislike": {
+    "deed": "sands_unused",
+    "text": "Going down with all Time Sands unused",
+    "line": "Not one? Nothing at all you would do over?"
+   },
+   "hate": {
+    "deed": "worse_rewind",
+    "text": "Having less health after a rewind than without it",
+    "line": "I gave you that hour back, love. And you did THIS with it?"
+   },
+   "passive": {
+    "name": "Kept Moments",
+    "text": "Your Echo has all of your health instead of half.",
+    "mods": {
+     "kept_moments": 1
+    }
+   },
+   "powers": [
+    {
+     "ability": "give_it_back",
+     "favour": 25
+    },
+    {
+     "ability": "lend_me_tomorrow",
+     "favour": 45
+    }
+   ],
+   "wrath_line": "You lost somebody, love. I found them."
+  }
+ ]
 }

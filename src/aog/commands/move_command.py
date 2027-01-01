@@ -19,12 +19,14 @@ from __future__ import annotations
 from typing import ClassVar
 
 from aog.commands.base_command import BaseCommand, Record
+from aog.content.constants import SLEEPING
 from aog.content import modifier_keys as mk
 from aog.core.base_event import BaseEvent
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.events.entity_moved_event import EntityMovedEvent
 from aog.systems.constants import MOMENTUM_STEPS
+from aog.systems.faith.constants import SLEEPER_KILL
 from aog.systems.faith.duel_rules import DuelRules
 from aog.systems.game_rules import GameRules
 from aog.systems.gear_traits.pace_traits import PaceTraits
@@ -43,6 +45,14 @@ class MoveCommand(BaseCommand):
 
     def to_record(self) -> Record:
         return ["move", self.dx, self.dy]
+
+    def warning(self, world: World, rules: GameRules) -> str:
+        """A blow against a sleeper may well be their last."""
+        x, y = world.player.position.point
+        target = world.blocker_at(x + self.dx, y + self.dy)
+        if target is None or target.monster is None or target.awareness.aware:
+            return ""
+        return SLEEPER_KILL if target.monster.pastime.kind == SLEEPING else ""
 
     def _apply(self, world: World, rules: GameRules, events: list[BaseEvent]) -> int | None:
         if max(abs(self.dx), abs(self.dy)) != 1:

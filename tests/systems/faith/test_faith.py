@@ -115,7 +115,7 @@ def test_winning_against_four_is_loved_once_the_fight_is_over(kit):
     assert world.hero.faith.favour == before + 3 and not world.hero.faith.foes
 
 
-@pytest.mark.parametrize(("god", "change"), [("hroth", -10), ("hush", -2)])
+@pytest.mark.parametrize(("god", "change"), [("hroth", -25), ("hush", -2)])
 def test_fleeing_by_the_stairs(kit, god, change):
     world = field(kit, god, 40)
     victim(kit, world, 3)
@@ -136,19 +136,19 @@ def test_hush_loves_a_floor_that_never_noticed(kit):
 
 
 def test_bombs_are_hated_unless_they_are_silenced(kit):
-    world = field(kit, "hush", 40, "alchemist")
+    world = field(kit, "hush", 60, "alchemist")
     x, y = world.player.position.point
     victim(kit, world, 7, kind="ogre").health.hp = 500
     assert kit.perform(world, "ability", "bomb", x + 4, y) is not None
-    assert world.hero.faith.favour == 30
+    assert world.hero.faith.favour == 35
     world.cooldowns.clear()
     assert kit.perform(world, "ability", "silence", x + 4, y) is not None
     assert kit.perform(world, "ability", "bomb", x + 4, y) is not None
-    assert world.hero.faith.favour == 30
+    assert world.hero.faith.favour == 35
 
 
 def test_an_unknown_scroll_of_noise_is_forgiven(kit):
-    for known, favour in ((False, 40), (True, 30)):
+    for known, favour in ((False, 40), (True, 15)):
         world = field(kit, "hush", 40)
         index = kit.put(world, "scroll_noise")
         world.identification.known.discard("scroll_noise")
@@ -161,9 +161,10 @@ def test_an_unknown_scroll_of_noise_is_forgiven(kit):
 def test_favour_never_leaves_its_range_and_powers_follow_it(kit):
     world, ledger = field(kit, "hush", 30), kit.rules.faith.ledger
     assert "silence" in kit.rules.abilities.for_player(world.hero)
-    for _ in range(5):
-        ledger.judge(world, LOUD_NOISE, 1, [])
-    assert world.hero.faith.favour == 0
+    ledger.judge(world, LOUD_NOISE, 1, [])
+    assert world.hero.faith.favour == 5
+    ledger.judge(world, LOUD_NOISE, 1, [])
+    assert world.hero.faith.favour == -20
     assert "silence" not in kit.rules.abilities.for_player(world.hero)
     assert kit.rules.modifiers.blessing(world.hero) is None
 

@@ -107,7 +107,7 @@ class PlayerController:
         self.stop_looking()
 
     def act(self, command: BaseCommand) -> bool:
-        if self._holds_back(command.deed(self.world, self.rules)):
+        if self._holds_back(command.warning(self.world, self.rules)):
             return True
         return self.session.act(command)
 

@@ -34,16 +34,16 @@ from aog.systems.abilities.blood_terror_ability import BloodTerrorAbility
 from aog.systems.abilities.bomb_ability import BombAbility
 from aog.systems.abilities.brace_ability import BraceAbility
 from aog.systems.abilities.caltrops_ability import CaltropsAbility
-from aog.systems.abilities.cleave_ability import CleaveAbility
 from aog.systems.abilities.chains_of_light_ability import ChainsOfLightAbility
+from aog.systems.abilities.cleave_ability import CleaveAbility
 from aog.systems.abilities.conduit_ability import ConduitAbility
 from aog.systems.abilities.crimson_veil_ability import CrimsonVeilAbility
 from aog.systems.abilities.decoy_ability import DecoyAbility
 from aog.systems.abilities.disarm_ability import DisarmAbility
 from aog.systems.abilities.disengage_ability import DisengageAbility
 from aog.systems.abilities.distill_ability import DistillAbility
+from aog.systems.abilities.divine.divine_abilities import DivineAbilities
 from aog.systems.abilities.driving_shot_ability import DrivingShotAbility
-from aog.systems.abilities.duel_ability import DuelAbility
 from aog.systems.abilities.elemental_bolt_ability import ElementalBoltAbility
 from aog.systems.abilities.elemental_burst_ability import ElementalBurstAbility
 from aog.systems.abilities.elemental_wall_ability import ElementalWallAbility
@@ -71,7 +71,6 @@ from aog.systems.abilities.share_wounds_ability import ShareWoundsAbility
 from aog.systems.abilities.shield_bash_ability import ShieldBashAbility
 from aog.systems.abilities.shield_of_faith_ability import ShieldOfFaithAbility
 from aog.systems.abilities.shrug_off_ability import ShrugOffAbility
-from aog.systems.abilities.silence_ability import SilenceAbility
 from aog.systems.abilities.skullsplitter_ability import SkullsplitterAbility
 from aog.systems.abilities.smoke_bomb_ability import SmokeBombAbility
 from aog.systems.abilities.stone_breaker_ability import StoneBreakerAbility
@@ -93,16 +92,17 @@ from aog.systems.crafts.weapon_sets import WeaponSets
 from aog.systems.elements.absorb_rules import AbsorbRules
 from aog.systems.elements.burst_effects import BurstEffects
 from aog.systems.elements.element_strike import ElementStrike
-from aog.systems.fov_system import FovSystem
 from aog.systems.facts.damage_forecast import DamageForecast
 from aog.systems.facts.fact import Fact
+from aog.systems.faith.power_memory import PowerMemory
+from aog.systems.fov_system import FovSystem
 from aog.systems.projectiles.projectile_system import ProjectileSystem
 from aog.systems.ranged.ranged_system import RangedSystem
 from aog.systems.stats_system import StatsSystem
 from aog.systems.targeting.target_preview import TargetPreview
 from aog.systems.traits.oath_rules import OathRules
-from aog.systems.zones.zone_system import ZoneSystem
 from aog.systems.wound_rules import WoundRules
+from aog.systems.zones.zone_system import ZoneSystem
 
 
 class AbilityRegistry:
@@ -180,8 +180,7 @@ class AbilityRegistry:
             AbsorbAbility(stats, absorb),
             PrimeAbility(stats),
             ConduitAbility(stats, zones),
-            DuelAbility(stats),
-            SilenceAbility(stats, zones),
+            *DivineAbilities.build(stats, zones, afflictions),
         ]
         abilities += [SelfBuffAbility(spec, stats) for spec in SELF_BUFF_SPECS]
         self._by_key = {a.key: a for a in abilities}
@@ -211,6 +210,11 @@ class AbilityRegistry:
     def pace(self, player: Entity, ability: BaseAbility) -> int:
         """Turns this hero needs before the ability is ready again."""
         return AbilityPace.turns(self._stats.modifiers.of(player), ability.cooldown)
+
+    def _new_pace(self, player: Entity, ability: BaseAbility) -> int:
+        """The waiting time that starts now, shorter for a New Idea."""
+        turns, mods = self.pace(player, ability), self._stats.modifiers.of(player)
+        return PowerMemory.pace(player, ability.key, turns) if mods.has(mk.NEW_IDEA) else turns
 
     def facts(self, world: World, player: Entity, ability: BaseAbility) -> tuple[Fact, ...]:
         """The numbers of an ability in the hands of this hero."""
@@ -243,7 +247,7 @@ class AbilityRegistry:
             return reason
         if self.needs_source(world, player, key, source):
             return "Choose an enemy first"
-        preview = self._look(world, player, ability, tile, source)
+        preview = self.look(world, player, ability, tile, source)
         return None if preview.valid else preview.reason
 
     def needs_source(
@@ -256,13 +260,14 @@ class AbilityRegistry:
         )
 
     @staticmethod
-    def _look(
+    def look(
         world: World,
         player: Entity,
         ability: BaseTargetedAbility,
         tile: Point,
         source: Point | None,
     ) -> TargetPreview:
+        """What the ability would do on this tile, whether or not it is ready."""
         if source is not None and isinstance(ability, BaseTwoStepAbility):
             return ability.preview_from(world, player, tile, source)
         return ability.preview(world, player, tile)
@@ -294,7 +299,7 @@ class AbilityRegistry:
         if not isinstance(ability, BaseTargetedAbility):
             return TargetPreview(reason="Unknown ability")
         reason = self.unavailable(world, player, key)
-        preview = self._look(world, player, ability, tile, source)
+        preview = self.look(world, player, ability, tile, source)
         return preview if reason is None else TargetPreview(reason=reason)
 
     def auto_tile(
@@ -309,7 +314,7 @@ class AbilityRegistry:
 
     def spend(self, world: World, player: Entity, ability: BaseAbility) -> int:
         """Pay the shared costs of an ability and return the blood spent."""
-        world.cooldowns[ability.key] = self.pace(player, ability)
+        world.cooldowns[ability.key] = self._new_pace(player, ability)
         cost = self.blood_cost(player, ability)
         player.health.hp -= cost
         WoundRules.note(world, player, cost, player, ability.display_name, "blood")

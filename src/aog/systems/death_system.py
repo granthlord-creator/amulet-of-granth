@@ -120,6 +120,7 @@ class DeathSystem(BaseSystem):
         """Pay out a kill to the real player, even when their Echo landed the blow."""
         assert victim.monster is not None
         world.log(f"The {victim.name} is slain!")
+        self._faith.encores.beaten(world, victim)
         if victim.monster.raised or victim.monster.summoned:
             return
         world.kills += 1

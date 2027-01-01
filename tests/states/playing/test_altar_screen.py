@@ -59,4 +59,4 @@ def test_the_game_asks_once_before_a_hated_deed(machine):  # noqa: F811
     assert state.controller.act(UseItemCommand(index))
     assert state.session.world.turn == 0 and world.hero.faith.favour == 40
     assert state.controller.act(UseItemCommand(index))
-    assert state.session.world.turn == 1 and state.session.world.hero.faith.favour == 30
+    assert state.session.world.turn == 1 and state.session.world.hero.faith.favour == 15

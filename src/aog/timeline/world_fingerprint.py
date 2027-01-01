@@ -15,7 +15,7 @@ Description:
 
 from __future__ import annotations
 
-from dataclasses import astuple
+from dataclasses import astuple, fields
 
 from aog.components.champion_component import ChampionComponent
 from aog.components.court_component import CourtComponent
@@ -73,9 +73,17 @@ class WorldFingerprint:
         faith = hero.faith
         if faith is None:
             return ()
-        tally = tuple(sorted(faith.tally.items()))
-        foes = tuple(sorted(faith.foes))
-        return faith.god, faith.favour, tally, foes, faith.foe_turn, faith.duel
+        values = (getattr(faith, field.name) for field in fields(faith))
+        return tuple(WorldFingerprint._steady(value) for value in values)
+
+    @staticmethod
+    def _steady(value: object) -> object:
+        """The same value in an order that never changes."""
+        if isinstance(value, dict):
+            return tuple(sorted(value.items()))
+        if isinstance(value, set):
+            return tuple(sorted(value))
+        return tuple(value) if isinstance(value, list) else value
 
     @staticmethod
     def _echo(world: World) -> tuple:
@@ -195,7 +203,7 @@ class WorldFingerprint:
             e.awareness.lost_turns,
             status.poison_trail,
             (status.spiked, status.keen_venom, status.jumped_venom, e.awareness.wary),
-            (e.awareness.met, e.awareness.seen_asleep),
+            (e.awareness.met, e.awareness.seen_asleep, e.awareness.ambushed),
             WorldFingerprint._brain(e),
             tuple(sorted(status.buffs.items())),
             (tuple(sorted(status.stamps.items())), status.last_spell),

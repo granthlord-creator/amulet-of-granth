@@ -22,6 +22,7 @@ from aog.core.types import Point
 from aog.ecs.world import World
 from aog.rendering.camera import Camera
 from aog.rendering.constants import TILE
+from aog.systems.faith.constants import REDCAP_HEAL_PCT
 from aog.systems.game_rules import GameRules
 from aog.ui.facts.tome_lines import TomeLines
 from aog.ui.inventory.gear_comparison import GearComparison
@@ -40,6 +41,7 @@ STAIR_LABELS = {
     TileType.STAIRS_UP: "Stairs up",
 }
 
+REDCAP_HINT = f"A redcap: step on it to heal {REDCAP_HEAL_PCT}%"
 BODY_HINT = ("A bell could wake it. Walk into it to break it.", GREY)
 
 
@@ -90,10 +92,12 @@ class HoverInspector:
 
     @staticmethod
     def _trade_label(world: World, tile: Point) -> str | None:
-        """A merchant, or gold that lies in the open."""
+        """A merchant, a mushroom, or gold that lies in the open."""
         shop = world.shops.get(tile)
         if shop is not None:
             return f"{world.content.shops.kinds[shop.kind].name}: walk into the merchant to trade"
+        if tile in world.redcaps():
+            return REDCAP_HINT
         amount = world.gold_piles.get(tile, 0)
         return f"{amount} gold" if amount and world.game_map.walkable[tile] else None
 

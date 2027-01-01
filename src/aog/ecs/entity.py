@@ -46,6 +46,7 @@ class Entity:
     alive: bool = True
     is_echo: bool = False
     echo_pct: int = 50
+    faint: bool = False
     monster: MonsterComponent | None = None
     progression: ProgressionComponent | None = None
     equipment: EquipmentComponent | None = None

@@ -21,10 +21,12 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from aog.commands.equip_command import EquipCommand
+from aog.commands.offer_gear_command import OfferGearCommand
 from aog.commands.pour_potion_command import PourPotionCommand
 from aog.commands.store_weapon_command import StoreWeaponCommand
 from aog.content.constants import SLOT_NAMES
 from aog.ecs.world import World
+from aog.systems.faith.offerings import Offerings
 from aog.systems.game_rules import GameRules
 from aog.ui.inventory.cell_ref import CellRef
 from aog.ui.inventory.constants import SPARE_HANDS
@@ -64,6 +66,9 @@ class ItemVerbs:
                 verbs.append(ItemVerb("p", "Pour into bombs", lambda: planner.act(pour)))
         else:
             verbs = cls._gear(bag, world, rules, ref, key)
+        if Offerings.wanted(world.hero, rules.content, key):
+            offer = OfferGearCommand(ref.bag_index)
+            verbs.append(ItemVerb("g", "Give to Gorrum", lambda: planner.act(offer)))
         destroy = ItemVerb("x", "Destroy", lambda: bag.guard.request(ref))
         return (*verbs, drop, destroy)
 

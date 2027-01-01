@@ -19,7 +19,15 @@ from __future__ import annotations
 from aog.commands.base_command import BaseCommand, Record
 from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
-from aog.systems.faith.constants import LOUD_NOISE, NOISE_SCROLL
+from aog.systems.faith.constants import (
+    HEALING_POTION,
+    LOUD_NOISE,
+    NOISE_SCROLL,
+    POTION_IN_FIGHT,
+    TRANSFER_READ,
+    TRANSFER_SCROLL,
+)
+from aog.systems.faith.foe_watch import FoeWatch
 from aog.systems.faith.silence_rules import SilenceRules
 from aog.systems.game_rules import GameRules
 
@@ -34,16 +42,20 @@ class UseItemCommand(BaseCommand):
         return ["use", self.bag_index, *self.target]
 
     def deed(self, world: World, rules: GameRules) -> str:
-        """A Scroll of Noise is only held against someone who knew what it was."""
+        """A scroll or potion is only held against someone who knew what it was."""
         inventory = world.player.inventory
         if inventory is None or not inventory.is_valid(self.bag_index):
             return ""
         key = inventory.cells[self.bag_index]
-        if key is None or rules.ranged.stacks.split(key)[0] != NOISE_SCROLL:
+        base = rules.ranged.stacks.split(key)[0] if key is not None else ""
+        if not base or not world.identification.knows(base):
             return ""
-        known = world.identification.knows(NOISE_SCROLL)
+        if base == TRANSFER_SCROLL:
+            return TRANSFER_READ
+        if base == HEALING_POTION:
+            return POTION_IN_FIGHT if FoeWatch.after(world) else ""
         muted = SilenceRules.muted(world, world.player.position.point)
-        return LOUD_NOISE if known and not muted else ""
+        return LOUD_NOISE if base == NOISE_SCROLL and not muted else ""
 
     def _apply(self, world: World, rules: GameRules, events: list[BaseEvent]) -> int | None:
         cost = rules.stats.move_time(world.player)

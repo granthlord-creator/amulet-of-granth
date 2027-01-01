@@ -24,18 +24,23 @@ from aog.events.favour_changed_event import FavourChangedEvent
 from aog.systems.faith.constants import (
     DISLIKE,
     FAVOUR,
+    FORGIVEN_FAVOUR,
     HATE,
     LIKE,
     LOVE,
     MAX_FAVOUR,
+    MIN_FAVOUR,
     PASSIVE_FAVOUR,
     PER_FLOOR,
+    WRATH_AT,
 )
+from aog.systems.faith.displeasure import Displeasure
 
 
 class FavourLedger:
-    def __init__(self, content: ContentRegistry) -> None:
+    def __init__(self, content: ContentRegistry, displeasure: Displeasure) -> None:
         self._content = content
+        self.displeasure = displeasure
 
     def god_of(self, faith: FaithComponent | None) -> GodTemplate | None:
         return self._content.gods.get(faith.god) if faith is not None else None
@@ -61,11 +66,23 @@ class FavourLedger:
             return
         faith.tally[mark] = used + 1
         before = faith.favour
-        faith.favour = max(0, min(MAX_FAVOUR, before + FAVOUR[tier]))
+        faith.favour = max(MIN_FAVOUR, min(MAX_FAVOUR, before + FAVOUR[tier]))
         world.log(god.says(words.line), heard=True)
         if faith.favour != before:
             events.append(FavourChangedEvent(god.key, faith.favour - before))
             self._tell_gifts(world, god, before, faith.favour)
+        if tier == HATE:
+            self._punish(world, god, events)
+
+    def _punish(self, world: World, god: GodTemplate, events: list[BaseEvent]) -> None:
+        """Scold the hero, and let the wrath fall when this was one deed too many."""
+        faith = world.hero.faith
+        assert faith is not None
+        self.displeasure.scold(world, god.key, events)
+        if faith.favour <= WRATH_AT:
+            world.log(god.says(god.wrath_line), heard=True)
+            self.displeasure.strike(world, god.key, events)
+            faith.favour = FORGIVEN_FAVOUR
 
     def _tell_gifts(self, world: World, god: GodTemplate, before: int, now: int) -> None:
         """Say which gifts came or went when Favour crossed their marks."""

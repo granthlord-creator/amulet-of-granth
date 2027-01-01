@@ -21,7 +21,8 @@ from aog.core.types import Point
 from aog.ecs.world import World
 from aog.events.ability_used_event import AbilityUsedEvent
 from aog.events.damage_ticked_event import DamageTickedEvent
-from aog.systems.faith.constants import LOUD_NOISE
+from aog.systems.faith.constants import LOUD_NOISE, REPEATED_POWER
+from aog.systems.faith.power_memory import ABILITY, PowerMemory
 from aog.systems.faith.silence_rules import SilenceRules
 from aog.systems.game_rules import GameRules
 
@@ -42,6 +43,8 @@ class UseAbilityCommand(BaseCommand):
 
     def deed(self, world: World, rules: GameRules) -> str:
         ability = rules.abilities.get(self.ability_key)
+        if PowerMemory.too_often(world, self.ability_key):
+            return REPEATED_POWER
         if ability is None or not ability.loud or self.tile is None:
             return ""
         return "" if SilenceRules.muted(world, self.tile) else LOUD_NOISE
@@ -54,6 +57,9 @@ class UseAbilityCommand(BaseCommand):
         if registry.unavailable(world, player, ability.key, self.tile, self.source) is not None:
             return None
         events.append(AbilityUsedEvent(player.eid, ability.key, self.tile))
+        PowerMemory.note(world, ability.key)
+        if not rules.footnotes.is_divine(ability.key):
+            PowerMemory.remember(world, ABILITY, ability.key, self.tile, self.source)
         blood = registry.spend(world, player, ability)
         if blood:
             events.append(DamageTickedEvent(player.eid, blood, "blood"))

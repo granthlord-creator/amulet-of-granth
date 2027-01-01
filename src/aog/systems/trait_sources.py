@@ -36,26 +36,26 @@ class TraitSources:
         self, content: ContentRegistry, modifiers: ModifierSystem, naming: ItemNamingSystem
     ) -> None:
         self._content = content
-        self._modifiers = modifiers
+        self.modifiers = modifiers
         self._naming = naming
 
     def traits(self, player: Entity) -> list[Trait]:
         """Kind, label, attribute points and modifiers of the race, the class and each perk."""
-        race, klass = self._modifiers.race(player), self._modifiers.player_class(player)
+        race, klass = self.modifiers.race(player), self.modifiers.player_class(player)
         rows: list[Trait] = [
             (RACE, f"{race.name} race", race.stats, race.mods),
             (CLASS, f"{klass.name} class", klass.stats, klass.mods),
         ]
-        for perk in self._modifiers.perks(player):
+        for perk in self.modifiers.perks(player):
             note = "mutation" if perk.mutation else "perk"
             rows.append((PERK, f"{perk.name} {note}", perk.stats, perk.mods))
-        god = self._modifiers.blessing(player)
+        god = self.modifiers.blessing(player)
         if god is not None:
             rows.append((PERK, f"{god.passive_name} from {god.name}", {}, god.mods))
         return rows
 
     def has(self, player: Entity, key: str) -> bool:
-        return self._modifiers.of(player).has(key)
+        return self.modifiers.of(player).has(key)
 
     def attribute(self, player: Entity, key: str) -> list[StatSource]:
         return [

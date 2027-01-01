@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from aog.systems.habits.focus_habit import FOCUS, FocusHabit
 from aog.systems.habits.magazine import Magazine
+from aog.ui.faith.faith_chips import FaithChips
 from aog.ui.hud_state import HudState
 from aog.ui.status_chip import StatusChip
 from aog.ui.theme.constants import BRASS_LIGHT, LOSS, TIME
@@ -34,6 +35,7 @@ class HabitChips:
             label = f"Bolts ready: {left}" if left else "Empty: reload"
             about = "Reloading takes a turn. 2 turns without a shot also do it."
             chips.append(StatusChip("bow", label, 0, BRASS_LIGHT if left else LOSS, about))
+        chips += FaithChips.of(hud)
         focus = FocusHabit.pct(player, mods)
         if focus:
             about = "For your next spell or ability. Walking breaks it."

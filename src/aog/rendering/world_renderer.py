@@ -24,13 +24,13 @@ from aog.rendering.afterimage_renderer import AfterimageRenderer
 from aog.rendering.ailments import AilmentRenderer
 from aog.rendering.altar_renderer import AltarRenderer, SignPainter
 from aog.rendering.awareness_marker_renderer import AwarenessMarkerRenderer
-from aog.rendering.element_mark_renderer import ElementMarkRenderer
 from aog.rendering.brazier_renderer import BrazierRenderer
 from aog.rendering.champion_glow_renderer import ChampionGlowRenderer
 from aog.rendering.coffin_renderer import CoffinRenderer
 from aog.rendering.court_renderer import CourtRenderer
 from aog.rendering.danger_mark_renderer import DangerMarkRenderer
 from aog.rendering.effects_renderer import EffectsRenderer
+from aog.rendering.element_mark_renderer import ElementMarkRenderer
 from aog.rendering.entity_renderer import EntityRenderer
 from aog.rendering.floor_item_renderer import FloorItemRenderer
 from aog.rendering.fog_cloud_renderer import FogCloudRenderer
@@ -45,6 +45,7 @@ from aog.rendering.lighting.candle_snuffer import CandleSnuffer
 from aog.rendering.lighting.light_sprite_book import LightSpriteBook
 from aog.rendering.map_surface_builder import MapSurfaceBuilder
 from aog.rendering.projectile_renderer import ProjectileRenderer
+from aog.rendering.redcap_renderer import RedcapRenderer
 from aog.rendering.remains_renderer import RemainsRenderer
 from aog.rendering.scene import Scene
 from aog.rendering.shield_renderer import ShieldRenderer
@@ -110,9 +111,9 @@ class WorldRenderer:
         self._map_surface: pygame.Surface | None = None
 
     def map_surface(self, world: World) -> pygame.Surface:
-        if id(world.game_map) != self._map_id or self._map_surface is None:
+        if id(world.game_map.ground) != self._map_id or self._map_surface is None:
             self._map_surface = self._maps.build(world.game_map)
-            self._map_id = id(world.game_map)
+            self._map_id = id(world.game_map.ground)
             self._fog.invalidate()
             self._cover.invalidate()
             self._sprites.clear()
@@ -144,6 +145,7 @@ class WorldRenderer:
         CoffinRenderer.draw(screen, world, scene.explored, self._atlas.props, offset)
         self._altars.draw(screen, world, scene.explored, self._atlas.props, offset)
         self._shops.draw(screen, world, scene.explored, self._atlas.props, offset)
+        RedcapRenderer.draw(screen, world, scene.explored, self._atlas.props, offset, clock)
         self._court.draw_coffins(screen, world, scene.explored, self._atlas.props, offset)
         self._threats.draw(screen, world, offset, clock)
         self._auras.draw(screen, world, stage, visuals, offset, clock, GROUND)

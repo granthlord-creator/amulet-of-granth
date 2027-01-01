@@ -25,6 +25,7 @@ from aog.content.race_template import RaceTemplate
 from aog.content.talent_template import TalentTemplate
 from aog.ecs.entity import Entity
 from aog.systems.faith.constants import PASSIVE_FAVOUR
+from aog.systems.faith.power_muddle import PowerMuddle
 from aog.systems.traits.modifiers import Modifiers
 from aog.systems.traits.worn_modifiers import WornModifiers
 
@@ -68,8 +69,12 @@ class ModifierSystem:
         """The abilities of the class, those learned later and a god's, in hotbar order."""
         if entity.progression is None:
             return ()
+        return PowerMuddle.apply(entity, self.class_ability_keys(entity) + self.divine(entity))
+
+    def class_ability_keys(self, entity: Entity) -> tuple[str, ...]:
+        """The abilities that the hero owes to nobody."""
         learned = tuple(talent.key for talent in self.talents(entity) if talent.ability)
-        return self.player_class(entity).abilities + learned + self.divine(entity)
+        return self.player_class(entity).abilities + learned
 
     def blessing(self, entity: Entity) -> GodTemplate | None:
         """The god whose passive gift the hero has right now."""

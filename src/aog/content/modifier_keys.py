@@ -258,6 +258,12 @@ TWICE_FUSED = "twice_fused"
 TRUE_FUSION = "true_fusion"
 SHOWMAN = "showman"
 DISCREET = "discreet"
+FRESH_ANVIL = "fresh_anvil"
+REDCAPS = "redcaps"
+CANDLELIGHT = "candlelight"
+NEW_IDEA = "new_idea"
+THICK_SKIN = "thick_skin"
+KEPT_MOMENTS = "kept_moments"
 
 FUSSY_SCHOOLS = ("fire", "frost", "lightning", "poison", "blood", "earth", "wind")
 

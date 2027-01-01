@@ -22,6 +22,7 @@ from typing import ClassVar
 from aog.core.base_event import BaseEvent
 from aog.commands.undo_snapshot_protocol import UndoSnapshotProtocol
 from aog.ecs.world import World
+from aog.systems.faith.borrowed_time import BorrowedTime
 from aog.systems.game_rules import GameRules
 from aog.systems.gear_traits.pace_traits import PaceTraits
 from aog.systems.habits.focus_habit import FocusHabit
@@ -57,6 +58,9 @@ class BaseCommand(ABC):
         rules.gold.collect(world, events)
         if world.floor == floor and world.player.position.point != start:
             WardOff.hero_moved(world, start)
+            rules.thicket.crossed(world, world.hero, start, events)
+        rules.faith.redcaps.eat(world, events)
+        cost = BorrowedTime.cost(world, cost)
         if self.takes_time:
             self._change_pace(world)
             moved = world.player.position.point != start
@@ -75,6 +79,10 @@ class BaseCommand(ABC):
     def deed(self, world: World, rules: GameRules) -> str:
         """What a god would call this command, known before it happens; empty for most."""
         return ""
+
+    def warning(self, world: World, rules: GameRules) -> str:
+        """The deed that the game should ask about before it happens."""
+        return self.deed(world, rules)
 
     def _is_magic(self, rules: GameRules) -> bool:
         """Whether the command used magic, which spends the Focus of a staff."""

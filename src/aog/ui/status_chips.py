@@ -95,8 +95,23 @@ BUFF_ICONS = {
     "nervous": "boot",
     "impatient": "down",
     "tipsy": "flask",
+    "temper": "shield",
+    "supper": "flask",
+    "lent": "clock",
+    "owed": "clock",
+    "sulking": "down",
+    "belled": "down",
+    "overfed": "down",
+    "dimmed": "down",
+    "mixed_up": "down",
+    "unhealed": "down",
 }
-HARMFUL = frozenset({"sloth", "rooted", "weakened", "impatient"})
+HARMFUL = frozenset(
+    {
+        *("sloth", "rooted", "weakened", "impatient", "owed"),
+        *("sulking", "belled", "overfed", "dimmed", "mixed_up", "unhealed"),
+    }
+)
 CHIP_HEIGHT = 30
 ABOUT_POISON = KEYWORDS["Poison"][1]
 ABOUT_BLEED = KEYWORDS["Bleed"][1]

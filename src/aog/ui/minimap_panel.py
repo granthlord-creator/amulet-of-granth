@@ -66,6 +66,8 @@ class MinimapPanel:
         for spot in world.gold_piles:
             if world.game_map.walkable[spot] and (senses_items or explored[spot]):
                 self._dot(screen, corner, unit, spot, SAND, 0)
+        for spot in world.redcaps():
+            self._dot(screen, corner, unit, spot, LOSS, 0)
         for spot, shop in world.shops.items():
             if explored[spot]:
                 kind = world.content.shops.kinds[shop.kind]

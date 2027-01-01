@@ -20,6 +20,7 @@ import tcod
 from aog.content import modifier_keys as mk
 from aog.ecs.world import World
 from aog.systems.constants import SIGHT_RADIUS
+from aog.systems.faith.constants import DARK_SIGHT, DIMMED, DIMMED_SIGHT, LEAST_SIGHT
 from aog.systems.traits.modifier_system import ModifierSystem
 
 
@@ -28,7 +29,7 @@ class FovSystem:
         self._modifiers = modifiers
 
     def update(self, world: World) -> None:
-        transparent = world.game_map.transparent
+        transparent = world.game_map.ground.transparent
         if world.fog:
             transparent = transparent.copy()
             for point in world.fog:
@@ -37,7 +38,17 @@ class FovSystem:
         world.visible = tcod.map.compute_fov(
             transparent,
             (position.x, position.y),
-            radius=SIGHT_RADIUS + self._modifiers.of(world.player).get(mk.EAGLE_EYE),
+            radius=self._radius(world),
             light_walls=True,
             algorithm=tcod.constants.FOV_SYMMETRIC_SHADOWCAST,
         )
+
+    def _radius(self, world: World) -> int:
+        """How far the hero sees, which an angry god can make a lot less."""
+        player, faith = world.player, world.hero.faith
+        radius = SIGHT_RADIUS + self._modifiers.of(player).get(mk.EAGLE_EYE)
+        if DIMMED in player.status.buffs:
+            radius -= DIMMED_SIGHT
+        if faith is not None and faith.dark_floor == world.floor:
+            radius = min(radius, DARK_SIGHT)
+        return max(LEAST_SIGHT, radius)

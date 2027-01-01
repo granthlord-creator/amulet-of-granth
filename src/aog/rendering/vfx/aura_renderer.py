@@ -21,6 +21,7 @@ import pygame
 
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
+from aog.effects.divine_art import DIVINE_AURAS, LENT_ART
 from aog.effects.vfx.constants import ART_FPS, AURA
 from aog.rendering.constants import TILE
 from aog.rendering.vfx.frame_book import FrameBook
@@ -31,7 +32,7 @@ if TYPE_CHECKING:
     from aog.effects.vfx.effect_stage import EffectStage
 
 AEGIS = "aegis"
-AURA_BUFFS = ("rampage", "flowing_water")
+AURA_BUFFS = ("rampage", "flowing_water", *DIVINE_AURAS)
 
 
 class AuraRenderer:
@@ -41,7 +42,7 @@ class AuraRenderer:
 
     @staticmethod
     def worn(hero: Entity) -> tuple[str, ...]:
-        keys = [key for key in AURA_BUFFS if key in hero.status.buffs]
+        keys = [LENT_ART.get(key, key) for key in AURA_BUFFS if key in hero.status.buffs]
         if hero.craft is not None and hero.craft.aegis_up:
             keys.append(AEGIS)
         return tuple(keys)

@@ -18,6 +18,8 @@ from __future__ import annotations
 from aog.commands.base_command import BaseCommand, Record
 from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
+from aog.systems.faith.constants import REPEATED_POWER
+from aog.systems.faith.power_memory import PowerMemory
 from aog.systems.game_rules import GameRules
 
 
@@ -30,6 +32,9 @@ class CastSpellCommand(BaseCommand):
 
     def to_record(self) -> Record:
         return ["cast", self.spell_key, self.x, self.y]
+
+    def deed(self, world: World, rules: GameRules) -> str:
+        return REPEATED_POWER if PowerMemory.too_often(world, self.spell_key) else ""
 
     def _is_magic(self, rules: GameRules) -> bool:
         return True

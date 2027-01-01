@@ -19,6 +19,7 @@ from aog.content import modifier_keys as mk
 from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.systems.derived_stats import DerivedStats
+from aog.systems.faith.blessed_hide import BlessedHide
 from aog.systems.trinkets.constants import DUG_IN, HEAVY_PART, VENGEFUL
 
 
@@ -41,6 +42,7 @@ class GuardTraits:
             world.log("Your amulet flares and takes half of the blow.")
         if mods.has(mk.VENGEFUL):
             buffs[VENGEFUL] = 1
+        left = BlessedHide.soften(world, player, left, stats)
         return max(1, round(left))
 
     @staticmethod

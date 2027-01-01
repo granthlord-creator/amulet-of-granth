@@ -43,5 +43,6 @@ class GodContentLoader:
             passive_text=passive["text"],
             mods=dict(passive["mods"]),
             powers=tuple(GodPower(**power) for power in record["powers"]),
+            wrath_line=record["wrath_line"],
             silent=record.get("silent", False),
         )

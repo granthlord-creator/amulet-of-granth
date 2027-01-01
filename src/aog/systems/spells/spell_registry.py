@@ -30,6 +30,7 @@ from aog.systems.elements.absorb_rules import AbsorbRules
 from aog.systems.elements.constants import ELEMENTS
 from aog.systems.elements.element_forecast import ElementForecast
 from aog.systems.elements.element_reactions import ElementReactions
+from aog.systems.faith.power_memory import SPELL, PowerMemory
 from aog.systems.faith.silence_rules import SilenceRules
 from aog.systems.fov_system import FovSystem
 from aog.systems.mana.mana_system import ManaSystem
@@ -146,7 +147,8 @@ class SpellRegistry:
         spell = self._by_key.get(key)
         if spell is None or self.unavailable(world, player, key, tile) is not None:
             return None
-        world.cooldowns[key] = spell.cooldown
+        PowerMemory.note(world, key)
+        world.cooldowns[key] = self._pace(player, key, spell.cooldown)
         careful = self._stats.modifiers.of(player).has(mk.THOUGHTFUL)
         if not careful:
             self._pay(world, player, spell.template)
@@ -155,7 +157,13 @@ class SpellRegistry:
             return self._stats.move_time(player)
         if careful:
             self._pay(world, player, spell.template)
+        PowerMemory.remember(world, SPELL, key, tile)
         return spell.cast(world, player, tile, events)
+
+    def _pace(self, player: Entity, key: str, turns: int) -> int:
+        """The waiting time of a spell, shorter for a New Idea."""
+        idea = self._stats.modifiers.of(player).has(mk.NEW_IDEA)
+        return PowerMemory.pace(player, key, turns) if idea and turns else turns
 
     def release(
         self,

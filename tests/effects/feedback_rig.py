@@ -26,6 +26,7 @@ from aog.effects.combat_feedback import CombatFeedback
 from aog.effects.echo_feedback import EchoFeedback
 from aog.effects.effects_layer import EffectsLayer
 from aog.effects.element_style_book import ElementStyleBook
+from aog.effects.faith_feedback import FaithFeedback
 from aog.effects.feedback_context import FeedbackContext
 from aog.effects.impact_tracker import ImpactTracker
 from aog.effects.magic_feedback import MagicFeedback
@@ -48,6 +49,7 @@ OBSERVERS = (
     ProjectileFeedback,
     SpellFeedback,
     AbilityFeedback,
+    FaithFeedback,
 )
 
 

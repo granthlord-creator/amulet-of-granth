@@ -36,6 +36,7 @@ from aog.commands.make_potion_command import MakePotionCommand
 from aog.commands.memorize_spell_command import MemorizeSpellCommand
 from aog.commands.move_command import MoveCommand
 from aog.commands.move_in_bag_command import MoveInBagCommand
+from aog.commands.offer_gear_command import OfferGearCommand
 from aog.commands.pick_up_command import PickUpCommand
 from aog.commands.pour_potion_command import PourPotionCommand
 from aog.commands.pray_command import PrayCommand
@@ -83,6 +84,7 @@ COMMANDS: dict[str, type[BaseCommand]] = {
     "memorize": MemorizeSpellCommand,
     "send_echo": SendEchoCommand,
     "pray": PrayCommand,
+    "offer": OfferGearCommand,
     "buy": BuyCommand,
     "look_over": LookOverCommand,
     **DEBUG_COMMANDS,

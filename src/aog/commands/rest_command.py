@@ -21,6 +21,7 @@ from aog.commands.base_command import BaseCommand, Record
 from aog.core.base_event import BaseEvent
 from aog.ecs.world import World
 from aog.systems.constants import REST_DREAMS
+from aog.systems.faith.constants import EARLY_REST, SELF_HEALED
 from aog.systems.game_rules import GameRules
 
 
@@ -30,8 +31,15 @@ class RestCommand(BaseCommand):
     def to_record(self) -> Record:
         return ["rest"]
 
+    def deed(self, world: World, rules: GameRules) -> str:
+        health = world.hero.health.hp
+        return EARLY_REST if health * 2 > rules.stats.max_hp(world.hero) else ""
+
     def _apply(self, world: World, rules: GameRules, events: list[BaseEvent]) -> int | None:
         if rules.rests.refusal(world) is not None:
             return None
+        hurt = world.hero.health.hp < rules.stats.max_hp(world.hero)
         rules.rests.recover(world, events)
+        if hurt and world.hero.faith is not None:
+            world.hero.faith.tell(SELF_HEALED)
         return rules.stats.move_time(world.player)

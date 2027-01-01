@@ -30,6 +30,7 @@ class AwarenessComponent:
     blind_goal: Point | None = None
     met: bool = False
     seen_asleep: bool = False
+    ambushed: bool = False
 
     def notice(self, point: Point) -> None:
         self.aware = True

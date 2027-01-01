@@ -21,6 +21,7 @@ from collections import deque
 
 from aog.commands.base_command import BaseCommand, Record
 from aog.commands.buy_command import BuyCommand
+from aog.commands.take_stairs_command import TakeStairsCommand
 from aog.content import modifier_keys as mk
 from aog.content.character_choice import CharacterChoice
 from aog.core.base_event import BaseEvent
@@ -29,6 +30,7 @@ from aog.ecs.world import World
 from aog.events.floor_changed_event import FloorChangedEvent
 from aog.events.time_sand_bought_event import TimeSandBoughtEvent
 from aog.systems.bosses.boss_rules import BossRules
+from aog.systems.faith.constants import TAMSIN
 from aog.systems.game_rules import GameRules
 from aog.systems.traits.modifiers import Modifiers
 from aog.timeline.checkpoint import Checkpoint
@@ -91,12 +93,17 @@ class Timeline:
 
     @property
     def sand(self) -> int:
-        """Time Sands left to spend; those held by a living Sandthief on this floor are out of reach."""
-        return max(0, self.owned_sand - self._held_sand())
+        """Time Sands left to spend, without those that a Sandthief or an angry god holds."""
+        return max(0, self.owned_sand - self._held_sand() - self._stuck_sand())
 
     @sand.setter
     def sand(self, value: int) -> None:
-        self.owned_sand = value + self._held_sand()
+        self.owned_sand = value + self._held_sand() + self._stuck_sand()
+
+    def _stuck_sand(self) -> int:
+        """The Sand that an angry Tamsin keeps shut until the next floor."""
+        faith = self.world.hero.faith
+        return int(faith is not None and 0 < faith.stuck_floor and self.owned_sand > 0)
 
     def _held_sand(self) -> int:
         champions = (m.monster.champion for m in self.world.monsters() if m.monster is not None)
@@ -177,6 +184,8 @@ class Timeline:
                 self.journal.append(command.to_record())
                 self.revision += 1
             return events
+        if isinstance(command, TakeStairsCommand) and not replaying:
+            command.sands_full = self._tamsin_counts()
         was_fighting = BossRules.fighting(self.world)
         memento = WorldMemento.capture(self.world, len(self.journal), self._recording)
         released = self._release_echo(self.world)
@@ -204,6 +213,11 @@ class Timeline:
         self.dreams = max(0, self.dreams - command.dream_cost)
         self.revision += 1
         return events
+
+    def _tamsin_counts(self) -> bool:
+        """Whether Tamsin would find every Time Sand unused."""
+        faith = self.world.hero.faith
+        return faith is not None and faith.god == TAMSIN and self.owned_sand >= self.max_sand
 
     def _seal(self) -> None:
         """Boss fights and bought Sands are final, so no rewind crosses this moment."""
@@ -282,9 +296,11 @@ class Timeline:
             self._mementos.pop()
             self._gain_dreams(command.dream_cost)
             before = command.undo()
-            turn = EchoRecorder.record(command, before, self.world)
+            turn_end, first = self.world, not self._recording
+            turn = EchoRecorder.record(command, before, turn_end)
             self._recording = (turn, *self._recording)
             self.world = before
+            self._rules.faith.yesterdays.rewound(turn_end, before, first)
             self._quicken(before)
             while self.history.pop() is not command:
                 pass

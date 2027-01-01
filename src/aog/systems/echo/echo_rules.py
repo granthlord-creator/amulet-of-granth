@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 
+from aog.content import modifier_keys as mk
 from aog.ecs.entity import Entity
 from aog.systems.derived_stats import DerivedStats
 
@@ -31,9 +32,10 @@ class EchoRules:
 
     @classmethod
     def weaken(cls, stats: DerivedStats) -> DerivedStats:
+        kept = stats.mods.has(mk.KEPT_MOMENTS)
         return replace(
             stats,
-            max_hp=max(1, cls._share(stats.max_hp)),
+            max_hp=stats.max_hp if kept else max(1, cls._share(stats.max_hp)),
             defense=cls._share(stats.defense),
             dodge=cls._share(stats.dodge),
             block=cls._share(stats.block),
@@ -43,7 +45,7 @@ class EchoRules:
     @classmethod
     def dealt(cls, attacker: Entity, amount: int) -> int:
         """Damage left when this attacker deals it; a blow that hurt still hurts by one."""
-        if not attacker.is_echo or amount <= 0:
+        if not (attacker.is_echo or attacker.faint) or amount <= 0:
             return amount
         return max(1, amount * attacker.echo_pct // 100)
 

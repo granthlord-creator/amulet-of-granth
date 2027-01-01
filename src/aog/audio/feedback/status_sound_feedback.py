@@ -40,6 +40,8 @@ HARMFUL = frozenset({"poison", "bleed", "fizzle", "weakened"})
 HARMFUL |= {"sand_stolen", "risen", "bell_raised"}
 # Good news on an enemy, but bad news on the hero.
 HERO_HARMFUL = frozenset({"sloth", "rooted", "impatient"})
+# A god who scolds or strikes.
+ANGER = ("scolded_", "wrath_")
 HERO_HARMFUL |= {"burn", "rot", "venom", "poison_dot", "blood"}
 
 
@@ -64,7 +66,7 @@ class StatusSoundFeedback:
     def on_status(self, event: StatusAppliedEvent) -> None:
         if event.status == TOOK_BACK:
             return
-        harmful = event.status in HARMFUL
+        harmful = event.status in HARMFUL or event.status.startswith(ANGER)
         if event.status in HERO_HARMFUL:
             harmful = self._c.entity(event.eid).is_player
         cue = SoundCue.STATUS_BAD if harmful else SoundCue.STATUS_BUFF

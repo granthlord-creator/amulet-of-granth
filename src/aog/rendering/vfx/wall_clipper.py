@@ -57,6 +57,7 @@ class WallClipper:
         alpha: int = 255,
     ) -> None:
         """Draw a picture whose top left corner is given in map pixels."""
+        game_map = game_map.ground  # An anvil must not hide its own picture.
         at = (int(corner[0]), int(corner[1]))
         key = (id(image), at, frozenset(sources), hidden, layer == OVER, falling)
         cut = self._cut(game_map, image, key)
