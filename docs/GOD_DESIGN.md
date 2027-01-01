@@ -1,6 +1,6 @@
 # God design
 
-The sixth draft, written on 2026-12-29. Nothing here is built. The research behind it is in [GOD_RESEARCH.md](GOD_RESEARCH.md).
+The seventh draft, written on 2027-01-01. Hroth and Hush are partly built. The research behind it is in [GOD_RESEARCH.md](GOD_RESEARCH.md).
 
 **Decided by Kemal**
 
@@ -13,6 +13,8 @@ The sixth draft, written on 2026-12-29. Nothing here is built. The research behi
 - Every god has their own **equipment that only the devout can wear**.
 - No god punishes you for changing to better gear. This is a game about finding it.
 - DCSS is the inspiration, but not something to copy.
+- Kemal wants to see the whole draft before the other gods are built.
+- All nine gods share a hall, the **Polytheistic Sanctuary**. See [SANCTUARY_DESIGN.md](SANCTUARY_DESIGN.md).
 
 Everything else is a *proposal*, and all numbers are first guesses.
 
@@ -245,6 +247,48 @@ He has seen everything twice. *"Do something. No, not that. I've seen that. Toda
 - **Scolding:** a prank, such as every item in your bag having a silly name for a while.
 - **Wrath:** something you wear is now a hat. It turns back after a floor.
 
+### Numbers and limits for the powers
+
+New in this draft, after comparing every power with the game as it is now. Recharge times are for a hero without bonuses.
+
+| God | Power | Reach | Recharge | Limits |
+|---|---|---|---|---|
+| **Gorrum** | Fresh Off the Anvil | – | – | Counts once for each *kind* of item, so a second plain Iron Sword is not new. What you wore when you joined isn't new either |
+| | Set the Anvil | 5 tiles | 25 turns | Never on stairs or on somebody. Arrows and spells stop at it |
+| | Temper | You | 25 turns | At most +15 Defense |
+| **Hush** | Forget | 6 tiles | 25 turns | A thief forgets you but keeps what it took |
+| **Veshka** | Supper | You | 30 turns | Poison and bleeding don't stop it |
+| | Thicket | 6 tiles | 25 turns | You are hurt too if you walk through it. It doesn't block arrows |
+| **Aldren** | Flare | 4 tiles around you | 25 turns | Bosses are blinded for 1 turn |
+| | Leave a Light | 5 tiles | 25 turns | Sleepers stay asleep, and bosses ignore it |
+| **Ozmund** | Never Mind | Everyone in sight | 30 turns | Arrows that already fly still hit |
+| | Footnote | The same target, or the nearest enemy | 30 turns | Never repeats itself or another god's power |
+| **Hroth** | Encore | 8 tiles | 30 turns | Never a boss |
+| **Ulla** | Walk It Off | You | 25 turns | – |
+| | Tell the Story | 3 tiles around you | 25 turns | Champions are afraid for 1 turn |
+| **Tamsin** | Give It Back | 8 tiles | 20 turns | Each rewind can be given back once, at most as much as your full health |
+| | Lend Me Tomorrow | You | 30 turns | Not while you still owe a turn |
+| **Pim** | Do Something | You | 20 turns | See the list below |
+| | Swap | 6 tiles | 25 turns | Never a boss. Health moves by at most 30% of yours, or it would be the best heal in the game |
+
+**Pim's six effects,** in a random order that repeats once all six have come: everyone nearby changes places. Every enemy in sight dances for 2 turns. A potion appears in your bag. You shrink, and the next three attacks miss you. The nearest enemy gets a hat and forgets why it was angry. All doors on the floor open at once.
+
+**Who did it?** For Veshka, the last damage decides. A burning enemy that bleeds to death counts as bleeding.
+
+**Rewinding with Tamsin:** her Favour doesn't go back when you rewind, neither what you earned nor what you lost. She is the only god who remembers.
+
+**How often there is something to like,** counted in 40 generated Dungeons:
+
+| Share of floors with | Dungeon 1 to 5 | Dungeon 6 to 9 | Dungeon 10 to 14 |
+|---|---|---|---|
+| Magic or better gear on the floor (Gorrum) | 78% | 84% | 86% |
+| A tome (Ozmund) | 46% | 48% | 52% |
+| A Champion (Aldren, Hroth, Ulla) | 70% | 100% | 100% |
+| An undead (Aldren) | 12% | 70% | 85% |
+| Someone asleep (Hush) | 93% | 92% | 93% |
+
+Only Aldren is slow at first, when his altar stands on Dungeon 4 or 5.
+
 ## 3. Rivals
 
 | Pair | Why |
@@ -314,10 +358,11 @@ The other seven gods are still guesses, because this program doesn't sneak, rewi
 
 **Suggested order**
 
-1. The shared system with **Hroth and Hush**, relics included. They are rivals, so what one likes tests what the other dislikes.
-2. **Gorrum, Aldren and Veshka.**
-3. **Ozmund, Ulla and Pim.**
-4. **Tamsin**, because of time.
+1. The **second actives of Hroth and Hush**, then **Gorrum, Aldren and Veshka** with likes, passives and both actives.
+2. **Ozmund, Ulla and Pim,** the same way.
+3. **Tamsin**, because of time.
+4. For all nine together: **last gifts, relics, scolding and wrath.**
+5. The [Sanctuary](SANCTUARY_DESIGN.md) with the first portal, then rivals and idols.
 
 ## 8. Questions for Kemal
 
@@ -325,7 +370,6 @@ The other seven gods are still guesses, because this program doesn't sneak, rewi
 2. **Losing the relic** below 60 Favour: it slips off, as drafted? Or does it stay on without its power?
 3. **Rewinding a mistake:** if you rewind something your god hates, is it forgotten, as drafted? Or does the god remember?
 4. **Paladins:** should they still get something extra from their god, as you decided earlier? *Suggestion:* they start at 20 Favour instead of 10, and nothing else.
-5. **Ulla** instead of Bram?
-6. **Which gods or relics** still feel flat?
+5. **Which gods or relics** still feel flat?
 
 **Put aside:** Bram, the Lost Traveller, who was replaced by Ulla. The minigames of the second draft and the Quarrel, a scene in which your answer changes an ability. All of them are in the history of this file.

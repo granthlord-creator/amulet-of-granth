@@ -4,6 +4,10 @@
 
 **Runs saved before this version can't be continued,** because every floor now holds gold and some hold shops.
 
+### Old Grumhold
+
+- He has 200 health instead of 150. Everything else about him stays the same.
+
 ### Gold and shops
 
 - **Gold lies on every floor,** except where a boss lives. Walk over it to pick it up, which costs nothing. The purse is shown beside the buttons under the small map.

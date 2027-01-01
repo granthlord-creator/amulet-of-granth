@@ -1061,7 +1061,7 @@ He waits on floor 15, in one big hall with six burning braziers.
 
 | Health | Attack | Defense | Speed | Healing | XP |
 |---|---|---|---|---|---|
-| 150 | 8 to 10, swing 150% | 20 | 7, then 9 | 7 a turn | 480 |
+| 200 | 8 to 10, swing 150% | 20 | 7, then 9 | 7 a turn | 480 |
 
 | Move | What it does |
 |---|---|

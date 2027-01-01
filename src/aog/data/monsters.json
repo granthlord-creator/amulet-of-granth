@@ -295,7 +295,7 @@
   {
     "key": "grumhold",
     "name": "Old Grumhold",
-    "hp": 150,
+    "hp": 200,
     "attack": 8,
     "defense": 20,
     "perception": 60,
