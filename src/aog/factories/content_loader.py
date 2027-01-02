@@ -33,6 +33,7 @@ from aog.content.progression_rules import ProgressionRules
 from aog.content.ranked_gear_forge import RankedGearForge
 from aog.content.special_spawns import SpecialSpawn, SpecialTable
 from aog.content.trinket_forge import TrinketForge
+from aog.content.trait_pairs import TraitPairs
 from aog.content.vault_template import VaultTemplate
 from aog.factories.champion_content_loader import ChampionContentLoader
 from aog.factories.character_content_loader import CharacterContentLoader
@@ -85,6 +86,8 @@ class ContentLoader:
         }
         floors_data, gods = self._read("floors.json"), self._read("gods.json")
         characters = CharacterContentLoader()
+        ranks = GearRankLoader.catalog(self._read("gear_ranks.json"))
+        trinkets = TrinketLoader.catalog(self._read("trinkets.json"))
         scenes = self._read("scenes.json")
         arguments = tuple(
             ArgumentScript(tuple(r["lines"]), tuple(r["kinds"]))
@@ -101,8 +104,8 @@ class ContentLoader:
             },
             items=items,
             gear=gear,
-            ranks=RankedGearForge(GearRankLoader.catalog(self._read("gear_ranks.json")), items),
-            trinkets=TrinketForge(TrinketLoader.catalog(self._read("trinkets.json"))),
+            ranks=RankedGearForge(ranks, items),
+            trinkets=TrinketForge(trinkets),
             elements={
                 r["key"]: ElementTemplate(**_with_colors(r))
                 for r in self._read("elements.json")
@@ -141,6 +144,9 @@ class ContentLoader:
             altar_floors=tuple(gods["altar_floors"]),
             altar_count=tuple(gods["altar_count"]),
             temple_floors=tuple(gods["temple_floors"]),
+            pairs=TraitPairs.build(
+                self._read("trait_pairs.json"), {*ranks.traits, *trinkets.traits}
+            ),
         )
         return registry
 

@@ -1029,6 +1029,7 @@ A Champion is a normal monster with a blue glow, **one modifier and one power**.
 - **How many:** none on floor 1, a 50% chance on floor 2, then one per floor. It replaces a normal monster. If the floor has a pack, there is a 50% chance that the Champion belongs to it.
 - **Strength:** x1.3 health before its modifier.
 - **Reward:** x3 experience, and always one piece of better gear. Weapons are Awakened, armour and shields are Magic (65%) or Awakened (35%), and any of them is Legendary as rarely as usual. It can also be a ring, amulet, cape or belt: Magic (80%), Awakened (19%) or Legendary (1%).
+- **It fits you:** 3 in 4 Champions leave something that suits your class. If the piece is Awakened, half of the time it becomes one whose trait is a partner of a trait you wear or keep in your second weapon set. This counts only for gear that a Champion drops when it dies, not for gear lying on the floor.
 - **Never Champions:** The Hunter and the Deathadder.
 
 | Modifier | Effect | From floor |
@@ -1670,6 +1671,24 @@ Each one also rolls a rank, which adds to the material. Champions never carry a 
 
 - **Opposed rings:** 1 in 3 Magic rings has twice the resistance to one element and a weakness of half that size to its opposite. Embers (fire) stands against Winter (frost), and Vipers (venom) against Storms (lightning).
 - **Flawed Legendaries:** 1 in 3 Legendary items of any kind has one more good stat, and one bad one: a weakness or a lower attribute.
+
+**Traits that help each other.** Champions look for these partners. Every trait on the left fits every trait on the right, as long as they sit on different kinds of items:
+
+| Trait | Partners |
+|---|---|
+| Venomous, Twisting | Festering |
+| Fiery | Smouldering |
+| Frozen | Brittle |
+| Answering, Rallying, Clingy | Ringing, Dueling |
+| Slippery, Thin-skinned | Dueling |
+| Silent, Twisting | Soft, Fading, Dramatic |
+| Hungry, Sweeping, Reaping, Crowded | Crowded, Springing |
+| Tipsy | Thrifty, Fortifying, Cleansing, Greedy |
+| Proud, Thirsty | Crushing, Showy, Thirsty |
+| Stubborn | Smoky |
+| Studious | Kindled |
+| Resonant, Restless, Fickle | Overflowing |
+| Braced | Unmoving, Steady |
 
 Wearing the same trait twice does nothing extra. The old named pieces no longer drop and return later as uniques.
 

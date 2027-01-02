@@ -16,6 +16,12 @@
 - **Both are now ordinary monsters deep in the Dungeon,** Deathadders from about floor 8 and Hunters from about floor 9. You can meet several on one floor, and more of them the deeper you go.
 - They replace other monsters, so floors are not more crowded. The Hunter with his two dogs still turns up as before.
 
+### Champions drop gear that fits you
+
+- **3 in 4 Champions leave something that suits your class.**
+- **Awakened pieces often match what you wear.** Half of the time the trait is a partner of one you already have, such as Festering for a Venomous sword.
+- Gear that lies on the floor is as random as before.
+
 ### Old Grumhold
 
 - He has 200 health instead of 150. Everything else about him stays the same.

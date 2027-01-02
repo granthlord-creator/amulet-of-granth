@@ -42,6 +42,7 @@ from aog.content.special_spawns import SpecialTable
 from aog.content.spell_template import SpellTemplate
 from aog.content.theme_template import ThemeTemplate
 from aog.content.trinket_forge import TrinketForge
+from aog.content.trait_pairs import TraitPairs
 from aog.content.vault_template import VaultTemplate
 from aog.core.item_key import ItemKey
 from aog.core.trinket_key import MARK
@@ -85,6 +86,7 @@ class ContentRegistry:
     altar_floors: tuple[int, int] = (1, 1)
     altar_count: tuple[int, int] = (0, 0)
     temple_floors: tuple[int, int] = (1, 1)
+    pairs: TraitPairs = TraitPairs()
 
     def __deepcopy__(self, memo: dict[int, Any]) -> ContentRegistry:
         return self

@@ -1,0 +1,15 @@
+[
+  {"one": ["venomous", "twisting"], "other": ["festering"]},
+  {"one": ["fiery"], "other": ["smouldering"]},
+  {"one": ["frozen"], "other": ["brittle"]},
+  {"one": ["answering", "rallying", "clingy"], "other": ["ringing", "dueling"]},
+  {"one": ["slippery", "thin_skinned"], "other": ["dueling"]},
+  {"one": ["silent", "twisting"], "other": ["soft", "fading", "dramatic"]},
+  {"one": ["hungry", "sweeping", "reaping", "crowded"], "other": ["crowded", "springing"]},
+  {"one": ["tipsy"], "other": ["thrifty", "fortifying", "cleansing", "greedy"]},
+  {"one": ["proud", "thirsty"], "other": ["crushing", "showy", "thirsty"]},
+  {"one": ["stubborn"], "other": ["smoky"]},
+  {"one": ["studious"], "other": ["kindled"]},
+  {"one": ["resonant", "restless", "fickle"], "other": ["overflowing"]},
+  {"one": ["braced"], "other": ["unmoving", "steady"]}
+]

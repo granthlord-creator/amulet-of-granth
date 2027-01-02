@@ -2,6 +2,7 @@
 
 Features we agreed the game should get, but have not started.
 
+- **The build package.** Grumhold's perk and the first Uniques. A draft that waits for Kemal's yes. Its third part, Champion gear that fits the hero, is built. See [BUILD_PACKAGE.md](BUILD_PACKAGE.md).
 - **Sands as a reward.** Kemal's idea, for later: some rewards offer a choice between +2 Time Sands and +1 Dream Sand, so the pick shapes your playstyle: bolder rewinding or safer recovery. Still open: which rewards offer it, and whether it raises the maximum, what each floor gives, or both. See [SANDS_DESIGN.md](SANDS_DESIGN.md).
 - **The Pomegranate River Bazaar.** A rare portal leads to a market with five shops and one Unique for sale, and you can enter it only once. Designed and decided; gold, shops and travel, which it needs, are in the game. See [SHOP_DESIGN.md](SHOP_DESIGN.md). Kemal wants it built together with the other portals.
 - **Chronari and the Chronomancer's Hourglass.** Taken out for now. Both need a new design for the new Sands. See [SHELVED.md](SHELVED.md).

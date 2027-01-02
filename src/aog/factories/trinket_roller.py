@@ -78,6 +78,13 @@ class TrinketRoller:
             resists = ((element, 2 * size), (OPPOSITES[element], -size))
         return TrinketKey(made, MAGIC, tier, (*resists, stat))
 
+    def with_trait(self, trait: str, tier: int, rng: random.Random, branch: str = "") -> str:
+        """An Awakened piece with exactly this trait, and random stats as usual."""
+        kind = self._catalog.kinds[self._catalog.traits[trait].kind]
+        material = rng.choice(self._catalog.materials_of(kind.kind))
+        rolls = self.awakened_rolls(kind.stats, tier, rng, branch)
+        return TrinketKey(f"{material.key}_{kind.kind}", AWAKENED, tier, rolls, trait).text
+
     def stat(self, kind: TrinketKind, tier: int, rng: random.Random) -> Roll:
         """The one stat of a Magic piece."""
         return self._stat(self._draw(dict(kind.stats), rng), tier, self._catalog.attribute, rng)

@@ -56,6 +56,22 @@ class LootFactory:
             return key
         return ItemKey(key).with_plus(2 if floor >= CHAMPION_PLUS_TWO else 1).text
 
+    def with_trait(self, floor: int, trait: str, rng: random.Random) -> str:
+        """An Awakened piece with exactly this trait, in a material that suits the floor."""
+        tier, branch = self.tier(floor, rng), self._branch(floor)
+        if trait in self._content.trinkets.catalog.traits:
+            return self._trinkets.with_trait(trait, tier, rng, branch)
+        ranks, gear = self._content.ranks.catalog, self._content.gear
+        wanted = ranks.traits[trait]
+        bases = [
+            base
+            for base in gear.bases
+            if wanted in ranks.traits_of(self._content.item(gear.keys[base.key, tier][0]))
+        ]
+        base = rng.choices(bases, [b.weight for b in bases])[0]
+        item = self._content.item(rng.choice(gear.keys[base.key, tier]))
+        return self._ranker.awakened(item, trait, rng, branch)
+
     def forged(self, floor: int, rng: random.Random) -> str:
         catalog = self._content.gear
         base = rng.choices(catalog.bases, [b.weight for b in catalog.bases])[0]

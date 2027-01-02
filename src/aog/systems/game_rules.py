@@ -40,6 +40,7 @@ from aog.systems.bosses.slam_zone_effect import SlamZoneEffect
 from aog.systems.champions.burst_zone_effect import BurstZoneEffect
 from aog.systems.champions.champion_endings import ChampionEndings
 from aog.systems.champions.champion_hits import ChampionHits
+from aog.systems.champions.champion_spoils import ChampionSpoils
 from aog.systems.champions.echo_zone_effect import EchoZoneEffect
 from aog.systems.charges.charge_rules import ChargeRules
 from aog.systems.coffins.coffin_system import CoffinSystem
@@ -203,8 +204,9 @@ class GameRules:
         gold, appraiser = GoldSystem(content), ItemAppraiser(content)
         taste = HeroTaste(content, gear_rules, SpellLearning(content, modifiers))
         founder = ShopFounder(content, ShopStocker(content, loot_factory, taste, appraiser))
+        spoils = ChampionSpoils(content, loot_factory, taste)
         death = DeathSystem(
-            content, experience, loot, modifiers, endings, bones, twins, faith
+            content, experience, loot, modifiers, endings, bones, twins, faith, spoils
         )
         combat = CombatSystem(content, stats, death, ChampionHits(zones))
         afflictions, thicket = AfflictionSystem(death, stats), Thicket(stats, death)

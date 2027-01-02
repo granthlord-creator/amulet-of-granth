@@ -29,6 +29,7 @@ from aog.events.entity_died_event import EntityDiedEvent
 from aog.events.loot_dropped_event import LootDroppedEvent
 from aog.systems.bones.bone_rules import BoneRules
 from aog.systems.champions.champion_endings import ChampionEndings
+from aog.systems.champions.champion_spoils import ChampionSpoils
 from aog.systems.constants import MONSTER_CONSUMABLE_CHANCE, MONSTER_DROP_CHANCE
 from aog.systems.crafts.blade_venom import BladeVenom
 from aog.systems.crafts.blood_debt import BloodDebt
@@ -59,6 +60,7 @@ class DeathSystem(BaseSystem):
         bones: BoneRules,
         twins: TwinRules,
         faith: FaithSystem,
+        spoils: ChampionSpoils,
     ) -> None:
         super().__init__(content)
         self._experience = experience
@@ -68,6 +70,7 @@ class DeathSystem(BaseSystem):
         self._bones = bones
         self._twins = twins
         self._faith = faith
+        self._spoils = spoils
         self._stats = StatsSystem(content, modifiers)
         self._kills = KillTraits(self._stats)
 
@@ -169,10 +172,10 @@ class DeathSystem(BaseSystem):
     def _drop_prize(self, world: World, victim: Entity, events: list[BaseEvent]) -> None:
         """A Champion always leaves better gear, and a grave robber what it dug up."""
         assert victim.monster is not None
-        factory = self._loot.factory
-        better = victim.monster.champion is not None
-        pick = factory.champion_gear if better else factory.random_gear
-        key = pick(world.floor, world.rng)
+        if victim.monster.champion is not None:
+            key = self._spoils.pick(world.player, world.floor, world.rng)
+        else:
+            key = self._loot.factory.random_gear(world.floor, world.rng)
         x, y = victim.position.point
         if self._loot.drop_near(world, x, y, key, SURE_REACH):
             events.append(LootDroppedEvent(x, y))
