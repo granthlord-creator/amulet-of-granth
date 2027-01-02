@@ -33,6 +33,10 @@ class PuppetPose:
     hand_behind: bool = False
     mirrored: bool = False
     hidden: tuple[str, ...] = ()
+    # How far the string is pulled, whether an arrow lies on it, and whether it just snapped.
+    string: tuple[int, bool, bool] | None = None
+    # How far the right and the left fist reach, and whether one has just hit.
+    fists: tuple[int, int, bool] | None = None
 
     @classmethod
     def build(
@@ -45,6 +49,8 @@ class PuppetPose:
         hand_behind: bool = False,
         mirrored: bool = False,
         hidden: tuple[str, ...] = (),
+        string: tuple[float, bool, bool] | None = None,
+        fists: tuple[int, int, bool] | None = None,
     ) -> PuppetPose:
         """Moves are (right, down) or (right, down, clockwise turn)."""
         kept = []
@@ -62,6 +68,8 @@ class PuppetPose:
             hand_behind,
             mirrored,
             hidden,
+            None if string is None else (round(string[0]), string[1], string[2]),
+            fists,
         )
 
     @staticmethod

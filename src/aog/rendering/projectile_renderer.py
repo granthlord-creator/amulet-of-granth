@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 import math
+from collections.abc import Collection
 
 import pygame
 
@@ -46,8 +47,11 @@ class ProjectileRenderer:
         shots: ProjectileTracker,
         offset: tuple[int, int],
         clock: float,
+        unseen: Collection[int] = (),
     ) -> None:
         for projectile in world.projectiles:
+            if projectile.pid in unseen or shots.waiting(projectile.pid):
+                continue
             px, py = shots.position(projectile)
             x, y = projectile.point
             if not world.game_map.in_bounds(x, y) or not world.visible[x, y]:

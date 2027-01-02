@@ -17,11 +17,16 @@ from __future__ import annotations
 
 import pytest
 
+from aog.ecs.projectile import Projectile
 from aog.effects.ability_motions import ABILITY_MOTIONS
 from aog.events.attack_hit_event import AttackHitEvent
 from aog.events.attack_missed_event import AttackMissedEvent
 from aog.events.entity_died_event import EntityDiedEvent
+from aog.events.projectile_impacted_event import ProjectileImpactedEvent
+from aog.events.projectile_launched_event import ProjectileLaunchedEvent
 from aog.rendering.puppets import Motion
+from aog.rendering.puppets.constants import BOW_LEAD
+from aog.systems.ranged.ammo_payload import ARROW_PAYLOAD
 from aog.timeline.world_fingerprint import WorldFingerprint
 from tests.effects.feedback_rig import FeedbackRig
 
@@ -112,6 +117,47 @@ def test_the_thrown_weapon_itself_flies_and_lands(warlord):
     assert rig.world.floor_items[flight.spot] == "rusty_sword"
     rig.run(1.0)
     assert not rig.stage.airborne
+
+
+def launch(rig, shooter, goal, held):
+    (x, y), pid = shooter.position.point, rig.world.new_effect_id()
+    shot = Projectile(pid, shooter.eid, ARROW_PAYLOAD, (x, y), (goal,), 10, held=held)
+    rig.world.projectiles.append(shot)
+    rig.bus.publish(ProjectileLaunchedEvent(pid, ARROW_PAYLOAD, shooter.eid, x, y))
+    return shot
+
+
+def land(rig, shot, victim):
+    rig.world.projectiles.remove(shot)
+    spot = shot.path[-1]
+    rig.bus.publish(
+        ProjectileImpactedEvent(shot.pid, ARROW_PAYLOAD, *spot, victim.eid, (255, 255, 255))
+    )
+
+
+@pytest.mark.parametrize("lively", [True, False])
+def test_an_arrow_leaves_when_the_string_is_let_go(rig, lively):
+    rig.session.settings.moving_figures = lively
+    rig.run(0.04)
+    foe, hero = rig.foe(3, 0), rig.world.player
+    shot = launch(rig, hero, foe.position.point, held=False)
+    land(rig, shot, foe)
+    flight = rig.stage.flights[shot.pid]
+    assert (flight.age < 0) == lively
+    assert (act_of(rig, hero.eid).motion is Motion.BOW) == lively
+    assert (rig.stage.notes.arrivals[foe.eid] > BOW_LEAD) == lively
+
+
+def test_an_enemy_holds_its_arrow_on_the_string(rig):
+    foe, hero = rig.foe(3, 0, "goblin_archer"), rig.world.player
+    shot = launch(rig, foe, hero.position.point, held=True)
+    rig.run(0.3)
+    visuals = rig.session.visuals
+    assert act_of(rig, foe.eid).motion is Motion.AIM and act_of(rig, foe.eid).facing == -1
+    assert visuals.on_strings(rig.world) == {shot.pid}
+    land(rig, shot, hero)
+    rig.run(0.04)
+    assert act_of(rig, foe.eid).motion is Motion.LOOSE and not visuals.on_strings(rig.world)
 
 
 def test_all_moves_belong_to_abilities_that_exist(kit):

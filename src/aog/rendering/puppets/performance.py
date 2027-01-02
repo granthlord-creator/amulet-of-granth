@@ -19,7 +19,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from aog.rendering.puppets.constants import BUSY_TIME
+from aog.rendering.puppets.constants import BUSY_TIME, GAIT_LIMIT
 from aog.rendering.puppets.motion import Motion
 
 WALK_GRACE = 0.07
@@ -34,6 +34,7 @@ class Performance:
     facing: int = 1
     stride: float = 0.0
     walking: float = 0.0
+    _ahead: float = 0.0
 
     def start(self, motion: Motion, toward: float = 0.0) -> None:
         """Begin a motion; toward is how far to the right its goal is."""
@@ -60,16 +61,27 @@ class Performance:
         if self.motion is Motion.FALL:
             self.motion, self.age = Motion.STAND, 0.0
 
+    def aim(self, drawn: bool) -> None:
+        """Keep the string pulled for as long as an arrow waits on it, and then let go."""
+        if not drawn:
+            if self.motion is Motion.AIM:
+                self.motion, self.age = Motion.LOOSE, 0.0
+        elif self.motion not in (Motion.AIM, Motion.FALL):
+            if self.motion is Motion.STAND or self.age >= BUSY_TIME:
+                self.motion, self.age = Motion.AIM, 0.0
+
     def travel(self, dx: float, dy: float) -> None:
         """The figure was moved by a part of a tile."""
         step = math.hypot(dx, dy)
         if step < STILL:
             return
-        self.stride += step
+        self._ahead += step
         self.walking = WALK_GRACE
         if abs(dx) * 2 > abs(dy):
             self.face(dx)
 
     def advance(self, dt: float) -> None:
         self.age += dt
+        self.stride += min(self._ahead, dt * GAIT_LIMIT)
+        self._ahead = 0.0
         self.walking = max(0.0, self.walking - dt)

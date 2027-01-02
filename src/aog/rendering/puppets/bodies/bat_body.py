@@ -26,7 +26,7 @@ FLAPS = ((-25, 1), (0, 0), (30, -1), (0, 0))
 
 
 class BatBody(BaseBody):
-    steps_per_tile = 6
+    steps_per_tile = 3
     fall_turn = -180.0
 
     def stand(self, clock: float) -> PuppetPose:

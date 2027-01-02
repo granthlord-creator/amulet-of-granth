@@ -170,7 +170,8 @@ class WorldRenderer:
         ShieldRenderer.draw(screen, world, visuals, offset)
         self._awareness.draw(screen, world, visuals, offset)
         self._elements.draw(screen, world, visuals, offset, clock)
-        self._projectiles.draw(screen, world, scene.shots, offset, clock)
+        on_strings = visuals.on_strings(world)
+        self._projectiles.draw(screen, world, scene.shots, offset, clock, on_strings)
 
     def _draw_light(
         self, screen: pygame.Surface, scene: Scene, offset: tuple[int, int], clock: float

@@ -66,6 +66,8 @@ class SoundCue(Enum):
     DROP_BLUNT = "drop_blunt"
     TAKE_AXE = "take_axe"
     DROP_AXE = "drop_axe"
+    DRAW_BOW = "draw_bow"
+    LOOSE_BOW = "loose_bow"
     TAKE_BOW = "take_bow"
     DROP_BOW = "drop_bow"
     TAKE_AMMO = "take_ammo"

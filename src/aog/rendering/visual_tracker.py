@@ -19,8 +19,11 @@ from __future__ import annotations
 import math
 
 from aog.ecs.entity import Entity
+from aog.ecs.projectile import Projectile
 from aog.ecs.world import World
 from aog.rendering.entity_visual import EntityVisual
+from aog.rendering.projectile_art import from_a_bow
+from aog.rendering.puppets import Motion
 
 EASE_RATE = 20.0
 DAMPING_RATE = 14.0
@@ -69,6 +72,25 @@ class VisualTracker:
         if entity.monster is not None and entity.awareness.aware:
             act.face(world.player.position.x - entity.position.x)
 
+    @staticmethod
+    def _bows_drawn(world: World) -> dict[int, Projectile]:
+        """Arrows that wait for the next turn, by the archer who holds them on the string."""
+        return {
+            shot.owner_eid: shot
+            for shot in world.projectiles
+            if shot.held and from_a_bow(shot.payload_key, str(shot.data.get("spell", "")))
+        }
+
+    def on_strings(self, world: World) -> set[int]:
+        """Arrows that are seen on a drawn bow and need no picture of their own."""
+        if not self.lively:
+            return set()
+        return {
+            shot.pid
+            for eid, shot in self._bows_drawn(world).items()
+            if eid in self.visuals and self.visuals[eid].act.motion is Motion.AIM
+        }
+
     def hero_falling(self, world: World) -> bool:
         """Whether the hero has just died and is still going down."""
         return self.lively and not world.player.alive and self._fallen_for < LAST_SIGHT
@@ -83,7 +105,11 @@ class VisualTracker:
         k = min(1.0, dt * rate * EASE_RATE)
         self._fallen_for = 0.0 if world.player.alive else self._fallen_for + dt * rate
         damping = max(0.0, 1 - dt * rate * DAMPING_RATE)
+        drawn = self._bows_drawn(world)
         for eid, visual in self.visuals.items():
+            visual.act.aim(eid in drawn)
+            if eid in drawn:
+                visual.act.face(drawn[eid].path[-1][0] - drawn[eid].origin[0])
             position = world.entity(eid).position
             dx, dy = position.x - visual.px, position.y - visual.py
             share = self._walked(math.hypot(dx, dy), dt * rate) if self.lively else k

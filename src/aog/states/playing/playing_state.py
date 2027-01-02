@@ -154,7 +154,7 @@ class PlayingState(BaseGameState):
                 TradeFeedback,
             )
         ]
-        sounds = SoundContext(self.session, services.audio)
+        sounds = SoundContext(self.session, services.audio, self.session.in_step)
         voices = [kind(bus, sounds) for kind in SOUND_FEEDBACK]
         self._feedback += voices
         item_voice = next(v for v in voices if isinstance(v, ItemSoundFeedback))

@@ -27,6 +27,10 @@ class Motion(Enum):
     THROW = auto()
     HURT = auto()
     FALL = auto()
+    # An archer pulls the string and waits, lets go, or does both in one go.
+    AIM = auto()
+    LOOSE = auto()
+    BOW = auto()
     # Moves of the hero that belong to abilities.
     SPIN = auto()
     SMASH = auto()

@@ -26,12 +26,15 @@ from aog.rendering.puppets.constants import (
     CAST_TIME,
     EAR_LEFT,
     EAR_RIGHT,
+    FRAMES_PER_SECOND,
     HAND,
     HEAD,
     HURT_TIME,
     LEG_LEFT,
     LEG_RIGHT,
+    LOOSE_TIME,
     PACK,
+    PULL_TIME,
     SHIELD,
     SHOOT_TIME,
     THROW_TIME,
@@ -42,6 +45,9 @@ UPPER = (HEAD, EAR_LEFT, EAR_RIGHT, ARM_LEFT, ARM_RIGHT, PACK, SHIELD, HAND)
 BREATH, DEEP = 1.7, 0.55
 TWITCH_GAP, TWITCH_TIME = 2.9, 0.12
 RAISED = -15
+# Where the string is in the frames after the shot.
+SINGING = (-2, -2, 1, -1, 1, -1)
+POP_FRAMES = 3
 
 
 class UprightBody(BaseBody):
@@ -118,6 +124,28 @@ class UprightBody(BaseBody):
         moves = self._leaning(back, 0)
         moves[HAND], moves[ARM_RIGHT] = (hold, 0), (hold, 0)
         return PuppetPose.build(moves)
+
+    def aim(self, age: float) -> PuppetPose:
+        """Push the bow forward and pull the string back to the cheek."""
+        share = age / PULL_TIME
+        moves = self._leaning(-share, 0)
+        moves[HAND], moves[ARM_RIGHT] = (2 * share, 0), (2 * share, 0)
+        moves[LEG_LEFT] = (-share, 0)
+        hidden = (ARM_LEFT,) if share > 0.3 else ()
+        return PuppetPose.build(moves, hidden=hidden, string=(1 + 5 * share, True, False))
+
+    def loose(self, age: float) -> PuppetPose:
+        """The string snaps past its rest and sings, and the bow kicks."""
+        back, kick = at(
+            ((0.0, (-1, 2)), (0.06, (-1, 2)), (0.16, (-1, 1)), (LOOSE_TIME, (0, 0))), age
+        )
+        beat = int(age * FRAMES_PER_SECOND + 0.5)
+        string = SINGING[beat] if beat < len(SINGING) else 0
+        moves = self._leaning(back, 0)
+        moves[HAND], moves[ARM_RIGHT] = (kick, 0), (kick, 0)
+        # The hand that held the string flies open behind the archer.
+        moves[ARM_LEFT] = (back - (2 if age < 0.16 else 0), -1 if age < 0.16 else 0)
+        return PuppetPose.build(moves, string=(string, False, beat < POP_FRAMES))
 
     def hurt(self, age: float) -> PuppetPose:
         (push,) = at(((0.0, (-3,)), (0.1, (-2,)), (HURT_TIME, (0,))), age)

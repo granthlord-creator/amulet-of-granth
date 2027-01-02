@@ -20,11 +20,14 @@ import pytest
 
 from aog.rendering.constants import SKIN
 from aog.rendering.puppets import Motion, Performance
+from aog.rendering.puppets.bow_string import BowString
 from aog.rendering.puppets.bodies.techniques import TECHNIQUES
-from aog.rendering.puppets.constants import BOARD, MAX_FRAMES
+from aog.rendering.puppets.constants import BOARD, GAIT_LIMIT, HAND, MAX_FRAMES
+from aog.rendering.puppets.part_cutter import PartCutter
 from aog.rendering.puppets.performance import WALK_GRACE
 from aog.rendering.puppets.plan_book import PlanBook
 from aog.rendering.puppets.puppet_pose import PuppetPose
+from aog.rendering.sprites.hero_painter import HeroPainter
 from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 
 KINDS = PlanBook.shared().kinds
@@ -121,6 +124,47 @@ def test_walking_turns_the_figure_and_ends_soon_after_the_last_step():
     assert act.walking and act.facing == -1
     act.advance(WALK_GRACE)
     assert not act.walking
+
+
+@pytest.mark.parametrize("facing", [1, -1])
+def test_a_drawn_bow_shows_its_arrow_and_the_shot_pops(atlas, facing):
+    gear = {"hand1": "cracked_shortbow"}
+
+    def look(motion, age):
+        return atlas.moving_hero(gear, (90, 90, 90), SKIN, acting(motion, age, facing), 0.0)
+
+    early, full, shot = look(Motion.BOW, 0.01), look(Motion.BOW, 0.15), look(Motion.BOW, 0.2)
+    assert len({id(early), id(full), id(shot)}) == 3
+    assert look(Motion.AIM, 9.0) is look(Motion.AIM, 0.5)
+    assert shot.image.get_width() > look(Motion.STAND, 0.0).image.get_width()
+
+
+def test_only_bows_have_a_string(kit):
+    painter = HeroPainter(kit.content)
+    for key, item in kit.content.items.items():
+        if item.kind != "weapon":
+            continue
+        layer = painter.layers({"hand1": key}, (90, 90, 90)).main_hand
+        part = PartCutter.place(HAND, layer, (8, 15), (13, 12))
+        assert (BowString.of(part) is not None) == (item.launcher == "bow"), key
+
+
+def test_an_arrow_keeps_the_bow_drawn_until_it_flies():
+    act = Performance()
+    act.aim(True)
+    act.advance(2.0)
+    act.aim(True)
+    assert act.motion is Motion.AIM and act.age == 2.0
+    act.aim(False)
+    assert act.motion is Motion.LOOSE
+
+
+def test_feet_keep_their_pace_however_fast_the_figure_goes():
+    slow, fast = Performance(), Performance()
+    for act, tiles in ((slow, 0.1), (fast, 3.0)):
+        act.travel(tiles, 0)
+        act.advance(0.1)
+    assert slow.stride == pytest.approx(0.1) and fast.stride == pytest.approx(0.1 * GAIT_LIMIT)
 
 
 def test_every_race_and_class_can_be_dressed(kit, atlas):

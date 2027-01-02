@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from aog.audio.recipes.arms_handling_recipe import ArmsHandlingRecipe
 from aog.audio.recipes.armor_hurt_recipe import ArmorHurtRecipe
+from aog.audio.recipes.bow_shot_recipe import BowShotRecipe
 from aog.audio.recipes.base_sound_recipe import BaseSoundRecipe
 from aog.audio.recipes.bell_recipe import BellRecipe
 from aog.audio.recipes.body_fall_recipe import BodyFallRecipe, FallStyle
@@ -91,6 +92,8 @@ class RecipeRegistry:
             SoundCue.DROP_BLUNT: ArmsHandlingRecipe("blunt", True, 0.75),
             SoundCue.TAKE_AXE: ArmsHandlingRecipe("axe", False, 0.55),
             SoundCue.DROP_AXE: ArmsHandlingRecipe("axe", True, 0.65),
+            SoundCue.DRAW_BOW: BowShotRecipe(False, 0.35),
+            SoundCue.LOOSE_BOW: BowShotRecipe(True, 0.6),
             SoundCue.TAKE_BOW: ArmsHandlingRecipe("bow", False, 0.5),
             SoundCue.DROP_BOW: ArmsHandlingRecipe("bow", True, 0.5),
             SoundCue.TAKE_AMMO: ArmsHandlingRecipe("ammo", False, 0.4),
