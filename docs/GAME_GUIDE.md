@@ -1145,13 +1145,13 @@ Floors favour variety over numbers. The early ones are small and mixed, and real
 | 5 | 15 | Giant Rat 11%, Goblin 21%, Goblin Archer 11%, Goblin Shieldbearer 5%, Skeleton 16%, Bog Witch 5%, Cave Bat 11%, Slime 11%, Goblin Bomber 5%, Goblin Shaman 5% |
 | 6 | 16 | Goblin 20%, Goblin Archer 10%, Goblin Shieldbearer 5%, Skeleton 15%, Orc 10%, Bog Witch 5%, Cave Bat 10%, Slime 10%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 5% |
 | 7 | 18 | Goblin 14%, Goblin Archer 10%, Goblin Shieldbearer 5%, Skeleton 14%, Orc 14%, Bog Witch 5%, Cave Bat 10%, Slime 10%, Goblin Bomber 5%, Goblin Shaman 5%, Orc Chainman 10% |
-| 8 | 19 | Goblin 17%, Goblin Archer 8%, Goblin Shieldbearer 4%, Goblin Bomber 4%, Goblin Shaman 4%, Slime 4%, Bog Witch 4%, Cave Bat 4%, Skeleton 17%, Orc 17%, Orc Chainman 8%, Orc Reaver 8% |
-| 9 | 21 | Goblin 17%, Goblin Archer 8%, Goblin Shieldbearer 4%, Goblin Bomber 4%, Goblin Shaman 4%, Slime 4%, Bog Witch 4%, Cave Bat 4%, Skeleton 17%, Orc 17%, Orc Chainman 8%, Orc Reaver 8% |
-| 10 | 22 | Goblin 15%, Goblin Archer 8%, Goblin Shieldbearer 4%, Goblin Bomber 4%, Goblin Shaman 4%, Slime 4%, Bog Witch 4%, Cave Bat 4%, Skeleton 15%, Orc 15%, Orc Chainman 8%, Orc Reaver 12%, Bone Knight 4% |
-| 11 | 25 | Goblin 15%, Goblin Archer 7%, Goblin Shieldbearer 4%, Goblin Bomber 4%, Goblin Shaman 4%, Slime 4%, Bog Witch 4%, Cave Bat 4%, Skeleton 15%, Orc 15%, Orc Chainman 7%, Orc Reaver 11%, Bone Knight 7% |
-| 12 | 25 | Goblin 15%, Goblin Archer 7%, Goblin Shieldbearer 4%, Goblin Bomber 4%, Goblin Shaman 4%, Slime 4%, Bog Witch 4%, Cave Bat 4%, Skeleton 15%, Orc 15%, Orc Chainman 7%, Orc Reaver 11%, Bone Knight 7% |
-| 13 | 26 | Goblin 14%, Goblin Archer 7%, Goblin Shieldbearer 4%, Goblin Bomber 4%, Goblin Shaman 4%, Slime 4%, Bog Witch 4%, Cave Bat 4%, Skeleton 11%, Orc 14%, Orc Chainman 7%, Orc Reaver 11%, Bone Knight 11%, Ogre 4% |
-| 14 | 29 | Goblin 14%, Goblin Archer 7%, Goblin Shieldbearer 4%, Goblin Bomber 4%, Goblin Shaman 4%, Slime 4%, Bog Witch 4%, Cave Bat 4%, Skeleton 11%, Orc 14%, Orc Chainman 7%, Orc Reaver 11%, Bone Knight 11%, Ogre 4% |
+| 8 | 19 | Goblin 15%, Goblin Archer 8%, Goblin Shieldbearer 4%, Goblin Bomber 4%, Goblin Shaman 4%, Slime 4%, Bog Witch 4%, Cave Bat 4%, Skeleton 15%, Orc 15%, Orc Chainman 8%, Orc Reaver 8%, Deathadder 8% |
+| 9 | 21 | Goblin 15%, Goblin Archer 7%, Goblin Shieldbearer 4%, Goblin Bomber 4%, Goblin Shaman 4%, Slime 4%, Bog Witch 4%, Cave Bat 4%, Skeleton 15%, Orc 15%, Orc Chainman 7%, Orc Reaver 7%, Deathadder 7%, The Hunter 4% |
+| 10 | 22 | Goblin 13%, Goblin Archer 7%, Goblin Shieldbearer 3%, Goblin Bomber 3%, Goblin Shaman 3%, Slime 3%, Bog Witch 3%, Cave Bat 3%, Skeleton 13%, Orc 13%, Orc Chainman 7%, Orc Reaver 10%, Bone Knight 3%, Deathadder 10%, The Hunter 3% |
+| 11 | 25 | Goblin 13%, Goblin Archer 6%, Goblin Shieldbearer 3%, Goblin Bomber 3%, Goblin Shaman 3%, Slime 3%, Bog Witch 3%, Cave Bat 3%, Skeleton 13%, Orc 13%, Orc Chainman 6%, Orc Reaver 10%, Bone Knight 6%, Deathadder 10%, The Hunter 3% |
+| 12 | 25 | Goblin 12%, Goblin Archer 6%, Goblin Shieldbearer 3%, Goblin Bomber 3%, Goblin Shaman 3%, Slime 3%, Bog Witch 3%, Cave Bat 3%, Skeleton 12%, Orc 12%, Orc Chainman 6%, Orc Reaver 9%, Bone Knight 6%, Deathadder 9%, The Hunter 6% |
+| 13 | 26 | Goblin 12%, Goblin Archer 6%, Goblin Shieldbearer 3%, Goblin Bomber 3%, Goblin Shaman 3%, Slime 3%, Bog Witch 3%, Cave Bat 3%, Skeleton 9%, Orc 12%, Orc Chainman 6%, Orc Reaver 9%, Bone Knight 9%, Ogre 3%, Deathadder 9%, The Hunter 6% |
+| 14 | 29 | Goblin 12%, Goblin Archer 6%, Goblin Shieldbearer 3%, Goblin Bomber 3%, Goblin Shaman 3%, Slime 3%, Bog Witch 3%, Cave Bat 3%, Skeleton 9%, Orc 12%, Orc Chainman 6%, Orc Reaver 9%, Bone Knight 9%, Ogre 3%, Deathadder 9%, The Hunter 6% |
 | 15 | Old Grumhold, alone in his hall | – |
 
 The Crypts below have their own table at the end of this section.
@@ -1173,6 +1173,8 @@ The Crypts below have their own table at the end of this section.
 | Troll | never | 1% | 3% | 25% | 29% |
 
 The last five never appear on floors 1 to 4.
+
+The Deathadder is also an ordinary monster from about floor 8, and The Hunter from about floor 9. There they come on top of these chances, and several can share a floor. An ordinary Hunter has no dogs.
 
 - **Monster count:** the number in the table, times 0.9 to 1.15 by floor size. Special monsters and guards of special rooms count towards it. When a special room brings many monsters, the rest of the floor still gets at least half of its number.
 - **Variety:** each monster already on the floor makes its kind less likely to be drawn again.

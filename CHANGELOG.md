@@ -11,6 +11,11 @@
 - **You can switch them off:** Settings, "Character animations". Then the figures stand still as before.
 - They never make you wait, because a new action cuts the old move short. When you die, you see your hero fall before the death screen opens. The setting "Animation" is now called "Animation speed".
 
+### Deathadders and Hunters
+
+- **Both are now ordinary monsters deep in the Dungeon,** Deathadders from about floor 8 and Hunters from about floor 9. You can meet several on one floor, and more of them the deeper you go.
+- They replace other monsters, so floors are not more crowded. The Hunter with his two dogs still turns up as before.
+
 ### Old Grumhold
 
 - He has 200 health instead of 150. Everything else about him stays the same.

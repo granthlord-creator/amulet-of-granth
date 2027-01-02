@@ -66,6 +66,14 @@ def test_depth_only_shifts_the_odds(planner):
     assert max(late.values()) < 0.4
 
 
+def test_deathadders_and_hunters_become_ordinary_deep_down(planner):
+    for seed in range(30):
+        early = {m.key for n in range(1, 7) for m in planner.ordinary(seed, n)}
+        assert not early & {"deathadder", "hunter"}
+        for floor in range(10, 15):
+            assert {"deathadder", "hunter"} <= {m.key for m in planner.ordinary(seed, floor)}
+
+
 def test_a_floor_never_repeats_a_special(planner):
     rng = random.Random(3)
     for _ in range(ROLLS):
