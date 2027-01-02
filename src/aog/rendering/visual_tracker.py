@@ -24,6 +24,8 @@ from aog.rendering.entity_visual import EntityVisual
 
 EASE_RATE = 20.0
 DAMPING_RATE = 14.0
+# How long the fall of the hero is seen before the death screen covers it.
+LAST_SIGHT = 0.9
 # A walking figure never moves slower than this, so its steps stay even until it arrives.
 WALK_RATE, WALK_PACE = 7.0, 4.2
 HURRY = 14.0
@@ -32,6 +34,7 @@ HURRY = 14.0
 class VisualTracker:
     def __init__(self) -> None:
         self.visuals: dict[int, EntityVisual] = {}
+        self._fallen_for = 0.0
         # Whether figures walk and swing, or glide as still pictures.
         self.lively = True
 
@@ -66,6 +69,10 @@ class VisualTracker:
         if entity.monster is not None and entity.awareness.aware:
             act.face(world.player.position.x - entity.position.x)
 
+    def hero_falling(self, world: World) -> bool:
+        """Whether the hero has just died and is still going down."""
+        return self.lively and not world.player.alive and self._fallen_for < LAST_SIGHT
+
     def place(self, eid: int, x: int, y: int) -> None:
         visual = self.visuals.get(eid)
         if visual is not None:
@@ -74,6 +81,7 @@ class VisualTracker:
     def update(self, world: World, dt: float, rate: float = 1.0) -> None:
         """Rate speeds up movement only; hit flashes keep their length."""
         k = min(1.0, dt * rate * EASE_RATE)
+        self._fallen_for = 0.0 if world.player.alive else self._fallen_for + dt * rate
         damping = max(0.0, 1 - dt * rate * DAMPING_RATE)
         for eid, visual in self.visuals.items():
             position = world.entity(eid).position

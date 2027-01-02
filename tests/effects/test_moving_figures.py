@@ -76,7 +76,9 @@ def test_a_fallen_hero_stays_in_sight(rig):
     hero.alive = False
     rig.session.sync()
     rig.bus.publish(EntityDiedEvent(hero.eid))
+    assert rig.session.visuals.hero_falling(rig.world)
     rig.run(1.0)
+    assert not rig.session.visuals.hero_falling(rig.world)
     assert act_of(rig, hero.eid).motion is Motion.FALL
     hero.alive = True
     rig.session.sync()

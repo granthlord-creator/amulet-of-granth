@@ -331,7 +331,8 @@ class PlayingView:
         if hud.world.choice_waiting:
             waiting = next(overlay for overlay in self._choices if overlay.count(hud))
             waiting.draw(screen, hud)
-        self._end.draw(screen, hud)
+        if not controller.session.visuals.hero_falling(hud.world):
+            self._end.draw(screen, hud)
         if controller.paused:
             self.pause.draw(screen, hud)
         if controller.show_help:
