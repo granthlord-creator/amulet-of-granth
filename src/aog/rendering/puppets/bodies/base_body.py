@@ -22,9 +22,12 @@ from aog.rendering.puppets.bodies.curve import at
 from aog.rendering.puppets.constants import (
     CAST_TIME,
     FALL_TIME,
+    BOW_LEAD,
     FRAMES_PER_SECOND,
     HURT_TIME,
     LEAD,
+    LOOSE_TIME,
+    PULL_TIME,
     SHOOT_TIME,
     STRIKE_TIME,
     THROW_TIME,
@@ -37,7 +40,7 @@ from aog.rendering.puppets.puppet_pose import PuppetPose
 class BaseBody(ABC):
     lead = LEAD
     strike_time = STRIKE_TIME
-    steps_per_tile = 4
+    steps_per_tile = 1.6
     fall_turn = -90.0
 
     def show(self, act: Performance, clock: float) -> PuppetPose:
@@ -53,6 +56,13 @@ class BaseBody(ABC):
             return self.throw(age)
         if act.motion is Motion.SHOOT and age < SHOOT_TIME:
             return self.shoot(age)
+        if act.motion is Motion.AIM:
+            return self.aim(min(age, PULL_TIME))
+        if act.motion is Motion.BOW and age < BOW_LEAD:
+            return self.aim(min(age, PULL_TIME))
+        flown = age - BOW_LEAD if act.motion is Motion.BOW else age
+        if act.motion in (Motion.BOW, Motion.LOOSE) and flown < LOOSE_TIME:
+            return self.loose(max(0.0, flown))
         if act.motion is Motion.HURT and age < HURT_TIME:
             return self.hurt(age)
         if act.walking:
@@ -79,6 +89,14 @@ class BaseBody(ABC):
 
     def shoot(self, age: float) -> PuppetPose:
         return self.strike(age)
+
+    def aim(self, age: float) -> PuppetPose:
+        """Pull the string and hold it."""
+        return self.stand(0.0)
+
+    def loose(self, age: float) -> PuppetPose:
+        """Let go of the string."""
+        return self.shoot(age)
 
     def hurt(self, age: float) -> PuppetPose:
         (push,) = at(((0.0, (-3.0,)), (0.1, (-2.0,)), (HURT_TIME, (0.0,))), age)

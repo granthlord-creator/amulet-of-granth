@@ -29,5 +29,13 @@ PAYLOAD_ART = {
 PAYLOAD_ART |= {ELEMENT_BOLT + element: ELEMENT_BOLT + element for element in ELEMENTS}
 
 
+ARROWS = frozenset({ARROW_PAYLOAD, "goblin_arrow", "bone_arrow"})
+
+
+def from_a_bow(payload_key: str, spell: str) -> bool:
+    """Whether this missile was shot with a bow that has to be drawn."""
+    return (spell or payload_key) in ARROWS
+
+
 def projectile_art(payload_key: str, spell: str) -> str:
     return spell or PAYLOAD_ART.get(payload_key, "")

@@ -36,7 +36,7 @@ from aog.rendering.puppets.puppet_pose import Move, PuppetPose
 class GiantBody(UprightBody):
     lead = HEAVY_LEAD
     strike_time = HEAVY_STRIKE_TIME
-    steps_per_tile = 3
+    steps_per_tile = 1.2
     trail = (0.1, 0.22)
 
     def walk(self, step: int) -> PuppetPose:

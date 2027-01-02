@@ -15,6 +15,7 @@ Description:
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from aog.audio.audio_protocol import AudioProtocol
@@ -28,6 +29,8 @@ from aog.effects.world_source_protocol import WorldSourceProtocol
 class SoundContext:
     source: WorldSourceProtocol
     audio: AudioProtocol
+    # Runs something after this many seconds of animation, or at once without any.
+    later: Callable[[float, Callable[[], None]], None] = lambda _, action: action()
 
     def entity(self, eid: int) -> Entity:
         return self.source.world.entity(eid)

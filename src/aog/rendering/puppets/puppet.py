@@ -22,7 +22,10 @@ from collections.abc import Iterable
 import pygame
 
 from aog.rendering.constants import OUTLINE, TILE
+from aog.rendering.puppets.bow_string import BowString
 from aog.rendering.puppets.constants import (
+    ARM_LEFT,
+    ARM_RIGHT,
     BOARD,
     BODY,
     FOOT_X,
@@ -33,6 +36,7 @@ from aog.rendering.puppets.constants import (
     TILE_LEFT,
     TILE_TOP,
 )
+from aog.rendering.puppets.fist_painter import FistPainter
 from aog.rendering.puppets.puppet_part import PuppetPart
 from aog.rendering.puppets.puppet_pose import PuppetPose
 from aog.rendering.puppets.sprite_look import SpriteLook
@@ -48,6 +52,8 @@ class Puppet:
     def __init__(self, parts: Iterable[PuppetPart]) -> None:
         self._parts = tuple(sorted(parts, key=lambda part: ORDER.index(part.name)))
         self._hand = next((part for part in self._parts if part.name == HAND), None)
+        self._string = BowString.of(self._hand)
+        self._fists = FistPainter(self._parts)
 
     def ink(self, drawn: pygame.Surface) -> None:
         """Keep the dark pixels of the drawing that a fresh outline would not bring back."""
@@ -86,9 +92,12 @@ class Puppet:
             parts = (self._hand, *(part for part in self._parts if part is not self._hand))
         board = pygame.Surface((BOARD, BOARD), pygame.SRCALPHA)
         solid = pygame.Mask((BOARD, BOARD))
+        string = self._string if pose.string is not None else None
         for part in parts:
-            if part.name in pose.hidden:
+            if part.name in pose.hidden or (pose.fists and part.name in (ARM_LEFT, ARM_RIGHT)):
                 continue
+            if string is not None and part.name == HAND:
+                part = string.bow
             dx, dy, turn = moves.get(part.name, (0, 0, 0))
             picture, (x, y) = self._turned(part.picture, part.pivot, turn)
             place = (x + dx, y + dy)
@@ -100,6 +109,10 @@ class Puppet:
             if not part.bare:
                 solid.draw(shape, place)
         self._edge(board, solid, (0, 0), None)
+        if string is not None:
+            string.draw(board, moves.get(HAND, (0, 0, 0)), pose.string, self._fists.skin)
+        if pose.fists is not None:
+            self._fists.draw(board, trunk, pose.fists)
         if pose.sweep is not None and self._hand is not None:
             self._sweep(board, self._hand, moves.get(HAND, (0, 0, 0)), pose.sweep)
         return board

@@ -34,11 +34,13 @@ from aog.events.projectile_launched_event import ProjectileLaunchedEvent
 from aog.events.zone_created_event import ZoneCreatedEvent
 from aog.rendering.camera import Camera
 from aog.rendering.constants import TILE
+from aog.rendering.entity_visual import EntityVisual
 from aog.rendering.hero_pose import HeroPose
-from aog.rendering.projectile_art import projectile_art
+from aog.rendering.projectile_art import from_a_bow, projectile_art
 from aog.rendering.puppets import Motion
+from aog.rendering.puppets.constants import BOW_LEAD
 from aog.systems.crafts.constants import HOLY_GROUNDS, KUNAI_PAYLOAD, PLAIN_ZONES, WIDE_ART
-from aog.systems.ranged.ammo_payload import ARROW_PAYLOAD, BOLT_PAYLOAD
+from aog.systems.ranged.ammo_payload import BOLT_PAYLOAD
 from aog.systems.spells.constants import ZONE_EFFECT
 
 ZONE_PARTICLES = 4
@@ -58,6 +60,7 @@ class ProjectileFeedback:
     def __init__(self, bus: EventBus, context: FeedbackContext) -> None:
         self._c = context
         self._launches: dict[int, tuple[Spot, int]] = {}
+        self._drawing: dict[int, float] = {}
         self.subscriptions = [
             bus.subscribe(ProjectileLaunchedEvent, self.on_launch),
             bus.subscribe(ProjectileImpactedEvent, self.on_impact),
@@ -69,24 +72,38 @@ class ProjectileFeedback:
         c = self._c
         if len(self._launches) > len(c.source.world.projectiles) + SPARE_LAUNCHES:
             self._launches.clear()
+            self._drawing.clear()
         origin = Camera.tile_center(event.x, event.y)
         self._launches[event.pid] = (origin, event.owner_eid)
         visual = c.visuals.get(event.owner_eid)
         spell = c.source.world.content.spells.get(event.spell)
         thrown = event.payload_key == KUNAI_PAYLOAD
-        if visual is not None and (spell is not None or thrown):
+        if from_a_bow(event.payload_key, event.spell):
+            self._draw_bow(event, visual)
+        elif visual is not None and (spell is not None or thrown):
             visual.strike_pose(HeroPose.THROW if spell is None else HeroPose.CAST)
         elif visual is not None:
-            shot = event.payload_key in (ARROW_PAYLOAD, BOLT_PAYLOAD)
-            visual.act.start(Motion.SHOOT if shot else Motion.THROW)
+            bolt = event.payload_key == BOLT_PAYLOAD
+            visual.act.start(Motion.SHOOT if bolt else Motion.THROW)
         if spell is not None and c.seen((event.x, event.y)):
             c.stage.play(f"cast_{spell.schools[0]}", c.anchor(event.owner_eid))
+
+    def _draw_bow(self, event: ProjectileLaunchedEvent, visual: EntityVisual | None) -> None:
+        """An arrow leaves once the string was pulled; waiting ones are aimed by the tracker."""
+        shots = self._c.source.world.projectiles
+        held = any(shot.pid == event.pid and shot.held for shot in shots)
+        if visual is None or held or not self._c.visuals.lively:
+            return
+        visual.act.start(Motion.BOW)
+        self._drawing[event.pid] = BOW_LEAD
+        self._c.shots.hold(event.pid, BOW_LEAD)
 
     def on_impact(self, event: ProjectileImpactedEvent) -> None:
         c, stage = self._c, self._c.stage
         end = Camera.tile_center(event.x, event.y)
         origin, owner = self._launches.get(event.pid, (end, NOBODY))
         start = c.shots.last(event.pid) or origin
+        drawing = self._drawing.get(event.pid, 0.0) if c.shots.waiting(event.pid) else 0.0
         archer = c.visuals.get(owner) if event.pid in self._launches else None
         if archer is not None:
             archer.act.face(end[0] - origin[0])
@@ -98,15 +115,16 @@ class ProjectileFeedback:
             return
         travel = min(FLIGHT_LIMIT, tiles * FLIGHT_PACE)
         if event.target_eid >= 0:
-            stage.notes.arrivals[event.target_eid] = travel
+            stage.notes.arrivals[event.target_eid] = drawing + travel
         elif event.spell:
             stage.notes.travels[event.spell] = travel
         if not c.seen((event.x, event.y)):
             return
-        stage.fly(event.pid, key, start, end, travel)
+        stage.fly(event.pid, key, start, end, travel, delay=drawing)
         notes = stage.notes
         stage.later(
-            max(travel, NEXT_FRAME), lambda: self._land(event, key, end, owner, notes)
+            max(drawing + travel, NEXT_FRAME),
+            lambda: self._land(event, key, end, owner, notes),
         )
 
     def _land(

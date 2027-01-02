@@ -28,6 +28,10 @@ LEAD, HEAVY_LEAD = 0.07, 0.12
 STRIKE_TIME, HEAVY_STRIKE_TIME = 0.34, 0.6
 CAST_TIME, THROW_TIME, SHOOT_TIME, HURT_TIME = 0.42, 0.34, 0.36, 0.26
 FALL_TIME = 0.22
+# How long an archer pulls the string, when it lets go of it, and how long it sings.
+PULL_TIME, BOW_LEAD, LOOSE_TIME = 0.1, 0.18, 0.3
+# Feet never run faster than this many tiles a second, however fast the figure moves.
+GAIT_LIMIT = 4.5
 # A blow that lands this soon after a figure began to act does not interrupt it.
 BUSY_TIME = 0.3
 HAND, SHIELD, PACK = "hand", "shield", "pack"

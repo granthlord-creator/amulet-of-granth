@@ -18,11 +18,14 @@ from __future__ import annotations
 from aog.audio.feedback.sound_context import SoundContext
 from aog.audio.sound_cue import SoundCue
 from aog.core.event_bus import EventBus
+from aog.core.types import Point
 from aog.events.bomb_exploded_event import BombExplodedEvent
 from aog.events.echo_burst_event import EchoBurstEvent
 from aog.events.projectile_impacted_event import ProjectileImpactedEvent
 from aog.events.projectile_launched_event import ProjectileLaunchedEvent
 from aog.events.zone_created_event import ZoneCreatedEvent
+from aog.rendering.projectile_art import from_a_bow
+from aog.rendering.puppets.constants import BOW_LEAD
 from aog.systems.champions.constants import BURST_ZONE
 from aog.systems.crafts.constants import PLAIN_ZONES
 
@@ -34,6 +37,8 @@ BOMB_VOLUME = 0.7
 class ProjectileSoundFeedback:
     def __init__(self, bus: EventBus, context: SoundContext) -> None:
         self._c = context
+        # Where arrows wait on a string for the next turn.
+        self._drawn: dict[int, Point] = {}
         self.subscriptions = [
             bus.subscribe(ProjectileLaunchedEvent, self.on_launch),
             bus.subscribe(ProjectileImpactedEvent, self.on_impact),
@@ -43,9 +48,21 @@ class ProjectileSoundFeedback:
         ]
 
     def on_launch(self, event: ProjectileLaunchedEvent) -> None:
-        self._c.play_at_tile(SoundCue.MISS, event.x, event.y, LAUNCH_VOLUME)
+        if not from_a_bow(event.payload_key, event.spell):
+            self._c.play_at_tile(SoundCue.MISS, event.x, event.y, LAUNCH_VOLUME)
+            return
+        self._c.play_at_tile(SoundCue.DRAW_BOW, event.x, event.y)
+        if any(s.pid == event.pid and s.held for s in self._c.source.world.projectiles):
+            self._drawn[event.pid] = (event.x, event.y)
+        else:
+            self._c.later(BOW_LEAD, lambda: self._loose(event.x, event.y))
+
+    def _loose(self, x: int, y: int) -> None:
+        self._c.play_at_tile(SoundCue.LOOSE_BOW, x, y)
 
     def on_impact(self, event: ProjectileImpactedEvent) -> None:
+        if event.pid in self._drawn:
+            self._loose(*self._drawn.pop(event.pid))
         if event.target_eid < 0:
             self._c.play_at_tile(SoundCue.DODGE, event.x, event.y, WALL_VOLUME)
 

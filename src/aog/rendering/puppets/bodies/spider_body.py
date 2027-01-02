@@ -24,7 +24,7 @@ TWITCH_GAP, TWITCH_TIME, BREATH = 1.9, 0.14, 1.3
 
 
 class SpiderBody(BaseBody):
-    steps_per_tile = 8
+    steps_per_tile = 3
     fall_turn = -180.0
 
     def stand(self, clock: float) -> PuppetPose:

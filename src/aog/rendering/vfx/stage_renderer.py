@@ -109,6 +109,8 @@ class StageRenderer:
         self, screen: pygame.Surface, stage: EffectStage, offset: tuple[int, int]
     ) -> None:
         for flight in stage.flights.values():
+            if flight.age < 0:
+                continue
             x, y = flight.position
             if flight.item:
                 image = self._spun(flight.item, flight.age)

@@ -131,6 +131,10 @@ class GameSession:
             seen = np.ones_like(seen)
         self.exploration.reveal(self.world.floor, seen)
 
+    def in_step(self, delay: float, action: Callable[[], None]) -> None:
+        """Do something when the figures have come that far, or at once while they stand still."""
+        self.stage.later(delay if self.visuals.lively else 0.0, action)
+
     def act(self, command: BaseCommand) -> bool:
         if not self.world.player.alive:
             return False

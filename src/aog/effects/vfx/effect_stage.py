@@ -115,7 +115,14 @@ class EffectStage:
         self._join(sheet, "next" if order else "first", points, hop)
 
     def fly(
-        self, pid: int, key: str, start: Spot, end: Spot, span: float, lift: float = 0.0
+        self,
+        pid: int,
+        key: str,
+        start: Spot,
+        end: Spot,
+        span: float,
+        lift: float = 0.0,
+        delay: float = 0.0,
     ) -> None:
         """Send a missile on its way; a piercing one that is already flying goes further."""
         sheet = self.book.get(key)
@@ -123,7 +130,7 @@ class EffectStage:
         if pid in self.flights:
             start = self.flights[pid].start
         if tracks and span > 0:
-            self.flights[pid] = Flight(tracks, start, end, span, lift)
+            self.flights[pid] = Flight(tracks, start, end, span, lift, -delay)
 
     @property
     def airborne(self) -> set[Point]:
