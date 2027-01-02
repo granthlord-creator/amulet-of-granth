@@ -73,6 +73,7 @@ def test_blows_leave_blood_in_the_colour_of_the_victim(kit):
     foe = rig.foe(1, 0, "slime")
     for _ in range(12):
         rig.act("move", 1, 0)
+        rig.run(0.1)
         gore = [t for t in rig.stage.tracks if t.owner == foe.eid]
         if gore:
             break

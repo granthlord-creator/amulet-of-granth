@@ -4,6 +4,13 @@
 
 **Runs saved before this version can't be continued,** because every floor now holds gold and some hold shops.
 
+### Character animations
+
+- **The hero and every monster now move:** they walk, swing, shoot, cast, throw, flinch and fall over. Your weapon, armour and race are all part of it, and monsters turn to face you.
+- **Most abilities have a move of their own.** Cleave spins you around, Leap jumps, Hundred Palms strikes left and right, and Weapon Throw sends your own weapon through the air.
+- **You can switch them off:** Settings, "Character animations". Then the figures stand still as before.
+- They never make you wait, because a new action cuts the old move short. The setting "Animation" is now called "Animation speed".
+
 ### Old Grumhold
 
 - He has 200 health instead of 150. Everything else about him stays the same.

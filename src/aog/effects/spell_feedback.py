@@ -54,7 +54,8 @@ class SpellFeedback:
         self._center = target
         visual = c.visuals.get(event.eid)
         if visual is not None:
-            visual.strike_pose(HeroPose.CAST)
+            here = c.entity(event.eid).position
+            visual.strike_pose(HeroPose.CAST, event.center[0] - here.x)
         tiles = event.tiles or (event.center,)
         if not any(c.seen(tile) for tile in (event.center, caster.tile, *tiles)):
             return

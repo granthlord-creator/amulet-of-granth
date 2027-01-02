@@ -72,7 +72,7 @@ def test_mouse_and_keyboard_change_the_values(store):
     assert settings.music == 5
     key(screen, pygame.K_LEFT)
     assert settings.music == 4
-    click(screen, screen.main.rects[index(screen, "Animation")].center)
+    click(screen, screen.main.rects[index(screen, "Animation speed")].center)
     assert settings.animation is AnimationSpeed.FAST
     click(screen, screen.main.rects[index(screen, "Potions")].center)
     assert settings.pickup == {PickupGroup.POTIONS}

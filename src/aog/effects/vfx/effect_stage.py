@@ -18,7 +18,7 @@ from __future__ import annotations
 import math
 from collections.abc import Callable
 
-from aog.core.types import Color
+from aog.core.types import Color, Point
 from aog.effects.vfx.afterimage import Afterimage
 from aog.effects.vfx.anchor import Anchor
 from aog.effects.vfx.constants import (
@@ -125,6 +125,11 @@ class EffectStage:
         if tracks and span > 0:
             self.flights[pid] = Flight(tracks, start, end, span, lift)
 
+    @property
+    def airborne(self) -> set[Point]:
+        """Where things will lie that are still flying."""
+        return {flight.spot for flight in self.flights.values() if flight.spot is not None}
+
     def beam(self, key: str, start: Anchor, end: Spot) -> None:
         """Show a line spell from its caster to the point where it stopped."""
         sheet = self.book.get(key)
@@ -184,6 +189,7 @@ class EffectStage:
         self.flights = {pid: f for pid, f in self.flights.items() if not f.done}
         for figure in self.fallen:
             figure.age += dt
+            figure.topple()
         self.fallen = [figure for figure in self.fallen if not figure.done]
         for image in self.afterimages:
             image.age += dt

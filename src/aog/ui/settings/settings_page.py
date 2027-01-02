@@ -34,8 +34,8 @@ from aog.ui.theme.constants import (
 )
 
 WIDTH = 620
-ROW = 26
-TEXT_DROP = 6
+ROW = 25
+TEXT_DROP = 5
 HEADER = 34
 TOP = 74
 BUTTON_GAP = 12

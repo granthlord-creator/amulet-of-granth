@@ -10,19 +10,22 @@ Purpose:
 Description:
     EntityVisual is a mutable slotted dataclass owned by the main thread.
     Tile coordinates are floats that ease towards the real position.
-    The offset fields hold the lunge or knockback in pixels and decay every frame.
+    The offset fields hold the lunge or knockback in pixels and decay every frame, while the
+    Performance remembers which motion the figure shows.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from aog.core.types import Color
 from aog.rendering.hero_pose import POSE_TIME, HeroPose
+from aog.rendering.puppets import Motion, Performance
 
 FLASH_TIME = 0.16
 SHOCK_TIME = 0.7
 BONE_FLASH: Color = (255, 244, 224)
+MOTIONS = {HeroPose.CAST: Motion.CAST, HeroPose.THROW: Motion.THROW}
 
 
 @dataclass(slots=True)
@@ -36,6 +39,7 @@ class EntityVisual:
     pose: HeroPose = HeroPose.STAND
     pose_left: float = 0.0
     shock: float = 0.0
+    act: Performance = field(default_factory=Performance)
 
     def push(self, dx: float, dy: float, amount: float) -> None:
         self.ox += dx * amount
@@ -44,13 +48,16 @@ class EntityVisual:
     def flinch(self, hue: Color = BONE_FLASH) -> None:
         """Light up for a moment in the colour of whatever struck this creature."""
         self.flash, self.hue = FLASH_TIME, hue
+        self.act.start(Motion.HURT)
 
     def jolt(self) -> None:
         """Lightning crawls over the body for a moment."""
         self.shock = SHOCK_TIME
 
-    def strike_pose(self, pose: HeroPose) -> None:
+    def strike_pose(self, pose: HeroPose, toward: float = 0.0) -> None:
         self.pose, self.pose_left = pose, POSE_TIME
+        if pose in MOTIONS:
+            self.act.start(MOTIONS[pose], toward)
 
     def rest(self, dt: float) -> None:
         self.flash = max(0.0, self.flash - dt)

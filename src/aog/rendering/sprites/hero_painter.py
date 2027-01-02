@@ -25,6 +25,7 @@ from aog.rendering.sprites.art_sheet import ArtSheet
 from aog.rendering.sprites.color_mood import material_ramp, muted, repaint
 from aog.rendering.sprites.gear_layers import gear_layer
 from aog.rendering.sprites.hero_arms import HeroArms
+from aog.rendering.sprites.hero_layers import HeroLayers
 from aog.rendering.sprites.pixel_canvas import canvas, finish, shade
 
 WORN = ("armor", "boots", "belt", "gloves", "amulet", "helmet")
@@ -61,6 +62,19 @@ class HeroPainter:
         cover = equipment.get(SLEEVED)
         sleeve = muted(self._content.item(cover).color if cover is not None else tunic)
         return HeroArms.lift(finish(s, 1), pose, muted(skin), sleeve)
+
+    def layers(
+        self, equipment: dict[str, str], tunic: Color, skin: Color = SKIN
+    ) -> HeroLayers:
+        """The same hero in pieces, for a figure that moves."""
+        figure = canvas()
+        figure.blit(self._body(tunic, skin), (0, 0))
+        for slot in WORN:
+            self._wear(figure, equipment, slot)
+        loose = {slot: canvas() for slot in ("cape", *HELD)}
+        for slot, picture in loose.items():
+            self._wear(picture, equipment, slot)
+        return HeroLayers(figure, loose["cape"], loose["hand1"], loose["hand2"])
 
     def sprite(
         self,

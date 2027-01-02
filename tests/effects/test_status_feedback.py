@@ -71,4 +71,5 @@ def test_a_hit_shows_one_number(scene):
     rig.session.effects.clear()
     hero = rig.world.player.eid
     rig.bus.publish(AttackHitEvent(hero, orc.eid, 9, False, 4))
+    rig.run(0.1)
     assert [text.text for text in rig.session.effects.texts] == ["9"]

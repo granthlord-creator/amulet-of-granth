@@ -10,21 +10,30 @@ Purpose:
 Description:
     VisualTracker holds a dictionary of EntityVisual objects keyed by entity id.
     The sync method adds and removes visuals, and snap places them exactly, for a new floor.
-    The update method eases positions, damps offsets and counts down hit flashes.
+    The update method moves figures at an even walk, or eases still pictures, and lets offsets and
+    hit flashes fade.
 """
 
 from __future__ import annotations
 
+import math
+
+from aog.ecs.entity import Entity
 from aog.ecs.world import World
 from aog.rendering.entity_visual import EntityVisual
 
 EASE_RATE = 20.0
 DAMPING_RATE = 14.0
+# A walking figure never moves slower than this, so its steps stay even until it arrives.
+WALK_RATE, WALK_PACE = 7.0, 4.2
+HURRY = 14.0
 
 
 class VisualTracker:
     def __init__(self) -> None:
         self.visuals: dict[int, EntityVisual] = {}
+        # Whether figures walk and swing, or glide as still pictures.
+        self.lively = True
 
     def get(self, eid: int) -> EntityVisual | None:
         return self.visuals.get(eid)
@@ -36,16 +45,26 @@ class VisualTracker:
         alive = set()
         echo = [world.echo.body] if world.echo is not None else []
         for entity in (*world.entities, *echo):
-            if not entity.alive:
+            lies = self.lively and entity is world.player
+            if not entity.alive and not lies:
                 continue
             alive.add(entity.eid)
             if snap or entity.eid not in self.visuals:
                 self.visuals[entity.eid] = EntityVisual(
                     float(entity.position.x), float(entity.position.y)
                 )
+            if entity.alive:
+                self._attend(world, entity)
         for eid in list(self.visuals):
             if eid not in alive:
                 del self.visuals[eid]
+
+    def _attend(self, world: World, entity: Entity) -> None:
+        """Whoever hunts the hero looks at the hero."""
+        act = self.visuals[entity.eid].act
+        act.rise()
+        if entity.monster is not None and entity.awareness.aware:
+            act.face(world.player.position.x - entity.position.x)
 
     def place(self, eid: int, x: int, y: int) -> None:
         visual = self.visuals.get(eid)
@@ -58,11 +77,23 @@ class VisualTracker:
         damping = max(0.0, 1 - dt * rate * DAMPING_RATE)
         for eid, visual in self.visuals.items():
             position = world.entity(eid).position
-            visual.px += (position.x - visual.px) * k
-            visual.py += (position.y - visual.py) * k
+            dx, dy = position.x - visual.px, position.y - visual.py
+            share = self._walked(math.hypot(dx, dy), dt * rate) if self.lively else k
+            visual.px += dx * share
+            visual.py += dy * share
+            visual.act.travel(dx * share, dy * share)
+            visual.act.advance(dt * rate)
             visual.ox *= damping
             visual.oy *= damping
             visual.rest(dt)
+
+    @staticmethod
+    def _walked(distance: float, dt: float) -> float:
+        """The share of the way that is done in this frame; whoever lags behind hurries."""
+        if distance <= 0:
+            return 1.0
+        pace = max(WALK_PACE, distance * WALK_RATE) + max(0.0, distance - 1) * HURRY
+        return min(1.0, pace * dt / distance)
 
     def by_depth(self) -> list[tuple[int, EntityVisual]]:
         return sorted(self.visuals.items(), key=lambda item: item[1].py)

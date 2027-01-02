@@ -27,7 +27,7 @@ from aog.settings.travel_speed import TravelSpeed
 MAX_VOLUME = 10
 VOLUMES = ("music", "effects", "buttons")
 TRAVELS = ("explore_speed", "walk_speed")
-SWITCHES = ("screen_shake", "large_text", "spells_first", "rewind_nudge")
+SWITCHES = ("moving_figures", "screen_shake", "large_text", "spells_first", "rewind_nudge")
 # What the player has already seen, which "Back to defaults" must not forget.
 MEMORIES = ("practice_offered",)
 PLAIN = (*VOLUMES, *SWITCHES, *MEMORIES)
@@ -42,6 +42,7 @@ class GameSettings:
     explore_speed: TravelSpeed = TravelSpeed.FAST
     walk_speed: TravelSpeed = TravelSpeed.NORMAL
     lighting: LightingMode = LightingMode.FULL
+    moving_figures: bool = True
     screen_shake: bool = True
     large_text: bool = False
     spells_first: bool = False

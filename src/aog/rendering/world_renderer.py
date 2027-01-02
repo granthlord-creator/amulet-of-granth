@@ -88,7 +88,7 @@ class WorldRenderer:
         self._cover = FogOfWarRenderer(remembered_alpha=0)
         self._zones, self._webs = ZoneRenderer(), WebRenderer()
         frames, walls = FrameBook(), WallClipper(atlas.tiles)
-        self._stage = StageRenderer(frames, walls)
+        self._stage = StageRenderer(frames, walls, atlas)
         self._zone_art = ZoneArtRenderer(frames, walls)
         self._auras = AuraRenderer(frames, walls)
         self._fallen = FallenRenderer(atlas)
@@ -134,8 +134,8 @@ class WorldRenderer:
                 screen, scene.fixtures, scene.explored, scene.mood.torch, offset
             )
         RemainsRenderer.draw(screen, world, self._atlas, offset)
-        self._items.draw(screen, world, scene.explored, offset, clock)
         stage = scene.stage
+        self._items.draw(screen, world, scene.explored, offset, clock, stage.airborne)
         drawn = {z.zid for z in world.zones if self._zone_art.has_art(stage, z)}
         drawn |= self._webs.draw(screen, world, offset)
         self._zones.draw(screen, world, offset, clock, scene.lighting.lit, drawn)

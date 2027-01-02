@@ -18,6 +18,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from aog.effects.vfx.constants import FALLEN_TIME
+from aog.rendering.puppets import Motion, Performance
 
 
 @dataclass(slots=True)
@@ -30,6 +31,7 @@ class FallenFigure:
     goal: tuple[float, float] | None = None
     glide: float = 0.0
     span: float = FALLEN_TIME
+    act: Performance | None = None
 
     @property
     def spot(self) -> tuple[float, float]:
@@ -40,6 +42,16 @@ class FallenFigure:
         share *= share
         gx, gy = self.goal
         return self.x + (gx - self.x) * share, self.y + (gy - self.y) * share
+
+    def topple(self) -> None:
+        """A moving figure falls over first and lies there for a moment before it fades."""
+        if self.act is None:
+            return
+        since = self.age - self.wait
+        if since >= 0 and self.act.motion is not Motion.FALL:
+            self.act.start(Motion.FALL)
+        if since >= 0:
+            self.act.age = since
 
     @property
     def progress(self) -> float:

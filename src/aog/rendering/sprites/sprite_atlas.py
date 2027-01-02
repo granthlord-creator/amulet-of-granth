@@ -23,6 +23,9 @@ from aog.core.item_key import ItemKey
 from aog.core.types import Color
 from aog.rendering.constants import SKIN, TILE
 from aog.rendering.hero_pose import HeroPose
+from aog.rendering.puppets.performance import Performance
+from aog.rendering.puppets.puppet_book import PuppetBook
+from aog.rendering.puppets.sprite_look import SpriteLook
 from aog.rendering.sprites.art_sheet import ArtSheet
 from aog.rendering.sprites.consumable_icon_painter import ConsumableIconPainter
 from aog.rendering.sprites.decor_painter import DecorPainter
@@ -46,6 +49,7 @@ class SpriteAtlas:
         self.consumables = ConsumableIconPainter(content)
         self._gear = GearIconPainter(content)
         self._monsters = ArtSheet("monsters")
+        self._puppets = PuppetBook(self.heroes, self._monsters)
         self._monster_cache: dict[str, tuple[pygame.Surface, pygame.Surface]] = {}
         self._player_cache: dict[tuple, tuple[pygame.Surface, pygame.Surface]] = {}
         self._figure_cache: dict[tuple, pygame.Surface] = {}
@@ -71,6 +75,21 @@ class SpriteAtlas:
             sprite = self.heroes.sprite(equipment, tunic, skin, pose)
             self._player_cache[key] = (sprite, white_version(sprite))
         return self._player_cache[key]
+
+    def moving_monster(self, kind: str, act: Performance, clock: float) -> SpriteLook:
+        """The monster as it moves; one without moving parts keeps its picture."""
+        look = self._puppets.monster(kind, act, clock)
+        return SpriteLook.still(self.monster(kind)) if look is None else look
+
+    def moving_hero(
+        self,
+        equipment: dict[str, str],
+        tunic: Color,
+        skin: Color,
+        act: Performance,
+        clock: float,
+    ) -> SpriteLook:
+        return self._puppets.hero(self._visible(equipment), tunic, skin, act, clock)
 
     def figure(
         self, equipment: dict[str, str], tunic: Color, size: int, skin: Color = SKIN

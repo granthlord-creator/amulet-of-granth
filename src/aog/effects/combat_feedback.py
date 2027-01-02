@@ -38,12 +38,18 @@ from aog.events.cleave_swung_event import CleaveSwungEvent
 from aog.events.entity_died_event import EntityDiedEvent
 from aog.rendering.camera import Camera
 from aog.rendering.constants import CYAN, GOLD, GREY, PURPLE, RED, WHITE
+from aog.rendering.puppets import Motion, Performance
+from aog.rendering.puppets.bodies.techniques import TECHNIQUES
+from aog.rendering.puppets.constants import LEAD
+from aog.rendering.puppets.plan_book import PlanBook
 
 HIT_TEXT = 30
 CRIT_TEXT = 42
 MELEE_REACH = 2.0
 GORE_LOOKS = 2
 DEATH_LOOKS = 3
+SWING_PUSH = 0.35
+LYING_TIME = 0.55
 
 
 class CombatFeedback:
@@ -69,16 +75,34 @@ class CombatFeedback:
         dx = defender.position.x - attacker.position.x
         dy = defender.position.y - attacker.position.y
         length = math.hypot(dx, dy) or 1
+        magic = event.defender in notes.hues
+        melee = length < MELEE_REACH and not magic
         wait = notes.wait(event.defender, event.attacker)
+        if melee:
+            wait += self._swing(attacker, dx)
         notes.arrivals[event.defender] = wait
         if event.damage:
             notes.wounds.add((event.attacker, event.defender))
-        magic = event.defender in notes.hues
         lunge = c.visuals.get(event.attacker)
-        if lunge is not None and length < MELEE_REACH and not magic:
-            lunge.push(dx / length, dy / length, 12)
+        if lunge is not None and melee:
+            # A figure that swings already leans to the side, so it is pushed less that way.
+            share = SWING_PUSH if c.visuals.lively else 1.0
+            lunge.push(dx / length * share, dy / length, 12)
         heading = (dx / length, dy / length)
         c.stage.later(wait, lambda: self._show_hit(event, attacker, defender, heading, magic))
+
+    def _swing(self, attacker: Entity, toward: float) -> float:
+        """Let the attacker strike, and tell how long the blow is on its way."""
+        visuals = self._c.visuals
+        visual = visuals.get(attacker.eid)
+        if not visuals.lively or visual is None:
+            return 0.0
+        if visual.act.just_began:
+            # The ability that struck this blow already shows its own move.
+            technique = TECHNIQUES.get(visual.act.motion)
+            return technique.lead if technique is not None else 0.0
+        visual.act.start(Motion.STRIKE, toward)
+        return LEAD if attacker.is_player else PlanBook.shared().lead(attacker.monster.kind)
 
     def _show_hit(
         self,
@@ -92,6 +116,7 @@ class CombatFeedback:
         knock = c.visuals.get(event.defender)
         if knock is not None:
             knock.push(dx, dy, 10 if event.crit else 6)
+            knock.act.face(-dx)
             if not magic:
                 knock.flinch()
         cx, cy = Camera.tile_center(*defender.position.point)
@@ -140,6 +165,10 @@ class CombatFeedback:
     def on_miss(self, event: AttackMissedEvent) -> None:
         defender = self._c.entity(event.defender)
         cx, cy = self._c.center(event.defender)
+        attacker = self._c.entity(event.attacker)
+        dx = defender.position.x - attacker.position.x
+        if max(abs(dx), abs(defender.position.y - attacker.position.y)) < MELEE_REACH:
+            self._swing(attacker, dx)
         label, color = ("dodge", CYAN) if defender.is_player else ("miss", GREY)
         self._c.effects.text(cx, cy - 14, label, color, 26)
 
@@ -147,10 +176,22 @@ class CombatFeedback:
         c, victim = self._c, self._c.entity(event.eid)
         wait, spot = c.stage.notes.wait(event.eid), c.anchor(event.eid)
         if victim.monster is not None and c.seen(spot.tile):
-            c.stage.fallen.append(FallenFigure(victim.monster.kind, spot.x, spot.y, wait))
+            figure = FallenFigure(victim.monster.kind, spot.x, spot.y, wait)
+            if c.visuals.lively:
+                figure.act, figure.span = self._last_stand(victim), LYING_TIME
+            c.stage.fallen.append(figure)
         c.stage.later(wait, lambda: self._show_death(victim, spot))
 
+    def _last_stand(self, victim: Entity) -> Performance:
+        """A dying monster faces the hero, and it reels until the last blow lands."""
+        act = Performance()
+        act.start(Motion.HURT, self._c.source.world.player.position.x - victim.position.x)
+        return act
+
     def _show_death(self, victim: Entity, spot: Anchor) -> None:
+        visual = self._c.visuals.get(victim.eid)
+        if visual is not None and victim is self._c.source.world.player:
+            visual.act.start(Motion.FALL)
         c, look = self._c, self._c.effects.rng.randrange(DEATH_LOOKS)
         mirrored = c.effects.rng.random() < 0.5
         c.stage.bleed(

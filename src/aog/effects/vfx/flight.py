@@ -18,6 +18,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+from aog.core.types import Point
 from aog.effects.vfx.effect_track import EffectTrack
 
 Spot = tuple[float, float]
@@ -31,6 +32,8 @@ class Flight:
     span: float
     lift: float = 0.0
     age: float = 0.0
+    item: str = ""
+    spot: Point | None = None
 
     @property
     def done(self) -> bool:

@@ -18,6 +18,7 @@ from __future__ import annotations
 import math
 
 from aog.core.event_bus import EventBus
+from aog.effects.ability_motions import ABILITY_MOTIONS
 from aog.effects.color_math import dimmed
 from aog.effects.constants import ABILITY_GLOWS, FLASH_SHARE
 from aog.effects.divine_art import DIVINE_ON_TILE, DIVINE_ON_VICTIM, DIVINE_POWERS
@@ -111,7 +112,13 @@ class AbilityFeedback:
         stage.notes.begin(key, event.eid, hero)
         visual = c.visuals.get(event.eid)
         if visual is not None and key in POSES:
-            visual.strike_pose(POSES[key])
+            here, goal = c.entity(event.eid).position, event.tile
+            visual.strike_pose(POSES[key], goal[0] - here.x if goal is not None else 0.0)
+        if visual is not None and key in ABILITY_MOTIONS:
+            here = c.entity(event.eid).position
+            visual.act.start(
+                ABILITY_MOTIONS[key], event.tile[0] - here.x if event.tile is not None else 0.0
+            )
         if key in LOBBED and event.tile is not None:
             self._lob(key, hero, Anchor.on_tile(*event.tile), event.eid)
         if sheet is None or key in SHOWN_ELSEWHERE:
@@ -130,6 +137,10 @@ class AbilityFeedback:
         self._c.stage.fly(
             -eid - 1, key, (hero.x, hero.y), (goal.x, goal.y), span, LOBBED[key] * BOMB_LIFT
         )
+        owner, flight = self._c.source.world.hero, self._c.stage.flights.get(-eid - 1)
+        if key == WEAPON_THROW and flight is not None and eid == owner.eid and owner.craft.thrown:
+            # The very weapon flies, and it only lies on the floor once it has landed.
+            _, flight.spot, flight.item, _ = owner.craft.thrown[-1]
 
     def on_hit(self, event: AttackHitEvent) -> None:
         c, notes = self._c, self._c.stage.notes

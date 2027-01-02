@@ -26,6 +26,7 @@ from aog.ecs.world import World
 from aog.effects.divine_art import DIVINE_FROM_THE_SKY
 from aog.effects.vfx.constants import ART_FPS, ART_SCALE, GROUND, OVER
 from aog.rendering.constants import TILE
+from aog.rendering.sprites.sprite_atlas import SpriteAtlas
 from aog.rendering.vfx.frame_book import FrameBook
 from aog.rendering.vfx.frame_look import FrameLook
 from aog.rendering.vfx.link_painter import LinkPainter
@@ -38,14 +39,16 @@ if TYPE_CHECKING:
     from aog.effects.vfx.playing_track import PlayingTrack
 
 STAIN_ALPHA = 215
+SPIN_STEPS = 8
 # Light and lightning come from above, so a wall behind them does not cut them.
 FROM_THE_SKY = frozenset({"holy_ground", "call_lightning"}) | DIVINE_FROM_THE_SKY
 
 
 class StageRenderer:
-    def __init__(self, frames: FrameBook, walls: WallClipper) -> None:
+    def __init__(self, frames: FrameBook, walls: WallClipper, atlas: SpriteAtlas) -> None:
         self._frames = frames
         self._walls = walls
+        self._atlas = atlas
 
     def draw_ground(
         self, screen: pygame.Surface, stage: EffectStage, world: World, offset: tuple[int, int]
@@ -107,12 +110,22 @@ class StageRenderer:
     ) -> None:
         for flight in stage.flights.values():
             x, y = flight.position
+            if flight.item:
+                image = self._spun(flight.item, flight.age)
+                place = image.get_rect(center=(round(x + offset[0]), round(y + offset[1])))
+                screen.blit(image, place)
+                continue
             for track in flight.tracks:
                 mirrored, angle = self.facing(flight.angle)
                 look = FrameLook.turned(angle, mirrored)
                 index = int(flight.age * ART_FPS) % track.frames
                 image, (ox, oy) = self._frames.frame(track, index, look)
                 screen.blit(image, (x + ox + offset[0], y + oy + offset[1]))
+
+    def _spun(self, item: str, age: float) -> pygame.Surface:
+        """A thrown weapon turns over and over in the air."""
+        turn = int(age * ART_FPS) % SPIN_STEPS
+        return pygame.transform.rotate(self._atlas.gear_icon(item), -turn * 360 / SPIN_STEPS)
 
     @staticmethod
     def facing(angle: float) -> tuple[bool, float]:

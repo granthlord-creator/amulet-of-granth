@@ -36,7 +36,9 @@ from aog.rendering.camera import Camera
 from aog.rendering.constants import TILE
 from aog.rendering.hero_pose import HeroPose
 from aog.rendering.projectile_art import projectile_art
+from aog.rendering.puppets import Motion
 from aog.systems.crafts.constants import HOLY_GROUNDS, KUNAI_PAYLOAD, PLAIN_ZONES, WIDE_ART
+from aog.systems.ranged.ammo_payload import ARROW_PAYLOAD, BOLT_PAYLOAD
 from aog.systems.spells.constants import ZONE_EFFECT
 
 ZONE_PARTICLES = 4
@@ -74,6 +76,9 @@ class ProjectileFeedback:
         thrown = event.payload_key == KUNAI_PAYLOAD
         if visual is not None and (spell is not None or thrown):
             visual.strike_pose(HeroPose.THROW if spell is None else HeroPose.CAST)
+        elif visual is not None:
+            shot = event.payload_key in (ARROW_PAYLOAD, BOLT_PAYLOAD)
+            visual.act.start(Motion.SHOOT if shot else Motion.THROW)
         if spell is not None and c.seen((event.x, event.y)):
             c.stage.play(f"cast_{spell.schools[0]}", c.anchor(event.owner_eid))
 
@@ -82,6 +87,9 @@ class ProjectileFeedback:
         end = Camera.tile_center(event.x, event.y)
         origin, owner = self._launches.get(event.pid, (end, NOBODY))
         start = c.shots.last(event.pid) or origin
+        archer = c.visuals.get(owner) if event.pid in self._launches else None
+        if archer is not None:
+            archer.act.face(end[0] - origin[0])
         key = projectile_art(event.payload_key, event.spell)
         sheet = stage.book.get(key)
         tiles = math.hypot(end[0] - start[0], end[1] - start[1]) / TILE

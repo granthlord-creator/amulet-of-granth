@@ -74,5 +74,6 @@ def test_blood_splashes_back_from_a_wall(kit, walled, mirrored):
     x, y = foe.position.point
     rig.world.game_map.walkable[x + 1, y] = not walled
     rig.bus.publish(AttackHitEvent(rig.world.player.eid, foe.eid, 5, False, 0))
+    rig.run(0.1)
     gore = [t for t in rig.stage.tracks if t.track.key.startswith("gore")]
     assert gore and {t.mirrored for t in gore} == {mirrored}

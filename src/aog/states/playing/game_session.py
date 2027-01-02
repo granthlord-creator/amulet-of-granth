@@ -67,6 +67,7 @@ class GameSession:
         self.notice = ItemNotice()
         self.nudge = RewindNudge()
         self.visuals = VisualTracker()
+        self.visuals.lively = self.settings.moving_figures
         self.shots = ProjectileTracker()
         self.stage = EffectStage(EffectBook.shared(), self.visuals)
         self.camera = Camera()
@@ -201,6 +202,7 @@ class GameSession:
 
     def update(self, dt: float) -> None:
         rate = self.settings.animation.rate
+        self.visuals.lively = self.settings.moving_figures
         self.visuals.update(self.world, dt, rate)
         self.shots.update(self.world, dt)
         self.effects.update(dt)

@@ -16,6 +16,7 @@ Description:
 from __future__ import annotations
 
 import math
+from collections import OrderedDict
 
 import pygame
 
@@ -27,12 +28,13 @@ from aog.rendering.visual_tracker import VisualTracker
 REACH = 6
 LAYERS = ((6, 60), (4, 110), (2, 255))
 PULSE = 2.4
+MAX_GLOWS = 160
 
 
 class ChampionGlowRenderer:
     def __init__(self, entities: EntityRenderer) -> None:
         self._entities = entities
-        self._cache: dict[str, pygame.Surface] = {}
+        self._cache: OrderedDict[pygame.Surface, pygame.Surface] = OrderedDict()
 
     def draw(
         self,
@@ -48,14 +50,15 @@ class ChampionGlowRenderer:
             visual = visuals.get(monster.eid)
             if visual is None or not world.spotted(monster):
                 continue
-            sprite = self._entities.sprites_for(world, monster)[0]
-            glow = self._outline(monster.monster.kind, sprite)
+            lively = visuals.lively
+            look = self._entities.look_of(world, monster, visual, lively, clock)
+            glow = self._outline(look.image)
             glow.set_alpha(round(205 + 50 * math.sin(clock * PULSE)))
-            x, y = self._entities.corner(monster, visual, sprite, offset, clock)
+            x, y = self._entities.corner(monster, visual, look, lively, offset, clock)
             screen.blit(glow, (x - REACH, y - REACH))
 
-    def _outline(self, kind: str, sprite: pygame.Surface) -> pygame.Surface:
-        if kind not in self._cache:
+    def _outline(self, sprite: pygame.Surface) -> pygame.Surface:
+        if sprite not in self._cache:
             shape = pygame.mask.from_surface(sprite)
             size = (sprite.get_width() + REACH * 2, sprite.get_height() + REACH * 2)
             out = pygame.Surface(size, pygame.SRCALPHA)
@@ -68,5 +71,8 @@ class ChampionGlowRenderer:
                 ring.erase(shape, (REACH, REACH))
                 color = (*CHAMPION_BLUE, alpha)
                 ring.to_surface(out, setcolor=color, unsetcolor=None)
-            self._cache[kind] = out
-        return self._cache[kind]
+            self._cache[sprite] = out
+            if len(self._cache) > MAX_GLOWS:
+                self._cache.popitem(last=False)
+        self._cache.move_to_end(sprite)
+        return self._cache[sprite]
